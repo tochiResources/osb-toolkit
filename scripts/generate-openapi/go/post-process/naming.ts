@@ -70,3 +70,40 @@ export function normalizeGoNames(dir: string): void {
     if (text !== original) writeFileSync(path, text, 'utf8');
   }
 }
+
+/** Fixes the generated cubic-bezier constructor to `(x1, y1, x2, y2)` and adds an amplified helper. */
+export function fixGoCubicBezierConstructor(dir: string): void {
+  const path = join(dir, 'model_cubic_bezier_easing.go');
+  let text: string;
+  try {
+    text = readFileSync(path, 'utf8');
+  } catch {
+    return;
+  }
+  const old = `func NewCubicBezierEasing(x1 float64, x2 float64, y1 float64, y2 float64) *CubicBezierEasing {
+	this := CubicBezierEasing{}
+	this.X1 = x1
+	this.X2 = x2
+	this.Y1 = y1
+	this.Y2 = y2
+	return &this
+}`;
+  const fixed = `func NewCubicBezierEasing(x1 float64, y1 float64, x2 float64, y2 float64) *CubicBezierEasing {
+	this := CubicBezierEasing{}
+	this.X1 = x1
+	this.Y1 = y1
+	this.X2 = x2
+	this.Y2 = y2
+	return &this
+}
+
+// NewCubicBezierEasingWithAmplify instantiates a CubicBezierEasing with an amplification scalar.
+func NewCubicBezierEasingWithAmplify(x1 float64, y1 float64, x2 float64, y2 float64, amplify float64) *CubicBezierEasing {
+	this := NewCubicBezierEasing(x1, y1, x2, y2)
+	this.SetAmplify(amplify)
+	return this
+}`;
+  if (!text.includes(old)) return;
+  text = text.replace(old, fixed, 1);
+  writeFileSync(path, text, 'utf8');
+}

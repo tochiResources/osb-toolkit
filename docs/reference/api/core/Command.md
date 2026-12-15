@@ -11,207 +11,70 @@ unwrapped into ordinary values.
 Snap command times to a beat grid and quantize scalar values to a step.
 
 ```ts
-alignCommands(commands: StoryboardCommand[]): unknown
-alignCommands(commands: StoryboardCommand[], anchor: number | null): unknown
-alignCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null): unknown
-alignCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null): unknown
-alignCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null): unknown
-alignCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null): unknown
-alignCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null): unknown
-alignCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null): unknown
-alignCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null): unknown
-alignCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null): unknown
-alignCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null): unknown
-alignCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null): unknown
-alignCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null): unknown
-alignCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null): unknown
-alignCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null): unknown
-alignCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null): unknown
-alignCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null): unknown
-alignCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null): unknown
-alignCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null): unknown
-alignCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null): unknown
-alignCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null): unknown
-alignCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null): unknown
-alignCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null): unknown
-alignCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null): unknown
-alignCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null): unknown
-alignCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null, y1: number | null): unknown
-alignCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null, y1: number | null, y2: number | null): unknown
-alignCommands(options: CommandHelperOptions): unknown
+alignCommands(commands: StoryboardCommand[]): StoryboardCommand[]
+alignCommands(commands: StoryboardCommand[], beat: number | null): StoryboardCommand[]
+alignCommands(commands: StoryboardCommand[], beat: number | null, offset: number | null): StoryboardCommand[]
+alignCommands(commands: StoryboardCommand[], beat: number | null, offset: number | null, subdivision: number | null): StoryboardCommand[]
+alignCommands(commands: StoryboardCommand[], beat: number | null, offset: number | null, subdivision: number | null, valueStep: number | null): StoryboardCommand[]
+alignCommands(options: CommandAlignCommandsOptions): StoryboardCommand[]
 ```
 
-**Options — `CommandHelperOptions`**
+**Options — `CommandAlignCommandsOptions`**
 
-A 2D command helper's typed input.
+A `Command.alignCommands` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `commands` | `StoryboardCommand[]` | yes | The input commands. |
-| `anchor` | `number | null` | no | The scaling anchor time. |
-| `at` | `number | null` | no | The split time. |
-| `beat` | `number | null` | no | The alignment beat duration. |
-| `count` | `number | null` | no | The duplication count. |
-| `delta` | `number | null` | no | The shift delta. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
-| `max` | `number | null` | no | The randomization maximum. |
-| `min` | `number | null` | no | The randomization minimum. |
-| `mode` | `string | null` | no | The flatten mode. |
-| `offset` | `number | null` | no | The duplication time offset. |
-| `samples` | `number | null` | no | The easing sample count. |
-| `seed` | `number | null` | no | The randomization seed. |
-| `start` | `number | null` | no | The range start time. |
+| `beat` | `number | null` | no | The beat duration. |
+| `offset` | `number | null` | no | The alignment offset. |
 | `subdivision` | `number | null` | no | The alignment subdivision. |
-| `timeStep` | `number | null` | no | The quantize time step. |
-| `tolerance` | `number | null` | no | The merge tolerance. |
-| `valueOffset` | `number | null` | no | The value offset for mapCommands. |
-| `valueScale` | `number | null` | no | The value scale for mapCommands. |
-| `valueStep` | `number | null` | no | The alignment/quantize value step. |
-| `x1` | `number | null` | no | The cubic-bezier x1 control point. |
-| `x2` | `number | null` | no | The cubic-bezier x2 control point. |
-| `y1` | `number | null` | no | The cubic-bezier y1 control point. |
-| `y2` | `number | null` | no | The cubic-bezier y2 control point. |
+| `valueStep` | `number | null` | no | The value quantization step. |
 
 ### `applyBezier`
 
 Re-ease command spans using a cubic-bezier control curve.
 
 ```ts
-applyBezier(commands: StoryboardCommand[]): unknown
-applyBezier(commands: StoryboardCommand[], anchor: number | null): unknown
-applyBezier(commands: StoryboardCommand[], anchor: number | null, at: number | null): unknown
-applyBezier(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null): unknown
-applyBezier(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null): unknown
-applyBezier(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null): unknown
-applyBezier(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null): unknown
-applyBezier(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null): unknown
-applyBezier(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null): unknown
-applyBezier(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null): unknown
-applyBezier(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null): unknown
-applyBezier(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null): unknown
-applyBezier(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null): unknown
-applyBezier(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null): unknown
-applyBezier(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null): unknown
-applyBezier(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null): unknown
-applyBezier(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null): unknown
-applyBezier(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null): unknown
-applyBezier(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null): unknown
-applyBezier(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null): unknown
-applyBezier(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null): unknown
-applyBezier(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null): unknown
-applyBezier(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null): unknown
-applyBezier(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null): unknown
-applyBezier(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null): unknown
-applyBezier(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null, y1: number | null): unknown
-applyBezier(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null, y1: number | null, y2: number | null): unknown
-applyBezier(options: CommandHelperOptions): unknown
+applyBezier(commands: StoryboardCommand[], kind: StoryboardCommandKind, x1: number, x2: number, y1: number, y2: number): StoryboardCommand[]
+applyBezier(commands: StoryboardCommand[], kind: StoryboardCommandKind, x1: number, x2: number, y1: number, y2: number, samples: number | null): StoryboardCommand[]
+applyBezier(options: CommandApplyBezierOptions): StoryboardCommand[]
 ```
 
-**Options — `CommandHelperOptions`**
+**Options — `CommandApplyBezierOptions`**
 
-A 2D command helper's typed input.
+A `Command.applyBezier` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `commands` | `StoryboardCommand[]` | yes | The input commands. |
-| `anchor` | `number | null` | no | The scaling anchor time. |
-| `at` | `number | null` | no | The split time. |
-| `beat` | `number | null` | no | The alignment beat duration. |
-| `count` | `number | null` | no | The duplication count. |
-| `delta` | `number | null` | no | The shift delta. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
-| `max` | `number | null` | no | The randomization maximum. |
-| `min` | `number | null` | no | The randomization minimum. |
-| `mode` | `string | null` | no | The flatten mode. |
-| `offset` | `number | null` | no | The duplication time offset. |
-| `samples` | `number | null` | no | The easing sample count. |
-| `seed` | `number | null` | no | The randomization seed. |
-| `start` | `number | null` | no | The range start time. |
-| `subdivision` | `number | null` | no | The alignment subdivision. |
-| `timeStep` | `number | null` | no | The quantize time step. |
-| `tolerance` | `number | null` | no | The merge tolerance. |
-| `valueOffset` | `number | null` | no | The value offset for mapCommands. |
-| `valueScale` | `number | null` | no | The value scale for mapCommands. |
-| `valueStep` | `number | null` | no | The alignment/quantize value step. |
-| `x1` | `number | null` | no | The cubic-bezier x1 control point. |
-| `x2` | `number | null` | no | The cubic-bezier x2 control point. |
-| `y1` | `number | null` | no | The cubic-bezier y1 control point. |
-| `y2` | `number | null` | no | The cubic-bezier y2 control point. |
+| `kind` | `StoryboardCommandKind` | yes | The command kind. |
+| `x1` | `number` | yes | The cubic-bezier x1 control point. |
+| `x2` | `number` | yes | The cubic-bezier x2 control point. |
+| `y1` | `number` | yes | The cubic-bezier y1 control point. |
+| `y2` | `number` | yes | The cubic-bezier y2 control point. |
+| `samples` | `number | null` | no | The sample count. |
 
 ### `applyEasing`
 
 Re-ease command spans using the requested easing function.
 
 ```ts
-applyEasing(commands: StoryboardCommand[]): unknown
-applyEasing(commands: StoryboardCommand[], anchor: number | null): unknown
-applyEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null): unknown
-applyEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null): unknown
-applyEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null): unknown
-applyEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null): unknown
-applyEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null): unknown
-applyEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null): unknown
-applyEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null): unknown
-applyEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null): unknown
-applyEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null): unknown
-applyEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null): unknown
-applyEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null): unknown
-applyEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null): unknown
-applyEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null): unknown
-applyEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null): unknown
-applyEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null): unknown
-applyEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null): unknown
-applyEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null): unknown
-applyEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null): unknown
-applyEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null): unknown
-applyEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null): unknown
-applyEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null): unknown
-applyEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null): unknown
-applyEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null): unknown
-applyEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null, y1: number | null): unknown
-applyEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null, y1: number | null, y2: number | null): unknown
-applyEasing(options: CommandHelperOptions): unknown
+applyEasing(commands: StoryboardCommand[], easing: Easing, kind: StoryboardCommandKind): StoryboardCommand[]
+applyEasing(commands: StoryboardCommand[], easing: Easing, kind: StoryboardCommandKind, samples: number | null): StoryboardCommand[]
+applyEasing(options: CommandApplyEasingOptions): StoryboardCommand[]
 ```
 
-**Options — `CommandHelperOptions`**
+**Options — `CommandApplyEasingOptions`**
 
-A 2D command helper's typed input.
+A `Command.applyEasing` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `commands` | `StoryboardCommand[]` | yes | The input commands. |
-| `anchor` | `number | null` | no | The scaling anchor time. |
-| `at` | `number | null` | no | The split time. |
-| `beat` | `number | null` | no | The alignment beat duration. |
-| `count` | `number | null` | no | The duplication count. |
-| `delta` | `number | null` | no | The shift delta. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
-| `max` | `number | null` | no | The randomization maximum. |
-| `min` | `number | null` | no | The randomization minimum. |
-| `mode` | `string | null` | no | The flatten mode. |
-| `offset` | `number | null` | no | The duplication time offset. |
-| `samples` | `number | null` | no | The easing sample count. |
-| `seed` | `number | null` | no | The randomization seed. |
-| `start` | `number | null` | no | The range start time. |
-| `subdivision` | `number | null` | no | The alignment subdivision. |
-| `timeStep` | `number | null` | no | The quantize time step. |
-| `tolerance` | `number | null` | no | The merge tolerance. |
-| `valueOffset` | `number | null` | no | The value offset for mapCommands. |
-| `valueScale` | `number | null` | no | The value scale for mapCommands. |
-| `valueStep` | `number | null` | no | The alignment/quantize value step. |
-| `x1` | `number | null` | no | The cubic-bezier x1 control point. |
-| `x2` | `number | null` | no | The cubic-bezier x2 control point. |
-| `y1` | `number | null` | no | The cubic-bezier y1 control point. |
-| `y2` | `number | null` | no | The cubic-bezier y2 control point. |
+| `easing` | `Easing` | yes | The easing function. |
+| `kind` | `StoryboardCommandKind` | yes | The command kind. |
+| `samples` | `number | null` | no | The sample count. |
 
 ### `call`
 
@@ -237,963 +100,287 @@ A motion-graphics helper call: a helper `name` plus its input.
 Clone a command set several times, shifting each copy by an offset in milliseconds.
 
 ```ts
-duplicateCommands(commands: StoryboardCommand[]): unknown
-duplicateCommands(commands: StoryboardCommand[], anchor: number | null): unknown
-duplicateCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null): unknown
-duplicateCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null): unknown
-duplicateCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null): unknown
-duplicateCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null): unknown
-duplicateCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null): unknown
-duplicateCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null): unknown
-duplicateCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null): unknown
-duplicateCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null): unknown
-duplicateCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null): unknown
-duplicateCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null): unknown
-duplicateCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null): unknown
-duplicateCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null): unknown
-duplicateCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null): unknown
-duplicateCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null): unknown
-duplicateCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null): unknown
-duplicateCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null): unknown
-duplicateCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null): unknown
-duplicateCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null): unknown
-duplicateCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null): unknown
-duplicateCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null): unknown
-duplicateCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null): unknown
-duplicateCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null): unknown
-duplicateCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null): unknown
-duplicateCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null, y1: number | null): unknown
-duplicateCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null, y1: number | null, y2: number | null): unknown
-duplicateCommands(options: CommandHelperOptions): unknown
+duplicateCommands(commands: StoryboardCommand[]): StoryboardCommand[]
+duplicateCommands(commands: StoryboardCommand[], count: number | null): StoryboardCommand[]
+duplicateCommands(commands: StoryboardCommand[], count: number | null, offset: number | null): StoryboardCommand[]
+duplicateCommands(options: CommandDuplicateCommandsOptions): StoryboardCommand[]
 ```
 
-**Options — `CommandHelperOptions`**
+**Options — `CommandDuplicateCommandsOptions`**
 
-A 2D command helper's typed input.
+A `Command.duplicateCommands` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `commands` | `StoryboardCommand[]` | yes | The input commands. |
-| `anchor` | `number | null` | no | The scaling anchor time. |
-| `at` | `number | null` | no | The split time. |
-| `beat` | `number | null` | no | The alignment beat duration. |
 | `count` | `number | null` | no | The duplication count. |
-| `delta` | `number | null` | no | The shift delta. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
-| `max` | `number | null` | no | The randomization maximum. |
-| `min` | `number | null` | no | The randomization minimum. |
-| `mode` | `string | null` | no | The flatten mode. |
 | `offset` | `number | null` | no | The duplication time offset. |
-| `samples` | `number | null` | no | The easing sample count. |
-| `seed` | `number | null` | no | The randomization seed. |
-| `start` | `number | null` | no | The range start time. |
-| `subdivision` | `number | null` | no | The alignment subdivision. |
-| `timeStep` | `number | null` | no | The quantize time step. |
-| `tolerance` | `number | null` | no | The merge tolerance. |
-| `valueOffset` | `number | null` | no | The value offset for mapCommands. |
-| `valueScale` | `number | null` | no | The value scale for mapCommands. |
-| `valueStep` | `number | null` | no | The alignment/quantize value step. |
-| `x1` | `number | null` | no | The cubic-bezier x1 control point. |
-| `x2` | `number | null` | no | The cubic-bezier x2 control point. |
-| `y1` | `number | null` | no | The cubic-bezier y1 control point. |
-| `y2` | `number | null` | no | The cubic-bezier y2 control point. |
 
 ### `filterCommands`
 
 Keep only commands matching the kind or time range.
 
 ```ts
-filterCommands(commands: StoryboardCommand[]): unknown
-filterCommands(commands: StoryboardCommand[], anchor: number | null): unknown
-filterCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null): unknown
-filterCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null): unknown
-filterCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null): unknown
-filterCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null): unknown
-filterCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null): unknown
-filterCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null): unknown
-filterCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null): unknown
-filterCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null): unknown
-filterCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null): unknown
-filterCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null): unknown
-filterCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null): unknown
-filterCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null): unknown
-filterCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null): unknown
-filterCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null): unknown
-filterCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null): unknown
-filterCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null): unknown
-filterCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null): unknown
-filterCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null): unknown
-filterCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null): unknown
-filterCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null): unknown
-filterCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null): unknown
-filterCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null): unknown
-filterCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null): unknown
-filterCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null, y1: number | null): unknown
-filterCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null, y1: number | null, y2: number | null): unknown
-filterCommands(options: CommandHelperOptions): unknown
+filterCommands(commands: StoryboardCommand[]): StoryboardCommand[]
+filterCommands(commands: StoryboardCommand[], end: number | null): StoryboardCommand[]
+filterCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null): StoryboardCommand[]
+filterCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null, start: number | null): StoryboardCommand[]
+filterCommands(options: CommandFilterCommandsOptions): StoryboardCommand[]
 ```
 
-**Options — `CommandHelperOptions`**
+**Options — `CommandFilterCommandsOptions`**
 
-A 2D command helper's typed input.
+A `Command.filterCommands` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `commands` | `StoryboardCommand[]` | yes | The input commands. |
-| `anchor` | `number | null` | no | The scaling anchor time. |
-| `at` | `number | null` | no | The split time. |
-| `beat` | `number | null` | no | The alignment beat duration. |
-| `count` | `number | null` | no | The duplication count. |
-| `delta` | `number | null` | no | The shift delta. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
+| `end` | `number | null` | no | The range end. |
 | `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
-| `max` | `number | null` | no | The randomization maximum. |
-| `min` | `number | null` | no | The randomization minimum. |
-| `mode` | `string | null` | no | The flatten mode. |
-| `offset` | `number | null` | no | The duplication time offset. |
-| `samples` | `number | null` | no | The easing sample count. |
-| `seed` | `number | null` | no | The randomization seed. |
-| `start` | `number | null` | no | The range start time. |
-| `subdivision` | `number | null` | no | The alignment subdivision. |
-| `timeStep` | `number | null` | no | The quantize time step. |
-| `tolerance` | `number | null` | no | The merge tolerance. |
-| `valueOffset` | `number | null` | no | The value offset for mapCommands. |
-| `valueScale` | `number | null` | no | The value scale for mapCommands. |
-| `valueStep` | `number | null` | no | The alignment/quantize value step. |
-| `x1` | `number | null` | no | The cubic-bezier x1 control point. |
-| `x2` | `number | null` | no | The cubic-bezier x2 control point. |
-| `y1` | `number | null` | no | The cubic-bezier y1 control point. |
-| `y2` | `number | null` | no | The cubic-bezier y2 control point. |
+| `start` | `number | null` | no | The range start. |
 
 ### `flattenCommands`
 
 Collapse commands to a single constant span using the chosen flatten mode.
 
 ```ts
-flattenCommands(commands: StoryboardCommand[]): unknown
-flattenCommands(commands: StoryboardCommand[], anchor: number | null): unknown
-flattenCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null): unknown
-flattenCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null): unknown
-flattenCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null): unknown
-flattenCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null): unknown
-flattenCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null): unknown
-flattenCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null): unknown
-flattenCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null): unknown
-flattenCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null): unknown
-flattenCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null): unknown
-flattenCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null): unknown
-flattenCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null): unknown
-flattenCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null): unknown
-flattenCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null): unknown
-flattenCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null): unknown
-flattenCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null): unknown
-flattenCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null): unknown
-flattenCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null): unknown
-flattenCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null): unknown
-flattenCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null): unknown
-flattenCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null): unknown
-flattenCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null): unknown
-flattenCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null): unknown
-flattenCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null): unknown
-flattenCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null, y1: number | null): unknown
-flattenCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null, y1: number | null, y2: number | null): unknown
-flattenCommands(options: CommandHelperOptions): unknown
+flattenCommands(commands: StoryboardCommand[]): StoryboardCommand[]
+flattenCommands(commands: StoryboardCommand[], kind: StoryboardCommandKind | null): StoryboardCommand[]
+flattenCommands(commands: StoryboardCommand[], kind: StoryboardCommandKind | null, mode: string | null): StoryboardCommand[]
+flattenCommands(commands: StoryboardCommand[], kind: StoryboardCommandKind | null, mode: string | null, value: number | null): StoryboardCommand[]
+flattenCommands(options: CommandFlattenCommandsOptions): StoryboardCommand[]
 ```
 
-**Options — `CommandHelperOptions`**
+**Options — `CommandFlattenCommandsOptions`**
 
-A 2D command helper's typed input.
+A `Command.flattenCommands` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `commands` | `StoryboardCommand[]` | yes | The input commands. |
-| `anchor` | `number | null` | no | The scaling anchor time. |
-| `at` | `number | null` | no | The split time. |
-| `beat` | `number | null` | no | The alignment beat duration. |
-| `count` | `number | null` | no | The duplication count. |
-| `delta` | `number | null` | no | The shift delta. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
 | `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
-| `max` | `number | null` | no | The randomization maximum. |
-| `min` | `number | null` | no | The randomization minimum. |
 | `mode` | `string | null` | no | The flatten mode. |
-| `offset` | `number | null` | no | The duplication time offset. |
-| `samples` | `number | null` | no | The easing sample count. |
-| `seed` | `number | null` | no | The randomization seed. |
-| `start` | `number | null` | no | The range start time. |
-| `subdivision` | `number | null` | no | The alignment subdivision. |
-| `timeStep` | `number | null` | no | The quantize time step. |
-| `tolerance` | `number | null` | no | The merge tolerance. |
-| `valueOffset` | `number | null` | no | The value offset for mapCommands. |
-| `valueScale` | `number | null` | no | The value scale for mapCommands. |
-| `valueStep` | `number | null` | no | The alignment/quantize value step. |
-| `x1` | `number | null` | no | The cubic-bezier x1 control point. |
-| `x2` | `number | null` | no | The cubic-bezier x2 control point. |
-| `y1` | `number | null` | no | The cubic-bezier y1 control point. |
-| `y2` | `number | null` | no | The cubic-bezier y2 control point. |
+| `value` | `number | null` | no | The constant value when `mode` is `value`. |
 
 ### `mapCommands`
 
 Map scalar command values through a scale and offset transform.
 
 ```ts
-mapCommands(commands: StoryboardCommand[]): unknown
-mapCommands(commands: StoryboardCommand[], anchor: number | null): unknown
-mapCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null): unknown
-mapCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null): unknown
-mapCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null): unknown
-mapCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null): unknown
-mapCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null): unknown
-mapCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null): unknown
-mapCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null): unknown
-mapCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null): unknown
-mapCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null): unknown
-mapCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null): unknown
-mapCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null): unknown
-mapCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null): unknown
-mapCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null): unknown
-mapCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null): unknown
-mapCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null): unknown
-mapCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null): unknown
-mapCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null): unknown
-mapCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null): unknown
-mapCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null): unknown
-mapCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null): unknown
-mapCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null): unknown
-mapCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null): unknown
-mapCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null): unknown
-mapCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null, y1: number | null): unknown
-mapCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null, y1: number | null, y2: number | null): unknown
-mapCommands(options: CommandHelperOptions): unknown
+mapCommands(commands: StoryboardCommand[]): StoryboardCommand[]
+mapCommands(commands: StoryboardCommand[], valueOffset: number | null): StoryboardCommand[]
+mapCommands(commands: StoryboardCommand[], valueOffset: number | null, valueScale: number | null): StoryboardCommand[]
+mapCommands(options: CommandMapCommandsOptions): StoryboardCommand[]
 ```
 
-**Options — `CommandHelperOptions`**
+**Options — `CommandMapCommandsOptions`**
 
-A 2D command helper's typed input.
+A `Command.mapCommands` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `commands` | `StoryboardCommand[]` | yes | The input commands. |
-| `anchor` | `number | null` | no | The scaling anchor time. |
-| `at` | `number | null` | no | The split time. |
-| `beat` | `number | null` | no | The alignment beat duration. |
-| `count` | `number | null` | no | The duplication count. |
-| `delta` | `number | null` | no | The shift delta. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
-| `max` | `number | null` | no | The randomization maximum. |
-| `min` | `number | null` | no | The randomization minimum. |
-| `mode` | `string | null` | no | The flatten mode. |
-| `offset` | `number | null` | no | The duplication time offset. |
-| `samples` | `number | null` | no | The easing sample count. |
-| `seed` | `number | null` | no | The randomization seed. |
-| `start` | `number | null` | no | The range start time. |
-| `subdivision` | `number | null` | no | The alignment subdivision. |
-| `timeStep` | `number | null` | no | The quantize time step. |
-| `tolerance` | `number | null` | no | The merge tolerance. |
-| `valueOffset` | `number | null` | no | The value offset for mapCommands. |
-| `valueScale` | `number | null` | no | The value scale for mapCommands. |
-| `valueStep` | `number | null` | no | The alignment/quantize value step. |
-| `x1` | `number | null` | no | The cubic-bezier x1 control point. |
-| `x2` | `number | null` | no | The cubic-bezier x2 control point. |
-| `y1` | `number | null` | no | The cubic-bezier y1 control point. |
-| `y2` | `number | null` | no | The cubic-bezier y2 control point. |
+| `valueOffset` | `number | null` | no | The value offset. |
+| `valueScale` | `number | null` | no | The value scale. |
 
 ### `mergeCommands`
 
 Merge adjacent continuous commands of the same kind within a tolerance.
 
 ```ts
-mergeCommands(commands: StoryboardCommand[]): unknown
-mergeCommands(commands: StoryboardCommand[], anchor: number | null): unknown
-mergeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null): unknown
-mergeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null): unknown
-mergeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null): unknown
-mergeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null): unknown
-mergeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null): unknown
-mergeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null): unknown
-mergeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null): unknown
-mergeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null): unknown
-mergeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null): unknown
-mergeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null): unknown
-mergeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null): unknown
-mergeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null): unknown
-mergeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null): unknown
-mergeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null): unknown
-mergeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null): unknown
-mergeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null): unknown
-mergeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null): unknown
-mergeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null): unknown
-mergeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null): unknown
-mergeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null): unknown
-mergeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null): unknown
-mergeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null): unknown
-mergeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null): unknown
-mergeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null, y1: number | null): unknown
-mergeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null, y1: number | null, y2: number | null): unknown
-mergeCommands(options: CommandHelperOptions): unknown
+mergeCommands(commands: StoryboardCommand[]): StoryboardCommand[]
+mergeCommands(commands: StoryboardCommand[], tolerance: number | null): StoryboardCommand[]
+mergeCommands(options: CommandMergeCommandsOptions): StoryboardCommand[]
 ```
 
-**Options — `CommandHelperOptions`**
+**Options — `CommandMergeCommandsOptions`**
 
-A 2D command helper's typed input.
+A `Command.mergeCommands` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `commands` | `StoryboardCommand[]` | yes | The input commands. |
-| `anchor` | `number | null` | no | The scaling anchor time. |
-| `at` | `number | null` | no | The split time. |
-| `beat` | `number | null` | no | The alignment beat duration. |
-| `count` | `number | null` | no | The duplication count. |
-| `delta` | `number | null` | no | The shift delta. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
-| `max` | `number | null` | no | The randomization maximum. |
-| `min` | `number | null` | no | The randomization minimum. |
-| `mode` | `string | null` | no | The flatten mode. |
-| `offset` | `number | null` | no | The duplication time offset. |
-| `samples` | `number | null` | no | The easing sample count. |
-| `seed` | `number | null` | no | The randomization seed. |
-| `start` | `number | null` | no | The range start time. |
-| `subdivision` | `number | null` | no | The alignment subdivision. |
-| `timeStep` | `number | null` | no | The quantize time step. |
 | `tolerance` | `number | null` | no | The merge tolerance. |
-| `valueOffset` | `number | null` | no | The value offset for mapCommands. |
-| `valueScale` | `number | null` | no | The value scale for mapCommands. |
-| `valueStep` | `number | null` | no | The alignment/quantize value step. |
-| `x1` | `number | null` | no | The cubic-bezier x1 control point. |
-| `x2` | `number | null` | no | The cubic-bezier x2 control point. |
-| `y1` | `number | null` | no | The cubic-bezier y1 control point. |
-| `y2` | `number | null` | no | The cubic-bezier y2 control point. |
 
 ### `quantizeCommands`
 
 Round command times and scalar values to the requested steps.
 
 ```ts
-quantizeCommands(commands: StoryboardCommand[]): unknown
-quantizeCommands(commands: StoryboardCommand[], anchor: number | null): unknown
-quantizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null): unknown
-quantizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null): unknown
-quantizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null): unknown
-quantizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null): unknown
-quantizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null): unknown
-quantizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null): unknown
-quantizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null): unknown
-quantizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null): unknown
-quantizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null): unknown
-quantizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null): unknown
-quantizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null): unknown
-quantizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null): unknown
-quantizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null): unknown
-quantizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null): unknown
-quantizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null): unknown
-quantizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null): unknown
-quantizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null): unknown
-quantizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null): unknown
-quantizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null): unknown
-quantizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null): unknown
-quantizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null): unknown
-quantizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null): unknown
-quantizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null): unknown
-quantizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null, y1: number | null): unknown
-quantizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null, y1: number | null, y2: number | null): unknown
-quantizeCommands(options: CommandHelperOptions): unknown
+quantizeCommands(commands: StoryboardCommand[]): StoryboardCommand[]
+quantizeCommands(commands: StoryboardCommand[], timeStep: number | null): StoryboardCommand[]
+quantizeCommands(commands: StoryboardCommand[], timeStep: number | null, valueStep: number | null): StoryboardCommand[]
+quantizeCommands(options: CommandQuantizeCommandsOptions): StoryboardCommand[]
 ```
 
-**Options — `CommandHelperOptions`**
+**Options — `CommandQuantizeCommandsOptions`**
 
-A 2D command helper's typed input.
+A `Command.quantizeCommands` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `commands` | `StoryboardCommand[]` | yes | The input commands. |
-| `anchor` | `number | null` | no | The scaling anchor time. |
-| `at` | `number | null` | no | The split time. |
-| `beat` | `number | null` | no | The alignment beat duration. |
-| `count` | `number | null` | no | The duplication count. |
-| `delta` | `number | null` | no | The shift delta. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
-| `max` | `number | null` | no | The randomization maximum. |
-| `min` | `number | null` | no | The randomization minimum. |
-| `mode` | `string | null` | no | The flatten mode. |
-| `offset` | `number | null` | no | The duplication time offset. |
-| `samples` | `number | null` | no | The easing sample count. |
-| `seed` | `number | null` | no | The randomization seed. |
-| `start` | `number | null` | no | The range start time. |
-| `subdivision` | `number | null` | no | The alignment subdivision. |
-| `timeStep` | `number | null` | no | The quantize time step. |
-| `tolerance` | `number | null` | no | The merge tolerance. |
-| `valueOffset` | `number | null` | no | The value offset for mapCommands. |
-| `valueScale` | `number | null` | no | The value scale for mapCommands. |
-| `valueStep` | `number | null` | no | The alignment/quantize value step. |
-| `x1` | `number | null` | no | The cubic-bezier x1 control point. |
-| `x2` | `number | null` | no | The cubic-bezier x2 control point. |
-| `y1` | `number | null` | no | The cubic-bezier y1 control point. |
-| `y2` | `number | null` | no | The cubic-bezier y2 control point. |
+| `timeStep` | `number | null` | no | The time quantization step. |
+| `valueStep` | `number | null` | no | The value quantization step. |
 
 ### `randomizeCommands`
 
 Add seeded jitter to command endpoint values within a range.
 
 ```ts
-randomizeCommands(commands: StoryboardCommand[]): unknown
-randomizeCommands(commands: StoryboardCommand[], anchor: number | null): unknown
-randomizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null): unknown
-randomizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null): unknown
-randomizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null): unknown
-randomizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null): unknown
-randomizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null): unknown
-randomizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null): unknown
-randomizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null): unknown
-randomizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null): unknown
-randomizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null): unknown
-randomizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null): unknown
-randomizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null): unknown
-randomizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null): unknown
-randomizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null): unknown
-randomizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null): unknown
-randomizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null): unknown
-randomizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null): unknown
-randomizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null): unknown
-randomizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null): unknown
-randomizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null): unknown
-randomizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null): unknown
-randomizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null): unknown
-randomizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null): unknown
-randomizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null): unknown
-randomizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null, y1: number | null): unknown
-randomizeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null, y1: number | null, y2: number | null): unknown
-randomizeCommands(options: CommandHelperOptions): unknown
+randomizeCommands(commands: StoryboardCommand[]): StoryboardCommand[]
+randomizeCommands(commands: StoryboardCommand[], max: number | null): StoryboardCommand[]
+randomizeCommands(commands: StoryboardCommand[], max: number | null, min: number | null): StoryboardCommand[]
+randomizeCommands(commands: StoryboardCommand[], max: number | null, min: number | null, seed: number | null): StoryboardCommand[]
+randomizeCommands(options: CommandRandomizeCommandsOptions): StoryboardCommand[]
 ```
 
-**Options — `CommandHelperOptions`**
+**Options — `CommandRandomizeCommandsOptions`**
 
-A 2D command helper's typed input.
+A `Command.randomizeCommands` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `commands` | `StoryboardCommand[]` | yes | The input commands. |
-| `anchor` | `number | null` | no | The scaling anchor time. |
-| `at` | `number | null` | no | The split time. |
-| `beat` | `number | null` | no | The alignment beat duration. |
-| `count` | `number | null` | no | The duplication count. |
-| `delta` | `number | null` | no | The shift delta. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
 | `max` | `number | null` | no | The randomization maximum. |
 | `min` | `number | null` | no | The randomization minimum. |
-| `mode` | `string | null` | no | The flatten mode. |
-| `offset` | `number | null` | no | The duplication time offset. |
-| `samples` | `number | null` | no | The easing sample count. |
-| `seed` | `number | null` | no | The randomization seed. |
-| `start` | `number | null` | no | The range start time. |
-| `subdivision` | `number | null` | no | The alignment subdivision. |
-| `timeStep` | `number | null` | no | The quantize time step. |
-| `tolerance` | `number | null` | no | The merge tolerance. |
-| `valueOffset` | `number | null` | no | The value offset for mapCommands. |
-| `valueScale` | `number | null` | no | The value scale for mapCommands. |
-| `valueStep` | `number | null` | no | The alignment/quantize value step. |
-| `x1` | `number | null` | no | The cubic-bezier x1 control point. |
-| `x2` | `number | null` | no | The cubic-bezier x2 control point. |
-| `y1` | `number | null` | no | The cubic-bezier y1 control point. |
-| `y2` | `number | null` | no | The cubic-bezier y2 control point. |
+| `seed` | `number | null` | no | The deterministic randomization seed. |
 
 ### `removeCommands`
 
 Remove commands matching the kind or time range.
 
 ```ts
-removeCommands(commands: StoryboardCommand[]): unknown
-removeCommands(commands: StoryboardCommand[], anchor: number | null): unknown
-removeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null): unknown
-removeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null): unknown
-removeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null): unknown
-removeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null): unknown
-removeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null): unknown
-removeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null): unknown
-removeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null): unknown
-removeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null): unknown
-removeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null): unknown
-removeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null): unknown
-removeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null): unknown
-removeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null): unknown
-removeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null): unknown
-removeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null): unknown
-removeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null): unknown
-removeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null): unknown
-removeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null): unknown
-removeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null): unknown
-removeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null): unknown
-removeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null): unknown
-removeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null): unknown
-removeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null): unknown
-removeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null): unknown
-removeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null, y1: number | null): unknown
-removeCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null, y1: number | null, y2: number | null): unknown
-removeCommands(options: CommandHelperOptions): unknown
+removeCommands(commands: StoryboardCommand[]): StoryboardCommand[]
+removeCommands(commands: StoryboardCommand[], end: number | null): StoryboardCommand[]
+removeCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null): StoryboardCommand[]
+removeCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null, start: number | null): StoryboardCommand[]
+removeCommands(options: CommandRemoveCommandsOptions): StoryboardCommand[]
 ```
 
-**Options — `CommandHelperOptions`**
+**Options — `CommandRemoveCommandsOptions`**
 
-A 2D command helper's typed input.
+A `Command.removeCommands` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `commands` | `StoryboardCommand[]` | yes | The input commands. |
-| `anchor` | `number | null` | no | The scaling anchor time. |
-| `at` | `number | null` | no | The split time. |
-| `beat` | `number | null` | no | The alignment beat duration. |
-| `count` | `number | null` | no | The duplication count. |
-| `delta` | `number | null` | no | The shift delta. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
+| `end` | `number | null` | no | The range end. |
 | `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
-| `max` | `number | null` | no | The randomization maximum. |
-| `min` | `number | null` | no | The randomization minimum. |
-| `mode` | `string | null` | no | The flatten mode. |
-| `offset` | `number | null` | no | The duplication time offset. |
-| `samples` | `number | null` | no | The easing sample count. |
-| `seed` | `number | null` | no | The randomization seed. |
-| `start` | `number | null` | no | The range start time. |
-| `subdivision` | `number | null` | no | The alignment subdivision. |
-| `timeStep` | `number | null` | no | The quantize time step. |
-| `tolerance` | `number | null` | no | The merge tolerance. |
-| `valueOffset` | `number | null` | no | The value offset for mapCommands. |
-| `valueScale` | `number | null` | no | The value scale for mapCommands. |
-| `valueStep` | `number | null` | no | The alignment/quantize value step. |
-| `x1` | `number | null` | no | The cubic-bezier x1 control point. |
-| `x2` | `number | null` | no | The cubic-bezier x2 control point. |
-| `y1` | `number | null` | no | The cubic-bezier y1 control point. |
-| `y2` | `number | null` | no | The cubic-bezier y2 control point. |
+| `start` | `number | null` | no | The range start. |
 
 ### `reverseCommands`
 
 Reverse command order and values in time about a span.
 
 ```ts
-reverseCommands(commands: StoryboardCommand[]): unknown
-reverseCommands(commands: StoryboardCommand[], anchor: number | null): unknown
-reverseCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null): unknown
-reverseCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null): unknown
-reverseCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null): unknown
-reverseCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null): unknown
-reverseCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null): unknown
-reverseCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null): unknown
-reverseCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null): unknown
-reverseCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null): unknown
-reverseCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null): unknown
-reverseCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null): unknown
-reverseCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null): unknown
-reverseCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null): unknown
-reverseCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null): unknown
-reverseCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null): unknown
-reverseCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null): unknown
-reverseCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null): unknown
-reverseCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null): unknown
-reverseCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null): unknown
-reverseCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null): unknown
-reverseCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null): unknown
-reverseCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null): unknown
-reverseCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null): unknown
-reverseCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null): unknown
-reverseCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null, y1: number | null): unknown
-reverseCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null, y1: number | null, y2: number | null): unknown
-reverseCommands(options: CommandHelperOptions): unknown
+reverseCommands(commands: StoryboardCommand[], end: number, start: number): StoryboardCommand[]
+reverseCommands(options: CommandReverseCommandsOptions): StoryboardCommand[]
 ```
 
-**Options — `CommandHelperOptions`**
+**Options — `CommandReverseCommandsOptions`**
 
-A 2D command helper's typed input.
+A `Command.reverseCommands` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `commands` | `StoryboardCommand[]` | yes | The input commands. |
-| `anchor` | `number | null` | no | The scaling anchor time. |
-| `at` | `number | null` | no | The split time. |
-| `beat` | `number | null` | no | The alignment beat duration. |
-| `count` | `number | null` | no | The duplication count. |
-| `delta` | `number | null` | no | The shift delta. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
-| `max` | `number | null` | no | The randomization maximum. |
-| `min` | `number | null` | no | The randomization minimum. |
-| `mode` | `string | null` | no | The flatten mode. |
-| `offset` | `number | null` | no | The duplication time offset. |
-| `samples` | `number | null` | no | The easing sample count. |
-| `seed` | `number | null` | no | The randomization seed. |
-| `start` | `number | null` | no | The range start time. |
-| `subdivision` | `number | null` | no | The alignment subdivision. |
-| `timeStep` | `number | null` | no | The quantize time step. |
-| `tolerance` | `number | null` | no | The merge tolerance. |
-| `valueOffset` | `number | null` | no | The value offset for mapCommands. |
-| `valueScale` | `number | null` | no | The value scale for mapCommands. |
-| `valueStep` | `number | null` | no | The alignment/quantize value step. |
-| `x1` | `number | null` | no | The cubic-bezier x1 control point. |
-| `x2` | `number | null` | no | The cubic-bezier x2 control point. |
-| `y1` | `number | null` | no | The cubic-bezier y1 control point. |
-| `y2` | `number | null` | no | The cubic-bezier y2 control point. |
+| `end` | `number` | yes | The range end. |
+| `start` | `number` | yes | The range start. |
 
 ### `scaleCommands`
 
 Scale command times about an anchor by a factor.
 
 ```ts
-scaleCommands(commands: StoryboardCommand[]): unknown
-scaleCommands(commands: StoryboardCommand[], anchor: number | null): unknown
-scaleCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null): unknown
-scaleCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null): unknown
-scaleCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null): unknown
-scaleCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null): unknown
-scaleCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null): unknown
-scaleCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null): unknown
-scaleCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null): unknown
-scaleCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null): unknown
-scaleCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null): unknown
-scaleCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null): unknown
-scaleCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null): unknown
-scaleCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null): unknown
-scaleCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null): unknown
-scaleCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null): unknown
-scaleCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null): unknown
-scaleCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null): unknown
-scaleCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null): unknown
-scaleCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null): unknown
-scaleCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null): unknown
-scaleCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null): unknown
-scaleCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null): unknown
-scaleCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null): unknown
-scaleCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null): unknown
-scaleCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null, y1: number | null): unknown
-scaleCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null, y1: number | null, y2: number | null): unknown
-scaleCommands(options: CommandHelperOptions): unknown
+scaleCommands(commands: StoryboardCommand[], factor: number): StoryboardCommand[]
+scaleCommands(commands: StoryboardCommand[], factor: number, anchor: number | null): StoryboardCommand[]
+scaleCommands(options: CommandScaleCommandsOptions): StoryboardCommand[]
 ```
 
-**Options — `CommandHelperOptions`**
+**Options — `CommandScaleCommandsOptions`**
 
-A 2D command helper's typed input.
+A `Command.scaleCommands` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `commands` | `StoryboardCommand[]` | yes | The input commands. |
+| `factor` | `number` | yes | The scaling factor. |
 | `anchor` | `number | null` | no | The scaling anchor time. |
-| `at` | `number | null` | no | The split time. |
-| `beat` | `number | null` | no | The alignment beat duration. |
-| `count` | `number | null` | no | The duplication count. |
-| `delta` | `number | null` | no | The shift delta. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
-| `max` | `number | null` | no | The randomization maximum. |
-| `min` | `number | null` | no | The randomization minimum. |
-| `mode` | `string | null` | no | The flatten mode. |
-| `offset` | `number | null` | no | The duplication time offset. |
-| `samples` | `number | null` | no | The easing sample count. |
-| `seed` | `number | null` | no | The randomization seed. |
-| `start` | `number | null` | no | The range start time. |
-| `subdivision` | `number | null` | no | The alignment subdivision. |
-| `timeStep` | `number | null` | no | The quantize time step. |
-| `tolerance` | `number | null` | no | The merge tolerance. |
-| `valueOffset` | `number | null` | no | The value offset for mapCommands. |
-| `valueScale` | `number | null` | no | The value scale for mapCommands. |
-| `valueStep` | `number | null` | no | The alignment/quantize value step. |
-| `x1` | `number | null` | no | The cubic-bezier x1 control point. |
-| `x2` | `number | null` | no | The cubic-bezier x2 control point. |
-| `y1` | `number | null` | no | The cubic-bezier y1 control point. |
-| `y2` | `number | null` | no | The cubic-bezier y2 control point. |
 
 ### `selectCommands`
 
 Select commands matching a kind and/or time range without mutating the input.
 
 ```ts
-selectCommands(commands: StoryboardCommand[]): unknown
-selectCommands(commands: StoryboardCommand[], anchor: number | null): unknown
-selectCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null): unknown
-selectCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null): unknown
-selectCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null): unknown
-selectCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null): unknown
-selectCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null): unknown
-selectCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null): unknown
-selectCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null): unknown
-selectCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null): unknown
-selectCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null): unknown
-selectCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null): unknown
-selectCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null): unknown
-selectCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null): unknown
-selectCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null): unknown
-selectCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null): unknown
-selectCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null): unknown
-selectCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null): unknown
-selectCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null): unknown
-selectCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null): unknown
-selectCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null): unknown
-selectCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null): unknown
-selectCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null): unknown
-selectCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null): unknown
-selectCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null): unknown
-selectCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null, y1: number | null): unknown
-selectCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null, y1: number | null, y2: number | null): unknown
-selectCommands(options: CommandHelperOptions): unknown
+selectCommands(commands: StoryboardCommand[]): StoryboardCommand[]
+selectCommands(commands: StoryboardCommand[], end: number | null): StoryboardCommand[]
+selectCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null): StoryboardCommand[]
+selectCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null, start: number | null): StoryboardCommand[]
+selectCommands(options: CommandSelectCommandsOptions): StoryboardCommand[]
 ```
 
-**Options — `CommandHelperOptions`**
+**Options — `CommandSelectCommandsOptions`**
 
-A 2D command helper's typed input.
+A `Command.selectCommands` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `commands` | `StoryboardCommand[]` | yes | The input commands. |
-| `anchor` | `number | null` | no | The scaling anchor time. |
-| `at` | `number | null` | no | The split time. |
-| `beat` | `number | null` | no | The alignment beat duration. |
-| `count` | `number | null` | no | The duplication count. |
-| `delta` | `number | null` | no | The shift delta. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
+| `end` | `number | null` | no | The range end. |
 | `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
-| `max` | `number | null` | no | The randomization maximum. |
-| `min` | `number | null` | no | The randomization minimum. |
-| `mode` | `string | null` | no | The flatten mode. |
-| `offset` | `number | null` | no | The duplication time offset. |
-| `samples` | `number | null` | no | The easing sample count. |
-| `seed` | `number | null` | no | The randomization seed. |
-| `start` | `number | null` | no | The range start time. |
-| `subdivision` | `number | null` | no | The alignment subdivision. |
-| `timeStep` | `number | null` | no | The quantize time step. |
-| `tolerance` | `number | null` | no | The merge tolerance. |
-| `valueOffset` | `number | null` | no | The value offset for mapCommands. |
-| `valueScale` | `number | null` | no | The value scale for mapCommands. |
-| `valueStep` | `number | null` | no | The alignment/quantize value step. |
-| `x1` | `number | null` | no | The cubic-bezier x1 control point. |
-| `x2` | `number | null` | no | The cubic-bezier x2 control point. |
-| `y1` | `number | null` | no | The cubic-bezier y1 control point. |
-| `y2` | `number | null` | no | The cubic-bezier y2 control point. |
+| `start` | `number | null` | no | The range start. |
 
 ### `setEasing`
 
 Set the easing function on every command in the set.
 
 ```ts
-setEasing(commands: StoryboardCommand[]): unknown
-setEasing(commands: StoryboardCommand[], anchor: number | null): unknown
-setEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null): unknown
-setEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null): unknown
-setEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null): unknown
-setEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null): unknown
-setEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null): unknown
-setEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null): unknown
-setEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null): unknown
-setEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null): unknown
-setEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null): unknown
-setEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null): unknown
-setEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null): unknown
-setEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null): unknown
-setEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null): unknown
-setEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null): unknown
-setEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null): unknown
-setEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null): unknown
-setEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null): unknown
-setEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null): unknown
-setEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null): unknown
-setEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null): unknown
-setEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null): unknown
-setEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null): unknown
-setEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null): unknown
-setEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null, y1: number | null): unknown
-setEasing(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null, y1: number | null, y2: number | null): unknown
-setEasing(options: CommandHelperOptions): unknown
+setEasing(commands: StoryboardCommand[], easing: Easing): StoryboardCommand[]
+setEasing(options: CommandSetEasingOptions): StoryboardCommand[]
 ```
 
-**Options — `CommandHelperOptions`**
+**Options — `CommandSetEasingOptions`**
 
-A 2D command helper's typed input.
+A `Command.setEasing` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `commands` | `StoryboardCommand[]` | yes | The input commands. |
-| `anchor` | `number | null` | no | The scaling anchor time. |
-| `at` | `number | null` | no | The split time. |
-| `beat` | `number | null` | no | The alignment beat duration. |
-| `count` | `number | null` | no | The duplication count. |
-| `delta` | `number | null` | no | The shift delta. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
-| `max` | `number | null` | no | The randomization maximum. |
-| `min` | `number | null` | no | The randomization minimum. |
-| `mode` | `string | null` | no | The flatten mode. |
-| `offset` | `number | null` | no | The duplication time offset. |
-| `samples` | `number | null` | no | The easing sample count. |
-| `seed` | `number | null` | no | The randomization seed. |
-| `start` | `number | null` | no | The range start time. |
-| `subdivision` | `number | null` | no | The alignment subdivision. |
-| `timeStep` | `number | null` | no | The quantize time step. |
-| `tolerance` | `number | null` | no | The merge tolerance. |
-| `valueOffset` | `number | null` | no | The value offset for mapCommands. |
-| `valueScale` | `number | null` | no | The value scale for mapCommands. |
-| `valueStep` | `number | null` | no | The alignment/quantize value step. |
-| `x1` | `number | null` | no | The cubic-bezier x1 control point. |
-| `x2` | `number | null` | no | The cubic-bezier x2 control point. |
-| `y1` | `number | null` | no | The cubic-bezier y1 control point. |
-| `y2` | `number | null` | no | The cubic-bezier y2 control point. |
+| `easing` | `Easing` | yes | The easing function. |
 
 ### `shiftCommands`
 
 Shift every command's start and end time by a delta in milliseconds.
 
 ```ts
-shiftCommands(commands: StoryboardCommand[]): unknown
-shiftCommands(commands: StoryboardCommand[], anchor: number | null): unknown
-shiftCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null): unknown
-shiftCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null): unknown
-shiftCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null): unknown
-shiftCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null): unknown
-shiftCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null): unknown
-shiftCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null): unknown
-shiftCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null): unknown
-shiftCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null): unknown
-shiftCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null): unknown
-shiftCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null): unknown
-shiftCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null): unknown
-shiftCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null): unknown
-shiftCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null): unknown
-shiftCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null): unknown
-shiftCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null): unknown
-shiftCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null): unknown
-shiftCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null): unknown
-shiftCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null): unknown
-shiftCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null): unknown
-shiftCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null): unknown
-shiftCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null): unknown
-shiftCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null): unknown
-shiftCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null): unknown
-shiftCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null, y1: number | null): unknown
-shiftCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null, y1: number | null, y2: number | null): unknown
-shiftCommands(options: CommandHelperOptions): unknown
+shiftCommands(commands: StoryboardCommand[], delta: number): StoryboardCommand[]
+shiftCommands(options: CommandShiftCommandsOptions): StoryboardCommand[]
 ```
 
-**Options — `CommandHelperOptions`**
+**Options — `CommandShiftCommandsOptions`**
 
-A 2D command helper's typed input.
+A `Command.shiftCommands` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `commands` | `StoryboardCommand[]` | yes | The input commands. |
-| `anchor` | `number | null` | no | The scaling anchor time. |
-| `at` | `number | null` | no | The split time. |
-| `beat` | `number | null` | no | The alignment beat duration. |
-| `count` | `number | null` | no | The duplication count. |
-| `delta` | `number | null` | no | The shift delta. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
-| `max` | `number | null` | no | The randomization maximum. |
-| `min` | `number | null` | no | The randomization minimum. |
-| `mode` | `string | null` | no | The flatten mode. |
-| `offset` | `number | null` | no | The duplication time offset. |
-| `samples` | `number | null` | no | The easing sample count. |
-| `seed` | `number | null` | no | The randomization seed. |
-| `start` | `number | null` | no | The range start time. |
-| `subdivision` | `number | null` | no | The alignment subdivision. |
-| `timeStep` | `number | null` | no | The quantize time step. |
-| `tolerance` | `number | null` | no | The merge tolerance. |
-| `valueOffset` | `number | null` | no | The value offset for mapCommands. |
-| `valueScale` | `number | null` | no | The value scale for mapCommands. |
-| `valueStep` | `number | null` | no | The alignment/quantize value step. |
-| `x1` | `number | null` | no | The cubic-bezier x1 control point. |
-| `x2` | `number | null` | no | The cubic-bezier x2 control point. |
-| `y1` | `number | null` | no | The cubic-bezier y1 control point. |
-| `y2` | `number | null` | no | The cubic-bezier y2 control point. |
+| `delta` | `number` | yes | The shift delta. |
 
 ### `splitCommands`
 
 Split commands spanning a time into two linear pieces.
 
 ```ts
-splitCommands(commands: StoryboardCommand[]): unknown
-splitCommands(commands: StoryboardCommand[], anchor: number | null): unknown
-splitCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null): unknown
-splitCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null): unknown
-splitCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null): unknown
-splitCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null): unknown
-splitCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null): unknown
-splitCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null): unknown
-splitCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null): unknown
-splitCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null): unknown
-splitCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null): unknown
-splitCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null): unknown
-splitCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null): unknown
-splitCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null): unknown
-splitCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null): unknown
-splitCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null): unknown
-splitCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null): unknown
-splitCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null): unknown
-splitCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null): unknown
-splitCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null): unknown
-splitCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null): unknown
-splitCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null): unknown
-splitCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null): unknown
-splitCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null): unknown
-splitCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null): unknown
-splitCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null, y1: number | null): unknown
-splitCommands(commands: StoryboardCommand[], anchor: number | null, at: number | null, beat: number | null, count: number | null, delta: number | null, easing: Easing | null, end: number | null, factor: number | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, mode: string | null, offset: number | null, samples: number | null, seed: number | null, start: number | null, subdivision: number | null, timeStep: number | null, tolerance: number | null, valueOffset: number | null, valueScale: number | null, valueStep: number | null, x1: number | null, x2: number | null, y1: number | null, y2: number | null): unknown
-splitCommands(options: CommandHelperOptions): unknown
+splitCommands(at: number, commands: StoryboardCommand[]): StoryboardCommand[]
+splitCommands(options: CommandSplitCommandsOptions): StoryboardCommand[]
 ```
 
-**Options — `CommandHelperOptions`**
+**Options — `CommandSplitCommandsOptions`**
 
-A 2D command helper's typed input.
+A `Command.splitCommands` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
+| `at` | `number` | yes | The split time. |
 | `commands` | `StoryboardCommand[]` | yes | The input commands. |
-| `anchor` | `number | null` | no | The scaling anchor time. |
-| `at` | `number | null` | no | The split time. |
-| `beat` | `number | null` | no | The alignment beat duration. |
-| `count` | `number | null` | no | The duplication count. |
-| `delta` | `number | null` | no | The shift delta. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
-| `max` | `number | null` | no | The randomization maximum. |
-| `min` | `number | null` | no | The randomization minimum. |
-| `mode` | `string | null` | no | The flatten mode. |
-| `offset` | `number | null` | no | The duplication time offset. |
-| `samples` | `number | null` | no | The easing sample count. |
-| `seed` | `number | null` | no | The randomization seed. |
-| `start` | `number | null` | no | The range start time. |
-| `subdivision` | `number | null` | no | The alignment subdivision. |
-| `timeStep` | `number | null` | no | The quantize time step. |
-| `tolerance` | `number | null` | no | The merge tolerance. |
-| `valueOffset` | `number | null` | no | The value offset for mapCommands. |
-| `valueScale` | `number | null` | no | The value scale for mapCommands. |
-| `valueStep` | `number | null` | no | The alignment/quantize value step. |
-| `x1` | `number | null` | no | The cubic-bezier x1 control point. |
-| `x2` | `number | null` | no | The cubic-bezier x2 control point. |
-| `y1` | `number | null` | no | The cubic-bezier y1 control point. |
-| `y2` | `number | null` | no | The cubic-bezier y2 control point. |

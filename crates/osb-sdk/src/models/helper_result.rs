@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// HelperResult : The result of a motion-graphics helper (a keyframe channel, a command list, a list of vectors, or a scalar).
+/// HelperResult : The result of a generic motion-graphics helper call.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct HelperResult {
     /// The result value.
@@ -20,7 +20,7 @@ pub struct HelperResult {
 }
 
 impl HelperResult {
-    /// The result of a motion-graphics helper (a keyframe channel, a command list, a list of vectors, or a scalar).
+    /// The result of a generic motion-graphics helper call.
     pub fn new(value: Option<serde_json::Value>) -> HelperResult {
         HelperResult { value }
     }

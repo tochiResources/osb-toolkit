@@ -210,8 +210,8 @@ public sealed class Group
     /// <param name="Start">The start value (scalar, point or color).</param>
     /// <param name="End">The end value (scalar, point or color).</param>
     /// <param name="Parameter">The `parameter` value.</param>
-    /// <param name="CubicBezier">An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.</param>
-    public Group Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter, List<double> CubicBezier) =>
+    /// <param name="CubicBezier">The `cubicBezier` value.</param>
+    public Group Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter, Model.CubicBezierEasing CubicBezier) =>
         this.Command(new GroupCommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start, End = End, Parameter = Parameter, CubicBezier = CubicBezier });
 
     /// <summary>
@@ -224,9 +224,9 @@ public sealed class Group
     /// <param name="Start">The start value (scalar, point or color).</param>
     /// <param name="End">The end value (scalar, point or color).</param>
     /// <param name="Parameter">The `parameter` value.</param>
-    /// <param name="CubicBezier">An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.</param>
+    /// <param name="CubicBezier">The `cubicBezier` value.</param>
     /// <param name="EndValue">The `endValue` value.</param>
-    public Group Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter, List<double> CubicBezier, Model.CommandValue EndValue) =>
+    public Group Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter, Model.CubicBezierEasing CubicBezier, Model.CommandValue EndValue) =>
         this.Command(new GroupCommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start, End = End, Parameter = Parameter, CubicBezier = CubicBezier, EndValue = EndValue });
 
     /// <summary>
@@ -239,10 +239,10 @@ public sealed class Group
     /// <param name="Start">The start value (scalar, point or color).</param>
     /// <param name="End">The end value (scalar, point or color).</param>
     /// <param name="Parameter">The `parameter` value.</param>
-    /// <param name="CubicBezier">An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.</param>
+    /// <param name="CubicBezier">The `cubicBezier` value.</param>
     /// <param name="EndValue">The `endValue` value.</param>
     /// <param name="StartValue">The `startValue` value.</param>
-    public Group Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter, List<double> CubicBezier, Model.CommandValue EndValue, Model.CommandValue StartValue) =>
+    public Group Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter, Model.CubicBezierEasing CubicBezier, Model.CommandValue EndValue, Model.CommandValue StartValue) =>
         this.Command(new GroupCommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start, End = End, Parameter = Parameter, CubicBezier = CubicBezier, EndValue = EndValue, StartValue = StartValue });
 
     /// <summary>
@@ -686,6 +686,18 @@ public sealed class Group
         MoveX(Easing.None, time, time, value, value);
 
     /// <summary>
+    /// Adds a `moveX` command with scalar start/end values.
+    /// </summary>
+    public Group MoveX(Model.CubicBezierEasing easing, double startTime, double endTime, double start, double end) =>
+        Command(new GroupCommandOptions { Kind = "moveX", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = start, End = end, CubicBezier = easing });
+
+    /// <summary>
+    /// Adds a `moveX` command with scalar start/end values.
+    /// </summary>
+    public Group MoveX(double[] easing, double startTime, double endTime, double start, double end) =>
+        MoveX(CubicBezierEasingFromPoints(easing), startTime, endTime, start, end);
+
+    /// <summary>
     /// Adds a `moveY` command with scalar start/end values.
     /// </summary>
     public Group MoveY(Easing easing, double startTime, double endTime, double start, double end)
@@ -705,6 +717,18 @@ public sealed class Group
     /// </summary>
     public Group MoveY(double time, double value) =>
         MoveY(Easing.None, time, time, value, value);
+
+    /// <summary>
+    /// Adds a `moveY` command with scalar start/end values.
+    /// </summary>
+    public Group MoveY(Model.CubicBezierEasing easing, double startTime, double endTime, double start, double end) =>
+        Command(new GroupCommandOptions { Kind = "moveY", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = start, End = end, CubicBezier = easing });
+
+    /// <summary>
+    /// Adds a `moveY` command with scalar start/end values.
+    /// </summary>
+    public Group MoveY(double[] easing, double startTime, double endTime, double start, double end) =>
+        MoveY(CubicBezierEasingFromPoints(easing), startTime, endTime, start, end);
 
     /// <summary>
     /// Adds a `scale` command with scalar start/end values.
@@ -728,6 +752,18 @@ public sealed class Group
         Scale(Easing.None, time, time, value, value);
 
     /// <summary>
+    /// Adds a `scale` command with scalar start/end values.
+    /// </summary>
+    public Group Scale(Model.CubicBezierEasing easing, double startTime, double endTime, double start, double end) =>
+        Command(new GroupCommandOptions { Kind = "scale", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = start, End = end, CubicBezier = easing });
+
+    /// <summary>
+    /// Adds a `scale` command with scalar start/end values.
+    /// </summary>
+    public Group Scale(double[] easing, double startTime, double endTime, double start, double end) =>
+        Scale(CubicBezierEasingFromPoints(easing), startTime, endTime, start, end);
+
+    /// <summary>
     /// Adds a `rotate` command with scalar start/end values.
     /// </summary>
     public Group Rotate(Easing easing, double startTime, double endTime, double start, double end)
@@ -747,6 +783,18 @@ public sealed class Group
     /// </summary>
     public Group Rotate(double time, double value) =>
         Rotate(Easing.None, time, time, value, value);
+
+    /// <summary>
+    /// Adds a `rotate` command with scalar start/end values.
+    /// </summary>
+    public Group Rotate(Model.CubicBezierEasing easing, double startTime, double endTime, double start, double end) =>
+        Command(new GroupCommandOptions { Kind = "rotate", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = start, End = end, CubicBezier = easing });
+
+    /// <summary>
+    /// Adds a `rotate` command with scalar start/end values.
+    /// </summary>
+    public Group Rotate(double[] easing, double startTime, double endTime, double start, double end) =>
+        Rotate(CubicBezierEasingFromPoints(easing), startTime, endTime, start, end);
 
     /// <summary>
     /// Adds a `fade` command with scalar start/end values.
@@ -770,6 +818,18 @@ public sealed class Group
         Fade(Easing.None, time, time, value, value);
 
     /// <summary>
+    /// Adds a `fade` command with scalar start/end values.
+    /// </summary>
+    public Group Fade(Model.CubicBezierEasing easing, double startTime, double endTime, double start, double end) =>
+        Command(new GroupCommandOptions { Kind = "fade", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = start, End = end, CubicBezier = easing });
+
+    /// <summary>
+    /// Adds a `fade` command with scalar start/end values.
+    /// </summary>
+    public Group Fade(double[] easing, double startTime, double endTime, double start, double end) =>
+        Fade(CubicBezierEasingFromPoints(easing), startTime, endTime, start, end);
+
+    /// <summary>
     /// Adds a `move` command with vector start/end values.
     /// </summary>
     public Group Move(Easing easing, double startTime, double endTime, Vector2 start, Vector2 end)
@@ -789,6 +849,18 @@ public sealed class Group
     /// </summary>
     public Group Move(double time, Vector2 value) =>
         Move(Easing.None, time, time, value, value);
+
+    /// <summary>
+    /// Adds a `move` command with vector start/end values.
+    /// </summary>
+    public Group Move(Model.CubicBezierEasing easing, double startTime, double endTime, Vector2 start, Vector2 end) =>
+        Command(new GroupCommandOptions { Kind = "move", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = start, End = end, CubicBezier = easing });
+
+    /// <summary>
+    /// Adds a `move` command with vector start/end values.
+    /// </summary>
+    public Group Move(double[] easing, double startTime, double endTime, Vector2 start, Vector2 end) =>
+        Move(CubicBezierEasingFromPoints(easing), startTime, endTime, start, end);
 
     /// <summary>
     /// Adds a `scaleVec` command with vector start/end values.
@@ -812,6 +884,18 @@ public sealed class Group
         ScaleVec(Easing.None, time, time, value, value);
 
     /// <summary>
+    /// Adds a `scaleVec` command with vector start/end values.
+    /// </summary>
+    public Group ScaleVec(Model.CubicBezierEasing easing, double startTime, double endTime, Vector2 start, Vector2 end) =>
+        Command(new GroupCommandOptions { Kind = "scaleVec", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = start, End = end, CubicBezier = easing });
+
+    /// <summary>
+    /// Adds a `scaleVec` command with vector start/end values.
+    /// </summary>
+    public Group ScaleVec(double[] easing, double startTime, double endTime, Vector2 start, Vector2 end) =>
+        ScaleVec(CubicBezierEasingFromPoints(easing), startTime, endTime, start, end);
+
+    /// <summary>
     /// Adds a `anchor` command with vector start/end values.
     /// </summary>
     public Group Anchor(Easing easing, double startTime, double endTime, Vector2 start, Vector2 end)
@@ -831,6 +915,18 @@ public sealed class Group
     /// </summary>
     public Group Anchor(double time, Vector2 value) =>
         Anchor(Easing.None, time, time, value, value);
+
+    /// <summary>
+    /// Adds a `anchor` command with vector start/end values.
+    /// </summary>
+    public Group Anchor(Model.CubicBezierEasing easing, double startTime, double endTime, Vector2 start, Vector2 end) =>
+        Command(new GroupCommandOptions { Kind = "anchor", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = start, End = end, CubicBezier = easing });
+
+    /// <summary>
+    /// Adds a `anchor` command with vector start/end values.
+    /// </summary>
+    public Group Anchor(double[] easing, double startTime, double endTime, Vector2 start, Vector2 end) =>
+        Anchor(CubicBezierEasingFromPoints(easing), startTime, endTime, start, end);
 
     /// <summary>
     /// Adds a `color` command with color start/end values.
@@ -854,6 +950,18 @@ public sealed class Group
         Color(Easing.None, time, time, value, value);
 
     /// <summary>
+    /// Adds a `color` command with color start/end values.
+    /// </summary>
+    public Group Color(Model.CubicBezierEasing easing, double startTime, double endTime, Color4 start, Color4 end) =>
+        Command(new GroupCommandOptions { Kind = "color", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = start, End = end, CubicBezier = easing });
+
+    /// <summary>
+    /// Adds a `color` command with color start/end values.
+    /// </summary>
+    public Group Color(double[] easing, double startTime, double endTime, Color4 start, Color4 end) =>
+        Color(CubicBezierEasingFromPoints(easing), startTime, endTime, start, end);
+
+    /// <summary>
     /// Adds a `colorHsb` command with color start/end values.
     /// </summary>
     public Group ColorHsb(Easing easing, double startTime, double endTime, Color4 start, Color4 end)
@@ -873,6 +981,18 @@ public sealed class Group
     /// </summary>
     public Group ColorHsb(double time, Color4 value) =>
         ColorHsb(Easing.None, time, time, value, value);
+
+    /// <summary>
+    /// Adds a `colorHsb` command with color start/end values.
+    /// </summary>
+    public Group ColorHsb(Model.CubicBezierEasing easing, double startTime, double endTime, Color4 start, Color4 end) =>
+        Command(new GroupCommandOptions { Kind = "colorHsb", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = start, End = end, CubicBezier = easing });
+
+    /// <summary>
+    /// Adds a `colorHsb` command with color start/end values.
+    /// </summary>
+    public Group ColorHsb(double[] easing, double startTime, double endTime, Color4 start, Color4 end) =>
+        ColorHsb(CubicBezierEasingFromPoints(easing), startTime, endTime, start, end);
 
     /// <summary>
     /// Adds a `Additive` parameter command.
@@ -926,6 +1046,21 @@ public sealed class Group
     {
         Command("parameter", startTime, endTime, easing, 1, 1, parameter);
         return this;
+    }
+
+    /// <summary>
+    /// Adds a parameter command with a cubic-bezier easing.
+    /// </summary>
+    public Group Parameter(Model.CubicBezierEasing easing, double startTime, double endTime, ParameterType parameter) =>
+        Command(new GroupCommandOptions { Kind = "parameter", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = 1, End = 1, Parameter = parameter, CubicBezier = easing });
+
+    /// <summary>
+    /// Creates a cubic-bezier easing from [x1, y1, x2, y2].
+    /// </summary>
+    private static Model.CubicBezierEasing CubicBezierEasingFromPoints(double[] points)
+    {
+        if (points.Length != 4) throw new ArgumentException("Cubic-bezier easing needs four control points", nameof(points));
+        return new Model.CubicBezierEasing { X1 = points[0], Y1 = points[1], X2 = points[2], Y2 = points[3] };
     }
 
     /// <summary>

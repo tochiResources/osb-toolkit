@@ -13,6 +13,7 @@ import {
   pascal,
   readContract,
   refName,
+  requestModelGenerated,
   sectionOf,
   snake,
 } from './shared';
@@ -128,6 +129,7 @@ function goBinding(tag: string, name: string): string {
 }
 
 function goRequest(tag: string, source: string, contract: Contract): string[] {
+  if (!requestModelGenerated(contract, source)) return ['body := map[string]interface{}{}'];
   const properties = allRequestProperties(source, contract);
   const required = properties.filter(property => property.required);
   const optional = properties.filter(property => !property.required);
@@ -186,6 +188,12 @@ function goResult(tag: string, name: string, op: Operation): string {
       return '*osbtk.Vector2';
     case 'unknown':
       return 'any';
+    case 'numberArray':
+      return '[]float64';
+    case 'model':
+      return `*osbtk.${info.raw}`;
+    case 'modelArray':
+      return `[]osbtk.${info.raw}`;
     default:
       return info.array ? `[]osbtk.${info.raw}` : `*osbtk.${info.raw}`;
   }
@@ -400,7 +408,9 @@ function emitGo(contract: Contract): void {
         const result = goResult(tag, op.name, op);
         const info = osbClientResultInfo(tag, op);
         const call = op.body
-          ? `c.api.${name}(ctx).${op.body}(*body).Execute()`
+          ? requestModelGenerated(contract, op.body)
+            ? `c.api.${name}(ctx).${op.body}(*body).Execute()`
+            : `c.api.${name}(ctx).Body(body).Execute()`
           : `c.api.${name}(ctx).Execute()`;
         const statements = [...body];
         if (info.kind === 'sprite') {
@@ -429,6 +439,22 @@ function emitGo(contract: Contract): void {
           statements.push(`_, resp, err := ${call}\n\treturn resp, err`);
         } else if (info.kind === 'raw') {
           statements.push(`return ${call}`);
+        } else if (info.kind === 'model') {
+          const getter = `Get${pascal(info.property ?? 'value')}`;
+          if (info.nullable) {
+            statements.push(
+              `value, resp, err := ${call}\n\tif err != nil {\n\t\treturn nil, resp, err\n\t}\n\tresult, _ := value.${getter}Ok()\n\treturn result, resp, nil`
+            );
+          } else {
+            statements.push(
+              `value, resp, err := ${call}\n\tif err != nil {\n\t\treturn nil, resp, err\n\t}\n\tresult := value.${getter}()\n\treturn &result, resp, nil`
+            );
+          }
+        } else if (info.kind === 'modelArray' || info.kind === 'numberArray') {
+          const getter = `Get${pascal(info.property ?? 'value')}`;
+          statements.push(
+            `value, resp, err := ${call}\n\tif err != nil {\n\t\treturn nil, resp, err\n\t}\n\treturn value.${getter}(), resp, nil`
+          );
         } else {
           const access = info.kind === 'point' ? 'Point.Get()' : pascal(info.property!);
           statements.push(

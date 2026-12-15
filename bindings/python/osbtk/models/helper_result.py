@@ -25,7 +25,7 @@ from pydantic_core import to_jsonable_python
 
 class HelperResult(BaseModel):
     """
-    The result of a motion-graphics helper (a keyframe channel, a command list, a list of vectors, or a scalar).
+    The result of a generic motion-graphics helper call.
     """ # noqa: E501
     value: Optional[Any] = Field(description="The result value.")
     __properties: ClassVar[List[str]] = ["value"]

@@ -12,7 +12,8 @@ pub mod easing_ops;
 pub use crate::common::animations::keyframes;
 pub use crate::common::animations::timeline;
 pub use crate::common::animations::{
-    cubic_bezier, Axis, Channel, Easing, FlattenMode, Interpolate, Keyframe, KeyframedValue,
+    cubic_bezier, Axis, Channel, CubicBezierEasing, Easing, FlattenMode, Interpolate, Keyframe,
+    KeyframedValue,
 };
 pub use crate::common::animations::{flush_timeline, merge_timelines, Timeline, TimelineClip};
 

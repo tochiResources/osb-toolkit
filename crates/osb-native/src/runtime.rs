@@ -769,7 +769,7 @@ fn apply_sprite_command(sprite: &mut OsbSprite, value: &Value) -> Result<(), Str
     }
     if let Some(cubic) = value
         .get("cubicBezier")
-        .and_then(|value| serde_json::from_value::<[f64; 4]>(value.clone()).ok())
+        .and_then(|value| serde_json::from_value::<osb_api::CubicBezierEasing>(value.clone()).ok())
     {
         if let Some(kind) = runtime_command_kind(kind_name) {
             sprite.set_last_cubic_bezier(kind, Some(cubic));
@@ -2551,7 +2551,7 @@ mod transaction_tests {
             .unwrap();
         assert_eq!(
             fade["cubicBezier"],
-            serde_json::json!([0.42, 0.0, 0.58, 1.0])
+            serde_json::json!({ "x1": 0.42, "y1": 0.0, "x2": 0.58, "y2": 1.0 })
         );
         assert_eq!(fade["start"]["kind"], "scalar");
 

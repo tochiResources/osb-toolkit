@@ -1,0 +1,15 @@
+> osbClient SDK type: `KeyframeScatterOptions` ([`Keyframe`](../core/Keyframe.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+
+# KeyframeScatterRequest
+## Properties
+
+| Name | Type | Description | Notes |
+|------------ | ------------- | ------------- | -------------|
+| **count** | **Integer** | The point count. | [optional] [default to null] |
+| **max** | **List** | The maximum corner. | [optional] [default to null] |
+| **min** | **List** | The minimum corner. | [optional] [default to null] |
+| **seed** | **Long** | The deterministic randomization seed. | [optional] [default to null] |
+| **spread** | **Double** | The scatter spread. | [optional] [default to null] |
+
+
+

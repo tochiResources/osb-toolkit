@@ -3,7 +3,12 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { runGenerator, targets } from '../shared';
-import { emitPythonClient, protectPythonTransport, relaxCommandValues } from './post-process';
+import {
+  addCubicBezierConstructor,
+  emitPythonClient,
+  protectPythonTransport,
+  relaxCommandValues,
+} from './post-process';
 
 /** Generates the Python SDK (models + `*_api` modules + supporting files). */
 export function generatePython(): void {
@@ -36,6 +41,7 @@ export function generatePython(): void {
     }
     protectPythonTransport(join(targets.python, 'api'));
     relaxCommandValues(join(targets.python, 'models'));
+    addCubicBezierConstructor(join(targets.python, 'models'));
     emitPythonClient();
     console.log(`openapi: generated Python SDK into ${targets.python}`);
   } finally {

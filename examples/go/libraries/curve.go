@@ -64,10 +64,7 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	distance, _, err := client.Curve.DistanceTo(ctx, options.CurveDistanceOptions{
-		Curve: line,
-		Point: osbtk.Vector2{X: 50, Y: 20},
-	})
+	distance, _, err := client.Curve.DistanceTo(ctx, options.CurveDistanceOptions{Curve: line, Point: osbtk.Vector2{X: 50, Y: 20}})
 	if err != nil {
 		panic(err)
 	}
@@ -75,50 +72,27 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	arc, _, err := client.Curve.Arc(ctx, options.ArcOptions{
-		Center:     osbtk.Vector2{X: 0, Y: 0},
-		Radius:     20,
-		StartAngle: 0,
-		SweepAngle: 180,
-		Count:      shared.Ptr(int32(9)),
-	})
+	arc, _, err := client.Curve.Arc(ctx, options.ArcOptions{Center: osbtk.Vector2{X: 0, Y: 0}, Radius: 20, StartAngle: 0, SweepAngle: 180, Count: shared.Ptr(int32(9))})
 	if err != nil {
 		panic(err)
 	}
-	ellipse, _, err := client.Curve.Ellipse(ctx, options.EllipseOptions{
-		Center:  osbtk.Vector2{X: 0, Y: 0},
-		RadiusX: 20,
-		RadiusY: 10,
-		Count:   shared.Ptr(int32(12)),
-	})
+	ellipse, _, err := client.Curve.Ellipse(ctx, options.EllipseOptions{Center: osbtk.Vector2{X: 0, Y: 0}, RadiusX: 20, RadiusY: 10, Count: shared.Ptr(int32(12))})
 	if err != nil {
 		panic(err)
 	}
-	intersection, _, err := client.Curve.LineIntersect(ctx, options.LineIntersectOptions{
-		A1: osbtk.Vector2{X: 0, Y: 0},
-		A2: osbtk.Vector2{X: 10, Y: 10},
-		B1: osbtk.Vector2{X: 0, Y: 10},
-		B2: osbtk.Vector2{X: 10, Y: 0},
-	})
+	intersection, _, err := client.Curve.LineIntersect(ctx, options.LineIntersectOptions{A1: osbtk.Vector2{X: 0, Y: 0}, A2: osbtk.Vector2{X: 10, Y: 10}, B1: osbtk.Vector2{X: 0, Y: 10}, B2: osbtk.Vector2{X: 10, Y: 0}})
 	if err != nil {
 		panic(err)
 	}
-	fit, _, err := client.Curve.Fit(ctx, options.FitOptions{
-		Points:    sample.Points,
-		Tolerance: 0.5,
-	})
+	fit, _, err := client.Curve.Fit(ctx, options.FitOptions{Points: sample.Points, Tolerance: 0.5})
 	if err != nil {
 		panic(err)
 	}
-	stroke, _, err := client.Curve.Stroke(ctx, options.StrokeOptions{
-		Points: []osbtk.Vector2{
-			{X: 0, Y: 0},
-			{X: 10, Y: 0},
-			{X: 10, Y: 10},
-		},
-		Width:  2,
-		Closed: shared.Ptr(false),
-	})
+	stroke, _, err := client.Curve.Stroke(ctx, options.StrokeOptions{Points: []osbtk.Vector2{
+		{X: 0, Y: 0},
+		{X: 10, Y: 0},
+		{X: 10, Y: 10},
+	}, Width: 2, Closed: shared.Ptr(false)})
 	if err != nil {
 		panic(err)
 	}
@@ -130,11 +104,7 @@ func main() {
 			{X: x, Y: 10},
 		}
 	}
-	boolean, _, err := client.Curve.Boolean(ctx, options.BooleanOptions{
-		Subject:   square(0),
-		Clip:      square(5),
-		Operation: osbtk.BOOLEANOPERATION_INTERSECTION,
-	})
+	boolean, _, err := client.Curve.Boolean(ctx, options.BooleanOptions{Subject: square(0), Clip: square(5), Operation: osbtk.BOOLEANOPERATION_INTERSECTION})
 	if err != nil {
 		panic(err)
 	}

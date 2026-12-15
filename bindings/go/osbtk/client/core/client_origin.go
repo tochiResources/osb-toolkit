@@ -45,77 +45,30 @@ func (c *Origin) Call(ctx context.Context, options osbClient.HelperOptions) (any
 // GetOriginVector: Return an anchor origin's offset vector for an image size.
 //
 // ctx: The request context.
-// options: An origin helper's typed input.
+// options: An `Origin.getOriginVector` request.
 //
 // returns: The Origin.getOriginVector helper result
-func (c *Origin) GetOriginVector(ctx context.Context, options osbClient.OriginHelperOptions) (any, *http.Response, error) {
-	body := osbtk.NewOriginHelperRequest()
-	if options.Anchor != nil {
-		body.SetAnchor(*options.Anchor)
-	}
-	if options.Height != nil {
-		body.SetHeight(*options.Height)
-	}
-	if options.Origin != nil {
-		body.SetOrigin(*options.Origin)
-	}
-	if options.OriginOffset != nil {
-		body.SetOriginOffset(*options.OriginOffset)
-	}
-	if options.Position != nil {
-		body.SetPosition(*options.Position)
-	}
-	if options.Rotation != nil {
-		body.SetRotation(*options.Rotation)
-	}
-	if options.Size != nil {
-		body.SetSize(*options.Size)
-	}
-	if options.Width != nil {
-		body.SetWidth(*options.Width)
-	}
-	value, resp, err := c.api.GetOriginVector(ctx).OriginHelperRequest(*body).Execute()
+func (c *Origin) GetOriginVector(ctx context.Context, options osbClient.OriginGetOriginVectorOptions) (*osbtk.Vector2, *http.Response, error) {
+	body := osbtk.NewOriginGetOriginVectorRequest(options.Height, options.Origin, options.Width)
+	value, resp, err := c.api.GetOriginVector(ctx).OriginGetOriginVectorRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
-	return value.Value, resp, nil
+	result := value.GetValue()
+	return &result, resp, nil
 }
 
 // InScreenBounds: Check whether a rotated sprite's bounds intersect the screen.
 //
 // ctx: The request context.
-// options: An origin helper's typed input.
+// options: An `Origin.inScreenBounds` request.
 //
 // returns: The Origin.inScreenBounds helper result
-func (c *Origin) InScreenBounds(ctx context.Context, options osbClient.OriginHelperOptions) (any, *http.Response, error) {
-	body := osbtk.NewOriginHelperRequest()
-	if options.Anchor != nil {
-		body.SetAnchor(*options.Anchor)
-	}
-	if options.Height != nil {
-		body.SetHeight(*options.Height)
-	}
-	if options.Origin != nil {
-		body.SetOrigin(*options.Origin)
-	}
-	if options.OriginOffset != nil {
-		body.SetOriginOffset(*options.OriginOffset)
-	}
-	if options.Position != nil {
-		body.SetPosition(*options.Position)
-	}
-	if options.Rotation != nil {
-		body.SetRotation(*options.Rotation)
-	}
-	if options.Size != nil {
-		body.SetSize(*options.Size)
-	}
-	if options.Width != nil {
-		body.SetWidth(*options.Width)
-	}
-	value, resp, err := c.api.InScreenBounds(ctx).OriginHelperRequest(*body).Execute()
+func (c *Origin) InScreenBounds(ctx context.Context, options osbClient.OriginInScreenBoundsOptions) (bool, *http.Response, error) {
+	body := osbtk.NewOriginInScreenBoundsRequest(options.Origin, options.Position, options.Rotation, options.Size)
+	value, resp, err := c.api.InScreenBounds(ctx).OriginInScreenBoundsRequest(*body).Execute()
 	if err != nil {
-		return nil, resp, err
+		return false, resp, err
 	}
 	return value.Value, resp, nil
 }
@@ -123,77 +76,31 @@ func (c *Origin) InScreenBounds(ctx context.Context, options osbClient.OriginHel
 // ResolveAnchor: Resolve a 2D anchor point relative to an image size and origin.
 //
 // ctx: The request context.
-// options: An origin helper's typed input.
+// options: An `Origin.resolveAnchor` request.
 //
 // returns: The Origin.resolveAnchor helper result
-func (c *Origin) ResolveAnchor(ctx context.Context, options osbClient.OriginHelperOptions) (any, *http.Response, error) {
-	body := osbtk.NewOriginHelperRequest()
-	if options.Anchor != nil {
-		body.SetAnchor(*options.Anchor)
-	}
-	if options.Height != nil {
-		body.SetHeight(*options.Height)
-	}
-	if options.Origin != nil {
-		body.SetOrigin(*options.Origin)
-	}
-	if options.OriginOffset != nil {
-		body.SetOriginOffset(*options.OriginOffset)
-	}
-	if options.Position != nil {
-		body.SetPosition(*options.Position)
-	}
-	if options.Rotation != nil {
-		body.SetRotation(*options.Rotation)
-	}
-	if options.Size != nil {
-		body.SetSize(*options.Size)
-	}
-	if options.Width != nil {
-		body.SetWidth(*options.Width)
-	}
-	value, resp, err := c.api.ResolveAnchor(ctx).OriginHelperRequest(*body).Execute()
+func (c *Origin) ResolveAnchor(ctx context.Context, options osbClient.OriginResolveAnchorOptions) (*osbtk.Vector2, *http.Response, error) {
+	body := osbtk.NewOriginResolveAnchorRequest(options.Anchor, options.Height, options.Origin, options.Width)
+	value, resp, err := c.api.ResolveAnchor(ctx).OriginResolveAnchorRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
-	return value.Value, resp, nil
+	result := value.GetValue()
+	return &result, resp, nil
 }
 
 // ResolveAnchor3d: Resolve a 3D anchor point relative to an image size and origin.
 //
 // ctx: The request context.
-// options: An origin helper's typed input.
+// options: An `Origin.resolveAnchor3d` request.
 //
 // returns: The Origin.resolveAnchor3d helper result
-func (c *Origin) ResolveAnchor3d(ctx context.Context, options osbClient.OriginHelperOptions) (any, *http.Response, error) {
-	body := osbtk.NewOriginHelperRequest()
-	if options.Anchor != nil {
-		body.SetAnchor(*options.Anchor)
-	}
-	if options.Height != nil {
-		body.SetHeight(*options.Height)
-	}
-	if options.Origin != nil {
-		body.SetOrigin(*options.Origin)
-	}
-	if options.OriginOffset != nil {
-		body.SetOriginOffset(*options.OriginOffset)
-	}
-	if options.Position != nil {
-		body.SetPosition(*options.Position)
-	}
-	if options.Rotation != nil {
-		body.SetRotation(*options.Rotation)
-	}
-	if options.Size != nil {
-		body.SetSize(*options.Size)
-	}
-	if options.Width != nil {
-		body.SetWidth(*options.Width)
-	}
-	value, resp, err := c.api.ResolveAnchor3d(ctx).OriginHelperRequest(*body).Execute()
+func (c *Origin) ResolveAnchor3d(ctx context.Context, options osbClient.OriginResolveAnchor3dOptions) (*osbtk.Vector3, *http.Response, error) {
+	body := osbtk.NewOriginResolveAnchor3dRequest(options.Anchor, options.Height, options.Origin, options.Width)
+	value, resp, err := c.api.ResolveAnchor3d(ctx).OriginResolveAnchor3dRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
-	return value.Value, resp, nil
+	result := value.GetValue()
+	return &result, resp, nil
 }

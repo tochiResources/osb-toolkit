@@ -15,7 +15,7 @@ int main() {
 
         osbtk::osb_client::EasingValueOptions custom;
         custom.t = 0.5;
-        custom.cubic_bezier = {0.42, 0.0, 0.58, 1.0};
+        custom.cubic_bezier = osbtk::sdk::CubicBezierEasing(0.42, 0.0, 0.58, 1.0);
         examples::print_field("customEased", client.core.easing_value(custom));
 
         osbtk::osb_client::GetOriginVectorOptions origin_options;

@@ -26,6 +26,7 @@ import moe.tochi.osbtk.model.CurveSampleRequest;
 import moe.tochi.osbtk.model.CurveSpec;
 import moe.tochi.osbtk.model.DiagnosticReport;
 import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.CubicBezierEasing;
 import moe.tochi.osbtk.model.EasingValueRequest;
 import moe.tochi.osbtk.model.EllipseRequest;
 import moe.tochi.osbtk.model.EncodeVideoRequest;
@@ -1673,6 +1674,18 @@ public final class osb {
             return add("move", startTime, endTime, easing, start, end, null);
         }
 
+        /** {@code Move} with a cubic-bezier easing. */
+        public Sprite move(CubicBezierEasing easing, double startTime, double endTime, Vector2 start, Vector2 end)
+                throws ApiException {
+            return add("move", startTime, endTime, easing, start, end, null);
+        }
+
+        /** {@code Move} from [x1, y1, x2, y2] cubic-bezier control points. */
+        public Sprite move(double[] easing, double startTime, double endTime, Vector2 start, Vector2 end)
+                throws ApiException {
+            return move(cubicBezierPoints(easing), startTime, endTime, start, end);
+        }
+
         /** {@code Move} (instant). */
         public Sprite move(double time, Vector2 position) throws ApiException {
             return add("move", time, time, Easing.NONE, position, position, null);
@@ -1689,6 +1702,18 @@ public final class osb {
         public Sprite scale(Easing easing, double startTime, double endTime, double start, double end)
                 throws ApiException {
             return add("scale", startTime, endTime, easing, start, end, null);
+        }
+
+        /** {@code Scale} with a cubic-bezier easing. */
+        public Sprite scale(CubicBezierEasing easing, double startTime, double endTime, double start, double end)
+                throws ApiException {
+            return add("scale", startTime, endTime, easing, start, end, null);
+        }
+
+        /** {@code Scale} from [x1, y1, x2, y2] cubic-bezier control points. */
+        public Sprite scale(double[] easing, double startTime, double endTime, double start, double end)
+                throws ApiException {
+            return scale(cubicBezierPoints(easing), startTime, endTime, start, end);
         }
 
         /** {@code Scale} (instant). */
@@ -1709,6 +1734,18 @@ public final class osb {
             return add("rotate", startTime, endTime, easing, start, end, null);
         }
 
+        /** {@code Rotate} with a cubic-bezier easing. */
+        public Sprite rotate(CubicBezierEasing easing, double startTime, double endTime, double start, double end)
+                throws ApiException {
+            return add("rotate", startTime, endTime, easing, start, end, null);
+        }
+
+        /** {@code Rotate} from [x1, y1, x2, y2] cubic-bezier control points. */
+        public Sprite rotate(double[] easing, double startTime, double endTime, double start, double end)
+                throws ApiException {
+            return rotate(cubicBezierPoints(easing), startTime, endTime, start, end);
+        }
+
         /** {@code Rotate} (instant). */
         public Sprite rotate(double time, double rotation) throws ApiException {
             return add("rotate", time, time, Easing.NONE, rotation, rotation, null);
@@ -1725,6 +1762,18 @@ public final class osb {
         public Sprite fade(Easing easing, double startTime, double endTime, double start, double end)
                 throws ApiException {
             return add("fade", startTime, endTime, easing, start, end, null);
+        }
+
+        /** {@code Fade} with a cubic-bezier easing. */
+        public Sprite fade(CubicBezierEasing easing, double startTime, double endTime, double start, double end)
+                throws ApiException {
+            return add("fade", startTime, endTime, easing, start, end, null);
+        }
+
+        /** {@code Fade} from [x1, y1, x2, y2] cubic-bezier control points. */
+        public Sprite fade(double[] easing, double startTime, double endTime, double start, double end)
+                throws ApiException {
+            return fade(cubicBezierPoints(easing), startTime, endTime, start, end);
         }
 
         /** {@code Fade} (instant). */
@@ -1745,6 +1794,18 @@ public final class osb {
             return add("color", startTime, endTime, easing, start, end, null);
         }
 
+        /** {@code Color} with a cubic-bezier easing. */
+        public Sprite color(CubicBezierEasing easing, double startTime, double endTime, Color4 start, Color4 end)
+                throws ApiException {
+            return add("color", startTime, endTime, easing, start, end, null);
+        }
+
+        /** {@code Color} from [x1, y1, x2, y2] cubic-bezier control points. */
+        public Sprite color(double[] easing, double startTime, double endTime, Color4 start, Color4 end)
+                throws ApiException {
+            return color(cubicBezierPoints(easing), startTime, endTime, start, end);
+        }
+
         /** {@code Color} (instant). */
         public Sprite color(double time, Color4 color) throws ApiException {
             return add("color", time, time, Easing.NONE, color, color, null);
@@ -1761,6 +1822,18 @@ public final class osb {
         public Sprite moveX(Easing easing, double startTime, double endTime, double start, double end)
                 throws ApiException {
             return add("moveX", startTime, endTime, easing, start, end, null);
+        }
+
+        /** {@code MoveX} with a cubic-bezier easing. */
+        public Sprite moveX(CubicBezierEasing easing, double startTime, double endTime, double start, double end)
+                throws ApiException {
+            return add("moveX", startTime, endTime, easing, start, end, null);
+        }
+
+        /** {@code MoveX} from [x1, y1, x2, y2] cubic-bezier control points. */
+        public Sprite moveX(double[] easing, double startTime, double endTime, double start, double end)
+                throws ApiException {
+            return moveX(cubicBezierPoints(easing), startTime, endTime, start, end);
         }
 
         /** {@code MoveX} (instant). */
@@ -1781,6 +1854,18 @@ public final class osb {
             return add("moveY", startTime, endTime, easing, start, end, null);
         }
 
+        /** {@code MoveY} with a cubic-bezier easing. */
+        public Sprite moveY(CubicBezierEasing easing, double startTime, double endTime, double start, double end)
+                throws ApiException {
+            return add("moveY", startTime, endTime, easing, start, end, null);
+        }
+
+        /** {@code MoveY} from [x1, y1, x2, y2] cubic-bezier control points. */
+        public Sprite moveY(double[] easing, double startTime, double endTime, double start, double end)
+                throws ApiException {
+            return moveY(cubicBezierPoints(easing), startTime, endTime, start, end);
+        }
+
         /** {@code MoveY} (instant). */
         public Sprite moveY(double time, double y) throws ApiException {
             return add("moveY", time, time, Easing.NONE, y, y, null);
@@ -1799,6 +1884,18 @@ public final class osb {
             return add("scaleVec", startTime, endTime, easing, start, end, null);
         }
 
+        /** {@code ScaleVec} with a cubic-bezier easing. */
+        public Sprite scaleVec(CubicBezierEasing easing, double startTime, double endTime, Vector2 start, Vector2 end)
+                throws ApiException {
+            return add("scaleVec", startTime, endTime, easing, start, end, null);
+        }
+
+        /** {@code ScaleVec} from [x1, y1, x2, y2] cubic-bezier control points. */
+        public Sprite scaleVec(double[] easing, double startTime, double endTime, Vector2 start, Vector2 end)
+                throws ApiException {
+            return scaleVec(cubicBezierPoints(easing), startTime, endTime, start, end);
+        }
+
         /** {@code ScaleVec} (instant). */
         public Sprite scaleVec(double time, Vector2 scale) throws ApiException {
             return add("scaleVec", time, time, Easing.NONE, scale, scale, null);
@@ -1815,6 +1912,18 @@ public final class osb {
         public Sprite colorHsb(Easing easing, double startTime, double endTime, Color4 start, Color4 end)
                 throws ApiException {
             return add("colorHsb", startTime, endTime, easing, start, end, null);
+        }
+
+        /** {@code ColorHsb} with a cubic-bezier easing. */
+        public Sprite colorHsb(CubicBezierEasing easing, double startTime, double endTime, Color4 start, Color4 end)
+                throws ApiException {
+            return add("colorHsb", startTime, endTime, easing, start, end, null);
+        }
+
+        /** {@code ColorHsb} from [x1, y1, x2, y2] cubic-bezier control points. */
+        public Sprite colorHsb(double[] easing, double startTime, double endTime, Color4 start, Color4 end)
+                throws ApiException {
+            return colorHsb(cubicBezierPoints(easing), startTime, endTime, start, end);
         }
 
         /** {@code ColorHsb} (instant). */
@@ -1864,12 +1973,43 @@ public final class osb {
             return add("parameter", startTime, endTime, easing, start, end, parameter);
         }
 
+        /** {@code Parameter} with a cubic-bezier easing. */
+        public Sprite parameter(
+                ParameterType parameter,
+                CubicBezierEasing easing,
+                double startTime,
+                double endTime,
+                double start,
+                double end)
+                throws ApiException {
+            return add("parameter", startTime, endTime, easing, start, end, parameter);
+        }
+
+        /** {@code Parameter} from [x1, y1, x2, y2] cubic-bezier control points. */
+        public Sprite parameter(
+                ParameterType parameter,
+                double[] easing,
+                double startTime,
+                double endTime,
+                double start,
+                double end)
+                throws ApiException {
+            return parameter(parameter, cubicBezierPoints(easing), startTime, endTime, start, end);
+        }
+
         /**
          * {@code Anchor}: an animatable origin offset in texture pixels, added to
          * the sprite's enum origin.
          */
         public Sprite anchor(
                 double startTime, double endTime, Vector2 start, Vector2 end, Easing easing)
+                throws ApiException {
+            return add("anchor", startTime, endTime, easing, start, end, null);
+        }
+
+        /** {@code Anchor} with a cubic-bezier easing. */
+        public Sprite anchor(
+                CubicBezierEasing easing, double startTime, double endTime, Vector2 start, Vector2 end)
                 throws ApiException {
             return add("anchor", startTime, endTime, easing, start, end, null);
         }
@@ -1920,6 +2060,17 @@ public final class osb {
             return api.stateAt(new SpriteTimeRequest().layer(layer).sprite(sprite).time(time));
         }
 
+        private static CubicBezierEasing cubicBezierPoints(double[] points) {
+            if (points == null || points.length != 4) {
+                throw new IllegalArgumentException("Cubic-bezier easing needs four control points");
+            }
+            return new CubicBezierEasing()
+                    .x1(points[0])
+                    .y1(points[1])
+                    .x2(points[2])
+                    .y2(points[3]);
+        }
+
         private Sprite add(
                 String kind,
                 double startTime,
@@ -1937,6 +2088,30 @@ public final class osb {
                             .startTime(startTime)
                             .endTime(endTime)
                             .easing(easing)
+                            .start(start)
+                            .end(end)
+                            .parameter(parameter));
+            return this;
+        }
+
+        private Sprite add(
+                String kind,
+                double startTime,
+                double endTime,
+                CubicBezierEasing easing,
+                Object start,
+                Object end,
+                ParameterType parameter)
+                throws ApiException {
+            api.command(
+                    new CommandRequest()
+                            .kind(kind)
+                            .layer(layer)
+                            .sprite(sprite)
+                            .startTime(startTime)
+                            .endTime(endTime)
+                            .easing(Easing.NONE)
+                            .cubicBezier(easing)
                             .start(start)
                             .end(end)
                             .parameter(parameter));

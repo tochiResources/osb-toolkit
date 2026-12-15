@@ -14,14 +14,14 @@ use serde::{Deserialize, Serialize};
 /// CommandRequest : A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CommandRequest {
-    /// An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+    /// An optional CSS-style cubic-bezier custom easing.
     #[serde(
         rename = "cubicBezier",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub cubic_bezier: Option<Option<Vec<f64>>>,
+    pub cubic_bezier: Option<Option<Box<models::CubicBezierEasing>>>,
     /// The easing function.
     #[serde(rename = "easing")]
     pub easing: models::Easing,

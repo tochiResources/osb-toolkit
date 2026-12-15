@@ -14,8 +14,39 @@ use crate::curve::{
 };
 use crate::diagnostics::DiagnosticReport;
 use crate::helper::{
-    ColorRequest, CommandHelperRequest, EasingHelperRequest, HelperRequest, HelperResult,
-    KeyframeRequest, OriginHelperRequest, TimelineRequest,
+    ChannelResult, ColorAdjustHueRequest, ColorApplyChannelRequest, ColorApplyRequest,
+    ColorComplementRequest, ColorDarkenRequest, ColorDesaturateRequest, ColorFadeInRequest,
+    ColorFadeOutRequest, ColorFadeRequest, ColorFromSpaceRequest, ColorGradientChannelRequest,
+    ColorGradientRequest, ColorGrayscaleRequest, ColorInvertRequest, ColorLightenRequest,
+    ColorMixRequest, ColorOffsetChannelRequest, ColorOffsetRequest, ColorOpacifyRequest,
+    ColorRandomizeChannelRequest, ColorRandomizeRequest, ColorResult, ColorRotateHueRequest,
+    ColorSaturateRequest, ColorScaleChannelRequest, ColorScaleRequest, ColorSetComponentRequest,
+    ColorShadeRequest, ColorTintRequest, ColorToSpaceRequest, ColorTransparentizeRequest,
+    ColorWithAlphaRequest, CommandAlignCommandsRequest, CommandApplyBezierRequest,
+    CommandApplyEasingRequest, CommandDuplicateCommandsRequest, CommandFilterCommandsRequest,
+    CommandFlattenCommandsRequest, CommandListResult, CommandMapCommandsRequest,
+    CommandMergeCommandsRequest, CommandQuantizeCommandsRequest, CommandRandomizeCommandsRequest,
+    CommandRemoveCommandsRequest, CommandReverseCommandsRequest, CommandScaleCommandsRequest,
+    CommandSelectCommandsRequest, CommandSetEasingRequest, CommandShiftCommandsRequest,
+    CommandSplitCommandsRequest, EasingAmplifyBezierRequest, EasingAmplifyEasingRequest,
+    EasingBezierValueRequest, EasingBlendEasingRequest, EasingComposeEasingRequest,
+    EasingMirrorEasingRequest, EasingPingPongEasingRequest, EasingRemapEasingRequest,
+    EasingRepeatEasingRequest, EasingReverseEasingRequest, EasingSampleBezierRequest,
+    EasingSampleEasingRequest, EasingStaggerEasingRequest, EasingStretchEasingRequest,
+    HelperRequest, HelperResult, KeyframeAlignKeyframesRequest, KeyframeEaseKeyframesRequest,
+    KeyframeFlattenRequest, KeyframeLoopKeyframesRequest, KeyframeMergeKeyframesRequest,
+    KeyframeMirrorRequest, KeyframeOffsetKeyframesRequest, KeyframePulseRequest,
+    KeyframeRandomizeRequest, KeyframeRepeatKeyframesRequest, KeyframeResampleKeyframesRequest,
+    KeyframeReverseKeyframesRequest, KeyframeScaleKeyframesRequest, KeyframeScatterRequest,
+    KeyframeSimplifyKeyframesRequest, KeyframeSmoothKeyframesRequest, KeyframeStaggerRequest,
+    KeyframeTransformResult, NumberListResult, OptionalTimeRangeResult,
+    OriginGetOriginVectorRequest, OriginInScreenBoundsRequest, OriginResolveAnchor3dRequest,
+    OriginResolveAnchorRequest, TimelineAddRequest, TimelineAllClipsRequest,
+    TimelineChildCountRequest, TimelineClipCountRequest, TimelineClipListResult,
+    TimelineDurationRequest, TimelineFlushRequest, TimelineGroupRequest, TimelineMergeRequest,
+    TimelineNewRequest, TimelineRepeatRequest, TimelineResult, TimelineReverseRequest,
+    TimelineScaleRequest, TimelineShiftRequest, TimelineSliceRequest, TimelineStaggerRequest,
+    TimelineTimeRangeRequest, Vector2Result, Vector3ListResult, Vector3Result,
 };
 use crate::image::{ImageInfo, ImageProcessRequest, PathRequest};
 use crate::image_gen::{AtlasRequest, AtlasResult, RenderShapesRequest};
@@ -2952,8 +2983,8 @@ pub(crate) fn control_point_is_inherited() {}
     tag = "Keyframe",
     operation_id = "Keyframe.stagger",
     description = "Return the stagger offset for an element index and step.",
-    request_body = KeyframeRequest,
-    responses((status = 200, description = "The Keyframe.stagger helper result", body = HelperResult))
+    request_body = KeyframeStaggerRequest,
+    responses((status = 200, description = "The Keyframe.stagger helper result", body = ScalarResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn keyframe_stagger() {}
@@ -2964,8 +2995,8 @@ pub(crate) fn keyframe_stagger() {}
     tag = "Keyframe",
     operation_id = "Keyframe.pulse",
     description = "Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.",
-    request_body = KeyframeRequest,
-    responses((status = 200, description = "The Keyframe.pulse helper result", body = HelperResult))
+    request_body = KeyframePulseRequest,
+    responses((status = 200, description = "The Keyframe.pulse helper result", body = ChannelResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn keyframe_pulse() {}
@@ -2976,8 +3007,8 @@ pub(crate) fn keyframe_pulse() {}
     tag = "Keyframe",
     operation_id = "Keyframe.scatter",
     description = "Generate seeded scattered 3D points around a center with a spread.",
-    request_body = KeyframeRequest,
-    responses((status = 200, description = "The Keyframe.scatter helper result", body = HelperResult))
+    request_body = KeyframeScatterRequest,
+    responses((status = 200, description = "The Keyframe.scatter helper result", body = Vector3ListResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn keyframe_scatter() {}
@@ -2988,8 +3019,8 @@ pub(crate) fn keyframe_scatter() {}
     tag = "Keyframe",
     operation_id = "Keyframe.flatten",
     description = "Collapse a keyframe channel to a constant value using the chosen mode.",
-    request_body = KeyframeRequest,
-    responses((status = 200, description = "The Keyframe.flatten helper result", body = HelperResult))
+    request_body = KeyframeFlattenRequest,
+    responses((status = 200, description = "The Keyframe.flatten helper result", body = KeyframeTransformResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn keyframe_flatten() {}
@@ -3000,8 +3031,8 @@ pub(crate) fn keyframe_flatten() {}
     tag = "Keyframe",
     operation_id = "Keyframe.scaleKeyframes",
     description = "Multiply keyframe values by a scaling factor.",
-    request_body = KeyframeRequest,
-    responses((status = 200, description = "The Keyframe.scaleKeyframes helper result", body = HelperResult))
+    request_body = KeyframeScaleKeyframesRequest,
+    responses((status = 200, description = "The Keyframe.scaleKeyframes helper result", body = KeyframeTransformResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn keyframe_scale_keyframes() {}
@@ -3012,8 +3043,8 @@ pub(crate) fn keyframe_scale_keyframes() {}
     tag = "Keyframe",
     operation_id = "Keyframe.offsetKeyframes",
     description = "Offset keyframe values by a scalar delta or a delta channel.",
-    request_body = KeyframeRequest,
-    responses((status = 200, description = "The Keyframe.offsetKeyframes helper result", body = HelperResult))
+    request_body = KeyframeOffsetKeyframesRequest,
+    responses((status = 200, description = "The Keyframe.offsetKeyframes helper result", body = KeyframeTransformResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn keyframe_offset_keyframes() {}
@@ -3024,8 +3055,8 @@ pub(crate) fn keyframe_offset_keyframes() {}
     tag = "Keyframe",
     operation_id = "Keyframe.mirror",
     description = "Reflect keyframe values about a pivot value.",
-    request_body = KeyframeRequest,
-    responses((status = 200, description = "The Keyframe.mirror helper result", body = HelperResult))
+    request_body = KeyframeMirrorRequest,
+    responses((status = 200, description = "The Keyframe.mirror helper result", body = KeyframeTransformResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn keyframe_mirror() {}
@@ -3036,8 +3067,8 @@ pub(crate) fn keyframe_mirror() {}
     tag = "Keyframe",
     operation_id = "Keyframe.randomize",
     description = "Add seeded jitter to keyframe values within the requested range and step.",
-    request_body = KeyframeRequest,
-    responses((status = 200, description = "The Keyframe.randomize helper result", body = HelperResult))
+    request_body = KeyframeRandomizeRequest,
+    responses((status = 200, description = "The Keyframe.randomize helper result", body = KeyframeTransformResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn keyframe_randomize() {}
@@ -3048,8 +3079,8 @@ pub(crate) fn keyframe_randomize() {}
     tag = "Keyframe",
     operation_id = "Keyframe.reverseKeyframes",
     description = "Reverse keyframe timing within a time range while preserving values.",
-    request_body = KeyframeRequest,
-    responses((status = 200, description = "The Keyframe.reverseKeyframes helper result", body = HelperResult))
+    request_body = KeyframeReverseKeyframesRequest,
+    responses((status = 200, description = "The Keyframe.reverseKeyframes helper result", body = KeyframeTransformResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn keyframe_reverse_keyframes() {}
@@ -3060,8 +3091,8 @@ pub(crate) fn keyframe_reverse_keyframes() {}
     tag = "Keyframe",
     operation_id = "Keyframe.repeatKeyframes",
     description = "Repeat a keyframe channel several times across a time span.",
-    request_body = KeyframeRequest,
-    responses((status = 200, description = "The Keyframe.repeatKeyframes helper result", body = HelperResult))
+    request_body = KeyframeRepeatKeyframesRequest,
+    responses((status = 200, description = "The Keyframe.repeatKeyframes helper result", body = KeyframeTransformResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn keyframe_repeat_keyframes() {}
@@ -3072,8 +3103,8 @@ pub(crate) fn keyframe_repeat_keyframes() {}
     tag = "Keyframe",
     operation_id = "Keyframe.loopKeyframes",
     description = "Repeat a keyframe channel several times, optionally ping-ponging copies.",
-    request_body = KeyframeRequest,
-    responses((status = 200, description = "The Keyframe.loopKeyframes helper result", body = HelperResult))
+    request_body = KeyframeLoopKeyframesRequest,
+    responses((status = 200, description = "The Keyframe.loopKeyframes helper result", body = KeyframeTransformResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn keyframe_loop_keyframes() {}
@@ -3084,8 +3115,8 @@ pub(crate) fn keyframe_loop_keyframes() {}
     tag = "Keyframe",
     operation_id = "Keyframe.resampleKeyframes",
     description = "Resample a keyframe channel to a fixed time step or sample count.",
-    request_body = KeyframeRequest,
-    responses((status = 200, description = "The Keyframe.resampleKeyframes helper result", body = HelperResult))
+    request_body = KeyframeResampleKeyframesRequest,
+    responses((status = 200, description = "The Keyframe.resampleKeyframes helper result", body = KeyframeTransformResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn keyframe_resample_keyframes() {}
@@ -3096,8 +3127,8 @@ pub(crate) fn keyframe_resample_keyframes() {}
     tag = "Keyframe",
     operation_id = "Keyframe.smoothKeyframes",
     description = "Smooth keyframe values with a moving-average window.",
-    request_body = KeyframeRequest,
-    responses((status = 200, description = "The Keyframe.smoothKeyframes helper result", body = HelperResult))
+    request_body = KeyframeSmoothKeyframesRequest,
+    responses((status = 200, description = "The Keyframe.smoothKeyframes helper result", body = KeyframeTransformResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn keyframe_smooth_keyframes() {}
@@ -3108,8 +3139,8 @@ pub(crate) fn keyframe_smooth_keyframes() {}
     tag = "Keyframe",
     operation_id = "Keyframe.simplifyKeyframes",
     description = "Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.",
-    request_body = KeyframeRequest,
-    responses((status = 200, description = "The Keyframe.simplifyKeyframes helper result", body = HelperResult))
+    request_body = KeyframeSimplifyKeyframesRequest,
+    responses((status = 200, description = "The Keyframe.simplifyKeyframes helper result", body = KeyframeTransformResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn keyframe_simplify_keyframes() {}
@@ -3120,8 +3151,8 @@ pub(crate) fn keyframe_simplify_keyframes() {}
     tag = "Keyframe",
     operation_id = "Keyframe.alignKeyframes",
     description = "Snap keyframe times to a beat grid with optional offset and subdivision.",
-    request_body = KeyframeRequest,
-    responses((status = 200, description = "The Keyframe.alignKeyframes helper result", body = HelperResult))
+    request_body = KeyframeAlignKeyframesRequest,
+    responses((status = 200, description = "The Keyframe.alignKeyframes helper result", body = KeyframeTransformResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn keyframe_align_keyframes() {}
@@ -3132,8 +3163,8 @@ pub(crate) fn keyframe_align_keyframes() {}
     tag = "Keyframe",
     operation_id = "Keyframe.easeKeyframes",
     description = "Re-ease keyframe spans by inserting intermediate samples for the requested easing.",
-    request_body = KeyframeRequest,
-    responses((status = 200, description = "The Keyframe.easeKeyframes helper result", body = HelperResult))
+    request_body = KeyframeEaseKeyframesRequest,
+    responses((status = 200, description = "The Keyframe.easeKeyframes helper result", body = KeyframeTransformResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn keyframe_ease_keyframes() {}
@@ -3144,8 +3175,8 @@ pub(crate) fn keyframe_ease_keyframes() {}
     tag = "Keyframe",
     operation_id = "Keyframe.mergeKeyframes",
     description = "Blend a second keyframe channel into the first by the requested amount.",
-    request_body = KeyframeRequest,
-    responses((status = 200, description = "The Keyframe.mergeKeyframes helper result", body = HelperResult))
+    request_body = KeyframeMergeKeyframesRequest,
+    responses((status = 200, description = "The Keyframe.mergeKeyframes helper result", body = KeyframeTransformResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn keyframe_merge_keyframes() {}
@@ -3156,8 +3187,8 @@ pub(crate) fn keyframe_merge_keyframes() {}
     tag = "Timeline",
     operation_id = "Timeline.new",
     description = "Create an empty timeline model.",
-    request_body = TimelineRequest,
-    responses((status = 200, description = "The Timeline.new helper result", body = HelperResult))
+    request_body = TimelineNewRequest,
+    responses((status = 200, description = "The Timeline.new helper result", body = TimelineResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn timeline_new() {}
@@ -3168,8 +3199,8 @@ pub(crate) fn timeline_new() {}
     tag = "Timeline",
     operation_id = "Timeline.duration",
     description = "Return a timeline tree's latest clip end time.",
-    request_body = TimelineRequest,
-    responses((status = 200, description = "The Timeline.duration helper result", body = HelperResult))
+    request_body = TimelineDurationRequest,
+    responses((status = 200, description = "The Timeline.duration helper result", body = ScalarResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn timeline_duration() {}
@@ -3180,8 +3211,8 @@ pub(crate) fn timeline_duration() {}
     tag = "Timeline",
     operation_id = "Timeline.timeRange",
     description = "Return a timeline's occupied start and end time, or null when empty.",
-    request_body = TimelineRequest,
-    responses((status = 200, description = "The Timeline.timeRange helper result", body = HelperResult))
+    request_body = TimelineTimeRangeRequest,
+    responses((status = 200, description = "The Timeline.timeRange helper result", body = OptionalTimeRangeResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn timeline_time_range() {}
@@ -3192,8 +3223,8 @@ pub(crate) fn timeline_time_range() {}
     tag = "Timeline",
     operation_id = "Timeline.shift",
     description = "Shift a timeline and its children by a delta in milliseconds.",
-    request_body = TimelineRequest,
-    responses((status = 200, description = "The Timeline.shift helper result", body = HelperResult))
+    request_body = TimelineShiftRequest,
+    responses((status = 200, description = "The Timeline.shift helper result", body = TimelineResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn timeline_shift() {}
@@ -3204,8 +3235,8 @@ pub(crate) fn timeline_shift() {}
     tag = "Timeline",
     operation_id = "Timeline.scale",
     description = "Scale a timeline in time about an anchor by a factor.",
-    request_body = TimelineRequest,
-    responses((status = 200, description = "The Timeline.scale helper result", body = HelperResult))
+    request_body = TimelineScaleRequest,
+    responses((status = 200, description = "The Timeline.scale helper result", body = TimelineResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn timeline_scale() {}
@@ -3216,8 +3247,8 @@ pub(crate) fn timeline_scale() {}
     tag = "Timeline",
     operation_id = "Timeline.reverse",
     description = "Reverse a timeline in time about a start and end time.",
-    request_body = TimelineRequest,
-    responses((status = 200, description = "The Timeline.reverse helper result", body = HelperResult))
+    request_body = TimelineReverseRequest,
+    responses((status = 200, description = "The Timeline.reverse helper result", body = TimelineResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn timeline_reverse() {}
@@ -3228,8 +3259,8 @@ pub(crate) fn timeline_reverse() {}
     tag = "Timeline",
     operation_id = "Timeline.repeat",
     description = "Tile a timeline several times, optionally ping-ponging alternate copies.",
-    request_body = TimelineRequest,
-    responses((status = 200, description = "The Timeline.repeat helper result", body = HelperResult))
+    request_body = TimelineRepeatRequest,
+    responses((status = 200, description = "The Timeline.repeat helper result", body = TimelineResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn timeline_repeat() {}
@@ -3240,8 +3271,8 @@ pub(crate) fn timeline_repeat() {}
     tag = "Timeline",
     operation_id = "Timeline.stagger",
     description = "Offset each clip in a timeline by an index times a step.",
-    request_body = TimelineRequest,
-    responses((status = 200, description = "The Timeline.stagger helper result", body = HelperResult))
+    request_body = TimelineStaggerRequest,
+    responses((status = 200, description = "The Timeline.stagger helper result", body = TimelineResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn timeline_stagger() {}
@@ -3252,8 +3283,8 @@ pub(crate) fn timeline_stagger() {}
     tag = "Timeline",
     operation_id = "Timeline.slice",
     description = "Extract a sub-timeline over a time range and rebase it to zero.",
-    request_body = TimelineRequest,
-    responses((status = 200, description = "The Timeline.slice helper result", body = HelperResult))
+    request_body = TimelineSliceRequest,
+    responses((status = 200, description = "The Timeline.slice helper result", body = TimelineResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn timeline_slice() {}
@@ -3264,8 +3295,8 @@ pub(crate) fn timeline_slice() {}
     tag = "Timeline",
     operation_id = "Timeline.flush",
     description = "Flatten a timeline tree and resolve every clip to absolute time.",
-    request_body = TimelineRequest,
-    responses((status = 200, description = "The Timeline.flush helper result", body = HelperResult))
+    request_body = TimelineFlushRequest,
+    responses((status = 200, description = "The Timeline.flush helper result", body = TimelineResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn timeline_flush() {}
@@ -3276,8 +3307,8 @@ pub(crate) fn timeline_flush() {}
     tag = "Timeline",
     operation_id = "Timeline.merge",
     description = "Overlay another timeline's clips and children onto a timeline.",
-    request_body = TimelineRequest,
-    responses((status = 200, description = "The Timeline.merge helper result", body = HelperResult))
+    request_body = TimelineMergeRequest,
+    responses((status = 200, description = "The Timeline.merge helper result", body = TimelineResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn timeline_merge() {}
@@ -3288,8 +3319,8 @@ pub(crate) fn timeline_merge() {}
     tag = "Timeline",
     operation_id = "Timeline.add",
     description = "Add a keyframe channel clip to a timeline at a start time.",
-    request_body = TimelineRequest,
-    responses((status = 200, description = "The Timeline.add helper result", body = HelperResult))
+    request_body = TimelineAddRequest,
+    responses((status = 200, description = "The Timeline.add helper result", body = TimelineResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn timeline_add() {}
@@ -3300,8 +3331,8 @@ pub(crate) fn timeline_add() {}
     tag = "Timeline",
     operation_id = "Timeline.group",
     description = "Add a child timeline group and return the updated timeline.",
-    request_body = TimelineRequest,
-    responses((status = 200, description = "The Timeline.group helper result", body = HelperResult))
+    request_body = TimelineGroupRequest,
+    responses((status = 200, description = "The Timeline.group helper result", body = TimelineResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn timeline_group() {}
@@ -3312,8 +3343,8 @@ pub(crate) fn timeline_group() {}
     tag = "Timeline",
     operation_id = "Timeline.allClips",
     description = "Return every clip in a timeline tree in shared time coordinates.",
-    request_body = TimelineRequest,
-    responses((status = 200, description = "The Timeline.allClips helper result", body = HelperResult))
+    request_body = TimelineAllClipsRequest,
+    responses((status = 200, description = "The Timeline.allClips helper result", body = TimelineClipListResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn timeline_all_clips() {}
@@ -3324,8 +3355,8 @@ pub(crate) fn timeline_all_clips() {}
     tag = "Timeline",
     operation_id = "Timeline.childCount",
     description = "Return the number of direct child timelines.",
-    request_body = TimelineRequest,
-    responses((status = 200, description = "The Timeline.childCount helper result", body = HelperResult))
+    request_body = TimelineChildCountRequest,
+    responses((status = 200, description = "The Timeline.childCount helper result", body = ScalarResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn timeline_child_count() {}
@@ -3336,8 +3367,8 @@ pub(crate) fn timeline_child_count() {}
     tag = "Timeline",
     operation_id = "Timeline.clipCount",
     description = "Return the total number of clips across a timeline tree.",
-    request_body = TimelineRequest,
-    responses((status = 200, description = "The Timeline.clipCount helper result", body = HelperResult))
+    request_body = TimelineClipCountRequest,
+    responses((status = 200, description = "The Timeline.clipCount helper result", body = ScalarResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn timeline_clip_count() {}
@@ -3348,8 +3379,8 @@ pub(crate) fn timeline_clip_count() {}
     tag = "Color",
     operation_id = "Color.lighten",
     description = "Raise a color's HSL lightness by the given amount.",
-    request_body = ColorRequest,
-    responses((status = 200, description = "The Color.lighten helper result", body = HelperResult))
+    request_body = ColorLightenRequest,
+    responses((status = 200, description = "The Color.lighten helper result", body = ColorResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn color_lighten() {}
@@ -3360,8 +3391,8 @@ pub(crate) fn color_lighten() {}
     tag = "Color",
     operation_id = "Color.darken",
     description = "Reduce a color's HSL lightness by the given amount.",
-    request_body = ColorRequest,
-    responses((status = 200, description = "The Color.darken helper result", body = HelperResult))
+    request_body = ColorDarkenRequest,
+    responses((status = 200, description = "The Color.darken helper result", body = ColorResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn color_darken() {}
@@ -3372,8 +3403,8 @@ pub(crate) fn color_darken() {}
     tag = "Color",
     operation_id = "Color.saturate",
     description = "Raise a color's HSL saturation by the given amount.",
-    request_body = ColorRequest,
-    responses((status = 200, description = "The Color.saturate helper result", body = HelperResult))
+    request_body = ColorSaturateRequest,
+    responses((status = 200, description = "The Color.saturate helper result", body = ColorResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn color_saturate() {}
@@ -3384,8 +3415,8 @@ pub(crate) fn color_saturate() {}
     tag = "Color",
     operation_id = "Color.desaturate",
     description = "Reduce a color's HSL saturation by the given amount.",
-    request_body = ColorRequest,
-    responses((status = 200, description = "The Color.desaturate helper result", body = HelperResult))
+    request_body = ColorDesaturateRequest,
+    responses((status = 200, description = "The Color.desaturate helper result", body = ColorResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn color_desaturate() {}
@@ -3396,8 +3427,8 @@ pub(crate) fn color_desaturate() {}
     tag = "Color",
     operation_id = "Color.adjustHue",
     description = "Rotate a color's HSL hue by the given angle in degrees.",
-    request_body = ColorRequest,
-    responses((status = 200, description = "The Color.adjustHue helper result", body = HelperResult))
+    request_body = ColorAdjustHueRequest,
+    responses((status = 200, description = "The Color.adjustHue helper result", body = ColorResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn color_adjust_hue() {}
@@ -3408,8 +3439,8 @@ pub(crate) fn color_adjust_hue() {}
     tag = "Color",
     operation_id = "Color.rotateHue",
     description = "Rotate a color's HSL hue by the given angle in degrees.",
-    request_body = ColorRequest,
-    responses((status = 200, description = "The Color.rotateHue helper result", body = HelperResult))
+    request_body = ColorRotateHueRequest,
+    responses((status = 200, description = "The Color.rotateHue helper result", body = ColorResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn color_rotate_hue() {}
@@ -3420,8 +3451,8 @@ pub(crate) fn color_rotate_hue() {}
     tag = "Color",
     operation_id = "Color.complement",
     description = "Return the color with its HSL hue rotated by 180 degrees.",
-    request_body = ColorRequest,
-    responses((status = 200, description = "The Color.complement helper result", body = HelperResult))
+    request_body = ColorComplementRequest,
+    responses((status = 200, description = "The Color.complement helper result", body = ColorResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn color_complement() {}
@@ -3432,8 +3463,8 @@ pub(crate) fn color_complement() {}
     tag = "Color",
     operation_id = "Color.grayscale",
     description = "Drop HSL saturation to zero while preserving lightness and alpha.",
-    request_body = ColorRequest,
-    responses((status = 200, description = "The Color.grayscale helper result", body = HelperResult))
+    request_body = ColorGrayscaleRequest,
+    responses((status = 200, description = "The Color.grayscale helper result", body = ColorResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn color_grayscale() {}
@@ -3444,8 +3475,8 @@ pub(crate) fn color_grayscale() {}
     tag = "Color",
     operation_id = "Color.invert",
     description = "Invert RGB channels while keeping alpha unchanged.",
-    request_body = ColorRequest,
-    responses((status = 200, description = "The Color.invert helper result", body = HelperResult))
+    request_body = ColorInvertRequest,
+    responses((status = 200, description = "The Color.invert helper result", body = ColorResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn color_invert() {}
@@ -3456,8 +3487,8 @@ pub(crate) fn color_invert() {}
     tag = "Color",
     operation_id = "Color.mix",
     description = "Blend two colors using a weighted mix that accounts for alpha.",
-    request_body = ColorRequest,
-    responses((status = 200, description = "The Color.mix helper result", body = HelperResult))
+    request_body = ColorMixRequest,
+    responses((status = 200, description = "The Color.mix helper result", body = ColorResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn color_mix() {}
@@ -3468,8 +3499,8 @@ pub(crate) fn color_mix() {}
     tag = "Color",
     operation_id = "Color.tint",
     description = "Mix a color toward white by the given weight.",
-    request_body = ColorRequest,
-    responses((status = 200, description = "The Color.tint helper result", body = HelperResult))
+    request_body = ColorTintRequest,
+    responses((status = 200, description = "The Color.tint helper result", body = ColorResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn color_tint() {}
@@ -3480,8 +3511,8 @@ pub(crate) fn color_tint() {}
     tag = "Color",
     operation_id = "Color.shade",
     description = "Mix a color toward black by the given weight.",
-    request_body = ColorRequest,
-    responses((status = 200, description = "The Color.shade helper result", body = HelperResult))
+    request_body = ColorShadeRequest,
+    responses((status = 200, description = "The Color.shade helper result", body = ColorResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn color_shade() {}
@@ -3492,8 +3523,8 @@ pub(crate) fn color_shade() {}
     tag = "Color",
     operation_id = "Color.opacify",
     description = "Increase a color's alpha channel by the given amount.",
-    request_body = ColorRequest,
-    responses((status = 200, description = "The Color.opacify helper result", body = HelperResult))
+    request_body = ColorOpacifyRequest,
+    responses((status = 200, description = "The Color.opacify helper result", body = ColorResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn color_opacify() {}
@@ -3504,8 +3535,8 @@ pub(crate) fn color_opacify() {}
     tag = "Color",
     operation_id = "Color.fadeIn",
     description = "Raise a color's alpha channel by the given amount.",
-    request_body = ColorRequest,
-    responses((status = 200, description = "The Color.fadeIn helper result", body = HelperResult))
+    request_body = ColorFadeInRequest,
+    responses((status = 200, description = "The Color.fadeIn helper result", body = ColorResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn color_fade_in() {}
@@ -3516,8 +3547,8 @@ pub(crate) fn color_fade_in() {}
     tag = "Color",
     operation_id = "Color.transparentize",
     description = "Decrease a color's alpha channel by the given amount.",
-    request_body = ColorRequest,
-    responses((status = 200, description = "The Color.transparentize helper result", body = HelperResult))
+    request_body = ColorTransparentizeRequest,
+    responses((status = 200, description = "The Color.transparentize helper result", body = ColorResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn color_transparentize() {}
@@ -3528,8 +3559,8 @@ pub(crate) fn color_transparentize() {}
     tag = "Color",
     operation_id = "Color.fadeOut",
     description = "Lower a color's alpha channel by the given amount.",
-    request_body = ColorRequest,
-    responses((status = 200, description = "The Color.fadeOut helper result", body = HelperResult))
+    request_body = ColorFadeOutRequest,
+    responses((status = 200, description = "The Color.fadeOut helper result", body = ColorResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn color_fade_out() {}
@@ -3540,8 +3571,8 @@ pub(crate) fn color_fade_out() {}
     tag = "Color",
     operation_id = "Color.withAlpha",
     description = "Return a color with its alpha channel set to the given value.",
-    request_body = ColorRequest,
-    responses((status = 200, description = "The Color.withAlpha helper result", body = HelperResult))
+    request_body = ColorWithAlphaRequest,
+    responses((status = 200, description = "The Color.withAlpha helper result", body = ColorResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn color_with_alpha() {}
@@ -3552,8 +3583,8 @@ pub(crate) fn color_with_alpha() {}
     tag = "Color",
     operation_id = "Color.fade",
     description = "Set a color's alpha channel to the given alpha value.",
-    request_body = ColorRequest,
-    responses((status = 200, description = "The Color.fade helper result", body = HelperResult))
+    request_body = ColorFadeRequest,
+    responses((status = 200, description = "The Color.fade helper result", body = ColorResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn color_fade() {}
@@ -3564,8 +3595,8 @@ pub(crate) fn color_fade() {}
     tag = "Color",
     operation_id = "Color.setComponent",
     description = "Replace one component of a color in the chosen color space.",
-    request_body = ColorRequest,
-    responses((status = 200, description = "The Color.setComponent helper result", body = HelperResult))
+    request_body = ColorSetComponentRequest,
+    responses((status = 200, description = "The Color.setComponent helper result", body = ColorResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn color_set_component() {}
@@ -3576,8 +3607,8 @@ pub(crate) fn color_set_component() {}
     tag = "Color",
     operation_id = "Color.toSpace",
     description = "Convert a color to an (x, y, z, w) tuple in the chosen color space.",
-    request_body = ColorRequest,
-    responses((status = 200, description = "The Color.toSpace helper result", body = HelperResult))
+    request_body = ColorToSpaceRequest,
+    responses((status = 200, description = "The Color.toSpace helper result", body = NumberListResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn color_to_space() {}
@@ -3588,8 +3619,8 @@ pub(crate) fn color_to_space() {}
     tag = "Color",
     operation_id = "Color.fromSpace",
     description = "Convert an (x, y, z, w) tuple from the chosen color space back to a color.",
-    request_body = ColorRequest,
-    responses((status = 200, description = "The Color.fromSpace helper result", body = HelperResult))
+    request_body = ColorFromSpaceRequest,
+    responses((status = 200, description = "The Color.fromSpace helper result", body = ColorResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn color_from_space() {}
@@ -3600,8 +3631,8 @@ pub(crate) fn color_from_space() {}
     tag = "Color",
     operation_id = "Color.offset",
     description = "Add a per-component (x, y, z, w) delta to a color in the chosen color space.",
-    request_body = ColorRequest,
-    responses((status = 200, description = "The Color.offset helper result", body = HelperResult))
+    request_body = ColorOffsetRequest,
+    responses((status = 200, description = "The Color.offset helper result", body = ColorResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn color_offset() {}
@@ -3612,8 +3643,8 @@ pub(crate) fn color_offset() {}
     tag = "Color",
     operation_id = "Color.scale",
     description = "Multiply a color's components by a per-component factor in the chosen color space.",
-    request_body = ColorRequest,
-    responses((status = 200, description = "The Color.scale helper result", body = HelperResult))
+    request_body = ColorScaleRequest,
+    responses((status = 200, description = "The Color.scale helper result", body = ColorResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn color_scale() {}
@@ -3624,8 +3655,8 @@ pub(crate) fn color_scale() {}
     tag = "Color",
     operation_id = "Color.randomize",
     description = "Jitter a color's components within seeded per-component ranges in the chosen space.",
-    request_body = ColorRequest,
-    responses((status = 200, description = "The Color.randomize helper result", body = HelperResult))
+    request_body = ColorRandomizeRequest,
+    responses((status = 200, description = "The Color.randomize helper result", body = ColorResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn color_randomize() {}
@@ -3636,8 +3667,8 @@ pub(crate) fn color_randomize() {}
     tag = "Color",
     operation_id = "Color.apply",
     description = "Apply a named color operation to a single color.",
-    request_body = ColorRequest,
-    responses((status = 200, description = "The Color.apply helper result", body = HelperResult))
+    request_body = ColorApplyRequest,
+    responses((status = 200, description = "The Color.apply helper result", body = ColorResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn color_apply() {}
@@ -3648,8 +3679,8 @@ pub(crate) fn color_apply() {}
     tag = "Color",
     operation_id = "Color.gradient",
     description = "Sample a multi-stop gradient at a normalized time in the chosen color space.",
-    request_body = ColorRequest,
-    responses((status = 200, description = "The Color.gradient helper result", body = HelperResult))
+    request_body = ColorGradientRequest,
+    responses((status = 200, description = "The Color.gradient helper result", body = ColorResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn color_gradient() {}
@@ -3660,8 +3691,8 @@ pub(crate) fn color_gradient() {}
     tag = "Color",
     operation_id = "Color.gradientChannel",
     description = "Build a color keyframe channel by sampling a gradient across a time range.",
-    request_body = ColorRequest,
-    responses((status = 200, description = "The Color.gradientChannel helper result", body = HelperResult))
+    request_body = ColorGradientChannelRequest,
+    responses((status = 200, description = "The Color.gradientChannel helper result", body = ChannelResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn color_gradient_channel() {}
@@ -3672,8 +3703,8 @@ pub(crate) fn color_gradient_channel() {}
     tag = "Color",
     operation_id = "Color.offsetChannel",
     description = "Offset every keyframe in a color channel by a per-component delta.",
-    request_body = ColorRequest,
-    responses((status = 200, description = "The Color.offsetChannel helper result", body = HelperResult))
+    request_body = ColorOffsetChannelRequest,
+    responses((status = 200, description = "The Color.offsetChannel helper result", body = ChannelResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn color_offset_channel() {}
@@ -3684,8 +3715,8 @@ pub(crate) fn color_offset_channel() {}
     tag = "Color",
     operation_id = "Color.scaleChannel",
     description = "Multiply every keyframe of a color channel by a per-component factor.",
-    request_body = ColorRequest,
-    responses((status = 200, description = "The Color.scaleChannel helper result", body = HelperResult))
+    request_body = ColorScaleChannelRequest,
+    responses((status = 200, description = "The Color.scaleChannel helper result", body = ChannelResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn color_scale_channel() {}
@@ -3696,8 +3727,8 @@ pub(crate) fn color_scale_channel() {}
     tag = "Color",
     operation_id = "Color.randomizeChannel",
     description = "Jitter every keyframe of a color channel within seeded per-component ranges.",
-    request_body = ColorRequest,
-    responses((status = 200, description = "The Color.randomizeChannel helper result", body = HelperResult))
+    request_body = ColorRandomizeChannelRequest,
+    responses((status = 200, description = "The Color.randomizeChannel helper result", body = ChannelResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn color_randomize_channel() {}
@@ -3708,8 +3739,8 @@ pub(crate) fn color_randomize_channel() {}
     tag = "Color",
     operation_id = "Color.applyChannel",
     description = "Apply a named color operation to every keyframe in a color channel.",
-    request_body = ColorRequest,
-    responses((status = 200, description = "The Color.applyChannel helper result", body = HelperResult))
+    request_body = ColorApplyChannelRequest,
+    responses((status = 200, description = "The Color.applyChannel helper result", body = ChannelResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn color_apply_channel() {}
@@ -3720,8 +3751,8 @@ pub(crate) fn color_apply_channel() {}
     tag = "Command",
     operation_id = "Command.selectCommands",
     description = "Select commands matching a kind and/or time range without mutating the input.",
-    request_body = CommandHelperRequest,
-    responses((status = 200, description = "The Command.selectCommands helper result", body = HelperResult))
+    request_body = CommandSelectCommandsRequest,
+    responses((status = 200, description = "The Command.selectCommands helper result", body = CommandListResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn command_select_commands() {}
@@ -3732,8 +3763,8 @@ pub(crate) fn command_select_commands() {}
     tag = "Command",
     operation_id = "Command.shiftCommands",
     description = "Shift every command's start and end time by a delta in milliseconds.",
-    request_body = CommandHelperRequest,
-    responses((status = 200, description = "The Command.shiftCommands helper result", body = HelperResult))
+    request_body = CommandShiftCommandsRequest,
+    responses((status = 200, description = "The Command.shiftCommands helper result", body = CommandListResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn command_shift_commands() {}
@@ -3744,8 +3775,8 @@ pub(crate) fn command_shift_commands() {}
     tag = "Command",
     operation_id = "Command.scaleCommands",
     description = "Scale command times about an anchor by a factor.",
-    request_body = CommandHelperRequest,
-    responses((status = 200, description = "The Command.scaleCommands helper result", body = HelperResult))
+    request_body = CommandScaleCommandsRequest,
+    responses((status = 200, description = "The Command.scaleCommands helper result", body = CommandListResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn command_scale_commands() {}
@@ -3756,8 +3787,8 @@ pub(crate) fn command_scale_commands() {}
     tag = "Command",
     operation_id = "Command.reverseCommands",
     description = "Reverse command order and values in time about a span.",
-    request_body = CommandHelperRequest,
-    responses((status = 200, description = "The Command.reverseCommands helper result", body = HelperResult))
+    request_body = CommandReverseCommandsRequest,
+    responses((status = 200, description = "The Command.reverseCommands helper result", body = CommandListResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn command_reverse_commands() {}
@@ -3768,8 +3799,8 @@ pub(crate) fn command_reverse_commands() {}
     tag = "Command",
     operation_id = "Command.mergeCommands",
     description = "Merge adjacent continuous commands of the same kind within a tolerance.",
-    request_body = CommandHelperRequest,
-    responses((status = 200, description = "The Command.mergeCommands helper result", body = HelperResult))
+    request_body = CommandMergeCommandsRequest,
+    responses((status = 200, description = "The Command.mergeCommands helper result", body = CommandListResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn command_merge_commands() {}
@@ -3780,8 +3811,8 @@ pub(crate) fn command_merge_commands() {}
     tag = "Command",
     operation_id = "Command.splitCommands",
     description = "Split commands spanning a time into two linear pieces.",
-    request_body = CommandHelperRequest,
-    responses((status = 200, description = "The Command.splitCommands helper result", body = HelperResult))
+    request_body = CommandSplitCommandsRequest,
+    responses((status = 200, description = "The Command.splitCommands helper result", body = CommandListResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn command_split_commands() {}
@@ -3792,8 +3823,8 @@ pub(crate) fn command_split_commands() {}
     tag = "Command",
     operation_id = "Command.flattenCommands",
     description = "Collapse commands to a single constant span using the chosen flatten mode.",
-    request_body = CommandHelperRequest,
-    responses((status = 200, description = "The Command.flattenCommands helper result", body = HelperResult))
+    request_body = CommandFlattenCommandsRequest,
+    responses((status = 200, description = "The Command.flattenCommands helper result", body = CommandListResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn command_flatten_commands() {}
@@ -3804,8 +3835,8 @@ pub(crate) fn command_flatten_commands() {}
     tag = "Command",
     operation_id = "Command.randomizeCommands",
     description = "Add seeded jitter to command endpoint values within a range.",
-    request_body = CommandHelperRequest,
-    responses((status = 200, description = "The Command.randomizeCommands helper result", body = HelperResult))
+    request_body = CommandRandomizeCommandsRequest,
+    responses((status = 200, description = "The Command.randomizeCommands helper result", body = CommandListResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn command_randomize_commands() {}
@@ -3816,8 +3847,8 @@ pub(crate) fn command_randomize_commands() {}
     tag = "Command",
     operation_id = "Command.filterCommands",
     description = "Keep only commands matching the kind or time range.",
-    request_body = CommandHelperRequest,
-    responses((status = 200, description = "The Command.filterCommands helper result", body = HelperResult))
+    request_body = CommandFilterCommandsRequest,
+    responses((status = 200, description = "The Command.filterCommands helper result", body = CommandListResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn command_filter_commands() {}
@@ -3828,8 +3859,8 @@ pub(crate) fn command_filter_commands() {}
     tag = "Command",
     operation_id = "Command.removeCommands",
     description = "Remove commands matching the kind or time range.",
-    request_body = CommandHelperRequest,
-    responses((status = 200, description = "The Command.removeCommands helper result", body = HelperResult))
+    request_body = CommandRemoveCommandsRequest,
+    responses((status = 200, description = "The Command.removeCommands helper result", body = CommandListResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn command_remove_commands() {}
@@ -3840,8 +3871,8 @@ pub(crate) fn command_remove_commands() {}
     tag = "Command",
     operation_id = "Command.mapCommands",
     description = "Map scalar command values through a scale and offset transform.",
-    request_body = CommandHelperRequest,
-    responses((status = 200, description = "The Command.mapCommands helper result", body = HelperResult))
+    request_body = CommandMapCommandsRequest,
+    responses((status = 200, description = "The Command.mapCommands helper result", body = CommandListResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn command_map_commands() {}
@@ -3852,8 +3883,8 @@ pub(crate) fn command_map_commands() {}
     tag = "Command",
     operation_id = "Command.duplicateCommands",
     description = "Clone a command set several times, shifting each copy by an offset in milliseconds.",
-    request_body = CommandHelperRequest,
-    responses((status = 200, description = "The Command.duplicateCommands helper result", body = HelperResult))
+    request_body = CommandDuplicateCommandsRequest,
+    responses((status = 200, description = "The Command.duplicateCommands helper result", body = CommandListResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn command_duplicate_commands() {}
@@ -3864,8 +3895,8 @@ pub(crate) fn command_duplicate_commands() {}
     tag = "Command",
     operation_id = "Command.alignCommands",
     description = "Snap command times to a beat grid and quantize scalar values to a step.",
-    request_body = CommandHelperRequest,
-    responses((status = 200, description = "The Command.alignCommands helper result", body = HelperResult))
+    request_body = CommandAlignCommandsRequest,
+    responses((status = 200, description = "The Command.alignCommands helper result", body = CommandListResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn command_align_commands() {}
@@ -3876,8 +3907,8 @@ pub(crate) fn command_align_commands() {}
     tag = "Command",
     operation_id = "Command.quantizeCommands",
     description = "Round command times and scalar values to the requested steps.",
-    request_body = CommandHelperRequest,
-    responses((status = 200, description = "The Command.quantizeCommands helper result", body = HelperResult))
+    request_body = CommandQuantizeCommandsRequest,
+    responses((status = 200, description = "The Command.quantizeCommands helper result", body = CommandListResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn command_quantize_commands() {}
@@ -3888,8 +3919,8 @@ pub(crate) fn command_quantize_commands() {}
     tag = "Command",
     operation_id = "Command.setEasing",
     description = "Set the easing function on every command in the set.",
-    request_body = CommandHelperRequest,
-    responses((status = 200, description = "The Command.setEasing helper result", body = HelperResult))
+    request_body = CommandSetEasingRequest,
+    responses((status = 200, description = "The Command.setEasing helper result", body = CommandListResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn command_set_easing() {}
@@ -3900,8 +3931,8 @@ pub(crate) fn command_set_easing() {}
     tag = "Command",
     operation_id = "Command.applyEasing",
     description = "Re-ease command spans using the requested easing function.",
-    request_body = CommandHelperRequest,
-    responses((status = 200, description = "The Command.applyEasing helper result", body = HelperResult))
+    request_body = CommandApplyEasingRequest,
+    responses((status = 200, description = "The Command.applyEasing helper result", body = CommandListResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn command_apply_easing() {}
@@ -3912,8 +3943,8 @@ pub(crate) fn command_apply_easing() {}
     tag = "Command",
     operation_id = "Command.applyBezier",
     description = "Re-ease command spans using a cubic-bezier control curve.",
-    request_body = CommandHelperRequest,
-    responses((status = 200, description = "The Command.applyBezier helper result", body = HelperResult))
+    request_body = CommandApplyBezierRequest,
+    responses((status = 200, description = "The Command.applyBezier helper result", body = CommandListResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn command_apply_bezier() {}
@@ -3924,8 +3955,8 @@ pub(crate) fn command_apply_bezier() {}
     tag = "Origin",
     operation_id = "Origin.getOriginVector",
     description = "Return an anchor origin's offset vector for an image size.",
-    request_body = OriginHelperRequest,
-    responses((status = 200, description = "The Origin.getOriginVector helper result", body = HelperResult))
+    request_body = OriginGetOriginVectorRequest,
+    responses((status = 200, description = "The Origin.getOriginVector helper result", body = Vector2Result))
 )]
 #[allow(dead_code)]
 pub(crate) fn origin_get_origin_vector() {}
@@ -3936,8 +3967,8 @@ pub(crate) fn origin_get_origin_vector() {}
     tag = "Origin",
     operation_id = "Origin.resolveAnchor",
     description = "Resolve a 2D anchor point relative to an image size and origin.",
-    request_body = OriginHelperRequest,
-    responses((status = 200, description = "The Origin.resolveAnchor helper result", body = HelperResult))
+    request_body = OriginResolveAnchorRequest,
+    responses((status = 200, description = "The Origin.resolveAnchor helper result", body = Vector2Result))
 )]
 #[allow(dead_code)]
 pub(crate) fn origin_resolve_anchor() {}
@@ -3948,8 +3979,8 @@ pub(crate) fn origin_resolve_anchor() {}
     tag = "Origin",
     operation_id = "Origin.resolveAnchor3d",
     description = "Resolve a 3D anchor point relative to an image size and origin.",
-    request_body = OriginHelperRequest,
-    responses((status = 200, description = "The Origin.resolveAnchor3d helper result", body = HelperResult))
+    request_body = OriginResolveAnchor3dRequest,
+    responses((status = 200, description = "The Origin.resolveAnchor3d helper result", body = Vector3Result))
 )]
 #[allow(dead_code)]
 pub(crate) fn origin_resolve_anchor3d() {}
@@ -3960,8 +3991,8 @@ pub(crate) fn origin_resolve_anchor3d() {}
     tag = "Origin",
     operation_id = "Origin.inScreenBounds",
     description = "Check whether a rotated sprite's bounds intersect the screen.",
-    request_body = OriginHelperRequest,
-    responses((status = 200, description = "The Origin.inScreenBounds helper result", body = HelperResult))
+    request_body = OriginInScreenBoundsRequest,
+    responses((status = 200, description = "The Origin.inScreenBounds helper result", body = BoolResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn origin_in_screen_bounds() {}
@@ -3972,8 +4003,8 @@ pub(crate) fn origin_in_screen_bounds() {}
     tag = "Easing",
     operation_id = "Easing.stretchEasing",
     description = "Evaluate an easing over a subrange by remapping normalized time before applying it.",
-    request_body = EasingHelperRequest,
-    responses((status = 200, description = "The Easing.stretchEasing helper result", body = HelperResult))
+    request_body = EasingStretchEasingRequest,
+    responses((status = 200, description = "The Easing.stretchEasing helper result", body = EasingResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn easing_stretch_easing() {}
@@ -3984,8 +4015,8 @@ pub(crate) fn easing_stretch_easing() {}
     tag = "Easing",
     operation_id = "Easing.amplifyEasing",
     description = "Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.",
-    request_body = EasingHelperRequest,
-    responses((status = 200, description = "The Easing.amplifyEasing helper result", body = HelperResult))
+    request_body = EasingAmplifyEasingRequest,
+    responses((status = 200, description = "The Easing.amplifyEasing helper result", body = EasingResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn easing_amplify_easing() {}
@@ -3996,8 +4027,8 @@ pub(crate) fn easing_amplify_easing() {}
     tag = "Easing",
     operation_id = "Easing.reverseEasing",
     description = "Time-reverse an easing function while keeping the endpoints fixed.",
-    request_body = EasingHelperRequest,
-    responses((status = 200, description = "The Easing.reverseEasing helper result", body = HelperResult))
+    request_body = EasingReverseEasingRequest,
+    responses((status = 200, description = "The Easing.reverseEasing helper result", body = EasingResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn easing_reverse_easing() {}
@@ -4008,8 +4039,8 @@ pub(crate) fn easing_reverse_easing() {}
     tag = "Easing",
     operation_id = "Easing.mirrorEasing",
     description = "Mirror an easing about t = 0.5 while keeping the endpoints fixed.",
-    request_body = EasingHelperRequest,
-    responses((status = 200, description = "The Easing.mirrorEasing helper result", body = HelperResult))
+    request_body = EasingMirrorEasingRequest,
+    responses((status = 200, description = "The Easing.mirrorEasing helper result", body = EasingResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn easing_mirror_easing() {}
@@ -4020,8 +4051,8 @@ pub(crate) fn easing_mirror_easing() {}
     tag = "Easing",
     operation_id = "Easing.pingPongEasing",
     description = "Run an easing forward over the first half and backward over the second.",
-    request_body = EasingHelperRequest,
-    responses((status = 200, description = "The Easing.pingPongEasing helper result", body = HelperResult))
+    request_body = EasingPingPongEasingRequest,
+    responses((status = 200, description = "The Easing.pingPongEasing helper result", body = EasingResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn easing_ping_pong_easing() {}
@@ -4032,8 +4063,8 @@ pub(crate) fn easing_ping_pong_easing() {}
     tag = "Easing",
     operation_id = "Easing.repeatEasing",
     description = "Tile an easing function a number of times across normalized time.",
-    request_body = EasingHelperRequest,
-    responses((status = 200, description = "The Easing.repeatEasing helper result", body = HelperResult))
+    request_body = EasingRepeatEasingRequest,
+    responses((status = 200, description = "The Easing.repeatEasing helper result", body = EasingResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn easing_repeat_easing() {}
@@ -4044,8 +4075,8 @@ pub(crate) fn easing_repeat_easing() {}
     tag = "Easing",
     operation_id = "Easing.composeEasing",
     description = "Compose two easing functions as outer(inner(t)).",
-    request_body = EasingHelperRequest,
-    responses((status = 200, description = "The Easing.composeEasing helper result", body = HelperResult))
+    request_body = EasingComposeEasingRequest,
+    responses((status = 200, description = "The Easing.composeEasing helper result", body = EasingResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn easing_compose_easing() {}
@@ -4056,8 +4087,8 @@ pub(crate) fn easing_compose_easing() {}
     tag = "Easing",
     operation_id = "Easing.blendEasing",
     description = "Blend the outputs of two easing functions by an amount in 0..1.",
-    request_body = EasingHelperRequest,
-    responses((status = 200, description = "The Easing.blendEasing helper result", body = HelperResult))
+    request_body = EasingBlendEasingRequest,
+    responses((status = 200, description = "The Easing.blendEasing helper result", body = EasingResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn easing_blend_easing() {}
@@ -4068,8 +4099,8 @@ pub(crate) fn easing_blend_easing() {}
     tag = "Easing",
     operation_id = "Easing.bezierValue",
     description = "Evaluate a cubic-bezier easing curve at normalized time t.",
-    request_body = EasingHelperRequest,
-    responses((status = 200, description = "The Easing.bezierValue helper result", body = HelperResult))
+    request_body = EasingBezierValueRequest,
+    responses((status = 200, description = "The Easing.bezierValue helper result", body = EasingResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn easing_bezier_value() {}
@@ -4080,8 +4111,8 @@ pub(crate) fn easing_bezier_value() {}
     tag = "Easing",
     operation_id = "Easing.amplifyBezier",
     description = "Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.",
-    request_body = EasingHelperRequest,
-    responses((status = 200, description = "The Easing.amplifyBezier helper result", body = HelperResult))
+    request_body = EasingAmplifyBezierRequest,
+    responses((status = 200, description = "The Easing.amplifyBezier helper result", body = EasingResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn easing_amplify_bezier() {}
@@ -4092,8 +4123,8 @@ pub(crate) fn easing_amplify_bezier() {}
     tag = "Easing",
     operation_id = "Easing.sampleEasing",
     description = "Sample a named easing function into a list of evenly spaced values.",
-    request_body = EasingHelperRequest,
-    responses((status = 200, description = "The Easing.sampleEasing helper result", body = HelperResult))
+    request_body = EasingSampleEasingRequest,
+    responses((status = 200, description = "The Easing.sampleEasing helper result", body = NumberListResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn easing_sample_easing() {}
@@ -4104,8 +4135,8 @@ pub(crate) fn easing_sample_easing() {}
     tag = "Easing",
     operation_id = "Easing.sampleBezier",
     description = "Sample a cubic-bezier easing curve into a list of values.",
-    request_body = EasingHelperRequest,
-    responses((status = 200, description = "The Easing.sampleBezier helper result", body = HelperResult))
+    request_body = EasingSampleBezierRequest,
+    responses((status = 200, description = "The Easing.sampleBezier helper result", body = NumberListResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn easing_sample_bezier() {}
@@ -4116,8 +4147,8 @@ pub(crate) fn easing_sample_bezier() {}
     tag = "Easing",
     operation_id = "Easing.staggerEasing",
     description = "Return the stagger offset for an element index and step.",
-    request_body = EasingHelperRequest,
-    responses((status = 200, description = "The Easing.staggerEasing helper result", body = HelperResult))
+    request_body = EasingStaggerEasingRequest,
+    responses((status = 200, description = "The Easing.staggerEasing helper result", body = EasingResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn easing_stagger_easing() {}
@@ -4128,8 +4159,8 @@ pub(crate) fn easing_stagger_easing() {}
     tag = "Easing",
     operation_id = "Easing.remapEasing",
     description = "Evaluate a piecewise easing remap defined by segments.",
-    request_body = EasingHelperRequest,
-    responses((status = 200, description = "The Easing.remapEasing helper result", body = HelperResult))
+    request_body = EasingRemapEasingRequest,
+    responses((status = 200, description = "The Easing.remapEasing helper result", body = EasingResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn easing_remap_easing() {}

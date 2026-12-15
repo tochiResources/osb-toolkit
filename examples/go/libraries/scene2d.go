@@ -23,17 +23,11 @@ func main() {
 		panic(err)
 	}
 
-	root, _, err := client.Scene2d.CreateNode(ctx, options.Scene2dCreateNodeOptions{
-		Layer: shared.Ptr(osbtk.OSBLAYER_FOREGROUND),
-		Name:  shared.Ptr("root"),
-	})
+	root, _, err := client.Scene2d.CreateNode(ctx, options.Scene2dCreateNodeOptions{Layer: shared.Ptr(osbtk.OSBLAYER_FOREGROUND), Name: shared.Ptr("root")})
 	if err != nil {
 		panic(err)
 	}
-	sprite, _, err := client.Scene2d.CreateSprite(ctx, options.Scene2dCreateSpriteOptions{
-		TexturePath: "sb/dot.png",
-		Origin:      osbtk.OSBORIGIN_CENTRE,
-	})
+	sprite, _, err := client.Scene2d.CreateSprite(ctx, options.Scene2dCreateSpriteOptions{TexturePath: "sb/dot.png", Origin: osbtk.OSBORIGIN_CENTRE})
 	if err != nil {
 		panic(err)
 	}
@@ -41,41 +35,23 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	line, _, err := client.Line2d.Create(ctx, options.Line2dCreateOptions{
-		TexturePath: "sb/line.png",
-		Origin:      shared.Ptr(osbtk.OSBORIGIN_CENTRE_LEFT),
-		BitmapSize:  []float64{100, 100},
-	})
+	line, _, err := client.Line2d.Create(ctx, options.Line2dCreateOptions{TexturePath: "sb/line.png", Origin: shared.Ptr(osbtk.OSBORIGIN_CENTRE_LEFT), BitmapSize: []float64{100, 100}})
 	if err != nil {
 		panic(err)
 	}
-	triangle, _, err := client.Triangle2d.Create(ctx, options.Triangle2dCreateOptions{
-		TexturePath: "sb/tri.png",
-		Origin:      shared.Ptr(osbtk.OSBORIGIN_TOP_LEFT),
-		BitmapSize:  []float64{100, 100},
-	})
+	triangle, _, err := client.Triangle2d.Create(ctx, options.Triangle2dCreateOptions{TexturePath: "sb/tri.png", Origin: shared.Ptr(osbtk.OSBORIGIN_TOP_LEFT), BitmapSize: []float64{100, 100}})
 	if err != nil {
 		panic(err)
 	}
-	mesh, _, err := client.Mesh2d.Create(ctx, options.Mesh2dCreateOptions{
-		TexturePath: shared.Ptr("sb/mesh.png"),
-		Origin:      shared.Ptr(osbtk.OSBORIGIN_TOP_LEFT),
-		BitmapSize:  []float64{100, 100},
-	})
+	mesh, _, err := client.Mesh2d.Create(ctx, options.Mesh2dCreateOptions{TexturePath: shared.Ptr("sb/mesh.png"), Origin: shared.Ptr(osbtk.OSBORIGIN_TOP_LEFT), BitmapSize: []float64{100, 100}})
 	if err != nil {
 		panic(err)
 	}
-	withSprite, _, err := client.Scene2d.AddChild(ctx, options.Scene2dAddChildOptions{
-		Child: *sprite,
-		Scene: osbtk.Scene2dInput{Root: root},
-	})
+	withSprite, _, err := client.Scene2d.AddChild(ctx, options.Scene2dAddChildOptions{Child: *sprite, Scene: osbtk.Scene2dInput{Root: root}})
 	if err != nil {
 		panic(err)
 	}
-	withLine, _, err := client.Scene2d.AddChild(ctx, options.Scene2dAddChildOptions{
-		Child: *line,
-		Scene: *withSprite,
-	})
+	withLine, _, err := client.Scene2d.AddChild(ctx, options.Scene2dAddChildOptions{Child: *line, Scene: *withSprite})
 	if err != nil {
 		panic(err)
 	}

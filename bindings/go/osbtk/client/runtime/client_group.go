@@ -114,7 +114,7 @@ func (c *Group) ClearCommands(ctx context.Context, options osbClient.GroupClearC
 func (c *Group) Command(ctx context.Context, options osbClient.GroupCommandOptions) (*http.Response, error) {
 	body := osbtk.NewGroupCommandRequest(options.Easing, options.EndTime, options.Kind, c.handle, options.StartTime)
 	if options.CubicBezier != nil {
-		body.SetCubicBezier(options.CubicBezier)
+		body.SetCubicBezier(*options.CubicBezier)
 	}
 	if options.End != nil {
 		body.SetEnd(options.End)

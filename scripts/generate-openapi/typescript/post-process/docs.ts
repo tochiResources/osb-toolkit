@@ -87,6 +87,26 @@ export function documentTypeScriptModels(modelsDir: string): void {
       }
       out.push(line);
     }
-    writeFileSync(path, out.join('\n'), 'utf8');
+    let text = out.join('\n');
+    if (
+      path.endsWith('CubicBezierEasing.ts') &&
+      !text.includes('export function CubicBezierEasing(')
+    ) {
+      text += `
+/**
+ * Creates a \`CubicBezierEasing\` from its control points and optional amplification scalar.
+ */
+export function CubicBezierEasing(
+    x1: number,
+    y1: number,
+    x2: number,
+    y2: number,
+    amplify?: number | null
+): CubicBezierEasing {
+    return { x1, y1, x2, y2, amplify: amplify ?? null };
+}
+`;
+    }
+    writeFileSync(path, text, 'utf8');
   }
 }

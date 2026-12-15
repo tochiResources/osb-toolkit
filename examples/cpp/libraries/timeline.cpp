@@ -7,78 +7,90 @@ int main() {
         osbtk::osb_client::Client client(lib);
         auto& timeline_client = client.timeline;
 
-        const std::string channel =
-            R"({"keys":[{"time":0,"value":[0,0]},{"time":1000,"value":[100,50]}]})";
-        const std::string timeline = R"({"clips":[)"
-            R"({"start":0,"channel":{"keys":[{"time":0,"value":[0]},{"time":100,"value":[1]}]}},)"
-            R"({"start":200,"channel":)"
-            R"({"keys":[{"time":0,"value":[0,0]},{"time":1000,"value":[100,50]}]}})"
-            R"(]})";
+        const osbtk::osb_client::Channel2d channel = {
+            {osbtk::osb_client::Keyframe2d{std::nullopt, 0.0, {0.0, 0.0}},
+             osbtk::osb_client::Keyframe2d{std::nullopt, 1000.0, {100.0, 50.0}}}};
+        const osbtk::osb_client::TimelineTree timeline = {
+            std::nullopt,
+            std::vector<osbtk::osb_client::TimelineClipItem>{
+                osbtk::osb_client::TimelineClipItem{
+                    osbtk::osb_client::Channel2d{{osbtk::osb_client::Keyframe2d{
+                        std::nullopt, 0.0, {0.0}}}},
+                    0.0},
+                osbtk::osb_client::TimelineClipItem{channel, 200.0},
+            }};
 
-        osbtk::osb_client::TimelineOptions options;
-        options.timeline = timeline;
-        options.channel = channel;
-        options.start = 500.0;
-        examples::print_field("add", timeline_client.add(options));
+        osbtk::osb_client::TimelineAddOptions add;
+        add.timeline = timeline;
+        add.channel = channel;
+        add.start = 500.0;
+        examples::print_field("add", timeline_client.add(add));
 
-        options = {};
-        options.timeline = timeline;
-        examples::print_field("allClips", timeline_client.all_clips(options));
-        examples::print_field("childCount", timeline_client.child_count(options));
-        examples::print_field("clipCount", timeline_client.clip_count(options));
-        examples::print_field("duration", timeline_client.duration(options));
-        examples::print_field("flush", timeline_client.flush(options));
+        osbtk::osb_client::TimelineAllClipsOptions all_clips;
+        all_clips.timeline = timeline;
+        examples::print_field("allClips", timeline_client.all_clips(all_clips));
+        osbtk::osb_client::TimelineChildCountOptions child_count;
+        child_count.timeline = timeline;
+        examples::print_field("childCount", timeline_client.child_count(child_count));
+        osbtk::osb_client::TimelineClipCountOptions clip_count;
+        clip_count.timeline = timeline;
+        examples::print_field("clipCount", timeline_client.clip_count(clip_count));
+        osbtk::osb_client::TimelineDurationOptions duration;
+        duration.timeline = timeline;
+        examples::print_field("duration", timeline_client.duration(duration));
+        osbtk::osb_client::TimelineFlushOptions flush;
+        flush.timeline = timeline;
+        examples::print_field("flush", timeline_client.flush(flush));
 
-        options = {};
-        options.child = timeline;
-        examples::print_field("group", timeline_client.group(options));
+        osbtk::osb_client::TimelineGroupOptions group;
+        group.timeline = timeline;
+        group.child = timeline;
+        examples::print_field("group", timeline_client.group(group));
 
-        options = {};
-        options.timeline = timeline;
-        options.other = timeline;
-        examples::print_field("merge", timeline_client.merge(options));
+        osbtk::osb_client::TimelineMergeOptions merge;
+        merge.timeline = timeline;
+        merge.other = timeline;
+        examples::print_field("merge", timeline_client.merge(merge));
 
-        options = {};
-        options.channel = channel;
-        examples::print_field("create", timeline_client.new_(options));
+        examples::print_field("create", timeline_client.new_());
 
-        options = {};
-        options.timeline = timeline;
-        options.count = 2;
-        examples::print_field("repeat", timeline_client.repeat(options));
+        osbtk::osb_client::TimelineRepeatOptions repeat;
+        repeat.timeline = timeline;
+        repeat.count = 2;
+        examples::print_field("repeat", timeline_client.repeat(repeat));
 
-        options = {};
-        options.timeline = timeline;
-        examples::print_field("reverse", timeline_client.reverse(options));
+        osbtk::osb_client::TimelineReverseOptions reverse;
+        reverse.timeline = timeline;
+        examples::print_field("reverse", timeline_client.reverse(reverse));
 
-        options = {};
-        options.timeline = timeline;
-        options.factor = 2.0;
-        examples::print_field("scale", timeline_client.scale(options));
+        osbtk::osb_client::TimelineScaleOptions scale;
+        scale.timeline = timeline;
+        scale.factor = 2.0;
+        examples::print_field("scale", timeline_client.scale(scale));
 
-        options = {};
-        options.timeline = timeline;
-        options.delta = 100.0;
-        examples::print_field("shift", timeline_client.shift(options));
+        osbtk::osb_client::TimelineShiftOptions shift;
+        shift.timeline = timeline;
+        shift.delta = 100.0;
+        examples::print_field("shift", timeline_client.shift(shift));
 
-        options = {};
-        options.timeline = timeline;
-        options.end = 100.0;
-        examples::print_field("slice", timeline_client.slice(options));
+        osbtk::osb_client::TimelineSliceOptions slice;
+        slice.timeline = timeline;
+        slice.start = 0.0;
+        slice.end = 100.0;
+        examples::print_field("slice", timeline_client.slice(slice));
 
-        options = {};
-        options.timeline = timeline;
-        options.step = 100.0;
-        options.count = 3;
-        examples::print_field("stagger", timeline_client.stagger(options));
+        osbtk::osb_client::TimelineStaggerOptions stagger;
+        stagger.timeline = timeline;
+        stagger.step = 100.0;
+        examples::print_field("stagger", timeline_client.stagger(stagger));
 
-        options = {};
-        options.timeline = timeline;
-        examples::print_field("timeRange", timeline_client.time_range(options));
+        osbtk::osb_client::TimelineTimeRangeOptions time_range;
+        time_range.timeline = timeline;
+        examples::print_field("timeRange", timeline_client.time_range(time_range));
 
         osbtk::osb_client::HelperOptions call;
         call.name = "timeline.durationOf";
-        call.input_json = "{\"timeline\":" + timeline + "}";
+        call.input_json = "{\"timeline\":" + osbtk::osb_client::json(timeline) + "}";
         examples::print_field("call", timeline_client.call(call));
     } catch (const std::exception& error) {
         std::cerr << "FAIL: " << error.what() << "\n";

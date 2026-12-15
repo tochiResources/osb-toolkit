@@ -4,6 +4,7 @@ import java.util.List;
 
 import moe.tochi.osbtk.api.CoreAPI;
 import moe.tochi.osbtk.client.EasingValueOptions;
+import moe.tochi.osbtk.model.CubicBezierEasing;
 import moe.tochi.osbtk.model.Easing;
 import moe.tochi.osbtk.model.MathResult;
 import moe.tochi.osbtk.model.OsbOrigin;
@@ -24,7 +25,7 @@ public final class Core {
                 core.easingValue(
                         EasingValueOptions.builder()
                                 .t(0.5)
-                                .cubicBezier(List.of(0.42, 0.0, 0.58, 1.0))
+                                .cubicBezier(new CubicBezierEasing(0.42, 0.0, 0.58, 1.0))
                                 .build());
         Vector2 originVector = core.getOriginVector(OsbOrigin.CENTRE, 100.0, 100.0);
         boolean inBounds =

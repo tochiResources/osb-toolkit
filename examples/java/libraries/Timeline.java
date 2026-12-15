@@ -1,10 +1,25 @@
 package libraries;
 
-import java.util.List;
 import java.util.Map;
 
 import moe.tochi.osbtk.api.TimelineAPI;
-import moe.tochi.osbtk.client.TimelineOptions;
+import moe.tochi.osbtk.client.TimelineAddOptions;
+import moe.tochi.osbtk.client.TimelineAllClipsOptions;
+import moe.tochi.osbtk.client.TimelineChildCountOptions;
+import moe.tochi.osbtk.client.TimelineClipCountOptions;
+import moe.tochi.osbtk.client.TimelineDurationOptions;
+import moe.tochi.osbtk.client.TimelineFlushOptions;
+import moe.tochi.osbtk.client.TimelineGroupOptions;
+import moe.tochi.osbtk.client.TimelineMergeOptions;
+import moe.tochi.osbtk.client.TimelineRepeatOptions;
+import moe.tochi.osbtk.client.TimelineReverseOptions;
+import moe.tochi.osbtk.client.TimelineScaleOptions;
+import moe.tochi.osbtk.client.TimelineShiftOptions;
+import moe.tochi.osbtk.client.TimelineSliceOptions;
+import moe.tochi.osbtk.client.TimelineStaggerOptions;
+import moe.tochi.osbtk.client.TimelineTimeRangeOptions;
+import moe.tochi.osbtk.model.Channel2d;
+import moe.tochi.osbtk.model.TimelineTree;
 import shared.Examples;
 
 /** Timeline helper client: composition, slicing, transforms and generic call. */
@@ -15,98 +30,83 @@ public final class Timeline {
         var timelineClient =
                 new moe.tochi.osbtk.client.core.Timeline(
                         new TimelineAPI(Examples.statelessClient()));
-        Map<String, Object> channel =
-                Map.of(
-                        "keys",
-                        List.of(
-                                Map.of("time", 0.0, "value", List.of(0.0, 0.0)),
-                                Map.of("time", 1000.0, "value", List.of(100.0, 50.0))));
-        Map<String, Object> timeline =
-                Map.of(
-                        "clips",
-                        List.of(
-                                Map.of(
-                                        "start",
-                                        0.0,
-                                        "channel",
-                                        Map.of(
-                                                "keys",
-                                                List.of(
-                                                        Map.of(
-                                                                "time",
-                                                                0.0,
-                                                                "value",
-                                                                List.of(0.0)),
-                                                        Map.of(
-                                                                "time",
-                                                                100.0,
-                                                                "value",
-                                                                List.of(1.0))))),
-                                Map.of("start", 200.0, "channel", channel)));
-        TimelineOptions timelineOption =
-                TimelineOptions.builder().timeline(timeline).build();
+        Channel2d channel = Examples.channel();
+        TimelineTree timeline = Examples.timeline();
 
         Map<String, Object> results =
                 Examples.map(
                         "add",
                                 timelineClient.add(
-                                        TimelineOptions.builder()
+                                        TimelineAddOptions.builder()
                                                 .timeline(timeline)
                                                 .channel(channel)
                                                 .start(500.0)
                                                 .build()),
-                        "allClips", timelineClient.allClips(timelineOption),
-                        "childCount", timelineClient.childCount(timelineOption),
-                        "clipCount", timelineClient.clipCount(timelineOption),
-                        "duration", timelineClient.duration(timelineOption),
-                        "flush", timelineClient.flush(timelineOption),
+                        "allClips",
+                                timelineClient.allClips(
+                                        TimelineAllClipsOptions.builder().timeline(timeline).build()),
+                        "childCount",
+                                timelineClient.childCount(
+                                        TimelineChildCountOptions.builder().timeline(timeline).build()),
+                        "clipCount",
+                                timelineClient.clipCount(
+                                        TimelineClipCountOptions.builder().timeline(timeline).build()),
+                        "duration",
+                                timelineClient.duration(
+                                        TimelineDurationOptions.builder().timeline(timeline).build()),
+                        "flush",
+                                timelineClient.flush(
+                                        TimelineFlushOptions.builder().timeline(timeline).build()),
                         "group",
                                 timelineClient.group(
-                                        TimelineOptions.builder().child(timeline).build()),
+                                        TimelineGroupOptions.builder()
+                                                .timeline(timeline)
+                                                .child(timeline)
+                                                .build()),
                         "merge",
                                 timelineClient.merge(
-                                        TimelineOptions.builder()
+                                        TimelineMergeOptions.builder()
                                                 .timeline(timeline)
                                                 .other(timeline)
                                                 .build()),
-                        "create",
-                                timelineClient.newOp(
-                                        TimelineOptions.builder().channel(channel).build()),
+                        "create", timelineClient.newOp(),
                         "repeat",
                                 timelineClient.repeat(
-                                        TimelineOptions.builder()
+                                        TimelineRepeatOptions.builder()
                                                 .timeline(timeline)
                                                 .count(2)
                                                 .build()),
-                        "reverse", timelineClient.reverse(timelineOption),
+                        "reverse",
+                                timelineClient.reverse(
+                                        TimelineReverseOptions.builder().timeline(timeline).build()),
                         "scale",
                                 timelineClient.scale(
-                                        TimelineOptions.builder()
+                                        TimelineScaleOptions.builder()
                                                 .timeline(timeline)
                                                 .factor(2.0)
                                                 .build()),
                         "shift",
                                 timelineClient.shift(
-                                        TimelineOptions.builder()
+                                        TimelineShiftOptions.builder()
                                                 .timeline(timeline)
                                                 .delta(100.0)
                                                 .build()),
                         "slice",
                                 timelineClient.slice(
-                                        TimelineOptions.builder()
+                                        TimelineSliceOptions.builder()
                                                 .timeline(timeline)
                                                 .start(0.0)
                                                 .end(100.0)
                                                 .build()),
                         "stagger",
                                 timelineClient.stagger(
-                                        TimelineOptions.builder()
+                                        TimelineStaggerOptions.builder()
                                                 .timeline(timeline)
-                                                .start(0.0)
                                                 .step(100.0)
-                                                .count(3)
                                                 .build()),
-                        "timeRange", timelineClient.timeRange(timelineOption),
+                        "timeRange",
+                                timelineClient.timeRange(
+                                        TimelineTimeRangeOptions.builder().timeline(timeline).build()),
                         "call",
                                 timelineClient.call(
                                         "timeline.durationOf", Map.of("timeline", timeline)));

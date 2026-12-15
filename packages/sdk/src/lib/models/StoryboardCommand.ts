@@ -27,6 +27,13 @@ import {
     StoryboardCommandKindToJSON,
     StoryboardCommandKindToJSONTyped,
 } from './StoryboardCommandKind';
+import type { CubicBezierEasing } from './CubicBezierEasing';
+import {
+    CubicBezierEasingFromJSON,
+    CubicBezierEasingFromJSONTyped,
+    CubicBezierEasingToJSON,
+    CubicBezierEasingToJSONTyped,
+} from './CubicBezierEasing';
 import type { CommandValue } from './CommandValue';
 import {
     CommandValueFromJSON,
@@ -42,9 +49,9 @@ import {
  */
 export interface StoryboardCommand {
     /**
-     * An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+     * An optional CSS-style cubic-bezier custom easing.
      */
-    cubicBezier?: Array<number> | null;
+    cubicBezier?: CubicBezierEasing | null;
     /**
      * The easing function.
      */
@@ -102,7 +109,7 @@ export function StoryboardCommandFromJSONTyped(json: any, ignoreDiscriminator: b
     }
     return {
         
-        'cubicBezier': json['cubicBezier'] === undefined ? undefined : json['cubicBezier'] === null ? null : json['cubicBezier'],
+        'cubicBezier': json['cubicBezier'] === undefined ? undefined : json['cubicBezier'] === null ? null : CubicBezierEasingFromJSON(json['cubicBezier']),
         'easing': EasingFromJSON(json['easing']),
         'end': CommandValueFromJSON(json['end']),
         'endTime': json['endTime'],
@@ -129,7 +136,7 @@ export function StoryboardCommandToJSONTyped(value?: StoryboardCommand | null, i
 
     return {
         
-        'cubicBezier': value['cubicBezier'],
+        'cubicBezier': CubicBezierEasingToJSON(value['cubicBezier']),
         'easing': EasingToJSON(value['easing']),
         'end': CommandValueToJSON(value['end']),
         'endTime': value['endTime'],

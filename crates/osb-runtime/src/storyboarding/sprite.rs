@@ -1,6 +1,6 @@
 use std::collections::HashMap;
 
-use crate::animations::Easing;
+use crate::animations::{CubicBezierEasing, Easing};
 use crate::math::{Box2, Color4, Vec2};
 
 use super::command::{Command, CommandType, CommandValue, ParameterTypeValue};
@@ -894,7 +894,11 @@ impl OsbSprite {
 
     /// Attaches a custom cubic-bezier easing to the most recently added
     /// command of `kind` (top-level or in the active loop/trigger group).
-    pub fn set_last_cubic_bezier(&mut self, kind: CommandType, cubic_bezier: Option<[f64; 4]>) {
+    pub fn set_last_cubic_bezier(
+        &mut self,
+        kind: CommandType,
+        cubic_bezier: Option<CubicBezierEasing>,
+    ) {
         let map = match self.active_group {
             Some(ActiveGroup::Loop(index)) => &mut self.loops[index].commands,
             Some(ActiveGroup::Trigger(index)) => &mut self.triggers[index].commands,

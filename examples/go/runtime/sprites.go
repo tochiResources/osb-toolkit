@@ -80,7 +80,7 @@ func main() {
 		Kind: "fade", StartTime: 0, EndTime: 1000, Easing: osbtk.EASING_NONE,
 		StartValue:  shared.Ptr(shared.ScalarCommandValue(0)),
 		EndValue:    shared.Ptr(shared.ScalarCommandValue(1)),
-		CubicBezier: []float64{0.42, 0, 0.58, 1},
+		CubicBezier: osbtk.NewCubicBezierEasing(0.42, 0, 0.58, 1),
 	})
 	command(options.CommandOptions{
 		Kind: "move", StartTime: 0, EndTime: 1000, Easing: osbtk.EASING_OUT_QUAD,

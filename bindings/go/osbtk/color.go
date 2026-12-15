@@ -22,17 +22,17 @@ import (
 type ColorService service
 
 type ColorAPIAdjustHueRequest struct {
-	ctx          context.Context
-	ApiService   *ColorService
-	colorRequest *ColorRequest
+	ctx                   context.Context
+	ApiService            *ColorService
+	colorAdjustHueRequest *ColorAdjustHueRequest
 }
 
-func (r ColorAPIAdjustHueRequest) ColorRequest(colorRequest ColorRequest) ColorAPIAdjustHueRequest {
-	r.colorRequest = &colorRequest
+func (r ColorAPIAdjustHueRequest) ColorAdjustHueRequest(colorAdjustHueRequest ColorAdjustHueRequest) ColorAPIAdjustHueRequest {
+	r.colorAdjustHueRequest = &colorAdjustHueRequest
 	return r
 }
 
-func (r ColorAPIAdjustHueRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r ColorAPIAdjustHueRequest) Execute() (*ColorResult, *http.Response, error) {
 	return r.ApiService.adjustHueExecute(r)
 }
 
@@ -53,13 +53,13 @@ func (a *ColorService) AdjustHue(ctx context.Context) ColorAPIAdjustHueRequest {
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *ColorService) adjustHueExecute(r ColorAPIAdjustHueRequest) (*HelperResult, *http.Response, error) {
+//	@return ColorResult
+func (a *ColorService) adjustHueExecute(r ColorAPIAdjustHueRequest) (*ColorResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *ColorResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ColorService.AdjustHue")
@@ -72,8 +72,8 @@ func (a *ColorService) adjustHueExecute(r ColorAPIAdjustHueRequest) (*HelperResu
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.colorRequest == nil {
-		return localVarReturnValue, nil, reportError("colorRequest is required and must be specified")
+	if r.colorAdjustHueRequest == nil {
+		return localVarReturnValue, nil, reportError("colorAdjustHueRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -94,7 +94,7 @@ func (a *ColorService) adjustHueExecute(r ColorAPIAdjustHueRequest) (*HelperResu
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.colorRequest
+	localVarPostBody = r.colorAdjustHueRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -133,17 +133,17 @@ func (a *ColorService) adjustHueExecute(r ColorAPIAdjustHueRequest) (*HelperResu
 }
 
 type ColorAPIApplyRequest struct {
-	ctx          context.Context
-	ApiService   *ColorService
-	colorRequest *ColorRequest
+	ctx               context.Context
+	ApiService        *ColorService
+	colorApplyRequest *ColorApplyRequest
 }
 
-func (r ColorAPIApplyRequest) ColorRequest(colorRequest ColorRequest) ColorAPIApplyRequest {
-	r.colorRequest = &colorRequest
+func (r ColorAPIApplyRequest) ColorApplyRequest(colorApplyRequest ColorApplyRequest) ColorAPIApplyRequest {
+	r.colorApplyRequest = &colorApplyRequest
 	return r
 }
 
-func (r ColorAPIApplyRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r ColorAPIApplyRequest) Execute() (*ColorResult, *http.Response, error) {
 	return r.ApiService.applyExecute(r)
 }
 
@@ -164,13 +164,13 @@ func (a *ColorService) Apply(ctx context.Context) ColorAPIApplyRequest {
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *ColorService) applyExecute(r ColorAPIApplyRequest) (*HelperResult, *http.Response, error) {
+//	@return ColorResult
+func (a *ColorService) applyExecute(r ColorAPIApplyRequest) (*ColorResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *ColorResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ColorService.Apply")
@@ -183,8 +183,8 @@ func (a *ColorService) applyExecute(r ColorAPIApplyRequest) (*HelperResult, *htt
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.colorRequest == nil {
-		return localVarReturnValue, nil, reportError("colorRequest is required and must be specified")
+	if r.colorApplyRequest == nil {
+		return localVarReturnValue, nil, reportError("colorApplyRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -205,7 +205,7 @@ func (a *ColorService) applyExecute(r ColorAPIApplyRequest) (*HelperResult, *htt
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.colorRequest
+	localVarPostBody = r.colorApplyRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -244,17 +244,17 @@ func (a *ColorService) applyExecute(r ColorAPIApplyRequest) (*HelperResult, *htt
 }
 
 type ColorAPIApplyChannelRequest struct {
-	ctx          context.Context
-	ApiService   *ColorService
-	colorRequest *ColorRequest
+	ctx                      context.Context
+	ApiService               *ColorService
+	colorApplyChannelRequest *ColorApplyChannelRequest
 }
 
-func (r ColorAPIApplyChannelRequest) ColorRequest(colorRequest ColorRequest) ColorAPIApplyChannelRequest {
-	r.colorRequest = &colorRequest
+func (r ColorAPIApplyChannelRequest) ColorApplyChannelRequest(colorApplyChannelRequest ColorApplyChannelRequest) ColorAPIApplyChannelRequest {
+	r.colorApplyChannelRequest = &colorApplyChannelRequest
 	return r
 }
 
-func (r ColorAPIApplyChannelRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r ColorAPIApplyChannelRequest) Execute() (*ChannelResult, *http.Response, error) {
 	return r.ApiService.applyChannelExecute(r)
 }
 
@@ -275,13 +275,13 @@ func (a *ColorService) ApplyChannel(ctx context.Context) ColorAPIApplyChannelReq
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *ColorService) applyChannelExecute(r ColorAPIApplyChannelRequest) (*HelperResult, *http.Response, error) {
+//	@return ChannelResult
+func (a *ColorService) applyChannelExecute(r ColorAPIApplyChannelRequest) (*ChannelResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *ChannelResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ColorService.ApplyChannel")
@@ -294,8 +294,8 @@ func (a *ColorService) applyChannelExecute(r ColorAPIApplyChannelRequest) (*Help
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.colorRequest == nil {
-		return localVarReturnValue, nil, reportError("colorRequest is required and must be specified")
+	if r.colorApplyChannelRequest == nil {
+		return localVarReturnValue, nil, reportError("colorApplyChannelRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -316,7 +316,7 @@ func (a *ColorService) applyChannelExecute(r ColorAPIApplyChannelRequest) (*Help
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.colorRequest
+	localVarPostBody = r.colorApplyChannelRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -466,17 +466,17 @@ func (a *ColorService) callExecute(r ColorAPICallRequest) (*HelperResult, *http.
 }
 
 type ColorAPIComplementRequest struct {
-	ctx          context.Context
-	ApiService   *ColorService
-	colorRequest *ColorRequest
+	ctx                    context.Context
+	ApiService             *ColorService
+	colorComplementRequest *ColorComplementRequest
 }
 
-func (r ColorAPIComplementRequest) ColorRequest(colorRequest ColorRequest) ColorAPIComplementRequest {
-	r.colorRequest = &colorRequest
+func (r ColorAPIComplementRequest) ColorComplementRequest(colorComplementRequest ColorComplementRequest) ColorAPIComplementRequest {
+	r.colorComplementRequest = &colorComplementRequest
 	return r
 }
 
-func (r ColorAPIComplementRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r ColorAPIComplementRequest) Execute() (*ColorResult, *http.Response, error) {
 	return r.ApiService.complementExecute(r)
 }
 
@@ -497,13 +497,13 @@ func (a *ColorService) Complement(ctx context.Context) ColorAPIComplementRequest
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *ColorService) complementExecute(r ColorAPIComplementRequest) (*HelperResult, *http.Response, error) {
+//	@return ColorResult
+func (a *ColorService) complementExecute(r ColorAPIComplementRequest) (*ColorResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *ColorResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ColorService.Complement")
@@ -516,8 +516,8 @@ func (a *ColorService) complementExecute(r ColorAPIComplementRequest) (*HelperRe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.colorRequest == nil {
-		return localVarReturnValue, nil, reportError("colorRequest is required and must be specified")
+	if r.colorComplementRequest == nil {
+		return localVarReturnValue, nil, reportError("colorComplementRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -538,7 +538,7 @@ func (a *ColorService) complementExecute(r ColorAPIComplementRequest) (*HelperRe
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.colorRequest
+	localVarPostBody = r.colorComplementRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -577,17 +577,17 @@ func (a *ColorService) complementExecute(r ColorAPIComplementRequest) (*HelperRe
 }
 
 type ColorAPIDarkenRequest struct {
-	ctx          context.Context
-	ApiService   *ColorService
-	colorRequest *ColorRequest
+	ctx                context.Context
+	ApiService         *ColorService
+	colorDarkenRequest *ColorDarkenRequest
 }
 
-func (r ColorAPIDarkenRequest) ColorRequest(colorRequest ColorRequest) ColorAPIDarkenRequest {
-	r.colorRequest = &colorRequest
+func (r ColorAPIDarkenRequest) ColorDarkenRequest(colorDarkenRequest ColorDarkenRequest) ColorAPIDarkenRequest {
+	r.colorDarkenRequest = &colorDarkenRequest
 	return r
 }
 
-func (r ColorAPIDarkenRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r ColorAPIDarkenRequest) Execute() (*ColorResult, *http.Response, error) {
 	return r.ApiService.darkenExecute(r)
 }
 
@@ -608,13 +608,13 @@ func (a *ColorService) Darken(ctx context.Context) ColorAPIDarkenRequest {
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *ColorService) darkenExecute(r ColorAPIDarkenRequest) (*HelperResult, *http.Response, error) {
+//	@return ColorResult
+func (a *ColorService) darkenExecute(r ColorAPIDarkenRequest) (*ColorResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *ColorResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ColorService.Darken")
@@ -627,8 +627,8 @@ func (a *ColorService) darkenExecute(r ColorAPIDarkenRequest) (*HelperResult, *h
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.colorRequest == nil {
-		return localVarReturnValue, nil, reportError("colorRequest is required and must be specified")
+	if r.colorDarkenRequest == nil {
+		return localVarReturnValue, nil, reportError("colorDarkenRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -649,7 +649,7 @@ func (a *ColorService) darkenExecute(r ColorAPIDarkenRequest) (*HelperResult, *h
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.colorRequest
+	localVarPostBody = r.colorDarkenRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -688,17 +688,17 @@ func (a *ColorService) darkenExecute(r ColorAPIDarkenRequest) (*HelperResult, *h
 }
 
 type ColorAPIDesaturateRequest struct {
-	ctx          context.Context
-	ApiService   *ColorService
-	colorRequest *ColorRequest
+	ctx                    context.Context
+	ApiService             *ColorService
+	colorDesaturateRequest *ColorDesaturateRequest
 }
 
-func (r ColorAPIDesaturateRequest) ColorRequest(colorRequest ColorRequest) ColorAPIDesaturateRequest {
-	r.colorRequest = &colorRequest
+func (r ColorAPIDesaturateRequest) ColorDesaturateRequest(colorDesaturateRequest ColorDesaturateRequest) ColorAPIDesaturateRequest {
+	r.colorDesaturateRequest = &colorDesaturateRequest
 	return r
 }
 
-func (r ColorAPIDesaturateRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r ColorAPIDesaturateRequest) Execute() (*ColorResult, *http.Response, error) {
 	return r.ApiService.desaturateExecute(r)
 }
 
@@ -719,13 +719,13 @@ func (a *ColorService) Desaturate(ctx context.Context) ColorAPIDesaturateRequest
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *ColorService) desaturateExecute(r ColorAPIDesaturateRequest) (*HelperResult, *http.Response, error) {
+//	@return ColorResult
+func (a *ColorService) desaturateExecute(r ColorAPIDesaturateRequest) (*ColorResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *ColorResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ColorService.Desaturate")
@@ -738,8 +738,8 @@ func (a *ColorService) desaturateExecute(r ColorAPIDesaturateRequest) (*HelperRe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.colorRequest == nil {
-		return localVarReturnValue, nil, reportError("colorRequest is required and must be specified")
+	if r.colorDesaturateRequest == nil {
+		return localVarReturnValue, nil, reportError("colorDesaturateRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -760,7 +760,7 @@ func (a *ColorService) desaturateExecute(r ColorAPIDesaturateRequest) (*HelperRe
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.colorRequest
+	localVarPostBody = r.colorDesaturateRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -799,17 +799,17 @@ func (a *ColorService) desaturateExecute(r ColorAPIDesaturateRequest) (*HelperRe
 }
 
 type ColorAPIFadeRequest struct {
-	ctx          context.Context
-	ApiService   *ColorService
-	colorRequest *ColorRequest
+	ctx              context.Context
+	ApiService       *ColorService
+	colorFadeRequest *ColorFadeRequest
 }
 
-func (r ColorAPIFadeRequest) ColorRequest(colorRequest ColorRequest) ColorAPIFadeRequest {
-	r.colorRequest = &colorRequest
+func (r ColorAPIFadeRequest) ColorFadeRequest(colorFadeRequest ColorFadeRequest) ColorAPIFadeRequest {
+	r.colorFadeRequest = &colorFadeRequest
 	return r
 }
 
-func (r ColorAPIFadeRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r ColorAPIFadeRequest) Execute() (*ColorResult, *http.Response, error) {
 	return r.ApiService.fadeExecute(r)
 }
 
@@ -830,13 +830,13 @@ func (a *ColorService) Fade(ctx context.Context) ColorAPIFadeRequest {
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *ColorService) fadeExecute(r ColorAPIFadeRequest) (*HelperResult, *http.Response, error) {
+//	@return ColorResult
+func (a *ColorService) fadeExecute(r ColorAPIFadeRequest) (*ColorResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *ColorResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ColorService.Fade")
@@ -849,8 +849,8 @@ func (a *ColorService) fadeExecute(r ColorAPIFadeRequest) (*HelperResult, *http.
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.colorRequest == nil {
-		return localVarReturnValue, nil, reportError("colorRequest is required and must be specified")
+	if r.colorFadeRequest == nil {
+		return localVarReturnValue, nil, reportError("colorFadeRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -871,7 +871,7 @@ func (a *ColorService) fadeExecute(r ColorAPIFadeRequest) (*HelperResult, *http.
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.colorRequest
+	localVarPostBody = r.colorFadeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -910,17 +910,17 @@ func (a *ColorService) fadeExecute(r ColorAPIFadeRequest) (*HelperResult, *http.
 }
 
 type ColorAPIFadeInRequest struct {
-	ctx          context.Context
-	ApiService   *ColorService
-	colorRequest *ColorRequest
+	ctx                context.Context
+	ApiService         *ColorService
+	colorFadeInRequest *ColorFadeInRequest
 }
 
-func (r ColorAPIFadeInRequest) ColorRequest(colorRequest ColorRequest) ColorAPIFadeInRequest {
-	r.colorRequest = &colorRequest
+func (r ColorAPIFadeInRequest) ColorFadeInRequest(colorFadeInRequest ColorFadeInRequest) ColorAPIFadeInRequest {
+	r.colorFadeInRequest = &colorFadeInRequest
 	return r
 }
 
-func (r ColorAPIFadeInRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r ColorAPIFadeInRequest) Execute() (*ColorResult, *http.Response, error) {
 	return r.ApiService.fadeInExecute(r)
 }
 
@@ -941,13 +941,13 @@ func (a *ColorService) FadeIn(ctx context.Context) ColorAPIFadeInRequest {
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *ColorService) fadeInExecute(r ColorAPIFadeInRequest) (*HelperResult, *http.Response, error) {
+//	@return ColorResult
+func (a *ColorService) fadeInExecute(r ColorAPIFadeInRequest) (*ColorResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *ColorResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ColorService.FadeIn")
@@ -960,8 +960,8 @@ func (a *ColorService) fadeInExecute(r ColorAPIFadeInRequest) (*HelperResult, *h
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.colorRequest == nil {
-		return localVarReturnValue, nil, reportError("colorRequest is required and must be specified")
+	if r.colorFadeInRequest == nil {
+		return localVarReturnValue, nil, reportError("colorFadeInRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -982,7 +982,7 @@ func (a *ColorService) fadeInExecute(r ColorAPIFadeInRequest) (*HelperResult, *h
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.colorRequest
+	localVarPostBody = r.colorFadeInRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1021,17 +1021,17 @@ func (a *ColorService) fadeInExecute(r ColorAPIFadeInRequest) (*HelperResult, *h
 }
 
 type ColorAPIFadeOutRequest struct {
-	ctx          context.Context
-	ApiService   *ColorService
-	colorRequest *ColorRequest
+	ctx                 context.Context
+	ApiService          *ColorService
+	colorFadeOutRequest *ColorFadeOutRequest
 }
 
-func (r ColorAPIFadeOutRequest) ColorRequest(colorRequest ColorRequest) ColorAPIFadeOutRequest {
-	r.colorRequest = &colorRequest
+func (r ColorAPIFadeOutRequest) ColorFadeOutRequest(colorFadeOutRequest ColorFadeOutRequest) ColorAPIFadeOutRequest {
+	r.colorFadeOutRequest = &colorFadeOutRequest
 	return r
 }
 
-func (r ColorAPIFadeOutRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r ColorAPIFadeOutRequest) Execute() (*ColorResult, *http.Response, error) {
 	return r.ApiService.fadeOutExecute(r)
 }
 
@@ -1052,13 +1052,13 @@ func (a *ColorService) FadeOut(ctx context.Context) ColorAPIFadeOutRequest {
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *ColorService) fadeOutExecute(r ColorAPIFadeOutRequest) (*HelperResult, *http.Response, error) {
+//	@return ColorResult
+func (a *ColorService) fadeOutExecute(r ColorAPIFadeOutRequest) (*ColorResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *ColorResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ColorService.FadeOut")
@@ -1071,8 +1071,8 @@ func (a *ColorService) fadeOutExecute(r ColorAPIFadeOutRequest) (*HelperResult, 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.colorRequest == nil {
-		return localVarReturnValue, nil, reportError("colorRequest is required and must be specified")
+	if r.colorFadeOutRequest == nil {
+		return localVarReturnValue, nil, reportError("colorFadeOutRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1093,7 +1093,7 @@ func (a *ColorService) fadeOutExecute(r ColorAPIFadeOutRequest) (*HelperResult, 
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.colorRequest
+	localVarPostBody = r.colorFadeOutRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1132,17 +1132,17 @@ func (a *ColorService) fadeOutExecute(r ColorAPIFadeOutRequest) (*HelperResult, 
 }
 
 type ColorAPIFromSpaceRequest struct {
-	ctx          context.Context
-	ApiService   *ColorService
-	colorRequest *ColorRequest
+	ctx                   context.Context
+	ApiService            *ColorService
+	colorFromSpaceRequest *ColorFromSpaceRequest
 }
 
-func (r ColorAPIFromSpaceRequest) ColorRequest(colorRequest ColorRequest) ColorAPIFromSpaceRequest {
-	r.colorRequest = &colorRequest
+func (r ColorAPIFromSpaceRequest) ColorFromSpaceRequest(colorFromSpaceRequest ColorFromSpaceRequest) ColorAPIFromSpaceRequest {
+	r.colorFromSpaceRequest = &colorFromSpaceRequest
 	return r
 }
 
-func (r ColorAPIFromSpaceRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r ColorAPIFromSpaceRequest) Execute() (*ColorResult, *http.Response, error) {
 	return r.ApiService.fromSpaceExecute(r)
 }
 
@@ -1163,13 +1163,13 @@ func (a *ColorService) FromSpace(ctx context.Context) ColorAPIFromSpaceRequest {
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *ColorService) fromSpaceExecute(r ColorAPIFromSpaceRequest) (*HelperResult, *http.Response, error) {
+//	@return ColorResult
+func (a *ColorService) fromSpaceExecute(r ColorAPIFromSpaceRequest) (*ColorResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *ColorResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ColorService.FromSpace")
@@ -1182,8 +1182,8 @@ func (a *ColorService) fromSpaceExecute(r ColorAPIFromSpaceRequest) (*HelperResu
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.colorRequest == nil {
-		return localVarReturnValue, nil, reportError("colorRequest is required and must be specified")
+	if r.colorFromSpaceRequest == nil {
+		return localVarReturnValue, nil, reportError("colorFromSpaceRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1204,7 +1204,7 @@ func (a *ColorService) fromSpaceExecute(r ColorAPIFromSpaceRequest) (*HelperResu
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.colorRequest
+	localVarPostBody = r.colorFromSpaceRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1243,17 +1243,17 @@ func (a *ColorService) fromSpaceExecute(r ColorAPIFromSpaceRequest) (*HelperResu
 }
 
 type ColorAPIGradientRequest struct {
-	ctx          context.Context
-	ApiService   *ColorService
-	colorRequest *ColorRequest
+	ctx                  context.Context
+	ApiService           *ColorService
+	colorGradientRequest *ColorGradientRequest
 }
 
-func (r ColorAPIGradientRequest) ColorRequest(colorRequest ColorRequest) ColorAPIGradientRequest {
-	r.colorRequest = &colorRequest
+func (r ColorAPIGradientRequest) ColorGradientRequest(colorGradientRequest ColorGradientRequest) ColorAPIGradientRequest {
+	r.colorGradientRequest = &colorGradientRequest
 	return r
 }
 
-func (r ColorAPIGradientRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r ColorAPIGradientRequest) Execute() (*ColorResult, *http.Response, error) {
 	return r.ApiService.gradientExecute(r)
 }
 
@@ -1274,13 +1274,13 @@ func (a *ColorService) Gradient(ctx context.Context) ColorAPIGradientRequest {
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *ColorService) gradientExecute(r ColorAPIGradientRequest) (*HelperResult, *http.Response, error) {
+//	@return ColorResult
+func (a *ColorService) gradientExecute(r ColorAPIGradientRequest) (*ColorResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *ColorResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ColorService.Gradient")
@@ -1293,8 +1293,8 @@ func (a *ColorService) gradientExecute(r ColorAPIGradientRequest) (*HelperResult
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.colorRequest == nil {
-		return localVarReturnValue, nil, reportError("colorRequest is required and must be specified")
+	if r.colorGradientRequest == nil {
+		return localVarReturnValue, nil, reportError("colorGradientRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1315,7 +1315,7 @@ func (a *ColorService) gradientExecute(r ColorAPIGradientRequest) (*HelperResult
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.colorRequest
+	localVarPostBody = r.colorGradientRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1354,17 +1354,17 @@ func (a *ColorService) gradientExecute(r ColorAPIGradientRequest) (*HelperResult
 }
 
 type ColorAPIGradientChannelRequest struct {
-	ctx          context.Context
-	ApiService   *ColorService
-	colorRequest *ColorRequest
+	ctx                         context.Context
+	ApiService                  *ColorService
+	colorGradientChannelRequest *ColorGradientChannelRequest
 }
 
-func (r ColorAPIGradientChannelRequest) ColorRequest(colorRequest ColorRequest) ColorAPIGradientChannelRequest {
-	r.colorRequest = &colorRequest
+func (r ColorAPIGradientChannelRequest) ColorGradientChannelRequest(colorGradientChannelRequest ColorGradientChannelRequest) ColorAPIGradientChannelRequest {
+	r.colorGradientChannelRequest = &colorGradientChannelRequest
 	return r
 }
 
-func (r ColorAPIGradientChannelRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r ColorAPIGradientChannelRequest) Execute() (*ChannelResult, *http.Response, error) {
 	return r.ApiService.gradientChannelExecute(r)
 }
 
@@ -1385,13 +1385,13 @@ func (a *ColorService) GradientChannel(ctx context.Context) ColorAPIGradientChan
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *ColorService) gradientChannelExecute(r ColorAPIGradientChannelRequest) (*HelperResult, *http.Response, error) {
+//	@return ChannelResult
+func (a *ColorService) gradientChannelExecute(r ColorAPIGradientChannelRequest) (*ChannelResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *ChannelResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ColorService.GradientChannel")
@@ -1404,8 +1404,8 @@ func (a *ColorService) gradientChannelExecute(r ColorAPIGradientChannelRequest) 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.colorRequest == nil {
-		return localVarReturnValue, nil, reportError("colorRequest is required and must be specified")
+	if r.colorGradientChannelRequest == nil {
+		return localVarReturnValue, nil, reportError("colorGradientChannelRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1426,7 +1426,7 @@ func (a *ColorService) gradientChannelExecute(r ColorAPIGradientChannelRequest) 
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.colorRequest
+	localVarPostBody = r.colorGradientChannelRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1465,17 +1465,17 @@ func (a *ColorService) gradientChannelExecute(r ColorAPIGradientChannelRequest) 
 }
 
 type ColorAPIGrayscaleRequest struct {
-	ctx          context.Context
-	ApiService   *ColorService
-	colorRequest *ColorRequest
+	ctx                   context.Context
+	ApiService            *ColorService
+	colorGrayscaleRequest *ColorGrayscaleRequest
 }
 
-func (r ColorAPIGrayscaleRequest) ColorRequest(colorRequest ColorRequest) ColorAPIGrayscaleRequest {
-	r.colorRequest = &colorRequest
+func (r ColorAPIGrayscaleRequest) ColorGrayscaleRequest(colorGrayscaleRequest ColorGrayscaleRequest) ColorAPIGrayscaleRequest {
+	r.colorGrayscaleRequest = &colorGrayscaleRequest
 	return r
 }
 
-func (r ColorAPIGrayscaleRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r ColorAPIGrayscaleRequest) Execute() (*ColorResult, *http.Response, error) {
 	return r.ApiService.grayscaleExecute(r)
 }
 
@@ -1496,13 +1496,13 @@ func (a *ColorService) Grayscale(ctx context.Context) ColorAPIGrayscaleRequest {
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *ColorService) grayscaleExecute(r ColorAPIGrayscaleRequest) (*HelperResult, *http.Response, error) {
+//	@return ColorResult
+func (a *ColorService) grayscaleExecute(r ColorAPIGrayscaleRequest) (*ColorResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *ColorResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ColorService.Grayscale")
@@ -1515,8 +1515,8 @@ func (a *ColorService) grayscaleExecute(r ColorAPIGrayscaleRequest) (*HelperResu
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.colorRequest == nil {
-		return localVarReturnValue, nil, reportError("colorRequest is required and must be specified")
+	if r.colorGrayscaleRequest == nil {
+		return localVarReturnValue, nil, reportError("colorGrayscaleRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1537,7 +1537,7 @@ func (a *ColorService) grayscaleExecute(r ColorAPIGrayscaleRequest) (*HelperResu
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.colorRequest
+	localVarPostBody = r.colorGrayscaleRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1576,17 +1576,17 @@ func (a *ColorService) grayscaleExecute(r ColorAPIGrayscaleRequest) (*HelperResu
 }
 
 type ColorAPIInvertRequest struct {
-	ctx          context.Context
-	ApiService   *ColorService
-	colorRequest *ColorRequest
+	ctx                context.Context
+	ApiService         *ColorService
+	colorInvertRequest *ColorInvertRequest
 }
 
-func (r ColorAPIInvertRequest) ColorRequest(colorRequest ColorRequest) ColorAPIInvertRequest {
-	r.colorRequest = &colorRequest
+func (r ColorAPIInvertRequest) ColorInvertRequest(colorInvertRequest ColorInvertRequest) ColorAPIInvertRequest {
+	r.colorInvertRequest = &colorInvertRequest
 	return r
 }
 
-func (r ColorAPIInvertRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r ColorAPIInvertRequest) Execute() (*ColorResult, *http.Response, error) {
 	return r.ApiService.invertExecute(r)
 }
 
@@ -1607,13 +1607,13 @@ func (a *ColorService) Invert(ctx context.Context) ColorAPIInvertRequest {
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *ColorService) invertExecute(r ColorAPIInvertRequest) (*HelperResult, *http.Response, error) {
+//	@return ColorResult
+func (a *ColorService) invertExecute(r ColorAPIInvertRequest) (*ColorResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *ColorResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ColorService.Invert")
@@ -1626,8 +1626,8 @@ func (a *ColorService) invertExecute(r ColorAPIInvertRequest) (*HelperResult, *h
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.colorRequest == nil {
-		return localVarReturnValue, nil, reportError("colorRequest is required and must be specified")
+	if r.colorInvertRequest == nil {
+		return localVarReturnValue, nil, reportError("colorInvertRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1648,7 +1648,7 @@ func (a *ColorService) invertExecute(r ColorAPIInvertRequest) (*HelperResult, *h
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.colorRequest
+	localVarPostBody = r.colorInvertRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1687,17 +1687,17 @@ func (a *ColorService) invertExecute(r ColorAPIInvertRequest) (*HelperResult, *h
 }
 
 type ColorAPILightenRequest struct {
-	ctx          context.Context
-	ApiService   *ColorService
-	colorRequest *ColorRequest
+	ctx                 context.Context
+	ApiService          *ColorService
+	colorLightenRequest *ColorLightenRequest
 }
 
-func (r ColorAPILightenRequest) ColorRequest(colorRequest ColorRequest) ColorAPILightenRequest {
-	r.colorRequest = &colorRequest
+func (r ColorAPILightenRequest) ColorLightenRequest(colorLightenRequest ColorLightenRequest) ColorAPILightenRequest {
+	r.colorLightenRequest = &colorLightenRequest
 	return r
 }
 
-func (r ColorAPILightenRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r ColorAPILightenRequest) Execute() (*ColorResult, *http.Response, error) {
 	return r.ApiService.lightenExecute(r)
 }
 
@@ -1718,13 +1718,13 @@ func (a *ColorService) Lighten(ctx context.Context) ColorAPILightenRequest {
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *ColorService) lightenExecute(r ColorAPILightenRequest) (*HelperResult, *http.Response, error) {
+//	@return ColorResult
+func (a *ColorService) lightenExecute(r ColorAPILightenRequest) (*ColorResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *ColorResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ColorService.Lighten")
@@ -1737,8 +1737,8 @@ func (a *ColorService) lightenExecute(r ColorAPILightenRequest) (*HelperResult, 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.colorRequest == nil {
-		return localVarReturnValue, nil, reportError("colorRequest is required and must be specified")
+	if r.colorLightenRequest == nil {
+		return localVarReturnValue, nil, reportError("colorLightenRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1759,7 +1759,7 @@ func (a *ColorService) lightenExecute(r ColorAPILightenRequest) (*HelperResult, 
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.colorRequest
+	localVarPostBody = r.colorLightenRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1798,17 +1798,17 @@ func (a *ColorService) lightenExecute(r ColorAPILightenRequest) (*HelperResult, 
 }
 
 type ColorAPIMixRequest struct {
-	ctx          context.Context
-	ApiService   *ColorService
-	colorRequest *ColorRequest
+	ctx             context.Context
+	ApiService      *ColorService
+	colorMixRequest *ColorMixRequest
 }
 
-func (r ColorAPIMixRequest) ColorRequest(colorRequest ColorRequest) ColorAPIMixRequest {
-	r.colorRequest = &colorRequest
+func (r ColorAPIMixRequest) ColorMixRequest(colorMixRequest ColorMixRequest) ColorAPIMixRequest {
+	r.colorMixRequest = &colorMixRequest
 	return r
 }
 
-func (r ColorAPIMixRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r ColorAPIMixRequest) Execute() (*ColorResult, *http.Response, error) {
 	return r.ApiService.mixExecute(r)
 }
 
@@ -1829,13 +1829,13 @@ func (a *ColorService) Mix(ctx context.Context) ColorAPIMixRequest {
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *ColorService) mixExecute(r ColorAPIMixRequest) (*HelperResult, *http.Response, error) {
+//	@return ColorResult
+func (a *ColorService) mixExecute(r ColorAPIMixRequest) (*ColorResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *ColorResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ColorService.Mix")
@@ -1848,8 +1848,8 @@ func (a *ColorService) mixExecute(r ColorAPIMixRequest) (*HelperResult, *http.Re
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.colorRequest == nil {
-		return localVarReturnValue, nil, reportError("colorRequest is required and must be specified")
+	if r.colorMixRequest == nil {
+		return localVarReturnValue, nil, reportError("colorMixRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1870,7 +1870,7 @@ func (a *ColorService) mixExecute(r ColorAPIMixRequest) (*HelperResult, *http.Re
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.colorRequest
+	localVarPostBody = r.colorMixRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1909,17 +1909,17 @@ func (a *ColorService) mixExecute(r ColorAPIMixRequest) (*HelperResult, *http.Re
 }
 
 type ColorAPIOffsetRequest struct {
-	ctx          context.Context
-	ApiService   *ColorService
-	colorRequest *ColorRequest
+	ctx                context.Context
+	ApiService         *ColorService
+	colorOffsetRequest *ColorOffsetRequest
 }
 
-func (r ColorAPIOffsetRequest) ColorRequest(colorRequest ColorRequest) ColorAPIOffsetRequest {
-	r.colorRequest = &colorRequest
+func (r ColorAPIOffsetRequest) ColorOffsetRequest(colorOffsetRequest ColorOffsetRequest) ColorAPIOffsetRequest {
+	r.colorOffsetRequest = &colorOffsetRequest
 	return r
 }
 
-func (r ColorAPIOffsetRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r ColorAPIOffsetRequest) Execute() (*ColorResult, *http.Response, error) {
 	return r.ApiService.offsetExecute(r)
 }
 
@@ -1940,13 +1940,13 @@ func (a *ColorService) Offset(ctx context.Context) ColorAPIOffsetRequest {
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *ColorService) offsetExecute(r ColorAPIOffsetRequest) (*HelperResult, *http.Response, error) {
+//	@return ColorResult
+func (a *ColorService) offsetExecute(r ColorAPIOffsetRequest) (*ColorResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *ColorResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ColorService.Offset")
@@ -1959,8 +1959,8 @@ func (a *ColorService) offsetExecute(r ColorAPIOffsetRequest) (*HelperResult, *h
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.colorRequest == nil {
-		return localVarReturnValue, nil, reportError("colorRequest is required and must be specified")
+	if r.colorOffsetRequest == nil {
+		return localVarReturnValue, nil, reportError("colorOffsetRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1981,7 +1981,7 @@ func (a *ColorService) offsetExecute(r ColorAPIOffsetRequest) (*HelperResult, *h
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.colorRequest
+	localVarPostBody = r.colorOffsetRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2020,17 +2020,17 @@ func (a *ColorService) offsetExecute(r ColorAPIOffsetRequest) (*HelperResult, *h
 }
 
 type ColorAPIOffsetChannelRequest struct {
-	ctx          context.Context
-	ApiService   *ColorService
-	colorRequest *ColorRequest
+	ctx                       context.Context
+	ApiService                *ColorService
+	colorOffsetChannelRequest *ColorOffsetChannelRequest
 }
 
-func (r ColorAPIOffsetChannelRequest) ColorRequest(colorRequest ColorRequest) ColorAPIOffsetChannelRequest {
-	r.colorRequest = &colorRequest
+func (r ColorAPIOffsetChannelRequest) ColorOffsetChannelRequest(colorOffsetChannelRequest ColorOffsetChannelRequest) ColorAPIOffsetChannelRequest {
+	r.colorOffsetChannelRequest = &colorOffsetChannelRequest
 	return r
 }
 
-func (r ColorAPIOffsetChannelRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r ColorAPIOffsetChannelRequest) Execute() (*ChannelResult, *http.Response, error) {
 	return r.ApiService.offsetChannelExecute(r)
 }
 
@@ -2051,13 +2051,13 @@ func (a *ColorService) OffsetChannel(ctx context.Context) ColorAPIOffsetChannelR
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *ColorService) offsetChannelExecute(r ColorAPIOffsetChannelRequest) (*HelperResult, *http.Response, error) {
+//	@return ChannelResult
+func (a *ColorService) offsetChannelExecute(r ColorAPIOffsetChannelRequest) (*ChannelResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *ChannelResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ColorService.OffsetChannel")
@@ -2070,8 +2070,8 @@ func (a *ColorService) offsetChannelExecute(r ColorAPIOffsetChannelRequest) (*He
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.colorRequest == nil {
-		return localVarReturnValue, nil, reportError("colorRequest is required and must be specified")
+	if r.colorOffsetChannelRequest == nil {
+		return localVarReturnValue, nil, reportError("colorOffsetChannelRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -2092,7 +2092,7 @@ func (a *ColorService) offsetChannelExecute(r ColorAPIOffsetChannelRequest) (*He
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.colorRequest
+	localVarPostBody = r.colorOffsetChannelRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2131,17 +2131,17 @@ func (a *ColorService) offsetChannelExecute(r ColorAPIOffsetChannelRequest) (*He
 }
 
 type ColorAPIOpacifyRequest struct {
-	ctx          context.Context
-	ApiService   *ColorService
-	colorRequest *ColorRequest
+	ctx                 context.Context
+	ApiService          *ColorService
+	colorOpacifyRequest *ColorOpacifyRequest
 }
 
-func (r ColorAPIOpacifyRequest) ColorRequest(colorRequest ColorRequest) ColorAPIOpacifyRequest {
-	r.colorRequest = &colorRequest
+func (r ColorAPIOpacifyRequest) ColorOpacifyRequest(colorOpacifyRequest ColorOpacifyRequest) ColorAPIOpacifyRequest {
+	r.colorOpacifyRequest = &colorOpacifyRequest
 	return r
 }
 
-func (r ColorAPIOpacifyRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r ColorAPIOpacifyRequest) Execute() (*ColorResult, *http.Response, error) {
 	return r.ApiService.opacifyExecute(r)
 }
 
@@ -2162,13 +2162,13 @@ func (a *ColorService) Opacify(ctx context.Context) ColorAPIOpacifyRequest {
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *ColorService) opacifyExecute(r ColorAPIOpacifyRequest) (*HelperResult, *http.Response, error) {
+//	@return ColorResult
+func (a *ColorService) opacifyExecute(r ColorAPIOpacifyRequest) (*ColorResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *ColorResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ColorService.Opacify")
@@ -2181,8 +2181,8 @@ func (a *ColorService) opacifyExecute(r ColorAPIOpacifyRequest) (*HelperResult, 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.colorRequest == nil {
-		return localVarReturnValue, nil, reportError("colorRequest is required and must be specified")
+	if r.colorOpacifyRequest == nil {
+		return localVarReturnValue, nil, reportError("colorOpacifyRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -2203,7 +2203,7 @@ func (a *ColorService) opacifyExecute(r ColorAPIOpacifyRequest) (*HelperResult, 
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.colorRequest
+	localVarPostBody = r.colorOpacifyRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2242,17 +2242,17 @@ func (a *ColorService) opacifyExecute(r ColorAPIOpacifyRequest) (*HelperResult, 
 }
 
 type ColorAPIRandomizeRequest struct {
-	ctx          context.Context
-	ApiService   *ColorService
-	colorRequest *ColorRequest
+	ctx                   context.Context
+	ApiService            *ColorService
+	colorRandomizeRequest *ColorRandomizeRequest
 }
 
-func (r ColorAPIRandomizeRequest) ColorRequest(colorRequest ColorRequest) ColorAPIRandomizeRequest {
-	r.colorRequest = &colorRequest
+func (r ColorAPIRandomizeRequest) ColorRandomizeRequest(colorRandomizeRequest ColorRandomizeRequest) ColorAPIRandomizeRequest {
+	r.colorRandomizeRequest = &colorRandomizeRequest
 	return r
 }
 
-func (r ColorAPIRandomizeRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r ColorAPIRandomizeRequest) Execute() (*ColorResult, *http.Response, error) {
 	return r.ApiService.randomizeExecute(r)
 }
 
@@ -2273,13 +2273,13 @@ func (a *ColorService) Randomize(ctx context.Context) ColorAPIRandomizeRequest {
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *ColorService) randomizeExecute(r ColorAPIRandomizeRequest) (*HelperResult, *http.Response, error) {
+//	@return ColorResult
+func (a *ColorService) randomizeExecute(r ColorAPIRandomizeRequest) (*ColorResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *ColorResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ColorService.Randomize")
@@ -2292,8 +2292,8 @@ func (a *ColorService) randomizeExecute(r ColorAPIRandomizeRequest) (*HelperResu
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.colorRequest == nil {
-		return localVarReturnValue, nil, reportError("colorRequest is required and must be specified")
+	if r.colorRandomizeRequest == nil {
+		return localVarReturnValue, nil, reportError("colorRandomizeRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -2314,7 +2314,7 @@ func (a *ColorService) randomizeExecute(r ColorAPIRandomizeRequest) (*HelperResu
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.colorRequest
+	localVarPostBody = r.colorRandomizeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2353,17 +2353,17 @@ func (a *ColorService) randomizeExecute(r ColorAPIRandomizeRequest) (*HelperResu
 }
 
 type ColorAPIRandomizeChannelRequest struct {
-	ctx          context.Context
-	ApiService   *ColorService
-	colorRequest *ColorRequest
+	ctx                          context.Context
+	ApiService                   *ColorService
+	colorRandomizeChannelRequest *ColorRandomizeChannelRequest
 }
 
-func (r ColorAPIRandomizeChannelRequest) ColorRequest(colorRequest ColorRequest) ColorAPIRandomizeChannelRequest {
-	r.colorRequest = &colorRequest
+func (r ColorAPIRandomizeChannelRequest) ColorRandomizeChannelRequest(colorRandomizeChannelRequest ColorRandomizeChannelRequest) ColorAPIRandomizeChannelRequest {
+	r.colorRandomizeChannelRequest = &colorRandomizeChannelRequest
 	return r
 }
 
-func (r ColorAPIRandomizeChannelRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r ColorAPIRandomizeChannelRequest) Execute() (*ChannelResult, *http.Response, error) {
 	return r.ApiService.randomizeChannelExecute(r)
 }
 
@@ -2384,13 +2384,13 @@ func (a *ColorService) RandomizeChannel(ctx context.Context) ColorAPIRandomizeCh
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *ColorService) randomizeChannelExecute(r ColorAPIRandomizeChannelRequest) (*HelperResult, *http.Response, error) {
+//	@return ChannelResult
+func (a *ColorService) randomizeChannelExecute(r ColorAPIRandomizeChannelRequest) (*ChannelResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *ChannelResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ColorService.RandomizeChannel")
@@ -2403,8 +2403,8 @@ func (a *ColorService) randomizeChannelExecute(r ColorAPIRandomizeChannelRequest
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.colorRequest == nil {
-		return localVarReturnValue, nil, reportError("colorRequest is required and must be specified")
+	if r.colorRandomizeChannelRequest == nil {
+		return localVarReturnValue, nil, reportError("colorRandomizeChannelRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -2425,7 +2425,7 @@ func (a *ColorService) randomizeChannelExecute(r ColorAPIRandomizeChannelRequest
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.colorRequest
+	localVarPostBody = r.colorRandomizeChannelRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2464,17 +2464,17 @@ func (a *ColorService) randomizeChannelExecute(r ColorAPIRandomizeChannelRequest
 }
 
 type ColorAPIRotateHueRequest struct {
-	ctx          context.Context
-	ApiService   *ColorService
-	colorRequest *ColorRequest
+	ctx                   context.Context
+	ApiService            *ColorService
+	colorRotateHueRequest *ColorRotateHueRequest
 }
 
-func (r ColorAPIRotateHueRequest) ColorRequest(colorRequest ColorRequest) ColorAPIRotateHueRequest {
-	r.colorRequest = &colorRequest
+func (r ColorAPIRotateHueRequest) ColorRotateHueRequest(colorRotateHueRequest ColorRotateHueRequest) ColorAPIRotateHueRequest {
+	r.colorRotateHueRequest = &colorRotateHueRequest
 	return r
 }
 
-func (r ColorAPIRotateHueRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r ColorAPIRotateHueRequest) Execute() (*ColorResult, *http.Response, error) {
 	return r.ApiService.rotateHueExecute(r)
 }
 
@@ -2495,13 +2495,13 @@ func (a *ColorService) RotateHue(ctx context.Context) ColorAPIRotateHueRequest {
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *ColorService) rotateHueExecute(r ColorAPIRotateHueRequest) (*HelperResult, *http.Response, error) {
+//	@return ColorResult
+func (a *ColorService) rotateHueExecute(r ColorAPIRotateHueRequest) (*ColorResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *ColorResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ColorService.RotateHue")
@@ -2514,8 +2514,8 @@ func (a *ColorService) rotateHueExecute(r ColorAPIRotateHueRequest) (*HelperResu
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.colorRequest == nil {
-		return localVarReturnValue, nil, reportError("colorRequest is required and must be specified")
+	if r.colorRotateHueRequest == nil {
+		return localVarReturnValue, nil, reportError("colorRotateHueRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -2536,7 +2536,7 @@ func (a *ColorService) rotateHueExecute(r ColorAPIRotateHueRequest) (*HelperResu
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.colorRequest
+	localVarPostBody = r.colorRotateHueRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2575,17 +2575,17 @@ func (a *ColorService) rotateHueExecute(r ColorAPIRotateHueRequest) (*HelperResu
 }
 
 type ColorAPISaturateRequest struct {
-	ctx          context.Context
-	ApiService   *ColorService
-	colorRequest *ColorRequest
+	ctx                  context.Context
+	ApiService           *ColorService
+	colorSaturateRequest *ColorSaturateRequest
 }
 
-func (r ColorAPISaturateRequest) ColorRequest(colorRequest ColorRequest) ColorAPISaturateRequest {
-	r.colorRequest = &colorRequest
+func (r ColorAPISaturateRequest) ColorSaturateRequest(colorSaturateRequest ColorSaturateRequest) ColorAPISaturateRequest {
+	r.colorSaturateRequest = &colorSaturateRequest
 	return r
 }
 
-func (r ColorAPISaturateRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r ColorAPISaturateRequest) Execute() (*ColorResult, *http.Response, error) {
 	return r.ApiService.saturateExecute(r)
 }
 
@@ -2606,13 +2606,13 @@ func (a *ColorService) Saturate(ctx context.Context) ColorAPISaturateRequest {
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *ColorService) saturateExecute(r ColorAPISaturateRequest) (*HelperResult, *http.Response, error) {
+//	@return ColorResult
+func (a *ColorService) saturateExecute(r ColorAPISaturateRequest) (*ColorResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *ColorResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ColorService.Saturate")
@@ -2625,8 +2625,8 @@ func (a *ColorService) saturateExecute(r ColorAPISaturateRequest) (*HelperResult
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.colorRequest == nil {
-		return localVarReturnValue, nil, reportError("colorRequest is required and must be specified")
+	if r.colorSaturateRequest == nil {
+		return localVarReturnValue, nil, reportError("colorSaturateRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -2647,7 +2647,7 @@ func (a *ColorService) saturateExecute(r ColorAPISaturateRequest) (*HelperResult
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.colorRequest
+	localVarPostBody = r.colorSaturateRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2686,17 +2686,17 @@ func (a *ColorService) saturateExecute(r ColorAPISaturateRequest) (*HelperResult
 }
 
 type ColorAPIScaleRequest struct {
-	ctx          context.Context
-	ApiService   *ColorService
-	colorRequest *ColorRequest
+	ctx               context.Context
+	ApiService        *ColorService
+	colorScaleRequest *ColorScaleRequest
 }
 
-func (r ColorAPIScaleRequest) ColorRequest(colorRequest ColorRequest) ColorAPIScaleRequest {
-	r.colorRequest = &colorRequest
+func (r ColorAPIScaleRequest) ColorScaleRequest(colorScaleRequest ColorScaleRequest) ColorAPIScaleRequest {
+	r.colorScaleRequest = &colorScaleRequest
 	return r
 }
 
-func (r ColorAPIScaleRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r ColorAPIScaleRequest) Execute() (*ColorResult, *http.Response, error) {
 	return r.ApiService.scaleExecute(r)
 }
 
@@ -2717,13 +2717,13 @@ func (a *ColorService) Scale(ctx context.Context) ColorAPIScaleRequest {
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *ColorService) scaleExecute(r ColorAPIScaleRequest) (*HelperResult, *http.Response, error) {
+//	@return ColorResult
+func (a *ColorService) scaleExecute(r ColorAPIScaleRequest) (*ColorResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *ColorResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ColorService.Scale")
@@ -2736,8 +2736,8 @@ func (a *ColorService) scaleExecute(r ColorAPIScaleRequest) (*HelperResult, *htt
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.colorRequest == nil {
-		return localVarReturnValue, nil, reportError("colorRequest is required and must be specified")
+	if r.colorScaleRequest == nil {
+		return localVarReturnValue, nil, reportError("colorScaleRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -2758,7 +2758,7 @@ func (a *ColorService) scaleExecute(r ColorAPIScaleRequest) (*HelperResult, *htt
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.colorRequest
+	localVarPostBody = r.colorScaleRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2797,17 +2797,17 @@ func (a *ColorService) scaleExecute(r ColorAPIScaleRequest) (*HelperResult, *htt
 }
 
 type ColorAPIScaleChannelRequest struct {
-	ctx          context.Context
-	ApiService   *ColorService
-	colorRequest *ColorRequest
+	ctx                      context.Context
+	ApiService               *ColorService
+	colorScaleChannelRequest *ColorScaleChannelRequest
 }
 
-func (r ColorAPIScaleChannelRequest) ColorRequest(colorRequest ColorRequest) ColorAPIScaleChannelRequest {
-	r.colorRequest = &colorRequest
+func (r ColorAPIScaleChannelRequest) ColorScaleChannelRequest(colorScaleChannelRequest ColorScaleChannelRequest) ColorAPIScaleChannelRequest {
+	r.colorScaleChannelRequest = &colorScaleChannelRequest
 	return r
 }
 
-func (r ColorAPIScaleChannelRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r ColorAPIScaleChannelRequest) Execute() (*ChannelResult, *http.Response, error) {
 	return r.ApiService.scaleChannelExecute(r)
 }
 
@@ -2828,13 +2828,13 @@ func (a *ColorService) ScaleChannel(ctx context.Context) ColorAPIScaleChannelReq
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *ColorService) scaleChannelExecute(r ColorAPIScaleChannelRequest) (*HelperResult, *http.Response, error) {
+//	@return ChannelResult
+func (a *ColorService) scaleChannelExecute(r ColorAPIScaleChannelRequest) (*ChannelResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *ChannelResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ColorService.ScaleChannel")
@@ -2847,8 +2847,8 @@ func (a *ColorService) scaleChannelExecute(r ColorAPIScaleChannelRequest) (*Help
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.colorRequest == nil {
-		return localVarReturnValue, nil, reportError("colorRequest is required and must be specified")
+	if r.colorScaleChannelRequest == nil {
+		return localVarReturnValue, nil, reportError("colorScaleChannelRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -2869,7 +2869,7 @@ func (a *ColorService) scaleChannelExecute(r ColorAPIScaleChannelRequest) (*Help
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.colorRequest
+	localVarPostBody = r.colorScaleChannelRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -2908,17 +2908,17 @@ func (a *ColorService) scaleChannelExecute(r ColorAPIScaleChannelRequest) (*Help
 }
 
 type ColorAPISetComponentRequest struct {
-	ctx          context.Context
-	ApiService   *ColorService
-	colorRequest *ColorRequest
+	ctx                      context.Context
+	ApiService               *ColorService
+	colorSetComponentRequest *ColorSetComponentRequest
 }
 
-func (r ColorAPISetComponentRequest) ColorRequest(colorRequest ColorRequest) ColorAPISetComponentRequest {
-	r.colorRequest = &colorRequest
+func (r ColorAPISetComponentRequest) ColorSetComponentRequest(colorSetComponentRequest ColorSetComponentRequest) ColorAPISetComponentRequest {
+	r.colorSetComponentRequest = &colorSetComponentRequest
 	return r
 }
 
-func (r ColorAPISetComponentRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r ColorAPISetComponentRequest) Execute() (*ColorResult, *http.Response, error) {
 	return r.ApiService.setComponentExecute(r)
 }
 
@@ -2939,13 +2939,13 @@ func (a *ColorService) SetComponent(ctx context.Context) ColorAPISetComponentReq
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *ColorService) setComponentExecute(r ColorAPISetComponentRequest) (*HelperResult, *http.Response, error) {
+//	@return ColorResult
+func (a *ColorService) setComponentExecute(r ColorAPISetComponentRequest) (*ColorResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *ColorResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ColorService.SetComponent")
@@ -2958,8 +2958,8 @@ func (a *ColorService) setComponentExecute(r ColorAPISetComponentRequest) (*Help
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.colorRequest == nil {
-		return localVarReturnValue, nil, reportError("colorRequest is required and must be specified")
+	if r.colorSetComponentRequest == nil {
+		return localVarReturnValue, nil, reportError("colorSetComponentRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -2980,7 +2980,7 @@ func (a *ColorService) setComponentExecute(r ColorAPISetComponentRequest) (*Help
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.colorRequest
+	localVarPostBody = r.colorSetComponentRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -3019,17 +3019,17 @@ func (a *ColorService) setComponentExecute(r ColorAPISetComponentRequest) (*Help
 }
 
 type ColorAPIShadeRequest struct {
-	ctx          context.Context
-	ApiService   *ColorService
-	colorRequest *ColorRequest
+	ctx               context.Context
+	ApiService        *ColorService
+	colorShadeRequest *ColorShadeRequest
 }
 
-func (r ColorAPIShadeRequest) ColorRequest(colorRequest ColorRequest) ColorAPIShadeRequest {
-	r.colorRequest = &colorRequest
+func (r ColorAPIShadeRequest) ColorShadeRequest(colorShadeRequest ColorShadeRequest) ColorAPIShadeRequest {
+	r.colorShadeRequest = &colorShadeRequest
 	return r
 }
 
-func (r ColorAPIShadeRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r ColorAPIShadeRequest) Execute() (*ColorResult, *http.Response, error) {
 	return r.ApiService.shadeExecute(r)
 }
 
@@ -3050,13 +3050,13 @@ func (a *ColorService) Shade(ctx context.Context) ColorAPIShadeRequest {
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *ColorService) shadeExecute(r ColorAPIShadeRequest) (*HelperResult, *http.Response, error) {
+//	@return ColorResult
+func (a *ColorService) shadeExecute(r ColorAPIShadeRequest) (*ColorResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *ColorResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ColorService.Shade")
@@ -3069,8 +3069,8 @@ func (a *ColorService) shadeExecute(r ColorAPIShadeRequest) (*HelperResult, *htt
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.colorRequest == nil {
-		return localVarReturnValue, nil, reportError("colorRequest is required and must be specified")
+	if r.colorShadeRequest == nil {
+		return localVarReturnValue, nil, reportError("colorShadeRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -3091,7 +3091,7 @@ func (a *ColorService) shadeExecute(r ColorAPIShadeRequest) (*HelperResult, *htt
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.colorRequest
+	localVarPostBody = r.colorShadeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -3130,17 +3130,17 @@ func (a *ColorService) shadeExecute(r ColorAPIShadeRequest) (*HelperResult, *htt
 }
 
 type ColorAPITintRequest struct {
-	ctx          context.Context
-	ApiService   *ColorService
-	colorRequest *ColorRequest
+	ctx              context.Context
+	ApiService       *ColorService
+	colorTintRequest *ColorTintRequest
 }
 
-func (r ColorAPITintRequest) ColorRequest(colorRequest ColorRequest) ColorAPITintRequest {
-	r.colorRequest = &colorRequest
+func (r ColorAPITintRequest) ColorTintRequest(colorTintRequest ColorTintRequest) ColorAPITintRequest {
+	r.colorTintRequest = &colorTintRequest
 	return r
 }
 
-func (r ColorAPITintRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r ColorAPITintRequest) Execute() (*ColorResult, *http.Response, error) {
 	return r.ApiService.tintExecute(r)
 }
 
@@ -3161,13 +3161,13 @@ func (a *ColorService) Tint(ctx context.Context) ColorAPITintRequest {
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *ColorService) tintExecute(r ColorAPITintRequest) (*HelperResult, *http.Response, error) {
+//	@return ColorResult
+func (a *ColorService) tintExecute(r ColorAPITintRequest) (*ColorResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *ColorResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ColorService.Tint")
@@ -3180,8 +3180,8 @@ func (a *ColorService) tintExecute(r ColorAPITintRequest) (*HelperResult, *http.
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.colorRequest == nil {
-		return localVarReturnValue, nil, reportError("colorRequest is required and must be specified")
+	if r.colorTintRequest == nil {
+		return localVarReturnValue, nil, reportError("colorTintRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -3202,7 +3202,7 @@ func (a *ColorService) tintExecute(r ColorAPITintRequest) (*HelperResult, *http.
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.colorRequest
+	localVarPostBody = r.colorTintRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -3241,17 +3241,17 @@ func (a *ColorService) tintExecute(r ColorAPITintRequest) (*HelperResult, *http.
 }
 
 type ColorAPIToSpaceRequest struct {
-	ctx          context.Context
-	ApiService   *ColorService
-	colorRequest *ColorRequest
+	ctx                 context.Context
+	ApiService          *ColorService
+	colorToSpaceRequest *ColorToSpaceRequest
 }
 
-func (r ColorAPIToSpaceRequest) ColorRequest(colorRequest ColorRequest) ColorAPIToSpaceRequest {
-	r.colorRequest = &colorRequest
+func (r ColorAPIToSpaceRequest) ColorToSpaceRequest(colorToSpaceRequest ColorToSpaceRequest) ColorAPIToSpaceRequest {
+	r.colorToSpaceRequest = &colorToSpaceRequest
 	return r
 }
 
-func (r ColorAPIToSpaceRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r ColorAPIToSpaceRequest) Execute() (*NumberListResult, *http.Response, error) {
 	return r.ApiService.toSpaceExecute(r)
 }
 
@@ -3272,13 +3272,13 @@ func (a *ColorService) ToSpace(ctx context.Context) ColorAPIToSpaceRequest {
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *ColorService) toSpaceExecute(r ColorAPIToSpaceRequest) (*HelperResult, *http.Response, error) {
+//	@return NumberListResult
+func (a *ColorService) toSpaceExecute(r ColorAPIToSpaceRequest) (*NumberListResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *NumberListResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ColorService.ToSpace")
@@ -3291,8 +3291,8 @@ func (a *ColorService) toSpaceExecute(r ColorAPIToSpaceRequest) (*HelperResult, 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.colorRequest == nil {
-		return localVarReturnValue, nil, reportError("colorRequest is required and must be specified")
+	if r.colorToSpaceRequest == nil {
+		return localVarReturnValue, nil, reportError("colorToSpaceRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -3313,7 +3313,7 @@ func (a *ColorService) toSpaceExecute(r ColorAPIToSpaceRequest) (*HelperResult, 
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.colorRequest
+	localVarPostBody = r.colorToSpaceRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -3352,17 +3352,17 @@ func (a *ColorService) toSpaceExecute(r ColorAPIToSpaceRequest) (*HelperResult, 
 }
 
 type ColorAPITransparentizeRequest struct {
-	ctx          context.Context
-	ApiService   *ColorService
-	colorRequest *ColorRequest
+	ctx                        context.Context
+	ApiService                 *ColorService
+	colorTransparentizeRequest *ColorTransparentizeRequest
 }
 
-func (r ColorAPITransparentizeRequest) ColorRequest(colorRequest ColorRequest) ColorAPITransparentizeRequest {
-	r.colorRequest = &colorRequest
+func (r ColorAPITransparentizeRequest) ColorTransparentizeRequest(colorTransparentizeRequest ColorTransparentizeRequest) ColorAPITransparentizeRequest {
+	r.colorTransparentizeRequest = &colorTransparentizeRequest
 	return r
 }
 
-func (r ColorAPITransparentizeRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r ColorAPITransparentizeRequest) Execute() (*ColorResult, *http.Response, error) {
 	return r.ApiService.transparentizeExecute(r)
 }
 
@@ -3383,13 +3383,13 @@ func (a *ColorService) Transparentize(ctx context.Context) ColorAPITransparentiz
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *ColorService) transparentizeExecute(r ColorAPITransparentizeRequest) (*HelperResult, *http.Response, error) {
+//	@return ColorResult
+func (a *ColorService) transparentizeExecute(r ColorAPITransparentizeRequest) (*ColorResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *ColorResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ColorService.Transparentize")
@@ -3402,8 +3402,8 @@ func (a *ColorService) transparentizeExecute(r ColorAPITransparentizeRequest) (*
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.colorRequest == nil {
-		return localVarReturnValue, nil, reportError("colorRequest is required and must be specified")
+	if r.colorTransparentizeRequest == nil {
+		return localVarReturnValue, nil, reportError("colorTransparentizeRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -3424,7 +3424,7 @@ func (a *ColorService) transparentizeExecute(r ColorAPITransparentizeRequest) (*
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.colorRequest
+	localVarPostBody = r.colorTransparentizeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -3463,17 +3463,17 @@ func (a *ColorService) transparentizeExecute(r ColorAPITransparentizeRequest) (*
 }
 
 type ColorAPIWithAlphaRequest struct {
-	ctx          context.Context
-	ApiService   *ColorService
-	colorRequest *ColorRequest
+	ctx                   context.Context
+	ApiService            *ColorService
+	colorWithAlphaRequest *ColorWithAlphaRequest
 }
 
-func (r ColorAPIWithAlphaRequest) ColorRequest(colorRequest ColorRequest) ColorAPIWithAlphaRequest {
-	r.colorRequest = &colorRequest
+func (r ColorAPIWithAlphaRequest) ColorWithAlphaRequest(colorWithAlphaRequest ColorWithAlphaRequest) ColorAPIWithAlphaRequest {
+	r.colorWithAlphaRequest = &colorWithAlphaRequest
 	return r
 }
 
-func (r ColorAPIWithAlphaRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r ColorAPIWithAlphaRequest) Execute() (*ColorResult, *http.Response, error) {
 	return r.ApiService.withAlphaExecute(r)
 }
 
@@ -3494,13 +3494,13 @@ func (a *ColorService) WithAlpha(ctx context.Context) ColorAPIWithAlphaRequest {
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *ColorService) withAlphaExecute(r ColorAPIWithAlphaRequest) (*HelperResult, *http.Response, error) {
+//	@return ColorResult
+func (a *ColorService) withAlphaExecute(r ColorAPIWithAlphaRequest) (*ColorResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *ColorResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "ColorService.WithAlpha")
@@ -3513,8 +3513,8 @@ func (a *ColorService) withAlphaExecute(r ColorAPIWithAlphaRequest) (*HelperResu
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.colorRequest == nil {
-		return localVarReturnValue, nil, reportError("colorRequest is required and must be specified")
+	if r.colorWithAlphaRequest == nil {
+		return localVarReturnValue, nil, reportError("colorWithAlphaRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -3535,7 +3535,7 @@ func (a *ColorService) withAlphaExecute(r ColorAPIWithAlphaRequest) (*HelperResu
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.colorRequest
+	localVarPostBody = r.colorWithAlphaRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

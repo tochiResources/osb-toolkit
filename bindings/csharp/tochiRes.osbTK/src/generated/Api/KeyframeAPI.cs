@@ -36,9 +36,9 @@ namespace tochiRes.osbTK.Api
         /// Snap keyframe times to a beat grid with optional offset and subdivision.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult AlignKeyframes(KeyframeRequest keyframeRequest);
+        /// <param name="keyframeAlignKeyframesRequest"></param>
+        /// <returns>KeyframeTransformResult</returns>
+        KeyframeTransformResult AlignKeyframes(KeyframeAlignKeyframesRequest keyframeAlignKeyframesRequest);
 
         /// <summary>
         /// Snap keyframe times to a beat grid with optional offset and subdivision.
@@ -47,8 +47,8 @@ namespace tochiRes.osbTK.Api
         /// Snap keyframe times to a beat grid with optional offset and subdivision.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="keyframeAlignKeyframesRequest"></param>
+        /// <returns>ApiResponse of KeyframeTransformResult</returns>
         /// <summary>
         /// Dispatch a raw keyframe helper by name.
         /// </summary>
@@ -76,9 +76,9 @@ namespace tochiRes.osbTK.Api
         /// Re-ease keyframe spans by inserting intermediate samples for the requested easing.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult EaseKeyframes(KeyframeRequest keyframeRequest);
+        /// <param name="keyframeEaseKeyframesRequest"></param>
+        /// <returns>KeyframeTransformResult</returns>
+        KeyframeTransformResult EaseKeyframes(KeyframeEaseKeyframesRequest keyframeEaseKeyframesRequest);
 
         /// <summary>
         /// Re-ease keyframe spans by inserting intermediate samples for the requested easing.
@@ -87,8 +87,8 @@ namespace tochiRes.osbTK.Api
         /// Re-ease keyframe spans by inserting intermediate samples for the requested easing.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="keyframeEaseKeyframesRequest"></param>
+        /// <returns>ApiResponse of KeyframeTransformResult</returns>
         /// <summary>
         /// Collapse a keyframe channel to a constant value using the chosen mode.
         /// </summary>
@@ -96,9 +96,9 @@ namespace tochiRes.osbTK.Api
         /// Collapse a keyframe channel to a constant value using the chosen mode.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult Flatten(KeyframeRequest keyframeRequest);
+        /// <param name="keyframeFlattenRequest"></param>
+        /// <returns>KeyframeTransformResult</returns>
+        KeyframeTransformResult Flatten(KeyframeFlattenRequest keyframeFlattenRequest);
 
         /// <summary>
         /// Collapse a keyframe channel to a constant value using the chosen mode.
@@ -107,8 +107,8 @@ namespace tochiRes.osbTK.Api
         /// Collapse a keyframe channel to a constant value using the chosen mode.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="keyframeFlattenRequest"></param>
+        /// <returns>ApiResponse of KeyframeTransformResult</returns>
         /// <summary>
         /// Repeat a keyframe channel several times, optionally ping-ponging copies.
         /// </summary>
@@ -116,9 +116,9 @@ namespace tochiRes.osbTK.Api
         /// Repeat a keyframe channel several times, optionally ping-ponging copies.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult LoopKeyframes(KeyframeRequest keyframeRequest);
+        /// <param name="keyframeLoopKeyframesRequest"></param>
+        /// <returns>KeyframeTransformResult</returns>
+        KeyframeTransformResult LoopKeyframes(KeyframeLoopKeyframesRequest keyframeLoopKeyframesRequest);
 
         /// <summary>
         /// Repeat a keyframe channel several times, optionally ping-ponging copies.
@@ -127,8 +127,8 @@ namespace tochiRes.osbTK.Api
         /// Repeat a keyframe channel several times, optionally ping-ponging copies.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="keyframeLoopKeyframesRequest"></param>
+        /// <returns>ApiResponse of KeyframeTransformResult</returns>
         /// <summary>
         /// Blend a second keyframe channel into the first by the requested amount.
         /// </summary>
@@ -136,9 +136,9 @@ namespace tochiRes.osbTK.Api
         /// Blend a second keyframe channel into the first by the requested amount.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult MergeKeyframes(KeyframeRequest keyframeRequest);
+        /// <param name="keyframeMergeKeyframesRequest"></param>
+        /// <returns>KeyframeTransformResult</returns>
+        KeyframeTransformResult MergeKeyframes(KeyframeMergeKeyframesRequest keyframeMergeKeyframesRequest);
 
         /// <summary>
         /// Blend a second keyframe channel into the first by the requested amount.
@@ -147,8 +147,8 @@ namespace tochiRes.osbTK.Api
         /// Blend a second keyframe channel into the first by the requested amount.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="keyframeMergeKeyframesRequest"></param>
+        /// <returns>ApiResponse of KeyframeTransformResult</returns>
         /// <summary>
         /// Reflect keyframe values about a pivot value.
         /// </summary>
@@ -156,9 +156,9 @@ namespace tochiRes.osbTK.Api
         /// Reflect keyframe values about a pivot value.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult Mirror(KeyframeRequest keyframeRequest);
+        /// <param name="keyframeMirrorRequest"></param>
+        /// <returns>KeyframeTransformResult</returns>
+        KeyframeTransformResult Mirror(KeyframeMirrorRequest keyframeMirrorRequest);
 
         /// <summary>
         /// Reflect keyframe values about a pivot value.
@@ -167,8 +167,8 @@ namespace tochiRes.osbTK.Api
         /// Reflect keyframe values about a pivot value.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="keyframeMirrorRequest"></param>
+        /// <returns>ApiResponse of KeyframeTransformResult</returns>
         /// <summary>
         /// Offset keyframe values by a scalar delta or a delta channel.
         /// </summary>
@@ -176,9 +176,9 @@ namespace tochiRes.osbTK.Api
         /// Offset keyframe values by a scalar delta or a delta channel.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult OffsetKeyframes(KeyframeRequest keyframeRequest);
+        /// <param name="keyframeOffsetKeyframesRequest"></param>
+        /// <returns>KeyframeTransformResult</returns>
+        KeyframeTransformResult OffsetKeyframes(KeyframeOffsetKeyframesRequest keyframeOffsetKeyframesRequest);
 
         /// <summary>
         /// Offset keyframe values by a scalar delta or a delta channel.
@@ -187,8 +187,8 @@ namespace tochiRes.osbTK.Api
         /// Offset keyframe values by a scalar delta or a delta channel.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="keyframeOffsetKeyframesRequest"></param>
+        /// <returns>ApiResponse of KeyframeTransformResult</returns>
         /// <summary>
         /// Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
         /// </summary>
@@ -196,9 +196,9 @@ namespace tochiRes.osbTK.Api
         /// Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult Pulse(KeyframeRequest keyframeRequest);
+        /// <param name="keyframePulseRequest"></param>
+        /// <returns>ChannelResult</returns>
+        ChannelResult Pulse(KeyframePulseRequest keyframePulseRequest);
 
         /// <summary>
         /// Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
@@ -207,8 +207,8 @@ namespace tochiRes.osbTK.Api
         /// Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="keyframePulseRequest"></param>
+        /// <returns>ApiResponse of ChannelResult</returns>
         /// <summary>
         /// Add seeded jitter to keyframe values within the requested range and step.
         /// </summary>
@@ -216,9 +216,9 @@ namespace tochiRes.osbTK.Api
         /// Add seeded jitter to keyframe values within the requested range and step.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult Randomize(KeyframeRequest keyframeRequest);
+        /// <param name="keyframeRandomizeRequest"></param>
+        /// <returns>KeyframeTransformResult</returns>
+        KeyframeTransformResult Randomize(KeyframeRandomizeRequest keyframeRandomizeRequest);
 
         /// <summary>
         /// Add seeded jitter to keyframe values within the requested range and step.
@@ -227,8 +227,8 @@ namespace tochiRes.osbTK.Api
         /// Add seeded jitter to keyframe values within the requested range and step.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="keyframeRandomizeRequest"></param>
+        /// <returns>ApiResponse of KeyframeTransformResult</returns>
         /// <summary>
         /// Repeat a keyframe channel several times across a time span.
         /// </summary>
@@ -236,9 +236,9 @@ namespace tochiRes.osbTK.Api
         /// Repeat a keyframe channel several times across a time span.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult RepeatKeyframes(KeyframeRequest keyframeRequest);
+        /// <param name="keyframeRepeatKeyframesRequest"></param>
+        /// <returns>KeyframeTransformResult</returns>
+        KeyframeTransformResult RepeatKeyframes(KeyframeRepeatKeyframesRequest keyframeRepeatKeyframesRequest);
 
         /// <summary>
         /// Repeat a keyframe channel several times across a time span.
@@ -247,8 +247,8 @@ namespace tochiRes.osbTK.Api
         /// Repeat a keyframe channel several times across a time span.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="keyframeRepeatKeyframesRequest"></param>
+        /// <returns>ApiResponse of KeyframeTransformResult</returns>
         /// <summary>
         /// Resample a keyframe channel to a fixed time step or sample count.
         /// </summary>
@@ -256,9 +256,9 @@ namespace tochiRes.osbTK.Api
         /// Resample a keyframe channel to a fixed time step or sample count.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult ResampleKeyframes(KeyframeRequest keyframeRequest);
+        /// <param name="keyframeResampleKeyframesRequest"></param>
+        /// <returns>KeyframeTransformResult</returns>
+        KeyframeTransformResult ResampleKeyframes(KeyframeResampleKeyframesRequest keyframeResampleKeyframesRequest);
 
         /// <summary>
         /// Resample a keyframe channel to a fixed time step or sample count.
@@ -267,8 +267,8 @@ namespace tochiRes.osbTK.Api
         /// Resample a keyframe channel to a fixed time step or sample count.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="keyframeResampleKeyframesRequest"></param>
+        /// <returns>ApiResponse of KeyframeTransformResult</returns>
         /// <summary>
         /// Reverse keyframe timing within a time range while preserving values.
         /// </summary>
@@ -276,9 +276,9 @@ namespace tochiRes.osbTK.Api
         /// Reverse keyframe timing within a time range while preserving values.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult ReverseKeyframes(KeyframeRequest keyframeRequest);
+        /// <param name="keyframeReverseKeyframesRequest"></param>
+        /// <returns>KeyframeTransformResult</returns>
+        KeyframeTransformResult ReverseKeyframes(KeyframeReverseKeyframesRequest keyframeReverseKeyframesRequest);
 
         /// <summary>
         /// Reverse keyframe timing within a time range while preserving values.
@@ -287,8 +287,8 @@ namespace tochiRes.osbTK.Api
         /// Reverse keyframe timing within a time range while preserving values.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="keyframeReverseKeyframesRequest"></param>
+        /// <returns>ApiResponse of KeyframeTransformResult</returns>
         /// <summary>
         /// Multiply keyframe values by a scaling factor.
         /// </summary>
@@ -296,9 +296,9 @@ namespace tochiRes.osbTK.Api
         /// Multiply keyframe values by a scaling factor.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult ScaleKeyframes(KeyframeRequest keyframeRequest);
+        /// <param name="keyframeScaleKeyframesRequest"></param>
+        /// <returns>KeyframeTransformResult</returns>
+        KeyframeTransformResult ScaleKeyframes(KeyframeScaleKeyframesRequest keyframeScaleKeyframesRequest);
 
         /// <summary>
         /// Multiply keyframe values by a scaling factor.
@@ -307,8 +307,8 @@ namespace tochiRes.osbTK.Api
         /// Multiply keyframe values by a scaling factor.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="keyframeScaleKeyframesRequest"></param>
+        /// <returns>ApiResponse of KeyframeTransformResult</returns>
         /// <summary>
         /// Generate seeded scattered 3D points around a center with a spread.
         /// </summary>
@@ -316,9 +316,9 @@ namespace tochiRes.osbTK.Api
         /// Generate seeded scattered 3D points around a center with a spread.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult Scatter(KeyframeRequest keyframeRequest);
+        /// <param name="keyframeScatterRequest"></param>
+        /// <returns>Vector3ListResult</returns>
+        Vector3ListResult Scatter(KeyframeScatterRequest keyframeScatterRequest);
 
         /// <summary>
         /// Generate seeded scattered 3D points around a center with a spread.
@@ -327,8 +327,8 @@ namespace tochiRes.osbTK.Api
         /// Generate seeded scattered 3D points around a center with a spread.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="keyframeScatterRequest"></param>
+        /// <returns>ApiResponse of Vector3ListResult</returns>
         /// <summary>
         /// Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
         /// </summary>
@@ -336,9 +336,9 @@ namespace tochiRes.osbTK.Api
         /// Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult SimplifyKeyframes(KeyframeRequest keyframeRequest);
+        /// <param name="keyframeSimplifyKeyframesRequest"></param>
+        /// <returns>KeyframeTransformResult</returns>
+        KeyframeTransformResult SimplifyKeyframes(KeyframeSimplifyKeyframesRequest keyframeSimplifyKeyframesRequest);
 
         /// <summary>
         /// Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
@@ -347,8 +347,8 @@ namespace tochiRes.osbTK.Api
         /// Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="keyframeSimplifyKeyframesRequest"></param>
+        /// <returns>ApiResponse of KeyframeTransformResult</returns>
         /// <summary>
         /// Smooth keyframe values with a moving-average window.
         /// </summary>
@@ -356,9 +356,9 @@ namespace tochiRes.osbTK.Api
         /// Smooth keyframe values with a moving-average window.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult SmoothKeyframes(KeyframeRequest keyframeRequest);
+        /// <param name="keyframeSmoothKeyframesRequest"></param>
+        /// <returns>KeyframeTransformResult</returns>
+        KeyframeTransformResult SmoothKeyframes(KeyframeSmoothKeyframesRequest keyframeSmoothKeyframesRequest);
 
         /// <summary>
         /// Smooth keyframe values with a moving-average window.
@@ -367,8 +367,8 @@ namespace tochiRes.osbTK.Api
         /// Smooth keyframe values with a moving-average window.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="keyframeSmoothKeyframesRequest"></param>
+        /// <returns>ApiResponse of KeyframeTransformResult</returns>
         /// <summary>
         /// Return the stagger offset for an element index and step.
         /// </summary>
@@ -376,9 +376,9 @@ namespace tochiRes.osbTK.Api
         /// Return the stagger offset for an element index and step.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult Stagger(KeyframeRequest keyframeRequest);
+        /// <param name="keyframeStaggerRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult Stagger(KeyframeStaggerRequest keyframeStaggerRequest);
 
         /// <summary>
         /// Return the stagger offset for an element index and step.
@@ -387,8 +387,8 @@ namespace tochiRes.osbTK.Api
         /// Return the stagger offset for an element index and step.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="keyframeStaggerRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
         #endregion Synchronous Operations
     }
 
@@ -405,10 +405,10 @@ namespace tochiRes.osbTK.Api
         /// Snap keyframe times to a beat grid with optional offset and subdivision.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeAlignKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> AlignKeyframesAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of KeyframeTransformResult</returns>
+        System.Threading.Tasks.Task<KeyframeTransformResult> AlignKeyframesAsync(KeyframeAlignKeyframesRequest keyframeAlignKeyframesRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Snap keyframe times to a beat grid with optional offset and subdivision.
@@ -417,9 +417,9 @@ namespace tochiRes.osbTK.Api
         /// Snap keyframe times to a beat grid with optional offset and subdivision.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeAlignKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (KeyframeTransformResult)</returns>
         /// <summary>
         /// Dispatch a raw keyframe helper by name.
         /// </summary>
@@ -449,10 +449,10 @@ namespace tochiRes.osbTK.Api
         /// Re-ease keyframe spans by inserting intermediate samples for the requested easing.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeEaseKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> EaseKeyframesAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of KeyframeTransformResult</returns>
+        System.Threading.Tasks.Task<KeyframeTransformResult> EaseKeyframesAsync(KeyframeEaseKeyframesRequest keyframeEaseKeyframesRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Re-ease keyframe spans by inserting intermediate samples for the requested easing.
@@ -461,9 +461,9 @@ namespace tochiRes.osbTK.Api
         /// Re-ease keyframe spans by inserting intermediate samples for the requested easing.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeEaseKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (KeyframeTransformResult)</returns>
         /// <summary>
         /// Collapse a keyframe channel to a constant value using the chosen mode.
         /// </summary>
@@ -471,10 +471,10 @@ namespace tochiRes.osbTK.Api
         /// Collapse a keyframe channel to a constant value using the chosen mode.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeFlattenRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> FlattenAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of KeyframeTransformResult</returns>
+        System.Threading.Tasks.Task<KeyframeTransformResult> FlattenAsync(KeyframeFlattenRequest keyframeFlattenRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Collapse a keyframe channel to a constant value using the chosen mode.
@@ -483,9 +483,9 @@ namespace tochiRes.osbTK.Api
         /// Collapse a keyframe channel to a constant value using the chosen mode.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeFlattenRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (KeyframeTransformResult)</returns>
         /// <summary>
         /// Repeat a keyframe channel several times, optionally ping-ponging copies.
         /// </summary>
@@ -493,10 +493,10 @@ namespace tochiRes.osbTK.Api
         /// Repeat a keyframe channel several times, optionally ping-ponging copies.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeLoopKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> LoopKeyframesAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of KeyframeTransformResult</returns>
+        System.Threading.Tasks.Task<KeyframeTransformResult> LoopKeyframesAsync(KeyframeLoopKeyframesRequest keyframeLoopKeyframesRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Repeat a keyframe channel several times, optionally ping-ponging copies.
@@ -505,9 +505,9 @@ namespace tochiRes.osbTK.Api
         /// Repeat a keyframe channel several times, optionally ping-ponging copies.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeLoopKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (KeyframeTransformResult)</returns>
         /// <summary>
         /// Blend a second keyframe channel into the first by the requested amount.
         /// </summary>
@@ -515,10 +515,10 @@ namespace tochiRes.osbTK.Api
         /// Blend a second keyframe channel into the first by the requested amount.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeMergeKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> MergeKeyframesAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of KeyframeTransformResult</returns>
+        System.Threading.Tasks.Task<KeyframeTransformResult> MergeKeyframesAsync(KeyframeMergeKeyframesRequest keyframeMergeKeyframesRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Blend a second keyframe channel into the first by the requested amount.
@@ -527,9 +527,9 @@ namespace tochiRes.osbTK.Api
         /// Blend a second keyframe channel into the first by the requested amount.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeMergeKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (KeyframeTransformResult)</returns>
         /// <summary>
         /// Reflect keyframe values about a pivot value.
         /// </summary>
@@ -537,10 +537,10 @@ namespace tochiRes.osbTK.Api
         /// Reflect keyframe values about a pivot value.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeMirrorRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> MirrorAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of KeyframeTransformResult</returns>
+        System.Threading.Tasks.Task<KeyframeTransformResult> MirrorAsync(KeyframeMirrorRequest keyframeMirrorRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Reflect keyframe values about a pivot value.
@@ -549,9 +549,9 @@ namespace tochiRes.osbTK.Api
         /// Reflect keyframe values about a pivot value.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeMirrorRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (KeyframeTransformResult)</returns>
         /// <summary>
         /// Offset keyframe values by a scalar delta or a delta channel.
         /// </summary>
@@ -559,10 +559,10 @@ namespace tochiRes.osbTK.Api
         /// Offset keyframe values by a scalar delta or a delta channel.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeOffsetKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> OffsetKeyframesAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of KeyframeTransformResult</returns>
+        System.Threading.Tasks.Task<KeyframeTransformResult> OffsetKeyframesAsync(KeyframeOffsetKeyframesRequest keyframeOffsetKeyframesRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Offset keyframe values by a scalar delta or a delta channel.
@@ -571,9 +571,9 @@ namespace tochiRes.osbTK.Api
         /// Offset keyframe values by a scalar delta or a delta channel.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeOffsetKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (KeyframeTransformResult)</returns>
         /// <summary>
         /// Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
         /// </summary>
@@ -581,10 +581,10 @@ namespace tochiRes.osbTK.Api
         /// Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframePulseRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> PulseAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ChannelResult</returns>
+        System.Threading.Tasks.Task<ChannelResult> PulseAsync(KeyframePulseRequest keyframePulseRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
@@ -593,9 +593,9 @@ namespace tochiRes.osbTK.Api
         /// Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframePulseRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (ChannelResult)</returns>
         /// <summary>
         /// Add seeded jitter to keyframe values within the requested range and step.
         /// </summary>
@@ -603,10 +603,10 @@ namespace tochiRes.osbTK.Api
         /// Add seeded jitter to keyframe values within the requested range and step.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeRandomizeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> RandomizeAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of KeyframeTransformResult</returns>
+        System.Threading.Tasks.Task<KeyframeTransformResult> RandomizeAsync(KeyframeRandomizeRequest keyframeRandomizeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Add seeded jitter to keyframe values within the requested range and step.
@@ -615,9 +615,9 @@ namespace tochiRes.osbTK.Api
         /// Add seeded jitter to keyframe values within the requested range and step.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeRandomizeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (KeyframeTransformResult)</returns>
         /// <summary>
         /// Repeat a keyframe channel several times across a time span.
         /// </summary>
@@ -625,10 +625,10 @@ namespace tochiRes.osbTK.Api
         /// Repeat a keyframe channel several times across a time span.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeRepeatKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> RepeatKeyframesAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of KeyframeTransformResult</returns>
+        System.Threading.Tasks.Task<KeyframeTransformResult> RepeatKeyframesAsync(KeyframeRepeatKeyframesRequest keyframeRepeatKeyframesRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Repeat a keyframe channel several times across a time span.
@@ -637,9 +637,9 @@ namespace tochiRes.osbTK.Api
         /// Repeat a keyframe channel several times across a time span.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeRepeatKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (KeyframeTransformResult)</returns>
         /// <summary>
         /// Resample a keyframe channel to a fixed time step or sample count.
         /// </summary>
@@ -647,10 +647,10 @@ namespace tochiRes.osbTK.Api
         /// Resample a keyframe channel to a fixed time step or sample count.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeResampleKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> ResampleKeyframesAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of KeyframeTransformResult</returns>
+        System.Threading.Tasks.Task<KeyframeTransformResult> ResampleKeyframesAsync(KeyframeResampleKeyframesRequest keyframeResampleKeyframesRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Resample a keyframe channel to a fixed time step or sample count.
@@ -659,9 +659,9 @@ namespace tochiRes.osbTK.Api
         /// Resample a keyframe channel to a fixed time step or sample count.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeResampleKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (KeyframeTransformResult)</returns>
         /// <summary>
         /// Reverse keyframe timing within a time range while preserving values.
         /// </summary>
@@ -669,10 +669,10 @@ namespace tochiRes.osbTK.Api
         /// Reverse keyframe timing within a time range while preserving values.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeReverseKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> ReverseKeyframesAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of KeyframeTransformResult</returns>
+        System.Threading.Tasks.Task<KeyframeTransformResult> ReverseKeyframesAsync(KeyframeReverseKeyframesRequest keyframeReverseKeyframesRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Reverse keyframe timing within a time range while preserving values.
@@ -681,9 +681,9 @@ namespace tochiRes.osbTK.Api
         /// Reverse keyframe timing within a time range while preserving values.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeReverseKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (KeyframeTransformResult)</returns>
         /// <summary>
         /// Multiply keyframe values by a scaling factor.
         /// </summary>
@@ -691,10 +691,10 @@ namespace tochiRes.osbTK.Api
         /// Multiply keyframe values by a scaling factor.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeScaleKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> ScaleKeyframesAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of KeyframeTransformResult</returns>
+        System.Threading.Tasks.Task<KeyframeTransformResult> ScaleKeyframesAsync(KeyframeScaleKeyframesRequest keyframeScaleKeyframesRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Multiply keyframe values by a scaling factor.
@@ -703,9 +703,9 @@ namespace tochiRes.osbTK.Api
         /// Multiply keyframe values by a scaling factor.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeScaleKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (KeyframeTransformResult)</returns>
         /// <summary>
         /// Generate seeded scattered 3D points around a center with a spread.
         /// </summary>
@@ -713,10 +713,10 @@ namespace tochiRes.osbTK.Api
         /// Generate seeded scattered 3D points around a center with a spread.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeScatterRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> ScatterAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of Vector3ListResult</returns>
+        System.Threading.Tasks.Task<Vector3ListResult> ScatterAsync(KeyframeScatterRequest keyframeScatterRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Generate seeded scattered 3D points around a center with a spread.
@@ -725,9 +725,9 @@ namespace tochiRes.osbTK.Api
         /// Generate seeded scattered 3D points around a center with a spread.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeScatterRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (Vector3ListResult)</returns>
         /// <summary>
         /// Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
         /// </summary>
@@ -735,10 +735,10 @@ namespace tochiRes.osbTK.Api
         /// Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeSimplifyKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> SimplifyKeyframesAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of KeyframeTransformResult</returns>
+        System.Threading.Tasks.Task<KeyframeTransformResult> SimplifyKeyframesAsync(KeyframeSimplifyKeyframesRequest keyframeSimplifyKeyframesRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
@@ -747,9 +747,9 @@ namespace tochiRes.osbTK.Api
         /// Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeSimplifyKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (KeyframeTransformResult)</returns>
         /// <summary>
         /// Smooth keyframe values with a moving-average window.
         /// </summary>
@@ -757,10 +757,10 @@ namespace tochiRes.osbTK.Api
         /// Smooth keyframe values with a moving-average window.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeSmoothKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> SmoothKeyframesAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of KeyframeTransformResult</returns>
+        System.Threading.Tasks.Task<KeyframeTransformResult> SmoothKeyframesAsync(KeyframeSmoothKeyframesRequest keyframeSmoothKeyframesRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Smooth keyframe values with a moving-average window.
@@ -769,9 +769,9 @@ namespace tochiRes.osbTK.Api
         /// Smooth keyframe values with a moving-average window.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeSmoothKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (KeyframeTransformResult)</returns>
         /// <summary>
         /// Return the stagger offset for an element index and step.
         /// </summary>
@@ -779,10 +779,10 @@ namespace tochiRes.osbTK.Api
         /// Return the stagger offset for an element index and step.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeStaggerRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> StaggerAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> StaggerAsync(KeyframeStaggerRequest keyframeStaggerRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Return the stagger offset for an element index and step.
@@ -791,9 +791,9 @@ namespace tochiRes.osbTK.Api
         /// Return the stagger offset for an element index and step.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeStaggerRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
         #endregion Asynchronous Operations
     }
 
@@ -1011,11 +1011,11 @@ namespace tochiRes.osbTK.Api
         /// Snap keyframe times to a beat grid with optional offset and subdivision. Snap keyframe times to a beat grid with optional offset and subdivision.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult AlignKeyframes(KeyframeRequest keyframeRequest)
+        /// <param name="keyframeAlignKeyframesRequest"></param>
+        /// <returns>KeyframeTransformResult</returns>
+        public KeyframeTransformResult AlignKeyframes(KeyframeAlignKeyframesRequest keyframeAlignKeyframesRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _AlignKeyframesWithHttpInfo(keyframeRequest);
+            tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> localVarResponse = _AlignKeyframesWithHttpInfo(keyframeAlignKeyframesRequest);
             return localVarResponse.Data;
         }
 
@@ -1023,13 +1023,13 @@ namespace tochiRes.osbTK.Api
         /// Snap keyframe times to a beat grid with optional offset and subdivision. Snap keyframe times to a beat grid with optional offset and subdivision.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _AlignKeyframesWithHttpInfo(KeyframeRequest keyframeRequest)
+        /// <param name="keyframeAlignKeyframesRequest"></param>
+        /// <returns>ApiResponse of KeyframeTransformResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> _AlignKeyframesWithHttpInfo(KeyframeAlignKeyframesRequest keyframeAlignKeyframesRequest)
         {
-            // verify the required parameter 'keyframeRequest' is set
-            if (keyframeRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeRequest' when calling KeyframeAPI->AlignKeyframes");
+            // verify the required parameter 'keyframeAlignKeyframesRequest' is set
+            if (keyframeAlignKeyframesRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeAlignKeyframesRequest' when calling KeyframeAPI->AlignKeyframes");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -1048,11 +1048,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = keyframeRequest;
+            localVarRequestOptions.Data = keyframeAlignKeyframesRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Keyframe.alignKeyframes", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<KeyframeTransformResult>("/bridge/Keyframe.alignKeyframes", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1067,12 +1067,12 @@ namespace tochiRes.osbTK.Api
         /// Snap keyframe times to a beat grid with optional offset and subdivision. Snap keyframe times to a beat grid with optional offset and subdivision.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeAlignKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> AlignKeyframesAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of KeyframeTransformResult</returns>
+        public async System.Threading.Tasks.Task<KeyframeTransformResult> AlignKeyframesAsync(KeyframeAlignKeyframesRequest keyframeAlignKeyframesRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _AlignKeyframesWithHttpInfoAsync(keyframeRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> localVarResponse = await _AlignKeyframesWithHttpInfoAsync(keyframeAlignKeyframesRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1080,14 +1080,14 @@ namespace tochiRes.osbTK.Api
         /// Snap keyframe times to a beat grid with optional offset and subdivision. Snap keyframe times to a beat grid with optional offset and subdivision.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeAlignKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _AlignKeyframesWithHttpInfoAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (KeyframeTransformResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult>> _AlignKeyframesWithHttpInfoAsync(KeyframeAlignKeyframesRequest keyframeAlignKeyframesRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'keyframeRequest' is set
-            if (keyframeRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeRequest' when calling KeyframeAPI->AlignKeyframes");
+            // verify the required parameter 'keyframeAlignKeyframesRequest' is set
+            if (keyframeAlignKeyframesRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeAlignKeyframesRequest' when calling KeyframeAPI->AlignKeyframes");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -1108,12 +1108,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = keyframeRequest;
+            localVarRequestOptions.Data = keyframeAlignKeyframesRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Keyframe.alignKeyframes", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<KeyframeTransformResult>("/bridge/Keyframe.alignKeyframes", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -1245,11 +1245,11 @@ namespace tochiRes.osbTK.Api
         /// Re-ease keyframe spans by inserting intermediate samples for the requested easing. Re-ease keyframe spans by inserting intermediate samples for the requested easing.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult EaseKeyframes(KeyframeRequest keyframeRequest)
+        /// <param name="keyframeEaseKeyframesRequest"></param>
+        /// <returns>KeyframeTransformResult</returns>
+        public KeyframeTransformResult EaseKeyframes(KeyframeEaseKeyframesRequest keyframeEaseKeyframesRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _EaseKeyframesWithHttpInfo(keyframeRequest);
+            tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> localVarResponse = _EaseKeyframesWithHttpInfo(keyframeEaseKeyframesRequest);
             return localVarResponse.Data;
         }
 
@@ -1257,13 +1257,13 @@ namespace tochiRes.osbTK.Api
         /// Re-ease keyframe spans by inserting intermediate samples for the requested easing. Re-ease keyframe spans by inserting intermediate samples for the requested easing.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _EaseKeyframesWithHttpInfo(KeyframeRequest keyframeRequest)
+        /// <param name="keyframeEaseKeyframesRequest"></param>
+        /// <returns>ApiResponse of KeyframeTransformResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> _EaseKeyframesWithHttpInfo(KeyframeEaseKeyframesRequest keyframeEaseKeyframesRequest)
         {
-            // verify the required parameter 'keyframeRequest' is set
-            if (keyframeRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeRequest' when calling KeyframeAPI->EaseKeyframes");
+            // verify the required parameter 'keyframeEaseKeyframesRequest' is set
+            if (keyframeEaseKeyframesRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeEaseKeyframesRequest' when calling KeyframeAPI->EaseKeyframes");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -1282,11 +1282,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = keyframeRequest;
+            localVarRequestOptions.Data = keyframeEaseKeyframesRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Keyframe.easeKeyframes", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<KeyframeTransformResult>("/bridge/Keyframe.easeKeyframes", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1301,12 +1301,12 @@ namespace tochiRes.osbTK.Api
         /// Re-ease keyframe spans by inserting intermediate samples for the requested easing. Re-ease keyframe spans by inserting intermediate samples for the requested easing.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeEaseKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> EaseKeyframesAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of KeyframeTransformResult</returns>
+        public async System.Threading.Tasks.Task<KeyframeTransformResult> EaseKeyframesAsync(KeyframeEaseKeyframesRequest keyframeEaseKeyframesRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _EaseKeyframesWithHttpInfoAsync(keyframeRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> localVarResponse = await _EaseKeyframesWithHttpInfoAsync(keyframeEaseKeyframesRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1314,14 +1314,14 @@ namespace tochiRes.osbTK.Api
         /// Re-ease keyframe spans by inserting intermediate samples for the requested easing. Re-ease keyframe spans by inserting intermediate samples for the requested easing.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeEaseKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _EaseKeyframesWithHttpInfoAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (KeyframeTransformResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult>> _EaseKeyframesWithHttpInfoAsync(KeyframeEaseKeyframesRequest keyframeEaseKeyframesRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'keyframeRequest' is set
-            if (keyframeRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeRequest' when calling KeyframeAPI->EaseKeyframes");
+            // verify the required parameter 'keyframeEaseKeyframesRequest' is set
+            if (keyframeEaseKeyframesRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeEaseKeyframesRequest' when calling KeyframeAPI->EaseKeyframes");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -1342,12 +1342,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = keyframeRequest;
+            localVarRequestOptions.Data = keyframeEaseKeyframesRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Keyframe.easeKeyframes", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<KeyframeTransformResult>("/bridge/Keyframe.easeKeyframes", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -1362,11 +1362,11 @@ namespace tochiRes.osbTK.Api
         /// Collapse a keyframe channel to a constant value using the chosen mode. Collapse a keyframe channel to a constant value using the chosen mode.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult Flatten(KeyframeRequest keyframeRequest)
+        /// <param name="keyframeFlattenRequest"></param>
+        /// <returns>KeyframeTransformResult</returns>
+        public KeyframeTransformResult Flatten(KeyframeFlattenRequest keyframeFlattenRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _FlattenWithHttpInfo(keyframeRequest);
+            tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> localVarResponse = _FlattenWithHttpInfo(keyframeFlattenRequest);
             return localVarResponse.Data;
         }
 
@@ -1374,13 +1374,13 @@ namespace tochiRes.osbTK.Api
         /// Collapse a keyframe channel to a constant value using the chosen mode. Collapse a keyframe channel to a constant value using the chosen mode.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _FlattenWithHttpInfo(KeyframeRequest keyframeRequest)
+        /// <param name="keyframeFlattenRequest"></param>
+        /// <returns>ApiResponse of KeyframeTransformResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> _FlattenWithHttpInfo(KeyframeFlattenRequest keyframeFlattenRequest)
         {
-            // verify the required parameter 'keyframeRequest' is set
-            if (keyframeRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeRequest' when calling KeyframeAPI->Flatten");
+            // verify the required parameter 'keyframeFlattenRequest' is set
+            if (keyframeFlattenRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeFlattenRequest' when calling KeyframeAPI->Flatten");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -1399,11 +1399,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = keyframeRequest;
+            localVarRequestOptions.Data = keyframeFlattenRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Keyframe.flatten", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<KeyframeTransformResult>("/bridge/Keyframe.flatten", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1418,12 +1418,12 @@ namespace tochiRes.osbTK.Api
         /// Collapse a keyframe channel to a constant value using the chosen mode. Collapse a keyframe channel to a constant value using the chosen mode.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeFlattenRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> FlattenAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of KeyframeTransformResult</returns>
+        public async System.Threading.Tasks.Task<KeyframeTransformResult> FlattenAsync(KeyframeFlattenRequest keyframeFlattenRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _FlattenWithHttpInfoAsync(keyframeRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> localVarResponse = await _FlattenWithHttpInfoAsync(keyframeFlattenRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1431,14 +1431,14 @@ namespace tochiRes.osbTK.Api
         /// Collapse a keyframe channel to a constant value using the chosen mode. Collapse a keyframe channel to a constant value using the chosen mode.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeFlattenRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _FlattenWithHttpInfoAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (KeyframeTransformResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult>> _FlattenWithHttpInfoAsync(KeyframeFlattenRequest keyframeFlattenRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'keyframeRequest' is set
-            if (keyframeRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeRequest' when calling KeyframeAPI->Flatten");
+            // verify the required parameter 'keyframeFlattenRequest' is set
+            if (keyframeFlattenRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeFlattenRequest' when calling KeyframeAPI->Flatten");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -1459,12 +1459,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = keyframeRequest;
+            localVarRequestOptions.Data = keyframeFlattenRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Keyframe.flatten", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<KeyframeTransformResult>("/bridge/Keyframe.flatten", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -1479,11 +1479,11 @@ namespace tochiRes.osbTK.Api
         /// Repeat a keyframe channel several times, optionally ping-ponging copies. Repeat a keyframe channel several times, optionally ping-ponging copies.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult LoopKeyframes(KeyframeRequest keyframeRequest)
+        /// <param name="keyframeLoopKeyframesRequest"></param>
+        /// <returns>KeyframeTransformResult</returns>
+        public KeyframeTransformResult LoopKeyframes(KeyframeLoopKeyframesRequest keyframeLoopKeyframesRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _LoopKeyframesWithHttpInfo(keyframeRequest);
+            tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> localVarResponse = _LoopKeyframesWithHttpInfo(keyframeLoopKeyframesRequest);
             return localVarResponse.Data;
         }
 
@@ -1491,13 +1491,13 @@ namespace tochiRes.osbTK.Api
         /// Repeat a keyframe channel several times, optionally ping-ponging copies. Repeat a keyframe channel several times, optionally ping-ponging copies.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _LoopKeyframesWithHttpInfo(KeyframeRequest keyframeRequest)
+        /// <param name="keyframeLoopKeyframesRequest"></param>
+        /// <returns>ApiResponse of KeyframeTransformResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> _LoopKeyframesWithHttpInfo(KeyframeLoopKeyframesRequest keyframeLoopKeyframesRequest)
         {
-            // verify the required parameter 'keyframeRequest' is set
-            if (keyframeRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeRequest' when calling KeyframeAPI->LoopKeyframes");
+            // verify the required parameter 'keyframeLoopKeyframesRequest' is set
+            if (keyframeLoopKeyframesRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeLoopKeyframesRequest' when calling KeyframeAPI->LoopKeyframes");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -1516,11 +1516,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = keyframeRequest;
+            localVarRequestOptions.Data = keyframeLoopKeyframesRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Keyframe.loopKeyframes", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<KeyframeTransformResult>("/bridge/Keyframe.loopKeyframes", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1535,12 +1535,12 @@ namespace tochiRes.osbTK.Api
         /// Repeat a keyframe channel several times, optionally ping-ponging copies. Repeat a keyframe channel several times, optionally ping-ponging copies.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeLoopKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> LoopKeyframesAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of KeyframeTransformResult</returns>
+        public async System.Threading.Tasks.Task<KeyframeTransformResult> LoopKeyframesAsync(KeyframeLoopKeyframesRequest keyframeLoopKeyframesRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _LoopKeyframesWithHttpInfoAsync(keyframeRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> localVarResponse = await _LoopKeyframesWithHttpInfoAsync(keyframeLoopKeyframesRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1548,14 +1548,14 @@ namespace tochiRes.osbTK.Api
         /// Repeat a keyframe channel several times, optionally ping-ponging copies. Repeat a keyframe channel several times, optionally ping-ponging copies.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeLoopKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _LoopKeyframesWithHttpInfoAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (KeyframeTransformResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult>> _LoopKeyframesWithHttpInfoAsync(KeyframeLoopKeyframesRequest keyframeLoopKeyframesRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'keyframeRequest' is set
-            if (keyframeRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeRequest' when calling KeyframeAPI->LoopKeyframes");
+            // verify the required parameter 'keyframeLoopKeyframesRequest' is set
+            if (keyframeLoopKeyframesRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeLoopKeyframesRequest' when calling KeyframeAPI->LoopKeyframes");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -1576,12 +1576,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = keyframeRequest;
+            localVarRequestOptions.Data = keyframeLoopKeyframesRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Keyframe.loopKeyframes", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<KeyframeTransformResult>("/bridge/Keyframe.loopKeyframes", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -1596,11 +1596,11 @@ namespace tochiRes.osbTK.Api
         /// Blend a second keyframe channel into the first by the requested amount. Blend a second keyframe channel into the first by the requested amount.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult MergeKeyframes(KeyframeRequest keyframeRequest)
+        /// <param name="keyframeMergeKeyframesRequest"></param>
+        /// <returns>KeyframeTransformResult</returns>
+        public KeyframeTransformResult MergeKeyframes(KeyframeMergeKeyframesRequest keyframeMergeKeyframesRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _MergeKeyframesWithHttpInfo(keyframeRequest);
+            tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> localVarResponse = _MergeKeyframesWithHttpInfo(keyframeMergeKeyframesRequest);
             return localVarResponse.Data;
         }
 
@@ -1608,13 +1608,13 @@ namespace tochiRes.osbTK.Api
         /// Blend a second keyframe channel into the first by the requested amount. Blend a second keyframe channel into the first by the requested amount.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _MergeKeyframesWithHttpInfo(KeyframeRequest keyframeRequest)
+        /// <param name="keyframeMergeKeyframesRequest"></param>
+        /// <returns>ApiResponse of KeyframeTransformResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> _MergeKeyframesWithHttpInfo(KeyframeMergeKeyframesRequest keyframeMergeKeyframesRequest)
         {
-            // verify the required parameter 'keyframeRequest' is set
-            if (keyframeRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeRequest' when calling KeyframeAPI->MergeKeyframes");
+            // verify the required parameter 'keyframeMergeKeyframesRequest' is set
+            if (keyframeMergeKeyframesRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeMergeKeyframesRequest' when calling KeyframeAPI->MergeKeyframes");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -1633,11 +1633,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = keyframeRequest;
+            localVarRequestOptions.Data = keyframeMergeKeyframesRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Keyframe.mergeKeyframes", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<KeyframeTransformResult>("/bridge/Keyframe.mergeKeyframes", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1652,12 +1652,12 @@ namespace tochiRes.osbTK.Api
         /// Blend a second keyframe channel into the first by the requested amount. Blend a second keyframe channel into the first by the requested amount.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeMergeKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> MergeKeyframesAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of KeyframeTransformResult</returns>
+        public async System.Threading.Tasks.Task<KeyframeTransformResult> MergeKeyframesAsync(KeyframeMergeKeyframesRequest keyframeMergeKeyframesRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _MergeKeyframesWithHttpInfoAsync(keyframeRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> localVarResponse = await _MergeKeyframesWithHttpInfoAsync(keyframeMergeKeyframesRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1665,14 +1665,14 @@ namespace tochiRes.osbTK.Api
         /// Blend a second keyframe channel into the first by the requested amount. Blend a second keyframe channel into the first by the requested amount.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeMergeKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _MergeKeyframesWithHttpInfoAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (KeyframeTransformResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult>> _MergeKeyframesWithHttpInfoAsync(KeyframeMergeKeyframesRequest keyframeMergeKeyframesRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'keyframeRequest' is set
-            if (keyframeRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeRequest' when calling KeyframeAPI->MergeKeyframes");
+            // verify the required parameter 'keyframeMergeKeyframesRequest' is set
+            if (keyframeMergeKeyframesRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeMergeKeyframesRequest' when calling KeyframeAPI->MergeKeyframes");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -1693,12 +1693,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = keyframeRequest;
+            localVarRequestOptions.Data = keyframeMergeKeyframesRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Keyframe.mergeKeyframes", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<KeyframeTransformResult>("/bridge/Keyframe.mergeKeyframes", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -1713,11 +1713,11 @@ namespace tochiRes.osbTK.Api
         /// Reflect keyframe values about a pivot value. Reflect keyframe values about a pivot value.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult Mirror(KeyframeRequest keyframeRequest)
+        /// <param name="keyframeMirrorRequest"></param>
+        /// <returns>KeyframeTransformResult</returns>
+        public KeyframeTransformResult Mirror(KeyframeMirrorRequest keyframeMirrorRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _MirrorWithHttpInfo(keyframeRequest);
+            tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> localVarResponse = _MirrorWithHttpInfo(keyframeMirrorRequest);
             return localVarResponse.Data;
         }
 
@@ -1725,13 +1725,13 @@ namespace tochiRes.osbTK.Api
         /// Reflect keyframe values about a pivot value. Reflect keyframe values about a pivot value.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _MirrorWithHttpInfo(KeyframeRequest keyframeRequest)
+        /// <param name="keyframeMirrorRequest"></param>
+        /// <returns>ApiResponse of KeyframeTransformResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> _MirrorWithHttpInfo(KeyframeMirrorRequest keyframeMirrorRequest)
         {
-            // verify the required parameter 'keyframeRequest' is set
-            if (keyframeRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeRequest' when calling KeyframeAPI->Mirror");
+            // verify the required parameter 'keyframeMirrorRequest' is set
+            if (keyframeMirrorRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeMirrorRequest' when calling KeyframeAPI->Mirror");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -1750,11 +1750,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = keyframeRequest;
+            localVarRequestOptions.Data = keyframeMirrorRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Keyframe.mirror", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<KeyframeTransformResult>("/bridge/Keyframe.mirror", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1769,12 +1769,12 @@ namespace tochiRes.osbTK.Api
         /// Reflect keyframe values about a pivot value. Reflect keyframe values about a pivot value.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeMirrorRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> MirrorAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of KeyframeTransformResult</returns>
+        public async System.Threading.Tasks.Task<KeyframeTransformResult> MirrorAsync(KeyframeMirrorRequest keyframeMirrorRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _MirrorWithHttpInfoAsync(keyframeRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> localVarResponse = await _MirrorWithHttpInfoAsync(keyframeMirrorRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1782,14 +1782,14 @@ namespace tochiRes.osbTK.Api
         /// Reflect keyframe values about a pivot value. Reflect keyframe values about a pivot value.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeMirrorRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _MirrorWithHttpInfoAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (KeyframeTransformResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult>> _MirrorWithHttpInfoAsync(KeyframeMirrorRequest keyframeMirrorRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'keyframeRequest' is set
-            if (keyframeRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeRequest' when calling KeyframeAPI->Mirror");
+            // verify the required parameter 'keyframeMirrorRequest' is set
+            if (keyframeMirrorRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeMirrorRequest' when calling KeyframeAPI->Mirror");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -1810,12 +1810,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = keyframeRequest;
+            localVarRequestOptions.Data = keyframeMirrorRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Keyframe.mirror", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<KeyframeTransformResult>("/bridge/Keyframe.mirror", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -1830,11 +1830,11 @@ namespace tochiRes.osbTK.Api
         /// Offset keyframe values by a scalar delta or a delta channel. Offset keyframe values by a scalar delta or a delta channel.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult OffsetKeyframes(KeyframeRequest keyframeRequest)
+        /// <param name="keyframeOffsetKeyframesRequest"></param>
+        /// <returns>KeyframeTransformResult</returns>
+        public KeyframeTransformResult OffsetKeyframes(KeyframeOffsetKeyframesRequest keyframeOffsetKeyframesRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _OffsetKeyframesWithHttpInfo(keyframeRequest);
+            tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> localVarResponse = _OffsetKeyframesWithHttpInfo(keyframeOffsetKeyframesRequest);
             return localVarResponse.Data;
         }
 
@@ -1842,13 +1842,13 @@ namespace tochiRes.osbTK.Api
         /// Offset keyframe values by a scalar delta or a delta channel. Offset keyframe values by a scalar delta or a delta channel.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _OffsetKeyframesWithHttpInfo(KeyframeRequest keyframeRequest)
+        /// <param name="keyframeOffsetKeyframesRequest"></param>
+        /// <returns>ApiResponse of KeyframeTransformResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> _OffsetKeyframesWithHttpInfo(KeyframeOffsetKeyframesRequest keyframeOffsetKeyframesRequest)
         {
-            // verify the required parameter 'keyframeRequest' is set
-            if (keyframeRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeRequest' when calling KeyframeAPI->OffsetKeyframes");
+            // verify the required parameter 'keyframeOffsetKeyframesRequest' is set
+            if (keyframeOffsetKeyframesRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeOffsetKeyframesRequest' when calling KeyframeAPI->OffsetKeyframes");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -1867,11 +1867,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = keyframeRequest;
+            localVarRequestOptions.Data = keyframeOffsetKeyframesRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Keyframe.offsetKeyframes", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<KeyframeTransformResult>("/bridge/Keyframe.offsetKeyframes", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1886,12 +1886,12 @@ namespace tochiRes.osbTK.Api
         /// Offset keyframe values by a scalar delta or a delta channel. Offset keyframe values by a scalar delta or a delta channel.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeOffsetKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> OffsetKeyframesAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of KeyframeTransformResult</returns>
+        public async System.Threading.Tasks.Task<KeyframeTransformResult> OffsetKeyframesAsync(KeyframeOffsetKeyframesRequest keyframeOffsetKeyframesRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _OffsetKeyframesWithHttpInfoAsync(keyframeRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> localVarResponse = await _OffsetKeyframesWithHttpInfoAsync(keyframeOffsetKeyframesRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1899,14 +1899,14 @@ namespace tochiRes.osbTK.Api
         /// Offset keyframe values by a scalar delta or a delta channel. Offset keyframe values by a scalar delta or a delta channel.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeOffsetKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _OffsetKeyframesWithHttpInfoAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (KeyframeTransformResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult>> _OffsetKeyframesWithHttpInfoAsync(KeyframeOffsetKeyframesRequest keyframeOffsetKeyframesRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'keyframeRequest' is set
-            if (keyframeRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeRequest' when calling KeyframeAPI->OffsetKeyframes");
+            // verify the required parameter 'keyframeOffsetKeyframesRequest' is set
+            if (keyframeOffsetKeyframesRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeOffsetKeyframesRequest' when calling KeyframeAPI->OffsetKeyframes");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -1927,12 +1927,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = keyframeRequest;
+            localVarRequestOptions.Data = keyframeOffsetKeyframesRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Keyframe.offsetKeyframes", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<KeyframeTransformResult>("/bridge/Keyframe.offsetKeyframes", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -1947,11 +1947,11 @@ namespace tochiRes.osbTK.Api
         /// Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase. Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult Pulse(KeyframeRequest keyframeRequest)
+        /// <param name="keyframePulseRequest"></param>
+        /// <returns>ChannelResult</returns>
+        public ChannelResult Pulse(KeyframePulseRequest keyframePulseRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _PulseWithHttpInfo(keyframeRequest);
+            tochiRes.osbTK.Client.ApiResponse<ChannelResult> localVarResponse = _PulseWithHttpInfo(keyframePulseRequest);
             return localVarResponse.Data;
         }
 
@@ -1959,13 +1959,13 @@ namespace tochiRes.osbTK.Api
         /// Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase. Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _PulseWithHttpInfo(KeyframeRequest keyframeRequest)
+        /// <param name="keyframePulseRequest"></param>
+        /// <returns>ApiResponse of ChannelResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ChannelResult> _PulseWithHttpInfo(KeyframePulseRequest keyframePulseRequest)
         {
-            // verify the required parameter 'keyframeRequest' is set
-            if (keyframeRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeRequest' when calling KeyframeAPI->Pulse");
+            // verify the required parameter 'keyframePulseRequest' is set
+            if (keyframePulseRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframePulseRequest' when calling KeyframeAPI->Pulse");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -1984,11 +1984,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = keyframeRequest;
+            localVarRequestOptions.Data = keyframePulseRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Keyframe.pulse", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<ChannelResult>("/bridge/Keyframe.pulse", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -2003,12 +2003,12 @@ namespace tochiRes.osbTK.Api
         /// Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase. Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframePulseRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> PulseAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ChannelResult</returns>
+        public async System.Threading.Tasks.Task<ChannelResult> PulseAsync(KeyframePulseRequest keyframePulseRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _PulseWithHttpInfoAsync(keyframeRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<ChannelResult> localVarResponse = await _PulseWithHttpInfoAsync(keyframePulseRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2016,14 +2016,14 @@ namespace tochiRes.osbTK.Api
         /// Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase. Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframePulseRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _PulseWithHttpInfoAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (ChannelResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ChannelResult>> _PulseWithHttpInfoAsync(KeyframePulseRequest keyframePulseRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'keyframeRequest' is set
-            if (keyframeRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeRequest' when calling KeyframeAPI->Pulse");
+            // verify the required parameter 'keyframePulseRequest' is set
+            if (keyframePulseRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframePulseRequest' when calling KeyframeAPI->Pulse");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2044,12 +2044,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = keyframeRequest;
+            localVarRequestOptions.Data = keyframePulseRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Keyframe.pulse", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ChannelResult>("/bridge/Keyframe.pulse", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -2064,11 +2064,11 @@ namespace tochiRes.osbTK.Api
         /// Add seeded jitter to keyframe values within the requested range and step. Add seeded jitter to keyframe values within the requested range and step.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult Randomize(KeyframeRequest keyframeRequest)
+        /// <param name="keyframeRandomizeRequest"></param>
+        /// <returns>KeyframeTransformResult</returns>
+        public KeyframeTransformResult Randomize(KeyframeRandomizeRequest keyframeRandomizeRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _RandomizeWithHttpInfo(keyframeRequest);
+            tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> localVarResponse = _RandomizeWithHttpInfo(keyframeRandomizeRequest);
             return localVarResponse.Data;
         }
 
@@ -2076,13 +2076,13 @@ namespace tochiRes.osbTK.Api
         /// Add seeded jitter to keyframe values within the requested range and step. Add seeded jitter to keyframe values within the requested range and step.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _RandomizeWithHttpInfo(KeyframeRequest keyframeRequest)
+        /// <param name="keyframeRandomizeRequest"></param>
+        /// <returns>ApiResponse of KeyframeTransformResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> _RandomizeWithHttpInfo(KeyframeRandomizeRequest keyframeRandomizeRequest)
         {
-            // verify the required parameter 'keyframeRequest' is set
-            if (keyframeRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeRequest' when calling KeyframeAPI->Randomize");
+            // verify the required parameter 'keyframeRandomizeRequest' is set
+            if (keyframeRandomizeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeRandomizeRequest' when calling KeyframeAPI->Randomize");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -2101,11 +2101,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = keyframeRequest;
+            localVarRequestOptions.Data = keyframeRandomizeRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Keyframe.randomize", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<KeyframeTransformResult>("/bridge/Keyframe.randomize", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -2120,12 +2120,12 @@ namespace tochiRes.osbTK.Api
         /// Add seeded jitter to keyframe values within the requested range and step. Add seeded jitter to keyframe values within the requested range and step.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeRandomizeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> RandomizeAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of KeyframeTransformResult</returns>
+        public async System.Threading.Tasks.Task<KeyframeTransformResult> RandomizeAsync(KeyframeRandomizeRequest keyframeRandomizeRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _RandomizeWithHttpInfoAsync(keyframeRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> localVarResponse = await _RandomizeWithHttpInfoAsync(keyframeRandomizeRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2133,14 +2133,14 @@ namespace tochiRes.osbTK.Api
         /// Add seeded jitter to keyframe values within the requested range and step. Add seeded jitter to keyframe values within the requested range and step.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeRandomizeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _RandomizeWithHttpInfoAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (KeyframeTransformResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult>> _RandomizeWithHttpInfoAsync(KeyframeRandomizeRequest keyframeRandomizeRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'keyframeRequest' is set
-            if (keyframeRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeRequest' when calling KeyframeAPI->Randomize");
+            // verify the required parameter 'keyframeRandomizeRequest' is set
+            if (keyframeRandomizeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeRandomizeRequest' when calling KeyframeAPI->Randomize");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2161,12 +2161,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = keyframeRequest;
+            localVarRequestOptions.Data = keyframeRandomizeRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Keyframe.randomize", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<KeyframeTransformResult>("/bridge/Keyframe.randomize", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -2181,11 +2181,11 @@ namespace tochiRes.osbTK.Api
         /// Repeat a keyframe channel several times across a time span. Repeat a keyframe channel several times across a time span.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult RepeatKeyframes(KeyframeRequest keyframeRequest)
+        /// <param name="keyframeRepeatKeyframesRequest"></param>
+        /// <returns>KeyframeTransformResult</returns>
+        public KeyframeTransformResult RepeatKeyframes(KeyframeRepeatKeyframesRequest keyframeRepeatKeyframesRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _RepeatKeyframesWithHttpInfo(keyframeRequest);
+            tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> localVarResponse = _RepeatKeyframesWithHttpInfo(keyframeRepeatKeyframesRequest);
             return localVarResponse.Data;
         }
 
@@ -2193,13 +2193,13 @@ namespace tochiRes.osbTK.Api
         /// Repeat a keyframe channel several times across a time span. Repeat a keyframe channel several times across a time span.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _RepeatKeyframesWithHttpInfo(KeyframeRequest keyframeRequest)
+        /// <param name="keyframeRepeatKeyframesRequest"></param>
+        /// <returns>ApiResponse of KeyframeTransformResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> _RepeatKeyframesWithHttpInfo(KeyframeRepeatKeyframesRequest keyframeRepeatKeyframesRequest)
         {
-            // verify the required parameter 'keyframeRequest' is set
-            if (keyframeRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeRequest' when calling KeyframeAPI->RepeatKeyframes");
+            // verify the required parameter 'keyframeRepeatKeyframesRequest' is set
+            if (keyframeRepeatKeyframesRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeRepeatKeyframesRequest' when calling KeyframeAPI->RepeatKeyframes");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -2218,11 +2218,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = keyframeRequest;
+            localVarRequestOptions.Data = keyframeRepeatKeyframesRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Keyframe.repeatKeyframes", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<KeyframeTransformResult>("/bridge/Keyframe.repeatKeyframes", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -2237,12 +2237,12 @@ namespace tochiRes.osbTK.Api
         /// Repeat a keyframe channel several times across a time span. Repeat a keyframe channel several times across a time span.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeRepeatKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> RepeatKeyframesAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of KeyframeTransformResult</returns>
+        public async System.Threading.Tasks.Task<KeyframeTransformResult> RepeatKeyframesAsync(KeyframeRepeatKeyframesRequest keyframeRepeatKeyframesRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _RepeatKeyframesWithHttpInfoAsync(keyframeRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> localVarResponse = await _RepeatKeyframesWithHttpInfoAsync(keyframeRepeatKeyframesRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2250,14 +2250,14 @@ namespace tochiRes.osbTK.Api
         /// Repeat a keyframe channel several times across a time span. Repeat a keyframe channel several times across a time span.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeRepeatKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _RepeatKeyframesWithHttpInfoAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (KeyframeTransformResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult>> _RepeatKeyframesWithHttpInfoAsync(KeyframeRepeatKeyframesRequest keyframeRepeatKeyframesRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'keyframeRequest' is set
-            if (keyframeRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeRequest' when calling KeyframeAPI->RepeatKeyframes");
+            // verify the required parameter 'keyframeRepeatKeyframesRequest' is set
+            if (keyframeRepeatKeyframesRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeRepeatKeyframesRequest' when calling KeyframeAPI->RepeatKeyframes");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2278,12 +2278,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = keyframeRequest;
+            localVarRequestOptions.Data = keyframeRepeatKeyframesRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Keyframe.repeatKeyframes", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<KeyframeTransformResult>("/bridge/Keyframe.repeatKeyframes", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -2298,11 +2298,11 @@ namespace tochiRes.osbTK.Api
         /// Resample a keyframe channel to a fixed time step or sample count. Resample a keyframe channel to a fixed time step or sample count.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult ResampleKeyframes(KeyframeRequest keyframeRequest)
+        /// <param name="keyframeResampleKeyframesRequest"></param>
+        /// <returns>KeyframeTransformResult</returns>
+        public KeyframeTransformResult ResampleKeyframes(KeyframeResampleKeyframesRequest keyframeResampleKeyframesRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _ResampleKeyframesWithHttpInfo(keyframeRequest);
+            tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> localVarResponse = _ResampleKeyframesWithHttpInfo(keyframeResampleKeyframesRequest);
             return localVarResponse.Data;
         }
 
@@ -2310,13 +2310,13 @@ namespace tochiRes.osbTK.Api
         /// Resample a keyframe channel to a fixed time step or sample count. Resample a keyframe channel to a fixed time step or sample count.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _ResampleKeyframesWithHttpInfo(KeyframeRequest keyframeRequest)
+        /// <param name="keyframeResampleKeyframesRequest"></param>
+        /// <returns>ApiResponse of KeyframeTransformResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> _ResampleKeyframesWithHttpInfo(KeyframeResampleKeyframesRequest keyframeResampleKeyframesRequest)
         {
-            // verify the required parameter 'keyframeRequest' is set
-            if (keyframeRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeRequest' when calling KeyframeAPI->ResampleKeyframes");
+            // verify the required parameter 'keyframeResampleKeyframesRequest' is set
+            if (keyframeResampleKeyframesRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeResampleKeyframesRequest' when calling KeyframeAPI->ResampleKeyframes");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -2335,11 +2335,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = keyframeRequest;
+            localVarRequestOptions.Data = keyframeResampleKeyframesRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Keyframe.resampleKeyframes", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<KeyframeTransformResult>("/bridge/Keyframe.resampleKeyframes", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -2354,12 +2354,12 @@ namespace tochiRes.osbTK.Api
         /// Resample a keyframe channel to a fixed time step or sample count. Resample a keyframe channel to a fixed time step or sample count.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeResampleKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> ResampleKeyframesAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of KeyframeTransformResult</returns>
+        public async System.Threading.Tasks.Task<KeyframeTransformResult> ResampleKeyframesAsync(KeyframeResampleKeyframesRequest keyframeResampleKeyframesRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _ResampleKeyframesWithHttpInfoAsync(keyframeRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> localVarResponse = await _ResampleKeyframesWithHttpInfoAsync(keyframeResampleKeyframesRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2367,14 +2367,14 @@ namespace tochiRes.osbTK.Api
         /// Resample a keyframe channel to a fixed time step or sample count. Resample a keyframe channel to a fixed time step or sample count.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeResampleKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _ResampleKeyframesWithHttpInfoAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (KeyframeTransformResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult>> _ResampleKeyframesWithHttpInfoAsync(KeyframeResampleKeyframesRequest keyframeResampleKeyframesRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'keyframeRequest' is set
-            if (keyframeRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeRequest' when calling KeyframeAPI->ResampleKeyframes");
+            // verify the required parameter 'keyframeResampleKeyframesRequest' is set
+            if (keyframeResampleKeyframesRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeResampleKeyframesRequest' when calling KeyframeAPI->ResampleKeyframes");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2395,12 +2395,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = keyframeRequest;
+            localVarRequestOptions.Data = keyframeResampleKeyframesRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Keyframe.resampleKeyframes", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<KeyframeTransformResult>("/bridge/Keyframe.resampleKeyframes", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -2415,11 +2415,11 @@ namespace tochiRes.osbTK.Api
         /// Reverse keyframe timing within a time range while preserving values. Reverse keyframe timing within a time range while preserving values.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult ReverseKeyframes(KeyframeRequest keyframeRequest)
+        /// <param name="keyframeReverseKeyframesRequest"></param>
+        /// <returns>KeyframeTransformResult</returns>
+        public KeyframeTransformResult ReverseKeyframes(KeyframeReverseKeyframesRequest keyframeReverseKeyframesRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _ReverseKeyframesWithHttpInfo(keyframeRequest);
+            tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> localVarResponse = _ReverseKeyframesWithHttpInfo(keyframeReverseKeyframesRequest);
             return localVarResponse.Data;
         }
 
@@ -2427,13 +2427,13 @@ namespace tochiRes.osbTK.Api
         /// Reverse keyframe timing within a time range while preserving values. Reverse keyframe timing within a time range while preserving values.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _ReverseKeyframesWithHttpInfo(KeyframeRequest keyframeRequest)
+        /// <param name="keyframeReverseKeyframesRequest"></param>
+        /// <returns>ApiResponse of KeyframeTransformResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> _ReverseKeyframesWithHttpInfo(KeyframeReverseKeyframesRequest keyframeReverseKeyframesRequest)
         {
-            // verify the required parameter 'keyframeRequest' is set
-            if (keyframeRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeRequest' when calling KeyframeAPI->ReverseKeyframes");
+            // verify the required parameter 'keyframeReverseKeyframesRequest' is set
+            if (keyframeReverseKeyframesRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeReverseKeyframesRequest' when calling KeyframeAPI->ReverseKeyframes");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -2452,11 +2452,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = keyframeRequest;
+            localVarRequestOptions.Data = keyframeReverseKeyframesRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Keyframe.reverseKeyframes", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<KeyframeTransformResult>("/bridge/Keyframe.reverseKeyframes", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -2471,12 +2471,12 @@ namespace tochiRes.osbTK.Api
         /// Reverse keyframe timing within a time range while preserving values. Reverse keyframe timing within a time range while preserving values.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeReverseKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> ReverseKeyframesAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of KeyframeTransformResult</returns>
+        public async System.Threading.Tasks.Task<KeyframeTransformResult> ReverseKeyframesAsync(KeyframeReverseKeyframesRequest keyframeReverseKeyframesRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _ReverseKeyframesWithHttpInfoAsync(keyframeRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> localVarResponse = await _ReverseKeyframesWithHttpInfoAsync(keyframeReverseKeyframesRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2484,14 +2484,14 @@ namespace tochiRes.osbTK.Api
         /// Reverse keyframe timing within a time range while preserving values. Reverse keyframe timing within a time range while preserving values.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeReverseKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _ReverseKeyframesWithHttpInfoAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (KeyframeTransformResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult>> _ReverseKeyframesWithHttpInfoAsync(KeyframeReverseKeyframesRequest keyframeReverseKeyframesRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'keyframeRequest' is set
-            if (keyframeRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeRequest' when calling KeyframeAPI->ReverseKeyframes");
+            // verify the required parameter 'keyframeReverseKeyframesRequest' is set
+            if (keyframeReverseKeyframesRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeReverseKeyframesRequest' when calling KeyframeAPI->ReverseKeyframes");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2512,12 +2512,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = keyframeRequest;
+            localVarRequestOptions.Data = keyframeReverseKeyframesRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Keyframe.reverseKeyframes", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<KeyframeTransformResult>("/bridge/Keyframe.reverseKeyframes", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -2532,11 +2532,11 @@ namespace tochiRes.osbTK.Api
         /// Multiply keyframe values by a scaling factor. Multiply keyframe values by a scaling factor.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult ScaleKeyframes(KeyframeRequest keyframeRequest)
+        /// <param name="keyframeScaleKeyframesRequest"></param>
+        /// <returns>KeyframeTransformResult</returns>
+        public KeyframeTransformResult ScaleKeyframes(KeyframeScaleKeyframesRequest keyframeScaleKeyframesRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _ScaleKeyframesWithHttpInfo(keyframeRequest);
+            tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> localVarResponse = _ScaleKeyframesWithHttpInfo(keyframeScaleKeyframesRequest);
             return localVarResponse.Data;
         }
 
@@ -2544,13 +2544,13 @@ namespace tochiRes.osbTK.Api
         /// Multiply keyframe values by a scaling factor. Multiply keyframe values by a scaling factor.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _ScaleKeyframesWithHttpInfo(KeyframeRequest keyframeRequest)
+        /// <param name="keyframeScaleKeyframesRequest"></param>
+        /// <returns>ApiResponse of KeyframeTransformResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> _ScaleKeyframesWithHttpInfo(KeyframeScaleKeyframesRequest keyframeScaleKeyframesRequest)
         {
-            // verify the required parameter 'keyframeRequest' is set
-            if (keyframeRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeRequest' when calling KeyframeAPI->ScaleKeyframes");
+            // verify the required parameter 'keyframeScaleKeyframesRequest' is set
+            if (keyframeScaleKeyframesRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeScaleKeyframesRequest' when calling KeyframeAPI->ScaleKeyframes");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -2569,11 +2569,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = keyframeRequest;
+            localVarRequestOptions.Data = keyframeScaleKeyframesRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Keyframe.scaleKeyframes", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<KeyframeTransformResult>("/bridge/Keyframe.scaleKeyframes", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -2588,12 +2588,12 @@ namespace tochiRes.osbTK.Api
         /// Multiply keyframe values by a scaling factor. Multiply keyframe values by a scaling factor.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeScaleKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> ScaleKeyframesAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of KeyframeTransformResult</returns>
+        public async System.Threading.Tasks.Task<KeyframeTransformResult> ScaleKeyframesAsync(KeyframeScaleKeyframesRequest keyframeScaleKeyframesRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _ScaleKeyframesWithHttpInfoAsync(keyframeRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> localVarResponse = await _ScaleKeyframesWithHttpInfoAsync(keyframeScaleKeyframesRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2601,14 +2601,14 @@ namespace tochiRes.osbTK.Api
         /// Multiply keyframe values by a scaling factor. Multiply keyframe values by a scaling factor.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeScaleKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _ScaleKeyframesWithHttpInfoAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (KeyframeTransformResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult>> _ScaleKeyframesWithHttpInfoAsync(KeyframeScaleKeyframesRequest keyframeScaleKeyframesRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'keyframeRequest' is set
-            if (keyframeRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeRequest' when calling KeyframeAPI->ScaleKeyframes");
+            // verify the required parameter 'keyframeScaleKeyframesRequest' is set
+            if (keyframeScaleKeyframesRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeScaleKeyframesRequest' when calling KeyframeAPI->ScaleKeyframes");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2629,12 +2629,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = keyframeRequest;
+            localVarRequestOptions.Data = keyframeScaleKeyframesRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Keyframe.scaleKeyframes", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<KeyframeTransformResult>("/bridge/Keyframe.scaleKeyframes", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -2649,11 +2649,11 @@ namespace tochiRes.osbTK.Api
         /// Generate seeded scattered 3D points around a center with a spread. Generate seeded scattered 3D points around a center with a spread.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult Scatter(KeyframeRequest keyframeRequest)
+        /// <param name="keyframeScatterRequest"></param>
+        /// <returns>Vector3ListResult</returns>
+        public Vector3ListResult Scatter(KeyframeScatterRequest keyframeScatterRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _ScatterWithHttpInfo(keyframeRequest);
+            tochiRes.osbTK.Client.ApiResponse<Vector3ListResult> localVarResponse = _ScatterWithHttpInfo(keyframeScatterRequest);
             return localVarResponse.Data;
         }
 
@@ -2661,13 +2661,13 @@ namespace tochiRes.osbTK.Api
         /// Generate seeded scattered 3D points around a center with a spread. Generate seeded scattered 3D points around a center with a spread.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _ScatterWithHttpInfo(KeyframeRequest keyframeRequest)
+        /// <param name="keyframeScatterRequest"></param>
+        /// <returns>ApiResponse of Vector3ListResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Vector3ListResult> _ScatterWithHttpInfo(KeyframeScatterRequest keyframeScatterRequest)
         {
-            // verify the required parameter 'keyframeRequest' is set
-            if (keyframeRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeRequest' when calling KeyframeAPI->Scatter");
+            // verify the required parameter 'keyframeScatterRequest' is set
+            if (keyframeScatterRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeScatterRequest' when calling KeyframeAPI->Scatter");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -2686,11 +2686,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = keyframeRequest;
+            localVarRequestOptions.Data = keyframeScatterRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Keyframe.scatter", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<Vector3ListResult>("/bridge/Keyframe.scatter", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -2705,12 +2705,12 @@ namespace tochiRes.osbTK.Api
         /// Generate seeded scattered 3D points around a center with a spread. Generate seeded scattered 3D points around a center with a spread.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeScatterRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> ScatterAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of Vector3ListResult</returns>
+        public async System.Threading.Tasks.Task<Vector3ListResult> ScatterAsync(KeyframeScatterRequest keyframeScatterRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _ScatterWithHttpInfoAsync(keyframeRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Vector3ListResult> localVarResponse = await _ScatterWithHttpInfoAsync(keyframeScatterRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2718,14 +2718,14 @@ namespace tochiRes.osbTK.Api
         /// Generate seeded scattered 3D points around a center with a spread. Generate seeded scattered 3D points around a center with a spread.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeScatterRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _ScatterWithHttpInfoAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (Vector3ListResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Vector3ListResult>> _ScatterWithHttpInfoAsync(KeyframeScatterRequest keyframeScatterRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'keyframeRequest' is set
-            if (keyframeRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeRequest' when calling KeyframeAPI->Scatter");
+            // verify the required parameter 'keyframeScatterRequest' is set
+            if (keyframeScatterRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeScatterRequest' when calling KeyframeAPI->Scatter");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2746,12 +2746,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = keyframeRequest;
+            localVarRequestOptions.Data = keyframeScatterRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Keyframe.scatter", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Vector3ListResult>("/bridge/Keyframe.scatter", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -2766,11 +2766,11 @@ namespace tochiRes.osbTK.Api
         /// Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision. Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult SimplifyKeyframes(KeyframeRequest keyframeRequest)
+        /// <param name="keyframeSimplifyKeyframesRequest"></param>
+        /// <returns>KeyframeTransformResult</returns>
+        public KeyframeTransformResult SimplifyKeyframes(KeyframeSimplifyKeyframesRequest keyframeSimplifyKeyframesRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _SimplifyKeyframesWithHttpInfo(keyframeRequest);
+            tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> localVarResponse = _SimplifyKeyframesWithHttpInfo(keyframeSimplifyKeyframesRequest);
             return localVarResponse.Data;
         }
 
@@ -2778,13 +2778,13 @@ namespace tochiRes.osbTK.Api
         /// Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision. Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _SimplifyKeyframesWithHttpInfo(KeyframeRequest keyframeRequest)
+        /// <param name="keyframeSimplifyKeyframesRequest"></param>
+        /// <returns>ApiResponse of KeyframeTransformResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> _SimplifyKeyframesWithHttpInfo(KeyframeSimplifyKeyframesRequest keyframeSimplifyKeyframesRequest)
         {
-            // verify the required parameter 'keyframeRequest' is set
-            if (keyframeRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeRequest' when calling KeyframeAPI->SimplifyKeyframes");
+            // verify the required parameter 'keyframeSimplifyKeyframesRequest' is set
+            if (keyframeSimplifyKeyframesRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeSimplifyKeyframesRequest' when calling KeyframeAPI->SimplifyKeyframes");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -2803,11 +2803,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = keyframeRequest;
+            localVarRequestOptions.Data = keyframeSimplifyKeyframesRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Keyframe.simplifyKeyframes", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<KeyframeTransformResult>("/bridge/Keyframe.simplifyKeyframes", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -2822,12 +2822,12 @@ namespace tochiRes.osbTK.Api
         /// Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision. Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeSimplifyKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> SimplifyKeyframesAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of KeyframeTransformResult</returns>
+        public async System.Threading.Tasks.Task<KeyframeTransformResult> SimplifyKeyframesAsync(KeyframeSimplifyKeyframesRequest keyframeSimplifyKeyframesRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _SimplifyKeyframesWithHttpInfoAsync(keyframeRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> localVarResponse = await _SimplifyKeyframesWithHttpInfoAsync(keyframeSimplifyKeyframesRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2835,14 +2835,14 @@ namespace tochiRes.osbTK.Api
         /// Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision. Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeSimplifyKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _SimplifyKeyframesWithHttpInfoAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (KeyframeTransformResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult>> _SimplifyKeyframesWithHttpInfoAsync(KeyframeSimplifyKeyframesRequest keyframeSimplifyKeyframesRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'keyframeRequest' is set
-            if (keyframeRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeRequest' when calling KeyframeAPI->SimplifyKeyframes");
+            // verify the required parameter 'keyframeSimplifyKeyframesRequest' is set
+            if (keyframeSimplifyKeyframesRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeSimplifyKeyframesRequest' when calling KeyframeAPI->SimplifyKeyframes");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2863,12 +2863,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = keyframeRequest;
+            localVarRequestOptions.Data = keyframeSimplifyKeyframesRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Keyframe.simplifyKeyframes", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<KeyframeTransformResult>("/bridge/Keyframe.simplifyKeyframes", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -2883,11 +2883,11 @@ namespace tochiRes.osbTK.Api
         /// Smooth keyframe values with a moving-average window. Smooth keyframe values with a moving-average window.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult SmoothKeyframes(KeyframeRequest keyframeRequest)
+        /// <param name="keyframeSmoothKeyframesRequest"></param>
+        /// <returns>KeyframeTransformResult</returns>
+        public KeyframeTransformResult SmoothKeyframes(KeyframeSmoothKeyframesRequest keyframeSmoothKeyframesRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _SmoothKeyframesWithHttpInfo(keyframeRequest);
+            tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> localVarResponse = _SmoothKeyframesWithHttpInfo(keyframeSmoothKeyframesRequest);
             return localVarResponse.Data;
         }
 
@@ -2895,13 +2895,13 @@ namespace tochiRes.osbTK.Api
         /// Smooth keyframe values with a moving-average window. Smooth keyframe values with a moving-average window.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _SmoothKeyframesWithHttpInfo(KeyframeRequest keyframeRequest)
+        /// <param name="keyframeSmoothKeyframesRequest"></param>
+        /// <returns>ApiResponse of KeyframeTransformResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> _SmoothKeyframesWithHttpInfo(KeyframeSmoothKeyframesRequest keyframeSmoothKeyframesRequest)
         {
-            // verify the required parameter 'keyframeRequest' is set
-            if (keyframeRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeRequest' when calling KeyframeAPI->SmoothKeyframes");
+            // verify the required parameter 'keyframeSmoothKeyframesRequest' is set
+            if (keyframeSmoothKeyframesRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeSmoothKeyframesRequest' when calling KeyframeAPI->SmoothKeyframes");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -2920,11 +2920,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = keyframeRequest;
+            localVarRequestOptions.Data = keyframeSmoothKeyframesRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Keyframe.smoothKeyframes", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<KeyframeTransformResult>("/bridge/Keyframe.smoothKeyframes", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -2939,12 +2939,12 @@ namespace tochiRes.osbTK.Api
         /// Smooth keyframe values with a moving-average window. Smooth keyframe values with a moving-average window.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeSmoothKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> SmoothKeyframesAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of KeyframeTransformResult</returns>
+        public async System.Threading.Tasks.Task<KeyframeTransformResult> SmoothKeyframesAsync(KeyframeSmoothKeyframesRequest keyframeSmoothKeyframesRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _SmoothKeyframesWithHttpInfoAsync(keyframeRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult> localVarResponse = await _SmoothKeyframesWithHttpInfoAsync(keyframeSmoothKeyframesRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2952,14 +2952,14 @@ namespace tochiRes.osbTK.Api
         /// Smooth keyframe values with a moving-average window. Smooth keyframe values with a moving-average window.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeSmoothKeyframesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _SmoothKeyframesWithHttpInfoAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (KeyframeTransformResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<KeyframeTransformResult>> _SmoothKeyframesWithHttpInfoAsync(KeyframeSmoothKeyframesRequest keyframeSmoothKeyframesRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'keyframeRequest' is set
-            if (keyframeRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeRequest' when calling KeyframeAPI->SmoothKeyframes");
+            // verify the required parameter 'keyframeSmoothKeyframesRequest' is set
+            if (keyframeSmoothKeyframesRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeSmoothKeyframesRequest' when calling KeyframeAPI->SmoothKeyframes");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2980,12 +2980,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = keyframeRequest;
+            localVarRequestOptions.Data = keyframeSmoothKeyframesRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Keyframe.smoothKeyframes", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<KeyframeTransformResult>("/bridge/Keyframe.smoothKeyframes", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -3000,11 +3000,11 @@ namespace tochiRes.osbTK.Api
         /// Return the stagger offset for an element index and step. Return the stagger offset for an element index and step.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult Stagger(KeyframeRequest keyframeRequest)
+        /// <param name="keyframeStaggerRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult Stagger(KeyframeStaggerRequest keyframeStaggerRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _StaggerWithHttpInfo(keyframeRequest);
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _StaggerWithHttpInfo(keyframeStaggerRequest);
             return localVarResponse.Data;
         }
 
@@ -3012,13 +3012,13 @@ namespace tochiRes.osbTK.Api
         /// Return the stagger offset for an element index and step. Return the stagger offset for an element index and step.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _StaggerWithHttpInfo(KeyframeRequest keyframeRequest)
+        /// <param name="keyframeStaggerRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _StaggerWithHttpInfo(KeyframeStaggerRequest keyframeStaggerRequest)
         {
-            // verify the required parameter 'keyframeRequest' is set
-            if (keyframeRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeRequest' when calling KeyframeAPI->Stagger");
+            // verify the required parameter 'keyframeStaggerRequest' is set
+            if (keyframeStaggerRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeStaggerRequest' when calling KeyframeAPI->Stagger");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -3037,11 +3037,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = keyframeRequest;
+            localVarRequestOptions.Data = keyframeStaggerRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Keyframe.stagger", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<ScalarResult>("/bridge/Keyframe.stagger", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -3056,12 +3056,12 @@ namespace tochiRes.osbTK.Api
         /// Return the stagger offset for an element index and step. Return the stagger offset for an element index and step.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeStaggerRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> StaggerAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> StaggerAsync(KeyframeStaggerRequest keyframeStaggerRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _StaggerWithHttpInfoAsync(keyframeRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _StaggerWithHttpInfoAsync(keyframeStaggerRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -3069,14 +3069,14 @@ namespace tochiRes.osbTK.Api
         /// Return the stagger offset for an element index and step. Return the stagger offset for an element index and step.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="keyframeRequest"></param>
+        /// <param name="keyframeStaggerRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _StaggerWithHttpInfoAsync(KeyframeRequest keyframeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _StaggerWithHttpInfoAsync(KeyframeStaggerRequest keyframeStaggerRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'keyframeRequest' is set
-            if (keyframeRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeRequest' when calling KeyframeAPI->Stagger");
+            // verify the required parameter 'keyframeStaggerRequest' is set
+            if (keyframeStaggerRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'keyframeStaggerRequest' when calling KeyframeAPI->Stagger");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -3097,12 +3097,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = keyframeRequest;
+            localVarRequestOptions.Data = keyframeStaggerRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Keyframe.stagger", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/bridge/Keyframe.stagger", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {

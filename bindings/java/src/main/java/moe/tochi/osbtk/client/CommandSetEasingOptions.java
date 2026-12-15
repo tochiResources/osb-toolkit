@@ -1,0 +1,68 @@
+package moe.tochi.osbtk.client;
+
+import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.StoryboardCommand;
+import java.util.List;
+
+/**
+ * A `Command.setEasing` request.
+ */
+public final class CommandSetEasingOptions {
+    /**
+     * The input commands.
+     */
+    public final List<StoryboardCommand> commands;
+    /**
+     * The easing function.
+     */
+    public final Easing easing;
+
+    private CommandSetEasingOptions(Builder builder) {
+        this.commands = builder.commands;
+        this.easing = builder.easing;
+    }
+
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    /**
+     * Builder for {@link CommandSetEasingOptions}.
+     */
+    public static final class Builder {
+        private List<StoryboardCommand> commands;
+        private Easing easing;
+
+        /**
+         * The input commands.
+         */
+        public Builder commands(List<StoryboardCommand> value) {
+            this.commands = value;
+            return this;
+        }
+
+        /**
+         * The easing function.
+         */
+        public Builder easing(Easing value) {
+            this.easing = value;
+            return this;
+        }
+
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
+        public CommandSetEasingOptions build() {
+            java.util.Objects.requireNonNull(commands, "commands");
+            java.util.Objects.requireNonNull(easing, "easing");
+            return new CommandSetEasingOptions(this);
+        }
+    }
+}

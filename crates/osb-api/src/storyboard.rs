@@ -16,7 +16,7 @@ use osb_runtime::storyboarding::{
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
-use crate::enums::{Easing, OsbLayer, OsbLoopType, OsbOrigin};
+use crate::enums::{CubicBezierEasing, Easing, OsbLayer, OsbLoopType, OsbOrigin};
 use crate::math::{Color4, Vector2};
 use crate::model::AnimationMeta;
 
@@ -88,8 +88,8 @@ pub struct StoryboardCommand {
     pub end_time: f64,
     /// The easing function.
     pub easing: Easing,
-    /// An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
-    pub cubic_bezier: Option<[f64; 4]>,
+    /// An optional CSS-style cubic-bezier custom easing.
+    pub cubic_bezier: Option<CubicBezierEasing>,
     /// The start value.
     pub start: CommandValue,
     /// The end value.

@@ -1,0 +1,13 @@
+> osbClient SDK type: `ColorOffsetOptions` ([`Color`](../core/Color.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+
+# ColorOffsetRequest
+## Properties
+
+| Name | Type | Description | Notes |
+|------------ | ------------- | ------------- | -------------|
+| **color** | [**Color4**](Color4.md) | The input color. | [default to null] |
+| **delta** | **List** | The per-component delta. | [default to null] |
+| **space** | **String** | The color space (default &#x60;rgb&#x60;). | [optional] [default to null] |
+
+
+

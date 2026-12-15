@@ -20,6 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from osbtk.models.command_value import CommandValue
+from osbtk.models.cubic_bezier_easing import CubicBezierEasing
 from osbtk.models.easing import Easing
 from osbtk.models.storyboard_command_kind import StoryboardCommandKind
 from typing import Optional, Set
@@ -30,7 +31,7 @@ class StoryboardCommand(BaseModel):
     """
     A single time-based command on a sprite timeline.
     """ # noqa: E501
-    cubic_bezier: Optional[List[Union[StrictFloat, StrictInt]]] = Field(default=None, description="An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.", alias="cubicBezier")
+    cubic_bezier: Optional[CubicBezierEasing] = Field(default=None, description="An optional CSS-style cubic-bezier custom easing.", alias="cubicBezier")
     easing: Easing = Field(description="The easing function.")
     end: CommandValue = Field(description="The end value.")
     end_time: Union[StrictFloat, StrictInt] = Field(description="The end time in milliseconds.", alias="endTime")
@@ -78,6 +79,9 @@ class StoryboardCommand(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of cubic_bezier
+        if self.cubic_bezier:
+            _dict['cubicBezier'] = self.cubic_bezier.to_dict()
         # override the default output from pydantic by calling `to_dict()` of end
         if self.end:
             _dict['end'] = self.end.to_dict()
@@ -101,7 +105,7 @@ class StoryboardCommand(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "cubicBezier": obj.get("cubicBezier"),
+            "cubicBezier": CubicBezierEasing.from_dict(obj["cubicBezier"]) if obj.get("cubicBezier") is not None else None,
             "easing": obj.get("easing"),
             "end": CommandValue.from_dict(obj["end"]) if obj.get("end") is not None else None,
             "endTime": obj.get("endTime"),

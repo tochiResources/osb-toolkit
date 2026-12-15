@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from ...api.core_api import CoreAPI
 from ...models.apply_easing_request import ApplyEasingRequest
+from ...models.cubic_bezier_easing import CubicBezierEasing
 from ...models.easing import Easing
 from ...models.easing_value_request import EasingValueRequest
 from ...models.get_origin_vector_request import GetOriginVectorRequest
@@ -87,13 +88,13 @@ class Core:
         ...
 
     @overload
-    def easing_value(self, t: float, easing: Optional[Easing], cubicBezier: Optional[List[float]]) -> float:
+    def easing_value(self, t: float, easing: Optional[Easing], cubicBezier: Optional[CubicBezierEasing]) -> float:
         """Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
 
         Args:
             t: The normalized time in `0.0..=1.0`.
             easing: The `easing` value.
-            cubicBezier: A CSS-style cubic-bezier's control points `[x1, y1, x2, y2]`.
+            cubicBezier: The `cubicBezier` value.
 
         Returns:
             The eased value (named easing or cubic-bezier)

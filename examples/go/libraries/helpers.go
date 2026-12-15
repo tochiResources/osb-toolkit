@@ -23,12 +23,7 @@ func main() {
 		panic(err)
 	}
 
-	channel := map[string]any{
-		"keys": []any{
-			map[string]any{"time": 0.0, "value": []float64{0, 0}},
-			map[string]any{"time": 1000.0, "value": []float64{100, 50}},
-		},
-	}
+	channel := shared.Channel()
 	commands := []osbtk.StoryboardCommand{{
 		Kind:      osbtk.STORYBOARDCOMMANDKIND_FADE,
 		StartTime: 0,
@@ -37,7 +32,7 @@ func main() {
 		Start:     shared.ScalarCommandValue(0),
 		End:       shared.ScalarCommandValue(1),
 	}}
-	timeline := map[string]any{"clips": []any{}}
+	timeline := osbtk.TimelineTree{}
 
 	call := func(name string, input map[string]any) any {
 		value, _, err := client.Helpers.Call(ctx, options.HelperOptions{Name: name, Input: input})

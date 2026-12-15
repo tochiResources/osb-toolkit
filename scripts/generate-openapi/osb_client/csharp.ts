@@ -15,6 +15,7 @@ import {
   pascal,
   readContract,
   refName,
+  requestModelGenerated,
   sectionOf,
 } from './shared';
 import type { Contract, Operation, OptionModel } from './shared';
@@ -127,6 +128,7 @@ function emitCSharpOptions(dir: string, contract: Contract): void {
 }
 
 function csharpRequest(tag: string, source: string, contract: Contract): string {
+  if (!requestModelGenerated(contract, source)) return 'new { }';
   const spriteBound = tag === 'Sprite' || tag === 'Animation';
   const properties = allRequestProperties(source, contract).map(property => {
     if (isBindingProperty(property.name, property.property)) {
@@ -156,7 +158,13 @@ ${d}    public Sprite ${name}(double startTime, double endTime, double start, do
         ${name}(Easing.None, startTime, endTime, start, end);
 
 ${d}    public Sprite ${name}(double time, double value) =>
-        ${name}(Easing.None, time, time, value, value);`;
+        ${name}(Easing.None, time, time, value, value);
+
+${d}    public Sprite ${name}(Model.CubicBezierEasing easing, double startTime, double endTime, double start, double end) =>
+        Command(new CommandOptions { Kind = "${kind}", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = start, End = end, CubicBezier = easing });
+
+${d}    public Sprite ${name}(double[] easing, double startTime, double endTime, double start, double end) =>
+        ${name}(CubicBezierEasingFromPoints(easing), startTime, endTime, start, end);`;
   };
   const vector = (name: string, kind: string) => {
     const d = doc(`Adds a \`${kind}\` command with vector start/end values.`);
@@ -170,7 +178,13 @@ ${d}    public Sprite ${name}(double startTime, double endTime, Vector2 start, V
         ${name}(Easing.None, startTime, endTime, start, end);
 
 ${d}    public Sprite ${name}(double time, Vector2 value) =>
-        ${name}(Easing.None, time, time, value, value);`;
+        ${name}(Easing.None, time, time, value, value);
+
+${d}    public Sprite ${name}(Model.CubicBezierEasing easing, double startTime, double endTime, Vector2 start, Vector2 end) =>
+        Command(new CommandOptions { Kind = "${kind}", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = start, End = end, CubicBezier = easing });
+
+${d}    public Sprite ${name}(double[] easing, double startTime, double endTime, Vector2 start, Vector2 end) =>
+        ${name}(CubicBezierEasingFromPoints(easing), startTime, endTime, start, end);`;
   };
   const color = (name: string, kind: string) => {
     const d = doc(`Adds a \`${kind}\` command with color start/end values.`);
@@ -184,7 +198,13 @@ ${d}    public Sprite ${name}(double startTime, double endTime, Color4 start, Co
         ${name}(Easing.None, startTime, endTime, start, end);
 
 ${d}    public Sprite ${name}(double time, Color4 value) =>
-        ${name}(Easing.None, time, time, value, value);`;
+        ${name}(Easing.None, time, time, value, value);
+
+${d}    public Sprite ${name}(Model.CubicBezierEasing easing, double startTime, double endTime, Color4 start, Color4 end) =>
+        Command(new CommandOptions { Kind = "${kind}", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = start, End = end, CubicBezier = easing });
+
+${d}    public Sprite ${name}(double[] easing, double startTime, double endTime, Color4 start, Color4 end) =>
+        ${name}(CubicBezierEasingFromPoints(easing), startTime, endTime, start, end);`;
   };
   const parameter = (name: string, parameter: string) => {
     const d = doc(`Adds a \`${parameter}\` parameter command.`);
@@ -217,6 +237,17 @@ ${d}    public Sprite ${name}(double time) =>
     {
         Command("parameter", startTime, endTime, easing, 1, 1, parameter);
         return this;
+    }`,
+    `${doc('Adds a parameter command with a cubic-bezier easing.')}    public Sprite Parameter(Model.CubicBezierEasing easing, double startTime, double endTime, ParameterType parameter) =>
+        Command(new CommandOptions { Kind = "parameter", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = 1, End = 1, Parameter = parameter, CubicBezier = easing });
+
+    /// <summary>
+    /// Creates a cubic-bezier easing from [x1, y1, x2, y2].
+    /// </summary>
+    private static Model.CubicBezierEasing CubicBezierEasingFromPoints(double[] points)
+    {
+        if (points.Length != 4) throw new ArgumentException("Cubic-bezier easing needs four control points", nameof(points));
+        return new Model.CubicBezierEasing { X1 = points[0], Y1 = points[1], X2 = points[2], Y2 = points[3] };
     }`,
     getter(
       'Model.Vector2 PositionAt(double time)',
@@ -273,7 +304,10 @@ ${d}    public Sprite ${name}(double time) =>
 
 /** The typed command helpers on the OsbClient `Group` client. */
 function csharpGroupExtras(): string {
-  return csharpSpriteExtras().replaceAll('Sprite', 'Group').replaceAll('sprite', 'group');
+  return csharpSpriteExtras()
+    .replaceAll('Sprite', 'Group')
+    .replaceAll('sprite', 'group')
+    .replaceAll('CommandOptions', 'GroupCommandOptions');
 }
 
 function emitCSharp(contract: Contract): void {
@@ -338,18 +372,7 @@ function emitCSharp(contract: Contract): void {
             text = `    public ${hide}${result} ${method}(${args}) => ${apiField}.${apiMethod}(${call})${access};`;
           }
         }
-        const helperOption =
-          option !== undefined &&
-          [
-            'KeyframeRequest',
-            'TimelineRequest',
-            'ColorRequest',
-            'CommandHelperRequest',
-            'OriginHelperRequest',
-            'EasingHelperRequest',
-          ].includes(option.source);
-        const overload =
-          option && option.properties.length > 0 && !helperOption ? orderedProperties(option) : [];
+        const overload = option && option.properties.length > 0 ? orderedProperties(option) : [];
         const overloadResult =
           result === 'void' && isSprite ? 'Sprite' : result === 'void' && isLayer ? tag : result;
         const overloads: string[] = [];
@@ -445,6 +468,12 @@ function csharpResult(tag: string, name: string, op: Operation): string {
       return 'Model.Vector2';
     case 'unknown':
       return 'object';
+    case 'numberArray':
+      return 'List<double>';
+    case 'model':
+      return `Model.${info.raw}`;
+    case 'modelArray':
+      return `List<Model.${info.raw}>`;
     case 'layer':
       return 'int';
     default:

@@ -20,6 +20,13 @@ import {
     EasingToJSON,
     EasingToJSONTyped,
 } from './Easing';
+import type { CubicBezierEasing } from './CubicBezierEasing';
+import {
+    CubicBezierEasingFromJSON,
+    CubicBezierEasingFromJSONTyped,
+    CubicBezierEasingToJSON,
+    CubicBezierEasingToJSONTyped,
+} from './CubicBezierEasing';
 
 /**
  * A named-or-custom easing evaluation request.
@@ -28,9 +35,9 @@ import {
  */
 export interface EasingValueRequest {
     /**
-     * A CSS-style cubic-bezier's control points `[x1, y1, x2, y2]`.
+     * A CSS-style cubic-bezier easing.
      */
-    cubicBezier?: Array<number> | null;
+    cubicBezier?: CubicBezierEasing | null;
     /**
      * A named easing (used when `cubicBezier` is absent).
      */
@@ -67,7 +74,7 @@ export function EasingValueRequestFromJSONTyped(json: any, ignoreDiscriminator: 
     }
     return {
         
-        'cubicBezier': json['cubicBezier'] === undefined ? undefined : json['cubicBezier'] === null ? null : json['cubicBezier'],
+        'cubicBezier': json['cubicBezier'] === undefined ? undefined : json['cubicBezier'] === null ? null : CubicBezierEasingFromJSON(json['cubicBezier']),
         'easing': json['easing'] === undefined ? undefined : json['easing'] === null ? null : EasingFromJSON(json['easing']),
         't': json['t'],
     };
@@ -90,7 +97,7 @@ export function EasingValueRequestToJSONTyped(value?: EasingValueRequest | null,
 
     return {
         
-        'cubicBezier': value['cubicBezier'],
+        'cubicBezier': CubicBezierEasingToJSON(value['cubicBezier']),
         'easing': EasingToJSON(value['easing']),
         't': value['t'],
     };

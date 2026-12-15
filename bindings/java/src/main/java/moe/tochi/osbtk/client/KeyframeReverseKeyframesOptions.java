@@ -1,0 +1,109 @@
+package moe.tochi.osbtk.client;
+
+import moe.tochi.osbtk.model.Channel2d;
+import moe.tochi.osbtk.model.StoryboardCommand;
+import moe.tochi.osbtk.model.StoryboardCommandKind;
+import java.util.List;
+
+/**
+ * A `Keyframe.reverseKeyframes` request.
+ */
+public final class KeyframeReverseKeyframesOptions {
+    /**
+     * The `channel` value.
+     */
+    public final Channel2d channel;
+    /**
+     * A command list to transform through its keyframe channel.
+     */
+    public final List<StoryboardCommand> commands;
+    /**
+     * The range end time.
+     */
+    public final Double end;
+    /**
+     * The `kind` value.
+     */
+    public final StoryboardCommandKind kind;
+    /**
+     * The range start time.
+     */
+    public final Double start;
+
+    private KeyframeReverseKeyframesOptions(Builder builder) {
+        this.channel = builder.channel;
+        this.commands = builder.commands;
+        this.end = builder.end;
+        this.kind = builder.kind;
+        this.start = builder.start;
+    }
+
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    /**
+     * Builder for {@link KeyframeReverseKeyframesOptions}.
+     */
+    public static final class Builder {
+        private Channel2d channel;
+        private List<StoryboardCommand> commands;
+        private Double end;
+        private StoryboardCommandKind kind;
+        private Double start;
+
+        /**
+         * The `channel` value.
+         */
+        public Builder channel(Channel2d value) {
+            this.channel = value;
+            return this;
+        }
+
+        /**
+         * A command list to transform through its keyframe channel.
+         */
+        public Builder commands(List<StoryboardCommand> value) {
+            this.commands = value;
+            return this;
+        }
+
+        /**
+         * The range end time.
+         */
+        public Builder end(Double value) {
+            this.end = value;
+            return this;
+        }
+
+        /**
+         * The `kind` value.
+         */
+        public Builder kind(StoryboardCommandKind value) {
+            this.kind = value;
+            return this;
+        }
+
+        /**
+         * The range start time.
+         */
+        public Builder start(Double value) {
+            this.start = value;
+            return this;
+        }
+
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
+        public KeyframeReverseKeyframesOptions build() {
+            return new KeyframeReverseKeyframesOptions(this);
+        }
+    }
+}

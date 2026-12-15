@@ -27,49 +27,27 @@ func main() {
 	width := 100.0
 	height := 100.0
 	callResult := shared.Attempt("Origin.call", func() (any, error) {
-		value, _, err := client.Origin.Call(ctx, options.HelperOptions{
-			Name: "origin.resolveAnchor",
-			Input: map[string]any{
-				"origin":       osbtk.OSBORIGIN_CENTRE,
-				"anchorOffset": map[string]any{"x": 10.0, "y": -5.0},
-				"width":        100.0,
-				"height":       100.0,
-			},
-		})
+		value, _, err := client.Origin.Call(ctx, options.HelperOptions{Name: "origin.resolveAnchor", Input: map[string]any{
+			"origin":       osbtk.OSBORIGIN_CENTRE,
+			"anchorOffset": map[string]any{"x": 10.0, "y": -5.0},
+			"width":        100.0,
+			"height":       100.0,
+		}})
 		return value, err
 	})
-	getOriginVector, _, err := client.Origin.GetOriginVector(ctx, options.OriginHelperOptions{
-		Origin: &centre,
-		Width:  &width,
-		Height: &height,
-	})
+	getOriginVector, _, err := client.Origin.GetOriginVector(ctx, options.OriginGetOriginVectorOptions{Origin: centre, Width: width, Height: height})
 	if err != nil {
 		panic(err)
 	}
-	inScreenBounds, _, err := client.Origin.InScreenBounds(ctx, options.OriginHelperOptions{
-		Position:     &osbtk.Vector2{X: 427, Y: 240},
-		Size:         &osbtk.Vector2{X: 100, Y: 100},
-		Rotation:     shared.Ptr(0.0),
-		OriginOffset: &osbtk.Vector2{X: 50, Y: 50},
-	})
+	inScreenBounds, _, err := client.Origin.InScreenBounds(ctx, options.OriginInScreenBoundsOptions{Origin: osbtk.Vector2{X: 50, Y: 50}, Position: osbtk.Vector2{X: 427, Y: 240}, Size: osbtk.Vector2{X: 100, Y: 100}, Rotation: 0.0})
 	if err != nil {
 		panic(err)
 	}
-	resolveAnchor, _, err := client.Origin.ResolveAnchor(ctx, options.OriginHelperOptions{
-		Origin: &centre,
-		Anchor: &osbtk.Vector3{X: 10, Y: -5, Z: 0},
-		Width:  &width,
-		Height: &height,
-	})
+	resolveAnchor, _, err := client.Origin.ResolveAnchor(ctx, options.OriginResolveAnchorOptions{Origin: centre, Anchor: osbtk.Vector2{X: 10, Y: -5}, Width: width, Height: height})
 	if err != nil {
 		panic(err)
 	}
-	resolveAnchor3d, _, err := client.Origin.ResolveAnchor3d(ctx, options.OriginHelperOptions{
-		Origin: &centre,
-		Anchor: &osbtk.Vector3{X: 10, Y: -5, Z: 42},
-		Width:  &width,
-		Height: &height,
-	})
+	resolveAnchor3d, _, err := client.Origin.ResolveAnchor3d(ctx, options.OriginResolveAnchor3dOptions{Origin: centre, Anchor: osbtk.Vector3{X: 10, Y: -5, Z: 42}, Width: width, Height: height})
 	if err != nil {
 		panic(err)
 	}

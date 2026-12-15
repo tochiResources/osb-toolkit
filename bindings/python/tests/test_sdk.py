@@ -22,7 +22,7 @@ from osbtk.client.options import (
     CreateAnimationOptions,
     CreateSampleOptions,
     CreateSpriteOptions,
-    EasingHelperOptions,
+    EasingStretchEasingOptions,
     SpriteTimeOptions,
     to_kwargs,
 )
@@ -267,11 +267,29 @@ class SdkTests(unittest.TestCase):
             runtime.close()
 
     def test_maps_reserved_option_names_to_wire_fields(self) -> None:
-        self.assertEqual(to_kwargs(EasingHelperOptions(from_=2.0)), {"from": 2.0})
-        eased = OsbClientEasing(EasingAPI(STATELESS)).stretch_easing(
-            EasingHelperOptions(easing=Easing.INQUAD, t=25.0, from_=0.0, to=100.0)
+        options = EasingStretchEasingOptions(
+            easing=Easing.INQUAD, t=25.0, from_=0.0, to=100.0
         )
+        self.assertEqual(to_kwargs(options)["from"], 0.0)
+        eased = OsbClientEasing(EasingAPI(STATELESS)).stretch_easing(options)
         self.assertAlmostEqual(eased, 0.0625, places=6)
+
+    def test_cubic_bezier_command_easing(self) -> None:
+        from osbtk.models import CubicBezierEasing
+
+        self.assertEqual(CubicBezierEasing(0.42, 0.0, 0.58, 1.0).x2, 0.58)
+        runtime = Runtime()
+        try:
+            layer = OsbClientLayer(runtime.layer, runtime.sprite, runtime.generator.layer_handle("Foreground"))
+            sprite = layer.create_sprite(CreateSpriteOptions(path="sb/dot.png", origin="Centre"))
+            sprite.fade(CubicBezierEasing(0.42, 0.0, 0.58, 1.0, 2.0), 0, 1000, 0, 1)
+            sprite.move_x([0.42, 0.0, 0.58, 1.0], 0, 1000, 0, 1)
+            self.assertAlmostEqual(sprite.state_at(SpriteTimeOptions(time=500)).position.x, 0.5, places=3)
+            early = sprite.state_at(SpriteTimeOptions(time=250))
+            self.assertLess(early.opacity, 0.05)
+            self.assertAlmostEqual(early.position.x, 0.1291619, places=3)
+        finally:
+            runtime.close()
 
     def test_surfaces_native_errors(self) -> None:
         with self.assertRaises(ApiException):

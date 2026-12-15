@@ -7,22 +7,23 @@ int main() {
         osbtk::osb_client::Client client(lib);
         auto& color = client.color;
         const auto base = examples::rgb();
-        const std::string channel =
-            R"({"keys":[{"time":0,"value":[1,0,0,1]},{"time":100,"value":[0,0,1,1]}]})";
+        const osbtk::osb_client::Channel2d channel = {
+            {osbtk::osb_client::Keyframe2d{std::nullopt, 0.0, {1.0, 0.0, 0.0, 1.0}},
+             osbtk::osb_client::Keyframe2d{std::nullopt, 100.0, {0.0, 0.0, 1.0, 1.0}}}};
         const std::vector<osbtk::osb_client::ColorStopInput> stops = {
             {osbtk::sdk::Color4{0.0, 0.0, 0.0, 1.0}, 0.0},
             {osbtk::sdk::Color4{1.0, 1.0, 1.0, 1.0}, 1.0},
         };
 
-        osbtk::osb_client::ColorOptions options;
-        options.color = base;
-        options.degrees = 120.0;
-        examples::print_field("adjustHue", color.adjust_hue(options));
+        osbtk::osb_client::ColorAdjustHueOptions adjust;
+        adjust.color = base;
+        adjust.degrees = 120.0;
+        examples::print_field("adjustHue", color.adjust_hue(adjust));
 
         // `op` collides with the flattened bridge operation key, matching the
         // TypeScript client; the working path is `color.call` (or `lighten`).
         const auto apply = examples::attempt("Color.apply", [&] {
-            osbtk::osb_client::ColorOptions call;
+            osbtk::osb_client::ColorApplyOptions call;
             call.color = base;
             call.op = "lighten";
             call.amount = 0.2;
@@ -35,7 +36,7 @@ int main() {
         }
 
         const auto apply_channel = examples::attempt("Color.applyChannel", [&] {
-            osbtk::osb_client::ColorOptions call;
+            osbtk::osb_client::ColorApplyChannelOptions call;
             call.channel = channel;
             call.op = "lighten";
             call.amount = 0.2;
@@ -52,131 +53,131 @@ int main() {
         helper.input_json = "{\"color\":" + osbtk::osb_client::json(base) + "}";
         examples::print_field("call", color.call(helper));
 
-        options = {};
-        options.color = base;
-        examples::print_field("complement", color.complement(options));
+        osbtk::osb_client::ColorComplementOptions complement;
+        complement.color = base;
+        examples::print_field("complement", color.complement(complement));
 
-        options = {};
-        options.color = base;
-        options.amount = 0.2;
-        examples::print_field("darken", color.darken(options));
-        examples::print_field("desaturate", color.desaturate(options));
-        examples::print_field("fade", color.fade(options));
-        examples::print_field("fadeIn", color.fade_in(options));
-        examples::print_field("fadeOut", color.fade_out(options));
+        osbtk::osb_client::ColorDarkenOptions darken{0.2, base};
+        examples::print_field("darken", color.darken(darken));
+        osbtk::osb_client::ColorDesaturateOptions desaturate{0.2, base};
+        examples::print_field("desaturate", color.desaturate(desaturate));
+        osbtk::osb_client::ColorFadeOptions fade{0.2, base};
+        examples::print_field("fade", color.fade(fade));
+        osbtk::osb_client::ColorFadeInOptions fade_in{0.2, base};
+        examples::print_field("fadeIn", color.fade_in(fade_in));
+        osbtk::osb_client::ColorFadeOutOptions fade_out{0.2, base};
+        examples::print_field("fadeOut", color.fade_out(fade_out));
 
-        options = {};
-        options.value = "[1,0,0,1]";
-        options.space = "rgb";
-        examples::print_field("fromSpace", color.from_space(options));
+        osbtk::osb_client::ColorFromSpaceOptions from_space;
+        from_space.value = {1.0, 0.0, 0.0, 1.0};
+        from_space.space = "rgb";
+        examples::print_field("fromSpace", color.from_space(from_space));
 
-        options = {};
-        options.stops = stops;
-        options.t = 0.5;
-        options.space = "rgb";
-        examples::print_field("gradient", color.gradient(options));
+        osbtk::osb_client::ColorGradientOptions gradient;
+        gradient.stops = stops;
+        gradient.t = 0.5;
+        gradient.space = "rgb";
+        examples::print_field("gradient", color.gradient(gradient));
 
-        options = {};
-        options.stops = stops;
-        options.count = 5;
-        options.end = 100.0;
-        examples::print_field("gradientChannel", color.gradient_channel(options));
+        osbtk::osb_client::ColorGradientChannelOptions gradient_channel;
+        gradient_channel.stops = stops;
+        gradient_channel.count = 5;
+        gradient_channel.end = 100.0;
+        examples::print_field("gradientChannel", color.gradient_channel(gradient_channel));
 
-        options = {};
-        options.color = base;
-        examples::print_field("grayscale", color.grayscale(options));
-        examples::print_field("invert", color.invert(options));
+        osbtk::osb_client::ColorGrayscaleOptions grayscale;
+        grayscale.color = base;
+        examples::print_field("grayscale", color.grayscale(grayscale));
+        osbtk::osb_client::ColorInvertOptions invert;
+        invert.color = base;
+        examples::print_field("invert", color.invert(invert));
 
-        options = {};
-        options.color = base;
-        options.amount = 0.2;
-        examples::print_field("lighten", color.lighten(options));
+        osbtk::osb_client::ColorLightenOptions lighten{0.2, base};
+        examples::print_field("lighten", color.lighten(lighten));
 
-        options = {};
-        options.color = base;
-        options.other = osbtk::sdk::Color4{0.0, 0.0, 1.0, 1.0};
-        options.weight = 0.5;
-        examples::print_field("mix", color.mix(options));
+        osbtk::osb_client::ColorMixOptions mix;
+        mix.color = base;
+        mix.other = osbtk::sdk::Color4{0.0, 0.0, 1.0, 1.0};
+        mix.weight = 0.5;
+        examples::print_field("mix", color.mix(mix));
 
-        options = {};
-        options.color = base;
-        options.space = "rgb";
-        options.delta = "[0.1,0,0,0]";
-        examples::print_field("offset", color.offset(options));
+        osbtk::osb_client::ColorOffsetOptions offset;
+        offset.color = base;
+        offset.space = "rgb";
+        offset.delta = {0.1, 0.0, 0.0, 0.0};
+        examples::print_field("offset", color.offset(offset));
 
-        options = {};
-        options.channel = channel;
-        options.space = "rgb";
-        options.delta = "[0.1,0,0,0]";
-        examples::print_field("offsetChannel", color.offset_channel(options));
+        osbtk::osb_client::ColorOffsetChannelOptions offset_channel;
+        offset_channel.channel = channel;
+        offset_channel.space = "rgb";
+        offset_channel.delta = {0.1, 0.0, 0.0, 0.0};
+        examples::print_field("offsetChannel", color.offset_channel(offset_channel));
 
-        options = {};
-        options.color = base;
-        options.amount = 0.2;
-        examples::print_field("opacify", color.opacify(options));
+        osbtk::osb_client::ColorOpacifyOptions opacify{0.2, base};
+        examples::print_field("opacify", color.opacify(opacify));
 
-        options = {};
-        options.color = base;
-        options.seed = 1;
-        options.min = "[0,0,0,0]";
-        options.max = "[1,1,1,1]";
-        examples::print_field("randomize", color.randomize(options));
+        osbtk::osb_client::ColorRandomizeOptions randomize;
+        randomize.color = base;
+        randomize.seed = 1;
+        randomize.min = {0.0, 0.0, 0.0, 0.0};
+        randomize.max = {1.0, 1.0, 1.0, 1.0};
+        examples::print_field("randomize", color.randomize(randomize));
 
-        options = {};
-        options.channel = channel;
-        options.seed = 1;
-        options.min = "[0,0,0,0]";
-        options.max = "[1,1,1,1]";
-        examples::print_field("randomizeChannel", color.randomize_channel(options));
+        osbtk::osb_client::ColorRandomizeChannelOptions randomize_channel;
+        randomize_channel.channel = channel;
+        randomize_channel.seed = 1;
+        randomize_channel.min = {0.0, 0.0, 0.0, 0.0};
+        randomize_channel.max = {1.0, 1.0, 1.0, 1.0};
+        examples::print_field(
+            "randomizeChannel", color.randomize_channel(randomize_channel));
 
-        options = {};
-        options.color = base;
-        options.degrees = 45.0;
-        examples::print_field("rotateHue", color.rotate_hue(options));
+        osbtk::osb_client::ColorRotateHueOptions rotate_hue;
+        rotate_hue.color = base;
+        rotate_hue.degrees = 45.0;
+        examples::print_field("rotateHue", color.rotate_hue(rotate_hue));
 
-        options = {};
-        options.color = base;
-        options.amount = 0.2;
-        examples::print_field("saturate", color.saturate(options));
+        osbtk::osb_client::ColorSaturateOptions saturate{0.2, base};
+        examples::print_field("saturate", color.saturate(saturate));
 
-        options = {};
-        options.color = base;
-        options.space = "rgb";
-        options.factor = "[1.1,1,1,1]";
-        examples::print_field("scale", color.scale(options));
+        osbtk::osb_client::ColorScaleOptions scale;
+        scale.color = base;
+        scale.space = "rgb";
+        scale.factor = {1.1, 1.0, 1.0, 1.0};
+        examples::print_field("scale", color.scale(scale));
 
-        options = {};
-        options.channel = channel;
-        options.space = "rgb";
-        options.factor = "[1.1,1,1,1]";
-        examples::print_field("scaleChannel", color.scale_channel(options));
+        osbtk::osb_client::ColorScaleChannelOptions scale_channel;
+        scale_channel.channel = channel;
+        scale_channel.space = "rgb";
+        scale_channel.factor = {1.1, 1.0, 1.0, 1.0};
+        examples::print_field("scaleChannel", color.scale_channel(scale_channel));
 
-        options = {};
-        options.color = base;
-        options.component = 0;
-        options.value = "0.5";
-        examples::print_field("setComponent", color.set_component(options));
+        osbtk::osb_client::ColorSetComponentOptions set_component;
+        set_component.color = base;
+        set_component.component = 0;
+        set_component.value = 0.5;
+        examples::print_field("setComponent", color.set_component(set_component));
 
-        options = {};
-        options.color = base;
-        options.weight = 0.5;
-        examples::print_field("shade", color.shade(options));
-        examples::print_field("tint", color.tint(options));
+        osbtk::osb_client::ColorShadeOptions shade;
+        shade.color = base;
+        shade.weight = 0.5;
+        examples::print_field("shade", color.shade(shade));
+        osbtk::osb_client::ColorTintOptions tint;
+        tint.color = base;
+        tint.weight = 0.5;
+        examples::print_field("tint", color.tint(tint));
 
-        options = {};
-        options.color = base;
-        options.space = "hsl";
-        examples::print_field("toSpace", color.to_space(options));
+        osbtk::osb_client::ColorToSpaceOptions to_space;
+        to_space.color = base;
+        to_space.space = "hsl";
+        examples::print_field("toSpace", color.to_space(to_space));
 
-        options = {};
-        options.color = base;
-        options.amount = 0.2;
-        examples::print_field("transparentize", color.transparentize(options));
+        osbtk::osb_client::ColorTransparentizeOptions transparentize{0.2, base};
+        examples::print_field("transparentize", color.transparentize(transparentize));
 
-        options = {};
-        options.color = base;
-        options.alpha = 0.5;
-        examples::print_field("withAlpha", color.with_alpha(options));
+        osbtk::osb_client::ColorWithAlphaOptions with_alpha;
+        with_alpha.color = base;
+        with_alpha.alpha = 0.5;
+        examples::print_field("withAlpha", color.with_alpha(with_alpha));
     } catch (const std::exception& error) {
         std::cerr << "FAIL: " << error.what() << "\n";
         return 1;

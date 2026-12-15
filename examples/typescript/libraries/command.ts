@@ -68,7 +68,6 @@ async function main(): Promise<void> {
     flatten: await CoreCommand.flattenCommands({ ...commandOptions, mode: 'mean' }),
     map: await CoreCommand.mapCommands({
       ...commandOptions,
-      kind: 'fade',
       valueScale: 2,
       valueOffset: 0,
     }),
@@ -90,7 +89,7 @@ async function main(): Promise<void> {
       start: 0,
       end: 100,
     }),
-    reverse: await CoreCommand.reverseCommands({ ...commandOptions }),
+    reverse: await CoreCommand.reverseCommands({ ...commandOptions, start: 0, end: 300 }),
     scale: await CoreCommand.scaleCommands({
       ...commandOptions,
       factor: 2,

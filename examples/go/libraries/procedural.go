@@ -34,12 +34,7 @@ func main() {
 		shape.SetCenter(osbtk.Vector2{X: 16, Y: 16})
 		shape.SetSize(osbtk.Vector2{X: 16, Y: 16})
 		shape.SetFill(osbtk.RgbaColor{R: 255, G: 80, B: 40, A: 255})
-		if _, _, err := client.ImageGen.RenderShapes(ctx, options.RenderShapesOptions{
-			Width:  32,
-			Height: 32,
-			Output: shapeOutput,
-			Shapes: []osbtk.Shape{shape},
-		}); err != nil {
+		if _, _, err := client.ImageGen.RenderShapes(ctx, options.RenderShapesOptions{Width: 32, Height: 32, Output: shapeOutput, Shapes: []osbtk.Shape{shape}}); err != nil {
 			return nil, err
 		}
 		projection := osbtk.SpriteProjectionInputOneOf2AsSpriteProjectionInput(&osbtk.SpriteProjectionInputOneOf2{
@@ -47,14 +42,7 @@ func main() {
 			SlicesX: shared.Ptr(int32(2)),
 			SlicesY: shared.Ptr(int32(2)),
 		})
-		result, _, err := client.Procedural.Generate(ctx, options.SpriteGenerateOptions{
-			Anchor:     []float64{0.5, 0.5},
-			BitmapSize: osbtk.Vector2{X: 100, Y: 100},
-			Context:    shared.CameraContext(),
-			Projection: projection,
-			SourcePath: shapeOutput,
-			OutDir:     filepath.Join(root, "procedural"),
-		})
+		result, _, err := client.Procedural.Generate(ctx, options.SpriteGenerateOptions{Anchor: []float64{0.5, 0.5}, BitmapSize: osbtk.Vector2{X: 100, Y: 100}, Context: shared.CameraContext(), Projection: projection, SourcePath: shapeOutput, OutDir: filepath.Join(root, "procedural")})
 		if err != nil {
 			return nil, err
 		}

@@ -15,9 +15,15 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
+from osbtk.models.bool_result import BoolResult
 from osbtk.models.helper_request import HelperRequest
 from osbtk.models.helper_result import HelperResult
-from osbtk.models.origin_helper_request import OriginHelperRequest
+from osbtk.models.origin_get_origin_vector_request import OriginGetOriginVectorRequest
+from osbtk.models.origin_in_screen_bounds_request import OriginInScreenBoundsRequest
+from osbtk.models.origin_resolve_anchor3d_request import OriginResolveAnchor3dRequest
+from osbtk.models.origin_resolve_anchor_request import OriginResolveAnchorRequest
+from osbtk.models.vector2_result import Vector2Result
+from osbtk.models.vector3_result import Vector3Result
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse
@@ -313,7 +319,7 @@ class OriginAPI:
     @validate_call
     def get_origin_vector(
         self,
-        origin_helper_request: OriginHelperRequest,
+        origin_get_origin_vector_request: OriginGetOriginVectorRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -326,13 +332,13 @@ class OriginAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> Vector2Result:
         """Return an anchor origin's offset vector for an image size.
 
         Return an anchor origin's offset vector for an image size.
 
-        :param origin_helper_request: (required)
-        :type origin_helper_request: OriginHelperRequest
+        :param origin_get_origin_vector_request: (required)
+        :type origin_get_origin_vector_request: OriginGetOriginVectorRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -356,7 +362,7 @@ class OriginAPI:
         """ # noqa: E501
 
         _param = self._get_origin_vector_serialize(
-            origin_helper_request=origin_helper_request,
+            origin_get_origin_vector_request=origin_get_origin_vector_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -364,7 +370,7 @@ class OriginAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "Vector2Result",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -380,7 +386,7 @@ class OriginAPI:
     @validate_call
     def _get_origin_vector_with_http_info(
         self,
-        origin_helper_request: OriginHelperRequest,
+        origin_get_origin_vector_request: OriginGetOriginVectorRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -393,13 +399,13 @@ class OriginAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[Vector2Result]:
         """Return an anchor origin's offset vector for an image size.
 
         Return an anchor origin's offset vector for an image size.
 
-        :param origin_helper_request: (required)
-        :type origin_helper_request: OriginHelperRequest
+        :param origin_get_origin_vector_request: (required)
+        :type origin_get_origin_vector_request: OriginGetOriginVectorRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -423,7 +429,7 @@ class OriginAPI:
         """ # noqa: E501
 
         _param = self._get_origin_vector_serialize(
-            origin_helper_request=origin_helper_request,
+            origin_get_origin_vector_request=origin_get_origin_vector_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -431,7 +437,7 @@ class OriginAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "Vector2Result",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -447,7 +453,7 @@ class OriginAPI:
     @validate_call
     def _get_origin_vector_without_preload_content(
         self,
-        origin_helper_request: OriginHelperRequest,
+        origin_get_origin_vector_request: OriginGetOriginVectorRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -465,8 +471,8 @@ class OriginAPI:
 
         Return an anchor origin's offset vector for an image size.
 
-        :param origin_helper_request: (required)
-        :type origin_helper_request: OriginHelperRequest
+        :param origin_get_origin_vector_request: (required)
+        :type origin_get_origin_vector_request: OriginGetOriginVectorRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -490,7 +496,7 @@ class OriginAPI:
         """ # noqa: E501
 
         _param = self._get_origin_vector_serialize(
-            origin_helper_request=origin_helper_request,
+            origin_get_origin_vector_request=origin_get_origin_vector_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -498,7 +504,7 @@ class OriginAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "Vector2Result",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -509,7 +515,7 @@ class OriginAPI:
 
     def _get_origin_vector_serialize(
         self,
-        origin_helper_request,
+        origin_get_origin_vector_request,
         _request_auth,
         _content_type,
         _headers,
@@ -535,8 +541,8 @@ class OriginAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if origin_helper_request is not None:
-            _body_params = origin_helper_request
+        if origin_get_origin_vector_request is not None:
+            _body_params = origin_get_origin_vector_request
 
 
         # set the HTTP header `Accept`
@@ -586,7 +592,7 @@ class OriginAPI:
     @validate_call
     def in_screen_bounds(
         self,
-        origin_helper_request: OriginHelperRequest,
+        origin_in_screen_bounds_request: OriginInScreenBoundsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -599,13 +605,13 @@ class OriginAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> BoolResult:
         """Check whether a rotated sprite's bounds intersect the screen.
 
         Check whether a rotated sprite's bounds intersect the screen.
 
-        :param origin_helper_request: (required)
-        :type origin_helper_request: OriginHelperRequest
+        :param origin_in_screen_bounds_request: (required)
+        :type origin_in_screen_bounds_request: OriginInScreenBoundsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -629,7 +635,7 @@ class OriginAPI:
         """ # noqa: E501
 
         _param = self._in_screen_bounds_serialize(
-            origin_helper_request=origin_helper_request,
+            origin_in_screen_bounds_request=origin_in_screen_bounds_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -637,7 +643,7 @@ class OriginAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "BoolResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -653,7 +659,7 @@ class OriginAPI:
     @validate_call
     def _in_screen_bounds_with_http_info(
         self,
-        origin_helper_request: OriginHelperRequest,
+        origin_in_screen_bounds_request: OriginInScreenBoundsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -666,13 +672,13 @@ class OriginAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[BoolResult]:
         """Check whether a rotated sprite's bounds intersect the screen.
 
         Check whether a rotated sprite's bounds intersect the screen.
 
-        :param origin_helper_request: (required)
-        :type origin_helper_request: OriginHelperRequest
+        :param origin_in_screen_bounds_request: (required)
+        :type origin_in_screen_bounds_request: OriginInScreenBoundsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -696,7 +702,7 @@ class OriginAPI:
         """ # noqa: E501
 
         _param = self._in_screen_bounds_serialize(
-            origin_helper_request=origin_helper_request,
+            origin_in_screen_bounds_request=origin_in_screen_bounds_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -704,7 +710,7 @@ class OriginAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "BoolResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -720,7 +726,7 @@ class OriginAPI:
     @validate_call
     def _in_screen_bounds_without_preload_content(
         self,
-        origin_helper_request: OriginHelperRequest,
+        origin_in_screen_bounds_request: OriginInScreenBoundsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -738,8 +744,8 @@ class OriginAPI:
 
         Check whether a rotated sprite's bounds intersect the screen.
 
-        :param origin_helper_request: (required)
-        :type origin_helper_request: OriginHelperRequest
+        :param origin_in_screen_bounds_request: (required)
+        :type origin_in_screen_bounds_request: OriginInScreenBoundsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -763,7 +769,7 @@ class OriginAPI:
         """ # noqa: E501
 
         _param = self._in_screen_bounds_serialize(
-            origin_helper_request=origin_helper_request,
+            origin_in_screen_bounds_request=origin_in_screen_bounds_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -771,7 +777,7 @@ class OriginAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "BoolResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -782,7 +788,7 @@ class OriginAPI:
 
     def _in_screen_bounds_serialize(
         self,
-        origin_helper_request,
+        origin_in_screen_bounds_request,
         _request_auth,
         _content_type,
         _headers,
@@ -808,8 +814,8 @@ class OriginAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if origin_helper_request is not None:
-            _body_params = origin_helper_request
+        if origin_in_screen_bounds_request is not None:
+            _body_params = origin_in_screen_bounds_request
 
 
         # set the HTTP header `Accept`
@@ -859,7 +865,7 @@ class OriginAPI:
     @validate_call
     def resolve_anchor(
         self,
-        origin_helper_request: OriginHelperRequest,
+        origin_resolve_anchor_request: OriginResolveAnchorRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -872,13 +878,13 @@ class OriginAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> Vector2Result:
         """Resolve a 2D anchor point relative to an image size and origin.
 
         Resolve a 2D anchor point relative to an image size and origin.
 
-        :param origin_helper_request: (required)
-        :type origin_helper_request: OriginHelperRequest
+        :param origin_resolve_anchor_request: (required)
+        :type origin_resolve_anchor_request: OriginResolveAnchorRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -902,7 +908,7 @@ class OriginAPI:
         """ # noqa: E501
 
         _param = self._resolve_anchor_serialize(
-            origin_helper_request=origin_helper_request,
+            origin_resolve_anchor_request=origin_resolve_anchor_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -910,7 +916,7 @@ class OriginAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "Vector2Result",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -926,7 +932,7 @@ class OriginAPI:
     @validate_call
     def _resolve_anchor_with_http_info(
         self,
-        origin_helper_request: OriginHelperRequest,
+        origin_resolve_anchor_request: OriginResolveAnchorRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -939,13 +945,13 @@ class OriginAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[Vector2Result]:
         """Resolve a 2D anchor point relative to an image size and origin.
 
         Resolve a 2D anchor point relative to an image size and origin.
 
-        :param origin_helper_request: (required)
-        :type origin_helper_request: OriginHelperRequest
+        :param origin_resolve_anchor_request: (required)
+        :type origin_resolve_anchor_request: OriginResolveAnchorRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -969,7 +975,7 @@ class OriginAPI:
         """ # noqa: E501
 
         _param = self._resolve_anchor_serialize(
-            origin_helper_request=origin_helper_request,
+            origin_resolve_anchor_request=origin_resolve_anchor_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -977,7 +983,7 @@ class OriginAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "Vector2Result",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -993,7 +999,7 @@ class OriginAPI:
     @validate_call
     def _resolve_anchor_without_preload_content(
         self,
-        origin_helper_request: OriginHelperRequest,
+        origin_resolve_anchor_request: OriginResolveAnchorRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1011,8 +1017,8 @@ class OriginAPI:
 
         Resolve a 2D anchor point relative to an image size and origin.
 
-        :param origin_helper_request: (required)
-        :type origin_helper_request: OriginHelperRequest
+        :param origin_resolve_anchor_request: (required)
+        :type origin_resolve_anchor_request: OriginResolveAnchorRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1036,7 +1042,7 @@ class OriginAPI:
         """ # noqa: E501
 
         _param = self._resolve_anchor_serialize(
-            origin_helper_request=origin_helper_request,
+            origin_resolve_anchor_request=origin_resolve_anchor_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1044,7 +1050,7 @@ class OriginAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "Vector2Result",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1055,7 +1061,7 @@ class OriginAPI:
 
     def _resolve_anchor_serialize(
         self,
-        origin_helper_request,
+        origin_resolve_anchor_request,
         _request_auth,
         _content_type,
         _headers,
@@ -1081,8 +1087,8 @@ class OriginAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if origin_helper_request is not None:
-            _body_params = origin_helper_request
+        if origin_resolve_anchor_request is not None:
+            _body_params = origin_resolve_anchor_request
 
 
         # set the HTTP header `Accept`
@@ -1132,7 +1138,7 @@ class OriginAPI:
     @validate_call
     def resolve_anchor3d(
         self,
-        origin_helper_request: OriginHelperRequest,
+        origin_resolve_anchor3d_request: OriginResolveAnchor3dRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1145,13 +1151,13 @@ class OriginAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> Vector3Result:
         """Resolve a 3D anchor point relative to an image size and origin.
 
         Resolve a 3D anchor point relative to an image size and origin.
 
-        :param origin_helper_request: (required)
-        :type origin_helper_request: OriginHelperRequest
+        :param origin_resolve_anchor3d_request: (required)
+        :type origin_resolve_anchor3d_request: OriginResolveAnchor3dRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1175,7 +1181,7 @@ class OriginAPI:
         """ # noqa: E501
 
         _param = self._resolve_anchor3d_serialize(
-            origin_helper_request=origin_helper_request,
+            origin_resolve_anchor3d_request=origin_resolve_anchor3d_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1183,7 +1189,7 @@ class OriginAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "Vector3Result",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1199,7 +1205,7 @@ class OriginAPI:
     @validate_call
     def _resolve_anchor3d_with_http_info(
         self,
-        origin_helper_request: OriginHelperRequest,
+        origin_resolve_anchor3d_request: OriginResolveAnchor3dRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1212,13 +1218,13 @@ class OriginAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[Vector3Result]:
         """Resolve a 3D anchor point relative to an image size and origin.
 
         Resolve a 3D anchor point relative to an image size and origin.
 
-        :param origin_helper_request: (required)
-        :type origin_helper_request: OriginHelperRequest
+        :param origin_resolve_anchor3d_request: (required)
+        :type origin_resolve_anchor3d_request: OriginResolveAnchor3dRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1242,7 +1248,7 @@ class OriginAPI:
         """ # noqa: E501
 
         _param = self._resolve_anchor3d_serialize(
-            origin_helper_request=origin_helper_request,
+            origin_resolve_anchor3d_request=origin_resolve_anchor3d_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1250,7 +1256,7 @@ class OriginAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "Vector3Result",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1266,7 +1272,7 @@ class OriginAPI:
     @validate_call
     def _resolve_anchor3d_without_preload_content(
         self,
-        origin_helper_request: OriginHelperRequest,
+        origin_resolve_anchor3d_request: OriginResolveAnchor3dRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1284,8 +1290,8 @@ class OriginAPI:
 
         Resolve a 3D anchor point relative to an image size and origin.
 
-        :param origin_helper_request: (required)
-        :type origin_helper_request: OriginHelperRequest
+        :param origin_resolve_anchor3d_request: (required)
+        :type origin_resolve_anchor3d_request: OriginResolveAnchor3dRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1309,7 +1315,7 @@ class OriginAPI:
         """ # noqa: E501
 
         _param = self._resolve_anchor3d_serialize(
-            origin_helper_request=origin_helper_request,
+            origin_resolve_anchor3d_request=origin_resolve_anchor3d_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1317,7 +1323,7 @@ class OriginAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "Vector3Result",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1328,7 +1334,7 @@ class OriginAPI:
 
     def _resolve_anchor3d_serialize(
         self,
-        origin_helper_request,
+        origin_resolve_anchor3d_request,
         _request_auth,
         _content_type,
         _headers,
@@ -1354,8 +1360,8 @@ class OriginAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if origin_helper_request is not None:
-            _body_params = origin_helper_request
+        if origin_resolve_anchor3d_request is not None:
+            _body_params = origin_resolve_anchor3d_request
 
 
         # set the HTTP header `Accept`

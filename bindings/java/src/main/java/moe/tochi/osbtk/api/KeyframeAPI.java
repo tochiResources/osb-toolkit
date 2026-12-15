@@ -27,9 +27,29 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import moe.tochi.osbtk.model.ChannelResult;
 import moe.tochi.osbtk.model.HelperRequest;
 import moe.tochi.osbtk.model.HelperResult;
-import moe.tochi.osbtk.model.KeyframeRequest;
+import moe.tochi.osbtk.model.KeyframeAlignKeyframesRequest;
+import moe.tochi.osbtk.model.KeyframeEaseKeyframesRequest;
+import moe.tochi.osbtk.model.KeyframeFlattenRequest;
+import moe.tochi.osbtk.model.KeyframeLoopKeyframesRequest;
+import moe.tochi.osbtk.model.KeyframeMergeKeyframesRequest;
+import moe.tochi.osbtk.model.KeyframeMirrorRequest;
+import moe.tochi.osbtk.model.KeyframeOffsetKeyframesRequest;
+import moe.tochi.osbtk.model.KeyframePulseRequest;
+import moe.tochi.osbtk.model.KeyframeRandomizeRequest;
+import moe.tochi.osbtk.model.KeyframeRepeatKeyframesRequest;
+import moe.tochi.osbtk.model.KeyframeResampleKeyframesRequest;
+import moe.tochi.osbtk.model.KeyframeReverseKeyframesRequest;
+import moe.tochi.osbtk.model.KeyframeScaleKeyframesRequest;
+import moe.tochi.osbtk.model.KeyframeScatterRequest;
+import moe.tochi.osbtk.model.KeyframeSimplifyKeyframesRequest;
+import moe.tochi.osbtk.model.KeyframeSmoothKeyframesRequest;
+import moe.tochi.osbtk.model.KeyframeStaggerRequest;
+import moe.tochi.osbtk.model.KeyframeTransformResult;
+import moe.tochi.osbtk.model.ScalarResult;
+import moe.tochi.osbtk.model.Vector3ListResult;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -76,7 +96,7 @@ public class KeyframeAPI {
 
     /**
      * Build call for alignKeyframes
-     * @param keyframeRequest  (required)
+     * @param keyframeAlignKeyframesRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -87,7 +107,7 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.alignKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call alignKeyframesCall(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call alignKeyframesCall(@javax.annotation.Nonnull KeyframeAlignKeyframesRequest keyframeAlignKeyframesRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -101,7 +121,7 @@ public class KeyframeAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = keyframeRequest;
+        Object localVarPostBody = keyframeAlignKeyframesRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Keyframe.alignKeyframes";
@@ -133,21 +153,21 @@ public class KeyframeAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call alignKeyframesValidateBeforeCall(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'keyframeRequest' is set
-        if (keyframeRequest == null) {
-            throw new ApiException("Missing the required parameter 'keyframeRequest' when calling alignKeyframes(Async)");
+    private okhttp3.Call alignKeyframesValidateBeforeCall(@javax.annotation.Nonnull KeyframeAlignKeyframesRequest keyframeAlignKeyframesRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'keyframeAlignKeyframesRequest' is set
+        if (keyframeAlignKeyframesRequest == null) {
+            throw new ApiException("Missing the required parameter 'keyframeAlignKeyframesRequest' when calling alignKeyframes(Async)");
         }
 
-        return alignKeyframesCall(keyframeRequest, _callback);
+        return alignKeyframesCall(keyframeAlignKeyframesRequest, _callback);
 
     }
 
     /**
      * Snap keyframe times to a beat grid with optional offset and subdivision.
      * Snap keyframe times to a beat grid with optional offset and subdivision.
-     * @param keyframeRequest  (required)
-     * @return HelperResult
+     * @param keyframeAlignKeyframesRequest  (required)
+     * @return KeyframeTransformResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -156,16 +176,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.alignKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult alignKeyframes(@javax.annotation.Nonnull KeyframeRequest keyframeRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _alignKeyframesWithHttpInfo(keyframeRequest);
+    public KeyframeTransformResult alignKeyframes(@javax.annotation.Nonnull KeyframeAlignKeyframesRequest keyframeAlignKeyframesRequest) throws ApiException {
+        ApiResponse<KeyframeTransformResult> localVarResp = _alignKeyframesWithHttpInfo(keyframeAlignKeyframesRequest);
         return localVarResp.getData();
     }
 
     /**
      * Snap keyframe times to a beat grid with optional offset and subdivision.
      * Snap keyframe times to a beat grid with optional offset and subdivision.
-     * @param keyframeRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param keyframeAlignKeyframesRequest  (required)
+     * @return ApiResponse&lt;KeyframeTransformResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -174,16 +194,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.alignKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _alignKeyframesWithHttpInfo(@javax.annotation.Nonnull KeyframeRequest keyframeRequest) throws ApiException {
-        okhttp3.Call localVarCall = alignKeyframesValidateBeforeCall(keyframeRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<KeyframeTransformResult> _alignKeyframesWithHttpInfo(@javax.annotation.Nonnull KeyframeAlignKeyframesRequest keyframeAlignKeyframesRequest) throws ApiException {
+        okhttp3.Call localVarCall = alignKeyframesValidateBeforeCall(keyframeAlignKeyframesRequest, null);
+        Type localVarReturnType = new TypeToken<KeyframeTransformResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Snap keyframe times to a beat grid with optional offset and subdivision. (asynchronously)
      * Snap keyframe times to a beat grid with optional offset and subdivision.
-     * @param keyframeRequest  (required)
+     * @param keyframeAlignKeyframesRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -194,10 +214,10 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.alignKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call alignKeyframesAsync(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call alignKeyframesAsync(@javax.annotation.Nonnull KeyframeAlignKeyframesRequest keyframeAlignKeyframesRequest, final ApiCallback<KeyframeTransformResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = alignKeyframesValidateBeforeCall(keyframeRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = alignKeyframesValidateBeforeCall(keyframeAlignKeyframesRequest, _callback);
+        Type localVarReturnType = new TypeToken<KeyframeTransformResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -330,7 +350,7 @@ public class KeyframeAPI {
     }
     /**
      * Build call for easeKeyframes
-     * @param keyframeRequest  (required)
+     * @param keyframeEaseKeyframesRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -341,7 +361,7 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.easeKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call easeKeyframesCall(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call easeKeyframesCall(@javax.annotation.Nonnull KeyframeEaseKeyframesRequest keyframeEaseKeyframesRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -355,7 +375,7 @@ public class KeyframeAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = keyframeRequest;
+        Object localVarPostBody = keyframeEaseKeyframesRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Keyframe.easeKeyframes";
@@ -387,21 +407,21 @@ public class KeyframeAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call easeKeyframesValidateBeforeCall(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'keyframeRequest' is set
-        if (keyframeRequest == null) {
-            throw new ApiException("Missing the required parameter 'keyframeRequest' when calling easeKeyframes(Async)");
+    private okhttp3.Call easeKeyframesValidateBeforeCall(@javax.annotation.Nonnull KeyframeEaseKeyframesRequest keyframeEaseKeyframesRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'keyframeEaseKeyframesRequest' is set
+        if (keyframeEaseKeyframesRequest == null) {
+            throw new ApiException("Missing the required parameter 'keyframeEaseKeyframesRequest' when calling easeKeyframes(Async)");
         }
 
-        return easeKeyframesCall(keyframeRequest, _callback);
+        return easeKeyframesCall(keyframeEaseKeyframesRequest, _callback);
 
     }
 
     /**
      * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
-     * @param keyframeRequest  (required)
-     * @return HelperResult
+     * @param keyframeEaseKeyframesRequest  (required)
+     * @return KeyframeTransformResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -410,16 +430,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.easeKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult easeKeyframes(@javax.annotation.Nonnull KeyframeRequest keyframeRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _easeKeyframesWithHttpInfo(keyframeRequest);
+    public KeyframeTransformResult easeKeyframes(@javax.annotation.Nonnull KeyframeEaseKeyframesRequest keyframeEaseKeyframesRequest) throws ApiException {
+        ApiResponse<KeyframeTransformResult> localVarResp = _easeKeyframesWithHttpInfo(keyframeEaseKeyframesRequest);
         return localVarResp.getData();
     }
 
     /**
      * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
-     * @param keyframeRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param keyframeEaseKeyframesRequest  (required)
+     * @return ApiResponse&lt;KeyframeTransformResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -428,16 +448,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.easeKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _easeKeyframesWithHttpInfo(@javax.annotation.Nonnull KeyframeRequest keyframeRequest) throws ApiException {
-        okhttp3.Call localVarCall = easeKeyframesValidateBeforeCall(keyframeRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<KeyframeTransformResult> _easeKeyframesWithHttpInfo(@javax.annotation.Nonnull KeyframeEaseKeyframesRequest keyframeEaseKeyframesRequest) throws ApiException {
+        okhttp3.Call localVarCall = easeKeyframesValidateBeforeCall(keyframeEaseKeyframesRequest, null);
+        Type localVarReturnType = new TypeToken<KeyframeTransformResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Re-ease keyframe spans by inserting intermediate samples for the requested easing. (asynchronously)
      * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
-     * @param keyframeRequest  (required)
+     * @param keyframeEaseKeyframesRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -448,16 +468,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.easeKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call easeKeyframesAsync(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call easeKeyframesAsync(@javax.annotation.Nonnull KeyframeEaseKeyframesRequest keyframeEaseKeyframesRequest, final ApiCallback<KeyframeTransformResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = easeKeyframesValidateBeforeCall(keyframeRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = easeKeyframesValidateBeforeCall(keyframeEaseKeyframesRequest, _callback);
+        Type localVarReturnType = new TypeToken<KeyframeTransformResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for flatten
-     * @param keyframeRequest  (required)
+     * @param keyframeFlattenRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -468,7 +488,7 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.flatten helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call flattenCall(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call flattenCall(@javax.annotation.Nonnull KeyframeFlattenRequest keyframeFlattenRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -482,7 +502,7 @@ public class KeyframeAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = keyframeRequest;
+        Object localVarPostBody = keyframeFlattenRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Keyframe.flatten";
@@ -514,21 +534,21 @@ public class KeyframeAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call flattenValidateBeforeCall(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'keyframeRequest' is set
-        if (keyframeRequest == null) {
-            throw new ApiException("Missing the required parameter 'keyframeRequest' when calling flatten(Async)");
+    private okhttp3.Call flattenValidateBeforeCall(@javax.annotation.Nonnull KeyframeFlattenRequest keyframeFlattenRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'keyframeFlattenRequest' is set
+        if (keyframeFlattenRequest == null) {
+            throw new ApiException("Missing the required parameter 'keyframeFlattenRequest' when calling flatten(Async)");
         }
 
-        return flattenCall(keyframeRequest, _callback);
+        return flattenCall(keyframeFlattenRequest, _callback);
 
     }
 
     /**
      * Collapse a keyframe channel to a constant value using the chosen mode.
      * Collapse a keyframe channel to a constant value using the chosen mode.
-     * @param keyframeRequest  (required)
-     * @return HelperResult
+     * @param keyframeFlattenRequest  (required)
+     * @return KeyframeTransformResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -537,16 +557,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.flatten helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult flatten(@javax.annotation.Nonnull KeyframeRequest keyframeRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _flattenWithHttpInfo(keyframeRequest);
+    public KeyframeTransformResult flatten(@javax.annotation.Nonnull KeyframeFlattenRequest keyframeFlattenRequest) throws ApiException {
+        ApiResponse<KeyframeTransformResult> localVarResp = _flattenWithHttpInfo(keyframeFlattenRequest);
         return localVarResp.getData();
     }
 
     /**
      * Collapse a keyframe channel to a constant value using the chosen mode.
      * Collapse a keyframe channel to a constant value using the chosen mode.
-     * @param keyframeRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param keyframeFlattenRequest  (required)
+     * @return ApiResponse&lt;KeyframeTransformResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -555,16 +575,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.flatten helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _flattenWithHttpInfo(@javax.annotation.Nonnull KeyframeRequest keyframeRequest) throws ApiException {
-        okhttp3.Call localVarCall = flattenValidateBeforeCall(keyframeRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<KeyframeTransformResult> _flattenWithHttpInfo(@javax.annotation.Nonnull KeyframeFlattenRequest keyframeFlattenRequest) throws ApiException {
+        okhttp3.Call localVarCall = flattenValidateBeforeCall(keyframeFlattenRequest, null);
+        Type localVarReturnType = new TypeToken<KeyframeTransformResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Collapse a keyframe channel to a constant value using the chosen mode. (asynchronously)
      * Collapse a keyframe channel to a constant value using the chosen mode.
-     * @param keyframeRequest  (required)
+     * @param keyframeFlattenRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -575,16 +595,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.flatten helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call flattenAsync(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call flattenAsync(@javax.annotation.Nonnull KeyframeFlattenRequest keyframeFlattenRequest, final ApiCallback<KeyframeTransformResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = flattenValidateBeforeCall(keyframeRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = flattenValidateBeforeCall(keyframeFlattenRequest, _callback);
+        Type localVarReturnType = new TypeToken<KeyframeTransformResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for loopKeyframes
-     * @param keyframeRequest  (required)
+     * @param keyframeLoopKeyframesRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -595,7 +615,7 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.loopKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call loopKeyframesCall(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call loopKeyframesCall(@javax.annotation.Nonnull KeyframeLoopKeyframesRequest keyframeLoopKeyframesRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -609,7 +629,7 @@ public class KeyframeAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = keyframeRequest;
+        Object localVarPostBody = keyframeLoopKeyframesRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Keyframe.loopKeyframes";
@@ -641,21 +661,21 @@ public class KeyframeAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call loopKeyframesValidateBeforeCall(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'keyframeRequest' is set
-        if (keyframeRequest == null) {
-            throw new ApiException("Missing the required parameter 'keyframeRequest' when calling loopKeyframes(Async)");
+    private okhttp3.Call loopKeyframesValidateBeforeCall(@javax.annotation.Nonnull KeyframeLoopKeyframesRequest keyframeLoopKeyframesRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'keyframeLoopKeyframesRequest' is set
+        if (keyframeLoopKeyframesRequest == null) {
+            throw new ApiException("Missing the required parameter 'keyframeLoopKeyframesRequest' when calling loopKeyframes(Async)");
         }
 
-        return loopKeyframesCall(keyframeRequest, _callback);
+        return loopKeyframesCall(keyframeLoopKeyframesRequest, _callback);
 
     }
 
     /**
      * Repeat a keyframe channel several times, optionally ping-ponging copies.
      * Repeat a keyframe channel several times, optionally ping-ponging copies.
-     * @param keyframeRequest  (required)
-     * @return HelperResult
+     * @param keyframeLoopKeyframesRequest  (required)
+     * @return KeyframeTransformResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -664,16 +684,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.loopKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult loopKeyframes(@javax.annotation.Nonnull KeyframeRequest keyframeRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _loopKeyframesWithHttpInfo(keyframeRequest);
+    public KeyframeTransformResult loopKeyframes(@javax.annotation.Nonnull KeyframeLoopKeyframesRequest keyframeLoopKeyframesRequest) throws ApiException {
+        ApiResponse<KeyframeTransformResult> localVarResp = _loopKeyframesWithHttpInfo(keyframeLoopKeyframesRequest);
         return localVarResp.getData();
     }
 
     /**
      * Repeat a keyframe channel several times, optionally ping-ponging copies.
      * Repeat a keyframe channel several times, optionally ping-ponging copies.
-     * @param keyframeRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param keyframeLoopKeyframesRequest  (required)
+     * @return ApiResponse&lt;KeyframeTransformResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -682,16 +702,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.loopKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _loopKeyframesWithHttpInfo(@javax.annotation.Nonnull KeyframeRequest keyframeRequest) throws ApiException {
-        okhttp3.Call localVarCall = loopKeyframesValidateBeforeCall(keyframeRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<KeyframeTransformResult> _loopKeyframesWithHttpInfo(@javax.annotation.Nonnull KeyframeLoopKeyframesRequest keyframeLoopKeyframesRequest) throws ApiException {
+        okhttp3.Call localVarCall = loopKeyframesValidateBeforeCall(keyframeLoopKeyframesRequest, null);
+        Type localVarReturnType = new TypeToken<KeyframeTransformResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Repeat a keyframe channel several times, optionally ping-ponging copies. (asynchronously)
      * Repeat a keyframe channel several times, optionally ping-ponging copies.
-     * @param keyframeRequest  (required)
+     * @param keyframeLoopKeyframesRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -702,16 +722,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.loopKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call loopKeyframesAsync(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call loopKeyframesAsync(@javax.annotation.Nonnull KeyframeLoopKeyframesRequest keyframeLoopKeyframesRequest, final ApiCallback<KeyframeTransformResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = loopKeyframesValidateBeforeCall(keyframeRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = loopKeyframesValidateBeforeCall(keyframeLoopKeyframesRequest, _callback);
+        Type localVarReturnType = new TypeToken<KeyframeTransformResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for mergeKeyframes
-     * @param keyframeRequest  (required)
+     * @param keyframeMergeKeyframesRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -722,7 +742,7 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.mergeKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call mergeKeyframesCall(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call mergeKeyframesCall(@javax.annotation.Nonnull KeyframeMergeKeyframesRequest keyframeMergeKeyframesRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -736,7 +756,7 @@ public class KeyframeAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = keyframeRequest;
+        Object localVarPostBody = keyframeMergeKeyframesRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Keyframe.mergeKeyframes";
@@ -768,21 +788,21 @@ public class KeyframeAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call mergeKeyframesValidateBeforeCall(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'keyframeRequest' is set
-        if (keyframeRequest == null) {
-            throw new ApiException("Missing the required parameter 'keyframeRequest' when calling mergeKeyframes(Async)");
+    private okhttp3.Call mergeKeyframesValidateBeforeCall(@javax.annotation.Nonnull KeyframeMergeKeyframesRequest keyframeMergeKeyframesRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'keyframeMergeKeyframesRequest' is set
+        if (keyframeMergeKeyframesRequest == null) {
+            throw new ApiException("Missing the required parameter 'keyframeMergeKeyframesRequest' when calling mergeKeyframes(Async)");
         }
 
-        return mergeKeyframesCall(keyframeRequest, _callback);
+        return mergeKeyframesCall(keyframeMergeKeyframesRequest, _callback);
 
     }
 
     /**
      * Blend a second keyframe channel into the first by the requested amount.
      * Blend a second keyframe channel into the first by the requested amount.
-     * @param keyframeRequest  (required)
-     * @return HelperResult
+     * @param keyframeMergeKeyframesRequest  (required)
+     * @return KeyframeTransformResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -791,16 +811,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.mergeKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult mergeKeyframes(@javax.annotation.Nonnull KeyframeRequest keyframeRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _mergeKeyframesWithHttpInfo(keyframeRequest);
+    public KeyframeTransformResult mergeKeyframes(@javax.annotation.Nonnull KeyframeMergeKeyframesRequest keyframeMergeKeyframesRequest) throws ApiException {
+        ApiResponse<KeyframeTransformResult> localVarResp = _mergeKeyframesWithHttpInfo(keyframeMergeKeyframesRequest);
         return localVarResp.getData();
     }
 
     /**
      * Blend a second keyframe channel into the first by the requested amount.
      * Blend a second keyframe channel into the first by the requested amount.
-     * @param keyframeRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param keyframeMergeKeyframesRequest  (required)
+     * @return ApiResponse&lt;KeyframeTransformResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -809,16 +829,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.mergeKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _mergeKeyframesWithHttpInfo(@javax.annotation.Nonnull KeyframeRequest keyframeRequest) throws ApiException {
-        okhttp3.Call localVarCall = mergeKeyframesValidateBeforeCall(keyframeRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<KeyframeTransformResult> _mergeKeyframesWithHttpInfo(@javax.annotation.Nonnull KeyframeMergeKeyframesRequest keyframeMergeKeyframesRequest) throws ApiException {
+        okhttp3.Call localVarCall = mergeKeyframesValidateBeforeCall(keyframeMergeKeyframesRequest, null);
+        Type localVarReturnType = new TypeToken<KeyframeTransformResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Blend a second keyframe channel into the first by the requested amount. (asynchronously)
      * Blend a second keyframe channel into the first by the requested amount.
-     * @param keyframeRequest  (required)
+     * @param keyframeMergeKeyframesRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -829,16 +849,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.mergeKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call mergeKeyframesAsync(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call mergeKeyframesAsync(@javax.annotation.Nonnull KeyframeMergeKeyframesRequest keyframeMergeKeyframesRequest, final ApiCallback<KeyframeTransformResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = mergeKeyframesValidateBeforeCall(keyframeRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = mergeKeyframesValidateBeforeCall(keyframeMergeKeyframesRequest, _callback);
+        Type localVarReturnType = new TypeToken<KeyframeTransformResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for mirror
-     * @param keyframeRequest  (required)
+     * @param keyframeMirrorRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -849,7 +869,7 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.mirror helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call mirrorCall(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call mirrorCall(@javax.annotation.Nonnull KeyframeMirrorRequest keyframeMirrorRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -863,7 +883,7 @@ public class KeyframeAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = keyframeRequest;
+        Object localVarPostBody = keyframeMirrorRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Keyframe.mirror";
@@ -895,21 +915,21 @@ public class KeyframeAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call mirrorValidateBeforeCall(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'keyframeRequest' is set
-        if (keyframeRequest == null) {
-            throw new ApiException("Missing the required parameter 'keyframeRequest' when calling mirror(Async)");
+    private okhttp3.Call mirrorValidateBeforeCall(@javax.annotation.Nonnull KeyframeMirrorRequest keyframeMirrorRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'keyframeMirrorRequest' is set
+        if (keyframeMirrorRequest == null) {
+            throw new ApiException("Missing the required parameter 'keyframeMirrorRequest' when calling mirror(Async)");
         }
 
-        return mirrorCall(keyframeRequest, _callback);
+        return mirrorCall(keyframeMirrorRequest, _callback);
 
     }
 
     /**
      * Reflect keyframe values about a pivot value.
      * Reflect keyframe values about a pivot value.
-     * @param keyframeRequest  (required)
-     * @return HelperResult
+     * @param keyframeMirrorRequest  (required)
+     * @return KeyframeTransformResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -918,16 +938,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.mirror helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult mirror(@javax.annotation.Nonnull KeyframeRequest keyframeRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _mirrorWithHttpInfo(keyframeRequest);
+    public KeyframeTransformResult mirror(@javax.annotation.Nonnull KeyframeMirrorRequest keyframeMirrorRequest) throws ApiException {
+        ApiResponse<KeyframeTransformResult> localVarResp = _mirrorWithHttpInfo(keyframeMirrorRequest);
         return localVarResp.getData();
     }
 
     /**
      * Reflect keyframe values about a pivot value.
      * Reflect keyframe values about a pivot value.
-     * @param keyframeRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param keyframeMirrorRequest  (required)
+     * @return ApiResponse&lt;KeyframeTransformResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -936,16 +956,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.mirror helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _mirrorWithHttpInfo(@javax.annotation.Nonnull KeyframeRequest keyframeRequest) throws ApiException {
-        okhttp3.Call localVarCall = mirrorValidateBeforeCall(keyframeRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<KeyframeTransformResult> _mirrorWithHttpInfo(@javax.annotation.Nonnull KeyframeMirrorRequest keyframeMirrorRequest) throws ApiException {
+        okhttp3.Call localVarCall = mirrorValidateBeforeCall(keyframeMirrorRequest, null);
+        Type localVarReturnType = new TypeToken<KeyframeTransformResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Reflect keyframe values about a pivot value. (asynchronously)
      * Reflect keyframe values about a pivot value.
-     * @param keyframeRequest  (required)
+     * @param keyframeMirrorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -956,16 +976,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.mirror helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call mirrorAsync(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call mirrorAsync(@javax.annotation.Nonnull KeyframeMirrorRequest keyframeMirrorRequest, final ApiCallback<KeyframeTransformResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = mirrorValidateBeforeCall(keyframeRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = mirrorValidateBeforeCall(keyframeMirrorRequest, _callback);
+        Type localVarReturnType = new TypeToken<KeyframeTransformResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for offsetKeyframes
-     * @param keyframeRequest  (required)
+     * @param keyframeOffsetKeyframesRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -976,7 +996,7 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.offsetKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call offsetKeyframesCall(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call offsetKeyframesCall(@javax.annotation.Nonnull KeyframeOffsetKeyframesRequest keyframeOffsetKeyframesRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -990,7 +1010,7 @@ public class KeyframeAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = keyframeRequest;
+        Object localVarPostBody = keyframeOffsetKeyframesRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Keyframe.offsetKeyframes";
@@ -1022,21 +1042,21 @@ public class KeyframeAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call offsetKeyframesValidateBeforeCall(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'keyframeRequest' is set
-        if (keyframeRequest == null) {
-            throw new ApiException("Missing the required parameter 'keyframeRequest' when calling offsetKeyframes(Async)");
+    private okhttp3.Call offsetKeyframesValidateBeforeCall(@javax.annotation.Nonnull KeyframeOffsetKeyframesRequest keyframeOffsetKeyframesRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'keyframeOffsetKeyframesRequest' is set
+        if (keyframeOffsetKeyframesRequest == null) {
+            throw new ApiException("Missing the required parameter 'keyframeOffsetKeyframesRequest' when calling offsetKeyframes(Async)");
         }
 
-        return offsetKeyframesCall(keyframeRequest, _callback);
+        return offsetKeyframesCall(keyframeOffsetKeyframesRequest, _callback);
 
     }
 
     /**
      * Offset keyframe values by a scalar delta or a delta channel.
      * Offset keyframe values by a scalar delta or a delta channel.
-     * @param keyframeRequest  (required)
-     * @return HelperResult
+     * @param keyframeOffsetKeyframesRequest  (required)
+     * @return KeyframeTransformResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1045,16 +1065,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.offsetKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult offsetKeyframes(@javax.annotation.Nonnull KeyframeRequest keyframeRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _offsetKeyframesWithHttpInfo(keyframeRequest);
+    public KeyframeTransformResult offsetKeyframes(@javax.annotation.Nonnull KeyframeOffsetKeyframesRequest keyframeOffsetKeyframesRequest) throws ApiException {
+        ApiResponse<KeyframeTransformResult> localVarResp = _offsetKeyframesWithHttpInfo(keyframeOffsetKeyframesRequest);
         return localVarResp.getData();
     }
 
     /**
      * Offset keyframe values by a scalar delta or a delta channel.
      * Offset keyframe values by a scalar delta or a delta channel.
-     * @param keyframeRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param keyframeOffsetKeyframesRequest  (required)
+     * @return ApiResponse&lt;KeyframeTransformResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1063,16 +1083,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.offsetKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _offsetKeyframesWithHttpInfo(@javax.annotation.Nonnull KeyframeRequest keyframeRequest) throws ApiException {
-        okhttp3.Call localVarCall = offsetKeyframesValidateBeforeCall(keyframeRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<KeyframeTransformResult> _offsetKeyframesWithHttpInfo(@javax.annotation.Nonnull KeyframeOffsetKeyframesRequest keyframeOffsetKeyframesRequest) throws ApiException {
+        okhttp3.Call localVarCall = offsetKeyframesValidateBeforeCall(keyframeOffsetKeyframesRequest, null);
+        Type localVarReturnType = new TypeToken<KeyframeTransformResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Offset keyframe values by a scalar delta or a delta channel. (asynchronously)
      * Offset keyframe values by a scalar delta or a delta channel.
-     * @param keyframeRequest  (required)
+     * @param keyframeOffsetKeyframesRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1083,16 +1103,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.offsetKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call offsetKeyframesAsync(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call offsetKeyframesAsync(@javax.annotation.Nonnull KeyframeOffsetKeyframesRequest keyframeOffsetKeyframesRequest, final ApiCallback<KeyframeTransformResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = offsetKeyframesValidateBeforeCall(keyframeRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = offsetKeyframesValidateBeforeCall(keyframeOffsetKeyframesRequest, _callback);
+        Type localVarReturnType = new TypeToken<KeyframeTransformResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for pulse
-     * @param keyframeRequest  (required)
+     * @param keyframePulseRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1103,7 +1123,7 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.pulse helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call pulseCall(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call pulseCall(@javax.annotation.Nonnull KeyframePulseRequest keyframePulseRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1117,7 +1137,7 @@ public class KeyframeAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = keyframeRequest;
+        Object localVarPostBody = keyframePulseRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Keyframe.pulse";
@@ -1149,21 +1169,21 @@ public class KeyframeAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call pulseValidateBeforeCall(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'keyframeRequest' is set
-        if (keyframeRequest == null) {
-            throw new ApiException("Missing the required parameter 'keyframeRequest' when calling pulse(Async)");
+    private okhttp3.Call pulseValidateBeforeCall(@javax.annotation.Nonnull KeyframePulseRequest keyframePulseRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'keyframePulseRequest' is set
+        if (keyframePulseRequest == null) {
+            throw new ApiException("Missing the required parameter 'keyframePulseRequest' when calling pulse(Async)");
         }
 
-        return pulseCall(keyframeRequest, _callback);
+        return pulseCall(keyframePulseRequest, _callback);
 
     }
 
     /**
      * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
-     * @param keyframeRequest  (required)
-     * @return HelperResult
+     * @param keyframePulseRequest  (required)
+     * @return ChannelResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1172,16 +1192,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.pulse helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult pulse(@javax.annotation.Nonnull KeyframeRequest keyframeRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _pulseWithHttpInfo(keyframeRequest);
+    public ChannelResult pulse(@javax.annotation.Nonnull KeyframePulseRequest keyframePulseRequest) throws ApiException {
+        ApiResponse<ChannelResult> localVarResp = _pulseWithHttpInfo(keyframePulseRequest);
         return localVarResp.getData();
     }
 
     /**
      * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
-     * @param keyframeRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param keyframePulseRequest  (required)
+     * @return ApiResponse&lt;ChannelResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1190,16 +1210,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.pulse helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _pulseWithHttpInfo(@javax.annotation.Nonnull KeyframeRequest keyframeRequest) throws ApiException {
-        okhttp3.Call localVarCall = pulseValidateBeforeCall(keyframeRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<ChannelResult> _pulseWithHttpInfo(@javax.annotation.Nonnull KeyframePulseRequest keyframePulseRequest) throws ApiException {
+        okhttp3.Call localVarCall = pulseValidateBeforeCall(keyframePulseRequest, null);
+        Type localVarReturnType = new TypeToken<ChannelResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase. (asynchronously)
      * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
-     * @param keyframeRequest  (required)
+     * @param keyframePulseRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1210,16 +1230,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.pulse helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call pulseAsync(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call pulseAsync(@javax.annotation.Nonnull KeyframePulseRequest keyframePulseRequest, final ApiCallback<ChannelResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = pulseValidateBeforeCall(keyframeRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = pulseValidateBeforeCall(keyframePulseRequest, _callback);
+        Type localVarReturnType = new TypeToken<ChannelResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for randomize
-     * @param keyframeRequest  (required)
+     * @param keyframeRandomizeRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1230,7 +1250,7 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.randomize helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call randomizeCall(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call randomizeCall(@javax.annotation.Nonnull KeyframeRandomizeRequest keyframeRandomizeRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1244,7 +1264,7 @@ public class KeyframeAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = keyframeRequest;
+        Object localVarPostBody = keyframeRandomizeRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Keyframe.randomize";
@@ -1276,21 +1296,21 @@ public class KeyframeAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call randomizeValidateBeforeCall(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'keyframeRequest' is set
-        if (keyframeRequest == null) {
-            throw new ApiException("Missing the required parameter 'keyframeRequest' when calling randomize(Async)");
+    private okhttp3.Call randomizeValidateBeforeCall(@javax.annotation.Nonnull KeyframeRandomizeRequest keyframeRandomizeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'keyframeRandomizeRequest' is set
+        if (keyframeRandomizeRequest == null) {
+            throw new ApiException("Missing the required parameter 'keyframeRandomizeRequest' when calling randomize(Async)");
         }
 
-        return randomizeCall(keyframeRequest, _callback);
+        return randomizeCall(keyframeRandomizeRequest, _callback);
 
     }
 
     /**
      * Add seeded jitter to keyframe values within the requested range and step.
      * Add seeded jitter to keyframe values within the requested range and step.
-     * @param keyframeRequest  (required)
-     * @return HelperResult
+     * @param keyframeRandomizeRequest  (required)
+     * @return KeyframeTransformResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1299,16 +1319,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.randomize helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult randomize(@javax.annotation.Nonnull KeyframeRequest keyframeRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _randomizeWithHttpInfo(keyframeRequest);
+    public KeyframeTransformResult randomize(@javax.annotation.Nonnull KeyframeRandomizeRequest keyframeRandomizeRequest) throws ApiException {
+        ApiResponse<KeyframeTransformResult> localVarResp = _randomizeWithHttpInfo(keyframeRandomizeRequest);
         return localVarResp.getData();
     }
 
     /**
      * Add seeded jitter to keyframe values within the requested range and step.
      * Add seeded jitter to keyframe values within the requested range and step.
-     * @param keyframeRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param keyframeRandomizeRequest  (required)
+     * @return ApiResponse&lt;KeyframeTransformResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1317,16 +1337,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.randomize helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _randomizeWithHttpInfo(@javax.annotation.Nonnull KeyframeRequest keyframeRequest) throws ApiException {
-        okhttp3.Call localVarCall = randomizeValidateBeforeCall(keyframeRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<KeyframeTransformResult> _randomizeWithHttpInfo(@javax.annotation.Nonnull KeyframeRandomizeRequest keyframeRandomizeRequest) throws ApiException {
+        okhttp3.Call localVarCall = randomizeValidateBeforeCall(keyframeRandomizeRequest, null);
+        Type localVarReturnType = new TypeToken<KeyframeTransformResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Add seeded jitter to keyframe values within the requested range and step. (asynchronously)
      * Add seeded jitter to keyframe values within the requested range and step.
-     * @param keyframeRequest  (required)
+     * @param keyframeRandomizeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1337,16 +1357,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.randomize helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call randomizeAsync(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call randomizeAsync(@javax.annotation.Nonnull KeyframeRandomizeRequest keyframeRandomizeRequest, final ApiCallback<KeyframeTransformResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = randomizeValidateBeforeCall(keyframeRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = randomizeValidateBeforeCall(keyframeRandomizeRequest, _callback);
+        Type localVarReturnType = new TypeToken<KeyframeTransformResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for repeatKeyframes
-     * @param keyframeRequest  (required)
+     * @param keyframeRepeatKeyframesRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1357,7 +1377,7 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.repeatKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call repeatKeyframesCall(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call repeatKeyframesCall(@javax.annotation.Nonnull KeyframeRepeatKeyframesRequest keyframeRepeatKeyframesRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1371,7 +1391,7 @@ public class KeyframeAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = keyframeRequest;
+        Object localVarPostBody = keyframeRepeatKeyframesRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Keyframe.repeatKeyframes";
@@ -1403,21 +1423,21 @@ public class KeyframeAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call repeatKeyframesValidateBeforeCall(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'keyframeRequest' is set
-        if (keyframeRequest == null) {
-            throw new ApiException("Missing the required parameter 'keyframeRequest' when calling repeatKeyframes(Async)");
+    private okhttp3.Call repeatKeyframesValidateBeforeCall(@javax.annotation.Nonnull KeyframeRepeatKeyframesRequest keyframeRepeatKeyframesRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'keyframeRepeatKeyframesRequest' is set
+        if (keyframeRepeatKeyframesRequest == null) {
+            throw new ApiException("Missing the required parameter 'keyframeRepeatKeyframesRequest' when calling repeatKeyframes(Async)");
         }
 
-        return repeatKeyframesCall(keyframeRequest, _callback);
+        return repeatKeyframesCall(keyframeRepeatKeyframesRequest, _callback);
 
     }
 
     /**
      * Repeat a keyframe channel several times across a time span.
      * Repeat a keyframe channel several times across a time span.
-     * @param keyframeRequest  (required)
-     * @return HelperResult
+     * @param keyframeRepeatKeyframesRequest  (required)
+     * @return KeyframeTransformResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1426,16 +1446,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.repeatKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult repeatKeyframes(@javax.annotation.Nonnull KeyframeRequest keyframeRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _repeatKeyframesWithHttpInfo(keyframeRequest);
+    public KeyframeTransformResult repeatKeyframes(@javax.annotation.Nonnull KeyframeRepeatKeyframesRequest keyframeRepeatKeyframesRequest) throws ApiException {
+        ApiResponse<KeyframeTransformResult> localVarResp = _repeatKeyframesWithHttpInfo(keyframeRepeatKeyframesRequest);
         return localVarResp.getData();
     }
 
     /**
      * Repeat a keyframe channel several times across a time span.
      * Repeat a keyframe channel several times across a time span.
-     * @param keyframeRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param keyframeRepeatKeyframesRequest  (required)
+     * @return ApiResponse&lt;KeyframeTransformResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1444,16 +1464,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.repeatKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _repeatKeyframesWithHttpInfo(@javax.annotation.Nonnull KeyframeRequest keyframeRequest) throws ApiException {
-        okhttp3.Call localVarCall = repeatKeyframesValidateBeforeCall(keyframeRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<KeyframeTransformResult> _repeatKeyframesWithHttpInfo(@javax.annotation.Nonnull KeyframeRepeatKeyframesRequest keyframeRepeatKeyframesRequest) throws ApiException {
+        okhttp3.Call localVarCall = repeatKeyframesValidateBeforeCall(keyframeRepeatKeyframesRequest, null);
+        Type localVarReturnType = new TypeToken<KeyframeTransformResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Repeat a keyframe channel several times across a time span. (asynchronously)
      * Repeat a keyframe channel several times across a time span.
-     * @param keyframeRequest  (required)
+     * @param keyframeRepeatKeyframesRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1464,16 +1484,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.repeatKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call repeatKeyframesAsync(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call repeatKeyframesAsync(@javax.annotation.Nonnull KeyframeRepeatKeyframesRequest keyframeRepeatKeyframesRequest, final ApiCallback<KeyframeTransformResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = repeatKeyframesValidateBeforeCall(keyframeRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = repeatKeyframesValidateBeforeCall(keyframeRepeatKeyframesRequest, _callback);
+        Type localVarReturnType = new TypeToken<KeyframeTransformResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for resampleKeyframes
-     * @param keyframeRequest  (required)
+     * @param keyframeResampleKeyframesRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1484,7 +1504,7 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.resampleKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call resampleKeyframesCall(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call resampleKeyframesCall(@javax.annotation.Nonnull KeyframeResampleKeyframesRequest keyframeResampleKeyframesRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1498,7 +1518,7 @@ public class KeyframeAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = keyframeRequest;
+        Object localVarPostBody = keyframeResampleKeyframesRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Keyframe.resampleKeyframes";
@@ -1530,21 +1550,21 @@ public class KeyframeAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call resampleKeyframesValidateBeforeCall(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'keyframeRequest' is set
-        if (keyframeRequest == null) {
-            throw new ApiException("Missing the required parameter 'keyframeRequest' when calling resampleKeyframes(Async)");
+    private okhttp3.Call resampleKeyframesValidateBeforeCall(@javax.annotation.Nonnull KeyframeResampleKeyframesRequest keyframeResampleKeyframesRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'keyframeResampleKeyframesRequest' is set
+        if (keyframeResampleKeyframesRequest == null) {
+            throw new ApiException("Missing the required parameter 'keyframeResampleKeyframesRequest' when calling resampleKeyframes(Async)");
         }
 
-        return resampleKeyframesCall(keyframeRequest, _callback);
+        return resampleKeyframesCall(keyframeResampleKeyframesRequest, _callback);
 
     }
 
     /**
      * Resample a keyframe channel to a fixed time step or sample count.
      * Resample a keyframe channel to a fixed time step or sample count.
-     * @param keyframeRequest  (required)
-     * @return HelperResult
+     * @param keyframeResampleKeyframesRequest  (required)
+     * @return KeyframeTransformResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1553,16 +1573,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.resampleKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult resampleKeyframes(@javax.annotation.Nonnull KeyframeRequest keyframeRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _resampleKeyframesWithHttpInfo(keyframeRequest);
+    public KeyframeTransformResult resampleKeyframes(@javax.annotation.Nonnull KeyframeResampleKeyframesRequest keyframeResampleKeyframesRequest) throws ApiException {
+        ApiResponse<KeyframeTransformResult> localVarResp = _resampleKeyframesWithHttpInfo(keyframeResampleKeyframesRequest);
         return localVarResp.getData();
     }
 
     /**
      * Resample a keyframe channel to a fixed time step or sample count.
      * Resample a keyframe channel to a fixed time step or sample count.
-     * @param keyframeRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param keyframeResampleKeyframesRequest  (required)
+     * @return ApiResponse&lt;KeyframeTransformResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1571,16 +1591,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.resampleKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _resampleKeyframesWithHttpInfo(@javax.annotation.Nonnull KeyframeRequest keyframeRequest) throws ApiException {
-        okhttp3.Call localVarCall = resampleKeyframesValidateBeforeCall(keyframeRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<KeyframeTransformResult> _resampleKeyframesWithHttpInfo(@javax.annotation.Nonnull KeyframeResampleKeyframesRequest keyframeResampleKeyframesRequest) throws ApiException {
+        okhttp3.Call localVarCall = resampleKeyframesValidateBeforeCall(keyframeResampleKeyframesRequest, null);
+        Type localVarReturnType = new TypeToken<KeyframeTransformResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Resample a keyframe channel to a fixed time step or sample count. (asynchronously)
      * Resample a keyframe channel to a fixed time step or sample count.
-     * @param keyframeRequest  (required)
+     * @param keyframeResampleKeyframesRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1591,16 +1611,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.resampleKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call resampleKeyframesAsync(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call resampleKeyframesAsync(@javax.annotation.Nonnull KeyframeResampleKeyframesRequest keyframeResampleKeyframesRequest, final ApiCallback<KeyframeTransformResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = resampleKeyframesValidateBeforeCall(keyframeRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = resampleKeyframesValidateBeforeCall(keyframeResampleKeyframesRequest, _callback);
+        Type localVarReturnType = new TypeToken<KeyframeTransformResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for reverseKeyframes
-     * @param keyframeRequest  (required)
+     * @param keyframeReverseKeyframesRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1611,7 +1631,7 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.reverseKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call reverseKeyframesCall(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call reverseKeyframesCall(@javax.annotation.Nonnull KeyframeReverseKeyframesRequest keyframeReverseKeyframesRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1625,7 +1645,7 @@ public class KeyframeAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = keyframeRequest;
+        Object localVarPostBody = keyframeReverseKeyframesRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Keyframe.reverseKeyframes";
@@ -1657,21 +1677,21 @@ public class KeyframeAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call reverseKeyframesValidateBeforeCall(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'keyframeRequest' is set
-        if (keyframeRequest == null) {
-            throw new ApiException("Missing the required parameter 'keyframeRequest' when calling reverseKeyframes(Async)");
+    private okhttp3.Call reverseKeyframesValidateBeforeCall(@javax.annotation.Nonnull KeyframeReverseKeyframesRequest keyframeReverseKeyframesRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'keyframeReverseKeyframesRequest' is set
+        if (keyframeReverseKeyframesRequest == null) {
+            throw new ApiException("Missing the required parameter 'keyframeReverseKeyframesRequest' when calling reverseKeyframes(Async)");
         }
 
-        return reverseKeyframesCall(keyframeRequest, _callback);
+        return reverseKeyframesCall(keyframeReverseKeyframesRequest, _callback);
 
     }
 
     /**
      * Reverse keyframe timing within a time range while preserving values.
      * Reverse keyframe timing within a time range while preserving values.
-     * @param keyframeRequest  (required)
-     * @return HelperResult
+     * @param keyframeReverseKeyframesRequest  (required)
+     * @return KeyframeTransformResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1680,16 +1700,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.reverseKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult reverseKeyframes(@javax.annotation.Nonnull KeyframeRequest keyframeRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _reverseKeyframesWithHttpInfo(keyframeRequest);
+    public KeyframeTransformResult reverseKeyframes(@javax.annotation.Nonnull KeyframeReverseKeyframesRequest keyframeReverseKeyframesRequest) throws ApiException {
+        ApiResponse<KeyframeTransformResult> localVarResp = _reverseKeyframesWithHttpInfo(keyframeReverseKeyframesRequest);
         return localVarResp.getData();
     }
 
     /**
      * Reverse keyframe timing within a time range while preserving values.
      * Reverse keyframe timing within a time range while preserving values.
-     * @param keyframeRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param keyframeReverseKeyframesRequest  (required)
+     * @return ApiResponse&lt;KeyframeTransformResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1698,16 +1718,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.reverseKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _reverseKeyframesWithHttpInfo(@javax.annotation.Nonnull KeyframeRequest keyframeRequest) throws ApiException {
-        okhttp3.Call localVarCall = reverseKeyframesValidateBeforeCall(keyframeRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<KeyframeTransformResult> _reverseKeyframesWithHttpInfo(@javax.annotation.Nonnull KeyframeReverseKeyframesRequest keyframeReverseKeyframesRequest) throws ApiException {
+        okhttp3.Call localVarCall = reverseKeyframesValidateBeforeCall(keyframeReverseKeyframesRequest, null);
+        Type localVarReturnType = new TypeToken<KeyframeTransformResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Reverse keyframe timing within a time range while preserving values. (asynchronously)
      * Reverse keyframe timing within a time range while preserving values.
-     * @param keyframeRequest  (required)
+     * @param keyframeReverseKeyframesRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1718,16 +1738,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.reverseKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call reverseKeyframesAsync(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call reverseKeyframesAsync(@javax.annotation.Nonnull KeyframeReverseKeyframesRequest keyframeReverseKeyframesRequest, final ApiCallback<KeyframeTransformResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = reverseKeyframesValidateBeforeCall(keyframeRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = reverseKeyframesValidateBeforeCall(keyframeReverseKeyframesRequest, _callback);
+        Type localVarReturnType = new TypeToken<KeyframeTransformResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for scaleKeyframes
-     * @param keyframeRequest  (required)
+     * @param keyframeScaleKeyframesRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1738,7 +1758,7 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.scaleKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call scaleKeyframesCall(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call scaleKeyframesCall(@javax.annotation.Nonnull KeyframeScaleKeyframesRequest keyframeScaleKeyframesRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1752,7 +1772,7 @@ public class KeyframeAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = keyframeRequest;
+        Object localVarPostBody = keyframeScaleKeyframesRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Keyframe.scaleKeyframes";
@@ -1784,21 +1804,21 @@ public class KeyframeAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call scaleKeyframesValidateBeforeCall(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'keyframeRequest' is set
-        if (keyframeRequest == null) {
-            throw new ApiException("Missing the required parameter 'keyframeRequest' when calling scaleKeyframes(Async)");
+    private okhttp3.Call scaleKeyframesValidateBeforeCall(@javax.annotation.Nonnull KeyframeScaleKeyframesRequest keyframeScaleKeyframesRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'keyframeScaleKeyframesRequest' is set
+        if (keyframeScaleKeyframesRequest == null) {
+            throw new ApiException("Missing the required parameter 'keyframeScaleKeyframesRequest' when calling scaleKeyframes(Async)");
         }
 
-        return scaleKeyframesCall(keyframeRequest, _callback);
+        return scaleKeyframesCall(keyframeScaleKeyframesRequest, _callback);
 
     }
 
     /**
      * Multiply keyframe values by a scaling factor.
      * Multiply keyframe values by a scaling factor.
-     * @param keyframeRequest  (required)
-     * @return HelperResult
+     * @param keyframeScaleKeyframesRequest  (required)
+     * @return KeyframeTransformResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1807,16 +1827,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.scaleKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult scaleKeyframes(@javax.annotation.Nonnull KeyframeRequest keyframeRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _scaleKeyframesWithHttpInfo(keyframeRequest);
+    public KeyframeTransformResult scaleKeyframes(@javax.annotation.Nonnull KeyframeScaleKeyframesRequest keyframeScaleKeyframesRequest) throws ApiException {
+        ApiResponse<KeyframeTransformResult> localVarResp = _scaleKeyframesWithHttpInfo(keyframeScaleKeyframesRequest);
         return localVarResp.getData();
     }
 
     /**
      * Multiply keyframe values by a scaling factor.
      * Multiply keyframe values by a scaling factor.
-     * @param keyframeRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param keyframeScaleKeyframesRequest  (required)
+     * @return ApiResponse&lt;KeyframeTransformResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1825,16 +1845,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.scaleKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _scaleKeyframesWithHttpInfo(@javax.annotation.Nonnull KeyframeRequest keyframeRequest) throws ApiException {
-        okhttp3.Call localVarCall = scaleKeyframesValidateBeforeCall(keyframeRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<KeyframeTransformResult> _scaleKeyframesWithHttpInfo(@javax.annotation.Nonnull KeyframeScaleKeyframesRequest keyframeScaleKeyframesRequest) throws ApiException {
+        okhttp3.Call localVarCall = scaleKeyframesValidateBeforeCall(keyframeScaleKeyframesRequest, null);
+        Type localVarReturnType = new TypeToken<KeyframeTransformResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Multiply keyframe values by a scaling factor. (asynchronously)
      * Multiply keyframe values by a scaling factor.
-     * @param keyframeRequest  (required)
+     * @param keyframeScaleKeyframesRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1845,16 +1865,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.scaleKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call scaleKeyframesAsync(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call scaleKeyframesAsync(@javax.annotation.Nonnull KeyframeScaleKeyframesRequest keyframeScaleKeyframesRequest, final ApiCallback<KeyframeTransformResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = scaleKeyframesValidateBeforeCall(keyframeRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = scaleKeyframesValidateBeforeCall(keyframeScaleKeyframesRequest, _callback);
+        Type localVarReturnType = new TypeToken<KeyframeTransformResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for scatter
-     * @param keyframeRequest  (required)
+     * @param keyframeScatterRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1865,7 +1885,7 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.scatter helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call scatterCall(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call scatterCall(@javax.annotation.Nonnull KeyframeScatterRequest keyframeScatterRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1879,7 +1899,7 @@ public class KeyframeAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = keyframeRequest;
+        Object localVarPostBody = keyframeScatterRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Keyframe.scatter";
@@ -1911,21 +1931,21 @@ public class KeyframeAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call scatterValidateBeforeCall(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'keyframeRequest' is set
-        if (keyframeRequest == null) {
-            throw new ApiException("Missing the required parameter 'keyframeRequest' when calling scatter(Async)");
+    private okhttp3.Call scatterValidateBeforeCall(@javax.annotation.Nonnull KeyframeScatterRequest keyframeScatterRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'keyframeScatterRequest' is set
+        if (keyframeScatterRequest == null) {
+            throw new ApiException("Missing the required parameter 'keyframeScatterRequest' when calling scatter(Async)");
         }
 
-        return scatterCall(keyframeRequest, _callback);
+        return scatterCall(keyframeScatterRequest, _callback);
 
     }
 
     /**
      * Generate seeded scattered 3D points around a center with a spread.
      * Generate seeded scattered 3D points around a center with a spread.
-     * @param keyframeRequest  (required)
-     * @return HelperResult
+     * @param keyframeScatterRequest  (required)
+     * @return Vector3ListResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1934,16 +1954,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.scatter helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult scatter(@javax.annotation.Nonnull KeyframeRequest keyframeRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _scatterWithHttpInfo(keyframeRequest);
+    public Vector3ListResult scatter(@javax.annotation.Nonnull KeyframeScatterRequest keyframeScatterRequest) throws ApiException {
+        ApiResponse<Vector3ListResult> localVarResp = _scatterWithHttpInfo(keyframeScatterRequest);
         return localVarResp.getData();
     }
 
     /**
      * Generate seeded scattered 3D points around a center with a spread.
      * Generate seeded scattered 3D points around a center with a spread.
-     * @param keyframeRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param keyframeScatterRequest  (required)
+     * @return ApiResponse&lt;Vector3ListResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1952,16 +1972,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.scatter helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _scatterWithHttpInfo(@javax.annotation.Nonnull KeyframeRequest keyframeRequest) throws ApiException {
-        okhttp3.Call localVarCall = scatterValidateBeforeCall(keyframeRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<Vector3ListResult> _scatterWithHttpInfo(@javax.annotation.Nonnull KeyframeScatterRequest keyframeScatterRequest) throws ApiException {
+        okhttp3.Call localVarCall = scatterValidateBeforeCall(keyframeScatterRequest, null);
+        Type localVarReturnType = new TypeToken<Vector3ListResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Generate seeded scattered 3D points around a center with a spread. (asynchronously)
      * Generate seeded scattered 3D points around a center with a spread.
-     * @param keyframeRequest  (required)
+     * @param keyframeScatterRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1972,16 +1992,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.scatter helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call scatterAsync(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call scatterAsync(@javax.annotation.Nonnull KeyframeScatterRequest keyframeScatterRequest, final ApiCallback<Vector3ListResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = scatterValidateBeforeCall(keyframeRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = scatterValidateBeforeCall(keyframeScatterRequest, _callback);
+        Type localVarReturnType = new TypeToken<Vector3ListResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for simplifyKeyframes
-     * @param keyframeRequest  (required)
+     * @param keyframeSimplifyKeyframesRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1992,7 +2012,7 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.simplifyKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call simplifyKeyframesCall(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call simplifyKeyframesCall(@javax.annotation.Nonnull KeyframeSimplifyKeyframesRequest keyframeSimplifyKeyframesRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -2006,7 +2026,7 @@ public class KeyframeAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = keyframeRequest;
+        Object localVarPostBody = keyframeSimplifyKeyframesRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Keyframe.simplifyKeyframes";
@@ -2038,21 +2058,21 @@ public class KeyframeAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call simplifyKeyframesValidateBeforeCall(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'keyframeRequest' is set
-        if (keyframeRequest == null) {
-            throw new ApiException("Missing the required parameter 'keyframeRequest' when calling simplifyKeyframes(Async)");
+    private okhttp3.Call simplifyKeyframesValidateBeforeCall(@javax.annotation.Nonnull KeyframeSimplifyKeyframesRequest keyframeSimplifyKeyframesRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'keyframeSimplifyKeyframesRequest' is set
+        if (keyframeSimplifyKeyframesRequest == null) {
+            throw new ApiException("Missing the required parameter 'keyframeSimplifyKeyframesRequest' when calling simplifyKeyframes(Async)");
         }
 
-        return simplifyKeyframesCall(keyframeRequest, _callback);
+        return simplifyKeyframesCall(keyframeSimplifyKeyframesRequest, _callback);
 
     }
 
     /**
      * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
-     * @param keyframeRequest  (required)
-     * @return HelperResult
+     * @param keyframeSimplifyKeyframesRequest  (required)
+     * @return KeyframeTransformResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2061,16 +2081,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.simplifyKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult simplifyKeyframes(@javax.annotation.Nonnull KeyframeRequest keyframeRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _simplifyKeyframesWithHttpInfo(keyframeRequest);
+    public KeyframeTransformResult simplifyKeyframes(@javax.annotation.Nonnull KeyframeSimplifyKeyframesRequest keyframeSimplifyKeyframesRequest) throws ApiException {
+        ApiResponse<KeyframeTransformResult> localVarResp = _simplifyKeyframesWithHttpInfo(keyframeSimplifyKeyframesRequest);
         return localVarResp.getData();
     }
 
     /**
      * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
-     * @param keyframeRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param keyframeSimplifyKeyframesRequest  (required)
+     * @return ApiResponse&lt;KeyframeTransformResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2079,16 +2099,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.simplifyKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _simplifyKeyframesWithHttpInfo(@javax.annotation.Nonnull KeyframeRequest keyframeRequest) throws ApiException {
-        okhttp3.Call localVarCall = simplifyKeyframesValidateBeforeCall(keyframeRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<KeyframeTransformResult> _simplifyKeyframesWithHttpInfo(@javax.annotation.Nonnull KeyframeSimplifyKeyframesRequest keyframeSimplifyKeyframesRequest) throws ApiException {
+        okhttp3.Call localVarCall = simplifyKeyframesValidateBeforeCall(keyframeSimplifyKeyframesRequest, null);
+        Type localVarReturnType = new TypeToken<KeyframeTransformResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision. (asynchronously)
      * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
-     * @param keyframeRequest  (required)
+     * @param keyframeSimplifyKeyframesRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -2099,16 +2119,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.simplifyKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call simplifyKeyframesAsync(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call simplifyKeyframesAsync(@javax.annotation.Nonnull KeyframeSimplifyKeyframesRequest keyframeSimplifyKeyframesRequest, final ApiCallback<KeyframeTransformResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = simplifyKeyframesValidateBeforeCall(keyframeRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = simplifyKeyframesValidateBeforeCall(keyframeSimplifyKeyframesRequest, _callback);
+        Type localVarReturnType = new TypeToken<KeyframeTransformResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for smoothKeyframes
-     * @param keyframeRequest  (required)
+     * @param keyframeSmoothKeyframesRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -2119,7 +2139,7 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.smoothKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call smoothKeyframesCall(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call smoothKeyframesCall(@javax.annotation.Nonnull KeyframeSmoothKeyframesRequest keyframeSmoothKeyframesRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -2133,7 +2153,7 @@ public class KeyframeAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = keyframeRequest;
+        Object localVarPostBody = keyframeSmoothKeyframesRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Keyframe.smoothKeyframes";
@@ -2165,21 +2185,21 @@ public class KeyframeAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call smoothKeyframesValidateBeforeCall(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'keyframeRequest' is set
-        if (keyframeRequest == null) {
-            throw new ApiException("Missing the required parameter 'keyframeRequest' when calling smoothKeyframes(Async)");
+    private okhttp3.Call smoothKeyframesValidateBeforeCall(@javax.annotation.Nonnull KeyframeSmoothKeyframesRequest keyframeSmoothKeyframesRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'keyframeSmoothKeyframesRequest' is set
+        if (keyframeSmoothKeyframesRequest == null) {
+            throw new ApiException("Missing the required parameter 'keyframeSmoothKeyframesRequest' when calling smoothKeyframes(Async)");
         }
 
-        return smoothKeyframesCall(keyframeRequest, _callback);
+        return smoothKeyframesCall(keyframeSmoothKeyframesRequest, _callback);
 
     }
 
     /**
      * Smooth keyframe values with a moving-average window.
      * Smooth keyframe values with a moving-average window.
-     * @param keyframeRequest  (required)
-     * @return HelperResult
+     * @param keyframeSmoothKeyframesRequest  (required)
+     * @return KeyframeTransformResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2188,16 +2208,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.smoothKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult smoothKeyframes(@javax.annotation.Nonnull KeyframeRequest keyframeRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _smoothKeyframesWithHttpInfo(keyframeRequest);
+    public KeyframeTransformResult smoothKeyframes(@javax.annotation.Nonnull KeyframeSmoothKeyframesRequest keyframeSmoothKeyframesRequest) throws ApiException {
+        ApiResponse<KeyframeTransformResult> localVarResp = _smoothKeyframesWithHttpInfo(keyframeSmoothKeyframesRequest);
         return localVarResp.getData();
     }
 
     /**
      * Smooth keyframe values with a moving-average window.
      * Smooth keyframe values with a moving-average window.
-     * @param keyframeRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param keyframeSmoothKeyframesRequest  (required)
+     * @return ApiResponse&lt;KeyframeTransformResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2206,16 +2226,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.smoothKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _smoothKeyframesWithHttpInfo(@javax.annotation.Nonnull KeyframeRequest keyframeRequest) throws ApiException {
-        okhttp3.Call localVarCall = smoothKeyframesValidateBeforeCall(keyframeRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<KeyframeTransformResult> _smoothKeyframesWithHttpInfo(@javax.annotation.Nonnull KeyframeSmoothKeyframesRequest keyframeSmoothKeyframesRequest) throws ApiException {
+        okhttp3.Call localVarCall = smoothKeyframesValidateBeforeCall(keyframeSmoothKeyframesRequest, null);
+        Type localVarReturnType = new TypeToken<KeyframeTransformResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Smooth keyframe values with a moving-average window. (asynchronously)
      * Smooth keyframe values with a moving-average window.
-     * @param keyframeRequest  (required)
+     * @param keyframeSmoothKeyframesRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -2226,16 +2246,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.smoothKeyframes helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call smoothKeyframesAsync(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call smoothKeyframesAsync(@javax.annotation.Nonnull KeyframeSmoothKeyframesRequest keyframeSmoothKeyframesRequest, final ApiCallback<KeyframeTransformResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = smoothKeyframesValidateBeforeCall(keyframeRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = smoothKeyframesValidateBeforeCall(keyframeSmoothKeyframesRequest, _callback);
+        Type localVarReturnType = new TypeToken<KeyframeTransformResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for stagger
-     * @param keyframeRequest  (required)
+     * @param keyframeStaggerRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -2246,7 +2266,7 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.stagger helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call staggerCall(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call staggerCall(@javax.annotation.Nonnull KeyframeStaggerRequest keyframeStaggerRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -2260,7 +2280,7 @@ public class KeyframeAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = keyframeRequest;
+        Object localVarPostBody = keyframeStaggerRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Keyframe.stagger";
@@ -2292,21 +2312,21 @@ public class KeyframeAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call staggerValidateBeforeCall(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'keyframeRequest' is set
-        if (keyframeRequest == null) {
-            throw new ApiException("Missing the required parameter 'keyframeRequest' when calling stagger(Async)");
+    private okhttp3.Call staggerValidateBeforeCall(@javax.annotation.Nonnull KeyframeStaggerRequest keyframeStaggerRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'keyframeStaggerRequest' is set
+        if (keyframeStaggerRequest == null) {
+            throw new ApiException("Missing the required parameter 'keyframeStaggerRequest' when calling stagger(Async)");
         }
 
-        return staggerCall(keyframeRequest, _callback);
+        return staggerCall(keyframeStaggerRequest, _callback);
 
     }
 
     /**
      * Return the stagger offset for an element index and step.
      * Return the stagger offset for an element index and step.
-     * @param keyframeRequest  (required)
-     * @return HelperResult
+     * @param keyframeStaggerRequest  (required)
+     * @return ScalarResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2315,16 +2335,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.stagger helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult stagger(@javax.annotation.Nonnull KeyframeRequest keyframeRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _staggerWithHttpInfo(keyframeRequest);
+    public ScalarResult stagger(@javax.annotation.Nonnull KeyframeStaggerRequest keyframeStaggerRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _staggerWithHttpInfo(keyframeStaggerRequest);
         return localVarResp.getData();
     }
 
     /**
      * Return the stagger offset for an element index and step.
      * Return the stagger offset for an element index and step.
-     * @param keyframeRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param keyframeStaggerRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2333,16 +2353,16 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.stagger helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _staggerWithHttpInfo(@javax.annotation.Nonnull KeyframeRequest keyframeRequest) throws ApiException {
-        okhttp3.Call localVarCall = staggerValidateBeforeCall(keyframeRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<ScalarResult> _staggerWithHttpInfo(@javax.annotation.Nonnull KeyframeStaggerRequest keyframeStaggerRequest) throws ApiException {
+        okhttp3.Call localVarCall = staggerValidateBeforeCall(keyframeStaggerRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Return the stagger offset for an element index and step. (asynchronously)
      * Return the stagger offset for an element index and step.
-     * @param keyframeRequest  (required)
+     * @param keyframeStaggerRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -2353,10 +2373,10 @@ public class KeyframeAPI {
         <tr><td> 200 </td><td> The Keyframe.stagger helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call staggerAsync(@javax.annotation.Nonnull KeyframeRequest keyframeRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call staggerAsync(@javax.annotation.Nonnull KeyframeStaggerRequest keyframeStaggerRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = staggerValidateBeforeCall(keyframeRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = staggerValidateBeforeCall(keyframeStaggerRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

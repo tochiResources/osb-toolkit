@@ -27,9 +27,42 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
-import moe.tochi.osbtk.model.ColorRequest;
+import moe.tochi.osbtk.model.ChannelResult;
+import moe.tochi.osbtk.model.ColorAdjustHueRequest;
+import moe.tochi.osbtk.model.ColorApplyChannelRequest;
+import moe.tochi.osbtk.model.ColorApplyRequest;
+import moe.tochi.osbtk.model.ColorComplementRequest;
+import moe.tochi.osbtk.model.ColorDarkenRequest;
+import moe.tochi.osbtk.model.ColorDesaturateRequest;
+import moe.tochi.osbtk.model.ColorFadeInRequest;
+import moe.tochi.osbtk.model.ColorFadeOutRequest;
+import moe.tochi.osbtk.model.ColorFadeRequest;
+import moe.tochi.osbtk.model.ColorFromSpaceRequest;
+import moe.tochi.osbtk.model.ColorGradientChannelRequest;
+import moe.tochi.osbtk.model.ColorGradientRequest;
+import moe.tochi.osbtk.model.ColorGrayscaleRequest;
+import moe.tochi.osbtk.model.ColorInvertRequest;
+import moe.tochi.osbtk.model.ColorLightenRequest;
+import moe.tochi.osbtk.model.ColorMixRequest;
+import moe.tochi.osbtk.model.ColorOffsetChannelRequest;
+import moe.tochi.osbtk.model.ColorOffsetRequest;
+import moe.tochi.osbtk.model.ColorOpacifyRequest;
+import moe.tochi.osbtk.model.ColorRandomizeChannelRequest;
+import moe.tochi.osbtk.model.ColorRandomizeRequest;
+import moe.tochi.osbtk.model.ColorResult;
+import moe.tochi.osbtk.model.ColorRotateHueRequest;
+import moe.tochi.osbtk.model.ColorSaturateRequest;
+import moe.tochi.osbtk.model.ColorScaleChannelRequest;
+import moe.tochi.osbtk.model.ColorScaleRequest;
+import moe.tochi.osbtk.model.ColorSetComponentRequest;
+import moe.tochi.osbtk.model.ColorShadeRequest;
+import moe.tochi.osbtk.model.ColorTintRequest;
+import moe.tochi.osbtk.model.ColorToSpaceRequest;
+import moe.tochi.osbtk.model.ColorTransparentizeRequest;
+import moe.tochi.osbtk.model.ColorWithAlphaRequest;
 import moe.tochi.osbtk.model.HelperRequest;
 import moe.tochi.osbtk.model.HelperResult;
+import moe.tochi.osbtk.model.NumberListResult;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -76,7 +109,7 @@ public class ColorAPI {
 
     /**
      * Build call for adjustHue
-     * @param colorRequest  (required)
+     * @param colorAdjustHueRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -87,7 +120,7 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.adjustHue helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call adjustHueCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call adjustHueCall(@javax.annotation.Nonnull ColorAdjustHueRequest colorAdjustHueRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -101,7 +134,7 @@ public class ColorAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = colorRequest;
+        Object localVarPostBody = colorAdjustHueRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Color.adjustHue";
@@ -133,21 +166,21 @@ public class ColorAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call adjustHueValidateBeforeCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'colorRequest' is set
-        if (colorRequest == null) {
-            throw new ApiException("Missing the required parameter 'colorRequest' when calling adjustHue(Async)");
+    private okhttp3.Call adjustHueValidateBeforeCall(@javax.annotation.Nonnull ColorAdjustHueRequest colorAdjustHueRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'colorAdjustHueRequest' is set
+        if (colorAdjustHueRequest == null) {
+            throw new ApiException("Missing the required parameter 'colorAdjustHueRequest' when calling adjustHue(Async)");
         }
 
-        return adjustHueCall(colorRequest, _callback);
+        return adjustHueCall(colorAdjustHueRequest, _callback);
 
     }
 
     /**
      * Rotate a color&#39;s HSL hue by the given angle in degrees.
      * Rotate a color&#39;s HSL hue by the given angle in degrees.
-     * @param colorRequest  (required)
-     * @return HelperResult
+     * @param colorAdjustHueRequest  (required)
+     * @return ColorResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -156,16 +189,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.adjustHue helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult adjustHue(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _adjustHueWithHttpInfo(colorRequest);
+    public ColorResult adjustHue(@javax.annotation.Nonnull ColorAdjustHueRequest colorAdjustHueRequest) throws ApiException {
+        ApiResponse<ColorResult> localVarResp = _adjustHueWithHttpInfo(colorAdjustHueRequest);
         return localVarResp.getData();
     }
 
     /**
      * Rotate a color&#39;s HSL hue by the given angle in degrees.
      * Rotate a color&#39;s HSL hue by the given angle in degrees.
-     * @param colorRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param colorAdjustHueRequest  (required)
+     * @return ApiResponse&lt;ColorResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -174,16 +207,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.adjustHue helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _adjustHueWithHttpInfo(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        okhttp3.Call localVarCall = adjustHueValidateBeforeCall(colorRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<ColorResult> _adjustHueWithHttpInfo(@javax.annotation.Nonnull ColorAdjustHueRequest colorAdjustHueRequest) throws ApiException {
+        okhttp3.Call localVarCall = adjustHueValidateBeforeCall(colorAdjustHueRequest, null);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Rotate a color&#39;s HSL hue by the given angle in degrees. (asynchronously)
      * Rotate a color&#39;s HSL hue by the given angle in degrees.
-     * @param colorRequest  (required)
+     * @param colorAdjustHueRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -194,16 +227,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.adjustHue helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call adjustHueAsync(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call adjustHueAsync(@javax.annotation.Nonnull ColorAdjustHueRequest colorAdjustHueRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = adjustHueValidateBeforeCall(colorRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = adjustHueValidateBeforeCall(colorAdjustHueRequest, _callback);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for apply
-     * @param colorRequest  (required)
+     * @param colorApplyRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -214,7 +247,7 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.apply helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call applyCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call applyCall(@javax.annotation.Nonnull ColorApplyRequest colorApplyRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -228,7 +261,7 @@ public class ColorAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = colorRequest;
+        Object localVarPostBody = colorApplyRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Color.apply";
@@ -260,21 +293,21 @@ public class ColorAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call applyValidateBeforeCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'colorRequest' is set
-        if (colorRequest == null) {
-            throw new ApiException("Missing the required parameter 'colorRequest' when calling apply(Async)");
+    private okhttp3.Call applyValidateBeforeCall(@javax.annotation.Nonnull ColorApplyRequest colorApplyRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'colorApplyRequest' is set
+        if (colorApplyRequest == null) {
+            throw new ApiException("Missing the required parameter 'colorApplyRequest' when calling apply(Async)");
         }
 
-        return applyCall(colorRequest, _callback);
+        return applyCall(colorApplyRequest, _callback);
 
     }
 
     /**
      * Apply a named color operation to a single color.
      * Apply a named color operation to a single color.
-     * @param colorRequest  (required)
-     * @return HelperResult
+     * @param colorApplyRequest  (required)
+     * @return ColorResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -283,16 +316,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.apply helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult apply(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _applyWithHttpInfo(colorRequest);
+    public ColorResult apply(@javax.annotation.Nonnull ColorApplyRequest colorApplyRequest) throws ApiException {
+        ApiResponse<ColorResult> localVarResp = _applyWithHttpInfo(colorApplyRequest);
         return localVarResp.getData();
     }
 
     /**
      * Apply a named color operation to a single color.
      * Apply a named color operation to a single color.
-     * @param colorRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param colorApplyRequest  (required)
+     * @return ApiResponse&lt;ColorResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -301,16 +334,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.apply helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _applyWithHttpInfo(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        okhttp3.Call localVarCall = applyValidateBeforeCall(colorRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<ColorResult> _applyWithHttpInfo(@javax.annotation.Nonnull ColorApplyRequest colorApplyRequest) throws ApiException {
+        okhttp3.Call localVarCall = applyValidateBeforeCall(colorApplyRequest, null);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Apply a named color operation to a single color. (asynchronously)
      * Apply a named color operation to a single color.
-     * @param colorRequest  (required)
+     * @param colorApplyRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -321,16 +354,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.apply helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call applyAsync(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call applyAsync(@javax.annotation.Nonnull ColorApplyRequest colorApplyRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = applyValidateBeforeCall(colorRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = applyValidateBeforeCall(colorApplyRequest, _callback);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for applyChannel
-     * @param colorRequest  (required)
+     * @param colorApplyChannelRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -341,7 +374,7 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.applyChannel helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call applyChannelCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call applyChannelCall(@javax.annotation.Nonnull ColorApplyChannelRequest colorApplyChannelRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -355,7 +388,7 @@ public class ColorAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = colorRequest;
+        Object localVarPostBody = colorApplyChannelRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Color.applyChannel";
@@ -387,21 +420,21 @@ public class ColorAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call applyChannelValidateBeforeCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'colorRequest' is set
-        if (colorRequest == null) {
-            throw new ApiException("Missing the required parameter 'colorRequest' when calling applyChannel(Async)");
+    private okhttp3.Call applyChannelValidateBeforeCall(@javax.annotation.Nonnull ColorApplyChannelRequest colorApplyChannelRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'colorApplyChannelRequest' is set
+        if (colorApplyChannelRequest == null) {
+            throw new ApiException("Missing the required parameter 'colorApplyChannelRequest' when calling applyChannel(Async)");
         }
 
-        return applyChannelCall(colorRequest, _callback);
+        return applyChannelCall(colorApplyChannelRequest, _callback);
 
     }
 
     /**
      * Apply a named color operation to every keyframe in a color channel.
      * Apply a named color operation to every keyframe in a color channel.
-     * @param colorRequest  (required)
-     * @return HelperResult
+     * @param colorApplyChannelRequest  (required)
+     * @return ChannelResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -410,16 +443,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.applyChannel helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult applyChannel(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _applyChannelWithHttpInfo(colorRequest);
+    public ChannelResult applyChannel(@javax.annotation.Nonnull ColorApplyChannelRequest colorApplyChannelRequest) throws ApiException {
+        ApiResponse<ChannelResult> localVarResp = _applyChannelWithHttpInfo(colorApplyChannelRequest);
         return localVarResp.getData();
     }
 
     /**
      * Apply a named color operation to every keyframe in a color channel.
      * Apply a named color operation to every keyframe in a color channel.
-     * @param colorRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param colorApplyChannelRequest  (required)
+     * @return ApiResponse&lt;ChannelResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -428,16 +461,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.applyChannel helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _applyChannelWithHttpInfo(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        okhttp3.Call localVarCall = applyChannelValidateBeforeCall(colorRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<ChannelResult> _applyChannelWithHttpInfo(@javax.annotation.Nonnull ColorApplyChannelRequest colorApplyChannelRequest) throws ApiException {
+        okhttp3.Call localVarCall = applyChannelValidateBeforeCall(colorApplyChannelRequest, null);
+        Type localVarReturnType = new TypeToken<ChannelResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Apply a named color operation to every keyframe in a color channel. (asynchronously)
      * Apply a named color operation to every keyframe in a color channel.
-     * @param colorRequest  (required)
+     * @param colorApplyChannelRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -448,10 +481,10 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.applyChannel helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call applyChannelAsync(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call applyChannelAsync(@javax.annotation.Nonnull ColorApplyChannelRequest colorApplyChannelRequest, final ApiCallback<ChannelResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = applyChannelValidateBeforeCall(colorRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = applyChannelValidateBeforeCall(colorApplyChannelRequest, _callback);
+        Type localVarReturnType = new TypeToken<ChannelResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -584,7 +617,7 @@ public class ColorAPI {
     }
     /**
      * Build call for complement
-     * @param colorRequest  (required)
+     * @param colorComplementRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -595,7 +628,7 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.complement helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call complementCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call complementCall(@javax.annotation.Nonnull ColorComplementRequest colorComplementRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -609,7 +642,7 @@ public class ColorAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = colorRequest;
+        Object localVarPostBody = colorComplementRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Color.complement";
@@ -641,21 +674,21 @@ public class ColorAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call complementValidateBeforeCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'colorRequest' is set
-        if (colorRequest == null) {
-            throw new ApiException("Missing the required parameter 'colorRequest' when calling complement(Async)");
+    private okhttp3.Call complementValidateBeforeCall(@javax.annotation.Nonnull ColorComplementRequest colorComplementRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'colorComplementRequest' is set
+        if (colorComplementRequest == null) {
+            throw new ApiException("Missing the required parameter 'colorComplementRequest' when calling complement(Async)");
         }
 
-        return complementCall(colorRequest, _callback);
+        return complementCall(colorComplementRequest, _callback);
 
     }
 
     /**
      * Return the color with its HSL hue rotated by 180 degrees.
      * Return the color with its HSL hue rotated by 180 degrees.
-     * @param colorRequest  (required)
-     * @return HelperResult
+     * @param colorComplementRequest  (required)
+     * @return ColorResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -664,16 +697,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.complement helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult complement(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _complementWithHttpInfo(colorRequest);
+    public ColorResult complement(@javax.annotation.Nonnull ColorComplementRequest colorComplementRequest) throws ApiException {
+        ApiResponse<ColorResult> localVarResp = _complementWithHttpInfo(colorComplementRequest);
         return localVarResp.getData();
     }
 
     /**
      * Return the color with its HSL hue rotated by 180 degrees.
      * Return the color with its HSL hue rotated by 180 degrees.
-     * @param colorRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param colorComplementRequest  (required)
+     * @return ApiResponse&lt;ColorResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -682,16 +715,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.complement helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _complementWithHttpInfo(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        okhttp3.Call localVarCall = complementValidateBeforeCall(colorRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<ColorResult> _complementWithHttpInfo(@javax.annotation.Nonnull ColorComplementRequest colorComplementRequest) throws ApiException {
+        okhttp3.Call localVarCall = complementValidateBeforeCall(colorComplementRequest, null);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Return the color with its HSL hue rotated by 180 degrees. (asynchronously)
      * Return the color with its HSL hue rotated by 180 degrees.
-     * @param colorRequest  (required)
+     * @param colorComplementRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -702,16 +735,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.complement helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call complementAsync(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call complementAsync(@javax.annotation.Nonnull ColorComplementRequest colorComplementRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = complementValidateBeforeCall(colorRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = complementValidateBeforeCall(colorComplementRequest, _callback);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for darken
-     * @param colorRequest  (required)
+     * @param colorDarkenRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -722,7 +755,7 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.darken helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call darkenCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call darkenCall(@javax.annotation.Nonnull ColorDarkenRequest colorDarkenRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -736,7 +769,7 @@ public class ColorAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = colorRequest;
+        Object localVarPostBody = colorDarkenRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Color.darken";
@@ -768,21 +801,21 @@ public class ColorAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call darkenValidateBeforeCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'colorRequest' is set
-        if (colorRequest == null) {
-            throw new ApiException("Missing the required parameter 'colorRequest' when calling darken(Async)");
+    private okhttp3.Call darkenValidateBeforeCall(@javax.annotation.Nonnull ColorDarkenRequest colorDarkenRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'colorDarkenRequest' is set
+        if (colorDarkenRequest == null) {
+            throw new ApiException("Missing the required parameter 'colorDarkenRequest' when calling darken(Async)");
         }
 
-        return darkenCall(colorRequest, _callback);
+        return darkenCall(colorDarkenRequest, _callback);
 
     }
 
     /**
      * Reduce a color&#39;s HSL lightness by the given amount.
      * Reduce a color&#39;s HSL lightness by the given amount.
-     * @param colorRequest  (required)
-     * @return HelperResult
+     * @param colorDarkenRequest  (required)
+     * @return ColorResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -791,16 +824,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.darken helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult darken(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _darkenWithHttpInfo(colorRequest);
+    public ColorResult darken(@javax.annotation.Nonnull ColorDarkenRequest colorDarkenRequest) throws ApiException {
+        ApiResponse<ColorResult> localVarResp = _darkenWithHttpInfo(colorDarkenRequest);
         return localVarResp.getData();
     }
 
     /**
      * Reduce a color&#39;s HSL lightness by the given amount.
      * Reduce a color&#39;s HSL lightness by the given amount.
-     * @param colorRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param colorDarkenRequest  (required)
+     * @return ApiResponse&lt;ColorResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -809,16 +842,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.darken helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _darkenWithHttpInfo(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        okhttp3.Call localVarCall = darkenValidateBeforeCall(colorRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<ColorResult> _darkenWithHttpInfo(@javax.annotation.Nonnull ColorDarkenRequest colorDarkenRequest) throws ApiException {
+        okhttp3.Call localVarCall = darkenValidateBeforeCall(colorDarkenRequest, null);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Reduce a color&#39;s HSL lightness by the given amount. (asynchronously)
      * Reduce a color&#39;s HSL lightness by the given amount.
-     * @param colorRequest  (required)
+     * @param colorDarkenRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -829,16 +862,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.darken helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call darkenAsync(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call darkenAsync(@javax.annotation.Nonnull ColorDarkenRequest colorDarkenRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = darkenValidateBeforeCall(colorRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = darkenValidateBeforeCall(colorDarkenRequest, _callback);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for desaturate
-     * @param colorRequest  (required)
+     * @param colorDesaturateRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -849,7 +882,7 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.desaturate helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call desaturateCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call desaturateCall(@javax.annotation.Nonnull ColorDesaturateRequest colorDesaturateRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -863,7 +896,7 @@ public class ColorAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = colorRequest;
+        Object localVarPostBody = colorDesaturateRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Color.desaturate";
@@ -895,21 +928,21 @@ public class ColorAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call desaturateValidateBeforeCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'colorRequest' is set
-        if (colorRequest == null) {
-            throw new ApiException("Missing the required parameter 'colorRequest' when calling desaturate(Async)");
+    private okhttp3.Call desaturateValidateBeforeCall(@javax.annotation.Nonnull ColorDesaturateRequest colorDesaturateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'colorDesaturateRequest' is set
+        if (colorDesaturateRequest == null) {
+            throw new ApiException("Missing the required parameter 'colorDesaturateRequest' when calling desaturate(Async)");
         }
 
-        return desaturateCall(colorRequest, _callback);
+        return desaturateCall(colorDesaturateRequest, _callback);
 
     }
 
     /**
      * Reduce a color&#39;s HSL saturation by the given amount.
      * Reduce a color&#39;s HSL saturation by the given amount.
-     * @param colorRequest  (required)
-     * @return HelperResult
+     * @param colorDesaturateRequest  (required)
+     * @return ColorResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -918,16 +951,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.desaturate helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult desaturate(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _desaturateWithHttpInfo(colorRequest);
+    public ColorResult desaturate(@javax.annotation.Nonnull ColorDesaturateRequest colorDesaturateRequest) throws ApiException {
+        ApiResponse<ColorResult> localVarResp = _desaturateWithHttpInfo(colorDesaturateRequest);
         return localVarResp.getData();
     }
 
     /**
      * Reduce a color&#39;s HSL saturation by the given amount.
      * Reduce a color&#39;s HSL saturation by the given amount.
-     * @param colorRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param colorDesaturateRequest  (required)
+     * @return ApiResponse&lt;ColorResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -936,16 +969,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.desaturate helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _desaturateWithHttpInfo(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        okhttp3.Call localVarCall = desaturateValidateBeforeCall(colorRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<ColorResult> _desaturateWithHttpInfo(@javax.annotation.Nonnull ColorDesaturateRequest colorDesaturateRequest) throws ApiException {
+        okhttp3.Call localVarCall = desaturateValidateBeforeCall(colorDesaturateRequest, null);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Reduce a color&#39;s HSL saturation by the given amount. (asynchronously)
      * Reduce a color&#39;s HSL saturation by the given amount.
-     * @param colorRequest  (required)
+     * @param colorDesaturateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -956,16 +989,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.desaturate helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call desaturateAsync(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call desaturateAsync(@javax.annotation.Nonnull ColorDesaturateRequest colorDesaturateRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = desaturateValidateBeforeCall(colorRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = desaturateValidateBeforeCall(colorDesaturateRequest, _callback);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for fade
-     * @param colorRequest  (required)
+     * @param colorFadeRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -976,7 +1009,7 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.fade helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call fadeCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call fadeCall(@javax.annotation.Nonnull ColorFadeRequest colorFadeRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -990,7 +1023,7 @@ public class ColorAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = colorRequest;
+        Object localVarPostBody = colorFadeRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Color.fade";
@@ -1022,21 +1055,21 @@ public class ColorAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call fadeValidateBeforeCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'colorRequest' is set
-        if (colorRequest == null) {
-            throw new ApiException("Missing the required parameter 'colorRequest' when calling fade(Async)");
+    private okhttp3.Call fadeValidateBeforeCall(@javax.annotation.Nonnull ColorFadeRequest colorFadeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'colorFadeRequest' is set
+        if (colorFadeRequest == null) {
+            throw new ApiException("Missing the required parameter 'colorFadeRequest' when calling fade(Async)");
         }
 
-        return fadeCall(colorRequest, _callback);
+        return fadeCall(colorFadeRequest, _callback);
 
     }
 
     /**
      * Set a color&#39;s alpha channel to the given alpha value.
      * Set a color&#39;s alpha channel to the given alpha value.
-     * @param colorRequest  (required)
-     * @return HelperResult
+     * @param colorFadeRequest  (required)
+     * @return ColorResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1045,16 +1078,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.fade helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult fade(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _fadeWithHttpInfo(colorRequest);
+    public ColorResult fade(@javax.annotation.Nonnull ColorFadeRequest colorFadeRequest) throws ApiException {
+        ApiResponse<ColorResult> localVarResp = _fadeWithHttpInfo(colorFadeRequest);
         return localVarResp.getData();
     }
 
     /**
      * Set a color&#39;s alpha channel to the given alpha value.
      * Set a color&#39;s alpha channel to the given alpha value.
-     * @param colorRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param colorFadeRequest  (required)
+     * @return ApiResponse&lt;ColorResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1063,16 +1096,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.fade helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _fadeWithHttpInfo(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        okhttp3.Call localVarCall = fadeValidateBeforeCall(colorRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<ColorResult> _fadeWithHttpInfo(@javax.annotation.Nonnull ColorFadeRequest colorFadeRequest) throws ApiException {
+        okhttp3.Call localVarCall = fadeValidateBeforeCall(colorFadeRequest, null);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Set a color&#39;s alpha channel to the given alpha value. (asynchronously)
      * Set a color&#39;s alpha channel to the given alpha value.
-     * @param colorRequest  (required)
+     * @param colorFadeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1083,16 +1116,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.fade helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call fadeAsync(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call fadeAsync(@javax.annotation.Nonnull ColorFadeRequest colorFadeRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = fadeValidateBeforeCall(colorRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = fadeValidateBeforeCall(colorFadeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for fadeIn
-     * @param colorRequest  (required)
+     * @param colorFadeInRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1103,7 +1136,7 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.fadeIn helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call fadeInCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call fadeInCall(@javax.annotation.Nonnull ColorFadeInRequest colorFadeInRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1117,7 +1150,7 @@ public class ColorAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = colorRequest;
+        Object localVarPostBody = colorFadeInRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Color.fadeIn";
@@ -1149,21 +1182,21 @@ public class ColorAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call fadeInValidateBeforeCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'colorRequest' is set
-        if (colorRequest == null) {
-            throw new ApiException("Missing the required parameter 'colorRequest' when calling fadeIn(Async)");
+    private okhttp3.Call fadeInValidateBeforeCall(@javax.annotation.Nonnull ColorFadeInRequest colorFadeInRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'colorFadeInRequest' is set
+        if (colorFadeInRequest == null) {
+            throw new ApiException("Missing the required parameter 'colorFadeInRequest' when calling fadeIn(Async)");
         }
 
-        return fadeInCall(colorRequest, _callback);
+        return fadeInCall(colorFadeInRequest, _callback);
 
     }
 
     /**
      * Raise a color&#39;s alpha channel by the given amount.
      * Raise a color&#39;s alpha channel by the given amount.
-     * @param colorRequest  (required)
-     * @return HelperResult
+     * @param colorFadeInRequest  (required)
+     * @return ColorResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1172,16 +1205,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.fadeIn helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult fadeIn(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _fadeInWithHttpInfo(colorRequest);
+    public ColorResult fadeIn(@javax.annotation.Nonnull ColorFadeInRequest colorFadeInRequest) throws ApiException {
+        ApiResponse<ColorResult> localVarResp = _fadeInWithHttpInfo(colorFadeInRequest);
         return localVarResp.getData();
     }
 
     /**
      * Raise a color&#39;s alpha channel by the given amount.
      * Raise a color&#39;s alpha channel by the given amount.
-     * @param colorRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param colorFadeInRequest  (required)
+     * @return ApiResponse&lt;ColorResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1190,16 +1223,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.fadeIn helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _fadeInWithHttpInfo(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        okhttp3.Call localVarCall = fadeInValidateBeforeCall(colorRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<ColorResult> _fadeInWithHttpInfo(@javax.annotation.Nonnull ColorFadeInRequest colorFadeInRequest) throws ApiException {
+        okhttp3.Call localVarCall = fadeInValidateBeforeCall(colorFadeInRequest, null);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Raise a color&#39;s alpha channel by the given amount. (asynchronously)
      * Raise a color&#39;s alpha channel by the given amount.
-     * @param colorRequest  (required)
+     * @param colorFadeInRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1210,16 +1243,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.fadeIn helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call fadeInAsync(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call fadeInAsync(@javax.annotation.Nonnull ColorFadeInRequest colorFadeInRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = fadeInValidateBeforeCall(colorRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = fadeInValidateBeforeCall(colorFadeInRequest, _callback);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for fadeOut
-     * @param colorRequest  (required)
+     * @param colorFadeOutRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1230,7 +1263,7 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.fadeOut helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call fadeOutCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call fadeOutCall(@javax.annotation.Nonnull ColorFadeOutRequest colorFadeOutRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1244,7 +1277,7 @@ public class ColorAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = colorRequest;
+        Object localVarPostBody = colorFadeOutRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Color.fadeOut";
@@ -1276,21 +1309,21 @@ public class ColorAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call fadeOutValidateBeforeCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'colorRequest' is set
-        if (colorRequest == null) {
-            throw new ApiException("Missing the required parameter 'colorRequest' when calling fadeOut(Async)");
+    private okhttp3.Call fadeOutValidateBeforeCall(@javax.annotation.Nonnull ColorFadeOutRequest colorFadeOutRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'colorFadeOutRequest' is set
+        if (colorFadeOutRequest == null) {
+            throw new ApiException("Missing the required parameter 'colorFadeOutRequest' when calling fadeOut(Async)");
         }
 
-        return fadeOutCall(colorRequest, _callback);
+        return fadeOutCall(colorFadeOutRequest, _callback);
 
     }
 
     /**
      * Lower a color&#39;s alpha channel by the given amount.
      * Lower a color&#39;s alpha channel by the given amount.
-     * @param colorRequest  (required)
-     * @return HelperResult
+     * @param colorFadeOutRequest  (required)
+     * @return ColorResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1299,16 +1332,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.fadeOut helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult fadeOut(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _fadeOutWithHttpInfo(colorRequest);
+    public ColorResult fadeOut(@javax.annotation.Nonnull ColorFadeOutRequest colorFadeOutRequest) throws ApiException {
+        ApiResponse<ColorResult> localVarResp = _fadeOutWithHttpInfo(colorFadeOutRequest);
         return localVarResp.getData();
     }
 
     /**
      * Lower a color&#39;s alpha channel by the given amount.
      * Lower a color&#39;s alpha channel by the given amount.
-     * @param colorRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param colorFadeOutRequest  (required)
+     * @return ApiResponse&lt;ColorResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1317,16 +1350,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.fadeOut helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _fadeOutWithHttpInfo(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        okhttp3.Call localVarCall = fadeOutValidateBeforeCall(colorRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<ColorResult> _fadeOutWithHttpInfo(@javax.annotation.Nonnull ColorFadeOutRequest colorFadeOutRequest) throws ApiException {
+        okhttp3.Call localVarCall = fadeOutValidateBeforeCall(colorFadeOutRequest, null);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Lower a color&#39;s alpha channel by the given amount. (asynchronously)
      * Lower a color&#39;s alpha channel by the given amount.
-     * @param colorRequest  (required)
+     * @param colorFadeOutRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1337,16 +1370,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.fadeOut helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call fadeOutAsync(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call fadeOutAsync(@javax.annotation.Nonnull ColorFadeOutRequest colorFadeOutRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = fadeOutValidateBeforeCall(colorRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = fadeOutValidateBeforeCall(colorFadeOutRequest, _callback);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for fromSpace
-     * @param colorRequest  (required)
+     * @param colorFromSpaceRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1357,7 +1390,7 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.fromSpace helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call fromSpaceCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call fromSpaceCall(@javax.annotation.Nonnull ColorFromSpaceRequest colorFromSpaceRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1371,7 +1404,7 @@ public class ColorAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = colorRequest;
+        Object localVarPostBody = colorFromSpaceRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Color.fromSpace";
@@ -1403,21 +1436,21 @@ public class ColorAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call fromSpaceValidateBeforeCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'colorRequest' is set
-        if (colorRequest == null) {
-            throw new ApiException("Missing the required parameter 'colorRequest' when calling fromSpace(Async)");
+    private okhttp3.Call fromSpaceValidateBeforeCall(@javax.annotation.Nonnull ColorFromSpaceRequest colorFromSpaceRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'colorFromSpaceRequest' is set
+        if (colorFromSpaceRequest == null) {
+            throw new ApiException("Missing the required parameter 'colorFromSpaceRequest' when calling fromSpace(Async)");
         }
 
-        return fromSpaceCall(colorRequest, _callback);
+        return fromSpaceCall(colorFromSpaceRequest, _callback);
 
     }
 
     /**
      * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
-     * @param colorRequest  (required)
-     * @return HelperResult
+     * @param colorFromSpaceRequest  (required)
+     * @return ColorResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1426,16 +1459,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.fromSpace helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult fromSpace(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _fromSpaceWithHttpInfo(colorRequest);
+    public ColorResult fromSpace(@javax.annotation.Nonnull ColorFromSpaceRequest colorFromSpaceRequest) throws ApiException {
+        ApiResponse<ColorResult> localVarResp = _fromSpaceWithHttpInfo(colorFromSpaceRequest);
         return localVarResp.getData();
     }
 
     /**
      * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
-     * @param colorRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param colorFromSpaceRequest  (required)
+     * @return ApiResponse&lt;ColorResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1444,16 +1477,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.fromSpace helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _fromSpaceWithHttpInfo(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        okhttp3.Call localVarCall = fromSpaceValidateBeforeCall(colorRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<ColorResult> _fromSpaceWithHttpInfo(@javax.annotation.Nonnull ColorFromSpaceRequest colorFromSpaceRequest) throws ApiException {
+        okhttp3.Call localVarCall = fromSpaceValidateBeforeCall(colorFromSpaceRequest, null);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Convert an (x, y, z, w) tuple from the chosen color space back to a color. (asynchronously)
      * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
-     * @param colorRequest  (required)
+     * @param colorFromSpaceRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1464,16 +1497,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.fromSpace helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call fromSpaceAsync(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call fromSpaceAsync(@javax.annotation.Nonnull ColorFromSpaceRequest colorFromSpaceRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = fromSpaceValidateBeforeCall(colorRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = fromSpaceValidateBeforeCall(colorFromSpaceRequest, _callback);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for gradient
-     * @param colorRequest  (required)
+     * @param colorGradientRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1484,7 +1517,7 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.gradient helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call gradientCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call gradientCall(@javax.annotation.Nonnull ColorGradientRequest colorGradientRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1498,7 +1531,7 @@ public class ColorAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = colorRequest;
+        Object localVarPostBody = colorGradientRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Color.gradient";
@@ -1530,21 +1563,21 @@ public class ColorAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call gradientValidateBeforeCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'colorRequest' is set
-        if (colorRequest == null) {
-            throw new ApiException("Missing the required parameter 'colorRequest' when calling gradient(Async)");
+    private okhttp3.Call gradientValidateBeforeCall(@javax.annotation.Nonnull ColorGradientRequest colorGradientRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'colorGradientRequest' is set
+        if (colorGradientRequest == null) {
+            throw new ApiException("Missing the required parameter 'colorGradientRequest' when calling gradient(Async)");
         }
 
-        return gradientCall(colorRequest, _callback);
+        return gradientCall(colorGradientRequest, _callback);
 
     }
 
     /**
      * Sample a multi-stop gradient at a normalized time in the chosen color space.
      * Sample a multi-stop gradient at a normalized time in the chosen color space.
-     * @param colorRequest  (required)
-     * @return HelperResult
+     * @param colorGradientRequest  (required)
+     * @return ColorResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1553,16 +1586,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.gradient helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult gradient(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _gradientWithHttpInfo(colorRequest);
+    public ColorResult gradient(@javax.annotation.Nonnull ColorGradientRequest colorGradientRequest) throws ApiException {
+        ApiResponse<ColorResult> localVarResp = _gradientWithHttpInfo(colorGradientRequest);
         return localVarResp.getData();
     }
 
     /**
      * Sample a multi-stop gradient at a normalized time in the chosen color space.
      * Sample a multi-stop gradient at a normalized time in the chosen color space.
-     * @param colorRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param colorGradientRequest  (required)
+     * @return ApiResponse&lt;ColorResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1571,16 +1604,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.gradient helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _gradientWithHttpInfo(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        okhttp3.Call localVarCall = gradientValidateBeforeCall(colorRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<ColorResult> _gradientWithHttpInfo(@javax.annotation.Nonnull ColorGradientRequest colorGradientRequest) throws ApiException {
+        okhttp3.Call localVarCall = gradientValidateBeforeCall(colorGradientRequest, null);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Sample a multi-stop gradient at a normalized time in the chosen color space. (asynchronously)
      * Sample a multi-stop gradient at a normalized time in the chosen color space.
-     * @param colorRequest  (required)
+     * @param colorGradientRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1591,16 +1624,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.gradient helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call gradientAsync(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call gradientAsync(@javax.annotation.Nonnull ColorGradientRequest colorGradientRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = gradientValidateBeforeCall(colorRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = gradientValidateBeforeCall(colorGradientRequest, _callback);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for gradientChannel
-     * @param colorRequest  (required)
+     * @param colorGradientChannelRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1611,7 +1644,7 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.gradientChannel helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call gradientChannelCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call gradientChannelCall(@javax.annotation.Nonnull ColorGradientChannelRequest colorGradientChannelRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1625,7 +1658,7 @@ public class ColorAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = colorRequest;
+        Object localVarPostBody = colorGradientChannelRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Color.gradientChannel";
@@ -1657,21 +1690,21 @@ public class ColorAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call gradientChannelValidateBeforeCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'colorRequest' is set
-        if (colorRequest == null) {
-            throw new ApiException("Missing the required parameter 'colorRequest' when calling gradientChannel(Async)");
+    private okhttp3.Call gradientChannelValidateBeforeCall(@javax.annotation.Nonnull ColorGradientChannelRequest colorGradientChannelRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'colorGradientChannelRequest' is set
+        if (colorGradientChannelRequest == null) {
+            throw new ApiException("Missing the required parameter 'colorGradientChannelRequest' when calling gradientChannel(Async)");
         }
 
-        return gradientChannelCall(colorRequest, _callback);
+        return gradientChannelCall(colorGradientChannelRequest, _callback);
 
     }
 
     /**
      * Build a color keyframe channel by sampling a gradient across a time range.
      * Build a color keyframe channel by sampling a gradient across a time range.
-     * @param colorRequest  (required)
-     * @return HelperResult
+     * @param colorGradientChannelRequest  (required)
+     * @return ChannelResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1680,16 +1713,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.gradientChannel helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult gradientChannel(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _gradientChannelWithHttpInfo(colorRequest);
+    public ChannelResult gradientChannel(@javax.annotation.Nonnull ColorGradientChannelRequest colorGradientChannelRequest) throws ApiException {
+        ApiResponse<ChannelResult> localVarResp = _gradientChannelWithHttpInfo(colorGradientChannelRequest);
         return localVarResp.getData();
     }
 
     /**
      * Build a color keyframe channel by sampling a gradient across a time range.
      * Build a color keyframe channel by sampling a gradient across a time range.
-     * @param colorRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param colorGradientChannelRequest  (required)
+     * @return ApiResponse&lt;ChannelResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1698,16 +1731,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.gradientChannel helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _gradientChannelWithHttpInfo(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        okhttp3.Call localVarCall = gradientChannelValidateBeforeCall(colorRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<ChannelResult> _gradientChannelWithHttpInfo(@javax.annotation.Nonnull ColorGradientChannelRequest colorGradientChannelRequest) throws ApiException {
+        okhttp3.Call localVarCall = gradientChannelValidateBeforeCall(colorGradientChannelRequest, null);
+        Type localVarReturnType = new TypeToken<ChannelResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Build a color keyframe channel by sampling a gradient across a time range. (asynchronously)
      * Build a color keyframe channel by sampling a gradient across a time range.
-     * @param colorRequest  (required)
+     * @param colorGradientChannelRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1718,16 +1751,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.gradientChannel helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call gradientChannelAsync(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call gradientChannelAsync(@javax.annotation.Nonnull ColorGradientChannelRequest colorGradientChannelRequest, final ApiCallback<ChannelResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = gradientChannelValidateBeforeCall(colorRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = gradientChannelValidateBeforeCall(colorGradientChannelRequest, _callback);
+        Type localVarReturnType = new TypeToken<ChannelResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for grayscale
-     * @param colorRequest  (required)
+     * @param colorGrayscaleRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1738,7 +1771,7 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.grayscale helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call grayscaleCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call grayscaleCall(@javax.annotation.Nonnull ColorGrayscaleRequest colorGrayscaleRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1752,7 +1785,7 @@ public class ColorAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = colorRequest;
+        Object localVarPostBody = colorGrayscaleRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Color.grayscale";
@@ -1784,21 +1817,21 @@ public class ColorAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call grayscaleValidateBeforeCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'colorRequest' is set
-        if (colorRequest == null) {
-            throw new ApiException("Missing the required parameter 'colorRequest' when calling grayscale(Async)");
+    private okhttp3.Call grayscaleValidateBeforeCall(@javax.annotation.Nonnull ColorGrayscaleRequest colorGrayscaleRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'colorGrayscaleRequest' is set
+        if (colorGrayscaleRequest == null) {
+            throw new ApiException("Missing the required parameter 'colorGrayscaleRequest' when calling grayscale(Async)");
         }
 
-        return grayscaleCall(colorRequest, _callback);
+        return grayscaleCall(colorGrayscaleRequest, _callback);
 
     }
 
     /**
      * Drop HSL saturation to zero while preserving lightness and alpha.
      * Drop HSL saturation to zero while preserving lightness and alpha.
-     * @param colorRequest  (required)
-     * @return HelperResult
+     * @param colorGrayscaleRequest  (required)
+     * @return ColorResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1807,16 +1840,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.grayscale helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult grayscale(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _grayscaleWithHttpInfo(colorRequest);
+    public ColorResult grayscale(@javax.annotation.Nonnull ColorGrayscaleRequest colorGrayscaleRequest) throws ApiException {
+        ApiResponse<ColorResult> localVarResp = _grayscaleWithHttpInfo(colorGrayscaleRequest);
         return localVarResp.getData();
     }
 
     /**
      * Drop HSL saturation to zero while preserving lightness and alpha.
      * Drop HSL saturation to zero while preserving lightness and alpha.
-     * @param colorRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param colorGrayscaleRequest  (required)
+     * @return ApiResponse&lt;ColorResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1825,16 +1858,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.grayscale helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _grayscaleWithHttpInfo(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        okhttp3.Call localVarCall = grayscaleValidateBeforeCall(colorRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<ColorResult> _grayscaleWithHttpInfo(@javax.annotation.Nonnull ColorGrayscaleRequest colorGrayscaleRequest) throws ApiException {
+        okhttp3.Call localVarCall = grayscaleValidateBeforeCall(colorGrayscaleRequest, null);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Drop HSL saturation to zero while preserving lightness and alpha. (asynchronously)
      * Drop HSL saturation to zero while preserving lightness and alpha.
-     * @param colorRequest  (required)
+     * @param colorGrayscaleRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1845,16 +1878,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.grayscale helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call grayscaleAsync(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call grayscaleAsync(@javax.annotation.Nonnull ColorGrayscaleRequest colorGrayscaleRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = grayscaleValidateBeforeCall(colorRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = grayscaleValidateBeforeCall(colorGrayscaleRequest, _callback);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for invert
-     * @param colorRequest  (required)
+     * @param colorInvertRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1865,7 +1898,7 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.invert helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call invertCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call invertCall(@javax.annotation.Nonnull ColorInvertRequest colorInvertRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1879,7 +1912,7 @@ public class ColorAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = colorRequest;
+        Object localVarPostBody = colorInvertRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Color.invert";
@@ -1911,21 +1944,21 @@ public class ColorAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call invertValidateBeforeCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'colorRequest' is set
-        if (colorRequest == null) {
-            throw new ApiException("Missing the required parameter 'colorRequest' when calling invert(Async)");
+    private okhttp3.Call invertValidateBeforeCall(@javax.annotation.Nonnull ColorInvertRequest colorInvertRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'colorInvertRequest' is set
+        if (colorInvertRequest == null) {
+            throw new ApiException("Missing the required parameter 'colorInvertRequest' when calling invert(Async)");
         }
 
-        return invertCall(colorRequest, _callback);
+        return invertCall(colorInvertRequest, _callback);
 
     }
 
     /**
      * Invert RGB channels while keeping alpha unchanged.
      * Invert RGB channels while keeping alpha unchanged.
-     * @param colorRequest  (required)
-     * @return HelperResult
+     * @param colorInvertRequest  (required)
+     * @return ColorResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1934,16 +1967,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.invert helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult invert(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _invertWithHttpInfo(colorRequest);
+    public ColorResult invert(@javax.annotation.Nonnull ColorInvertRequest colorInvertRequest) throws ApiException {
+        ApiResponse<ColorResult> localVarResp = _invertWithHttpInfo(colorInvertRequest);
         return localVarResp.getData();
     }
 
     /**
      * Invert RGB channels while keeping alpha unchanged.
      * Invert RGB channels while keeping alpha unchanged.
-     * @param colorRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param colorInvertRequest  (required)
+     * @return ApiResponse&lt;ColorResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1952,16 +1985,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.invert helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _invertWithHttpInfo(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        okhttp3.Call localVarCall = invertValidateBeforeCall(colorRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<ColorResult> _invertWithHttpInfo(@javax.annotation.Nonnull ColorInvertRequest colorInvertRequest) throws ApiException {
+        okhttp3.Call localVarCall = invertValidateBeforeCall(colorInvertRequest, null);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Invert RGB channels while keeping alpha unchanged. (asynchronously)
      * Invert RGB channels while keeping alpha unchanged.
-     * @param colorRequest  (required)
+     * @param colorInvertRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1972,16 +2005,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.invert helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call invertAsync(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call invertAsync(@javax.annotation.Nonnull ColorInvertRequest colorInvertRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = invertValidateBeforeCall(colorRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = invertValidateBeforeCall(colorInvertRequest, _callback);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for lighten
-     * @param colorRequest  (required)
+     * @param colorLightenRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1992,7 +2025,7 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.lighten helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call lightenCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call lightenCall(@javax.annotation.Nonnull ColorLightenRequest colorLightenRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -2006,7 +2039,7 @@ public class ColorAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = colorRequest;
+        Object localVarPostBody = colorLightenRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Color.lighten";
@@ -2038,21 +2071,21 @@ public class ColorAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call lightenValidateBeforeCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'colorRequest' is set
-        if (colorRequest == null) {
-            throw new ApiException("Missing the required parameter 'colorRequest' when calling lighten(Async)");
+    private okhttp3.Call lightenValidateBeforeCall(@javax.annotation.Nonnull ColorLightenRequest colorLightenRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'colorLightenRequest' is set
+        if (colorLightenRequest == null) {
+            throw new ApiException("Missing the required parameter 'colorLightenRequest' when calling lighten(Async)");
         }
 
-        return lightenCall(colorRequest, _callback);
+        return lightenCall(colorLightenRequest, _callback);
 
     }
 
     /**
      * Raise a color&#39;s HSL lightness by the given amount.
      * Raise a color&#39;s HSL lightness by the given amount.
-     * @param colorRequest  (required)
-     * @return HelperResult
+     * @param colorLightenRequest  (required)
+     * @return ColorResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2061,16 +2094,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.lighten helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult lighten(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _lightenWithHttpInfo(colorRequest);
+    public ColorResult lighten(@javax.annotation.Nonnull ColorLightenRequest colorLightenRequest) throws ApiException {
+        ApiResponse<ColorResult> localVarResp = _lightenWithHttpInfo(colorLightenRequest);
         return localVarResp.getData();
     }
 
     /**
      * Raise a color&#39;s HSL lightness by the given amount.
      * Raise a color&#39;s HSL lightness by the given amount.
-     * @param colorRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param colorLightenRequest  (required)
+     * @return ApiResponse&lt;ColorResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2079,16 +2112,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.lighten helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _lightenWithHttpInfo(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        okhttp3.Call localVarCall = lightenValidateBeforeCall(colorRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<ColorResult> _lightenWithHttpInfo(@javax.annotation.Nonnull ColorLightenRequest colorLightenRequest) throws ApiException {
+        okhttp3.Call localVarCall = lightenValidateBeforeCall(colorLightenRequest, null);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Raise a color&#39;s HSL lightness by the given amount. (asynchronously)
      * Raise a color&#39;s HSL lightness by the given amount.
-     * @param colorRequest  (required)
+     * @param colorLightenRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -2099,16 +2132,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.lighten helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call lightenAsync(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call lightenAsync(@javax.annotation.Nonnull ColorLightenRequest colorLightenRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = lightenValidateBeforeCall(colorRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = lightenValidateBeforeCall(colorLightenRequest, _callback);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for mix
-     * @param colorRequest  (required)
+     * @param colorMixRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -2119,7 +2152,7 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.mix helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call mixCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call mixCall(@javax.annotation.Nonnull ColorMixRequest colorMixRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -2133,7 +2166,7 @@ public class ColorAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = colorRequest;
+        Object localVarPostBody = colorMixRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Color.mix";
@@ -2165,21 +2198,21 @@ public class ColorAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call mixValidateBeforeCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'colorRequest' is set
-        if (colorRequest == null) {
-            throw new ApiException("Missing the required parameter 'colorRequest' when calling mix(Async)");
+    private okhttp3.Call mixValidateBeforeCall(@javax.annotation.Nonnull ColorMixRequest colorMixRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'colorMixRequest' is set
+        if (colorMixRequest == null) {
+            throw new ApiException("Missing the required parameter 'colorMixRequest' when calling mix(Async)");
         }
 
-        return mixCall(colorRequest, _callback);
+        return mixCall(colorMixRequest, _callback);
 
     }
 
     /**
      * Blend two colors using a weighted mix that accounts for alpha.
      * Blend two colors using a weighted mix that accounts for alpha.
-     * @param colorRequest  (required)
-     * @return HelperResult
+     * @param colorMixRequest  (required)
+     * @return ColorResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2188,16 +2221,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.mix helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult mix(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _mixWithHttpInfo(colorRequest);
+    public ColorResult mix(@javax.annotation.Nonnull ColorMixRequest colorMixRequest) throws ApiException {
+        ApiResponse<ColorResult> localVarResp = _mixWithHttpInfo(colorMixRequest);
         return localVarResp.getData();
     }
 
     /**
      * Blend two colors using a weighted mix that accounts for alpha.
      * Blend two colors using a weighted mix that accounts for alpha.
-     * @param colorRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param colorMixRequest  (required)
+     * @return ApiResponse&lt;ColorResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2206,16 +2239,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.mix helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _mixWithHttpInfo(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        okhttp3.Call localVarCall = mixValidateBeforeCall(colorRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<ColorResult> _mixWithHttpInfo(@javax.annotation.Nonnull ColorMixRequest colorMixRequest) throws ApiException {
+        okhttp3.Call localVarCall = mixValidateBeforeCall(colorMixRequest, null);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Blend two colors using a weighted mix that accounts for alpha. (asynchronously)
      * Blend two colors using a weighted mix that accounts for alpha.
-     * @param colorRequest  (required)
+     * @param colorMixRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -2226,16 +2259,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.mix helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call mixAsync(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call mixAsync(@javax.annotation.Nonnull ColorMixRequest colorMixRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = mixValidateBeforeCall(colorRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = mixValidateBeforeCall(colorMixRequest, _callback);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for offset
-     * @param colorRequest  (required)
+     * @param colorOffsetRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -2246,7 +2279,7 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.offset helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call offsetCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call offsetCall(@javax.annotation.Nonnull ColorOffsetRequest colorOffsetRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -2260,7 +2293,7 @@ public class ColorAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = colorRequest;
+        Object localVarPostBody = colorOffsetRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Color.offset";
@@ -2292,21 +2325,21 @@ public class ColorAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call offsetValidateBeforeCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'colorRequest' is set
-        if (colorRequest == null) {
-            throw new ApiException("Missing the required parameter 'colorRequest' when calling offset(Async)");
+    private okhttp3.Call offsetValidateBeforeCall(@javax.annotation.Nonnull ColorOffsetRequest colorOffsetRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'colorOffsetRequest' is set
+        if (colorOffsetRequest == null) {
+            throw new ApiException("Missing the required parameter 'colorOffsetRequest' when calling offset(Async)");
         }
 
-        return offsetCall(colorRequest, _callback);
+        return offsetCall(colorOffsetRequest, _callback);
 
     }
 
     /**
      * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
-     * @param colorRequest  (required)
-     * @return HelperResult
+     * @param colorOffsetRequest  (required)
+     * @return ColorResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2315,16 +2348,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.offset helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult offset(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _offsetWithHttpInfo(colorRequest);
+    public ColorResult offset(@javax.annotation.Nonnull ColorOffsetRequest colorOffsetRequest) throws ApiException {
+        ApiResponse<ColorResult> localVarResp = _offsetWithHttpInfo(colorOffsetRequest);
         return localVarResp.getData();
     }
 
     /**
      * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
-     * @param colorRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param colorOffsetRequest  (required)
+     * @return ApiResponse&lt;ColorResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2333,16 +2366,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.offset helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _offsetWithHttpInfo(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        okhttp3.Call localVarCall = offsetValidateBeforeCall(colorRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<ColorResult> _offsetWithHttpInfo(@javax.annotation.Nonnull ColorOffsetRequest colorOffsetRequest) throws ApiException {
+        okhttp3.Call localVarCall = offsetValidateBeforeCall(colorOffsetRequest, null);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Add a per-component (x, y, z, w) delta to a color in the chosen color space. (asynchronously)
      * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
-     * @param colorRequest  (required)
+     * @param colorOffsetRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -2353,16 +2386,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.offset helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call offsetAsync(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call offsetAsync(@javax.annotation.Nonnull ColorOffsetRequest colorOffsetRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = offsetValidateBeforeCall(colorRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = offsetValidateBeforeCall(colorOffsetRequest, _callback);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for offsetChannel
-     * @param colorRequest  (required)
+     * @param colorOffsetChannelRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -2373,7 +2406,7 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.offsetChannel helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call offsetChannelCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call offsetChannelCall(@javax.annotation.Nonnull ColorOffsetChannelRequest colorOffsetChannelRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -2387,7 +2420,7 @@ public class ColorAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = colorRequest;
+        Object localVarPostBody = colorOffsetChannelRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Color.offsetChannel";
@@ -2419,21 +2452,21 @@ public class ColorAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call offsetChannelValidateBeforeCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'colorRequest' is set
-        if (colorRequest == null) {
-            throw new ApiException("Missing the required parameter 'colorRequest' when calling offsetChannel(Async)");
+    private okhttp3.Call offsetChannelValidateBeforeCall(@javax.annotation.Nonnull ColorOffsetChannelRequest colorOffsetChannelRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'colorOffsetChannelRequest' is set
+        if (colorOffsetChannelRequest == null) {
+            throw new ApiException("Missing the required parameter 'colorOffsetChannelRequest' when calling offsetChannel(Async)");
         }
 
-        return offsetChannelCall(colorRequest, _callback);
+        return offsetChannelCall(colorOffsetChannelRequest, _callback);
 
     }
 
     /**
      * Offset every keyframe in a color channel by a per-component delta.
      * Offset every keyframe in a color channel by a per-component delta.
-     * @param colorRequest  (required)
-     * @return HelperResult
+     * @param colorOffsetChannelRequest  (required)
+     * @return ChannelResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2442,16 +2475,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.offsetChannel helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult offsetChannel(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _offsetChannelWithHttpInfo(colorRequest);
+    public ChannelResult offsetChannel(@javax.annotation.Nonnull ColorOffsetChannelRequest colorOffsetChannelRequest) throws ApiException {
+        ApiResponse<ChannelResult> localVarResp = _offsetChannelWithHttpInfo(colorOffsetChannelRequest);
         return localVarResp.getData();
     }
 
     /**
      * Offset every keyframe in a color channel by a per-component delta.
      * Offset every keyframe in a color channel by a per-component delta.
-     * @param colorRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param colorOffsetChannelRequest  (required)
+     * @return ApiResponse&lt;ChannelResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2460,16 +2493,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.offsetChannel helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _offsetChannelWithHttpInfo(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        okhttp3.Call localVarCall = offsetChannelValidateBeforeCall(colorRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<ChannelResult> _offsetChannelWithHttpInfo(@javax.annotation.Nonnull ColorOffsetChannelRequest colorOffsetChannelRequest) throws ApiException {
+        okhttp3.Call localVarCall = offsetChannelValidateBeforeCall(colorOffsetChannelRequest, null);
+        Type localVarReturnType = new TypeToken<ChannelResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Offset every keyframe in a color channel by a per-component delta. (asynchronously)
      * Offset every keyframe in a color channel by a per-component delta.
-     * @param colorRequest  (required)
+     * @param colorOffsetChannelRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -2480,16 +2513,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.offsetChannel helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call offsetChannelAsync(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call offsetChannelAsync(@javax.annotation.Nonnull ColorOffsetChannelRequest colorOffsetChannelRequest, final ApiCallback<ChannelResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = offsetChannelValidateBeforeCall(colorRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = offsetChannelValidateBeforeCall(colorOffsetChannelRequest, _callback);
+        Type localVarReturnType = new TypeToken<ChannelResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for opacify
-     * @param colorRequest  (required)
+     * @param colorOpacifyRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -2500,7 +2533,7 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.opacify helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call opacifyCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call opacifyCall(@javax.annotation.Nonnull ColorOpacifyRequest colorOpacifyRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -2514,7 +2547,7 @@ public class ColorAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = colorRequest;
+        Object localVarPostBody = colorOpacifyRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Color.opacify";
@@ -2546,21 +2579,21 @@ public class ColorAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call opacifyValidateBeforeCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'colorRequest' is set
-        if (colorRequest == null) {
-            throw new ApiException("Missing the required parameter 'colorRequest' when calling opacify(Async)");
+    private okhttp3.Call opacifyValidateBeforeCall(@javax.annotation.Nonnull ColorOpacifyRequest colorOpacifyRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'colorOpacifyRequest' is set
+        if (colorOpacifyRequest == null) {
+            throw new ApiException("Missing the required parameter 'colorOpacifyRequest' when calling opacify(Async)");
         }
 
-        return opacifyCall(colorRequest, _callback);
+        return opacifyCall(colorOpacifyRequest, _callback);
 
     }
 
     /**
      * Increase a color&#39;s alpha channel by the given amount.
      * Increase a color&#39;s alpha channel by the given amount.
-     * @param colorRequest  (required)
-     * @return HelperResult
+     * @param colorOpacifyRequest  (required)
+     * @return ColorResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2569,16 +2602,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.opacify helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult opacify(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _opacifyWithHttpInfo(colorRequest);
+    public ColorResult opacify(@javax.annotation.Nonnull ColorOpacifyRequest colorOpacifyRequest) throws ApiException {
+        ApiResponse<ColorResult> localVarResp = _opacifyWithHttpInfo(colorOpacifyRequest);
         return localVarResp.getData();
     }
 
     /**
      * Increase a color&#39;s alpha channel by the given amount.
      * Increase a color&#39;s alpha channel by the given amount.
-     * @param colorRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param colorOpacifyRequest  (required)
+     * @return ApiResponse&lt;ColorResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2587,16 +2620,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.opacify helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _opacifyWithHttpInfo(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        okhttp3.Call localVarCall = opacifyValidateBeforeCall(colorRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<ColorResult> _opacifyWithHttpInfo(@javax.annotation.Nonnull ColorOpacifyRequest colorOpacifyRequest) throws ApiException {
+        okhttp3.Call localVarCall = opacifyValidateBeforeCall(colorOpacifyRequest, null);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Increase a color&#39;s alpha channel by the given amount. (asynchronously)
      * Increase a color&#39;s alpha channel by the given amount.
-     * @param colorRequest  (required)
+     * @param colorOpacifyRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -2607,16 +2640,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.opacify helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call opacifyAsync(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call opacifyAsync(@javax.annotation.Nonnull ColorOpacifyRequest colorOpacifyRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = opacifyValidateBeforeCall(colorRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = opacifyValidateBeforeCall(colorOpacifyRequest, _callback);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for randomize
-     * @param colorRequest  (required)
+     * @param colorRandomizeRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -2627,7 +2660,7 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.randomize helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call randomizeCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call randomizeCall(@javax.annotation.Nonnull ColorRandomizeRequest colorRandomizeRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -2641,7 +2674,7 @@ public class ColorAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = colorRequest;
+        Object localVarPostBody = colorRandomizeRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Color.randomize";
@@ -2673,21 +2706,21 @@ public class ColorAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call randomizeValidateBeforeCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'colorRequest' is set
-        if (colorRequest == null) {
-            throw new ApiException("Missing the required parameter 'colorRequest' when calling randomize(Async)");
+    private okhttp3.Call randomizeValidateBeforeCall(@javax.annotation.Nonnull ColorRandomizeRequest colorRandomizeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'colorRandomizeRequest' is set
+        if (colorRandomizeRequest == null) {
+            throw new ApiException("Missing the required parameter 'colorRandomizeRequest' when calling randomize(Async)");
         }
 
-        return randomizeCall(colorRequest, _callback);
+        return randomizeCall(colorRandomizeRequest, _callback);
 
     }
 
     /**
      * Jitter a color&#39;s components within seeded per-component ranges in the chosen space.
      * Jitter a color&#39;s components within seeded per-component ranges in the chosen space.
-     * @param colorRequest  (required)
-     * @return HelperResult
+     * @param colorRandomizeRequest  (required)
+     * @return ColorResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2696,16 +2729,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.randomize helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult randomize(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _randomizeWithHttpInfo(colorRequest);
+    public ColorResult randomize(@javax.annotation.Nonnull ColorRandomizeRequest colorRandomizeRequest) throws ApiException {
+        ApiResponse<ColorResult> localVarResp = _randomizeWithHttpInfo(colorRandomizeRequest);
         return localVarResp.getData();
     }
 
     /**
      * Jitter a color&#39;s components within seeded per-component ranges in the chosen space.
      * Jitter a color&#39;s components within seeded per-component ranges in the chosen space.
-     * @param colorRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param colorRandomizeRequest  (required)
+     * @return ApiResponse&lt;ColorResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2714,16 +2747,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.randomize helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _randomizeWithHttpInfo(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        okhttp3.Call localVarCall = randomizeValidateBeforeCall(colorRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<ColorResult> _randomizeWithHttpInfo(@javax.annotation.Nonnull ColorRandomizeRequest colorRandomizeRequest) throws ApiException {
+        okhttp3.Call localVarCall = randomizeValidateBeforeCall(colorRandomizeRequest, null);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Jitter a color&#39;s components within seeded per-component ranges in the chosen space. (asynchronously)
      * Jitter a color&#39;s components within seeded per-component ranges in the chosen space.
-     * @param colorRequest  (required)
+     * @param colorRandomizeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -2734,16 +2767,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.randomize helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call randomizeAsync(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call randomizeAsync(@javax.annotation.Nonnull ColorRandomizeRequest colorRandomizeRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = randomizeValidateBeforeCall(colorRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = randomizeValidateBeforeCall(colorRandomizeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for randomizeChannel
-     * @param colorRequest  (required)
+     * @param colorRandomizeChannelRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -2754,7 +2787,7 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.randomizeChannel helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call randomizeChannelCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call randomizeChannelCall(@javax.annotation.Nonnull ColorRandomizeChannelRequest colorRandomizeChannelRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -2768,7 +2801,7 @@ public class ColorAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = colorRequest;
+        Object localVarPostBody = colorRandomizeChannelRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Color.randomizeChannel";
@@ -2800,21 +2833,21 @@ public class ColorAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call randomizeChannelValidateBeforeCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'colorRequest' is set
-        if (colorRequest == null) {
-            throw new ApiException("Missing the required parameter 'colorRequest' when calling randomizeChannel(Async)");
+    private okhttp3.Call randomizeChannelValidateBeforeCall(@javax.annotation.Nonnull ColorRandomizeChannelRequest colorRandomizeChannelRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'colorRandomizeChannelRequest' is set
+        if (colorRandomizeChannelRequest == null) {
+            throw new ApiException("Missing the required parameter 'colorRandomizeChannelRequest' when calling randomizeChannel(Async)");
         }
 
-        return randomizeChannelCall(colorRequest, _callback);
+        return randomizeChannelCall(colorRandomizeChannelRequest, _callback);
 
     }
 
     /**
      * Jitter every keyframe of a color channel within seeded per-component ranges.
      * Jitter every keyframe of a color channel within seeded per-component ranges.
-     * @param colorRequest  (required)
-     * @return HelperResult
+     * @param colorRandomizeChannelRequest  (required)
+     * @return ChannelResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2823,16 +2856,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.randomizeChannel helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult randomizeChannel(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _randomizeChannelWithHttpInfo(colorRequest);
+    public ChannelResult randomizeChannel(@javax.annotation.Nonnull ColorRandomizeChannelRequest colorRandomizeChannelRequest) throws ApiException {
+        ApiResponse<ChannelResult> localVarResp = _randomizeChannelWithHttpInfo(colorRandomizeChannelRequest);
         return localVarResp.getData();
     }
 
     /**
      * Jitter every keyframe of a color channel within seeded per-component ranges.
      * Jitter every keyframe of a color channel within seeded per-component ranges.
-     * @param colorRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param colorRandomizeChannelRequest  (required)
+     * @return ApiResponse&lt;ChannelResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2841,16 +2874,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.randomizeChannel helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _randomizeChannelWithHttpInfo(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        okhttp3.Call localVarCall = randomizeChannelValidateBeforeCall(colorRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<ChannelResult> _randomizeChannelWithHttpInfo(@javax.annotation.Nonnull ColorRandomizeChannelRequest colorRandomizeChannelRequest) throws ApiException {
+        okhttp3.Call localVarCall = randomizeChannelValidateBeforeCall(colorRandomizeChannelRequest, null);
+        Type localVarReturnType = new TypeToken<ChannelResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Jitter every keyframe of a color channel within seeded per-component ranges. (asynchronously)
      * Jitter every keyframe of a color channel within seeded per-component ranges.
-     * @param colorRequest  (required)
+     * @param colorRandomizeChannelRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -2861,16 +2894,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.randomizeChannel helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call randomizeChannelAsync(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call randomizeChannelAsync(@javax.annotation.Nonnull ColorRandomizeChannelRequest colorRandomizeChannelRequest, final ApiCallback<ChannelResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = randomizeChannelValidateBeforeCall(colorRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = randomizeChannelValidateBeforeCall(colorRandomizeChannelRequest, _callback);
+        Type localVarReturnType = new TypeToken<ChannelResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for rotateHue
-     * @param colorRequest  (required)
+     * @param colorRotateHueRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -2881,7 +2914,7 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.rotateHue helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call rotateHueCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call rotateHueCall(@javax.annotation.Nonnull ColorRotateHueRequest colorRotateHueRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -2895,7 +2928,7 @@ public class ColorAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = colorRequest;
+        Object localVarPostBody = colorRotateHueRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Color.rotateHue";
@@ -2927,21 +2960,21 @@ public class ColorAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call rotateHueValidateBeforeCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'colorRequest' is set
-        if (colorRequest == null) {
-            throw new ApiException("Missing the required parameter 'colorRequest' when calling rotateHue(Async)");
+    private okhttp3.Call rotateHueValidateBeforeCall(@javax.annotation.Nonnull ColorRotateHueRequest colorRotateHueRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'colorRotateHueRequest' is set
+        if (colorRotateHueRequest == null) {
+            throw new ApiException("Missing the required parameter 'colorRotateHueRequest' when calling rotateHue(Async)");
         }
 
-        return rotateHueCall(colorRequest, _callback);
+        return rotateHueCall(colorRotateHueRequest, _callback);
 
     }
 
     /**
      * Rotate a color&#39;s HSL hue by the given angle in degrees.
      * Rotate a color&#39;s HSL hue by the given angle in degrees.
-     * @param colorRequest  (required)
-     * @return HelperResult
+     * @param colorRotateHueRequest  (required)
+     * @return ColorResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2950,16 +2983,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.rotateHue helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult rotateHue(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _rotateHueWithHttpInfo(colorRequest);
+    public ColorResult rotateHue(@javax.annotation.Nonnull ColorRotateHueRequest colorRotateHueRequest) throws ApiException {
+        ApiResponse<ColorResult> localVarResp = _rotateHueWithHttpInfo(colorRotateHueRequest);
         return localVarResp.getData();
     }
 
     /**
      * Rotate a color&#39;s HSL hue by the given angle in degrees.
      * Rotate a color&#39;s HSL hue by the given angle in degrees.
-     * @param colorRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param colorRotateHueRequest  (required)
+     * @return ApiResponse&lt;ColorResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2968,16 +3001,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.rotateHue helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _rotateHueWithHttpInfo(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        okhttp3.Call localVarCall = rotateHueValidateBeforeCall(colorRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<ColorResult> _rotateHueWithHttpInfo(@javax.annotation.Nonnull ColorRotateHueRequest colorRotateHueRequest) throws ApiException {
+        okhttp3.Call localVarCall = rotateHueValidateBeforeCall(colorRotateHueRequest, null);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Rotate a color&#39;s HSL hue by the given angle in degrees. (asynchronously)
      * Rotate a color&#39;s HSL hue by the given angle in degrees.
-     * @param colorRequest  (required)
+     * @param colorRotateHueRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -2988,16 +3021,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.rotateHue helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call rotateHueAsync(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call rotateHueAsync(@javax.annotation.Nonnull ColorRotateHueRequest colorRotateHueRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = rotateHueValidateBeforeCall(colorRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = rotateHueValidateBeforeCall(colorRotateHueRequest, _callback);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for saturate
-     * @param colorRequest  (required)
+     * @param colorSaturateRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -3008,7 +3041,7 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.saturate helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call saturateCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call saturateCall(@javax.annotation.Nonnull ColorSaturateRequest colorSaturateRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -3022,7 +3055,7 @@ public class ColorAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = colorRequest;
+        Object localVarPostBody = colorSaturateRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Color.saturate";
@@ -3054,21 +3087,21 @@ public class ColorAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call saturateValidateBeforeCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'colorRequest' is set
-        if (colorRequest == null) {
-            throw new ApiException("Missing the required parameter 'colorRequest' when calling saturate(Async)");
+    private okhttp3.Call saturateValidateBeforeCall(@javax.annotation.Nonnull ColorSaturateRequest colorSaturateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'colorSaturateRequest' is set
+        if (colorSaturateRequest == null) {
+            throw new ApiException("Missing the required parameter 'colorSaturateRequest' when calling saturate(Async)");
         }
 
-        return saturateCall(colorRequest, _callback);
+        return saturateCall(colorSaturateRequest, _callback);
 
     }
 
     /**
      * Raise a color&#39;s HSL saturation by the given amount.
      * Raise a color&#39;s HSL saturation by the given amount.
-     * @param colorRequest  (required)
-     * @return HelperResult
+     * @param colorSaturateRequest  (required)
+     * @return ColorResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -3077,16 +3110,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.saturate helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult saturate(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _saturateWithHttpInfo(colorRequest);
+    public ColorResult saturate(@javax.annotation.Nonnull ColorSaturateRequest colorSaturateRequest) throws ApiException {
+        ApiResponse<ColorResult> localVarResp = _saturateWithHttpInfo(colorSaturateRequest);
         return localVarResp.getData();
     }
 
     /**
      * Raise a color&#39;s HSL saturation by the given amount.
      * Raise a color&#39;s HSL saturation by the given amount.
-     * @param colorRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param colorSaturateRequest  (required)
+     * @return ApiResponse&lt;ColorResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -3095,16 +3128,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.saturate helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _saturateWithHttpInfo(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        okhttp3.Call localVarCall = saturateValidateBeforeCall(colorRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<ColorResult> _saturateWithHttpInfo(@javax.annotation.Nonnull ColorSaturateRequest colorSaturateRequest) throws ApiException {
+        okhttp3.Call localVarCall = saturateValidateBeforeCall(colorSaturateRequest, null);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Raise a color&#39;s HSL saturation by the given amount. (asynchronously)
      * Raise a color&#39;s HSL saturation by the given amount.
-     * @param colorRequest  (required)
+     * @param colorSaturateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -3115,16 +3148,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.saturate helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call saturateAsync(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call saturateAsync(@javax.annotation.Nonnull ColorSaturateRequest colorSaturateRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = saturateValidateBeforeCall(colorRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = saturateValidateBeforeCall(colorSaturateRequest, _callback);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for scale
-     * @param colorRequest  (required)
+     * @param colorScaleRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -3135,7 +3168,7 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.scale helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call scaleCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call scaleCall(@javax.annotation.Nonnull ColorScaleRequest colorScaleRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -3149,7 +3182,7 @@ public class ColorAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = colorRequest;
+        Object localVarPostBody = colorScaleRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Color.scale";
@@ -3181,21 +3214,21 @@ public class ColorAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call scaleValidateBeforeCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'colorRequest' is set
-        if (colorRequest == null) {
-            throw new ApiException("Missing the required parameter 'colorRequest' when calling scale(Async)");
+    private okhttp3.Call scaleValidateBeforeCall(@javax.annotation.Nonnull ColorScaleRequest colorScaleRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'colorScaleRequest' is set
+        if (colorScaleRequest == null) {
+            throw new ApiException("Missing the required parameter 'colorScaleRequest' when calling scale(Async)");
         }
 
-        return scaleCall(colorRequest, _callback);
+        return scaleCall(colorScaleRequest, _callback);
 
     }
 
     /**
      * Multiply a color&#39;s components by a per-component factor in the chosen color space.
      * Multiply a color&#39;s components by a per-component factor in the chosen color space.
-     * @param colorRequest  (required)
-     * @return HelperResult
+     * @param colorScaleRequest  (required)
+     * @return ColorResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -3204,16 +3237,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.scale helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult scale(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _scaleWithHttpInfo(colorRequest);
+    public ColorResult scale(@javax.annotation.Nonnull ColorScaleRequest colorScaleRequest) throws ApiException {
+        ApiResponse<ColorResult> localVarResp = _scaleWithHttpInfo(colorScaleRequest);
         return localVarResp.getData();
     }
 
     /**
      * Multiply a color&#39;s components by a per-component factor in the chosen color space.
      * Multiply a color&#39;s components by a per-component factor in the chosen color space.
-     * @param colorRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param colorScaleRequest  (required)
+     * @return ApiResponse&lt;ColorResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -3222,16 +3255,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.scale helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _scaleWithHttpInfo(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        okhttp3.Call localVarCall = scaleValidateBeforeCall(colorRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<ColorResult> _scaleWithHttpInfo(@javax.annotation.Nonnull ColorScaleRequest colorScaleRequest) throws ApiException {
+        okhttp3.Call localVarCall = scaleValidateBeforeCall(colorScaleRequest, null);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Multiply a color&#39;s components by a per-component factor in the chosen color space. (asynchronously)
      * Multiply a color&#39;s components by a per-component factor in the chosen color space.
-     * @param colorRequest  (required)
+     * @param colorScaleRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -3242,16 +3275,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.scale helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call scaleAsync(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call scaleAsync(@javax.annotation.Nonnull ColorScaleRequest colorScaleRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = scaleValidateBeforeCall(colorRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = scaleValidateBeforeCall(colorScaleRequest, _callback);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for scaleChannel
-     * @param colorRequest  (required)
+     * @param colorScaleChannelRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -3262,7 +3295,7 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.scaleChannel helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call scaleChannelCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call scaleChannelCall(@javax.annotation.Nonnull ColorScaleChannelRequest colorScaleChannelRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -3276,7 +3309,7 @@ public class ColorAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = colorRequest;
+        Object localVarPostBody = colorScaleChannelRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Color.scaleChannel";
@@ -3308,21 +3341,21 @@ public class ColorAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call scaleChannelValidateBeforeCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'colorRequest' is set
-        if (colorRequest == null) {
-            throw new ApiException("Missing the required parameter 'colorRequest' when calling scaleChannel(Async)");
+    private okhttp3.Call scaleChannelValidateBeforeCall(@javax.annotation.Nonnull ColorScaleChannelRequest colorScaleChannelRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'colorScaleChannelRequest' is set
+        if (colorScaleChannelRequest == null) {
+            throw new ApiException("Missing the required parameter 'colorScaleChannelRequest' when calling scaleChannel(Async)");
         }
 
-        return scaleChannelCall(colorRequest, _callback);
+        return scaleChannelCall(colorScaleChannelRequest, _callback);
 
     }
 
     /**
      * Multiply every keyframe of a color channel by a per-component factor.
      * Multiply every keyframe of a color channel by a per-component factor.
-     * @param colorRequest  (required)
-     * @return HelperResult
+     * @param colorScaleChannelRequest  (required)
+     * @return ChannelResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -3331,16 +3364,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.scaleChannel helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult scaleChannel(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _scaleChannelWithHttpInfo(colorRequest);
+    public ChannelResult scaleChannel(@javax.annotation.Nonnull ColorScaleChannelRequest colorScaleChannelRequest) throws ApiException {
+        ApiResponse<ChannelResult> localVarResp = _scaleChannelWithHttpInfo(colorScaleChannelRequest);
         return localVarResp.getData();
     }
 
     /**
      * Multiply every keyframe of a color channel by a per-component factor.
      * Multiply every keyframe of a color channel by a per-component factor.
-     * @param colorRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param colorScaleChannelRequest  (required)
+     * @return ApiResponse&lt;ChannelResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -3349,16 +3382,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.scaleChannel helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _scaleChannelWithHttpInfo(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        okhttp3.Call localVarCall = scaleChannelValidateBeforeCall(colorRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<ChannelResult> _scaleChannelWithHttpInfo(@javax.annotation.Nonnull ColorScaleChannelRequest colorScaleChannelRequest) throws ApiException {
+        okhttp3.Call localVarCall = scaleChannelValidateBeforeCall(colorScaleChannelRequest, null);
+        Type localVarReturnType = new TypeToken<ChannelResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Multiply every keyframe of a color channel by a per-component factor. (asynchronously)
      * Multiply every keyframe of a color channel by a per-component factor.
-     * @param colorRequest  (required)
+     * @param colorScaleChannelRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -3369,16 +3402,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.scaleChannel helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call scaleChannelAsync(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call scaleChannelAsync(@javax.annotation.Nonnull ColorScaleChannelRequest colorScaleChannelRequest, final ApiCallback<ChannelResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = scaleChannelValidateBeforeCall(colorRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = scaleChannelValidateBeforeCall(colorScaleChannelRequest, _callback);
+        Type localVarReturnType = new TypeToken<ChannelResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for setComponent
-     * @param colorRequest  (required)
+     * @param colorSetComponentRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -3389,7 +3422,7 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.setComponent helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call setComponentCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call setComponentCall(@javax.annotation.Nonnull ColorSetComponentRequest colorSetComponentRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -3403,7 +3436,7 @@ public class ColorAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = colorRequest;
+        Object localVarPostBody = colorSetComponentRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Color.setComponent";
@@ -3435,21 +3468,21 @@ public class ColorAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call setComponentValidateBeforeCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'colorRequest' is set
-        if (colorRequest == null) {
-            throw new ApiException("Missing the required parameter 'colorRequest' when calling setComponent(Async)");
+    private okhttp3.Call setComponentValidateBeforeCall(@javax.annotation.Nonnull ColorSetComponentRequest colorSetComponentRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'colorSetComponentRequest' is set
+        if (colorSetComponentRequest == null) {
+            throw new ApiException("Missing the required parameter 'colorSetComponentRequest' when calling setComponent(Async)");
         }
 
-        return setComponentCall(colorRequest, _callback);
+        return setComponentCall(colorSetComponentRequest, _callback);
 
     }
 
     /**
      * Replace one component of a color in the chosen color space.
      * Replace one component of a color in the chosen color space.
-     * @param colorRequest  (required)
-     * @return HelperResult
+     * @param colorSetComponentRequest  (required)
+     * @return ColorResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -3458,16 +3491,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.setComponent helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult setComponent(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _setComponentWithHttpInfo(colorRequest);
+    public ColorResult setComponent(@javax.annotation.Nonnull ColorSetComponentRequest colorSetComponentRequest) throws ApiException {
+        ApiResponse<ColorResult> localVarResp = _setComponentWithHttpInfo(colorSetComponentRequest);
         return localVarResp.getData();
     }
 
     /**
      * Replace one component of a color in the chosen color space.
      * Replace one component of a color in the chosen color space.
-     * @param colorRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param colorSetComponentRequest  (required)
+     * @return ApiResponse&lt;ColorResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -3476,16 +3509,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.setComponent helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _setComponentWithHttpInfo(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        okhttp3.Call localVarCall = setComponentValidateBeforeCall(colorRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<ColorResult> _setComponentWithHttpInfo(@javax.annotation.Nonnull ColorSetComponentRequest colorSetComponentRequest) throws ApiException {
+        okhttp3.Call localVarCall = setComponentValidateBeforeCall(colorSetComponentRequest, null);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Replace one component of a color in the chosen color space. (asynchronously)
      * Replace one component of a color in the chosen color space.
-     * @param colorRequest  (required)
+     * @param colorSetComponentRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -3496,16 +3529,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.setComponent helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call setComponentAsync(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call setComponentAsync(@javax.annotation.Nonnull ColorSetComponentRequest colorSetComponentRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = setComponentValidateBeforeCall(colorRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = setComponentValidateBeforeCall(colorSetComponentRequest, _callback);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for shade
-     * @param colorRequest  (required)
+     * @param colorShadeRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -3516,7 +3549,7 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.shade helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call shadeCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call shadeCall(@javax.annotation.Nonnull ColorShadeRequest colorShadeRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -3530,7 +3563,7 @@ public class ColorAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = colorRequest;
+        Object localVarPostBody = colorShadeRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Color.shade";
@@ -3562,21 +3595,21 @@ public class ColorAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call shadeValidateBeforeCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'colorRequest' is set
-        if (colorRequest == null) {
-            throw new ApiException("Missing the required parameter 'colorRequest' when calling shade(Async)");
+    private okhttp3.Call shadeValidateBeforeCall(@javax.annotation.Nonnull ColorShadeRequest colorShadeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'colorShadeRequest' is set
+        if (colorShadeRequest == null) {
+            throw new ApiException("Missing the required parameter 'colorShadeRequest' when calling shade(Async)");
         }
 
-        return shadeCall(colorRequest, _callback);
+        return shadeCall(colorShadeRequest, _callback);
 
     }
 
     /**
      * Mix a color toward black by the given weight.
      * Mix a color toward black by the given weight.
-     * @param colorRequest  (required)
-     * @return HelperResult
+     * @param colorShadeRequest  (required)
+     * @return ColorResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -3585,16 +3618,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.shade helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult shade(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _shadeWithHttpInfo(colorRequest);
+    public ColorResult shade(@javax.annotation.Nonnull ColorShadeRequest colorShadeRequest) throws ApiException {
+        ApiResponse<ColorResult> localVarResp = _shadeWithHttpInfo(colorShadeRequest);
         return localVarResp.getData();
     }
 
     /**
      * Mix a color toward black by the given weight.
      * Mix a color toward black by the given weight.
-     * @param colorRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param colorShadeRequest  (required)
+     * @return ApiResponse&lt;ColorResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -3603,16 +3636,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.shade helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _shadeWithHttpInfo(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        okhttp3.Call localVarCall = shadeValidateBeforeCall(colorRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<ColorResult> _shadeWithHttpInfo(@javax.annotation.Nonnull ColorShadeRequest colorShadeRequest) throws ApiException {
+        okhttp3.Call localVarCall = shadeValidateBeforeCall(colorShadeRequest, null);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Mix a color toward black by the given weight. (asynchronously)
      * Mix a color toward black by the given weight.
-     * @param colorRequest  (required)
+     * @param colorShadeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -3623,16 +3656,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.shade helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call shadeAsync(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call shadeAsync(@javax.annotation.Nonnull ColorShadeRequest colorShadeRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = shadeValidateBeforeCall(colorRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = shadeValidateBeforeCall(colorShadeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for tint
-     * @param colorRequest  (required)
+     * @param colorTintRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -3643,7 +3676,7 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.tint helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call tintCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call tintCall(@javax.annotation.Nonnull ColorTintRequest colorTintRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -3657,7 +3690,7 @@ public class ColorAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = colorRequest;
+        Object localVarPostBody = colorTintRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Color.tint";
@@ -3689,21 +3722,21 @@ public class ColorAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call tintValidateBeforeCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'colorRequest' is set
-        if (colorRequest == null) {
-            throw new ApiException("Missing the required parameter 'colorRequest' when calling tint(Async)");
+    private okhttp3.Call tintValidateBeforeCall(@javax.annotation.Nonnull ColorTintRequest colorTintRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'colorTintRequest' is set
+        if (colorTintRequest == null) {
+            throw new ApiException("Missing the required parameter 'colorTintRequest' when calling tint(Async)");
         }
 
-        return tintCall(colorRequest, _callback);
+        return tintCall(colorTintRequest, _callback);
 
     }
 
     /**
      * Mix a color toward white by the given weight.
      * Mix a color toward white by the given weight.
-     * @param colorRequest  (required)
-     * @return HelperResult
+     * @param colorTintRequest  (required)
+     * @return ColorResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -3712,16 +3745,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.tint helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult tint(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _tintWithHttpInfo(colorRequest);
+    public ColorResult tint(@javax.annotation.Nonnull ColorTintRequest colorTintRequest) throws ApiException {
+        ApiResponse<ColorResult> localVarResp = _tintWithHttpInfo(colorTintRequest);
         return localVarResp.getData();
     }
 
     /**
      * Mix a color toward white by the given weight.
      * Mix a color toward white by the given weight.
-     * @param colorRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param colorTintRequest  (required)
+     * @return ApiResponse&lt;ColorResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -3730,16 +3763,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.tint helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _tintWithHttpInfo(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        okhttp3.Call localVarCall = tintValidateBeforeCall(colorRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<ColorResult> _tintWithHttpInfo(@javax.annotation.Nonnull ColorTintRequest colorTintRequest) throws ApiException {
+        okhttp3.Call localVarCall = tintValidateBeforeCall(colorTintRequest, null);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Mix a color toward white by the given weight. (asynchronously)
      * Mix a color toward white by the given weight.
-     * @param colorRequest  (required)
+     * @param colorTintRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -3750,16 +3783,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.tint helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call tintAsync(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call tintAsync(@javax.annotation.Nonnull ColorTintRequest colorTintRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = tintValidateBeforeCall(colorRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = tintValidateBeforeCall(colorTintRequest, _callback);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for toSpace
-     * @param colorRequest  (required)
+     * @param colorToSpaceRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -3770,7 +3803,7 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.toSpace helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call toSpaceCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call toSpaceCall(@javax.annotation.Nonnull ColorToSpaceRequest colorToSpaceRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -3784,7 +3817,7 @@ public class ColorAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = colorRequest;
+        Object localVarPostBody = colorToSpaceRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Color.toSpace";
@@ -3816,21 +3849,21 @@ public class ColorAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call toSpaceValidateBeforeCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'colorRequest' is set
-        if (colorRequest == null) {
-            throw new ApiException("Missing the required parameter 'colorRequest' when calling toSpace(Async)");
+    private okhttp3.Call toSpaceValidateBeforeCall(@javax.annotation.Nonnull ColorToSpaceRequest colorToSpaceRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'colorToSpaceRequest' is set
+        if (colorToSpaceRequest == null) {
+            throw new ApiException("Missing the required parameter 'colorToSpaceRequest' when calling toSpace(Async)");
         }
 
-        return toSpaceCall(colorRequest, _callback);
+        return toSpaceCall(colorToSpaceRequest, _callback);
 
     }
 
     /**
      * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      * Convert a color to an (x, y, z, w) tuple in the chosen color space.
-     * @param colorRequest  (required)
-     * @return HelperResult
+     * @param colorToSpaceRequest  (required)
+     * @return NumberListResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -3839,16 +3872,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.toSpace helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult toSpace(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _toSpaceWithHttpInfo(colorRequest);
+    public NumberListResult toSpace(@javax.annotation.Nonnull ColorToSpaceRequest colorToSpaceRequest) throws ApiException {
+        ApiResponse<NumberListResult> localVarResp = _toSpaceWithHttpInfo(colorToSpaceRequest);
         return localVarResp.getData();
     }
 
     /**
      * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      * Convert a color to an (x, y, z, w) tuple in the chosen color space.
-     * @param colorRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param colorToSpaceRequest  (required)
+     * @return ApiResponse&lt;NumberListResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -3857,16 +3890,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.toSpace helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _toSpaceWithHttpInfo(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        okhttp3.Call localVarCall = toSpaceValidateBeforeCall(colorRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<NumberListResult> _toSpaceWithHttpInfo(@javax.annotation.Nonnull ColorToSpaceRequest colorToSpaceRequest) throws ApiException {
+        okhttp3.Call localVarCall = toSpaceValidateBeforeCall(colorToSpaceRequest, null);
+        Type localVarReturnType = new TypeToken<NumberListResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Convert a color to an (x, y, z, w) tuple in the chosen color space. (asynchronously)
      * Convert a color to an (x, y, z, w) tuple in the chosen color space.
-     * @param colorRequest  (required)
+     * @param colorToSpaceRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -3877,16 +3910,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.toSpace helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call toSpaceAsync(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call toSpaceAsync(@javax.annotation.Nonnull ColorToSpaceRequest colorToSpaceRequest, final ApiCallback<NumberListResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = toSpaceValidateBeforeCall(colorRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = toSpaceValidateBeforeCall(colorToSpaceRequest, _callback);
+        Type localVarReturnType = new TypeToken<NumberListResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for transparentize
-     * @param colorRequest  (required)
+     * @param colorTransparentizeRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -3897,7 +3930,7 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.transparentize helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call transparentizeCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call transparentizeCall(@javax.annotation.Nonnull ColorTransparentizeRequest colorTransparentizeRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -3911,7 +3944,7 @@ public class ColorAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = colorRequest;
+        Object localVarPostBody = colorTransparentizeRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Color.transparentize";
@@ -3943,21 +3976,21 @@ public class ColorAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call transparentizeValidateBeforeCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'colorRequest' is set
-        if (colorRequest == null) {
-            throw new ApiException("Missing the required parameter 'colorRequest' when calling transparentize(Async)");
+    private okhttp3.Call transparentizeValidateBeforeCall(@javax.annotation.Nonnull ColorTransparentizeRequest colorTransparentizeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'colorTransparentizeRequest' is set
+        if (colorTransparentizeRequest == null) {
+            throw new ApiException("Missing the required parameter 'colorTransparentizeRequest' when calling transparentize(Async)");
         }
 
-        return transparentizeCall(colorRequest, _callback);
+        return transparentizeCall(colorTransparentizeRequest, _callback);
 
     }
 
     /**
      * Decrease a color&#39;s alpha channel by the given amount.
      * Decrease a color&#39;s alpha channel by the given amount.
-     * @param colorRequest  (required)
-     * @return HelperResult
+     * @param colorTransparentizeRequest  (required)
+     * @return ColorResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -3966,16 +3999,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.transparentize helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult transparentize(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _transparentizeWithHttpInfo(colorRequest);
+    public ColorResult transparentize(@javax.annotation.Nonnull ColorTransparentizeRequest colorTransparentizeRequest) throws ApiException {
+        ApiResponse<ColorResult> localVarResp = _transparentizeWithHttpInfo(colorTransparentizeRequest);
         return localVarResp.getData();
     }
 
     /**
      * Decrease a color&#39;s alpha channel by the given amount.
      * Decrease a color&#39;s alpha channel by the given amount.
-     * @param colorRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param colorTransparentizeRequest  (required)
+     * @return ApiResponse&lt;ColorResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -3984,16 +4017,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.transparentize helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _transparentizeWithHttpInfo(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        okhttp3.Call localVarCall = transparentizeValidateBeforeCall(colorRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<ColorResult> _transparentizeWithHttpInfo(@javax.annotation.Nonnull ColorTransparentizeRequest colorTransparentizeRequest) throws ApiException {
+        okhttp3.Call localVarCall = transparentizeValidateBeforeCall(colorTransparentizeRequest, null);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Decrease a color&#39;s alpha channel by the given amount. (asynchronously)
      * Decrease a color&#39;s alpha channel by the given amount.
-     * @param colorRequest  (required)
+     * @param colorTransparentizeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -4004,16 +4037,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.transparentize helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call transparentizeAsync(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call transparentizeAsync(@javax.annotation.Nonnull ColorTransparentizeRequest colorTransparentizeRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = transparentizeValidateBeforeCall(colorRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = transparentizeValidateBeforeCall(colorTransparentizeRequest, _callback);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for withAlpha
-     * @param colorRequest  (required)
+     * @param colorWithAlphaRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -4024,7 +4057,7 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.withAlpha helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call withAlphaCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call withAlphaCall(@javax.annotation.Nonnull ColorWithAlphaRequest colorWithAlphaRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -4038,7 +4071,7 @@ public class ColorAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = colorRequest;
+        Object localVarPostBody = colorWithAlphaRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Color.withAlpha";
@@ -4070,21 +4103,21 @@ public class ColorAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call withAlphaValidateBeforeCall(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'colorRequest' is set
-        if (colorRequest == null) {
-            throw new ApiException("Missing the required parameter 'colorRequest' when calling withAlpha(Async)");
+    private okhttp3.Call withAlphaValidateBeforeCall(@javax.annotation.Nonnull ColorWithAlphaRequest colorWithAlphaRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'colorWithAlphaRequest' is set
+        if (colorWithAlphaRequest == null) {
+            throw new ApiException("Missing the required parameter 'colorWithAlphaRequest' when calling withAlpha(Async)");
         }
 
-        return withAlphaCall(colorRequest, _callback);
+        return withAlphaCall(colorWithAlphaRequest, _callback);
 
     }
 
     /**
      * Return a color with its alpha channel set to the given value.
      * Return a color with its alpha channel set to the given value.
-     * @param colorRequest  (required)
-     * @return HelperResult
+     * @param colorWithAlphaRequest  (required)
+     * @return ColorResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -4093,16 +4126,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.withAlpha helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult withAlpha(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _withAlphaWithHttpInfo(colorRequest);
+    public ColorResult withAlpha(@javax.annotation.Nonnull ColorWithAlphaRequest colorWithAlphaRequest) throws ApiException {
+        ApiResponse<ColorResult> localVarResp = _withAlphaWithHttpInfo(colorWithAlphaRequest);
         return localVarResp.getData();
     }
 
     /**
      * Return a color with its alpha channel set to the given value.
      * Return a color with its alpha channel set to the given value.
-     * @param colorRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param colorWithAlphaRequest  (required)
+     * @return ApiResponse&lt;ColorResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -4111,16 +4144,16 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.withAlpha helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _withAlphaWithHttpInfo(@javax.annotation.Nonnull ColorRequest colorRequest) throws ApiException {
-        okhttp3.Call localVarCall = withAlphaValidateBeforeCall(colorRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<ColorResult> _withAlphaWithHttpInfo(@javax.annotation.Nonnull ColorWithAlphaRequest colorWithAlphaRequest) throws ApiException {
+        okhttp3.Call localVarCall = withAlphaValidateBeforeCall(colorWithAlphaRequest, null);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Return a color with its alpha channel set to the given value. (asynchronously)
      * Return a color with its alpha channel set to the given value.
-     * @param colorRequest  (required)
+     * @param colorWithAlphaRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -4131,10 +4164,10 @@ public class ColorAPI {
         <tr><td> 200 </td><td> The Color.withAlpha helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call withAlphaAsync(@javax.annotation.Nonnull ColorRequest colorRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call withAlphaAsync(@javax.annotation.Nonnull ColorWithAlphaRequest colorWithAlphaRequest, final ApiCallback<ColorResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = withAlphaValidateBeforeCall(colorRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = withAlphaValidateBeforeCall(colorWithAlphaRequest, _callback);
+        Type localVarReturnType = new TypeToken<ColorResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

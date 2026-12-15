@@ -19,6 +19,7 @@ const runtime = new Runtime(640, 480);
 const layer = await runtime.layer('Foreground');
 const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre, { x: 320, y: 240 });
 await sprite.move(Easing.OutQuad, 0, 1000, { x: 320, y: 240 }, { x: 320, y: 100 });
+await sprite.fade([0.42, 0, 0.58, 1], 0, 1000, 0, 1);
 await sprite.endGroup();
 
 const storyboard = await runtime.generator.storyboard();

@@ -47,8 +47,10 @@ int main() {
     if (std::abs(client.core.apply_easing({"InQuad", 0.5}) - 0.25) > 1e-6) {
         return fail("client easing");
     }
-    if (std::abs(client.core.easing_value({1.0, "None", {0.42, 0.0, 0.58, 1.0}}) - 1.0) >
-        1e-6) {
+    osbtk::osb_client::EasingValueOptions bezier_easing;
+    bezier_easing.t = 1.0;
+    bezier_easing.cubic_bezier = osbtk::sdk::CubicBezierEasing(0.42, 0.0, 0.58, 1.0);
+    if (std::abs(client.core.easing_value(bezier_easing) - 1.0) > 1e-6) {
         return fail("client cubic bezier");
     }
 
@@ -123,7 +125,14 @@ int main() {
     osbtk::osb_client::Layer layer = runtime.layer("Foreground");
     osbtk::osb_client::Sprite sprite =
         layer.create_sprite({"sb/dot.png", osbtk::sdk::OsbOrigin::Centre});
-    sprite.command({"move", 0.0, 1000.0, "None", "{\"x\":0,\"y\":0}", "{\"x\":100,\"y\":0}", ""});
+    osbtk::osb_client::CommandOptions move_command;
+    move_command.kind = "move";
+    move_command.start_time = 0.0;
+    move_command.end_time = 1000.0;
+    move_command.easing = "None";
+    move_command.start_json = "{\"x\":0,\"y\":0}";
+    move_command.end_json = "{\"x\":100,\"y\":0}";
+    sprite.command(move_command);
     osbtk::sdk::SpriteState state = sprite.state_at({500.0});
     if (std::abs(state.position.x - 50.0) > 0.1) {
         return fail("client runtime sprite position");
@@ -179,17 +188,19 @@ int main() {
         return fail("client runtime sprite metadata");
     }
 
-    osbtk::osb_client::EasingHelperOptions stretch;
+    osbtk::osb_client::EasingStretchEasingOptions stretch;
     stretch.easing = "InQuad";
     stretch.t = 50.0;
     stretch.from = 0.0;
     stretch.to = 100.0;
-    if (std::abs(client.easing.stretch_easing(stretch).number() - 0.25) > 1e-6) {
+    if (std::abs(client.easing.stretch_easing(stretch) - 0.25) > 1e-6) {
         return fail("client easing helper client");
     }
 
-    osbtk::osb_client::KeyframeOptions scale;
-    scale.channel = "{\"keys\":[{\"time\":0,\"value\":[1,2]},{\"time\":100,\"value\":[3,4]}]}";
+    osbtk::osb_client::KeyframeScaleKeyframesOptions scale;
+    scale.channel = osbtk::osb_client::Channel2d{
+        {osbtk::osb_client::Keyframe2d{std::nullopt, 0.0, {1.0, 2.0}},
+         osbtk::osb_client::Keyframe2d{std::nullopt, 100.0, {3.0, 4.0}}}};
     scale.factor = 2.0;
     osbtk::sdk::Json scaled_channel = client.keyframe.scale_keyframes(scale);
     if (scaled_channel.at("keys").array()[1].at("value").array()[0].number() != 6.0) {

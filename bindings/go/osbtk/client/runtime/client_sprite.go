@@ -83,7 +83,7 @@ func (c *Sprite) ClearCommands(ctx context.Context, options osbClient.SpriteClea
 func (c *Sprite) Command(ctx context.Context, options osbClient.CommandOptions) (*http.Response, error) {
 	body := osbtk.NewCommandRequest(options.Easing, options.EndTime, options.Kind, c.layer, c.sprite, options.StartTime)
 	if options.CubicBezier != nil {
-		body.SetCubicBezier(options.CubicBezier)
+		body.SetCubicBezier(*options.CubicBezier)
 	}
 	if options.End != nil {
 		body.SetEnd(options.End)

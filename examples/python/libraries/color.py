@@ -15,7 +15,7 @@ from shared.helpers import RGB, STATELESS, attempt
 
 from osbtk.api.color_api import ColorAPI
 from osbtk.client import Color as ColorClient
-from osbtk.client.options import ColorOptions, HelperOptions
+from osbtk.client.options import ColorAdjustHueOptions, ColorApplyChannelOptions, ColorApplyOptions, ColorComplementOptions, ColorDarkenOptions, ColorDesaturateOptions, ColorFadeInOptions, ColorFadeOptions, ColorFadeOutOptions, ColorFromSpaceOptions, ColorGradientChannelOptions, ColorGradientOptions, ColorGrayscaleOptions, ColorInvertOptions, ColorLightenOptions, ColorMixOptions, ColorOffsetChannelOptions, ColorOffsetOptions, ColorOpacifyOptions, ColorRandomizeChannelOptions, ColorRandomizeOptions, ColorRotateHueOptions, ColorSaturateOptions, ColorScaleChannelOptions, ColorScaleOptions, ColorSetComponentOptions, ColorShadeOptions, ColorTintOptions, ColorToSpaceOptions, ColorTransparentizeOptions, ColorWithAlphaOptions, HelperOptions
 from osbtk.models import Color4, ColorStopInput
 
 
@@ -34,62 +34,62 @@ def main() -> None:
     ]
     results = {
         "adjustHue": color_client.adjust_hue(
-            ColorOptions(color=color, degrees=120)
+            ColorAdjustHueOptions(color=color, degrees=120)
         ),
-        # The typed ColorRequest.op field collides with the flattened bridge
+        # The typed Color.apply request `op` field collides with the flattened bridge
         # operation key, so these two calls report unavailable; the equivalent
         # working path is `osb.helpers.lighten(...)`.
         "apply": attempt(
             "Color.apply",
             lambda: color_client.apply(
-                ColorOptions(color=color, op="lighten", amount=0.2)
+                ColorApplyOptions(color=color, op="lighten", amount=0.2)
             ),
         ),
         "applyChannel": attempt(
             "Color.applyChannel",
             lambda: color_client.apply_channel(
-                ColorOptions(channel=channel, op="lighten", amount=0.2)
+                ColorApplyChannelOptions(channel=channel, op="lighten", amount=0.2)
             ),
         ),
         "call": color_client.call(
             HelperOptions(name="color.grayscale", input={"color": RGB})
         ),
-        "complement": color_client.complement(ColorOptions(color=color)),
-        "darken": color_client.darken(ColorOptions(color=color, amount=0.2)),
+        "complement": color_client.complement(ColorComplementOptions(color=color)),
+        "darken": color_client.darken(ColorDarkenOptions(color=color, amount=0.2)),
         "desaturate": color_client.desaturate(
-            ColorOptions(color=color, amount=0.2)
+            ColorDesaturateOptions(color=color, amount=0.2)
         ),
-        "fade": color_client.fade(ColorOptions(color=color, amount=0.2)),
-        "fadeIn": color_client.fade_in(ColorOptions(color=color, amount=0.2)),
-        "fadeOut": color_client.fade_out(ColorOptions(color=color, amount=0.2)),
+        "fade": color_client.fade(ColorFadeOptions(color=color, alpha=0.2)),
+        "fadeIn": color_client.fade_in(ColorFadeInOptions(color=color, amount=0.2)),
+        "fadeOut": color_client.fade_out(ColorFadeOutOptions(color=color, amount=0.2)),
         "fromSpace": color_client.from_space(
-            ColorOptions(value=[1, 0, 0, 1], space="rgb")
+            ColorFromSpaceOptions(value=[1, 0, 0, 1], space="rgb")
         ),
         "gradient": color_client.gradient(
-            ColorOptions(stops=stops, t=0.5, space="rgb")
+            ColorGradientOptions(stops=stops, t=0.5, space="rgb")
         ),
         "gradientChannel": color_client.gradient_channel(
-            ColorOptions(stops=stops, count=5, start=0, end=100)
+            ColorGradientChannelOptions(stops=stops, count=5, start=0, end=100)
         ),
-        "grayscale": color_client.grayscale(ColorOptions(color=color)),
-        "invert": color_client.invert(ColorOptions(color=color)),
-        "lighten": color_client.lighten(ColorOptions(color=color, amount=0.2)),
+        "grayscale": color_client.grayscale(ColorGrayscaleOptions(color=color)),
+        "invert": color_client.invert(ColorInvertOptions(color=color)),
+        "lighten": color_client.lighten(ColorLightenOptions(color=color, amount=0.2)),
         "mix": color_client.mix(
-            ColorOptions(
+            ColorMixOptions(
                 color=color,
                 other=Color4(r=0, g=0, b=1, a=1),
                 weight=0.5,
             )
         ),
         "offset": color_client.offset(
-            ColorOptions(color=color, space="rgb", delta=[0.1, 0, 0, 0])
+            ColorOffsetOptions(color=color, space="rgb", delta=[0.1, 0, 0, 0])
         ),
         "offsetChannel": color_client.offset_channel(
-            ColorOptions(channel=channel, space="rgb", delta=[0.1, 0, 0, 0])
+            ColorOffsetChannelOptions(channel=channel, space="rgb", delta=[0.1, 0, 0, 0])
         ),
-        "opacify": color_client.opacify(ColorOptions(color=color, amount=0.2)),
+        "opacify": color_client.opacify(ColorOpacifyOptions(color=color, amount=0.2)),
         "randomize": color_client.randomize(
-            ColorOptions(
+            ColorRandomizeOptions(
                 color=color,
                 seed=1,
                 min=[0, 0, 0, 0],
@@ -97,7 +97,7 @@ def main() -> None:
             )
         ),
         "randomizeChannel": color_client.randomize_channel(
-            ColorOptions(
+            ColorRandomizeChannelOptions(
                 channel=channel,
                 seed=1,
                 min=[0, 0, 0, 0],
@@ -105,26 +105,26 @@ def main() -> None:
             )
         ),
         "rotateHue": color_client.rotate_hue(
-            ColorOptions(color=color, degrees=45)
+            ColorRotateHueOptions(color=color, degrees=45)
         ),
-        "saturate": color_client.saturate(ColorOptions(color=color, amount=0.2)),
+        "saturate": color_client.saturate(ColorSaturateOptions(color=color, amount=0.2)),
         "scale": color_client.scale(
-            ColorOptions(color=color, space="rgb", factor=[1.1, 1, 1, 1])
+            ColorScaleOptions(color=color, space="rgb", factor=[1.1, 1, 1, 1])
         ),
         "scaleChannel": color_client.scale_channel(
-            ColorOptions(channel=channel, space="rgb", factor=[1.1, 1, 1, 1])
+            ColorScaleChannelOptions(channel=channel, space="rgb", factor=[1.1, 1, 1, 1])
         ),
         "setComponent": color_client.set_component(
-            ColorOptions(color=color, component=0, value=0.5)
+            ColorSetComponentOptions(color=color, component=0, value=0.5)
         ),
-        "shade": color_client.shade(ColorOptions(color=color, weight=0.5)),
-        "tint": color_client.tint(ColorOptions(color=color, weight=0.5)),
-        "toSpace": color_client.to_space(ColorOptions(color=color, space="hsl")),
+        "shade": color_client.shade(ColorShadeOptions(color=color, weight=0.5)),
+        "tint": color_client.tint(ColorTintOptions(color=color, weight=0.5)),
+        "toSpace": color_client.to_space(ColorToSpaceOptions(color=color, space="hsl")),
         "transparentize": color_client.transparentize(
-            ColorOptions(color=color, amount=0.2)
+            ColorTransparentizeOptions(color=color, amount=0.2)
         ),
         "withAlpha": color_client.with_alpha(
-            ColorOptions(color=color, alpha=0.5)
+            ColorWithAlphaOptions(color=color, alpha=0.5)
         ),
     }
 

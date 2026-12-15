@@ -36,9 +36,9 @@ namespace tochiRes.osbTK.Api
         /// Add a keyframe channel clip to a timeline at a start time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult Add(TimelineRequest timelineRequest);
+        /// <param name="timelineAddRequest"></param>
+        /// <returns>TimelineResult</returns>
+        TimelineResult Add(TimelineAddRequest timelineAddRequest);
 
         /// <summary>
         /// Add a keyframe channel clip to a timeline at a start time.
@@ -47,8 +47,8 @@ namespace tochiRes.osbTK.Api
         /// Add a keyframe channel clip to a timeline at a start time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="timelineAddRequest"></param>
+        /// <returns>ApiResponse of TimelineResult</returns>
         /// <summary>
         /// Return every clip in a timeline tree in shared time coordinates.
         /// </summary>
@@ -56,9 +56,9 @@ namespace tochiRes.osbTK.Api
         /// Return every clip in a timeline tree in shared time coordinates.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult AllClips(TimelineRequest timelineRequest);
+        /// <param name="timelineAllClipsRequest"></param>
+        /// <returns>TimelineClipListResult</returns>
+        TimelineClipListResult AllClips(TimelineAllClipsRequest timelineAllClipsRequest);
 
         /// <summary>
         /// Return every clip in a timeline tree in shared time coordinates.
@@ -67,8 +67,8 @@ namespace tochiRes.osbTK.Api
         /// Return every clip in a timeline tree in shared time coordinates.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="timelineAllClipsRequest"></param>
+        /// <returns>ApiResponse of TimelineClipListResult</returns>
         /// <summary>
         /// Dispatch a raw timeline helper by name.
         /// </summary>
@@ -96,9 +96,9 @@ namespace tochiRes.osbTK.Api
         /// Create an empty timeline model.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult CallNew(TimelineRequest timelineRequest);
+        /// <param name="body"></param>
+        /// <returns>TimelineResult</returns>
+        TimelineResult CallNew(Object body);
 
         /// <summary>
         /// Create an empty timeline model.
@@ -107,8 +107,8 @@ namespace tochiRes.osbTK.Api
         /// Create an empty timeline model.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="body"></param>
+        /// <returns>ApiResponse of TimelineResult</returns>
         /// <summary>
         /// Return the number of direct child timelines.
         /// </summary>
@@ -116,9 +116,9 @@ namespace tochiRes.osbTK.Api
         /// Return the number of direct child timelines.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult ChildCount(TimelineRequest timelineRequest);
+        /// <param name="timelineChildCountRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult ChildCount(TimelineChildCountRequest timelineChildCountRequest);
 
         /// <summary>
         /// Return the number of direct child timelines.
@@ -127,8 +127,8 @@ namespace tochiRes.osbTK.Api
         /// Return the number of direct child timelines.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="timelineChildCountRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
         /// Return the total number of clips across a timeline tree.
         /// </summary>
@@ -136,9 +136,9 @@ namespace tochiRes.osbTK.Api
         /// Return the total number of clips across a timeline tree.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult ClipCount(TimelineRequest timelineRequest);
+        /// <param name="timelineClipCountRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult ClipCount(TimelineClipCountRequest timelineClipCountRequest);
 
         /// <summary>
         /// Return the total number of clips across a timeline tree.
@@ -147,8 +147,8 @@ namespace tochiRes.osbTK.Api
         /// Return the total number of clips across a timeline tree.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="timelineClipCountRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
         /// Return a timeline tree&#39;s latest clip end time.
         /// </summary>
@@ -156,9 +156,9 @@ namespace tochiRes.osbTK.Api
         /// Return a timeline tree&#39;s latest clip end time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult Duration(TimelineRequest timelineRequest);
+        /// <param name="timelineDurationRequest"></param>
+        /// <returns>ScalarResult</returns>
+        ScalarResult Duration(TimelineDurationRequest timelineDurationRequest);
 
         /// <summary>
         /// Return a timeline tree&#39;s latest clip end time.
@@ -167,8 +167,8 @@ namespace tochiRes.osbTK.Api
         /// Return a timeline tree&#39;s latest clip end time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="timelineDurationRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
         /// Flatten a timeline tree and resolve every clip to absolute time.
         /// </summary>
@@ -176,9 +176,9 @@ namespace tochiRes.osbTK.Api
         /// Flatten a timeline tree and resolve every clip to absolute time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult Flush(TimelineRequest timelineRequest);
+        /// <param name="timelineFlushRequest"></param>
+        /// <returns>TimelineResult</returns>
+        TimelineResult Flush(TimelineFlushRequest timelineFlushRequest);
 
         /// <summary>
         /// Flatten a timeline tree and resolve every clip to absolute time.
@@ -187,8 +187,8 @@ namespace tochiRes.osbTK.Api
         /// Flatten a timeline tree and resolve every clip to absolute time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="timelineFlushRequest"></param>
+        /// <returns>ApiResponse of TimelineResult</returns>
         /// <summary>
         /// Add a child timeline group and return the updated timeline.
         /// </summary>
@@ -196,9 +196,9 @@ namespace tochiRes.osbTK.Api
         /// Add a child timeline group and return the updated timeline.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult Group(TimelineRequest timelineRequest);
+        /// <param name="timelineGroupRequest"></param>
+        /// <returns>TimelineResult</returns>
+        TimelineResult Group(TimelineGroupRequest timelineGroupRequest);
 
         /// <summary>
         /// Add a child timeline group and return the updated timeline.
@@ -207,8 +207,8 @@ namespace tochiRes.osbTK.Api
         /// Add a child timeline group and return the updated timeline.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="timelineGroupRequest"></param>
+        /// <returns>ApiResponse of TimelineResult</returns>
         /// <summary>
         /// Overlay another timeline&#39;s clips and children onto a timeline.
         /// </summary>
@@ -216,9 +216,9 @@ namespace tochiRes.osbTK.Api
         /// Overlay another timeline&#39;s clips and children onto a timeline.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult Merge(TimelineRequest timelineRequest);
+        /// <param name="timelineMergeRequest"></param>
+        /// <returns>TimelineResult</returns>
+        TimelineResult Merge(TimelineMergeRequest timelineMergeRequest);
 
         /// <summary>
         /// Overlay another timeline&#39;s clips and children onto a timeline.
@@ -227,8 +227,8 @@ namespace tochiRes.osbTK.Api
         /// Overlay another timeline&#39;s clips and children onto a timeline.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="timelineMergeRequest"></param>
+        /// <returns>ApiResponse of TimelineResult</returns>
         /// <summary>
         /// Tile a timeline several times, optionally ping-ponging alternate copies.
         /// </summary>
@@ -236,9 +236,9 @@ namespace tochiRes.osbTK.Api
         /// Tile a timeline several times, optionally ping-ponging alternate copies.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult Repeat(TimelineRequest timelineRequest);
+        /// <param name="timelineRepeatRequest"></param>
+        /// <returns>TimelineResult</returns>
+        TimelineResult Repeat(TimelineRepeatRequest timelineRepeatRequest);
 
         /// <summary>
         /// Tile a timeline several times, optionally ping-ponging alternate copies.
@@ -247,8 +247,8 @@ namespace tochiRes.osbTK.Api
         /// Tile a timeline several times, optionally ping-ponging alternate copies.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="timelineRepeatRequest"></param>
+        /// <returns>ApiResponse of TimelineResult</returns>
         /// <summary>
         /// Reverse a timeline in time about a start and end time.
         /// </summary>
@@ -256,9 +256,9 @@ namespace tochiRes.osbTK.Api
         /// Reverse a timeline in time about a start and end time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult Reverse(TimelineRequest timelineRequest);
+        /// <param name="timelineReverseRequest"></param>
+        /// <returns>TimelineResult</returns>
+        TimelineResult Reverse(TimelineReverseRequest timelineReverseRequest);
 
         /// <summary>
         /// Reverse a timeline in time about a start and end time.
@@ -267,8 +267,8 @@ namespace tochiRes.osbTK.Api
         /// Reverse a timeline in time about a start and end time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="timelineReverseRequest"></param>
+        /// <returns>ApiResponse of TimelineResult</returns>
         /// <summary>
         /// Scale a timeline in time about an anchor by a factor.
         /// </summary>
@@ -276,9 +276,9 @@ namespace tochiRes.osbTK.Api
         /// Scale a timeline in time about an anchor by a factor.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult Scale(TimelineRequest timelineRequest);
+        /// <param name="timelineScaleRequest"></param>
+        /// <returns>TimelineResult</returns>
+        TimelineResult Scale(TimelineScaleRequest timelineScaleRequest);
 
         /// <summary>
         /// Scale a timeline in time about an anchor by a factor.
@@ -287,8 +287,8 @@ namespace tochiRes.osbTK.Api
         /// Scale a timeline in time about an anchor by a factor.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="timelineScaleRequest"></param>
+        /// <returns>ApiResponse of TimelineResult</returns>
         /// <summary>
         /// Shift a timeline and its children by a delta in milliseconds.
         /// </summary>
@@ -296,9 +296,9 @@ namespace tochiRes.osbTK.Api
         /// Shift a timeline and its children by a delta in milliseconds.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult Shift(TimelineRequest timelineRequest);
+        /// <param name="timelineShiftRequest"></param>
+        /// <returns>TimelineResult</returns>
+        TimelineResult Shift(TimelineShiftRequest timelineShiftRequest);
 
         /// <summary>
         /// Shift a timeline and its children by a delta in milliseconds.
@@ -307,8 +307,8 @@ namespace tochiRes.osbTK.Api
         /// Shift a timeline and its children by a delta in milliseconds.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="timelineShiftRequest"></param>
+        /// <returns>ApiResponse of TimelineResult</returns>
         /// <summary>
         /// Extract a sub-timeline over a time range and rebase it to zero.
         /// </summary>
@@ -316,9 +316,9 @@ namespace tochiRes.osbTK.Api
         /// Extract a sub-timeline over a time range and rebase it to zero.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult Slice(TimelineRequest timelineRequest);
+        /// <param name="timelineSliceRequest"></param>
+        /// <returns>TimelineResult</returns>
+        TimelineResult Slice(TimelineSliceRequest timelineSliceRequest);
 
         /// <summary>
         /// Extract a sub-timeline over a time range and rebase it to zero.
@@ -327,8 +327,8 @@ namespace tochiRes.osbTK.Api
         /// Extract a sub-timeline over a time range and rebase it to zero.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="timelineSliceRequest"></param>
+        /// <returns>ApiResponse of TimelineResult</returns>
         /// <summary>
         /// Offset each clip in a timeline by an index times a step.
         /// </summary>
@@ -336,9 +336,9 @@ namespace tochiRes.osbTK.Api
         /// Offset each clip in a timeline by an index times a step.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult Stagger(TimelineRequest timelineRequest);
+        /// <param name="timelineStaggerRequest"></param>
+        /// <returns>TimelineResult</returns>
+        TimelineResult Stagger(TimelineStaggerRequest timelineStaggerRequest);
 
         /// <summary>
         /// Offset each clip in a timeline by an index times a step.
@@ -347,8 +347,8 @@ namespace tochiRes.osbTK.Api
         /// Offset each clip in a timeline by an index times a step.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="timelineStaggerRequest"></param>
+        /// <returns>ApiResponse of TimelineResult</returns>
         /// <summary>
         /// Return a timeline&#39;s occupied start and end time, or null when empty.
         /// </summary>
@@ -356,9 +356,9 @@ namespace tochiRes.osbTK.Api
         /// Return a timeline&#39;s occupied start and end time, or null when empty.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult TimeRange(TimelineRequest timelineRequest);
+        /// <param name="timelineTimeRangeRequest"></param>
+        /// <returns>OptionalTimeRangeResult</returns>
+        OptionalTimeRangeResult TimeRange(TimelineTimeRangeRequest timelineTimeRangeRequest);
 
         /// <summary>
         /// Return a timeline&#39;s occupied start and end time, or null when empty.
@@ -367,8 +367,8 @@ namespace tochiRes.osbTK.Api
         /// Return a timeline&#39;s occupied start and end time, or null when empty.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="timelineTimeRangeRequest"></param>
+        /// <returns>ApiResponse of OptionalTimeRangeResult</returns>
         #endregion Synchronous Operations
     }
 
@@ -385,10 +385,10 @@ namespace tochiRes.osbTK.Api
         /// Add a keyframe channel clip to a timeline at a start time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineAddRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> AddAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of TimelineResult</returns>
+        System.Threading.Tasks.Task<TimelineResult> AddAsync(TimelineAddRequest timelineAddRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Add a keyframe channel clip to a timeline at a start time.
@@ -397,9 +397,9 @@ namespace tochiRes.osbTK.Api
         /// Add a keyframe channel clip to a timeline at a start time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineAddRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (TimelineResult)</returns>
         /// <summary>
         /// Return every clip in a timeline tree in shared time coordinates.
         /// </summary>
@@ -407,10 +407,10 @@ namespace tochiRes.osbTK.Api
         /// Return every clip in a timeline tree in shared time coordinates.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineAllClipsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> AllClipsAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of TimelineClipListResult</returns>
+        System.Threading.Tasks.Task<TimelineClipListResult> AllClipsAsync(TimelineAllClipsRequest timelineAllClipsRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Return every clip in a timeline tree in shared time coordinates.
@@ -419,9 +419,9 @@ namespace tochiRes.osbTK.Api
         /// Return every clip in a timeline tree in shared time coordinates.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineAllClipsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (TimelineClipListResult)</returns>
         /// <summary>
         /// Dispatch a raw timeline helper by name.
         /// </summary>
@@ -451,10 +451,10 @@ namespace tochiRes.osbTK.Api
         /// Create an empty timeline model.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="body"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> CallNewAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of TimelineResult</returns>
+        System.Threading.Tasks.Task<TimelineResult> CallNewAsync(Object body, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create an empty timeline model.
@@ -463,9 +463,9 @@ namespace tochiRes.osbTK.Api
         /// Create an empty timeline model.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="body"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (TimelineResult)</returns>
         /// <summary>
         /// Return the number of direct child timelines.
         /// </summary>
@@ -473,10 +473,10 @@ namespace tochiRes.osbTK.Api
         /// Return the number of direct child timelines.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineChildCountRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> ChildCountAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> ChildCountAsync(TimelineChildCountRequest timelineChildCountRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Return the number of direct child timelines.
@@ -485,9 +485,9 @@ namespace tochiRes.osbTK.Api
         /// Return the number of direct child timelines.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineChildCountRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
         /// Return the total number of clips across a timeline tree.
         /// </summary>
@@ -495,10 +495,10 @@ namespace tochiRes.osbTK.Api
         /// Return the total number of clips across a timeline tree.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineClipCountRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> ClipCountAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> ClipCountAsync(TimelineClipCountRequest timelineClipCountRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Return the total number of clips across a timeline tree.
@@ -507,9 +507,9 @@ namespace tochiRes.osbTK.Api
         /// Return the total number of clips across a timeline tree.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineClipCountRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
         /// Return a timeline tree&#39;s latest clip end time.
         /// </summary>
@@ -517,10 +517,10 @@ namespace tochiRes.osbTK.Api
         /// Return a timeline tree&#39;s latest clip end time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineDurationRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> DurationAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ScalarResult</returns>
+        System.Threading.Tasks.Task<ScalarResult> DurationAsync(TimelineDurationRequest timelineDurationRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Return a timeline tree&#39;s latest clip end time.
@@ -529,9 +529,9 @@ namespace tochiRes.osbTK.Api
         /// Return a timeline tree&#39;s latest clip end time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineDurationRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
         /// Flatten a timeline tree and resolve every clip to absolute time.
         /// </summary>
@@ -539,10 +539,10 @@ namespace tochiRes.osbTK.Api
         /// Flatten a timeline tree and resolve every clip to absolute time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineFlushRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> FlushAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of TimelineResult</returns>
+        System.Threading.Tasks.Task<TimelineResult> FlushAsync(TimelineFlushRequest timelineFlushRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Flatten a timeline tree and resolve every clip to absolute time.
@@ -551,9 +551,9 @@ namespace tochiRes.osbTK.Api
         /// Flatten a timeline tree and resolve every clip to absolute time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineFlushRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (TimelineResult)</returns>
         /// <summary>
         /// Add a child timeline group and return the updated timeline.
         /// </summary>
@@ -561,10 +561,10 @@ namespace tochiRes.osbTK.Api
         /// Add a child timeline group and return the updated timeline.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineGroupRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> GroupAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of TimelineResult</returns>
+        System.Threading.Tasks.Task<TimelineResult> GroupAsync(TimelineGroupRequest timelineGroupRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Add a child timeline group and return the updated timeline.
@@ -573,9 +573,9 @@ namespace tochiRes.osbTK.Api
         /// Add a child timeline group and return the updated timeline.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineGroupRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (TimelineResult)</returns>
         /// <summary>
         /// Overlay another timeline&#39;s clips and children onto a timeline.
         /// </summary>
@@ -583,10 +583,10 @@ namespace tochiRes.osbTK.Api
         /// Overlay another timeline&#39;s clips and children onto a timeline.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineMergeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> MergeAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of TimelineResult</returns>
+        System.Threading.Tasks.Task<TimelineResult> MergeAsync(TimelineMergeRequest timelineMergeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Overlay another timeline&#39;s clips and children onto a timeline.
@@ -595,9 +595,9 @@ namespace tochiRes.osbTK.Api
         /// Overlay another timeline&#39;s clips and children onto a timeline.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineMergeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (TimelineResult)</returns>
         /// <summary>
         /// Tile a timeline several times, optionally ping-ponging alternate copies.
         /// </summary>
@@ -605,10 +605,10 @@ namespace tochiRes.osbTK.Api
         /// Tile a timeline several times, optionally ping-ponging alternate copies.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineRepeatRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> RepeatAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of TimelineResult</returns>
+        System.Threading.Tasks.Task<TimelineResult> RepeatAsync(TimelineRepeatRequest timelineRepeatRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Tile a timeline several times, optionally ping-ponging alternate copies.
@@ -617,9 +617,9 @@ namespace tochiRes.osbTK.Api
         /// Tile a timeline several times, optionally ping-ponging alternate copies.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineRepeatRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (TimelineResult)</returns>
         /// <summary>
         /// Reverse a timeline in time about a start and end time.
         /// </summary>
@@ -627,10 +627,10 @@ namespace tochiRes.osbTK.Api
         /// Reverse a timeline in time about a start and end time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineReverseRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> ReverseAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of TimelineResult</returns>
+        System.Threading.Tasks.Task<TimelineResult> ReverseAsync(TimelineReverseRequest timelineReverseRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Reverse a timeline in time about a start and end time.
@@ -639,9 +639,9 @@ namespace tochiRes.osbTK.Api
         /// Reverse a timeline in time about a start and end time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineReverseRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (TimelineResult)</returns>
         /// <summary>
         /// Scale a timeline in time about an anchor by a factor.
         /// </summary>
@@ -649,10 +649,10 @@ namespace tochiRes.osbTK.Api
         /// Scale a timeline in time about an anchor by a factor.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineScaleRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> ScaleAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of TimelineResult</returns>
+        System.Threading.Tasks.Task<TimelineResult> ScaleAsync(TimelineScaleRequest timelineScaleRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Scale a timeline in time about an anchor by a factor.
@@ -661,9 +661,9 @@ namespace tochiRes.osbTK.Api
         /// Scale a timeline in time about an anchor by a factor.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineScaleRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (TimelineResult)</returns>
         /// <summary>
         /// Shift a timeline and its children by a delta in milliseconds.
         /// </summary>
@@ -671,10 +671,10 @@ namespace tochiRes.osbTK.Api
         /// Shift a timeline and its children by a delta in milliseconds.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineShiftRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> ShiftAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of TimelineResult</returns>
+        System.Threading.Tasks.Task<TimelineResult> ShiftAsync(TimelineShiftRequest timelineShiftRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Shift a timeline and its children by a delta in milliseconds.
@@ -683,9 +683,9 @@ namespace tochiRes.osbTK.Api
         /// Shift a timeline and its children by a delta in milliseconds.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineShiftRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (TimelineResult)</returns>
         /// <summary>
         /// Extract a sub-timeline over a time range and rebase it to zero.
         /// </summary>
@@ -693,10 +693,10 @@ namespace tochiRes.osbTK.Api
         /// Extract a sub-timeline over a time range and rebase it to zero.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineSliceRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> SliceAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of TimelineResult</returns>
+        System.Threading.Tasks.Task<TimelineResult> SliceAsync(TimelineSliceRequest timelineSliceRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Extract a sub-timeline over a time range and rebase it to zero.
@@ -705,9 +705,9 @@ namespace tochiRes.osbTK.Api
         /// Extract a sub-timeline over a time range and rebase it to zero.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineSliceRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (TimelineResult)</returns>
         /// <summary>
         /// Offset each clip in a timeline by an index times a step.
         /// </summary>
@@ -715,10 +715,10 @@ namespace tochiRes.osbTK.Api
         /// Offset each clip in a timeline by an index times a step.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineStaggerRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> StaggerAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of TimelineResult</returns>
+        System.Threading.Tasks.Task<TimelineResult> StaggerAsync(TimelineStaggerRequest timelineStaggerRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Offset each clip in a timeline by an index times a step.
@@ -727,9 +727,9 @@ namespace tochiRes.osbTK.Api
         /// Offset each clip in a timeline by an index times a step.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineStaggerRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (TimelineResult)</returns>
         /// <summary>
         /// Return a timeline&#39;s occupied start and end time, or null when empty.
         /// </summary>
@@ -737,10 +737,10 @@ namespace tochiRes.osbTK.Api
         /// Return a timeline&#39;s occupied start and end time, or null when empty.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineTimeRangeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> TimeRangeAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of OptionalTimeRangeResult</returns>
+        System.Threading.Tasks.Task<OptionalTimeRangeResult> TimeRangeAsync(TimelineTimeRangeRequest timelineTimeRangeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Return a timeline&#39;s occupied start and end time, or null when empty.
@@ -749,9 +749,9 @@ namespace tochiRes.osbTK.Api
         /// Return a timeline&#39;s occupied start and end time, or null when empty.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineTimeRangeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (OptionalTimeRangeResult)</returns>
         #endregion Asynchronous Operations
     }
 
@@ -969,11 +969,11 @@ namespace tochiRes.osbTK.Api
         /// Add a keyframe channel clip to a timeline at a start time. Add a keyframe channel clip to a timeline at a start time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult Add(TimelineRequest timelineRequest)
+        /// <param name="timelineAddRequest"></param>
+        /// <returns>TimelineResult</returns>
+        public TimelineResult Add(TimelineAddRequest timelineAddRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _AddWithHttpInfo(timelineRequest);
+            tochiRes.osbTK.Client.ApiResponse<TimelineResult> localVarResponse = _AddWithHttpInfo(timelineAddRequest);
             return localVarResponse.Data;
         }
 
@@ -981,13 +981,13 @@ namespace tochiRes.osbTK.Api
         /// Add a keyframe channel clip to a timeline at a start time. Add a keyframe channel clip to a timeline at a start time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _AddWithHttpInfo(TimelineRequest timelineRequest)
+        /// <param name="timelineAddRequest"></param>
+        /// <returns>ApiResponse of TimelineResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<TimelineResult> _AddWithHttpInfo(TimelineAddRequest timelineAddRequest)
         {
-            // verify the required parameter 'timelineRequest' is set
-            if (timelineRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineRequest' when calling TimelineAPI->Add");
+            // verify the required parameter 'timelineAddRequest' is set
+            if (timelineAddRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineAddRequest' when calling TimelineAPI->Add");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -1006,11 +1006,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = timelineRequest;
+            localVarRequestOptions.Data = timelineAddRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Timeline.add", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<TimelineResult>("/bridge/Timeline.add", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1025,12 +1025,12 @@ namespace tochiRes.osbTK.Api
         /// Add a keyframe channel clip to a timeline at a start time. Add a keyframe channel clip to a timeline at a start time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineAddRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> AddAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of TimelineResult</returns>
+        public async System.Threading.Tasks.Task<TimelineResult> AddAsync(TimelineAddRequest timelineAddRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _AddWithHttpInfoAsync(timelineRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<TimelineResult> localVarResponse = await _AddWithHttpInfoAsync(timelineAddRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1038,14 +1038,14 @@ namespace tochiRes.osbTK.Api
         /// Add a keyframe channel clip to a timeline at a start time. Add a keyframe channel clip to a timeline at a start time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineAddRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _AddWithHttpInfoAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (TimelineResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<TimelineResult>> _AddWithHttpInfoAsync(TimelineAddRequest timelineAddRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'timelineRequest' is set
-            if (timelineRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineRequest' when calling TimelineAPI->Add");
+            // verify the required parameter 'timelineAddRequest' is set
+            if (timelineAddRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineAddRequest' when calling TimelineAPI->Add");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -1066,12 +1066,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = timelineRequest;
+            localVarRequestOptions.Data = timelineAddRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Timeline.add", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<TimelineResult>("/bridge/Timeline.add", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -1086,11 +1086,11 @@ namespace tochiRes.osbTK.Api
         /// Return every clip in a timeline tree in shared time coordinates. Return every clip in a timeline tree in shared time coordinates.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult AllClips(TimelineRequest timelineRequest)
+        /// <param name="timelineAllClipsRequest"></param>
+        /// <returns>TimelineClipListResult</returns>
+        public TimelineClipListResult AllClips(TimelineAllClipsRequest timelineAllClipsRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _AllClipsWithHttpInfo(timelineRequest);
+            tochiRes.osbTK.Client.ApiResponse<TimelineClipListResult> localVarResponse = _AllClipsWithHttpInfo(timelineAllClipsRequest);
             return localVarResponse.Data;
         }
 
@@ -1098,13 +1098,13 @@ namespace tochiRes.osbTK.Api
         /// Return every clip in a timeline tree in shared time coordinates. Return every clip in a timeline tree in shared time coordinates.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _AllClipsWithHttpInfo(TimelineRequest timelineRequest)
+        /// <param name="timelineAllClipsRequest"></param>
+        /// <returns>ApiResponse of TimelineClipListResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<TimelineClipListResult> _AllClipsWithHttpInfo(TimelineAllClipsRequest timelineAllClipsRequest)
         {
-            // verify the required parameter 'timelineRequest' is set
-            if (timelineRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineRequest' when calling TimelineAPI->AllClips");
+            // verify the required parameter 'timelineAllClipsRequest' is set
+            if (timelineAllClipsRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineAllClipsRequest' when calling TimelineAPI->AllClips");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -1123,11 +1123,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = timelineRequest;
+            localVarRequestOptions.Data = timelineAllClipsRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Timeline.allClips", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<TimelineClipListResult>("/bridge/Timeline.allClips", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1142,12 +1142,12 @@ namespace tochiRes.osbTK.Api
         /// Return every clip in a timeline tree in shared time coordinates. Return every clip in a timeline tree in shared time coordinates.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineAllClipsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> AllClipsAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of TimelineClipListResult</returns>
+        public async System.Threading.Tasks.Task<TimelineClipListResult> AllClipsAsync(TimelineAllClipsRequest timelineAllClipsRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _AllClipsWithHttpInfoAsync(timelineRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<TimelineClipListResult> localVarResponse = await _AllClipsWithHttpInfoAsync(timelineAllClipsRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1155,14 +1155,14 @@ namespace tochiRes.osbTK.Api
         /// Return every clip in a timeline tree in shared time coordinates. Return every clip in a timeline tree in shared time coordinates.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineAllClipsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _AllClipsWithHttpInfoAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (TimelineClipListResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<TimelineClipListResult>> _AllClipsWithHttpInfoAsync(TimelineAllClipsRequest timelineAllClipsRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'timelineRequest' is set
-            if (timelineRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineRequest' when calling TimelineAPI->AllClips");
+            // verify the required parameter 'timelineAllClipsRequest' is set
+            if (timelineAllClipsRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineAllClipsRequest' when calling TimelineAPI->AllClips");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -1183,12 +1183,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = timelineRequest;
+            localVarRequestOptions.Data = timelineAllClipsRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Timeline.allClips", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<TimelineClipListResult>("/bridge/Timeline.allClips", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -1320,11 +1320,11 @@ namespace tochiRes.osbTK.Api
         /// Create an empty timeline model. Create an empty timeline model.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult CallNew(TimelineRequest timelineRequest)
+        /// <param name="body"></param>
+        /// <returns>TimelineResult</returns>
+        public TimelineResult CallNew(Object body)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _CallNewWithHttpInfo(timelineRequest);
+            tochiRes.osbTK.Client.ApiResponse<TimelineResult> localVarResponse = _CallNewWithHttpInfo(body);
             return localVarResponse.Data;
         }
 
@@ -1332,13 +1332,13 @@ namespace tochiRes.osbTK.Api
         /// Create an empty timeline model. Create an empty timeline model.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _CallNewWithHttpInfo(TimelineRequest timelineRequest)
+        /// <param name="body"></param>
+        /// <returns>ApiResponse of TimelineResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<TimelineResult> _CallNewWithHttpInfo(Object body)
         {
-            // verify the required parameter 'timelineRequest' is set
-            if (timelineRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineRequest' when calling TimelineAPI->CallNew");
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'body' when calling TimelineAPI->CallNew");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -1357,11 +1357,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = timelineRequest;
+            localVarRequestOptions.Data = body;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Timeline.new", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<TimelineResult>("/bridge/Timeline.new", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1376,12 +1376,12 @@ namespace tochiRes.osbTK.Api
         /// Create an empty timeline model. Create an empty timeline model.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="body"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> CallNewAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of TimelineResult</returns>
+        public async System.Threading.Tasks.Task<TimelineResult> CallNewAsync(Object body, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _CallNewWithHttpInfoAsync(timelineRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<TimelineResult> localVarResponse = await _CallNewWithHttpInfoAsync(body, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1389,14 +1389,14 @@ namespace tochiRes.osbTK.Api
         /// Create an empty timeline model. Create an empty timeline model.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="body"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _CallNewWithHttpInfoAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (TimelineResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<TimelineResult>> _CallNewWithHttpInfoAsync(Object body, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'timelineRequest' is set
-            if (timelineRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineRequest' when calling TimelineAPI->CallNew");
+            // verify the required parameter 'body' is set
+            if (body == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'body' when calling TimelineAPI->CallNew");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -1417,12 +1417,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = timelineRequest;
+            localVarRequestOptions.Data = body;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Timeline.new", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<TimelineResult>("/bridge/Timeline.new", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -1437,11 +1437,11 @@ namespace tochiRes.osbTK.Api
         /// Return the number of direct child timelines. Return the number of direct child timelines.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult ChildCount(TimelineRequest timelineRequest)
+        /// <param name="timelineChildCountRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult ChildCount(TimelineChildCountRequest timelineChildCountRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _ChildCountWithHttpInfo(timelineRequest);
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _ChildCountWithHttpInfo(timelineChildCountRequest);
             return localVarResponse.Data;
         }
 
@@ -1449,13 +1449,13 @@ namespace tochiRes.osbTK.Api
         /// Return the number of direct child timelines. Return the number of direct child timelines.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _ChildCountWithHttpInfo(TimelineRequest timelineRequest)
+        /// <param name="timelineChildCountRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _ChildCountWithHttpInfo(TimelineChildCountRequest timelineChildCountRequest)
         {
-            // verify the required parameter 'timelineRequest' is set
-            if (timelineRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineRequest' when calling TimelineAPI->ChildCount");
+            // verify the required parameter 'timelineChildCountRequest' is set
+            if (timelineChildCountRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineChildCountRequest' when calling TimelineAPI->ChildCount");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -1474,11 +1474,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = timelineRequest;
+            localVarRequestOptions.Data = timelineChildCountRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Timeline.childCount", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<ScalarResult>("/bridge/Timeline.childCount", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1493,12 +1493,12 @@ namespace tochiRes.osbTK.Api
         /// Return the number of direct child timelines. Return the number of direct child timelines.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineChildCountRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> ChildCountAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> ChildCountAsync(TimelineChildCountRequest timelineChildCountRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _ChildCountWithHttpInfoAsync(timelineRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _ChildCountWithHttpInfoAsync(timelineChildCountRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1506,14 +1506,14 @@ namespace tochiRes.osbTK.Api
         /// Return the number of direct child timelines. Return the number of direct child timelines.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineChildCountRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _ChildCountWithHttpInfoAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _ChildCountWithHttpInfoAsync(TimelineChildCountRequest timelineChildCountRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'timelineRequest' is set
-            if (timelineRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineRequest' when calling TimelineAPI->ChildCount");
+            // verify the required parameter 'timelineChildCountRequest' is set
+            if (timelineChildCountRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineChildCountRequest' when calling TimelineAPI->ChildCount");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -1534,12 +1534,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = timelineRequest;
+            localVarRequestOptions.Data = timelineChildCountRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Timeline.childCount", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/bridge/Timeline.childCount", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -1554,11 +1554,11 @@ namespace tochiRes.osbTK.Api
         /// Return the total number of clips across a timeline tree. Return the total number of clips across a timeline tree.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult ClipCount(TimelineRequest timelineRequest)
+        /// <param name="timelineClipCountRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult ClipCount(TimelineClipCountRequest timelineClipCountRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _ClipCountWithHttpInfo(timelineRequest);
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _ClipCountWithHttpInfo(timelineClipCountRequest);
             return localVarResponse.Data;
         }
 
@@ -1566,13 +1566,13 @@ namespace tochiRes.osbTK.Api
         /// Return the total number of clips across a timeline tree. Return the total number of clips across a timeline tree.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _ClipCountWithHttpInfo(TimelineRequest timelineRequest)
+        /// <param name="timelineClipCountRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _ClipCountWithHttpInfo(TimelineClipCountRequest timelineClipCountRequest)
         {
-            // verify the required parameter 'timelineRequest' is set
-            if (timelineRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineRequest' when calling TimelineAPI->ClipCount");
+            // verify the required parameter 'timelineClipCountRequest' is set
+            if (timelineClipCountRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineClipCountRequest' when calling TimelineAPI->ClipCount");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -1591,11 +1591,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = timelineRequest;
+            localVarRequestOptions.Data = timelineClipCountRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Timeline.clipCount", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<ScalarResult>("/bridge/Timeline.clipCount", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1610,12 +1610,12 @@ namespace tochiRes.osbTK.Api
         /// Return the total number of clips across a timeline tree. Return the total number of clips across a timeline tree.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineClipCountRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> ClipCountAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> ClipCountAsync(TimelineClipCountRequest timelineClipCountRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _ClipCountWithHttpInfoAsync(timelineRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _ClipCountWithHttpInfoAsync(timelineClipCountRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1623,14 +1623,14 @@ namespace tochiRes.osbTK.Api
         /// Return the total number of clips across a timeline tree. Return the total number of clips across a timeline tree.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineClipCountRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _ClipCountWithHttpInfoAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _ClipCountWithHttpInfoAsync(TimelineClipCountRequest timelineClipCountRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'timelineRequest' is set
-            if (timelineRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineRequest' when calling TimelineAPI->ClipCount");
+            // verify the required parameter 'timelineClipCountRequest' is set
+            if (timelineClipCountRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineClipCountRequest' when calling TimelineAPI->ClipCount");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -1651,12 +1651,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = timelineRequest;
+            localVarRequestOptions.Data = timelineClipCountRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Timeline.clipCount", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/bridge/Timeline.clipCount", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -1671,11 +1671,11 @@ namespace tochiRes.osbTK.Api
         /// Return a timeline tree&#39;s latest clip end time. Return a timeline tree&#39;s latest clip end time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult Duration(TimelineRequest timelineRequest)
+        /// <param name="timelineDurationRequest"></param>
+        /// <returns>ScalarResult</returns>
+        public ScalarResult Duration(TimelineDurationRequest timelineDurationRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _DurationWithHttpInfo(timelineRequest);
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = _DurationWithHttpInfo(timelineDurationRequest);
             return localVarResponse.Data;
         }
 
@@ -1683,13 +1683,13 @@ namespace tochiRes.osbTK.Api
         /// Return a timeline tree&#39;s latest clip end time. Return a timeline tree&#39;s latest clip end time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _DurationWithHttpInfo(TimelineRequest timelineRequest)
+        /// <param name="timelineDurationRequest"></param>
+        /// <returns>ApiResponse of ScalarResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ScalarResult> _DurationWithHttpInfo(TimelineDurationRequest timelineDurationRequest)
         {
-            // verify the required parameter 'timelineRequest' is set
-            if (timelineRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineRequest' when calling TimelineAPI->Duration");
+            // verify the required parameter 'timelineDurationRequest' is set
+            if (timelineDurationRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineDurationRequest' when calling TimelineAPI->Duration");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -1708,11 +1708,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = timelineRequest;
+            localVarRequestOptions.Data = timelineDurationRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Timeline.duration", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<ScalarResult>("/bridge/Timeline.duration", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1727,12 +1727,12 @@ namespace tochiRes.osbTK.Api
         /// Return a timeline tree&#39;s latest clip end time. Return a timeline tree&#39;s latest clip end time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineDurationRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> DurationAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ScalarResult</returns>
+        public async System.Threading.Tasks.Task<ScalarResult> DurationAsync(TimelineDurationRequest timelineDurationRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _DurationWithHttpInfoAsync(timelineRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<ScalarResult> localVarResponse = await _DurationWithHttpInfoAsync(timelineDurationRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1740,14 +1740,14 @@ namespace tochiRes.osbTK.Api
         /// Return a timeline tree&#39;s latest clip end time. Return a timeline tree&#39;s latest clip end time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineDurationRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _DurationWithHttpInfoAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (ScalarResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ScalarResult>> _DurationWithHttpInfoAsync(TimelineDurationRequest timelineDurationRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'timelineRequest' is set
-            if (timelineRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineRequest' when calling TimelineAPI->Duration");
+            // verify the required parameter 'timelineDurationRequest' is set
+            if (timelineDurationRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineDurationRequest' when calling TimelineAPI->Duration");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -1768,12 +1768,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = timelineRequest;
+            localVarRequestOptions.Data = timelineDurationRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Timeline.duration", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ScalarResult>("/bridge/Timeline.duration", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -1788,11 +1788,11 @@ namespace tochiRes.osbTK.Api
         /// Flatten a timeline tree and resolve every clip to absolute time. Flatten a timeline tree and resolve every clip to absolute time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult Flush(TimelineRequest timelineRequest)
+        /// <param name="timelineFlushRequest"></param>
+        /// <returns>TimelineResult</returns>
+        public TimelineResult Flush(TimelineFlushRequest timelineFlushRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _FlushWithHttpInfo(timelineRequest);
+            tochiRes.osbTK.Client.ApiResponse<TimelineResult> localVarResponse = _FlushWithHttpInfo(timelineFlushRequest);
             return localVarResponse.Data;
         }
 
@@ -1800,13 +1800,13 @@ namespace tochiRes.osbTK.Api
         /// Flatten a timeline tree and resolve every clip to absolute time. Flatten a timeline tree and resolve every clip to absolute time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _FlushWithHttpInfo(TimelineRequest timelineRequest)
+        /// <param name="timelineFlushRequest"></param>
+        /// <returns>ApiResponse of TimelineResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<TimelineResult> _FlushWithHttpInfo(TimelineFlushRequest timelineFlushRequest)
         {
-            // verify the required parameter 'timelineRequest' is set
-            if (timelineRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineRequest' when calling TimelineAPI->Flush");
+            // verify the required parameter 'timelineFlushRequest' is set
+            if (timelineFlushRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineFlushRequest' when calling TimelineAPI->Flush");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -1825,11 +1825,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = timelineRequest;
+            localVarRequestOptions.Data = timelineFlushRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Timeline.flush", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<TimelineResult>("/bridge/Timeline.flush", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1844,12 +1844,12 @@ namespace tochiRes.osbTK.Api
         /// Flatten a timeline tree and resolve every clip to absolute time. Flatten a timeline tree and resolve every clip to absolute time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineFlushRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> FlushAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of TimelineResult</returns>
+        public async System.Threading.Tasks.Task<TimelineResult> FlushAsync(TimelineFlushRequest timelineFlushRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _FlushWithHttpInfoAsync(timelineRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<TimelineResult> localVarResponse = await _FlushWithHttpInfoAsync(timelineFlushRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1857,14 +1857,14 @@ namespace tochiRes.osbTK.Api
         /// Flatten a timeline tree and resolve every clip to absolute time. Flatten a timeline tree and resolve every clip to absolute time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineFlushRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _FlushWithHttpInfoAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (TimelineResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<TimelineResult>> _FlushWithHttpInfoAsync(TimelineFlushRequest timelineFlushRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'timelineRequest' is set
-            if (timelineRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineRequest' when calling TimelineAPI->Flush");
+            // verify the required parameter 'timelineFlushRequest' is set
+            if (timelineFlushRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineFlushRequest' when calling TimelineAPI->Flush");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -1885,12 +1885,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = timelineRequest;
+            localVarRequestOptions.Data = timelineFlushRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Timeline.flush", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<TimelineResult>("/bridge/Timeline.flush", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -1905,11 +1905,11 @@ namespace tochiRes.osbTK.Api
         /// Add a child timeline group and return the updated timeline. Add a child timeline group and return the updated timeline.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult Group(TimelineRequest timelineRequest)
+        /// <param name="timelineGroupRequest"></param>
+        /// <returns>TimelineResult</returns>
+        public TimelineResult Group(TimelineGroupRequest timelineGroupRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _GroupWithHttpInfo(timelineRequest);
+            tochiRes.osbTK.Client.ApiResponse<TimelineResult> localVarResponse = _GroupWithHttpInfo(timelineGroupRequest);
             return localVarResponse.Data;
         }
 
@@ -1917,13 +1917,13 @@ namespace tochiRes.osbTK.Api
         /// Add a child timeline group and return the updated timeline. Add a child timeline group and return the updated timeline.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _GroupWithHttpInfo(TimelineRequest timelineRequest)
+        /// <param name="timelineGroupRequest"></param>
+        /// <returns>ApiResponse of TimelineResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<TimelineResult> _GroupWithHttpInfo(TimelineGroupRequest timelineGroupRequest)
         {
-            // verify the required parameter 'timelineRequest' is set
-            if (timelineRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineRequest' when calling TimelineAPI->Group");
+            // verify the required parameter 'timelineGroupRequest' is set
+            if (timelineGroupRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineGroupRequest' when calling TimelineAPI->Group");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -1942,11 +1942,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = timelineRequest;
+            localVarRequestOptions.Data = timelineGroupRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Timeline.group", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<TimelineResult>("/bridge/Timeline.group", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1961,12 +1961,12 @@ namespace tochiRes.osbTK.Api
         /// Add a child timeline group and return the updated timeline. Add a child timeline group and return the updated timeline.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineGroupRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> GroupAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of TimelineResult</returns>
+        public async System.Threading.Tasks.Task<TimelineResult> GroupAsync(TimelineGroupRequest timelineGroupRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _GroupWithHttpInfoAsync(timelineRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<TimelineResult> localVarResponse = await _GroupWithHttpInfoAsync(timelineGroupRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1974,14 +1974,14 @@ namespace tochiRes.osbTK.Api
         /// Add a child timeline group and return the updated timeline. Add a child timeline group and return the updated timeline.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineGroupRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _GroupWithHttpInfoAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (TimelineResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<TimelineResult>> _GroupWithHttpInfoAsync(TimelineGroupRequest timelineGroupRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'timelineRequest' is set
-            if (timelineRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineRequest' when calling TimelineAPI->Group");
+            // verify the required parameter 'timelineGroupRequest' is set
+            if (timelineGroupRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineGroupRequest' when calling TimelineAPI->Group");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2002,12 +2002,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = timelineRequest;
+            localVarRequestOptions.Data = timelineGroupRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Timeline.group", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<TimelineResult>("/bridge/Timeline.group", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -2022,11 +2022,11 @@ namespace tochiRes.osbTK.Api
         /// Overlay another timeline&#39;s clips and children onto a timeline. Overlay another timeline&#39;s clips and children onto a timeline.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult Merge(TimelineRequest timelineRequest)
+        /// <param name="timelineMergeRequest"></param>
+        /// <returns>TimelineResult</returns>
+        public TimelineResult Merge(TimelineMergeRequest timelineMergeRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _MergeWithHttpInfo(timelineRequest);
+            tochiRes.osbTK.Client.ApiResponse<TimelineResult> localVarResponse = _MergeWithHttpInfo(timelineMergeRequest);
             return localVarResponse.Data;
         }
 
@@ -2034,13 +2034,13 @@ namespace tochiRes.osbTK.Api
         /// Overlay another timeline&#39;s clips and children onto a timeline. Overlay another timeline&#39;s clips and children onto a timeline.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _MergeWithHttpInfo(TimelineRequest timelineRequest)
+        /// <param name="timelineMergeRequest"></param>
+        /// <returns>ApiResponse of TimelineResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<TimelineResult> _MergeWithHttpInfo(TimelineMergeRequest timelineMergeRequest)
         {
-            // verify the required parameter 'timelineRequest' is set
-            if (timelineRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineRequest' when calling TimelineAPI->Merge");
+            // verify the required parameter 'timelineMergeRequest' is set
+            if (timelineMergeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineMergeRequest' when calling TimelineAPI->Merge");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -2059,11 +2059,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = timelineRequest;
+            localVarRequestOptions.Data = timelineMergeRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Timeline.merge", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<TimelineResult>("/bridge/Timeline.merge", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -2078,12 +2078,12 @@ namespace tochiRes.osbTK.Api
         /// Overlay another timeline&#39;s clips and children onto a timeline. Overlay another timeline&#39;s clips and children onto a timeline.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineMergeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> MergeAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of TimelineResult</returns>
+        public async System.Threading.Tasks.Task<TimelineResult> MergeAsync(TimelineMergeRequest timelineMergeRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _MergeWithHttpInfoAsync(timelineRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<TimelineResult> localVarResponse = await _MergeWithHttpInfoAsync(timelineMergeRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2091,14 +2091,14 @@ namespace tochiRes.osbTK.Api
         /// Overlay another timeline&#39;s clips and children onto a timeline. Overlay another timeline&#39;s clips and children onto a timeline.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineMergeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _MergeWithHttpInfoAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (TimelineResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<TimelineResult>> _MergeWithHttpInfoAsync(TimelineMergeRequest timelineMergeRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'timelineRequest' is set
-            if (timelineRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineRequest' when calling TimelineAPI->Merge");
+            // verify the required parameter 'timelineMergeRequest' is set
+            if (timelineMergeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineMergeRequest' when calling TimelineAPI->Merge");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2119,12 +2119,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = timelineRequest;
+            localVarRequestOptions.Data = timelineMergeRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Timeline.merge", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<TimelineResult>("/bridge/Timeline.merge", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -2139,11 +2139,11 @@ namespace tochiRes.osbTK.Api
         /// Tile a timeline several times, optionally ping-ponging alternate copies. Tile a timeline several times, optionally ping-ponging alternate copies.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult Repeat(TimelineRequest timelineRequest)
+        /// <param name="timelineRepeatRequest"></param>
+        /// <returns>TimelineResult</returns>
+        public TimelineResult Repeat(TimelineRepeatRequest timelineRepeatRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _RepeatWithHttpInfo(timelineRequest);
+            tochiRes.osbTK.Client.ApiResponse<TimelineResult> localVarResponse = _RepeatWithHttpInfo(timelineRepeatRequest);
             return localVarResponse.Data;
         }
 
@@ -2151,13 +2151,13 @@ namespace tochiRes.osbTK.Api
         /// Tile a timeline several times, optionally ping-ponging alternate copies. Tile a timeline several times, optionally ping-ponging alternate copies.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _RepeatWithHttpInfo(TimelineRequest timelineRequest)
+        /// <param name="timelineRepeatRequest"></param>
+        /// <returns>ApiResponse of TimelineResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<TimelineResult> _RepeatWithHttpInfo(TimelineRepeatRequest timelineRepeatRequest)
         {
-            // verify the required parameter 'timelineRequest' is set
-            if (timelineRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineRequest' when calling TimelineAPI->Repeat");
+            // verify the required parameter 'timelineRepeatRequest' is set
+            if (timelineRepeatRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineRepeatRequest' when calling TimelineAPI->Repeat");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -2176,11 +2176,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = timelineRequest;
+            localVarRequestOptions.Data = timelineRepeatRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Timeline.repeat", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<TimelineResult>("/bridge/Timeline.repeat", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -2195,12 +2195,12 @@ namespace tochiRes.osbTK.Api
         /// Tile a timeline several times, optionally ping-ponging alternate copies. Tile a timeline several times, optionally ping-ponging alternate copies.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineRepeatRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> RepeatAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of TimelineResult</returns>
+        public async System.Threading.Tasks.Task<TimelineResult> RepeatAsync(TimelineRepeatRequest timelineRepeatRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _RepeatWithHttpInfoAsync(timelineRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<TimelineResult> localVarResponse = await _RepeatWithHttpInfoAsync(timelineRepeatRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2208,14 +2208,14 @@ namespace tochiRes.osbTK.Api
         /// Tile a timeline several times, optionally ping-ponging alternate copies. Tile a timeline several times, optionally ping-ponging alternate copies.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineRepeatRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _RepeatWithHttpInfoAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (TimelineResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<TimelineResult>> _RepeatWithHttpInfoAsync(TimelineRepeatRequest timelineRepeatRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'timelineRequest' is set
-            if (timelineRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineRequest' when calling TimelineAPI->Repeat");
+            // verify the required parameter 'timelineRepeatRequest' is set
+            if (timelineRepeatRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineRepeatRequest' when calling TimelineAPI->Repeat");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2236,12 +2236,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = timelineRequest;
+            localVarRequestOptions.Data = timelineRepeatRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Timeline.repeat", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<TimelineResult>("/bridge/Timeline.repeat", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -2256,11 +2256,11 @@ namespace tochiRes.osbTK.Api
         /// Reverse a timeline in time about a start and end time. Reverse a timeline in time about a start and end time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult Reverse(TimelineRequest timelineRequest)
+        /// <param name="timelineReverseRequest"></param>
+        /// <returns>TimelineResult</returns>
+        public TimelineResult Reverse(TimelineReverseRequest timelineReverseRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _ReverseWithHttpInfo(timelineRequest);
+            tochiRes.osbTK.Client.ApiResponse<TimelineResult> localVarResponse = _ReverseWithHttpInfo(timelineReverseRequest);
             return localVarResponse.Data;
         }
 
@@ -2268,13 +2268,13 @@ namespace tochiRes.osbTK.Api
         /// Reverse a timeline in time about a start and end time. Reverse a timeline in time about a start and end time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _ReverseWithHttpInfo(TimelineRequest timelineRequest)
+        /// <param name="timelineReverseRequest"></param>
+        /// <returns>ApiResponse of TimelineResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<TimelineResult> _ReverseWithHttpInfo(TimelineReverseRequest timelineReverseRequest)
         {
-            // verify the required parameter 'timelineRequest' is set
-            if (timelineRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineRequest' when calling TimelineAPI->Reverse");
+            // verify the required parameter 'timelineReverseRequest' is set
+            if (timelineReverseRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineReverseRequest' when calling TimelineAPI->Reverse");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -2293,11 +2293,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = timelineRequest;
+            localVarRequestOptions.Data = timelineReverseRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Timeline.reverse", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<TimelineResult>("/bridge/Timeline.reverse", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -2312,12 +2312,12 @@ namespace tochiRes.osbTK.Api
         /// Reverse a timeline in time about a start and end time. Reverse a timeline in time about a start and end time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineReverseRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> ReverseAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of TimelineResult</returns>
+        public async System.Threading.Tasks.Task<TimelineResult> ReverseAsync(TimelineReverseRequest timelineReverseRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _ReverseWithHttpInfoAsync(timelineRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<TimelineResult> localVarResponse = await _ReverseWithHttpInfoAsync(timelineReverseRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2325,14 +2325,14 @@ namespace tochiRes.osbTK.Api
         /// Reverse a timeline in time about a start and end time. Reverse a timeline in time about a start and end time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineReverseRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _ReverseWithHttpInfoAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (TimelineResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<TimelineResult>> _ReverseWithHttpInfoAsync(TimelineReverseRequest timelineReverseRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'timelineRequest' is set
-            if (timelineRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineRequest' when calling TimelineAPI->Reverse");
+            // verify the required parameter 'timelineReverseRequest' is set
+            if (timelineReverseRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineReverseRequest' when calling TimelineAPI->Reverse");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2353,12 +2353,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = timelineRequest;
+            localVarRequestOptions.Data = timelineReverseRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Timeline.reverse", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<TimelineResult>("/bridge/Timeline.reverse", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -2373,11 +2373,11 @@ namespace tochiRes.osbTK.Api
         /// Scale a timeline in time about an anchor by a factor. Scale a timeline in time about an anchor by a factor.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult Scale(TimelineRequest timelineRequest)
+        /// <param name="timelineScaleRequest"></param>
+        /// <returns>TimelineResult</returns>
+        public TimelineResult Scale(TimelineScaleRequest timelineScaleRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _ScaleWithHttpInfo(timelineRequest);
+            tochiRes.osbTK.Client.ApiResponse<TimelineResult> localVarResponse = _ScaleWithHttpInfo(timelineScaleRequest);
             return localVarResponse.Data;
         }
 
@@ -2385,13 +2385,13 @@ namespace tochiRes.osbTK.Api
         /// Scale a timeline in time about an anchor by a factor. Scale a timeline in time about an anchor by a factor.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _ScaleWithHttpInfo(TimelineRequest timelineRequest)
+        /// <param name="timelineScaleRequest"></param>
+        /// <returns>ApiResponse of TimelineResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<TimelineResult> _ScaleWithHttpInfo(TimelineScaleRequest timelineScaleRequest)
         {
-            // verify the required parameter 'timelineRequest' is set
-            if (timelineRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineRequest' when calling TimelineAPI->Scale");
+            // verify the required parameter 'timelineScaleRequest' is set
+            if (timelineScaleRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineScaleRequest' when calling TimelineAPI->Scale");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -2410,11 +2410,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = timelineRequest;
+            localVarRequestOptions.Data = timelineScaleRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Timeline.scale", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<TimelineResult>("/bridge/Timeline.scale", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -2429,12 +2429,12 @@ namespace tochiRes.osbTK.Api
         /// Scale a timeline in time about an anchor by a factor. Scale a timeline in time about an anchor by a factor.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineScaleRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> ScaleAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of TimelineResult</returns>
+        public async System.Threading.Tasks.Task<TimelineResult> ScaleAsync(TimelineScaleRequest timelineScaleRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _ScaleWithHttpInfoAsync(timelineRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<TimelineResult> localVarResponse = await _ScaleWithHttpInfoAsync(timelineScaleRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2442,14 +2442,14 @@ namespace tochiRes.osbTK.Api
         /// Scale a timeline in time about an anchor by a factor. Scale a timeline in time about an anchor by a factor.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineScaleRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _ScaleWithHttpInfoAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (TimelineResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<TimelineResult>> _ScaleWithHttpInfoAsync(TimelineScaleRequest timelineScaleRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'timelineRequest' is set
-            if (timelineRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineRequest' when calling TimelineAPI->Scale");
+            // verify the required parameter 'timelineScaleRequest' is set
+            if (timelineScaleRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineScaleRequest' when calling TimelineAPI->Scale");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2470,12 +2470,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = timelineRequest;
+            localVarRequestOptions.Data = timelineScaleRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Timeline.scale", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<TimelineResult>("/bridge/Timeline.scale", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -2490,11 +2490,11 @@ namespace tochiRes.osbTK.Api
         /// Shift a timeline and its children by a delta in milliseconds. Shift a timeline and its children by a delta in milliseconds.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult Shift(TimelineRequest timelineRequest)
+        /// <param name="timelineShiftRequest"></param>
+        /// <returns>TimelineResult</returns>
+        public TimelineResult Shift(TimelineShiftRequest timelineShiftRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _ShiftWithHttpInfo(timelineRequest);
+            tochiRes.osbTK.Client.ApiResponse<TimelineResult> localVarResponse = _ShiftWithHttpInfo(timelineShiftRequest);
             return localVarResponse.Data;
         }
 
@@ -2502,13 +2502,13 @@ namespace tochiRes.osbTK.Api
         /// Shift a timeline and its children by a delta in milliseconds. Shift a timeline and its children by a delta in milliseconds.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _ShiftWithHttpInfo(TimelineRequest timelineRequest)
+        /// <param name="timelineShiftRequest"></param>
+        /// <returns>ApiResponse of TimelineResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<TimelineResult> _ShiftWithHttpInfo(TimelineShiftRequest timelineShiftRequest)
         {
-            // verify the required parameter 'timelineRequest' is set
-            if (timelineRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineRequest' when calling TimelineAPI->Shift");
+            // verify the required parameter 'timelineShiftRequest' is set
+            if (timelineShiftRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineShiftRequest' when calling TimelineAPI->Shift");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -2527,11 +2527,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = timelineRequest;
+            localVarRequestOptions.Data = timelineShiftRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Timeline.shift", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<TimelineResult>("/bridge/Timeline.shift", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -2546,12 +2546,12 @@ namespace tochiRes.osbTK.Api
         /// Shift a timeline and its children by a delta in milliseconds. Shift a timeline and its children by a delta in milliseconds.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineShiftRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> ShiftAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of TimelineResult</returns>
+        public async System.Threading.Tasks.Task<TimelineResult> ShiftAsync(TimelineShiftRequest timelineShiftRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _ShiftWithHttpInfoAsync(timelineRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<TimelineResult> localVarResponse = await _ShiftWithHttpInfoAsync(timelineShiftRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2559,14 +2559,14 @@ namespace tochiRes.osbTK.Api
         /// Shift a timeline and its children by a delta in milliseconds. Shift a timeline and its children by a delta in milliseconds.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineShiftRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _ShiftWithHttpInfoAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (TimelineResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<TimelineResult>> _ShiftWithHttpInfoAsync(TimelineShiftRequest timelineShiftRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'timelineRequest' is set
-            if (timelineRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineRequest' when calling TimelineAPI->Shift");
+            // verify the required parameter 'timelineShiftRequest' is set
+            if (timelineShiftRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineShiftRequest' when calling TimelineAPI->Shift");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2587,12 +2587,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = timelineRequest;
+            localVarRequestOptions.Data = timelineShiftRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Timeline.shift", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<TimelineResult>("/bridge/Timeline.shift", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -2607,11 +2607,11 @@ namespace tochiRes.osbTK.Api
         /// Extract a sub-timeline over a time range and rebase it to zero. Extract a sub-timeline over a time range and rebase it to zero.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult Slice(TimelineRequest timelineRequest)
+        /// <param name="timelineSliceRequest"></param>
+        /// <returns>TimelineResult</returns>
+        public TimelineResult Slice(TimelineSliceRequest timelineSliceRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _SliceWithHttpInfo(timelineRequest);
+            tochiRes.osbTK.Client.ApiResponse<TimelineResult> localVarResponse = _SliceWithHttpInfo(timelineSliceRequest);
             return localVarResponse.Data;
         }
 
@@ -2619,13 +2619,13 @@ namespace tochiRes.osbTK.Api
         /// Extract a sub-timeline over a time range and rebase it to zero. Extract a sub-timeline over a time range and rebase it to zero.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _SliceWithHttpInfo(TimelineRequest timelineRequest)
+        /// <param name="timelineSliceRequest"></param>
+        /// <returns>ApiResponse of TimelineResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<TimelineResult> _SliceWithHttpInfo(TimelineSliceRequest timelineSliceRequest)
         {
-            // verify the required parameter 'timelineRequest' is set
-            if (timelineRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineRequest' when calling TimelineAPI->Slice");
+            // verify the required parameter 'timelineSliceRequest' is set
+            if (timelineSliceRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineSliceRequest' when calling TimelineAPI->Slice");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -2644,11 +2644,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = timelineRequest;
+            localVarRequestOptions.Data = timelineSliceRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Timeline.slice", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<TimelineResult>("/bridge/Timeline.slice", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -2663,12 +2663,12 @@ namespace tochiRes.osbTK.Api
         /// Extract a sub-timeline over a time range and rebase it to zero. Extract a sub-timeline over a time range and rebase it to zero.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineSliceRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> SliceAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of TimelineResult</returns>
+        public async System.Threading.Tasks.Task<TimelineResult> SliceAsync(TimelineSliceRequest timelineSliceRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _SliceWithHttpInfoAsync(timelineRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<TimelineResult> localVarResponse = await _SliceWithHttpInfoAsync(timelineSliceRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2676,14 +2676,14 @@ namespace tochiRes.osbTK.Api
         /// Extract a sub-timeline over a time range and rebase it to zero. Extract a sub-timeline over a time range and rebase it to zero.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineSliceRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _SliceWithHttpInfoAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (TimelineResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<TimelineResult>> _SliceWithHttpInfoAsync(TimelineSliceRequest timelineSliceRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'timelineRequest' is set
-            if (timelineRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineRequest' when calling TimelineAPI->Slice");
+            // verify the required parameter 'timelineSliceRequest' is set
+            if (timelineSliceRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineSliceRequest' when calling TimelineAPI->Slice");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2704,12 +2704,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = timelineRequest;
+            localVarRequestOptions.Data = timelineSliceRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Timeline.slice", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<TimelineResult>("/bridge/Timeline.slice", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -2724,11 +2724,11 @@ namespace tochiRes.osbTK.Api
         /// Offset each clip in a timeline by an index times a step. Offset each clip in a timeline by an index times a step.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult Stagger(TimelineRequest timelineRequest)
+        /// <param name="timelineStaggerRequest"></param>
+        /// <returns>TimelineResult</returns>
+        public TimelineResult Stagger(TimelineStaggerRequest timelineStaggerRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _StaggerWithHttpInfo(timelineRequest);
+            tochiRes.osbTK.Client.ApiResponse<TimelineResult> localVarResponse = _StaggerWithHttpInfo(timelineStaggerRequest);
             return localVarResponse.Data;
         }
 
@@ -2736,13 +2736,13 @@ namespace tochiRes.osbTK.Api
         /// Offset each clip in a timeline by an index times a step. Offset each clip in a timeline by an index times a step.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _StaggerWithHttpInfo(TimelineRequest timelineRequest)
+        /// <param name="timelineStaggerRequest"></param>
+        /// <returns>ApiResponse of TimelineResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<TimelineResult> _StaggerWithHttpInfo(TimelineStaggerRequest timelineStaggerRequest)
         {
-            // verify the required parameter 'timelineRequest' is set
-            if (timelineRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineRequest' when calling TimelineAPI->Stagger");
+            // verify the required parameter 'timelineStaggerRequest' is set
+            if (timelineStaggerRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineStaggerRequest' when calling TimelineAPI->Stagger");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -2761,11 +2761,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = timelineRequest;
+            localVarRequestOptions.Data = timelineStaggerRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Timeline.stagger", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<TimelineResult>("/bridge/Timeline.stagger", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -2780,12 +2780,12 @@ namespace tochiRes.osbTK.Api
         /// Offset each clip in a timeline by an index times a step. Offset each clip in a timeline by an index times a step.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineStaggerRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> StaggerAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of TimelineResult</returns>
+        public async System.Threading.Tasks.Task<TimelineResult> StaggerAsync(TimelineStaggerRequest timelineStaggerRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _StaggerWithHttpInfoAsync(timelineRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<TimelineResult> localVarResponse = await _StaggerWithHttpInfoAsync(timelineStaggerRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2793,14 +2793,14 @@ namespace tochiRes.osbTK.Api
         /// Offset each clip in a timeline by an index times a step. Offset each clip in a timeline by an index times a step.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineStaggerRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _StaggerWithHttpInfoAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (TimelineResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<TimelineResult>> _StaggerWithHttpInfoAsync(TimelineStaggerRequest timelineStaggerRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'timelineRequest' is set
-            if (timelineRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineRequest' when calling TimelineAPI->Stagger");
+            // verify the required parameter 'timelineStaggerRequest' is set
+            if (timelineStaggerRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineStaggerRequest' when calling TimelineAPI->Stagger");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2821,12 +2821,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = timelineRequest;
+            localVarRequestOptions.Data = timelineStaggerRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Timeline.stagger", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<TimelineResult>("/bridge/Timeline.stagger", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -2841,11 +2841,11 @@ namespace tochiRes.osbTK.Api
         /// Return a timeline&#39;s occupied start and end time, or null when empty. Return a timeline&#39;s occupied start and end time, or null when empty.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult TimeRange(TimelineRequest timelineRequest)
+        /// <param name="timelineTimeRangeRequest"></param>
+        /// <returns>OptionalTimeRangeResult</returns>
+        public OptionalTimeRangeResult TimeRange(TimelineTimeRangeRequest timelineTimeRangeRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _TimeRangeWithHttpInfo(timelineRequest);
+            tochiRes.osbTK.Client.ApiResponse<OptionalTimeRangeResult> localVarResponse = _TimeRangeWithHttpInfo(timelineTimeRangeRequest);
             return localVarResponse.Data;
         }
 
@@ -2853,13 +2853,13 @@ namespace tochiRes.osbTK.Api
         /// Return a timeline&#39;s occupied start and end time, or null when empty. Return a timeline&#39;s occupied start and end time, or null when empty.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _TimeRangeWithHttpInfo(TimelineRequest timelineRequest)
+        /// <param name="timelineTimeRangeRequest"></param>
+        /// <returns>ApiResponse of OptionalTimeRangeResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<OptionalTimeRangeResult> _TimeRangeWithHttpInfo(TimelineTimeRangeRequest timelineTimeRangeRequest)
         {
-            // verify the required parameter 'timelineRequest' is set
-            if (timelineRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineRequest' when calling TimelineAPI->TimeRange");
+            // verify the required parameter 'timelineTimeRangeRequest' is set
+            if (timelineTimeRangeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineTimeRangeRequest' when calling TimelineAPI->TimeRange");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -2878,11 +2878,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = timelineRequest;
+            localVarRequestOptions.Data = timelineTimeRangeRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Timeline.timeRange", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<OptionalTimeRangeResult>("/bridge/Timeline.timeRange", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -2897,12 +2897,12 @@ namespace tochiRes.osbTK.Api
         /// Return a timeline&#39;s occupied start and end time, or null when empty. Return a timeline&#39;s occupied start and end time, or null when empty.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineTimeRangeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> TimeRangeAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of OptionalTimeRangeResult</returns>
+        public async System.Threading.Tasks.Task<OptionalTimeRangeResult> TimeRangeAsync(TimelineTimeRangeRequest timelineTimeRangeRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _TimeRangeWithHttpInfoAsync(timelineRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<OptionalTimeRangeResult> localVarResponse = await _TimeRangeWithHttpInfoAsync(timelineTimeRangeRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2910,14 +2910,14 @@ namespace tochiRes.osbTK.Api
         /// Return a timeline&#39;s occupied start and end time, or null when empty. Return a timeline&#39;s occupied start and end time, or null when empty.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineRequest"></param>
+        /// <param name="timelineTimeRangeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _TimeRangeWithHttpInfoAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (OptionalTimeRangeResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OptionalTimeRangeResult>> _TimeRangeWithHttpInfoAsync(TimelineTimeRangeRequest timelineTimeRangeRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'timelineRequest' is set
-            if (timelineRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineRequest' when calling TimelineAPI->TimeRange");
+            // verify the required parameter 'timelineTimeRangeRequest' is set
+            if (timelineTimeRangeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineTimeRangeRequest' when calling TimelineAPI->TimeRange");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2938,12 +2938,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = timelineRequest;
+            localVarRequestOptions.Data = timelineTimeRangeRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Timeline.timeRange", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OptionalTimeRangeResult>("/bridge/Timeline.timeRange", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {

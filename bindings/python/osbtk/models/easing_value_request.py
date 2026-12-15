@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from osbtk.models.cubic_bezier_easing import CubicBezierEasing
 from osbtk.models.easing import Easing
 from typing import Optional, Set
 from typing_extensions import Self
@@ -28,7 +29,7 @@ class EasingValueRequest(BaseModel):
     """
     A named-or-custom easing evaluation request.
     """ # noqa: E501
-    cubic_bezier: Optional[List[Union[StrictFloat, StrictInt]]] = Field(default=None, description="A CSS-style cubic-bezier's control points `[x1, y1, x2, y2]`.", alias="cubicBezier")
+    cubic_bezier: Optional[CubicBezierEasing] = Field(default=None, description="A CSS-style cubic-bezier easing.", alias="cubicBezier")
     easing: Optional[Easing] = Field(default=None, description="A named easing (used when `cubicBezier` is absent).")
     t: Union[StrictFloat, StrictInt] = Field(description="The normalized time in `0.0..=1.0`.")
     __properties: ClassVar[List[str]] = ["cubicBezier", "easing", "t"]
@@ -72,6 +73,9 @@ class EasingValueRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # override the default output from pydantic by calling `to_dict()` of cubic_bezier
+        if self.cubic_bezier:
+            _dict['cubicBezier'] = self.cubic_bezier.to_dict()
         # set to None if cubic_bezier (nullable) is None
         # and model_fields_set contains the field
         if self.cubic_bezier is None and "cubic_bezier" in self.model_fields_set:
@@ -94,7 +98,7 @@ class EasingValueRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "cubicBezier": obj.get("cubicBezier"),
+            "cubicBezier": CubicBezierEasing.from_dict(obj["cubicBezier"]) if obj.get("cubicBezier") is not None else None,
             "easing": obj.get("easing"),
             "t": obj.get("t")
         })

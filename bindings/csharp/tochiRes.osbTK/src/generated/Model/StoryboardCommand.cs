@@ -56,14 +56,14 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="StoryboardCommand" /> class.
         /// </summary>
-        /// <param name="cubicBezier">An optional CSS-style cubic-bezier custom easing &#x60;[x1, y1, x2, y2]&#x60;..</param>
+        /// <param name="cubicBezier">An optional CSS-style cubic-bezier custom easing..</param>
         /// <param name="easing">The easing function. (required).</param>
         /// <param name="end">The end value. (required).</param>
         /// <param name="endTime">The end time in milliseconds. (required).</param>
         /// <param name="kind">The command kind. (required).</param>
         /// <param name="start">The start value. (required).</param>
         /// <param name="startTime">The start time in milliseconds. (required).</param>
-        public StoryboardCommand(List<double> cubicBezier = default, Easing easing = default, CommandValue end = default, double endTime = default, StoryboardCommandKind kind = default, CommandValue start = default, double startTime = default)
+        public StoryboardCommand(CubicBezierEasing cubicBezier = default, Easing easing = default, CommandValue end = default, double endTime = default, StoryboardCommandKind kind = default, CommandValue start = default, double startTime = default)
         {
             this.Easing = easing;
             // to ensure "end" is required (not null)
@@ -85,11 +85,11 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
-        /// An optional CSS-style cubic-bezier custom easing &#x60;[x1, y1, x2, y2]&#x60;.
+        /// An optional CSS-style cubic-bezier custom easing.
         /// </summary>
-        /// <value>An optional CSS-style cubic-bezier custom easing &#x60;[x1, y1, x2, y2]&#x60;.</value>
+        /// <value>An optional CSS-style cubic-bezier custom easing.</value>
         [DataMember(Name = "cubicBezier", EmitDefaultValue = true)]
-        public List<double> CubicBezier { get; set; }
+        public CubicBezierEasing CubicBezier { get; set; }
 
         /// <summary>
         /// The end value.

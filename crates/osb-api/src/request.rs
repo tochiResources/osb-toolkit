@@ -6,7 +6,7 @@ use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
 use crate::curve::CurveSpec;
-use crate::enums::{Easing, OsbLayer, OsbLoopType, OsbOrigin, ParameterType};
+use crate::enums::{CubicBezierEasing, Easing, OsbLayer, OsbLoopType, OsbOrigin, ParameterType};
 use crate::math::{Box2, Color4, Vector2};
 use crate::storyboard::{CommandValue, StoryboardCommandKind};
 use crate::storyboarding3d::Scene3dInput;
@@ -152,9 +152,9 @@ pub struct CommandRequest {
     /// A typed end value (preferred over the legacy raw `end` field).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub end_value: Option<CommandValue>,
-    /// An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+    /// An optional CSS-style cubic-bezier custom easing.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub cubic_bezier: Option<[f64; 4]>,
+    pub cubic_bezier: Option<CubicBezierEasing>,
 }
 
 /// Update a sprite's initial state, name or exclusion flag.
@@ -442,9 +442,9 @@ pub struct EasingValueRequest {
     /// A named easing (used when `cubicBezier` is absent).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub easing: Option<Easing>,
-    /// A CSS-style cubic-bezier's control points `[x1, y1, x2, y2]`.
+    /// A CSS-style cubic-bezier easing.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub cubic_bezier: Option<[f64; 4]>,
+    pub cubic_bezier: Option<CubicBezierEasing>,
     /// The normalized time in `0.0..=1.0`.
     pub t: f64,
 }
@@ -570,9 +570,9 @@ pub struct GroupCommandRequest {
     /// A typed end value (preferred over the legacy raw `end` field).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub end_value: Option<CommandValue>,
-    /// An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+    /// An optional CSS-style cubic-bezier custom easing.
     #[serde(skip_serializing_if = "Option::is_none")]
-    pub cubic_bezier: Option<[f64; 4]>,
+    pub cubic_bezier: Option<CubicBezierEasing>,
 }
 
 /// Sample a group's transform at a time.

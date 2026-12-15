@@ -25,11 +25,11 @@ async function main(): Promise<void> {
       position: { x: 427, y: 240 },
       size: { x: 100, y: 100 },
       rotation: 0,
-      originOffset: { x: 50, y: 50 },
+      origin: { x: 50, y: 50 },
     }),
     resolveAnchor: await CoreOrigin.resolveAnchor({
       origin: OsbOrigin.Centre,
-      anchor: { x: 10, y: -5, z: 0 },
+      anchor: { x: 10, y: -5 },
       width: 100,
       height: 100,
     }),

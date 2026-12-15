@@ -1,0 +1,137 @@
+package moe.tochi.osbtk.client;
+
+import moe.tochi.osbtk.model.Channel2d;
+import moe.tochi.osbtk.model.StoryboardCommand;
+import moe.tochi.osbtk.model.StoryboardCommandKind;
+import java.util.List;
+
+/**
+ * A `Keyframe.loopKeyframes` request.
+ */
+public final class KeyframeLoopKeyframesOptions {
+    /**
+     * The `channel` value.
+     */
+    public final Channel2d channel;
+    /**
+     * A command list to transform through its keyframe channel.
+     */
+    public final List<StoryboardCommand> commands;
+    /**
+     * The repeat count.
+     */
+    public final Integer count;
+    /**
+     * The range end time.
+     */
+    public final Double end;
+    /**
+     * The `kind` value.
+     */
+    public final StoryboardCommandKind kind;
+    /**
+     * Whether repeats ping-pong.
+     */
+    public final Boolean pingPong;
+    /**
+     * The range start time.
+     */
+    public final Double start;
+
+    private KeyframeLoopKeyframesOptions(Builder builder) {
+        this.channel = builder.channel;
+        this.commands = builder.commands;
+        this.count = builder.count;
+        this.end = builder.end;
+        this.kind = builder.kind;
+        this.pingPong = builder.pingPong;
+        this.start = builder.start;
+    }
+
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    /**
+     * Builder for {@link KeyframeLoopKeyframesOptions}.
+     */
+    public static final class Builder {
+        private Channel2d channel;
+        private List<StoryboardCommand> commands;
+        private Integer count;
+        private Double end;
+        private StoryboardCommandKind kind;
+        private Boolean pingPong;
+        private Double start;
+
+        /**
+         * The `channel` value.
+         */
+        public Builder channel(Channel2d value) {
+            this.channel = value;
+            return this;
+        }
+
+        /**
+         * A command list to transform through its keyframe channel.
+         */
+        public Builder commands(List<StoryboardCommand> value) {
+            this.commands = value;
+            return this;
+        }
+
+        /**
+         * The repeat count.
+         */
+        public Builder count(Integer value) {
+            this.count = value;
+            return this;
+        }
+
+        /**
+         * The range end time.
+         */
+        public Builder end(Double value) {
+            this.end = value;
+            return this;
+        }
+
+        /**
+         * The `kind` value.
+         */
+        public Builder kind(StoryboardCommandKind value) {
+            this.kind = value;
+            return this;
+        }
+
+        /**
+         * Whether repeats ping-pong.
+         */
+        public Builder pingPong(Boolean value) {
+            this.pingPong = value;
+            return this;
+        }
+
+        /**
+         * The range start time.
+         */
+        public Builder start(Double value) {
+            this.start = value;
+            return this;
+        }
+
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
+        public KeyframeLoopKeyframesOptions build() {
+            return new KeyframeLoopKeyframesOptions(this);
+        }
+    }
+}

@@ -20,9 +20,8 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
-import java.util.ArrayList;
 import java.util.Arrays;
-import java.util.List;
+import moe.tochi.osbtk.model.CubicBezierEasing;
 import moe.tochi.osbtk.model.Easing;
 import org.openapitools.jackson.nullable.JsonNullable;
 
@@ -58,7 +57,7 @@ public class EasingValueRequest {
   public static final String SERIALIZED_NAME_CUBIC_BEZIER = "cubicBezier";
   @SerializedName(SERIALIZED_NAME_CUBIC_BEZIER)
   @javax.annotation.Nullable
-  private List<Double> cubicBezier;
+  private CubicBezierEasing cubicBezier;
 
   public static final String SERIALIZED_NAME_EASING = "easing";
   @SerializedName(SERIALIZED_NAME_EASING)
@@ -73,29 +72,21 @@ public class EasingValueRequest {
   public EasingValueRequest() {
   }
 
-  public EasingValueRequest cubicBezier(@javax.annotation.Nullable List<Double> cubicBezier) {
+  public EasingValueRequest cubicBezier(@javax.annotation.Nullable CubicBezierEasing cubicBezier) {
     this.cubicBezier = cubicBezier;
     return this;
   }
 
-  public EasingValueRequest addCubicBezierItem(Double cubicBezierItem) {
-    if (this.cubicBezier == null) {
-      this.cubicBezier = new ArrayList<>();
-    }
-    this.cubicBezier.add(cubicBezierItem);
-    return this;
-  }
-
   /**
-   * A CSS-style cubic-bezier&#39;s control points &#x60;[x1, y1, x2, y2]&#x60;.
+   * A CSS-style cubic-bezier easing.
    * @return cubicBezier
    */
   @javax.annotation.Nullable
-  public List<Double> getCubicBezier() {
+  public CubicBezierEasing getCubicBezier() {
     return cubicBezier;
   }
 
-  public void setCubicBezier(@javax.annotation.Nullable List<Double> cubicBezier) {
+  public void setCubicBezier(@javax.annotation.Nullable CubicBezierEasing cubicBezier) {
     this.cubicBezier = cubicBezier;
   }
 
@@ -228,9 +219,9 @@ public class EasingValueRequest {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      // ensure the optional json data is an array if present
-      if (jsonObj.get("cubicBezier") != null && !jsonObj.get("cubicBezier").isJsonNull() && !jsonObj.get("cubicBezier").isJsonArray()) {
-        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cubicBezier` to be an array in the JSON string but got `%s`", jsonObj.get("cubicBezier").toString()));
+      // validate the optional field `cubicBezier`
+      if (jsonObj.get("cubicBezier") != null && !jsonObj.get("cubicBezier").isJsonNull()) {
+        CubicBezierEasing.validateJsonElement(jsonObj.get("cubicBezier"));
       }
       // validate the optional field `easing`
       if (jsonObj.get("easing") != null && !jsonObj.get("easing").isJsonNull()) {

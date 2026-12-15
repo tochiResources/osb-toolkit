@@ -178,8 +178,8 @@ public class Sprite
     /// <param name="Start">The start value (scalar, point or color).</param>
     /// <param name="End">The end value (scalar, point or color).</param>
     /// <param name="Parameter">The `parameter` value.</param>
-    /// <param name="CubicBezier">An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.</param>
-    public Sprite Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter, List<double> CubicBezier) =>
+    /// <param name="CubicBezier">The `cubicBezier` value.</param>
+    public Sprite Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter, Model.CubicBezierEasing CubicBezier) =>
         this.Command(new CommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start, End = End, Parameter = Parameter, CubicBezier = CubicBezier });
 
     /// <summary>
@@ -192,9 +192,9 @@ public class Sprite
     /// <param name="Start">The start value (scalar, point or color).</param>
     /// <param name="End">The end value (scalar, point or color).</param>
     /// <param name="Parameter">The `parameter` value.</param>
-    /// <param name="CubicBezier">An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.</param>
+    /// <param name="CubicBezier">The `cubicBezier` value.</param>
     /// <param name="EndValue">The `endValue` value.</param>
-    public Sprite Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter, List<double> CubicBezier, Model.CommandValue EndValue) =>
+    public Sprite Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter, Model.CubicBezierEasing CubicBezier, Model.CommandValue EndValue) =>
         this.Command(new CommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start, End = End, Parameter = Parameter, CubicBezier = CubicBezier, EndValue = EndValue });
 
     /// <summary>
@@ -207,10 +207,10 @@ public class Sprite
     /// <param name="Start">The start value (scalar, point or color).</param>
     /// <param name="End">The end value (scalar, point or color).</param>
     /// <param name="Parameter">The `parameter` value.</param>
-    /// <param name="CubicBezier">An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.</param>
+    /// <param name="CubicBezier">The `cubicBezier` value.</param>
     /// <param name="EndValue">The `endValue` value.</param>
     /// <param name="StartValue">The `startValue` value.</param>
-    public Sprite Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter, List<double> CubicBezier, Model.CommandValue EndValue, Model.CommandValue StartValue) =>
+    public Sprite Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter, Model.CubicBezierEasing CubicBezier, Model.CommandValue EndValue, Model.CommandValue StartValue) =>
         this.Command(new CommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start, End = End, Parameter = Parameter, CubicBezier = CubicBezier, EndValue = EndValue, StartValue = StartValue });
 
     /// <summary>
@@ -635,6 +635,18 @@ public class Sprite
         MoveX(Easing.None, time, time, value, value);
 
     /// <summary>
+    /// Adds a `moveX` command with scalar start/end values.
+    /// </summary>
+    public Sprite MoveX(Model.CubicBezierEasing easing, double startTime, double endTime, double start, double end) =>
+        Command(new CommandOptions { Kind = "moveX", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = start, End = end, CubicBezier = easing });
+
+    /// <summary>
+    /// Adds a `moveX` command with scalar start/end values.
+    /// </summary>
+    public Sprite MoveX(double[] easing, double startTime, double endTime, double start, double end) =>
+        MoveX(CubicBezierEasingFromPoints(easing), startTime, endTime, start, end);
+
+    /// <summary>
     /// Adds a `moveY` command with scalar start/end values.
     /// </summary>
     public Sprite MoveY(Easing easing, double startTime, double endTime, double start, double end)
@@ -654,6 +666,18 @@ public class Sprite
     /// </summary>
     public Sprite MoveY(double time, double value) =>
         MoveY(Easing.None, time, time, value, value);
+
+    /// <summary>
+    /// Adds a `moveY` command with scalar start/end values.
+    /// </summary>
+    public Sprite MoveY(Model.CubicBezierEasing easing, double startTime, double endTime, double start, double end) =>
+        Command(new CommandOptions { Kind = "moveY", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = start, End = end, CubicBezier = easing });
+
+    /// <summary>
+    /// Adds a `moveY` command with scalar start/end values.
+    /// </summary>
+    public Sprite MoveY(double[] easing, double startTime, double endTime, double start, double end) =>
+        MoveY(CubicBezierEasingFromPoints(easing), startTime, endTime, start, end);
 
     /// <summary>
     /// Adds a `scale` command with scalar start/end values.
@@ -677,6 +701,18 @@ public class Sprite
         Scale(Easing.None, time, time, value, value);
 
     /// <summary>
+    /// Adds a `scale` command with scalar start/end values.
+    /// </summary>
+    public Sprite Scale(Model.CubicBezierEasing easing, double startTime, double endTime, double start, double end) =>
+        Command(new CommandOptions { Kind = "scale", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = start, End = end, CubicBezier = easing });
+
+    /// <summary>
+    /// Adds a `scale` command with scalar start/end values.
+    /// </summary>
+    public Sprite Scale(double[] easing, double startTime, double endTime, double start, double end) =>
+        Scale(CubicBezierEasingFromPoints(easing), startTime, endTime, start, end);
+
+    /// <summary>
     /// Adds a `rotate` command with scalar start/end values.
     /// </summary>
     public Sprite Rotate(Easing easing, double startTime, double endTime, double start, double end)
@@ -696,6 +732,18 @@ public class Sprite
     /// </summary>
     public Sprite Rotate(double time, double value) =>
         Rotate(Easing.None, time, time, value, value);
+
+    /// <summary>
+    /// Adds a `rotate` command with scalar start/end values.
+    /// </summary>
+    public Sprite Rotate(Model.CubicBezierEasing easing, double startTime, double endTime, double start, double end) =>
+        Command(new CommandOptions { Kind = "rotate", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = start, End = end, CubicBezier = easing });
+
+    /// <summary>
+    /// Adds a `rotate` command with scalar start/end values.
+    /// </summary>
+    public Sprite Rotate(double[] easing, double startTime, double endTime, double start, double end) =>
+        Rotate(CubicBezierEasingFromPoints(easing), startTime, endTime, start, end);
 
     /// <summary>
     /// Adds a `fade` command with scalar start/end values.
@@ -719,6 +767,18 @@ public class Sprite
         Fade(Easing.None, time, time, value, value);
 
     /// <summary>
+    /// Adds a `fade` command with scalar start/end values.
+    /// </summary>
+    public Sprite Fade(Model.CubicBezierEasing easing, double startTime, double endTime, double start, double end) =>
+        Command(new CommandOptions { Kind = "fade", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = start, End = end, CubicBezier = easing });
+
+    /// <summary>
+    /// Adds a `fade` command with scalar start/end values.
+    /// </summary>
+    public Sprite Fade(double[] easing, double startTime, double endTime, double start, double end) =>
+        Fade(CubicBezierEasingFromPoints(easing), startTime, endTime, start, end);
+
+    /// <summary>
     /// Adds a `move` command with vector start/end values.
     /// </summary>
     public Sprite Move(Easing easing, double startTime, double endTime, Vector2 start, Vector2 end)
@@ -738,6 +798,18 @@ public class Sprite
     /// </summary>
     public Sprite Move(double time, Vector2 value) =>
         Move(Easing.None, time, time, value, value);
+
+    /// <summary>
+    /// Adds a `move` command with vector start/end values.
+    /// </summary>
+    public Sprite Move(Model.CubicBezierEasing easing, double startTime, double endTime, Vector2 start, Vector2 end) =>
+        Command(new CommandOptions { Kind = "move", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = start, End = end, CubicBezier = easing });
+
+    /// <summary>
+    /// Adds a `move` command with vector start/end values.
+    /// </summary>
+    public Sprite Move(double[] easing, double startTime, double endTime, Vector2 start, Vector2 end) =>
+        Move(CubicBezierEasingFromPoints(easing), startTime, endTime, start, end);
 
     /// <summary>
     /// Adds a `scaleVec` command with vector start/end values.
@@ -761,6 +833,18 @@ public class Sprite
         ScaleVec(Easing.None, time, time, value, value);
 
     /// <summary>
+    /// Adds a `scaleVec` command with vector start/end values.
+    /// </summary>
+    public Sprite ScaleVec(Model.CubicBezierEasing easing, double startTime, double endTime, Vector2 start, Vector2 end) =>
+        Command(new CommandOptions { Kind = "scaleVec", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = start, End = end, CubicBezier = easing });
+
+    /// <summary>
+    /// Adds a `scaleVec` command with vector start/end values.
+    /// </summary>
+    public Sprite ScaleVec(double[] easing, double startTime, double endTime, Vector2 start, Vector2 end) =>
+        ScaleVec(CubicBezierEasingFromPoints(easing), startTime, endTime, start, end);
+
+    /// <summary>
     /// Adds a `anchor` command with vector start/end values.
     /// </summary>
     public Sprite Anchor(Easing easing, double startTime, double endTime, Vector2 start, Vector2 end)
@@ -780,6 +864,18 @@ public class Sprite
     /// </summary>
     public Sprite Anchor(double time, Vector2 value) =>
         Anchor(Easing.None, time, time, value, value);
+
+    /// <summary>
+    /// Adds a `anchor` command with vector start/end values.
+    /// </summary>
+    public Sprite Anchor(Model.CubicBezierEasing easing, double startTime, double endTime, Vector2 start, Vector2 end) =>
+        Command(new CommandOptions { Kind = "anchor", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = start, End = end, CubicBezier = easing });
+
+    /// <summary>
+    /// Adds a `anchor` command with vector start/end values.
+    /// </summary>
+    public Sprite Anchor(double[] easing, double startTime, double endTime, Vector2 start, Vector2 end) =>
+        Anchor(CubicBezierEasingFromPoints(easing), startTime, endTime, start, end);
 
     /// <summary>
     /// Adds a `color` command with color start/end values.
@@ -803,6 +899,18 @@ public class Sprite
         Color(Easing.None, time, time, value, value);
 
     /// <summary>
+    /// Adds a `color` command with color start/end values.
+    /// </summary>
+    public Sprite Color(Model.CubicBezierEasing easing, double startTime, double endTime, Color4 start, Color4 end) =>
+        Command(new CommandOptions { Kind = "color", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = start, End = end, CubicBezier = easing });
+
+    /// <summary>
+    /// Adds a `color` command with color start/end values.
+    /// </summary>
+    public Sprite Color(double[] easing, double startTime, double endTime, Color4 start, Color4 end) =>
+        Color(CubicBezierEasingFromPoints(easing), startTime, endTime, start, end);
+
+    /// <summary>
     /// Adds a `colorHsb` command with color start/end values.
     /// </summary>
     public Sprite ColorHsb(Easing easing, double startTime, double endTime, Color4 start, Color4 end)
@@ -822,6 +930,18 @@ public class Sprite
     /// </summary>
     public Sprite ColorHsb(double time, Color4 value) =>
         ColorHsb(Easing.None, time, time, value, value);
+
+    /// <summary>
+    /// Adds a `colorHsb` command with color start/end values.
+    /// </summary>
+    public Sprite ColorHsb(Model.CubicBezierEasing easing, double startTime, double endTime, Color4 start, Color4 end) =>
+        Command(new CommandOptions { Kind = "colorHsb", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = start, End = end, CubicBezier = easing });
+
+    /// <summary>
+    /// Adds a `colorHsb` command with color start/end values.
+    /// </summary>
+    public Sprite ColorHsb(double[] easing, double startTime, double endTime, Color4 start, Color4 end) =>
+        ColorHsb(CubicBezierEasingFromPoints(easing), startTime, endTime, start, end);
 
     /// <summary>
     /// Adds a `Additive` parameter command.
@@ -875,6 +995,21 @@ public class Sprite
     {
         Command("parameter", startTime, endTime, easing, 1, 1, parameter);
         return this;
+    }
+
+    /// <summary>
+    /// Adds a parameter command with a cubic-bezier easing.
+    /// </summary>
+    public Sprite Parameter(Model.CubicBezierEasing easing, double startTime, double endTime, ParameterType parameter) =>
+        Command(new CommandOptions { Kind = "parameter", StartTime = startTime, EndTime = endTime, Easing = Easing.None, Start = 1, End = 1, Parameter = parameter, CubicBezier = easing });
+
+    /// <summary>
+    /// Creates a cubic-bezier easing from [x1, y1, x2, y2].
+    /// </summary>
+    private static Model.CubicBezierEasing CubicBezierEasingFromPoints(double[] points)
+    {
+        if (points.Length != 4) throw new ArgumentException("Cubic-bezier easing needs four control points", nameof(points));
+        return new Model.CubicBezierEasing { X1 = points[0], Y1 = points[1], X2 = points[2], Y2 = points[3] };
     }
 
     /// <summary>

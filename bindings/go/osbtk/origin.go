@@ -133,17 +133,17 @@ func (a *OriginService) callExecute(r OriginAPICallRequest) (*HelperResult, *htt
 }
 
 type OriginAPIGetOriginVectorRequest struct {
-	ctx                 context.Context
-	ApiService          *OriginService
-	originHelperRequest *OriginHelperRequest
+	ctx                          context.Context
+	ApiService                   *OriginService
+	originGetOriginVectorRequest *OriginGetOriginVectorRequest
 }
 
-func (r OriginAPIGetOriginVectorRequest) OriginHelperRequest(originHelperRequest OriginHelperRequest) OriginAPIGetOriginVectorRequest {
-	r.originHelperRequest = &originHelperRequest
+func (r OriginAPIGetOriginVectorRequest) OriginGetOriginVectorRequest(originGetOriginVectorRequest OriginGetOriginVectorRequest) OriginAPIGetOriginVectorRequest {
+	r.originGetOriginVectorRequest = &originGetOriginVectorRequest
 	return r
 }
 
-func (r OriginAPIGetOriginVectorRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r OriginAPIGetOriginVectorRequest) Execute() (*Vector2Result, *http.Response, error) {
 	return r.ApiService.getOriginVectorExecute(r)
 }
 
@@ -164,13 +164,13 @@ func (a *OriginService) GetOriginVector(ctx context.Context) OriginAPIGetOriginV
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *OriginService) getOriginVectorExecute(r OriginAPIGetOriginVectorRequest) (*HelperResult, *http.Response, error) {
+//	@return Vector2Result
+func (a *OriginService) getOriginVectorExecute(r OriginAPIGetOriginVectorRequest) (*Vector2Result, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *Vector2Result
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OriginService.GetOriginVector")
@@ -183,8 +183,8 @@ func (a *OriginService) getOriginVectorExecute(r OriginAPIGetOriginVectorRequest
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.originHelperRequest == nil {
-		return localVarReturnValue, nil, reportError("originHelperRequest is required and must be specified")
+	if r.originGetOriginVectorRequest == nil {
+		return localVarReturnValue, nil, reportError("originGetOriginVectorRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -205,7 +205,7 @@ func (a *OriginService) getOriginVectorExecute(r OriginAPIGetOriginVectorRequest
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.originHelperRequest
+	localVarPostBody = r.originGetOriginVectorRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -244,17 +244,17 @@ func (a *OriginService) getOriginVectorExecute(r OriginAPIGetOriginVectorRequest
 }
 
 type OriginAPIInScreenBoundsRequest struct {
-	ctx                 context.Context
-	ApiService          *OriginService
-	originHelperRequest *OriginHelperRequest
+	ctx                         context.Context
+	ApiService                  *OriginService
+	originInScreenBoundsRequest *OriginInScreenBoundsRequest
 }
 
-func (r OriginAPIInScreenBoundsRequest) OriginHelperRequest(originHelperRequest OriginHelperRequest) OriginAPIInScreenBoundsRequest {
-	r.originHelperRequest = &originHelperRequest
+func (r OriginAPIInScreenBoundsRequest) OriginInScreenBoundsRequest(originInScreenBoundsRequest OriginInScreenBoundsRequest) OriginAPIInScreenBoundsRequest {
+	r.originInScreenBoundsRequest = &originInScreenBoundsRequest
 	return r
 }
 
-func (r OriginAPIInScreenBoundsRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r OriginAPIInScreenBoundsRequest) Execute() (*BoolResult, *http.Response, error) {
 	return r.ApiService.inScreenBoundsExecute(r)
 }
 
@@ -275,13 +275,13 @@ func (a *OriginService) InScreenBounds(ctx context.Context) OriginAPIInScreenBou
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *OriginService) inScreenBoundsExecute(r OriginAPIInScreenBoundsRequest) (*HelperResult, *http.Response, error) {
+//	@return BoolResult
+func (a *OriginService) inScreenBoundsExecute(r OriginAPIInScreenBoundsRequest) (*BoolResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *BoolResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OriginService.InScreenBounds")
@@ -294,8 +294,8 @@ func (a *OriginService) inScreenBoundsExecute(r OriginAPIInScreenBoundsRequest) 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.originHelperRequest == nil {
-		return localVarReturnValue, nil, reportError("originHelperRequest is required and must be specified")
+	if r.originInScreenBoundsRequest == nil {
+		return localVarReturnValue, nil, reportError("originInScreenBoundsRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -316,7 +316,7 @@ func (a *OriginService) inScreenBoundsExecute(r OriginAPIInScreenBoundsRequest) 
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.originHelperRequest
+	localVarPostBody = r.originInScreenBoundsRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -355,17 +355,17 @@ func (a *OriginService) inScreenBoundsExecute(r OriginAPIInScreenBoundsRequest) 
 }
 
 type OriginAPIResolveAnchorRequest struct {
-	ctx                 context.Context
-	ApiService          *OriginService
-	originHelperRequest *OriginHelperRequest
+	ctx                        context.Context
+	ApiService                 *OriginService
+	originResolveAnchorRequest *OriginResolveAnchorRequest
 }
 
-func (r OriginAPIResolveAnchorRequest) OriginHelperRequest(originHelperRequest OriginHelperRequest) OriginAPIResolveAnchorRequest {
-	r.originHelperRequest = &originHelperRequest
+func (r OriginAPIResolveAnchorRequest) OriginResolveAnchorRequest(originResolveAnchorRequest OriginResolveAnchorRequest) OriginAPIResolveAnchorRequest {
+	r.originResolveAnchorRequest = &originResolveAnchorRequest
 	return r
 }
 
-func (r OriginAPIResolveAnchorRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r OriginAPIResolveAnchorRequest) Execute() (*Vector2Result, *http.Response, error) {
 	return r.ApiService.resolveAnchorExecute(r)
 }
 
@@ -386,13 +386,13 @@ func (a *OriginService) ResolveAnchor(ctx context.Context) OriginAPIResolveAncho
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *OriginService) resolveAnchorExecute(r OriginAPIResolveAnchorRequest) (*HelperResult, *http.Response, error) {
+//	@return Vector2Result
+func (a *OriginService) resolveAnchorExecute(r OriginAPIResolveAnchorRequest) (*Vector2Result, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *Vector2Result
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OriginService.ResolveAnchor")
@@ -405,8 +405,8 @@ func (a *OriginService) resolveAnchorExecute(r OriginAPIResolveAnchorRequest) (*
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.originHelperRequest == nil {
-		return localVarReturnValue, nil, reportError("originHelperRequest is required and must be specified")
+	if r.originResolveAnchorRequest == nil {
+		return localVarReturnValue, nil, reportError("originResolveAnchorRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -427,7 +427,7 @@ func (a *OriginService) resolveAnchorExecute(r OriginAPIResolveAnchorRequest) (*
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.originHelperRequest
+	localVarPostBody = r.originResolveAnchorRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -466,17 +466,17 @@ func (a *OriginService) resolveAnchorExecute(r OriginAPIResolveAnchorRequest) (*
 }
 
 type OriginAPIResolveAnchor3dRequest struct {
-	ctx                 context.Context
-	ApiService          *OriginService
-	originHelperRequest *OriginHelperRequest
+	ctx                          context.Context
+	ApiService                   *OriginService
+	originResolveAnchor3dRequest *OriginResolveAnchor3dRequest
 }
 
-func (r OriginAPIResolveAnchor3dRequest) OriginHelperRequest(originHelperRequest OriginHelperRequest) OriginAPIResolveAnchor3dRequest {
-	r.originHelperRequest = &originHelperRequest
+func (r OriginAPIResolveAnchor3dRequest) OriginResolveAnchor3dRequest(originResolveAnchor3dRequest OriginResolveAnchor3dRequest) OriginAPIResolveAnchor3dRequest {
+	r.originResolveAnchor3dRequest = &originResolveAnchor3dRequest
 	return r
 }
 
-func (r OriginAPIResolveAnchor3dRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r OriginAPIResolveAnchor3dRequest) Execute() (*Vector3Result, *http.Response, error) {
 	return r.ApiService.resolveAnchor3dExecute(r)
 }
 
@@ -497,13 +497,13 @@ func (a *OriginService) ResolveAnchor3d(ctx context.Context) OriginAPIResolveAnc
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *OriginService) resolveAnchor3dExecute(r OriginAPIResolveAnchor3dRequest) (*HelperResult, *http.Response, error) {
+//	@return Vector3Result
+func (a *OriginService) resolveAnchor3dExecute(r OriginAPIResolveAnchor3dRequest) (*Vector3Result, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *Vector3Result
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "OriginService.ResolveAnchor3d")
@@ -516,8 +516,8 @@ func (a *OriginService) resolveAnchor3dExecute(r OriginAPIResolveAnchor3dRequest
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.originHelperRequest == nil {
-		return localVarReturnValue, nil, reportError("originHelperRequest is required and must be specified")
+	if r.originResolveAnchor3dRequest == nil {
+		return localVarReturnValue, nil, reportError("originResolveAnchor3dRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -538,7 +538,7 @@ func (a *OriginService) resolveAnchor3dExecute(r OriginAPIResolveAnchor3dRequest
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.originHelperRequest
+	localVarPostBody = r.originResolveAnchor3dRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

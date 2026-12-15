@@ -1,4 +1,5 @@
 import { CoreAPI } from '../../api/CoreAPI';
+import type { CubicBezierEasing } from '../../models/CubicBezierEasing';
 import type { Easing } from '../../models/Easing';
 import type { MathResult } from '../../models/MathResult';
 import type { OsbOrigin } from '../../models/OsbOrigin';
@@ -75,11 +76,11 @@ export class Core {
      *
      * @param t The normalized time in `0.0..=1.0`.
      * @param easing The `easing` value.
-     * @param cubicBezier A CSS-style cubic-bezier's control points `[x1, y1, x2, y2]`.
+     * @param cubicBezier The `cubicBezier` value.
      *
      * @returns The eased value (named easing or cubic-bezier)
      */
-    async easingValue(t: number, easing: Easing | null, cubicBezier: number[] | null): Promise<number>;
+    async easingValue(t: number, easing: Easing | null, cubicBezier: CubicBezierEasing | null): Promise<number>;
     /**
      * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
      *
@@ -95,7 +96,7 @@ export class Core {
      *
      * @returns The eased value (named easing or cubic-bezier)
      */
-    async easingValue(optionsOrT?: EasingValueOptions | number, easing?: Easing | null, cubicBezier?: number[] | null): Promise<number> {
+    async easingValue(optionsOrT?: EasingValueOptions | number, easing?: Easing | null, cubicBezier?: CubicBezierEasing | null): Promise<number> {
         const options: EasingValueOptions = isEasingValueOptions(optionsOrT)
             ? optionsOrT
             : ({ t: optionsOrT, easing: easing, cubicBezier: cubicBezier } as EasingValueOptions);

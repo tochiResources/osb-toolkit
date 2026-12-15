@@ -15,6 +15,7 @@ import {
   pascal,
   readContract,
   refName,
+  requestModelGenerated,
   sectionOf,
 } from './shared';
 import type { Contract, Operation, OptionModel } from './shared';
@@ -224,6 +225,12 @@ function javaResult(tag: string, name: string, op: Operation): string {
       return 'Vector2';
     case 'unknown':
       return 'Object';
+    case 'numberArray':
+      return 'List<Double>';
+    case 'model':
+      return `moe.tochi.osbtk.model.${info.raw}`;
+    case 'modelArray':
+      return `List<moe.tochi.osbtk.model.${info.raw}>`;
     default:
       return info.array
         ? `List<moe.tochi.osbtk.model.${info.raw}>`
@@ -234,6 +241,7 @@ function javaResult(tag: string, name: string, op: Operation): string {
 }
 
 function javaRequest(tag: string, source: string, contract: Contract): string {
+  if (!requestModelGenerated(contract, source)) return 'new java.util.HashMap<String, Object>()';
   const properties = allRequestProperties(source, contract)
     .map(property => {
       let value: string;
@@ -274,6 +282,16 @@ ${doc(`Adds a \`${kind}\` command with linear easing.`)}
 ${doc(`Sets \`${kind}\` at a single time.`)}
     public void ${name}(Double time, Double value) throws ApiException {
         ${name}(Easing.NONE, time, time, value, value);
+    }
+
+${doc(`Adds a \`${kind}\` command with a cubic-bezier easing.`)}
+    public void ${name}(CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        command("${kind}", startTime, endTime, Easing.NONE, start, end, null, easing);
+    }
+
+${doc(`Adds a \`${kind}\` command from [x1, y1, x2, y2] cubic-bezier control points.`)}
+    public void ${name}(double[] easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        ${name}(cubicBezier(easing), startTime, endTime, start, end);
     }`;
   const vector = (
     name: string,
@@ -291,6 +309,16 @@ ${doc(`Adds a \`${kind}\` command with linear easing.`)}
 ${doc(`Sets \`${kind}\` at a single time.`)}
     public void ${name}(Double time, Vector2 value) throws ApiException {
         ${name}(Easing.NONE, time, time, value, value);
+    }
+
+${doc(`Adds a \`${kind}\` command with a cubic-bezier easing.`)}
+    public void ${name}(CubicBezierEasing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        command("${kind}", startTime, endTime, Easing.NONE, start, end, null, easing);
+    }
+
+${doc(`Adds a \`${kind}\` command from [x1, y1, x2, y2] cubic-bezier control points.`)}
+    public void ${name}(double[] easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        ${name}(cubicBezier(easing), startTime, endTime, start, end);
     }`;
   const color = (
     name: string,
@@ -308,6 +336,16 @@ ${doc(`Adds a \`${kind}\` command with linear easing.`)}
 ${doc(`Sets \`${kind}\` at a single time.`)}
     public void ${name}(Double time, Color4 value) throws ApiException {
         ${name}(Easing.NONE, time, time, value, value);
+    }
+
+${doc(`Adds a \`${kind}\` command with a cubic-bezier easing.`)}
+    public void ${name}(CubicBezierEasing easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
+        command("${kind}", startTime, endTime, Easing.NONE, start, end, null, easing);
+    }
+
+${doc(`Adds a \`${kind}\` command from [x1, y1, x2, y2] cubic-bezier control points.`)}
+    public void ${name}(double[] easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
+        ${name}(cubicBezier(easing), startTime, endTime, start, end);
     }`;
   const parameter = (
     name: string,
@@ -340,6 +378,15 @@ ${doc(`Sets the \`${parameter}\` parameter at a single time.`)}
     public void parameter(Easing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
         command("parameter", startTime, endTime, easing, 1, 1, parameter);
     }`,
+    `${doc('Adds a `parameter` command with a cubic-bezier easing.')}
+    public void parameter(CubicBezierEasing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
+        command("parameter", startTime, endTime, Easing.NONE, 1, 1, parameter, easing);
+    }`,
+    `${doc('Builds a cubic-bezier easing from `[x1, y1, x2, y2]` control points.')}
+    private static CubicBezierEasing cubicBezier(double[] points) {
+        if (points.length != 4) throw new IllegalArgumentException("Cubic-bezier easing needs four control points");
+        return new CubicBezierEasing().x1(points[0]).y1(points[1]).x2(points[2]).y2(points[3]);
+    }`,
   ].join('\n\n');
 }
 
@@ -363,9 +410,14 @@ function emitJava(contract: Contract): void {
     const models = new Set<string>();
     const optionNames = new Set<string>();
     for (const op of operations) {
-      if (op.body) models.add(op.body);
+      if (op.body && requestModelGenerated(contract, op.body)) models.add(op.body);
       const info = osbClientResultInfo(tag, op);
-      if (info.kind === 'raw' && info.raw) models.add(info.raw);
+      if (
+        (info.kind === 'raw' || info.kind === 'model' || info.kind === 'modelArray') &&
+        info.raw
+      ) {
+        models.add(info.raw);
+      }
       if (info.kind === 'point') models.add('Vector2');
       if (isLayer && (op.name === 'createSprite' || op.name === 'createAnimation')) {
         models.add('Handle');

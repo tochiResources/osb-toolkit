@@ -25,13 +25,6 @@ func main() {
 
 	inQuad := osbtk.EASING_IN_QUAD
 	outQuad := osbtk.EASING_OUT_QUAD
-	call := func(fn func(options.EasingHelperOptions) (any, error), opts options.EasingHelperOptions) any {
-		value, err := fn(opts)
-		if err != nil {
-			return map[string]any{"error": err.Error()}
-		}
-		return value
-	}
 
 	segments := []osbtk.EasingSegmentInput{
 		{
@@ -45,86 +38,66 @@ func main() {
 	}
 
 	results := map[string]any{
-		"amplify": call(func(o options.EasingHelperOptions) (any, error) {
+		"amplify": shared.Call(func(o options.EasingAmplifyEasingOptions) (any, error) {
 			v, _, e := client.Easing.AmplifyEasing(ctx, o)
 			return v, e
-		}, options.EasingHelperOptions{
-			Easing: &inQuad, T: shared.Ptr(0.5), Amount: shared.Ptr(2.0),
-		}),
-		"amplifyBezier": call(func(o options.EasingHelperOptions) (any, error) {
+		}, options.EasingAmplifyEasingOptions{Easing: inQuad, T: 0.5, Amount: 2.0}),
+		"amplifyBezier": shared.Call(func(o options.EasingAmplifyBezierOptions) (any, error) {
 			v, _, e := client.Easing.AmplifyBezier(ctx, o)
 			return v, e
-		}, options.EasingHelperOptions{
-			X1: shared.Ptr(0.42), Y1: shared.Ptr(0.0), X2: shared.Ptr(0.58), Y2: shared.Ptr(1.0),
-			T: shared.Ptr(0.5), Amount: shared.Ptr(2.0),
-		}),
-		"bezier": call(func(o options.EasingHelperOptions) (any, error) {
+		}, options.EasingAmplifyBezierOptions{X1: 0.42, Y1: 0.0, X2: 0.58, Y2: 1.0, T: 0.5, Amount: shared.Ptr(2.0)}),
+		"bezier": shared.Call(func(o options.EasingBezierValueOptions) (any, error) {
 			v, _, e := client.Easing.BezierValue(ctx, o)
 			return v, e
-		}, options.EasingHelperOptions{
-			X1: shared.Ptr(0.42), Y1: shared.Ptr(0.0), X2: shared.Ptr(0.58), Y2: shared.Ptr(1.0),
-			T: shared.Ptr(0.5),
-		}),
-		"blend": call(func(o options.EasingHelperOptions) (any, error) {
+		}, options.EasingBezierValueOptions{X1: 0.42, Y1: 0.0, X2: 0.58, Y2: 1.0, T: 0.5}),
+		"blend": shared.Call(func(o options.EasingBlendEasingOptions) (any, error) {
 			v, _, e := client.Easing.BlendEasing(ctx, o)
 			return v, e
-		}, options.EasingHelperOptions{
-			A: &inQuad, B: &outQuad, T: shared.Ptr(0.5), Amount: shared.Ptr(0.5),
-		}),
-		"call": call(func(o options.EasingHelperOptions) (any, error) {
-			v, _, e := client.Easing.Call(ctx, options.HelperOptions{
-				Name:  "easing.reverseEasing",
-				Input: map[string]any{"easing": osbtk.EASING_IN_QUAD, "t": 0.5},
-			})
+		}, options.EasingBlendEasingOptions{A: inQuad, B: outQuad, T: 0.5, Amount: shared.Ptr(0.5)}),
+		"call": shared.Call(func(o options.HelperOptions) (any, error) {
+			v, _, e := client.Easing.Call(ctx, options.HelperOptions{Name: "easing.reverseEasing", Input: map[string]any{"easing": osbtk.EASING_IN_QUAD, "t": 0.5}})
 			return v, e
-		}, options.EasingHelperOptions{}),
-		"compose": call(func(o options.EasingHelperOptions) (any, error) {
+		}, options.HelperOptions{}),
+		"compose": shared.Call(func(o options.EasingComposeEasingOptions) (any, error) {
 			v, _, e := client.Easing.ComposeEasing(ctx, o)
 			return v, e
-		}, options.EasingHelperOptions{
-			Outer: &outQuad, Inner: &inQuad, T: shared.Ptr(0.5),
-		}),
-		"mirror": call(func(o options.EasingHelperOptions) (any, error) {
+		}, options.EasingComposeEasingOptions{Outer: outQuad, Inner: inQuad, T: 0.5}),
+		"mirror": shared.Call(func(o options.EasingMirrorEasingOptions) (any, error) {
 			v, _, e := client.Easing.MirrorEasing(ctx, o)
 			return v, e
-		}, options.EasingHelperOptions{Easing: &inQuad, T: shared.Ptr(0.25)}),
-		"pingPong": call(func(o options.EasingHelperOptions) (any, error) {
+		}, options.EasingMirrorEasingOptions{Easing: inQuad, T: 0.25}),
+		"pingPong": shared.Call(func(o options.EasingPingPongEasingOptions) (any, error) {
 			v, _, e := client.Easing.PingPongEasing(ctx, o)
 			return v, e
-		}, options.EasingHelperOptions{Easing: &inQuad, T: shared.Ptr(0.75)}),
-		"remap": call(func(o options.EasingHelperOptions) (any, error) {
+		}, options.EasingPingPongEasingOptions{Easing: inQuad, T: 0.75}),
+		"remap": shared.Call(func(o options.EasingRemapEasingOptions) (any, error) {
 			v, _, e := client.Easing.RemapEasing(ctx, o)
 			return v, e
-		}, options.EasingHelperOptions{Segments: segments, T: shared.Ptr(0.5)}),
-		"repeat": call(func(o options.EasingHelperOptions) (any, error) {
+		}, options.EasingRemapEasingOptions{Segments: segments, T: 0.5}),
+		"repeat": shared.Call(func(o options.EasingRepeatEasingOptions) (any, error) {
 			v, _, e := client.Easing.RepeatEasing(ctx, o)
 			return v, e
-		}, options.EasingHelperOptions{Easing: &inQuad, T: shared.Ptr(1.25), Count: shared.Ptr(int32(2))}),
-		"reverse": call(func(o options.EasingHelperOptions) (any, error) {
+		}, options.EasingRepeatEasingOptions{Easing: inQuad, T: 1.25, Count: shared.Ptr(int32(2))}),
+		"reverse": shared.Call(func(o options.EasingReverseEasingOptions) (any, error) {
 			v, _, e := client.Easing.ReverseEasing(ctx, o)
 			return v, e
-		}, options.EasingHelperOptions{Easing: &inQuad, T: shared.Ptr(0.25)}),
-		"sample": call(func(o options.EasingHelperOptions) (any, error) {
+		}, options.EasingReverseEasingOptions{Easing: inQuad, T: 0.25}),
+		"sample": shared.Call(func(o options.EasingSampleEasingOptions) (any, error) {
 			v, _, e := client.Easing.SampleEasing(ctx, o)
 			return v, e
-		}, options.EasingHelperOptions{Easing: &inQuad, Count: shared.Ptr(int32(5))}),
-		"sampleBezier": call(func(o options.EasingHelperOptions) (any, error) {
+		}, options.EasingSampleEasingOptions{Easing: inQuad, Count: shared.Ptr(int32(5))}),
+		"sampleBezier": shared.Call(func(o options.EasingSampleBezierOptions) (any, error) {
 			v, _, e := client.Easing.SampleBezier(ctx, o)
 			return v, e
-		}, options.EasingHelperOptions{
-			X1: shared.Ptr(0.42), Y1: shared.Ptr(0.0), X2: shared.Ptr(0.58), Y2: shared.Ptr(1.0),
-			Count: shared.Ptr(int32(5)),
-		}),
-		"stagger": call(func(o options.EasingHelperOptions) (any, error) {
+		}, options.EasingSampleBezierOptions{X1: 0.42, Y1: 0.0, X2: 0.58, Y2: 1.0, Count: shared.Ptr(int32(5))}),
+		"stagger": shared.Call(func(o options.EasingStaggerEasingOptions) (any, error) {
 			v, _, e := client.Easing.StaggerEasing(ctx, o)
 			return v, e
-		}, options.EasingHelperOptions{Index: shared.Ptr(int32(3)), Step: shared.Ptr(100.0)}),
-		"stretch": call(func(o options.EasingHelperOptions) (any, error) {
+		}, options.EasingStaggerEasingOptions{Index: int32(3), Step: 100.0}),
+		"stretch": shared.Call(func(o options.EasingStretchEasingOptions) (any, error) {
 			v, _, e := client.Easing.StretchEasing(ctx, o)
 			return v, e
-		}, options.EasingHelperOptions{
-			Easing: &inQuad, T: shared.Ptr(50.0), From: shared.Ptr(0.0), To: shared.Ptr(100.0),
-		}),
+		}, options.EasingStretchEasingOptions{Easing: inQuad, T: 50.0, From: 0.0, To: 100.0}),
 	}
 
 	shared.Print(results)

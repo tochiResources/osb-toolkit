@@ -1,6 +1,7 @@
 package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.CommandValue;
+import moe.tochi.osbtk.model.CubicBezierEasing;
 import moe.tochi.osbtk.model.Easing;
 import moe.tochi.osbtk.model.ParameterType;
 import java.util.List;
@@ -11,9 +12,9 @@ import java.util.List;
  */
 public final class CommandOptions {
     /**
-     * An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+     * The `cubicBezier` value.
      */
-    public final List<Double> cubicBezier;
+    public final CubicBezierEasing cubicBezier;
     /**
      * The easing function.
      */
@@ -79,7 +80,7 @@ public final class CommandOptions {
      * Builder for {@link CommandOptions}.
      */
     public static final class Builder {
-        private List<Double> cubicBezier;
+        private CubicBezierEasing cubicBezier;
         private Easing easing;
         private Object end;
         private Double endTime;
@@ -91,9 +92,9 @@ public final class CommandOptions {
         private CommandValue startValue;
 
         /**
-         * An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+         * The `cubicBezier` value.
          */
-        public Builder cubicBezier(List<Double> value) {
+        public Builder cubicBezier(CubicBezierEasing value) {
             this.cubicBezier = value;
             return this;
         }

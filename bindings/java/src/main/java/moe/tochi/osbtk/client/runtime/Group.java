@@ -8,6 +8,7 @@ import moe.tochi.osbtk.model.CommandValue;
 import moe.tochi.osbtk.model.CreateAnimationRequest;
 import moe.tochi.osbtk.model.CreateSampleRequest;
 import moe.tochi.osbtk.model.CreateSpriteRequest;
+import moe.tochi.osbtk.model.CubicBezierEasing;
 import moe.tochi.osbtk.model.Easing;
 import moe.tochi.osbtk.model.GroupAddIndexRequest;
 import moe.tochi.osbtk.model.GroupBoundsRequest;
@@ -331,9 +332,9 @@ public final class Group {
      * @param start The start value (scalar, point or color).
      * @param end The end value (scalar, point or color).
      * @param parameter The `parameter` value.
-     * @param cubicBezier An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+     * @param cubicBezier The `cubicBezier` value.
      */
-    public void command(String kind, Double startTime, Double endTime, Easing easing, Object start, Object end, ParameterType parameter, List<Double> cubicBezier) throws ApiException {
+    public void command(String kind, Double startTime, Double endTime, Easing easing, Object start, Object end, ParameterType parameter, CubicBezierEasing cubicBezier) throws ApiException {
         command(GroupCommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).start(start).end(end).parameter(parameter).cubicBezier(cubicBezier).build());
     }
 
@@ -347,10 +348,10 @@ public final class Group {
      * @param start The start value (scalar, point or color).
      * @param end The end value (scalar, point or color).
      * @param parameter The `parameter` value.
-     * @param cubicBezier An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+     * @param cubicBezier The `cubicBezier` value.
      * @param endValue The `endValue` value.
      */
-    public void command(String kind, Double startTime, Double endTime, Easing easing, Object start, Object end, ParameterType parameter, List<Double> cubicBezier, CommandValue endValue) throws ApiException {
+    public void command(String kind, Double startTime, Double endTime, Easing easing, Object start, Object end, ParameterType parameter, CubicBezierEasing cubicBezier, CommandValue endValue) throws ApiException {
         command(GroupCommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).start(start).end(end).parameter(parameter).cubicBezier(cubicBezier).endValue(endValue).build());
     }
 
@@ -364,11 +365,11 @@ public final class Group {
      * @param start The start value (scalar, point or color).
      * @param end The end value (scalar, point or color).
      * @param parameter The `parameter` value.
-     * @param cubicBezier An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+     * @param cubicBezier The `cubicBezier` value.
      * @param endValue The `endValue` value.
      * @param startValue The `startValue` value.
      */
-    public void command(String kind, Double startTime, Double endTime, Easing easing, Object start, Object end, ParameterType parameter, List<Double> cubicBezier, CommandValue endValue, CommandValue startValue) throws ApiException {
+    public void command(String kind, Double startTime, Double endTime, Easing easing, Object start, Object end, ParameterType parameter, CubicBezierEasing cubicBezier, CommandValue endValue, CommandValue startValue) throws ApiException {
         command(GroupCommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).start(start).end(end).parameter(parameter).cubicBezier(cubicBezier).endValue(endValue).startValue(startValue).build());
     }
 
@@ -980,6 +981,16 @@ public final class Group {
         moveX(Easing.NONE, time, time, value, value);
     }
 
+    /** Adds a `moveX` command with a cubic-bezier easing. */
+    public void moveX(CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        command("moveX", startTime, endTime, Easing.NONE, start, end, null, easing);
+    }
+
+    /** Adds a `moveX` command from [x1, y1, x2, y2] cubic-bezier control points. */
+    public void moveX(double[] easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        moveX(cubicBezier(easing), startTime, endTime, start, end);
+    }
+
     /** Adds a `moveY` command using an easing and a value range. */
     public void moveY(Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
         command("moveY", startTime, endTime, easing, start, end);
@@ -993,6 +1004,16 @@ public final class Group {
     /** Sets `moveY` at a single time. */
     public void moveY(Double time, Double value) throws ApiException {
         moveY(Easing.NONE, time, time, value, value);
+    }
+
+    /** Adds a `moveY` command with a cubic-bezier easing. */
+    public void moveY(CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        command("moveY", startTime, endTime, Easing.NONE, start, end, null, easing);
+    }
+
+    /** Adds a `moveY` command from [x1, y1, x2, y2] cubic-bezier control points. */
+    public void moveY(double[] easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        moveY(cubicBezier(easing), startTime, endTime, start, end);
     }
 
     /** Adds a `scale` command using an easing and a value range. */
@@ -1010,6 +1031,16 @@ public final class Group {
         scale(Easing.NONE, time, time, value, value);
     }
 
+    /** Adds a `scale` command with a cubic-bezier easing. */
+    public void scale(CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        command("scale", startTime, endTime, Easing.NONE, start, end, null, easing);
+    }
+
+    /** Adds a `scale` command from [x1, y1, x2, y2] cubic-bezier control points. */
+    public void scale(double[] easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        scale(cubicBezier(easing), startTime, endTime, start, end);
+    }
+
     /** Adds a `rotate` command using an easing and a value range. */
     public void rotate(Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
         command("rotate", startTime, endTime, easing, start, end);
@@ -1023,6 +1054,16 @@ public final class Group {
     /** Sets `rotate` at a single time. */
     public void rotate(Double time, Double value) throws ApiException {
         rotate(Easing.NONE, time, time, value, value);
+    }
+
+    /** Adds a `rotate` command with a cubic-bezier easing. */
+    public void rotate(CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        command("rotate", startTime, endTime, Easing.NONE, start, end, null, easing);
+    }
+
+    /** Adds a `rotate` command from [x1, y1, x2, y2] cubic-bezier control points. */
+    public void rotate(double[] easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        rotate(cubicBezier(easing), startTime, endTime, start, end);
     }
 
     /** Adds a `fade` command using an easing and a value range. */
@@ -1040,6 +1081,16 @@ public final class Group {
         fade(Easing.NONE, time, time, value, value);
     }
 
+    /** Adds a `fade` command with a cubic-bezier easing. */
+    public void fade(CubicBezierEasing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        command("fade", startTime, endTime, Easing.NONE, start, end, null, easing);
+    }
+
+    /** Adds a `fade` command from [x1, y1, x2, y2] cubic-bezier control points. */
+    public void fade(double[] easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        fade(cubicBezier(easing), startTime, endTime, start, end);
+    }
+
     /** Adds a `move` command using an easing and a vector range. */
     public void move(Easing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
         command("move", startTime, endTime, easing, start, end);
@@ -1053,6 +1104,16 @@ public final class Group {
     /** Sets `move` at a single time. */
     public void move(Double time, Vector2 value) throws ApiException {
         move(Easing.NONE, time, time, value, value);
+    }
+
+    /** Adds a `move` command with a cubic-bezier easing. */
+    public void move(CubicBezierEasing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        command("move", startTime, endTime, Easing.NONE, start, end, null, easing);
+    }
+
+    /** Adds a `move` command from [x1, y1, x2, y2] cubic-bezier control points. */
+    public void move(double[] easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        move(cubicBezier(easing), startTime, endTime, start, end);
     }
 
     /** Adds a `scaleVec` command using an easing and a vector range. */
@@ -1070,6 +1131,16 @@ public final class Group {
         scaleVec(Easing.NONE, time, time, value, value);
     }
 
+    /** Adds a `scaleVec` command with a cubic-bezier easing. */
+    public void scaleVec(CubicBezierEasing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        command("scaleVec", startTime, endTime, Easing.NONE, start, end, null, easing);
+    }
+
+    /** Adds a `scaleVec` command from [x1, y1, x2, y2] cubic-bezier control points. */
+    public void scaleVec(double[] easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        scaleVec(cubicBezier(easing), startTime, endTime, start, end);
+    }
+
     /** Adds a `anchor` command using an easing and a vector range. */
     public void anchor(Easing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
         command("anchor", startTime, endTime, easing, start, end);
@@ -1083,6 +1154,16 @@ public final class Group {
     /** Sets `anchor` at a single time. */
     public void anchor(Double time, Vector2 value) throws ApiException {
         anchor(Easing.NONE, time, time, value, value);
+    }
+
+    /** Adds a `anchor` command with a cubic-bezier easing. */
+    public void anchor(CubicBezierEasing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        command("anchor", startTime, endTime, Easing.NONE, start, end, null, easing);
+    }
+
+    /** Adds a `anchor` command from [x1, y1, x2, y2] cubic-bezier control points. */
+    public void anchor(double[] easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        anchor(cubicBezier(easing), startTime, endTime, start, end);
     }
 
     /** Adds a `color` command using an easing and a color range. */
@@ -1100,6 +1181,16 @@ public final class Group {
         color(Easing.NONE, time, time, value, value);
     }
 
+    /** Adds a `color` command with a cubic-bezier easing. */
+    public void color(CubicBezierEasing easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
+        command("color", startTime, endTime, Easing.NONE, start, end, null, easing);
+    }
+
+    /** Adds a `color` command from [x1, y1, x2, y2] cubic-bezier control points. */
+    public void color(double[] easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
+        color(cubicBezier(easing), startTime, endTime, start, end);
+    }
+
     /** Adds a `colorHsb` command using an easing and a color range. */
     public void colorHsb(Easing easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
         command("colorHsb", startTime, endTime, easing, start, end);
@@ -1113,6 +1204,16 @@ public final class Group {
     /** Sets `colorHsb` at a single time. */
     public void colorHsb(Double time, Color4 value) throws ApiException {
         colorHsb(Easing.NONE, time, time, value, value);
+    }
+
+    /** Adds a `colorHsb` command with a cubic-bezier easing. */
+    public void colorHsb(CubicBezierEasing easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
+        command("colorHsb", startTime, endTime, Easing.NONE, start, end, null, easing);
+    }
+
+    /** Adds a `colorHsb` command from [x1, y1, x2, y2] cubic-bezier control points. */
+    public void colorHsb(double[] easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
+        colorHsb(cubicBezier(easing), startTime, endTime, start, end);
     }
 
     /** Adds a `ADDITIVE` parameter command. */
@@ -1148,5 +1249,16 @@ public final class Group {
     /** Adds a `parameter` command with an explicit parameter kind. */
     public void parameter(Easing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
         command("parameter", startTime, endTime, easing, 1, 1, parameter);
+    }
+
+    /** Adds a `parameter` command with a cubic-bezier easing. */
+    public void parameter(CubicBezierEasing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
+        command("parameter", startTime, endTime, Easing.NONE, 1, 1, parameter, easing);
+    }
+
+    /** Builds a cubic-bezier easing from `[x1, y1, x2, y2]` control points. */
+    private static CubicBezierEasing cubicBezier(double[] points) {
+        if (points.length != 4) throw new IllegalArgumentException("Cubic-bezier easing needs four control points");
+        return new CubicBezierEasing().x1(points[0]).y1(points[1]).x2(points[2]).y2(points[3]);
     }
 }

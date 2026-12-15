@@ -60,9 +60,9 @@ command(kind: string, startTime: number, endTime: number, easing: Easing): void
 command(kind: string, startTime: number, endTime: number, easing: Easing, start: unknown): void
 command(kind: string, startTime: number, endTime: number, easing: Easing, start: unknown, end: unknown): void
 command(kind: string, startTime: number, endTime: number, easing: Easing, start: unknown, end: unknown, parameter: ParameterType | null): void
-command(kind: string, startTime: number, endTime: number, easing: Easing, start: unknown, end: unknown, parameter: ParameterType | null, cubicBezier: number[] | null): void
-command(kind: string, startTime: number, endTime: number, easing: Easing, start: unknown, end: unknown, parameter: ParameterType | null, cubicBezier: number[] | null, endValue: CommandValue | null): void
-command(kind: string, startTime: number, endTime: number, easing: Easing, start: unknown, end: unknown, parameter: ParameterType | null, cubicBezier: number[] | null, endValue: CommandValue | null, startValue: CommandValue | null): void
+command(kind: string, startTime: number, endTime: number, easing: Easing, start: unknown, end: unknown, parameter: ParameterType | null, cubicBezier: CubicBezierEasing | null): void
+command(kind: string, startTime: number, endTime: number, easing: Easing, start: unknown, end: unknown, parameter: ParameterType | null, cubicBezier: CubicBezierEasing | null, endValue: CommandValue | null): void
+command(kind: string, startTime: number, endTime: number, easing: Easing, start: unknown, end: unknown, parameter: ParameterType | null, cubicBezier: CubicBezierEasing | null, endValue: CommandValue | null, startValue: CommandValue | null): void
 command(options: CommandOptions): void
 ```
 
@@ -82,7 +82,7 @@ depending on `kind`.
 | `start` | `unknown` | no | The start value (scalar, point or color). |
 | `end` | `unknown` | no | The end value (scalar, point or color). |
 | `parameter` | `ParameterType | null` | no | The `parameter` value. |
-| `cubicBezier` | `number[] | null` | no | An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`. |
+| `cubicBezier` | `CubicBezierEasing | null` | no | The `cubicBezier` value. |
 | `endValue` | `CommandValue | null` | no | The `endValue` value. |
 | `startValue` | `CommandValue | null` | no | The `startValue` value. |
 

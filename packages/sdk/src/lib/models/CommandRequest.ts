@@ -27,6 +27,13 @@ import {
     ParameterTypeToJSON,
     ParameterTypeToJSONTyped,
 } from './ParameterType';
+import type { CubicBezierEasing } from './CubicBezierEasing';
+import {
+    CubicBezierEasingFromJSON,
+    CubicBezierEasingFromJSONTyped,
+    CubicBezierEasingToJSON,
+    CubicBezierEasingToJSONTyped,
+} from './CubicBezierEasing';
 import type { CommandValue } from './CommandValue';
 import {
     CommandValueFromJSON,
@@ -43,9 +50,9 @@ import {
  */
 export interface CommandRequest {
     /**
-     * An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+     * An optional CSS-style cubic-bezier custom easing.
      */
-    cubicBezier?: Array<number> | null;
+    cubicBezier?: CubicBezierEasing | null;
     /**
      * The easing function.
      */
@@ -125,7 +132,7 @@ export function CommandRequestFromJSONTyped(json: any, ignoreDiscriminator: bool
     }
     return {
         
-        'cubicBezier': json['cubicBezier'] === undefined ? undefined : json['cubicBezier'] === null ? null : json['cubicBezier'],
+        'cubicBezier': json['cubicBezier'] === undefined ? undefined : json['cubicBezier'] === null ? null : CubicBezierEasingFromJSON(json['cubicBezier']),
         'easing': EasingFromJSON(json['easing']),
         'end': json['end'] == null ? undefined : json['end'],
         'endTime': json['endTime'],
@@ -157,7 +164,7 @@ export function CommandRequestToJSONTyped(value?: CommandRequest | null, ignoreD
 
     return {
         
-        'cubicBezier': value['cubicBezier'],
+        'cubicBezier': CubicBezierEasingToJSON(value['cubicBezier']),
         'easing': EasingToJSON(value['easing']),
         'end': value['end'],
         'endTime': value['endTime'],

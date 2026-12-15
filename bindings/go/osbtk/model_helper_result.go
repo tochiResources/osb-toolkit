@@ -19,7 +19,7 @@ import (
 // checks if the HelperResult type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &HelperResult{}
 
-// HelperResult The result of a motion-graphics helper (a keyframe channel, a command list, a list of vectors, or a scalar).
+// HelperResult The result of a generic motion-graphics helper call.
 type HelperResult struct {
 	// The result value.
 	Value interface{} `json:"value"`

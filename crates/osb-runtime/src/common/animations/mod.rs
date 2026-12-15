@@ -7,7 +7,7 @@ mod keyframed_value;
 pub mod keyframes;
 pub mod timeline;
 
-pub use easing::{cubic_bezier, Easing};
+pub use easing::{cubic_bezier, CubicBezierEasing, Easing};
 pub use keyframe::Keyframe;
 pub use keyframed_value::{Interpolate, KeyframedValue};
 pub use keyframes::{Axis, Channel, FlattenMode};

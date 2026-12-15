@@ -22,17 +22,17 @@ import (
 type TimelineService service
 
 type TimelineAPIAddRequest struct {
-	ctx             context.Context
-	ApiService      *TimelineService
-	timelineRequest *TimelineRequest
+	ctx                context.Context
+	ApiService         *TimelineService
+	timelineAddRequest *TimelineAddRequest
 }
 
-func (r TimelineAPIAddRequest) TimelineRequest(timelineRequest TimelineRequest) TimelineAPIAddRequest {
-	r.timelineRequest = &timelineRequest
+func (r TimelineAPIAddRequest) TimelineAddRequest(timelineAddRequest TimelineAddRequest) TimelineAPIAddRequest {
+	r.timelineAddRequest = &timelineAddRequest
 	return r
 }
 
-func (r TimelineAPIAddRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r TimelineAPIAddRequest) Execute() (*TimelineResult, *http.Response, error) {
 	return r.ApiService.addExecute(r)
 }
 
@@ -53,13 +53,13 @@ func (a *TimelineService) Add(ctx context.Context) TimelineAPIAddRequest {
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *TimelineService) addExecute(r TimelineAPIAddRequest) (*HelperResult, *http.Response, error) {
+//	@return TimelineResult
+func (a *TimelineService) addExecute(r TimelineAPIAddRequest) (*TimelineResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *TimelineResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TimelineService.Add")
@@ -72,8 +72,8 @@ func (a *TimelineService) addExecute(r TimelineAPIAddRequest) (*HelperResult, *h
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.timelineRequest == nil {
-		return localVarReturnValue, nil, reportError("timelineRequest is required and must be specified")
+	if r.timelineAddRequest == nil {
+		return localVarReturnValue, nil, reportError("timelineAddRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -94,7 +94,7 @@ func (a *TimelineService) addExecute(r TimelineAPIAddRequest) (*HelperResult, *h
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.timelineRequest
+	localVarPostBody = r.timelineAddRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -133,17 +133,17 @@ func (a *TimelineService) addExecute(r TimelineAPIAddRequest) (*HelperResult, *h
 }
 
 type TimelineAPIAllClipsRequest struct {
-	ctx             context.Context
-	ApiService      *TimelineService
-	timelineRequest *TimelineRequest
+	ctx                     context.Context
+	ApiService              *TimelineService
+	timelineAllClipsRequest *TimelineAllClipsRequest
 }
 
-func (r TimelineAPIAllClipsRequest) TimelineRequest(timelineRequest TimelineRequest) TimelineAPIAllClipsRequest {
-	r.timelineRequest = &timelineRequest
+func (r TimelineAPIAllClipsRequest) TimelineAllClipsRequest(timelineAllClipsRequest TimelineAllClipsRequest) TimelineAPIAllClipsRequest {
+	r.timelineAllClipsRequest = &timelineAllClipsRequest
 	return r
 }
 
-func (r TimelineAPIAllClipsRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r TimelineAPIAllClipsRequest) Execute() (*TimelineClipListResult, *http.Response, error) {
 	return r.ApiService.allClipsExecute(r)
 }
 
@@ -164,13 +164,13 @@ func (a *TimelineService) AllClips(ctx context.Context) TimelineAPIAllClipsReque
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *TimelineService) allClipsExecute(r TimelineAPIAllClipsRequest) (*HelperResult, *http.Response, error) {
+//	@return TimelineClipListResult
+func (a *TimelineService) allClipsExecute(r TimelineAPIAllClipsRequest) (*TimelineClipListResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *TimelineClipListResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TimelineService.AllClips")
@@ -183,8 +183,8 @@ func (a *TimelineService) allClipsExecute(r TimelineAPIAllClipsRequest) (*Helper
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.timelineRequest == nil {
-		return localVarReturnValue, nil, reportError("timelineRequest is required and must be specified")
+	if r.timelineAllClipsRequest == nil {
+		return localVarReturnValue, nil, reportError("timelineAllClipsRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -205,7 +205,7 @@ func (a *TimelineService) allClipsExecute(r TimelineAPIAllClipsRequest) (*Helper
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.timelineRequest
+	localVarPostBody = r.timelineAllClipsRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -355,17 +355,17 @@ func (a *TimelineService) callExecute(r TimelineAPICallRequest) (*HelperResult, 
 }
 
 type TimelineAPIChildCountRequest struct {
-	ctx             context.Context
-	ApiService      *TimelineService
-	timelineRequest *TimelineRequest
+	ctx                       context.Context
+	ApiService                *TimelineService
+	timelineChildCountRequest *TimelineChildCountRequest
 }
 
-func (r TimelineAPIChildCountRequest) TimelineRequest(timelineRequest TimelineRequest) TimelineAPIChildCountRequest {
-	r.timelineRequest = &timelineRequest
+func (r TimelineAPIChildCountRequest) TimelineChildCountRequest(timelineChildCountRequest TimelineChildCountRequest) TimelineAPIChildCountRequest {
+	r.timelineChildCountRequest = &timelineChildCountRequest
 	return r
 }
 
-func (r TimelineAPIChildCountRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r TimelineAPIChildCountRequest) Execute() (*ScalarResult, *http.Response, error) {
 	return r.ApiService.childCountExecute(r)
 }
 
@@ -386,13 +386,13 @@ func (a *TimelineService) ChildCount(ctx context.Context) TimelineAPIChildCountR
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *TimelineService) childCountExecute(r TimelineAPIChildCountRequest) (*HelperResult, *http.Response, error) {
+//	@return ScalarResult
+func (a *TimelineService) childCountExecute(r TimelineAPIChildCountRequest) (*ScalarResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *ScalarResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TimelineService.ChildCount")
@@ -405,8 +405,8 @@ func (a *TimelineService) childCountExecute(r TimelineAPIChildCountRequest) (*He
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.timelineRequest == nil {
-		return localVarReturnValue, nil, reportError("timelineRequest is required and must be specified")
+	if r.timelineChildCountRequest == nil {
+		return localVarReturnValue, nil, reportError("timelineChildCountRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -427,7 +427,7 @@ func (a *TimelineService) childCountExecute(r TimelineAPIChildCountRequest) (*He
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.timelineRequest
+	localVarPostBody = r.timelineChildCountRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -466,17 +466,17 @@ func (a *TimelineService) childCountExecute(r TimelineAPIChildCountRequest) (*He
 }
 
 type TimelineAPIClipCountRequest struct {
-	ctx             context.Context
-	ApiService      *TimelineService
-	timelineRequest *TimelineRequest
+	ctx                      context.Context
+	ApiService               *TimelineService
+	timelineClipCountRequest *TimelineClipCountRequest
 }
 
-func (r TimelineAPIClipCountRequest) TimelineRequest(timelineRequest TimelineRequest) TimelineAPIClipCountRequest {
-	r.timelineRequest = &timelineRequest
+func (r TimelineAPIClipCountRequest) TimelineClipCountRequest(timelineClipCountRequest TimelineClipCountRequest) TimelineAPIClipCountRequest {
+	r.timelineClipCountRequest = &timelineClipCountRequest
 	return r
 }
 
-func (r TimelineAPIClipCountRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r TimelineAPIClipCountRequest) Execute() (*ScalarResult, *http.Response, error) {
 	return r.ApiService.clipCountExecute(r)
 }
 
@@ -497,13 +497,13 @@ func (a *TimelineService) ClipCount(ctx context.Context) TimelineAPIClipCountReq
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *TimelineService) clipCountExecute(r TimelineAPIClipCountRequest) (*HelperResult, *http.Response, error) {
+//	@return ScalarResult
+func (a *TimelineService) clipCountExecute(r TimelineAPIClipCountRequest) (*ScalarResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *ScalarResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TimelineService.ClipCount")
@@ -516,8 +516,8 @@ func (a *TimelineService) clipCountExecute(r TimelineAPIClipCountRequest) (*Help
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.timelineRequest == nil {
-		return localVarReturnValue, nil, reportError("timelineRequest is required and must be specified")
+	if r.timelineClipCountRequest == nil {
+		return localVarReturnValue, nil, reportError("timelineClipCountRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -538,7 +538,7 @@ func (a *TimelineService) clipCountExecute(r TimelineAPIClipCountRequest) (*Help
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.timelineRequest
+	localVarPostBody = r.timelineClipCountRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -577,17 +577,17 @@ func (a *TimelineService) clipCountExecute(r TimelineAPIClipCountRequest) (*Help
 }
 
 type TimelineAPIDurationRequest struct {
-	ctx             context.Context
-	ApiService      *TimelineService
-	timelineRequest *TimelineRequest
+	ctx                     context.Context
+	ApiService              *TimelineService
+	timelineDurationRequest *TimelineDurationRequest
 }
 
-func (r TimelineAPIDurationRequest) TimelineRequest(timelineRequest TimelineRequest) TimelineAPIDurationRequest {
-	r.timelineRequest = &timelineRequest
+func (r TimelineAPIDurationRequest) TimelineDurationRequest(timelineDurationRequest TimelineDurationRequest) TimelineAPIDurationRequest {
+	r.timelineDurationRequest = &timelineDurationRequest
 	return r
 }
 
-func (r TimelineAPIDurationRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r TimelineAPIDurationRequest) Execute() (*ScalarResult, *http.Response, error) {
 	return r.ApiService.durationExecute(r)
 }
 
@@ -608,13 +608,13 @@ func (a *TimelineService) Duration(ctx context.Context) TimelineAPIDurationReque
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *TimelineService) durationExecute(r TimelineAPIDurationRequest) (*HelperResult, *http.Response, error) {
+//	@return ScalarResult
+func (a *TimelineService) durationExecute(r TimelineAPIDurationRequest) (*ScalarResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *ScalarResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TimelineService.Duration")
@@ -627,8 +627,8 @@ func (a *TimelineService) durationExecute(r TimelineAPIDurationRequest) (*Helper
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.timelineRequest == nil {
-		return localVarReturnValue, nil, reportError("timelineRequest is required and must be specified")
+	if r.timelineDurationRequest == nil {
+		return localVarReturnValue, nil, reportError("timelineDurationRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -649,7 +649,7 @@ func (a *TimelineService) durationExecute(r TimelineAPIDurationRequest) (*Helper
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.timelineRequest
+	localVarPostBody = r.timelineDurationRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -688,17 +688,17 @@ func (a *TimelineService) durationExecute(r TimelineAPIDurationRequest) (*Helper
 }
 
 type TimelineAPIFlushRequest struct {
-	ctx             context.Context
-	ApiService      *TimelineService
-	timelineRequest *TimelineRequest
+	ctx                  context.Context
+	ApiService           *TimelineService
+	timelineFlushRequest *TimelineFlushRequest
 }
 
-func (r TimelineAPIFlushRequest) TimelineRequest(timelineRequest TimelineRequest) TimelineAPIFlushRequest {
-	r.timelineRequest = &timelineRequest
+func (r TimelineAPIFlushRequest) TimelineFlushRequest(timelineFlushRequest TimelineFlushRequest) TimelineAPIFlushRequest {
+	r.timelineFlushRequest = &timelineFlushRequest
 	return r
 }
 
-func (r TimelineAPIFlushRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r TimelineAPIFlushRequest) Execute() (*TimelineResult, *http.Response, error) {
 	return r.ApiService.flushExecute(r)
 }
 
@@ -719,13 +719,13 @@ func (a *TimelineService) Flush(ctx context.Context) TimelineAPIFlushRequest {
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *TimelineService) flushExecute(r TimelineAPIFlushRequest) (*HelperResult, *http.Response, error) {
+//	@return TimelineResult
+func (a *TimelineService) flushExecute(r TimelineAPIFlushRequest) (*TimelineResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *TimelineResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TimelineService.Flush")
@@ -738,8 +738,8 @@ func (a *TimelineService) flushExecute(r TimelineAPIFlushRequest) (*HelperResult
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.timelineRequest == nil {
-		return localVarReturnValue, nil, reportError("timelineRequest is required and must be specified")
+	if r.timelineFlushRequest == nil {
+		return localVarReturnValue, nil, reportError("timelineFlushRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -760,7 +760,7 @@ func (a *TimelineService) flushExecute(r TimelineAPIFlushRequest) (*HelperResult
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.timelineRequest
+	localVarPostBody = r.timelineFlushRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -799,17 +799,17 @@ func (a *TimelineService) flushExecute(r TimelineAPIFlushRequest) (*HelperResult
 }
 
 type TimelineAPIGroupRequest struct {
-	ctx             context.Context
-	ApiService      *TimelineService
-	timelineRequest *TimelineRequest
+	ctx                  context.Context
+	ApiService           *TimelineService
+	timelineGroupRequest *TimelineGroupRequest
 }
 
-func (r TimelineAPIGroupRequest) TimelineRequest(timelineRequest TimelineRequest) TimelineAPIGroupRequest {
-	r.timelineRequest = &timelineRequest
+func (r TimelineAPIGroupRequest) TimelineGroupRequest(timelineGroupRequest TimelineGroupRequest) TimelineAPIGroupRequest {
+	r.timelineGroupRequest = &timelineGroupRequest
 	return r
 }
 
-func (r TimelineAPIGroupRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r TimelineAPIGroupRequest) Execute() (*TimelineResult, *http.Response, error) {
 	return r.ApiService.groupExecute(r)
 }
 
@@ -830,13 +830,13 @@ func (a *TimelineService) Group(ctx context.Context) TimelineAPIGroupRequest {
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *TimelineService) groupExecute(r TimelineAPIGroupRequest) (*HelperResult, *http.Response, error) {
+//	@return TimelineResult
+func (a *TimelineService) groupExecute(r TimelineAPIGroupRequest) (*TimelineResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *TimelineResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TimelineService.Group")
@@ -849,8 +849,8 @@ func (a *TimelineService) groupExecute(r TimelineAPIGroupRequest) (*HelperResult
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.timelineRequest == nil {
-		return localVarReturnValue, nil, reportError("timelineRequest is required and must be specified")
+	if r.timelineGroupRequest == nil {
+		return localVarReturnValue, nil, reportError("timelineGroupRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -871,7 +871,7 @@ func (a *TimelineService) groupExecute(r TimelineAPIGroupRequest) (*HelperResult
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.timelineRequest
+	localVarPostBody = r.timelineGroupRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -910,17 +910,17 @@ func (a *TimelineService) groupExecute(r TimelineAPIGroupRequest) (*HelperResult
 }
 
 type TimelineAPIMergeRequest struct {
-	ctx             context.Context
-	ApiService      *TimelineService
-	timelineRequest *TimelineRequest
+	ctx                  context.Context
+	ApiService           *TimelineService
+	timelineMergeRequest *TimelineMergeRequest
 }
 
-func (r TimelineAPIMergeRequest) TimelineRequest(timelineRequest TimelineRequest) TimelineAPIMergeRequest {
-	r.timelineRequest = &timelineRequest
+func (r TimelineAPIMergeRequest) TimelineMergeRequest(timelineMergeRequest TimelineMergeRequest) TimelineAPIMergeRequest {
+	r.timelineMergeRequest = &timelineMergeRequest
 	return r
 }
 
-func (r TimelineAPIMergeRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r TimelineAPIMergeRequest) Execute() (*TimelineResult, *http.Response, error) {
 	return r.ApiService.mergeExecute(r)
 }
 
@@ -941,13 +941,13 @@ func (a *TimelineService) Merge(ctx context.Context) TimelineAPIMergeRequest {
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *TimelineService) mergeExecute(r TimelineAPIMergeRequest) (*HelperResult, *http.Response, error) {
+//	@return TimelineResult
+func (a *TimelineService) mergeExecute(r TimelineAPIMergeRequest) (*TimelineResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *TimelineResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TimelineService.Merge")
@@ -960,8 +960,8 @@ func (a *TimelineService) mergeExecute(r TimelineAPIMergeRequest) (*HelperResult
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.timelineRequest == nil {
-		return localVarReturnValue, nil, reportError("timelineRequest is required and must be specified")
+	if r.timelineMergeRequest == nil {
+		return localVarReturnValue, nil, reportError("timelineMergeRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -982,7 +982,7 @@ func (a *TimelineService) mergeExecute(r TimelineAPIMergeRequest) (*HelperResult
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.timelineRequest
+	localVarPostBody = r.timelineMergeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1021,17 +1021,17 @@ func (a *TimelineService) mergeExecute(r TimelineAPIMergeRequest) (*HelperResult
 }
 
 type TimelineAPINewRequest struct {
-	ctx             context.Context
-	ApiService      *TimelineService
-	timelineRequest *TimelineRequest
+	ctx        context.Context
+	ApiService *TimelineService
+	body       *map[string]interface{}
 }
 
-func (r TimelineAPINewRequest) TimelineRequest(timelineRequest TimelineRequest) TimelineAPINewRequest {
-	r.timelineRequest = &timelineRequest
+func (r TimelineAPINewRequest) Body(body map[string]interface{}) TimelineAPINewRequest {
+	r.body = &body
 	return r
 }
 
-func (r TimelineAPINewRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r TimelineAPINewRequest) Execute() (*TimelineResult, *http.Response, error) {
 	return r.ApiService.newExecute(r)
 }
 
@@ -1052,13 +1052,13 @@ func (a *TimelineService) New(ctx context.Context) TimelineAPINewRequest {
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *TimelineService) newExecute(r TimelineAPINewRequest) (*HelperResult, *http.Response, error) {
+//	@return TimelineResult
+func (a *TimelineService) newExecute(r TimelineAPINewRequest) (*TimelineResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *TimelineResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TimelineService.New")
@@ -1071,8 +1071,8 @@ func (a *TimelineService) newExecute(r TimelineAPINewRequest) (*HelperResult, *h
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.timelineRequest == nil {
-		return localVarReturnValue, nil, reportError("timelineRequest is required and must be specified")
+	if r.body == nil {
+		return localVarReturnValue, nil, reportError("body is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1093,7 +1093,7 @@ func (a *TimelineService) newExecute(r TimelineAPINewRequest) (*HelperResult, *h
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.timelineRequest
+	localVarPostBody = r.body
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1132,17 +1132,17 @@ func (a *TimelineService) newExecute(r TimelineAPINewRequest) (*HelperResult, *h
 }
 
 type TimelineAPIRepeatRequest struct {
-	ctx             context.Context
-	ApiService      *TimelineService
-	timelineRequest *TimelineRequest
+	ctx                   context.Context
+	ApiService            *TimelineService
+	timelineRepeatRequest *TimelineRepeatRequest
 }
 
-func (r TimelineAPIRepeatRequest) TimelineRequest(timelineRequest TimelineRequest) TimelineAPIRepeatRequest {
-	r.timelineRequest = &timelineRequest
+func (r TimelineAPIRepeatRequest) TimelineRepeatRequest(timelineRepeatRequest TimelineRepeatRequest) TimelineAPIRepeatRequest {
+	r.timelineRepeatRequest = &timelineRepeatRequest
 	return r
 }
 
-func (r TimelineAPIRepeatRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r TimelineAPIRepeatRequest) Execute() (*TimelineResult, *http.Response, error) {
 	return r.ApiService.repeatExecute(r)
 }
 
@@ -1163,13 +1163,13 @@ func (a *TimelineService) Repeat(ctx context.Context) TimelineAPIRepeatRequest {
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *TimelineService) repeatExecute(r TimelineAPIRepeatRequest) (*HelperResult, *http.Response, error) {
+//	@return TimelineResult
+func (a *TimelineService) repeatExecute(r TimelineAPIRepeatRequest) (*TimelineResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *TimelineResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TimelineService.Repeat")
@@ -1182,8 +1182,8 @@ func (a *TimelineService) repeatExecute(r TimelineAPIRepeatRequest) (*HelperResu
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.timelineRequest == nil {
-		return localVarReturnValue, nil, reportError("timelineRequest is required and must be specified")
+	if r.timelineRepeatRequest == nil {
+		return localVarReturnValue, nil, reportError("timelineRepeatRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1204,7 +1204,7 @@ func (a *TimelineService) repeatExecute(r TimelineAPIRepeatRequest) (*HelperResu
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.timelineRequest
+	localVarPostBody = r.timelineRepeatRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1243,17 +1243,17 @@ func (a *TimelineService) repeatExecute(r TimelineAPIRepeatRequest) (*HelperResu
 }
 
 type TimelineAPIReverseRequest struct {
-	ctx             context.Context
-	ApiService      *TimelineService
-	timelineRequest *TimelineRequest
+	ctx                    context.Context
+	ApiService             *TimelineService
+	timelineReverseRequest *TimelineReverseRequest
 }
 
-func (r TimelineAPIReverseRequest) TimelineRequest(timelineRequest TimelineRequest) TimelineAPIReverseRequest {
-	r.timelineRequest = &timelineRequest
+func (r TimelineAPIReverseRequest) TimelineReverseRequest(timelineReverseRequest TimelineReverseRequest) TimelineAPIReverseRequest {
+	r.timelineReverseRequest = &timelineReverseRequest
 	return r
 }
 
-func (r TimelineAPIReverseRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r TimelineAPIReverseRequest) Execute() (*TimelineResult, *http.Response, error) {
 	return r.ApiService.reverseExecute(r)
 }
 
@@ -1274,13 +1274,13 @@ func (a *TimelineService) Reverse(ctx context.Context) TimelineAPIReverseRequest
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *TimelineService) reverseExecute(r TimelineAPIReverseRequest) (*HelperResult, *http.Response, error) {
+//	@return TimelineResult
+func (a *TimelineService) reverseExecute(r TimelineAPIReverseRequest) (*TimelineResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *TimelineResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TimelineService.Reverse")
@@ -1293,8 +1293,8 @@ func (a *TimelineService) reverseExecute(r TimelineAPIReverseRequest) (*HelperRe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.timelineRequest == nil {
-		return localVarReturnValue, nil, reportError("timelineRequest is required and must be specified")
+	if r.timelineReverseRequest == nil {
+		return localVarReturnValue, nil, reportError("timelineReverseRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1315,7 +1315,7 @@ func (a *TimelineService) reverseExecute(r TimelineAPIReverseRequest) (*HelperRe
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.timelineRequest
+	localVarPostBody = r.timelineReverseRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1354,17 +1354,17 @@ func (a *TimelineService) reverseExecute(r TimelineAPIReverseRequest) (*HelperRe
 }
 
 type TimelineAPIScaleRequest struct {
-	ctx             context.Context
-	ApiService      *TimelineService
-	timelineRequest *TimelineRequest
+	ctx                  context.Context
+	ApiService           *TimelineService
+	timelineScaleRequest *TimelineScaleRequest
 }
 
-func (r TimelineAPIScaleRequest) TimelineRequest(timelineRequest TimelineRequest) TimelineAPIScaleRequest {
-	r.timelineRequest = &timelineRequest
+func (r TimelineAPIScaleRequest) TimelineScaleRequest(timelineScaleRequest TimelineScaleRequest) TimelineAPIScaleRequest {
+	r.timelineScaleRequest = &timelineScaleRequest
 	return r
 }
 
-func (r TimelineAPIScaleRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r TimelineAPIScaleRequest) Execute() (*TimelineResult, *http.Response, error) {
 	return r.ApiService.scaleExecute(r)
 }
 
@@ -1385,13 +1385,13 @@ func (a *TimelineService) Scale(ctx context.Context) TimelineAPIScaleRequest {
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *TimelineService) scaleExecute(r TimelineAPIScaleRequest) (*HelperResult, *http.Response, error) {
+//	@return TimelineResult
+func (a *TimelineService) scaleExecute(r TimelineAPIScaleRequest) (*TimelineResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *TimelineResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TimelineService.Scale")
@@ -1404,8 +1404,8 @@ func (a *TimelineService) scaleExecute(r TimelineAPIScaleRequest) (*HelperResult
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.timelineRequest == nil {
-		return localVarReturnValue, nil, reportError("timelineRequest is required and must be specified")
+	if r.timelineScaleRequest == nil {
+		return localVarReturnValue, nil, reportError("timelineScaleRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1426,7 +1426,7 @@ func (a *TimelineService) scaleExecute(r TimelineAPIScaleRequest) (*HelperResult
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.timelineRequest
+	localVarPostBody = r.timelineScaleRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1465,17 +1465,17 @@ func (a *TimelineService) scaleExecute(r TimelineAPIScaleRequest) (*HelperResult
 }
 
 type TimelineAPIShiftRequest struct {
-	ctx             context.Context
-	ApiService      *TimelineService
-	timelineRequest *TimelineRequest
+	ctx                  context.Context
+	ApiService           *TimelineService
+	timelineShiftRequest *TimelineShiftRequest
 }
 
-func (r TimelineAPIShiftRequest) TimelineRequest(timelineRequest TimelineRequest) TimelineAPIShiftRequest {
-	r.timelineRequest = &timelineRequest
+func (r TimelineAPIShiftRequest) TimelineShiftRequest(timelineShiftRequest TimelineShiftRequest) TimelineAPIShiftRequest {
+	r.timelineShiftRequest = &timelineShiftRequest
 	return r
 }
 
-func (r TimelineAPIShiftRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r TimelineAPIShiftRequest) Execute() (*TimelineResult, *http.Response, error) {
 	return r.ApiService.shiftExecute(r)
 }
 
@@ -1496,13 +1496,13 @@ func (a *TimelineService) Shift(ctx context.Context) TimelineAPIShiftRequest {
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *TimelineService) shiftExecute(r TimelineAPIShiftRequest) (*HelperResult, *http.Response, error) {
+//	@return TimelineResult
+func (a *TimelineService) shiftExecute(r TimelineAPIShiftRequest) (*TimelineResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *TimelineResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TimelineService.Shift")
@@ -1515,8 +1515,8 @@ func (a *TimelineService) shiftExecute(r TimelineAPIShiftRequest) (*HelperResult
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.timelineRequest == nil {
-		return localVarReturnValue, nil, reportError("timelineRequest is required and must be specified")
+	if r.timelineShiftRequest == nil {
+		return localVarReturnValue, nil, reportError("timelineShiftRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1537,7 +1537,7 @@ func (a *TimelineService) shiftExecute(r TimelineAPIShiftRequest) (*HelperResult
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.timelineRequest
+	localVarPostBody = r.timelineShiftRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1576,17 +1576,17 @@ func (a *TimelineService) shiftExecute(r TimelineAPIShiftRequest) (*HelperResult
 }
 
 type TimelineAPISliceRequest struct {
-	ctx             context.Context
-	ApiService      *TimelineService
-	timelineRequest *TimelineRequest
+	ctx                  context.Context
+	ApiService           *TimelineService
+	timelineSliceRequest *TimelineSliceRequest
 }
 
-func (r TimelineAPISliceRequest) TimelineRequest(timelineRequest TimelineRequest) TimelineAPISliceRequest {
-	r.timelineRequest = &timelineRequest
+func (r TimelineAPISliceRequest) TimelineSliceRequest(timelineSliceRequest TimelineSliceRequest) TimelineAPISliceRequest {
+	r.timelineSliceRequest = &timelineSliceRequest
 	return r
 }
 
-func (r TimelineAPISliceRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r TimelineAPISliceRequest) Execute() (*TimelineResult, *http.Response, error) {
 	return r.ApiService.sliceExecute(r)
 }
 
@@ -1607,13 +1607,13 @@ func (a *TimelineService) Slice(ctx context.Context) TimelineAPISliceRequest {
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *TimelineService) sliceExecute(r TimelineAPISliceRequest) (*HelperResult, *http.Response, error) {
+//	@return TimelineResult
+func (a *TimelineService) sliceExecute(r TimelineAPISliceRequest) (*TimelineResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *TimelineResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TimelineService.Slice")
@@ -1626,8 +1626,8 @@ func (a *TimelineService) sliceExecute(r TimelineAPISliceRequest) (*HelperResult
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.timelineRequest == nil {
-		return localVarReturnValue, nil, reportError("timelineRequest is required and must be specified")
+	if r.timelineSliceRequest == nil {
+		return localVarReturnValue, nil, reportError("timelineSliceRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1648,7 +1648,7 @@ func (a *TimelineService) sliceExecute(r TimelineAPISliceRequest) (*HelperResult
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.timelineRequest
+	localVarPostBody = r.timelineSliceRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1687,17 +1687,17 @@ func (a *TimelineService) sliceExecute(r TimelineAPISliceRequest) (*HelperResult
 }
 
 type TimelineAPIStaggerRequest struct {
-	ctx             context.Context
-	ApiService      *TimelineService
-	timelineRequest *TimelineRequest
+	ctx                    context.Context
+	ApiService             *TimelineService
+	timelineStaggerRequest *TimelineStaggerRequest
 }
 
-func (r TimelineAPIStaggerRequest) TimelineRequest(timelineRequest TimelineRequest) TimelineAPIStaggerRequest {
-	r.timelineRequest = &timelineRequest
+func (r TimelineAPIStaggerRequest) TimelineStaggerRequest(timelineStaggerRequest TimelineStaggerRequest) TimelineAPIStaggerRequest {
+	r.timelineStaggerRequest = &timelineStaggerRequest
 	return r
 }
 
-func (r TimelineAPIStaggerRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r TimelineAPIStaggerRequest) Execute() (*TimelineResult, *http.Response, error) {
 	return r.ApiService.staggerExecute(r)
 }
 
@@ -1718,13 +1718,13 @@ func (a *TimelineService) Stagger(ctx context.Context) TimelineAPIStaggerRequest
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *TimelineService) staggerExecute(r TimelineAPIStaggerRequest) (*HelperResult, *http.Response, error) {
+//	@return TimelineResult
+func (a *TimelineService) staggerExecute(r TimelineAPIStaggerRequest) (*TimelineResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *TimelineResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TimelineService.Stagger")
@@ -1737,8 +1737,8 @@ func (a *TimelineService) staggerExecute(r TimelineAPIStaggerRequest) (*HelperRe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.timelineRequest == nil {
-		return localVarReturnValue, nil, reportError("timelineRequest is required and must be specified")
+	if r.timelineStaggerRequest == nil {
+		return localVarReturnValue, nil, reportError("timelineStaggerRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1759,7 +1759,7 @@ func (a *TimelineService) staggerExecute(r TimelineAPIStaggerRequest) (*HelperRe
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.timelineRequest
+	localVarPostBody = r.timelineStaggerRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1798,17 +1798,17 @@ func (a *TimelineService) staggerExecute(r TimelineAPIStaggerRequest) (*HelperRe
 }
 
 type TimelineAPITimeRangeRequest struct {
-	ctx             context.Context
-	ApiService      *TimelineService
-	timelineRequest *TimelineRequest
+	ctx                      context.Context
+	ApiService               *TimelineService
+	timelineTimeRangeRequest *TimelineTimeRangeRequest
 }
 
-func (r TimelineAPITimeRangeRequest) TimelineRequest(timelineRequest TimelineRequest) TimelineAPITimeRangeRequest {
-	r.timelineRequest = &timelineRequest
+func (r TimelineAPITimeRangeRequest) TimelineTimeRangeRequest(timelineTimeRangeRequest TimelineTimeRangeRequest) TimelineAPITimeRangeRequest {
+	r.timelineTimeRangeRequest = &timelineTimeRangeRequest
 	return r
 }
 
-func (r TimelineAPITimeRangeRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r TimelineAPITimeRangeRequest) Execute() (*OptionalTimeRangeResult, *http.Response, error) {
 	return r.ApiService.timeRangeExecute(r)
 }
 
@@ -1829,13 +1829,13 @@ func (a *TimelineService) TimeRange(ctx context.Context) TimelineAPITimeRangeReq
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *TimelineService) timeRangeExecute(r TimelineAPITimeRangeRequest) (*HelperResult, *http.Response, error) {
+//	@return OptionalTimeRangeResult
+func (a *TimelineService) timeRangeExecute(r TimelineAPITimeRangeRequest) (*OptionalTimeRangeResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *OptionalTimeRangeResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TimelineService.TimeRange")
@@ -1848,8 +1848,8 @@ func (a *TimelineService) timeRangeExecute(r TimelineAPITimeRangeRequest) (*Help
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.timelineRequest == nil {
-		return localVarReturnValue, nil, reportError("timelineRequest is required and must be specified")
+	if r.timelineTimeRangeRequest == nil {
+		return localVarReturnValue, nil, reportError("timelineTimeRangeRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1870,7 +1870,7 @@ func (a *TimelineService) timeRangeExecute(r TimelineAPITimeRangeRequest) (*Help
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.timelineRequest
+	localVarPostBody = r.timelineTimeRangeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

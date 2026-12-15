@@ -27,9 +27,15 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import moe.tochi.osbtk.model.BoolResult;
 import moe.tochi.osbtk.model.HelperRequest;
 import moe.tochi.osbtk.model.HelperResult;
-import moe.tochi.osbtk.model.OriginHelperRequest;
+import moe.tochi.osbtk.model.OriginGetOriginVectorRequest;
+import moe.tochi.osbtk.model.OriginInScreenBoundsRequest;
+import moe.tochi.osbtk.model.OriginResolveAnchor3dRequest;
+import moe.tochi.osbtk.model.OriginResolveAnchorRequest;
+import moe.tochi.osbtk.model.Vector2Result;
+import moe.tochi.osbtk.model.Vector3Result;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -203,7 +209,7 @@ public class OriginAPI {
     }
     /**
      * Build call for getOriginVector
-     * @param originHelperRequest  (required)
+     * @param originGetOriginVectorRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -214,7 +220,7 @@ public class OriginAPI {
         <tr><td> 200 </td><td> The Origin.getOriginVector helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getOriginVectorCall(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call getOriginVectorCall(@javax.annotation.Nonnull OriginGetOriginVectorRequest originGetOriginVectorRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -228,7 +234,7 @@ public class OriginAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = originHelperRequest;
+        Object localVarPostBody = originGetOriginVectorRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Origin.getOriginVector";
@@ -260,21 +266,21 @@ public class OriginAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call getOriginVectorValidateBeforeCall(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'originHelperRequest' is set
-        if (originHelperRequest == null) {
-            throw new ApiException("Missing the required parameter 'originHelperRequest' when calling getOriginVector(Async)");
+    private okhttp3.Call getOriginVectorValidateBeforeCall(@javax.annotation.Nonnull OriginGetOriginVectorRequest originGetOriginVectorRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'originGetOriginVectorRequest' is set
+        if (originGetOriginVectorRequest == null) {
+            throw new ApiException("Missing the required parameter 'originGetOriginVectorRequest' when calling getOriginVector(Async)");
         }
 
-        return getOriginVectorCall(originHelperRequest, _callback);
+        return getOriginVectorCall(originGetOriginVectorRequest, _callback);
 
     }
 
     /**
      * Return an anchor origin&#39;s offset vector for an image size.
      * Return an anchor origin&#39;s offset vector for an image size.
-     * @param originHelperRequest  (required)
-     * @return HelperResult
+     * @param originGetOriginVectorRequest  (required)
+     * @return Vector2Result
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -283,16 +289,16 @@ public class OriginAPI {
         <tr><td> 200 </td><td> The Origin.getOriginVector helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult getOriginVector(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _getOriginVectorWithHttpInfo(originHelperRequest);
+    public Vector2Result getOriginVector(@javax.annotation.Nonnull OriginGetOriginVectorRequest originGetOriginVectorRequest) throws ApiException {
+        ApiResponse<Vector2Result> localVarResp = _getOriginVectorWithHttpInfo(originGetOriginVectorRequest);
         return localVarResp.getData();
     }
 
     /**
      * Return an anchor origin&#39;s offset vector for an image size.
      * Return an anchor origin&#39;s offset vector for an image size.
-     * @param originHelperRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param originGetOriginVectorRequest  (required)
+     * @return ApiResponse&lt;Vector2Result&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -301,16 +307,16 @@ public class OriginAPI {
         <tr><td> 200 </td><td> The Origin.getOriginVector helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _getOriginVectorWithHttpInfo(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest) throws ApiException {
-        okhttp3.Call localVarCall = getOriginVectorValidateBeforeCall(originHelperRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<Vector2Result> _getOriginVectorWithHttpInfo(@javax.annotation.Nonnull OriginGetOriginVectorRequest originGetOriginVectorRequest) throws ApiException {
+        okhttp3.Call localVarCall = getOriginVectorValidateBeforeCall(originGetOriginVectorRequest, null);
+        Type localVarReturnType = new TypeToken<Vector2Result>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Return an anchor origin&#39;s offset vector for an image size. (asynchronously)
      * Return an anchor origin&#39;s offset vector for an image size.
-     * @param originHelperRequest  (required)
+     * @param originGetOriginVectorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -321,16 +327,16 @@ public class OriginAPI {
         <tr><td> 200 </td><td> The Origin.getOriginVector helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getOriginVectorAsync(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call getOriginVectorAsync(@javax.annotation.Nonnull OriginGetOriginVectorRequest originGetOriginVectorRequest, final ApiCallback<Vector2Result> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = getOriginVectorValidateBeforeCall(originHelperRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = getOriginVectorValidateBeforeCall(originGetOriginVectorRequest, _callback);
+        Type localVarReturnType = new TypeToken<Vector2Result>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for inScreenBounds
-     * @param originHelperRequest  (required)
+     * @param originInScreenBoundsRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -341,7 +347,7 @@ public class OriginAPI {
         <tr><td> 200 </td><td> The Origin.inScreenBounds helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call inScreenBoundsCall(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call inScreenBoundsCall(@javax.annotation.Nonnull OriginInScreenBoundsRequest originInScreenBoundsRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -355,7 +361,7 @@ public class OriginAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = originHelperRequest;
+        Object localVarPostBody = originInScreenBoundsRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Origin.inScreenBounds";
@@ -387,21 +393,21 @@ public class OriginAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call inScreenBoundsValidateBeforeCall(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'originHelperRequest' is set
-        if (originHelperRequest == null) {
-            throw new ApiException("Missing the required parameter 'originHelperRequest' when calling inScreenBounds(Async)");
+    private okhttp3.Call inScreenBoundsValidateBeforeCall(@javax.annotation.Nonnull OriginInScreenBoundsRequest originInScreenBoundsRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'originInScreenBoundsRequest' is set
+        if (originInScreenBoundsRequest == null) {
+            throw new ApiException("Missing the required parameter 'originInScreenBoundsRequest' when calling inScreenBounds(Async)");
         }
 
-        return inScreenBoundsCall(originHelperRequest, _callback);
+        return inScreenBoundsCall(originInScreenBoundsRequest, _callback);
 
     }
 
     /**
      * Check whether a rotated sprite&#39;s bounds intersect the screen.
      * Check whether a rotated sprite&#39;s bounds intersect the screen.
-     * @param originHelperRequest  (required)
-     * @return HelperResult
+     * @param originInScreenBoundsRequest  (required)
+     * @return BoolResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -410,16 +416,16 @@ public class OriginAPI {
         <tr><td> 200 </td><td> The Origin.inScreenBounds helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult inScreenBounds(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _inScreenBoundsWithHttpInfo(originHelperRequest);
+    public BoolResult inScreenBounds(@javax.annotation.Nonnull OriginInScreenBoundsRequest originInScreenBoundsRequest) throws ApiException {
+        ApiResponse<BoolResult> localVarResp = _inScreenBoundsWithHttpInfo(originInScreenBoundsRequest);
         return localVarResp.getData();
     }
 
     /**
      * Check whether a rotated sprite&#39;s bounds intersect the screen.
      * Check whether a rotated sprite&#39;s bounds intersect the screen.
-     * @param originHelperRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param originInScreenBoundsRequest  (required)
+     * @return ApiResponse&lt;BoolResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -428,16 +434,16 @@ public class OriginAPI {
         <tr><td> 200 </td><td> The Origin.inScreenBounds helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _inScreenBoundsWithHttpInfo(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest) throws ApiException {
-        okhttp3.Call localVarCall = inScreenBoundsValidateBeforeCall(originHelperRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<BoolResult> _inScreenBoundsWithHttpInfo(@javax.annotation.Nonnull OriginInScreenBoundsRequest originInScreenBoundsRequest) throws ApiException {
+        okhttp3.Call localVarCall = inScreenBoundsValidateBeforeCall(originInScreenBoundsRequest, null);
+        Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Check whether a rotated sprite&#39;s bounds intersect the screen. (asynchronously)
      * Check whether a rotated sprite&#39;s bounds intersect the screen.
-     * @param originHelperRequest  (required)
+     * @param originInScreenBoundsRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -448,16 +454,16 @@ public class OriginAPI {
         <tr><td> 200 </td><td> The Origin.inScreenBounds helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call inScreenBoundsAsync(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call inScreenBoundsAsync(@javax.annotation.Nonnull OriginInScreenBoundsRequest originInScreenBoundsRequest, final ApiCallback<BoolResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = inScreenBoundsValidateBeforeCall(originHelperRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = inScreenBoundsValidateBeforeCall(originInScreenBoundsRequest, _callback);
+        Type localVarReturnType = new TypeToken<BoolResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for resolveAnchor
-     * @param originHelperRequest  (required)
+     * @param originResolveAnchorRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -468,7 +474,7 @@ public class OriginAPI {
         <tr><td> 200 </td><td> The Origin.resolveAnchor helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call resolveAnchorCall(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call resolveAnchorCall(@javax.annotation.Nonnull OriginResolveAnchorRequest originResolveAnchorRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -482,7 +488,7 @@ public class OriginAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = originHelperRequest;
+        Object localVarPostBody = originResolveAnchorRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Origin.resolveAnchor";
@@ -514,21 +520,21 @@ public class OriginAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call resolveAnchorValidateBeforeCall(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'originHelperRequest' is set
-        if (originHelperRequest == null) {
-            throw new ApiException("Missing the required parameter 'originHelperRequest' when calling resolveAnchor(Async)");
+    private okhttp3.Call resolveAnchorValidateBeforeCall(@javax.annotation.Nonnull OriginResolveAnchorRequest originResolveAnchorRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'originResolveAnchorRequest' is set
+        if (originResolveAnchorRequest == null) {
+            throw new ApiException("Missing the required parameter 'originResolveAnchorRequest' when calling resolveAnchor(Async)");
         }
 
-        return resolveAnchorCall(originHelperRequest, _callback);
+        return resolveAnchorCall(originResolveAnchorRequest, _callback);
 
     }
 
     /**
      * Resolve a 2D anchor point relative to an image size and origin.
      * Resolve a 2D anchor point relative to an image size and origin.
-     * @param originHelperRequest  (required)
-     * @return HelperResult
+     * @param originResolveAnchorRequest  (required)
+     * @return Vector2Result
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -537,16 +543,16 @@ public class OriginAPI {
         <tr><td> 200 </td><td> The Origin.resolveAnchor helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult resolveAnchor(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _resolveAnchorWithHttpInfo(originHelperRequest);
+    public Vector2Result resolveAnchor(@javax.annotation.Nonnull OriginResolveAnchorRequest originResolveAnchorRequest) throws ApiException {
+        ApiResponse<Vector2Result> localVarResp = _resolveAnchorWithHttpInfo(originResolveAnchorRequest);
         return localVarResp.getData();
     }
 
     /**
      * Resolve a 2D anchor point relative to an image size and origin.
      * Resolve a 2D anchor point relative to an image size and origin.
-     * @param originHelperRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param originResolveAnchorRequest  (required)
+     * @return ApiResponse&lt;Vector2Result&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -555,16 +561,16 @@ public class OriginAPI {
         <tr><td> 200 </td><td> The Origin.resolveAnchor helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _resolveAnchorWithHttpInfo(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest) throws ApiException {
-        okhttp3.Call localVarCall = resolveAnchorValidateBeforeCall(originHelperRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<Vector2Result> _resolveAnchorWithHttpInfo(@javax.annotation.Nonnull OriginResolveAnchorRequest originResolveAnchorRequest) throws ApiException {
+        okhttp3.Call localVarCall = resolveAnchorValidateBeforeCall(originResolveAnchorRequest, null);
+        Type localVarReturnType = new TypeToken<Vector2Result>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Resolve a 2D anchor point relative to an image size and origin. (asynchronously)
      * Resolve a 2D anchor point relative to an image size and origin.
-     * @param originHelperRequest  (required)
+     * @param originResolveAnchorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -575,16 +581,16 @@ public class OriginAPI {
         <tr><td> 200 </td><td> The Origin.resolveAnchor helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call resolveAnchorAsync(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call resolveAnchorAsync(@javax.annotation.Nonnull OriginResolveAnchorRequest originResolveAnchorRequest, final ApiCallback<Vector2Result> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = resolveAnchorValidateBeforeCall(originHelperRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = resolveAnchorValidateBeforeCall(originResolveAnchorRequest, _callback);
+        Type localVarReturnType = new TypeToken<Vector2Result>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for resolveAnchor3d
-     * @param originHelperRequest  (required)
+     * @param originResolveAnchor3dRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -595,7 +601,7 @@ public class OriginAPI {
         <tr><td> 200 </td><td> The Origin.resolveAnchor3d helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call resolveAnchor3dCall(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call resolveAnchor3dCall(@javax.annotation.Nonnull OriginResolveAnchor3dRequest originResolveAnchor3dRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -609,7 +615,7 @@ public class OriginAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = originHelperRequest;
+        Object localVarPostBody = originResolveAnchor3dRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Origin.resolveAnchor3d";
@@ -641,21 +647,21 @@ public class OriginAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call resolveAnchor3dValidateBeforeCall(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'originHelperRequest' is set
-        if (originHelperRequest == null) {
-            throw new ApiException("Missing the required parameter 'originHelperRequest' when calling resolveAnchor3d(Async)");
+    private okhttp3.Call resolveAnchor3dValidateBeforeCall(@javax.annotation.Nonnull OriginResolveAnchor3dRequest originResolveAnchor3dRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'originResolveAnchor3dRequest' is set
+        if (originResolveAnchor3dRequest == null) {
+            throw new ApiException("Missing the required parameter 'originResolveAnchor3dRequest' when calling resolveAnchor3d(Async)");
         }
 
-        return resolveAnchor3dCall(originHelperRequest, _callback);
+        return resolveAnchor3dCall(originResolveAnchor3dRequest, _callback);
 
     }
 
     /**
      * Resolve a 3D anchor point relative to an image size and origin.
      * Resolve a 3D anchor point relative to an image size and origin.
-     * @param originHelperRequest  (required)
-     * @return HelperResult
+     * @param originResolveAnchor3dRequest  (required)
+     * @return Vector3Result
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -664,16 +670,16 @@ public class OriginAPI {
         <tr><td> 200 </td><td> The Origin.resolveAnchor3d helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult resolveAnchor3d(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _resolveAnchor3dWithHttpInfo(originHelperRequest);
+    public Vector3Result resolveAnchor3d(@javax.annotation.Nonnull OriginResolveAnchor3dRequest originResolveAnchor3dRequest) throws ApiException {
+        ApiResponse<Vector3Result> localVarResp = _resolveAnchor3dWithHttpInfo(originResolveAnchor3dRequest);
         return localVarResp.getData();
     }
 
     /**
      * Resolve a 3D anchor point relative to an image size and origin.
      * Resolve a 3D anchor point relative to an image size and origin.
-     * @param originHelperRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param originResolveAnchor3dRequest  (required)
+     * @return ApiResponse&lt;Vector3Result&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -682,16 +688,16 @@ public class OriginAPI {
         <tr><td> 200 </td><td> The Origin.resolveAnchor3d helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _resolveAnchor3dWithHttpInfo(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest) throws ApiException {
-        okhttp3.Call localVarCall = resolveAnchor3dValidateBeforeCall(originHelperRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<Vector3Result> _resolveAnchor3dWithHttpInfo(@javax.annotation.Nonnull OriginResolveAnchor3dRequest originResolveAnchor3dRequest) throws ApiException {
+        okhttp3.Call localVarCall = resolveAnchor3dValidateBeforeCall(originResolveAnchor3dRequest, null);
+        Type localVarReturnType = new TypeToken<Vector3Result>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Resolve a 3D anchor point relative to an image size and origin. (asynchronously)
      * Resolve a 3D anchor point relative to an image size and origin.
-     * @param originHelperRequest  (required)
+     * @param originResolveAnchor3dRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -702,10 +708,10 @@ public class OriginAPI {
         <tr><td> 200 </td><td> The Origin.resolveAnchor3d helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call resolveAnchor3dAsync(@javax.annotation.Nonnull OriginHelperRequest originHelperRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call resolveAnchor3dAsync(@javax.annotation.Nonnull OriginResolveAnchor3dRequest originResolveAnchor3dRequest, final ApiCallback<Vector3Result> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = resolveAnchor3dValidateBeforeCall(originHelperRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = resolveAnchor3dValidateBeforeCall(originResolveAnchor3dRequest, _callback);
+        Type localVarReturnType = new TypeToken<Vector3Result>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

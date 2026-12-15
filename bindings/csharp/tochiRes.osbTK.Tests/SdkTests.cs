@@ -210,35 +210,58 @@ public class SdkTests
     }
 
     [Fact]
+    public void AcceptsInlineAndAmplifiedCubicBezierCommandEasings()
+    {
+        using Entry.Storyboarding.Runtime runtime = new();
+        Client.Runtime.Sprite sprite = runtime
+            .Layer(OsbLayer.Foreground)
+            .CreateSprite("sb/dot.png", OsbOrigin.Centre);
+        CubicBezierEasing amplified = new(0.42, 0.0, 0.58, 1.0, 2.0);
+        Assert.Equal(0.42, amplified.X1);
+        Assert.Equal(2.0, amplified.Amplify);
+        sprite.Fade(amplified, 0, 1000, 0, 1);
+        sprite.MoveX([0.42, 0.0, 0.58, 1.0], 0, 1000, 0, 1);
+        SpriteState early = sprite.StateAt(250);
+        Assert.True(early.Opacity < 0.05);
+        Assert.InRange(early.Position.X, 0.1, 0.16);
+        StoryboardCommand fade = sprite
+            .Commands()
+            .Commands.Single(command => command.Kind == StoryboardCommandKind.Fade);
+        Assert.Equal(2.0, fade.CubicBezier.Amplify);
+    }
+
+    [Fact]
     public void RunsTypedKeyframeAndHelperClients()
     {
-        static JToken AsToken(object value) => value is JToken token ? token : JToken.FromObject(value);
-        JToken scaled = AsToken(
-            Entry.Keyframe.ScaleKeyframes(
-                new KeyframeOptions
-                {
-                    Channel = JObject.Parse(
-                        "{\"keys\":[{\"time\":0,\"value\":[1]},{\"time\":100,\"value\":[2]}]}"
-                    ),
-                    Factor = 3,
-                }
-            )
+        Channel2d channel = new(
+            new List<Keyframe2d>
+            {
+                new(time: 0, value: new List<double> { 1 }),
+                new(time: 100, value: new List<double> { 2 }),
+            }
         );
-        Assert.Equal(3.0, scaled["keys"]![0]!["value"]![0]!.Value<double>());
-        Assert.Equal(6.0, scaled["keys"]![1]!["value"]![0]!.Value<double>());
+        KeyframeTransformValue scaled = Entry.Keyframe.ScaleKeyframes(
+            new KeyframeScaleKeyframesOptions { Channel = channel, Factor = 3 }
+        );
+        Channel2d scaledChannel = (Channel2d)scaled.ActualInstance;
+        Assert.Equal(3.0, scaledChannel.Keys[0].Value[0]);
+        Assert.Equal(6.0, scaledChannel.Keys[1].Value[0]);
 
-        JToken flattened = AsToken(
-            Entry.Keyframe.Flatten(
-                new KeyframeOptions
-                {
-                    Channel = JObject.Parse(
-                        "{\"keys\":[{\"time\":0,\"value\":[0,2]},{\"time\":100,\"value\":[2,4]}]}"
-                    ),
-                    Mode = "mean",
-                }
-            )
+        KeyframeTransformValue flattened = Entry.Keyframe.Flatten(
+            new KeyframeFlattenOptions
+            {
+                Channel = new Channel2d(
+                    new List<Keyframe2d>
+                    {
+                        new(time: 0, value: new List<double> { 0, 2 }),
+                        new(time: 100, value: new List<double> { 2, 4 }),
+                    }
+                ),
+                Mode = "mean",
+            }
         );
-        Assert.Equal(1.0, flattened["keys"]![0]!["value"]![0]!.Value<double>());
+        Channel2d flattenedChannel = (Channel2d)flattened.ActualInstance;
+        Assert.Equal(1.0, flattenedChannel.Keys[0].Value[0]);
 
         List<StoryboardCommand> commands = JArray
             .Parse(
@@ -247,64 +270,62 @@ public class SdkTests
                     + "\"end\":{\"kind\":\"scalar\",\"value\":1}}]"
             )
             .ToObject<List<StoryboardCommand>>()!;
-        JToken shifted = AsToken(
-            Entry.Command.ShiftCommands(
-                new CommandHelperOptions { Commands = commands, Delta = 100 }
-            )
+        List<StoryboardCommand> shifted = Entry.Command.ShiftCommands(
+            new CommandShiftCommandsOptions { Commands = commands, Delta = 100 }
         );
-        Assert.Equal(100.0, shifted[0]!["startTime"]!.Value<double>());
-        Assert.Equal(200.0, shifted[0]!["endTime"]!.Value<double>());
+        Assert.Equal(100.0, shifted[0].StartTime);
+        Assert.Equal(200.0, shifted[0].EndTime);
 
-        JToken lightened = AsToken(
-            Entry.Color.Lighten(
-                new ColorOptions
-                {
-                    Color = new Color4(1, 0.5, 0.5, 0.5),
-                    Amount = 0.1,
-                }
-            )
+        Color4 lightened = Entry.Color.Lighten(
+            new ColorLightenOptions
+            {
+                Color = new Color4(1, 0.5, 0.5, 0.5),
+                Amount = 0.1,
+            }
         );
-        Assert.True(lightened["r"]!.Value<double>() > 0.5);
+        Assert.True(lightened.R > 0.5);
 
-        JToken anchor = AsToken(
-            Entry.Origin.ResolveAnchor(
-                new OriginHelperOptions
-                {
-                    Origin = OsbOrigin.Centre,
-                    Anchor = new Vector3 { X = 10, Y = -5, Z = 0 },
-                    Width = 100,
-                    Height = 100,
-                }
-            )
+        Vector2 anchor = Entry.Origin.ResolveAnchor(
+            new OriginResolveAnchorOptions
+            {
+                Origin = OsbOrigin.Centre,
+                Anchor = new Vector2 { X = 10, Y = -5 },
+                Width = 100,
+                Height = 100,
+            }
         );
-        Assert.Equal(60.0, anchor["x"]!.Value<double>());
-        Assert.Equal(45.0, anchor["y"]!.Value<double>());
+        Assert.Equal(60.0, anchor.X);
+        Assert.Equal(45.0, anchor.Y);
 
-        JToken eased = AsToken(
-            Entry.EasingHelpers.StretchEasing(
-                new EasingHelperOptions
-                {
-                    Easing = Easing.InQuad,
-                    T = 50,
-                    From = 0,
-                    To = 100,
-                }
-            )
+        double eased = Entry.EasingHelpers.StretchEasing(
+            new EasingStretchEasingOptions
+            {
+                Easing = Easing.InQuad,
+                T = 50,
+                From = 0,
+                To = 100,
+            }
         );
-        Assert.Equal(0.25, eased.Value<double>(), 6);
+        Assert.Equal(0.25, eased, 6);
 
-        JToken timeline = AsToken(
-            Entry.Timeline.Shift(
-                new TimelineOptions
-                {
-                    Timeline = JObject.Parse(
-                        "{\"clips\":[{\"start\":0,\"channel\":{\"keys\":[{\"time\":0,\"value\":[0]}]}}]}"
-                    ),
-                    Delta = 100,
-                }
-            )
+        TimelineTree timeline = Entry.Timeline.Shift(
+            new TimelineShiftOptions
+            {
+                Timeline = new TimelineTree(
+                    clips: new List<TimelineClipItem>
+                    {
+                        new(
+                            channel: new Channel2d(
+                                new List<Keyframe2d> { new(time: 0, value: new List<double> { 0 }) }
+                            ),
+                            start: 0
+                        ),
+                    }
+                ),
+                Delta = 100,
+            }
         );
-        Assert.Equal(100.0, timeline["clips"]![0]!["start"]!.Value<double>());
+        Assert.Equal(100.0, timeline.Clips[0].Start);
     }
 
     [Fact]
@@ -324,14 +345,15 @@ public class SdkTests
                 Easing = Easing.OutQuad,
                 Start = 0.0,
                 End = 1.0,
-                CubicBezier = new List<double> { 0.42, 0.0, 0.58, 1.0 },
+                CubicBezier = new CubicBezierEasing { X1 = 0.42, Y1 = 0.0, X2 = 0.58, Y2 = 1.0 },
             }
         );
         Assert.Equal(50.0, sprite.PositionAt(500).X, 4);
         SpriteCommandsResult commands = sprite.Commands();
         Assert.Equal(2, commands.Commands.Count);
         StoryboardCommand fade = commands.Commands.Single(command => command.Kind == StoryboardCommandKind.Fade);
-        Assert.Equal(new List<double> { 0.42, 0.0, 0.58, 1.0 }, fade.CubicBezier);
+        Assert.Equal(0.42, fade.CubicBezier.X1);
+        Assert.Equal(1.0, fade.CubicBezier.Y2);
         SpriteCommandStats stats = sprite.CommandStats();
         Assert.Equal(2, stats.CommandCount);
         Assert.Equal(2.0, stats.CommandCost);
@@ -603,8 +625,9 @@ public class SdkTests
         Assert.Equal("sb/dot.png", baked.Sprites[0].SpritePath);
         Assert.NotEmpty(baked.Sprites[0].Commands);
 
-        Assert.Equal(0.0, Entry.Core.EasingValue(0.0, null, [0.42, 0.0, 0.58, 1.0]), 6);
-        Assert.Equal(1.0, Entry.Core.EasingValue(1.0, null, [0.42, 0.0, 0.58, 1.0]), 6);
+        CubicBezierEasing ease = new() { X1 = 0.42, Y1 = 0.0, X2 = 0.58, Y2 = 1.0 };
+        Assert.Equal(0.0, Entry.Core.EasingValue(0.0, null, ease), 6);
+        Assert.Equal(1.0, Entry.Core.EasingValue(1.0, null, ease), 6);
     }
 
     [Fact]

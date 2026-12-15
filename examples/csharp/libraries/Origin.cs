@@ -31,7 +31,7 @@ public static class Origin
                     )
             ),
             getOriginVector = osb.Origin.GetOriginVector(
-                new OriginHelperOptions
+                new OriginGetOriginVectorOptions
                 {
                     Origin = OsbOrigin.Centre,
                     Width = 100,
@@ -39,25 +39,25 @@ public static class Origin
                 }
             ),
             inScreenBounds = osb.Origin.InScreenBounds(
-                new OriginHelperOptions
+                new OriginInScreenBoundsOptions
                 {
                     Position = new Vector2(427, 240),
                     Size = new Vector2(100, 100),
                     Rotation = 0,
-                    OriginOffset = new Vector2(50, 50),
+                    Origin = new Vector2(50, 50),
                 }
             ),
             resolveAnchor = osb.Origin.ResolveAnchor(
-                new OriginHelperOptions
+                new OriginResolveAnchorOptions
                 {
                     Origin = OsbOrigin.Centre,
-                    Anchor = new Vector3(10, -5, 0),
+                    Anchor = new Vector2(10, -5),
                     Width = 100,
                     Height = 100,
                 }
             ),
             resolveAnchor3d = osb.Origin.ResolveAnchor3d(
-                new OriginHelperOptions
+                new OriginResolveAnchor3dOptions
                 {
                     Origin = OsbOrigin.Centre,
                     Anchor = new Vector3(10, -5, 42),

@@ -21,6 +21,7 @@ import {
   CoreTimeline,
   Curve,
   CurveKind,
+  CubicBezierEasing,
   Easing,
   Generator,
   Layer as OsbClientLayer,
@@ -107,7 +108,7 @@ describe('@tochii/osb-sdk-js', () => {
     expect(await Core.applyEasing({ easing: Easing.InQuad, t: 0.5 })).toBeCloseTo(0.25, 6);
     expect(
       await Core.easingValue({
-        cubicBezier: [0.42, 0.0, 0.58, 1.0],
+        cubicBezier: CubicBezierEasing(0.42, 0.0, 0.58, 1.0),
         t: 1.0,
       })
     ).toBeCloseTo(1.0, 6);
@@ -121,6 +122,27 @@ describe('@tochii/osb-sdk-js', () => {
       await sprite.command('move', 0, 1000, Easing.None, { x: 0, y: 0 }, { x: 100, y: 0 });
       const state = await sprite.stateAt(500);
       expect(state.position.x).toBeCloseTo(50, 4);
+    } finally {
+      runtime.dispose();
+    }
+  });
+
+  it('accepts inline and amplified cubic-bezier command easings', async () => {
+    const runtime = new Runtime();
+    try {
+      const layer = await runtime.layer('Foreground');
+      const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre);
+      await sprite.fade(CubicBezierEasing(0.42, 0, 0.58, 1, 2), 0, 1000, 0, 1);
+      await sprite.moveX([0.42, 0, 0.58, 1], 0, 1000, 0, 1);
+      const early = await sprite.stateAt(250);
+      expect(early.opacity).toBeLessThan(0.05);
+      expect(early.position.x).toBeGreaterThan(0.1);
+      expect(early.position.x).toBeLessThan(0.16);
+      const commands = await sprite.commands();
+      const fade = commands.commands.find(command => command.kind === 'fade');
+      expect(fade?.cubicBezier).toMatchObject({ x1: 0.42, y1: 0, x2: 0.58, y2: 1, amplify: 2 });
+      const moveX = commands.commands.find(command => command.kind === 'moveX');
+      expect(moveX?.cubicBezier).toMatchObject({ x1: 0.42, y1: 0, x2: 0.58, y2: 1 });
     } finally {
       runtime.dispose();
     }
@@ -275,14 +297,14 @@ describe('@tochii/osb-sdk-js', () => {
         easing: Easing.OutQuad,
         start: 0,
         end: 1,
-        cubicBezier: [0.42, 0, 0.58, 1],
+        cubicBezier: CubicBezierEasing(0.42, 0, 0.58, 1),
       });
       const state = await sprite.stateAt(500);
       expect(state.position.x).toBeCloseTo(50, 6);
       const commands = await sprite.commands();
       expect(commands.commands).toHaveLength(2);
       const fade = commands.commands.find(command => command.kind === 'fade');
-      expect(fade?.cubicBezier).toEqual([0.42, 0, 0.58, 1]);
+      expect(fade?.cubicBezier).toMatchObject({ x1: 0.42, y1: 0, x2: 0.58, y2: 1 });
       const stats = await sprite.commandStats();
       expect(stats.commandCount).toBe(2);
       expect(stats.commandCost).toBe(2);
@@ -380,7 +402,7 @@ describe('@tochii/osb-sdk-js', () => {
         { time: 100, value: [2] },
       ],
     };
-    const scaled = (await CoreKeyframe.scaleKeyframes({ channel, factor: 3 })) as {
+    const scaled = (await CoreKeyframe.scaleKeyframes({ channel, factor: 3 })) as unknown as {
       keys: { time: number; value: number[] }[];
     };
     expect(scaled.keys[0]?.value[0]).toBeCloseTo(3, 6);
@@ -393,7 +415,7 @@ describe('@tochii/osb-sdk-js', () => {
         ],
       },
       mode: 'mean',
-    })) as { keys: { value: number[] }[] };
+    })) as unknown as { keys: { value: number[] }[] };
     expect(flattened.keys[0]?.value[0]).toBeCloseTo(1, 6);
 
     const command = {
@@ -420,7 +442,7 @@ describe('@tochii/osb-sdk-js', () => {
 
     const anchor = (await CoreOrigin.resolveAnchor({
       origin: OsbOrigin.Centre,
-      anchor: { x: 10, y: -5, z: 0 },
+      anchor: { x: 10, y: -5 },
       width: 100,
       height: 100,
     })) as { x: number; y: number };

@@ -64,9 +64,9 @@ public sealed class Core
     /// </summary>
     /// <param name="T">The normalized time in `0.0..=1.0`.</param>
     /// <param name="Easing">The `easing` value.</param>
-    /// <param name="CubicBezier">A CSS-style cubic-bezier's control points `[x1, y1, x2, y2]`.</param>
+    /// <param name="CubicBezier">The `cubicBezier` value.</param>
     /// <returns>The eased value (named easing or cubic-bezier)</returns>
-    public double EasingValue(double T, Model.Easing? Easing, List<double> CubicBezier) =>
+    public double EasingValue(double T, Model.Easing? Easing, Model.CubicBezierEasing CubicBezier) =>
         this.EasingValue(new EasingValueOptions { T = T, Easing = Easing, CubicBezier = CubicBezier });
 
     /// <summary>

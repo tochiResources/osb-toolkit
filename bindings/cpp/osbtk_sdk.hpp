@@ -5,6 +5,7 @@
 
 #include <cctype>
 #include <cstddef>
+#include <initializer_list>
 #include <cstdlib>
 #include <map>
 #include <optional>
@@ -305,6 +306,38 @@ struct Color4 {
     double b = 1.0;
     double a = 1.0;
 };
+
+/// A CSS-style cubic-bezier easing with optional amplification about linear.
+struct CubicBezierEasing {
+    double x1 = 0.0;
+    double y1 = 0.0;
+    double x2 = 0.0;
+    double y2 = 0.0;
+    std::optional<double> amplify;
+
+    CubicBezierEasing() = default;
+    CubicBezierEasing(double x1_value, double y1_value, double x2_value, double y2_value,
+                      std::optional<double> amplify_value = std::nullopt)
+        : x1(x1_value), y1(y1_value), x2(x2_value), y2(y2_value), amplify(amplify_value) {}
+};
+
+/// Creates a cubic-bezier easing from an `{x1, y1, x2, y2}` initializer list.
+inline CubicBezierEasing cubic_bezier_from_points(std::initializer_list<double> points) {
+    if (points.size() != 4) {
+        throw std::invalid_argument("cubic-bezier easing needs four control points");
+    }
+    const double* values = points.begin();
+    return CubicBezierEasing(values[0], values[1], values[2], values[3]);
+}
+
+/// Serializes a cubic-bezier easing as a JSON object.
+inline std::string cubic_bezier_json(const CubicBezierEasing& value) {
+    std::string out = "{\"x1\":" + detail::number(value.x1) + ",\"y1\":" + detail::number(value.y1)
+        + ",\"x2\":" + detail::number(value.x2) + ",\"y2\":" + detail::number(value.y2);
+    if (value.amplify) out += ",\"amplify\":" + detail::number(*value.amplify);
+    out += "}";
+    return out;
+}
 
 /// Sprite anchor origin (the wire value is the canonical name, e.g. "Centre").
 enum class OsbOrigin { TopLeft, TopCentre, TopRight, CentreLeft, Centre, CentreRight, BottomLeft, BottomCentre, BottomRight };
@@ -1714,6 +1747,16 @@ public:
         return add("move", start_time, end_time, easing, vec(start), vec(end));
     }
 
+    /// `Move` with a cubic-bezier easing.
+    Sprite& move(const CubicBezierEasing& easing, double start_time, double end_time, Vector2 start, Vector2 end) {
+        return add("move", start_time, end_time, easing, vec(start), vec(end));
+    }
+
+    /// `Move` with `{x1, y1, x2, y2}` cubic-bezier control points.
+    Sprite& move(std::initializer_list<double> easing, double start_time, double end_time, Vector2 start, Vector2 end) {
+        return move(cubic_bezier_from_points(easing), start_time, end_time, start, end);
+    }
+
     /// `Move` (instant).
     Sprite& move(double time, Vector2 position) {
         return add("move", time, time, "None", vec(position), vec(position));
@@ -1727,6 +1770,16 @@ public:
     /// `Scale` (easing-first).
     Sprite& scale(const std::string& easing, double start_time, double end_time, double start, double end) {
         return add("scale", start_time, end_time, easing, detail::number(start), detail::number(end));
+    }
+
+    /// `Scale` with a cubic-bezier easing.
+    Sprite& scale(const CubicBezierEasing& easing, double start_time, double end_time, double start, double end) {
+        return add("scale", start_time, end_time, easing, detail::number(start), detail::number(end));
+    }
+
+    /// `Scale` with `{x1, y1, x2, y2}` cubic-bezier control points.
+    Sprite& scale(std::initializer_list<double> easing, double start_time, double end_time, double start, double end) {
+        return scale(cubic_bezier_from_points(easing), start_time, end_time, start, end);
     }
 
     /// `Scale` (instant).
@@ -1744,6 +1797,16 @@ public:
         return add("rotate", start_time, end_time, easing, detail::number(start), detail::number(end));
     }
 
+    /// `Rotate` with a cubic-bezier easing.
+    Sprite& rotate(const CubicBezierEasing& easing, double start_time, double end_time, double start, double end) {
+        return add("rotate", start_time, end_time, easing, detail::number(start), detail::number(end));
+    }
+
+    /// `Rotate` with `{x1, y1, x2, y2}` cubic-bezier control points.
+    Sprite& rotate(std::initializer_list<double> easing, double start_time, double end_time, double start, double end) {
+        return rotate(cubic_bezier_from_points(easing), start_time, end_time, start, end);
+    }
+
     /// `Rotate` (instant).
     Sprite& rotate(double time, double value) {
         return add("rotate", time, time, "None", detail::number(value), detail::number(value));
@@ -1757,6 +1820,16 @@ public:
     /// `Fade` (easing-first).
     Sprite& fade(const std::string& easing, double start_time, double end_time, double start, double end) {
         return add("fade", start_time, end_time, easing, detail::number(start), detail::number(end));
+    }
+
+    /// `Fade` with a cubic-bezier easing.
+    Sprite& fade(const CubicBezierEasing& easing, double start_time, double end_time, double start, double end) {
+        return add("fade", start_time, end_time, easing, detail::number(start), detail::number(end));
+    }
+
+    /// `Fade` with `{x1, y1, x2, y2}` cubic-bezier control points.
+    Sprite& fade(std::initializer_list<double> easing, double start_time, double end_time, double start, double end) {
+        return fade(cubic_bezier_from_points(easing), start_time, end_time, start, end);
     }
 
     /// `Fade` (instant).
@@ -1774,6 +1847,16 @@ public:
         return add("moveX", start_time, end_time, easing, detail::number(start), detail::number(end));
     }
 
+    /// `MoveX` with a cubic-bezier easing.
+    Sprite& move_x(const CubicBezierEasing& easing, double start_time, double end_time, double start, double end) {
+        return add("moveX", start_time, end_time, easing, detail::number(start), detail::number(end));
+    }
+
+    /// `MoveX` with `{x1, y1, x2, y2}` cubic-bezier control points.
+    Sprite& move_x(std::initializer_list<double> easing, double start_time, double end_time, double start, double end) {
+        return move_x(cubic_bezier_from_points(easing), start_time, end_time, start, end);
+    }
+
     /// `MoveX` (instant).
     Sprite& move_x(double time, double x) {
         return add("moveX", time, time, "None", detail::number(x), detail::number(x));
@@ -1787,6 +1870,16 @@ public:
     /// `MoveY` (easing-first).
     Sprite& move_y(const std::string& easing, double start_time, double end_time, double start, double end) {
         return add("moveY", start_time, end_time, easing, detail::number(start), detail::number(end));
+    }
+
+    /// `MoveY` with a cubic-bezier easing.
+    Sprite& move_y(const CubicBezierEasing& easing, double start_time, double end_time, double start, double end) {
+        return add("moveY", start_time, end_time, easing, detail::number(start), detail::number(end));
+    }
+
+    /// `MoveY` with `{x1, y1, x2, y2}` cubic-bezier control points.
+    Sprite& move_y(std::initializer_list<double> easing, double start_time, double end_time, double start, double end) {
+        return move_y(cubic_bezier_from_points(easing), start_time, end_time, start, end);
     }
 
     /// `MoveY` (instant).
@@ -1804,6 +1897,16 @@ public:
         return add("scaleVec", start_time, end_time, easing, vec(start), vec(end));
     }
 
+    /// `ScaleVec` with a cubic-bezier easing.
+    Sprite& scale_vec(const CubicBezierEasing& easing, double start_time, double end_time, Vector2 start, Vector2 end) {
+        return add("scaleVec", start_time, end_time, easing, vec(start), vec(end));
+    }
+
+    /// `ScaleVec` with `{x1, y1, x2, y2}` cubic-bezier control points.
+    Sprite& scale_vec(std::initializer_list<double> easing, double start_time, double end_time, Vector2 start, Vector2 end) {
+        return scale_vec(cubic_bezier_from_points(easing), start_time, end_time, start, end);
+    }
+
     /// `ScaleVec` (instant).
     Sprite& scale_vec(double time, Vector2 scale) {
         return add("scaleVec", time, time, "None", vec(scale), vec(scale));
@@ -1817,6 +1920,16 @@ public:
     /// `Color` (easing-first).
     Sprite& color(const std::string& easing, double start_time, double end_time, Color4 start, Color4 end) {
         return add("color", start_time, end_time, easing, color_json(start), color_json(end));
+    }
+
+    /// `Color` with a cubic-bezier easing.
+    Sprite& color(const CubicBezierEasing& easing, double start_time, double end_time, Color4 start, Color4 end) {
+        return add("color", start_time, end_time, easing, color_json(start), color_json(end));
+    }
+
+    /// `Color` with `{x1, y1, x2, y2}` cubic-bezier control points.
+    Sprite& color(std::initializer_list<double> easing, double start_time, double end_time, Color4 start, Color4 end) {
+        return color(cubic_bezier_from_points(easing), start_time, end_time, start, end);
     }
 
     /// `Color` (instant).
@@ -1834,9 +1947,31 @@ public:
         return add("colorHsb", start_time, end_time, easing, color_json(start), color_json(end));
     }
 
+    /// `ColorHsb` with a cubic-bezier easing.
+    Sprite& color_hsb(const CubicBezierEasing& easing, double start_time, double end_time, Color4 start, Color4 end) {
+        return add("colorHsb", start_time, end_time, easing, color_json(start), color_json(end));
+    }
+
+    /// `ColorHsb` with `{x1, y1, x2, y2}` cubic-bezier control points.
+    Sprite& color_hsb(std::initializer_list<double> easing, double start_time, double end_time, Color4 start, Color4 end) {
+        return color_hsb(cubic_bezier_from_points(easing), start_time, end_time, start, end);
+    }
+
     /// `ColorHsb` (instant).
     Sprite& color_hsb(double time, Color4 value) {
         return add("colorHsb", time, time, "None", color_json(value), color_json(value));
+    }
+
+    /// `Parameter` with a cubic-bezier easing.
+    Sprite& parameter(const std::string& parameter, const CubicBezierEasing& easing,
+                      double start_time, double end_time) {
+        return add_bezier("parameter", start_time, end_time, easing, "1", "1", parameter);
+    }
+
+    /// `Parameter` with `{x1, y1, x2, y2}` cubic-bezier control points.
+    Sprite& parameter(const std::string& parameter, std::initializer_list<double> easing,
+                      double start_time, double end_time) {
+        return this->parameter(parameter, cubic_bezier_from_points(easing), start_time, end_time);
     }
 
     /// `Parameter`.
@@ -1881,6 +2016,16 @@ public:
     /// `Anchor` (easing-first).
     Sprite& anchor(const std::string& easing, double start_time, double end_time, Vector2 start, Vector2 end) {
         return add("anchor", start_time, end_time, easing, vec(start), vec(end));
+    }
+
+    /// `Anchor` with a cubic-bezier easing.
+    Sprite& anchor(const CubicBezierEasing& easing, double start_time, double end_time, Vector2 start, Vector2 end) {
+        return add("anchor", start_time, end_time, easing, vec(start), vec(end));
+    }
+
+    /// `Anchor` with `{x1, y1, x2, y2}` cubic-bezier control points.
+    Sprite& anchor(std::initializer_list<double> easing, double start_time, double end_time, Vector2 start, Vector2 end) {
+        return anchor(cubic_bezier_from_points(easing), start_time, end_time, start, end);
     }
 
     /// `Anchor` (instant).
@@ -1934,6 +2079,23 @@ private:
                                      + ",\"sprite\":" + std::to_string(sprite_) + ",\"startTime\":" + detail::number(start_time)
                                      + ",\"endTime\":" + detail::number(end_time) + ",\"easing\":" + detail::quote(easing)
                                      + ",\"start\":" + start + ",\"end\":" + end + "}");
+        return *this;
+    }
+
+    Sprite& add(const std::string& kind, double start_time, double end_time, const CubicBezierEasing& easing,
+                const std::string& start, const std::string& end, const std::string& parameter = "") {
+        return add_bezier(kind, start_time, end_time, easing, start, end, parameter);
+    }
+
+    Sprite& add_bezier(const std::string& kind, double start_time, double end_time, const CubicBezierEasing& easing,
+                       const std::string& start, const std::string& end, const std::string& parameter) {
+        std::string body = "{\"kind\":" + detail::quote(kind) + ",\"layer\":" + std::to_string(layer_)
+            + ",\"sprite\":" + std::to_string(sprite_) + ",\"startTime\":" + detail::number(start_time)
+            + ",\"endTime\":" + detail::number(end_time) + ",\"easing\":\"None\",\"cubicBezier\":"
+            + cubic_bezier_json(easing) + ",\"start\":" + start + ",\"end\":" + end;
+        if (!parameter.empty()) body += ",\"parameter\":" + detail::quote(parameter);
+        body += "}";
+        runtime_->exec("Sprite.command", body);
         return *this;
     }
 

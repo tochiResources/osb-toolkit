@@ -36,9 +36,9 @@ namespace tochiRes.osbTK.Api
         /// Rotate a color&#39;s HSL hue by the given angle in degrees.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult AdjustHue(ColorRequest colorRequest);
+        /// <param name="colorAdjustHueRequest"></param>
+        /// <returns>ColorResult</returns>
+        ColorResult AdjustHue(ColorAdjustHueRequest colorAdjustHueRequest);
 
         /// <summary>
         /// Rotate a color&#39;s HSL hue by the given angle in degrees.
@@ -47,8 +47,8 @@ namespace tochiRes.osbTK.Api
         /// Rotate a color&#39;s HSL hue by the given angle in degrees.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="colorAdjustHueRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
         /// <summary>
         /// Apply a named color operation to a single color.
         /// </summary>
@@ -56,9 +56,9 @@ namespace tochiRes.osbTK.Api
         /// Apply a named color operation to a single color.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult Apply(ColorRequest colorRequest);
+        /// <param name="colorApplyRequest"></param>
+        /// <returns>ColorResult</returns>
+        ColorResult Apply(ColorApplyRequest colorApplyRequest);
 
         /// <summary>
         /// Apply a named color operation to a single color.
@@ -67,8 +67,8 @@ namespace tochiRes.osbTK.Api
         /// Apply a named color operation to a single color.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="colorApplyRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
         /// <summary>
         /// Apply a named color operation to every keyframe in a color channel.
         /// </summary>
@@ -76,9 +76,9 @@ namespace tochiRes.osbTK.Api
         /// Apply a named color operation to every keyframe in a color channel.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult ApplyChannel(ColorRequest colorRequest);
+        /// <param name="colorApplyChannelRequest"></param>
+        /// <returns>ChannelResult</returns>
+        ChannelResult ApplyChannel(ColorApplyChannelRequest colorApplyChannelRequest);
 
         /// <summary>
         /// Apply a named color operation to every keyframe in a color channel.
@@ -87,8 +87,8 @@ namespace tochiRes.osbTK.Api
         /// Apply a named color operation to every keyframe in a color channel.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="colorApplyChannelRequest"></param>
+        /// <returns>ApiResponse of ChannelResult</returns>
         /// <summary>
         /// Dispatch a raw color helper by name.
         /// </summary>
@@ -116,9 +116,9 @@ namespace tochiRes.osbTK.Api
         /// Return the color with its HSL hue rotated by 180 degrees.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult Complement(ColorRequest colorRequest);
+        /// <param name="colorComplementRequest"></param>
+        /// <returns>ColorResult</returns>
+        ColorResult Complement(ColorComplementRequest colorComplementRequest);
 
         /// <summary>
         /// Return the color with its HSL hue rotated by 180 degrees.
@@ -127,8 +127,8 @@ namespace tochiRes.osbTK.Api
         /// Return the color with its HSL hue rotated by 180 degrees.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="colorComplementRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
         /// <summary>
         /// Reduce a color&#39;s HSL lightness by the given amount.
         /// </summary>
@@ -136,9 +136,9 @@ namespace tochiRes.osbTK.Api
         /// Reduce a color&#39;s HSL lightness by the given amount.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult Darken(ColorRequest colorRequest);
+        /// <param name="colorDarkenRequest"></param>
+        /// <returns>ColorResult</returns>
+        ColorResult Darken(ColorDarkenRequest colorDarkenRequest);
 
         /// <summary>
         /// Reduce a color&#39;s HSL lightness by the given amount.
@@ -147,8 +147,8 @@ namespace tochiRes.osbTK.Api
         /// Reduce a color&#39;s HSL lightness by the given amount.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="colorDarkenRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
         /// <summary>
         /// Reduce a color&#39;s HSL saturation by the given amount.
         /// </summary>
@@ -156,9 +156,9 @@ namespace tochiRes.osbTK.Api
         /// Reduce a color&#39;s HSL saturation by the given amount.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult Desaturate(ColorRequest colorRequest);
+        /// <param name="colorDesaturateRequest"></param>
+        /// <returns>ColorResult</returns>
+        ColorResult Desaturate(ColorDesaturateRequest colorDesaturateRequest);
 
         /// <summary>
         /// Reduce a color&#39;s HSL saturation by the given amount.
@@ -167,8 +167,8 @@ namespace tochiRes.osbTK.Api
         /// Reduce a color&#39;s HSL saturation by the given amount.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="colorDesaturateRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
         /// <summary>
         /// Set a color&#39;s alpha channel to the given alpha value.
         /// </summary>
@@ -176,9 +176,9 @@ namespace tochiRes.osbTK.Api
         /// Set a color&#39;s alpha channel to the given alpha value.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult Fade(ColorRequest colorRequest);
+        /// <param name="colorFadeRequest"></param>
+        /// <returns>ColorResult</returns>
+        ColorResult Fade(ColorFadeRequest colorFadeRequest);
 
         /// <summary>
         /// Set a color&#39;s alpha channel to the given alpha value.
@@ -187,8 +187,8 @@ namespace tochiRes.osbTK.Api
         /// Set a color&#39;s alpha channel to the given alpha value.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="colorFadeRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
         /// <summary>
         /// Raise a color&#39;s alpha channel by the given amount.
         /// </summary>
@@ -196,9 +196,9 @@ namespace tochiRes.osbTK.Api
         /// Raise a color&#39;s alpha channel by the given amount.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult FadeIn(ColorRequest colorRequest);
+        /// <param name="colorFadeInRequest"></param>
+        /// <returns>ColorResult</returns>
+        ColorResult FadeIn(ColorFadeInRequest colorFadeInRequest);
 
         /// <summary>
         /// Raise a color&#39;s alpha channel by the given amount.
@@ -207,8 +207,8 @@ namespace tochiRes.osbTK.Api
         /// Raise a color&#39;s alpha channel by the given amount.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="colorFadeInRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
         /// <summary>
         /// Lower a color&#39;s alpha channel by the given amount.
         /// </summary>
@@ -216,9 +216,9 @@ namespace tochiRes.osbTK.Api
         /// Lower a color&#39;s alpha channel by the given amount.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult FadeOut(ColorRequest colorRequest);
+        /// <param name="colorFadeOutRequest"></param>
+        /// <returns>ColorResult</returns>
+        ColorResult FadeOut(ColorFadeOutRequest colorFadeOutRequest);
 
         /// <summary>
         /// Lower a color&#39;s alpha channel by the given amount.
@@ -227,8 +227,8 @@ namespace tochiRes.osbTK.Api
         /// Lower a color&#39;s alpha channel by the given amount.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="colorFadeOutRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
         /// <summary>
         /// Convert an (x, y, z, w) tuple from the chosen color space back to a color.
         /// </summary>
@@ -236,9 +236,9 @@ namespace tochiRes.osbTK.Api
         /// Convert an (x, y, z, w) tuple from the chosen color space back to a color.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult FromSpace(ColorRequest colorRequest);
+        /// <param name="colorFromSpaceRequest"></param>
+        /// <returns>ColorResult</returns>
+        ColorResult FromSpace(ColorFromSpaceRequest colorFromSpaceRequest);
 
         /// <summary>
         /// Convert an (x, y, z, w) tuple from the chosen color space back to a color.
@@ -247,8 +247,8 @@ namespace tochiRes.osbTK.Api
         /// Convert an (x, y, z, w) tuple from the chosen color space back to a color.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="colorFromSpaceRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
         /// <summary>
         /// Sample a multi-stop gradient at a normalized time in the chosen color space.
         /// </summary>
@@ -256,9 +256,9 @@ namespace tochiRes.osbTK.Api
         /// Sample a multi-stop gradient at a normalized time in the chosen color space.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult Gradient(ColorRequest colorRequest);
+        /// <param name="colorGradientRequest"></param>
+        /// <returns>ColorResult</returns>
+        ColorResult Gradient(ColorGradientRequest colorGradientRequest);
 
         /// <summary>
         /// Sample a multi-stop gradient at a normalized time in the chosen color space.
@@ -267,8 +267,8 @@ namespace tochiRes.osbTK.Api
         /// Sample a multi-stop gradient at a normalized time in the chosen color space.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="colorGradientRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
         /// <summary>
         /// Build a color keyframe channel by sampling a gradient across a time range.
         /// </summary>
@@ -276,9 +276,9 @@ namespace tochiRes.osbTK.Api
         /// Build a color keyframe channel by sampling a gradient across a time range.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult GradientChannel(ColorRequest colorRequest);
+        /// <param name="colorGradientChannelRequest"></param>
+        /// <returns>ChannelResult</returns>
+        ChannelResult GradientChannel(ColorGradientChannelRequest colorGradientChannelRequest);
 
         /// <summary>
         /// Build a color keyframe channel by sampling a gradient across a time range.
@@ -287,8 +287,8 @@ namespace tochiRes.osbTK.Api
         /// Build a color keyframe channel by sampling a gradient across a time range.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="colorGradientChannelRequest"></param>
+        /// <returns>ApiResponse of ChannelResult</returns>
         /// <summary>
         /// Drop HSL saturation to zero while preserving lightness and alpha.
         /// </summary>
@@ -296,9 +296,9 @@ namespace tochiRes.osbTK.Api
         /// Drop HSL saturation to zero while preserving lightness and alpha.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult Grayscale(ColorRequest colorRequest);
+        /// <param name="colorGrayscaleRequest"></param>
+        /// <returns>ColorResult</returns>
+        ColorResult Grayscale(ColorGrayscaleRequest colorGrayscaleRequest);
 
         /// <summary>
         /// Drop HSL saturation to zero while preserving lightness and alpha.
@@ -307,8 +307,8 @@ namespace tochiRes.osbTK.Api
         /// Drop HSL saturation to zero while preserving lightness and alpha.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="colorGrayscaleRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
         /// <summary>
         /// Invert RGB channels while keeping alpha unchanged.
         /// </summary>
@@ -316,9 +316,9 @@ namespace tochiRes.osbTK.Api
         /// Invert RGB channels while keeping alpha unchanged.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult Invert(ColorRequest colorRequest);
+        /// <param name="colorInvertRequest"></param>
+        /// <returns>ColorResult</returns>
+        ColorResult Invert(ColorInvertRequest colorInvertRequest);
 
         /// <summary>
         /// Invert RGB channels while keeping alpha unchanged.
@@ -327,8 +327,8 @@ namespace tochiRes.osbTK.Api
         /// Invert RGB channels while keeping alpha unchanged.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="colorInvertRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
         /// <summary>
         /// Raise a color&#39;s HSL lightness by the given amount.
         /// </summary>
@@ -336,9 +336,9 @@ namespace tochiRes.osbTK.Api
         /// Raise a color&#39;s HSL lightness by the given amount.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult Lighten(ColorRequest colorRequest);
+        /// <param name="colorLightenRequest"></param>
+        /// <returns>ColorResult</returns>
+        ColorResult Lighten(ColorLightenRequest colorLightenRequest);
 
         /// <summary>
         /// Raise a color&#39;s HSL lightness by the given amount.
@@ -347,8 +347,8 @@ namespace tochiRes.osbTK.Api
         /// Raise a color&#39;s HSL lightness by the given amount.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="colorLightenRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
         /// <summary>
         /// Blend two colors using a weighted mix that accounts for alpha.
         /// </summary>
@@ -356,9 +356,9 @@ namespace tochiRes.osbTK.Api
         /// Blend two colors using a weighted mix that accounts for alpha.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult Mix(ColorRequest colorRequest);
+        /// <param name="colorMixRequest"></param>
+        /// <returns>ColorResult</returns>
+        ColorResult Mix(ColorMixRequest colorMixRequest);
 
         /// <summary>
         /// Blend two colors using a weighted mix that accounts for alpha.
@@ -367,8 +367,8 @@ namespace tochiRes.osbTK.Api
         /// Blend two colors using a weighted mix that accounts for alpha.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="colorMixRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
         /// <summary>
         /// Add a per-component (x, y, z, w) delta to a color in the chosen color space.
         /// </summary>
@@ -376,9 +376,9 @@ namespace tochiRes.osbTK.Api
         /// Add a per-component (x, y, z, w) delta to a color in the chosen color space.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult Offset(ColorRequest colorRequest);
+        /// <param name="colorOffsetRequest"></param>
+        /// <returns>ColorResult</returns>
+        ColorResult Offset(ColorOffsetRequest colorOffsetRequest);
 
         /// <summary>
         /// Add a per-component (x, y, z, w) delta to a color in the chosen color space.
@@ -387,8 +387,8 @@ namespace tochiRes.osbTK.Api
         /// Add a per-component (x, y, z, w) delta to a color in the chosen color space.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="colorOffsetRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
         /// <summary>
         /// Offset every keyframe in a color channel by a per-component delta.
         /// </summary>
@@ -396,9 +396,9 @@ namespace tochiRes.osbTK.Api
         /// Offset every keyframe in a color channel by a per-component delta.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult OffsetChannel(ColorRequest colorRequest);
+        /// <param name="colorOffsetChannelRequest"></param>
+        /// <returns>ChannelResult</returns>
+        ChannelResult OffsetChannel(ColorOffsetChannelRequest colorOffsetChannelRequest);
 
         /// <summary>
         /// Offset every keyframe in a color channel by a per-component delta.
@@ -407,8 +407,8 @@ namespace tochiRes.osbTK.Api
         /// Offset every keyframe in a color channel by a per-component delta.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="colorOffsetChannelRequest"></param>
+        /// <returns>ApiResponse of ChannelResult</returns>
         /// <summary>
         /// Increase a color&#39;s alpha channel by the given amount.
         /// </summary>
@@ -416,9 +416,9 @@ namespace tochiRes.osbTK.Api
         /// Increase a color&#39;s alpha channel by the given amount.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult Opacify(ColorRequest colorRequest);
+        /// <param name="colorOpacifyRequest"></param>
+        /// <returns>ColorResult</returns>
+        ColorResult Opacify(ColorOpacifyRequest colorOpacifyRequest);
 
         /// <summary>
         /// Increase a color&#39;s alpha channel by the given amount.
@@ -427,8 +427,8 @@ namespace tochiRes.osbTK.Api
         /// Increase a color&#39;s alpha channel by the given amount.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="colorOpacifyRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
         /// <summary>
         /// Jitter a color&#39;s components within seeded per-component ranges in the chosen space.
         /// </summary>
@@ -436,9 +436,9 @@ namespace tochiRes.osbTK.Api
         /// Jitter a color&#39;s components within seeded per-component ranges in the chosen space.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult Randomize(ColorRequest colorRequest);
+        /// <param name="colorRandomizeRequest"></param>
+        /// <returns>ColorResult</returns>
+        ColorResult Randomize(ColorRandomizeRequest colorRandomizeRequest);
 
         /// <summary>
         /// Jitter a color&#39;s components within seeded per-component ranges in the chosen space.
@@ -447,8 +447,8 @@ namespace tochiRes.osbTK.Api
         /// Jitter a color&#39;s components within seeded per-component ranges in the chosen space.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="colorRandomizeRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
         /// <summary>
         /// Jitter every keyframe of a color channel within seeded per-component ranges.
         /// </summary>
@@ -456,9 +456,9 @@ namespace tochiRes.osbTK.Api
         /// Jitter every keyframe of a color channel within seeded per-component ranges.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult RandomizeChannel(ColorRequest colorRequest);
+        /// <param name="colorRandomizeChannelRequest"></param>
+        /// <returns>ChannelResult</returns>
+        ChannelResult RandomizeChannel(ColorRandomizeChannelRequest colorRandomizeChannelRequest);
 
         /// <summary>
         /// Jitter every keyframe of a color channel within seeded per-component ranges.
@@ -467,8 +467,8 @@ namespace tochiRes.osbTK.Api
         /// Jitter every keyframe of a color channel within seeded per-component ranges.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="colorRandomizeChannelRequest"></param>
+        /// <returns>ApiResponse of ChannelResult</returns>
         /// <summary>
         /// Rotate a color&#39;s HSL hue by the given angle in degrees.
         /// </summary>
@@ -476,9 +476,9 @@ namespace tochiRes.osbTK.Api
         /// Rotate a color&#39;s HSL hue by the given angle in degrees.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult RotateHue(ColorRequest colorRequest);
+        /// <param name="colorRotateHueRequest"></param>
+        /// <returns>ColorResult</returns>
+        ColorResult RotateHue(ColorRotateHueRequest colorRotateHueRequest);
 
         /// <summary>
         /// Rotate a color&#39;s HSL hue by the given angle in degrees.
@@ -487,8 +487,8 @@ namespace tochiRes.osbTK.Api
         /// Rotate a color&#39;s HSL hue by the given angle in degrees.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="colorRotateHueRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
         /// <summary>
         /// Raise a color&#39;s HSL saturation by the given amount.
         /// </summary>
@@ -496,9 +496,9 @@ namespace tochiRes.osbTK.Api
         /// Raise a color&#39;s HSL saturation by the given amount.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult Saturate(ColorRequest colorRequest);
+        /// <param name="colorSaturateRequest"></param>
+        /// <returns>ColorResult</returns>
+        ColorResult Saturate(ColorSaturateRequest colorSaturateRequest);
 
         /// <summary>
         /// Raise a color&#39;s HSL saturation by the given amount.
@@ -507,8 +507,8 @@ namespace tochiRes.osbTK.Api
         /// Raise a color&#39;s HSL saturation by the given amount.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="colorSaturateRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
         /// <summary>
         /// Multiply a color&#39;s components by a per-component factor in the chosen color space.
         /// </summary>
@@ -516,9 +516,9 @@ namespace tochiRes.osbTK.Api
         /// Multiply a color&#39;s components by a per-component factor in the chosen color space.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult Scale(ColorRequest colorRequest);
+        /// <param name="colorScaleRequest"></param>
+        /// <returns>ColorResult</returns>
+        ColorResult Scale(ColorScaleRequest colorScaleRequest);
 
         /// <summary>
         /// Multiply a color&#39;s components by a per-component factor in the chosen color space.
@@ -527,8 +527,8 @@ namespace tochiRes.osbTK.Api
         /// Multiply a color&#39;s components by a per-component factor in the chosen color space.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="colorScaleRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
         /// <summary>
         /// Multiply every keyframe of a color channel by a per-component factor.
         /// </summary>
@@ -536,9 +536,9 @@ namespace tochiRes.osbTK.Api
         /// Multiply every keyframe of a color channel by a per-component factor.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult ScaleChannel(ColorRequest colorRequest);
+        /// <param name="colorScaleChannelRequest"></param>
+        /// <returns>ChannelResult</returns>
+        ChannelResult ScaleChannel(ColorScaleChannelRequest colorScaleChannelRequest);
 
         /// <summary>
         /// Multiply every keyframe of a color channel by a per-component factor.
@@ -547,8 +547,8 @@ namespace tochiRes.osbTK.Api
         /// Multiply every keyframe of a color channel by a per-component factor.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="colorScaleChannelRequest"></param>
+        /// <returns>ApiResponse of ChannelResult</returns>
         /// <summary>
         /// Replace one component of a color in the chosen color space.
         /// </summary>
@@ -556,9 +556,9 @@ namespace tochiRes.osbTK.Api
         /// Replace one component of a color in the chosen color space.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult SetComponent(ColorRequest colorRequest);
+        /// <param name="colorSetComponentRequest"></param>
+        /// <returns>ColorResult</returns>
+        ColorResult SetComponent(ColorSetComponentRequest colorSetComponentRequest);
 
         /// <summary>
         /// Replace one component of a color in the chosen color space.
@@ -567,8 +567,8 @@ namespace tochiRes.osbTK.Api
         /// Replace one component of a color in the chosen color space.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="colorSetComponentRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
         /// <summary>
         /// Mix a color toward black by the given weight.
         /// </summary>
@@ -576,9 +576,9 @@ namespace tochiRes.osbTK.Api
         /// Mix a color toward black by the given weight.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult Shade(ColorRequest colorRequest);
+        /// <param name="colorShadeRequest"></param>
+        /// <returns>ColorResult</returns>
+        ColorResult Shade(ColorShadeRequest colorShadeRequest);
 
         /// <summary>
         /// Mix a color toward black by the given weight.
@@ -587,8 +587,8 @@ namespace tochiRes.osbTK.Api
         /// Mix a color toward black by the given weight.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="colorShadeRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
         /// <summary>
         /// Mix a color toward white by the given weight.
         /// </summary>
@@ -596,9 +596,9 @@ namespace tochiRes.osbTK.Api
         /// Mix a color toward white by the given weight.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult Tint(ColorRequest colorRequest);
+        /// <param name="colorTintRequest"></param>
+        /// <returns>ColorResult</returns>
+        ColorResult Tint(ColorTintRequest colorTintRequest);
 
         /// <summary>
         /// Mix a color toward white by the given weight.
@@ -607,8 +607,8 @@ namespace tochiRes.osbTK.Api
         /// Mix a color toward white by the given weight.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="colorTintRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
         /// <summary>
         /// Convert a color to an (x, y, z, w) tuple in the chosen color space.
         /// </summary>
@@ -616,9 +616,9 @@ namespace tochiRes.osbTK.Api
         /// Convert a color to an (x, y, z, w) tuple in the chosen color space.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult ToSpace(ColorRequest colorRequest);
+        /// <param name="colorToSpaceRequest"></param>
+        /// <returns>NumberListResult</returns>
+        NumberListResult ToSpace(ColorToSpaceRequest colorToSpaceRequest);
 
         /// <summary>
         /// Convert a color to an (x, y, z, w) tuple in the chosen color space.
@@ -627,8 +627,8 @@ namespace tochiRes.osbTK.Api
         /// Convert a color to an (x, y, z, w) tuple in the chosen color space.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="colorToSpaceRequest"></param>
+        /// <returns>ApiResponse of NumberListResult</returns>
         /// <summary>
         /// Decrease a color&#39;s alpha channel by the given amount.
         /// </summary>
@@ -636,9 +636,9 @@ namespace tochiRes.osbTK.Api
         /// Decrease a color&#39;s alpha channel by the given amount.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult Transparentize(ColorRequest colorRequest);
+        /// <param name="colorTransparentizeRequest"></param>
+        /// <returns>ColorResult</returns>
+        ColorResult Transparentize(ColorTransparentizeRequest colorTransparentizeRequest);
 
         /// <summary>
         /// Decrease a color&#39;s alpha channel by the given amount.
@@ -647,8 +647,8 @@ namespace tochiRes.osbTK.Api
         /// Decrease a color&#39;s alpha channel by the given amount.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="colorTransparentizeRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
         /// <summary>
         /// Return a color with its alpha channel set to the given value.
         /// </summary>
@@ -656,9 +656,9 @@ namespace tochiRes.osbTK.Api
         /// Return a color with its alpha channel set to the given value.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult WithAlpha(ColorRequest colorRequest);
+        /// <param name="colorWithAlphaRequest"></param>
+        /// <returns>ColorResult</returns>
+        ColorResult WithAlpha(ColorWithAlphaRequest colorWithAlphaRequest);
 
         /// <summary>
         /// Return a color with its alpha channel set to the given value.
@@ -667,8 +667,8 @@ namespace tochiRes.osbTK.Api
         /// Return a color with its alpha channel set to the given value.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="colorWithAlphaRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
         #endregion Synchronous Operations
     }
 
@@ -685,10 +685,10 @@ namespace tochiRes.osbTK.Api
         /// Rotate a color&#39;s HSL hue by the given angle in degrees.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorAdjustHueRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> AdjustHueAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ColorResult</returns>
+        System.Threading.Tasks.Task<ColorResult> AdjustHueAsync(ColorAdjustHueRequest colorAdjustHueRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Rotate a color&#39;s HSL hue by the given angle in degrees.
@@ -697,9 +697,9 @@ namespace tochiRes.osbTK.Api
         /// Rotate a color&#39;s HSL hue by the given angle in degrees.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorAdjustHueRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
         /// <summary>
         /// Apply a named color operation to a single color.
         /// </summary>
@@ -707,10 +707,10 @@ namespace tochiRes.osbTK.Api
         /// Apply a named color operation to a single color.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorApplyRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> ApplyAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ColorResult</returns>
+        System.Threading.Tasks.Task<ColorResult> ApplyAsync(ColorApplyRequest colorApplyRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Apply a named color operation to a single color.
@@ -719,9 +719,9 @@ namespace tochiRes.osbTK.Api
         /// Apply a named color operation to a single color.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorApplyRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
         /// <summary>
         /// Apply a named color operation to every keyframe in a color channel.
         /// </summary>
@@ -729,10 +729,10 @@ namespace tochiRes.osbTK.Api
         /// Apply a named color operation to every keyframe in a color channel.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorApplyChannelRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> ApplyChannelAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ChannelResult</returns>
+        System.Threading.Tasks.Task<ChannelResult> ApplyChannelAsync(ColorApplyChannelRequest colorApplyChannelRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Apply a named color operation to every keyframe in a color channel.
@@ -741,9 +741,9 @@ namespace tochiRes.osbTK.Api
         /// Apply a named color operation to every keyframe in a color channel.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorApplyChannelRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (ChannelResult)</returns>
         /// <summary>
         /// Dispatch a raw color helper by name.
         /// </summary>
@@ -773,10 +773,10 @@ namespace tochiRes.osbTK.Api
         /// Return the color with its HSL hue rotated by 180 degrees.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorComplementRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> ComplementAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ColorResult</returns>
+        System.Threading.Tasks.Task<ColorResult> ComplementAsync(ColorComplementRequest colorComplementRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Return the color with its HSL hue rotated by 180 degrees.
@@ -785,9 +785,9 @@ namespace tochiRes.osbTK.Api
         /// Return the color with its HSL hue rotated by 180 degrees.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorComplementRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
         /// <summary>
         /// Reduce a color&#39;s HSL lightness by the given amount.
         /// </summary>
@@ -795,10 +795,10 @@ namespace tochiRes.osbTK.Api
         /// Reduce a color&#39;s HSL lightness by the given amount.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorDarkenRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> DarkenAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ColorResult</returns>
+        System.Threading.Tasks.Task<ColorResult> DarkenAsync(ColorDarkenRequest colorDarkenRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Reduce a color&#39;s HSL lightness by the given amount.
@@ -807,9 +807,9 @@ namespace tochiRes.osbTK.Api
         /// Reduce a color&#39;s HSL lightness by the given amount.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorDarkenRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
         /// <summary>
         /// Reduce a color&#39;s HSL saturation by the given amount.
         /// </summary>
@@ -817,10 +817,10 @@ namespace tochiRes.osbTK.Api
         /// Reduce a color&#39;s HSL saturation by the given amount.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorDesaturateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> DesaturateAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ColorResult</returns>
+        System.Threading.Tasks.Task<ColorResult> DesaturateAsync(ColorDesaturateRequest colorDesaturateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Reduce a color&#39;s HSL saturation by the given amount.
@@ -829,9 +829,9 @@ namespace tochiRes.osbTK.Api
         /// Reduce a color&#39;s HSL saturation by the given amount.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorDesaturateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
         /// <summary>
         /// Set a color&#39;s alpha channel to the given alpha value.
         /// </summary>
@@ -839,10 +839,10 @@ namespace tochiRes.osbTK.Api
         /// Set a color&#39;s alpha channel to the given alpha value.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorFadeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> FadeAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ColorResult</returns>
+        System.Threading.Tasks.Task<ColorResult> FadeAsync(ColorFadeRequest colorFadeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Set a color&#39;s alpha channel to the given alpha value.
@@ -851,9 +851,9 @@ namespace tochiRes.osbTK.Api
         /// Set a color&#39;s alpha channel to the given alpha value.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorFadeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
         /// <summary>
         /// Raise a color&#39;s alpha channel by the given amount.
         /// </summary>
@@ -861,10 +861,10 @@ namespace tochiRes.osbTK.Api
         /// Raise a color&#39;s alpha channel by the given amount.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorFadeInRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> FadeInAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ColorResult</returns>
+        System.Threading.Tasks.Task<ColorResult> FadeInAsync(ColorFadeInRequest colorFadeInRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Raise a color&#39;s alpha channel by the given amount.
@@ -873,9 +873,9 @@ namespace tochiRes.osbTK.Api
         /// Raise a color&#39;s alpha channel by the given amount.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorFadeInRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
         /// <summary>
         /// Lower a color&#39;s alpha channel by the given amount.
         /// </summary>
@@ -883,10 +883,10 @@ namespace tochiRes.osbTK.Api
         /// Lower a color&#39;s alpha channel by the given amount.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorFadeOutRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> FadeOutAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ColorResult</returns>
+        System.Threading.Tasks.Task<ColorResult> FadeOutAsync(ColorFadeOutRequest colorFadeOutRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Lower a color&#39;s alpha channel by the given amount.
@@ -895,9 +895,9 @@ namespace tochiRes.osbTK.Api
         /// Lower a color&#39;s alpha channel by the given amount.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorFadeOutRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
         /// <summary>
         /// Convert an (x, y, z, w) tuple from the chosen color space back to a color.
         /// </summary>
@@ -905,10 +905,10 @@ namespace tochiRes.osbTK.Api
         /// Convert an (x, y, z, w) tuple from the chosen color space back to a color.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorFromSpaceRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> FromSpaceAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ColorResult</returns>
+        System.Threading.Tasks.Task<ColorResult> FromSpaceAsync(ColorFromSpaceRequest colorFromSpaceRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Convert an (x, y, z, w) tuple from the chosen color space back to a color.
@@ -917,9 +917,9 @@ namespace tochiRes.osbTK.Api
         /// Convert an (x, y, z, w) tuple from the chosen color space back to a color.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorFromSpaceRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
         /// <summary>
         /// Sample a multi-stop gradient at a normalized time in the chosen color space.
         /// </summary>
@@ -927,10 +927,10 @@ namespace tochiRes.osbTK.Api
         /// Sample a multi-stop gradient at a normalized time in the chosen color space.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorGradientRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> GradientAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ColorResult</returns>
+        System.Threading.Tasks.Task<ColorResult> GradientAsync(ColorGradientRequest colorGradientRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Sample a multi-stop gradient at a normalized time in the chosen color space.
@@ -939,9 +939,9 @@ namespace tochiRes.osbTK.Api
         /// Sample a multi-stop gradient at a normalized time in the chosen color space.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorGradientRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
         /// <summary>
         /// Build a color keyframe channel by sampling a gradient across a time range.
         /// </summary>
@@ -949,10 +949,10 @@ namespace tochiRes.osbTK.Api
         /// Build a color keyframe channel by sampling a gradient across a time range.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorGradientChannelRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> GradientChannelAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ChannelResult</returns>
+        System.Threading.Tasks.Task<ChannelResult> GradientChannelAsync(ColorGradientChannelRequest colorGradientChannelRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Build a color keyframe channel by sampling a gradient across a time range.
@@ -961,9 +961,9 @@ namespace tochiRes.osbTK.Api
         /// Build a color keyframe channel by sampling a gradient across a time range.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorGradientChannelRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (ChannelResult)</returns>
         /// <summary>
         /// Drop HSL saturation to zero while preserving lightness and alpha.
         /// </summary>
@@ -971,10 +971,10 @@ namespace tochiRes.osbTK.Api
         /// Drop HSL saturation to zero while preserving lightness and alpha.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorGrayscaleRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> GrayscaleAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ColorResult</returns>
+        System.Threading.Tasks.Task<ColorResult> GrayscaleAsync(ColorGrayscaleRequest colorGrayscaleRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Drop HSL saturation to zero while preserving lightness and alpha.
@@ -983,9 +983,9 @@ namespace tochiRes.osbTK.Api
         /// Drop HSL saturation to zero while preserving lightness and alpha.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorGrayscaleRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
         /// <summary>
         /// Invert RGB channels while keeping alpha unchanged.
         /// </summary>
@@ -993,10 +993,10 @@ namespace tochiRes.osbTK.Api
         /// Invert RGB channels while keeping alpha unchanged.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorInvertRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> InvertAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ColorResult</returns>
+        System.Threading.Tasks.Task<ColorResult> InvertAsync(ColorInvertRequest colorInvertRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Invert RGB channels while keeping alpha unchanged.
@@ -1005,9 +1005,9 @@ namespace tochiRes.osbTK.Api
         /// Invert RGB channels while keeping alpha unchanged.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorInvertRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
         /// <summary>
         /// Raise a color&#39;s HSL lightness by the given amount.
         /// </summary>
@@ -1015,10 +1015,10 @@ namespace tochiRes.osbTK.Api
         /// Raise a color&#39;s HSL lightness by the given amount.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorLightenRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> LightenAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ColorResult</returns>
+        System.Threading.Tasks.Task<ColorResult> LightenAsync(ColorLightenRequest colorLightenRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Raise a color&#39;s HSL lightness by the given amount.
@@ -1027,9 +1027,9 @@ namespace tochiRes.osbTK.Api
         /// Raise a color&#39;s HSL lightness by the given amount.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorLightenRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
         /// <summary>
         /// Blend two colors using a weighted mix that accounts for alpha.
         /// </summary>
@@ -1037,10 +1037,10 @@ namespace tochiRes.osbTK.Api
         /// Blend two colors using a weighted mix that accounts for alpha.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorMixRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> MixAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ColorResult</returns>
+        System.Threading.Tasks.Task<ColorResult> MixAsync(ColorMixRequest colorMixRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Blend two colors using a weighted mix that accounts for alpha.
@@ -1049,9 +1049,9 @@ namespace tochiRes.osbTK.Api
         /// Blend two colors using a weighted mix that accounts for alpha.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorMixRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
         /// <summary>
         /// Add a per-component (x, y, z, w) delta to a color in the chosen color space.
         /// </summary>
@@ -1059,10 +1059,10 @@ namespace tochiRes.osbTK.Api
         /// Add a per-component (x, y, z, w) delta to a color in the chosen color space.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorOffsetRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> OffsetAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ColorResult</returns>
+        System.Threading.Tasks.Task<ColorResult> OffsetAsync(ColorOffsetRequest colorOffsetRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Add a per-component (x, y, z, w) delta to a color in the chosen color space.
@@ -1071,9 +1071,9 @@ namespace tochiRes.osbTK.Api
         /// Add a per-component (x, y, z, w) delta to a color in the chosen color space.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorOffsetRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
         /// <summary>
         /// Offset every keyframe in a color channel by a per-component delta.
         /// </summary>
@@ -1081,10 +1081,10 @@ namespace tochiRes.osbTK.Api
         /// Offset every keyframe in a color channel by a per-component delta.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorOffsetChannelRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> OffsetChannelAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ChannelResult</returns>
+        System.Threading.Tasks.Task<ChannelResult> OffsetChannelAsync(ColorOffsetChannelRequest colorOffsetChannelRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Offset every keyframe in a color channel by a per-component delta.
@@ -1093,9 +1093,9 @@ namespace tochiRes.osbTK.Api
         /// Offset every keyframe in a color channel by a per-component delta.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorOffsetChannelRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (ChannelResult)</returns>
         /// <summary>
         /// Increase a color&#39;s alpha channel by the given amount.
         /// </summary>
@@ -1103,10 +1103,10 @@ namespace tochiRes.osbTK.Api
         /// Increase a color&#39;s alpha channel by the given amount.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorOpacifyRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> OpacifyAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ColorResult</returns>
+        System.Threading.Tasks.Task<ColorResult> OpacifyAsync(ColorOpacifyRequest colorOpacifyRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Increase a color&#39;s alpha channel by the given amount.
@@ -1115,9 +1115,9 @@ namespace tochiRes.osbTK.Api
         /// Increase a color&#39;s alpha channel by the given amount.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorOpacifyRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
         /// <summary>
         /// Jitter a color&#39;s components within seeded per-component ranges in the chosen space.
         /// </summary>
@@ -1125,10 +1125,10 @@ namespace tochiRes.osbTK.Api
         /// Jitter a color&#39;s components within seeded per-component ranges in the chosen space.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorRandomizeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> RandomizeAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ColorResult</returns>
+        System.Threading.Tasks.Task<ColorResult> RandomizeAsync(ColorRandomizeRequest colorRandomizeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Jitter a color&#39;s components within seeded per-component ranges in the chosen space.
@@ -1137,9 +1137,9 @@ namespace tochiRes.osbTK.Api
         /// Jitter a color&#39;s components within seeded per-component ranges in the chosen space.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorRandomizeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
         /// <summary>
         /// Jitter every keyframe of a color channel within seeded per-component ranges.
         /// </summary>
@@ -1147,10 +1147,10 @@ namespace tochiRes.osbTK.Api
         /// Jitter every keyframe of a color channel within seeded per-component ranges.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorRandomizeChannelRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> RandomizeChannelAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ChannelResult</returns>
+        System.Threading.Tasks.Task<ChannelResult> RandomizeChannelAsync(ColorRandomizeChannelRequest colorRandomizeChannelRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Jitter every keyframe of a color channel within seeded per-component ranges.
@@ -1159,9 +1159,9 @@ namespace tochiRes.osbTK.Api
         /// Jitter every keyframe of a color channel within seeded per-component ranges.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorRandomizeChannelRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (ChannelResult)</returns>
         /// <summary>
         /// Rotate a color&#39;s HSL hue by the given angle in degrees.
         /// </summary>
@@ -1169,10 +1169,10 @@ namespace tochiRes.osbTK.Api
         /// Rotate a color&#39;s HSL hue by the given angle in degrees.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorRotateHueRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> RotateHueAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ColorResult</returns>
+        System.Threading.Tasks.Task<ColorResult> RotateHueAsync(ColorRotateHueRequest colorRotateHueRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Rotate a color&#39;s HSL hue by the given angle in degrees.
@@ -1181,9 +1181,9 @@ namespace tochiRes.osbTK.Api
         /// Rotate a color&#39;s HSL hue by the given angle in degrees.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorRotateHueRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
         /// <summary>
         /// Raise a color&#39;s HSL saturation by the given amount.
         /// </summary>
@@ -1191,10 +1191,10 @@ namespace tochiRes.osbTK.Api
         /// Raise a color&#39;s HSL saturation by the given amount.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorSaturateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> SaturateAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ColorResult</returns>
+        System.Threading.Tasks.Task<ColorResult> SaturateAsync(ColorSaturateRequest colorSaturateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Raise a color&#39;s HSL saturation by the given amount.
@@ -1203,9 +1203,9 @@ namespace tochiRes.osbTK.Api
         /// Raise a color&#39;s HSL saturation by the given amount.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorSaturateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
         /// <summary>
         /// Multiply a color&#39;s components by a per-component factor in the chosen color space.
         /// </summary>
@@ -1213,10 +1213,10 @@ namespace tochiRes.osbTK.Api
         /// Multiply a color&#39;s components by a per-component factor in the chosen color space.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorScaleRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> ScaleAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ColorResult</returns>
+        System.Threading.Tasks.Task<ColorResult> ScaleAsync(ColorScaleRequest colorScaleRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Multiply a color&#39;s components by a per-component factor in the chosen color space.
@@ -1225,9 +1225,9 @@ namespace tochiRes.osbTK.Api
         /// Multiply a color&#39;s components by a per-component factor in the chosen color space.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorScaleRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
         /// <summary>
         /// Multiply every keyframe of a color channel by a per-component factor.
         /// </summary>
@@ -1235,10 +1235,10 @@ namespace tochiRes.osbTK.Api
         /// Multiply every keyframe of a color channel by a per-component factor.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorScaleChannelRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> ScaleChannelAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ChannelResult</returns>
+        System.Threading.Tasks.Task<ChannelResult> ScaleChannelAsync(ColorScaleChannelRequest colorScaleChannelRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Multiply every keyframe of a color channel by a per-component factor.
@@ -1247,9 +1247,9 @@ namespace tochiRes.osbTK.Api
         /// Multiply every keyframe of a color channel by a per-component factor.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorScaleChannelRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (ChannelResult)</returns>
         /// <summary>
         /// Replace one component of a color in the chosen color space.
         /// </summary>
@@ -1257,10 +1257,10 @@ namespace tochiRes.osbTK.Api
         /// Replace one component of a color in the chosen color space.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorSetComponentRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> SetComponentAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ColorResult</returns>
+        System.Threading.Tasks.Task<ColorResult> SetComponentAsync(ColorSetComponentRequest colorSetComponentRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Replace one component of a color in the chosen color space.
@@ -1269,9 +1269,9 @@ namespace tochiRes.osbTK.Api
         /// Replace one component of a color in the chosen color space.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorSetComponentRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
         /// <summary>
         /// Mix a color toward black by the given weight.
         /// </summary>
@@ -1279,10 +1279,10 @@ namespace tochiRes.osbTK.Api
         /// Mix a color toward black by the given weight.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorShadeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> ShadeAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ColorResult</returns>
+        System.Threading.Tasks.Task<ColorResult> ShadeAsync(ColorShadeRequest colorShadeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Mix a color toward black by the given weight.
@@ -1291,9 +1291,9 @@ namespace tochiRes.osbTK.Api
         /// Mix a color toward black by the given weight.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorShadeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
         /// <summary>
         /// Mix a color toward white by the given weight.
         /// </summary>
@@ -1301,10 +1301,10 @@ namespace tochiRes.osbTK.Api
         /// Mix a color toward white by the given weight.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorTintRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> TintAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ColorResult</returns>
+        System.Threading.Tasks.Task<ColorResult> TintAsync(ColorTintRequest colorTintRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Mix a color toward white by the given weight.
@@ -1313,9 +1313,9 @@ namespace tochiRes.osbTK.Api
         /// Mix a color toward white by the given weight.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorTintRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
         /// <summary>
         /// Convert a color to an (x, y, z, w) tuple in the chosen color space.
         /// </summary>
@@ -1323,10 +1323,10 @@ namespace tochiRes.osbTK.Api
         /// Convert a color to an (x, y, z, w) tuple in the chosen color space.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorToSpaceRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> ToSpaceAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of NumberListResult</returns>
+        System.Threading.Tasks.Task<NumberListResult> ToSpaceAsync(ColorToSpaceRequest colorToSpaceRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Convert a color to an (x, y, z, w) tuple in the chosen color space.
@@ -1335,9 +1335,9 @@ namespace tochiRes.osbTK.Api
         /// Convert a color to an (x, y, z, w) tuple in the chosen color space.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorToSpaceRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (NumberListResult)</returns>
         /// <summary>
         /// Decrease a color&#39;s alpha channel by the given amount.
         /// </summary>
@@ -1345,10 +1345,10 @@ namespace tochiRes.osbTK.Api
         /// Decrease a color&#39;s alpha channel by the given amount.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorTransparentizeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> TransparentizeAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ColorResult</returns>
+        System.Threading.Tasks.Task<ColorResult> TransparentizeAsync(ColorTransparentizeRequest colorTransparentizeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Decrease a color&#39;s alpha channel by the given amount.
@@ -1357,9 +1357,9 @@ namespace tochiRes.osbTK.Api
         /// Decrease a color&#39;s alpha channel by the given amount.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorTransparentizeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
         /// <summary>
         /// Return a color with its alpha channel set to the given value.
         /// </summary>
@@ -1367,10 +1367,10 @@ namespace tochiRes.osbTK.Api
         /// Return a color with its alpha channel set to the given value.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorWithAlphaRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> WithAlphaAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of ColorResult</returns>
+        System.Threading.Tasks.Task<ColorResult> WithAlphaAsync(ColorWithAlphaRequest colorWithAlphaRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Return a color with its alpha channel set to the given value.
@@ -1379,9 +1379,9 @@ namespace tochiRes.osbTK.Api
         /// Return a color with its alpha channel set to the given value.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorWithAlphaRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
         #endregion Asynchronous Operations
     }
 
@@ -1599,11 +1599,11 @@ namespace tochiRes.osbTK.Api
         /// Rotate a color&#39;s HSL hue by the given angle in degrees. Rotate a color&#39;s HSL hue by the given angle in degrees.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult AdjustHue(ColorRequest colorRequest)
+        /// <param name="colorAdjustHueRequest"></param>
+        /// <returns>ColorResult</returns>
+        public ColorResult AdjustHue(ColorAdjustHueRequest colorAdjustHueRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _AdjustHueWithHttpInfo(colorRequest);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = _AdjustHueWithHttpInfo(colorAdjustHueRequest);
             return localVarResponse.Data;
         }
 
@@ -1611,13 +1611,13 @@ namespace tochiRes.osbTK.Api
         /// Rotate a color&#39;s HSL hue by the given angle in degrees. Rotate a color&#39;s HSL hue by the given angle in degrees.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _AdjustHueWithHttpInfo(ColorRequest colorRequest)
+        /// <param name="colorAdjustHueRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ColorResult> _AdjustHueWithHttpInfo(ColorAdjustHueRequest colorAdjustHueRequest)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->AdjustHue");
+            // verify the required parameter 'colorAdjustHueRequest' is set
+            if (colorAdjustHueRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorAdjustHueRequest' when calling ColorAPI->AdjustHue");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -1636,11 +1636,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorAdjustHueRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Color.adjustHue", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<ColorResult>("/bridge/Color.adjustHue", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1655,12 +1655,12 @@ namespace tochiRes.osbTK.Api
         /// Rotate a color&#39;s HSL hue by the given angle in degrees. Rotate a color&#39;s HSL hue by the given angle in degrees.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorAdjustHueRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> AdjustHueAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ColorResult</returns>
+        public async System.Threading.Tasks.Task<ColorResult> AdjustHueAsync(ColorAdjustHueRequest colorAdjustHueRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _AdjustHueWithHttpInfoAsync(colorRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = await _AdjustHueWithHttpInfoAsync(colorAdjustHueRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1668,14 +1668,14 @@ namespace tochiRes.osbTK.Api
         /// Rotate a color&#39;s HSL hue by the given angle in degrees. Rotate a color&#39;s HSL hue by the given angle in degrees.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorAdjustHueRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _AdjustHueWithHttpInfoAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ColorResult>> _AdjustHueWithHttpInfoAsync(ColorAdjustHueRequest colorAdjustHueRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->AdjustHue");
+            // verify the required parameter 'colorAdjustHueRequest' is set
+            if (colorAdjustHueRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorAdjustHueRequest' when calling ColorAPI->AdjustHue");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -1696,12 +1696,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorAdjustHueRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Color.adjustHue", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ColorResult>("/bridge/Color.adjustHue", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -1716,11 +1716,11 @@ namespace tochiRes.osbTK.Api
         /// Apply a named color operation to a single color. Apply a named color operation to a single color.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult Apply(ColorRequest colorRequest)
+        /// <param name="colorApplyRequest"></param>
+        /// <returns>ColorResult</returns>
+        public ColorResult Apply(ColorApplyRequest colorApplyRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _ApplyWithHttpInfo(colorRequest);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = _ApplyWithHttpInfo(colorApplyRequest);
             return localVarResponse.Data;
         }
 
@@ -1728,13 +1728,13 @@ namespace tochiRes.osbTK.Api
         /// Apply a named color operation to a single color. Apply a named color operation to a single color.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _ApplyWithHttpInfo(ColorRequest colorRequest)
+        /// <param name="colorApplyRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ColorResult> _ApplyWithHttpInfo(ColorApplyRequest colorApplyRequest)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->Apply");
+            // verify the required parameter 'colorApplyRequest' is set
+            if (colorApplyRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorApplyRequest' when calling ColorAPI->Apply");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -1753,11 +1753,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorApplyRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Color.apply", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<ColorResult>("/bridge/Color.apply", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1772,12 +1772,12 @@ namespace tochiRes.osbTK.Api
         /// Apply a named color operation to a single color. Apply a named color operation to a single color.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorApplyRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> ApplyAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ColorResult</returns>
+        public async System.Threading.Tasks.Task<ColorResult> ApplyAsync(ColorApplyRequest colorApplyRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _ApplyWithHttpInfoAsync(colorRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = await _ApplyWithHttpInfoAsync(colorApplyRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1785,14 +1785,14 @@ namespace tochiRes.osbTK.Api
         /// Apply a named color operation to a single color. Apply a named color operation to a single color.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorApplyRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _ApplyWithHttpInfoAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ColorResult>> _ApplyWithHttpInfoAsync(ColorApplyRequest colorApplyRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->Apply");
+            // verify the required parameter 'colorApplyRequest' is set
+            if (colorApplyRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorApplyRequest' when calling ColorAPI->Apply");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -1813,12 +1813,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorApplyRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Color.apply", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ColorResult>("/bridge/Color.apply", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -1833,11 +1833,11 @@ namespace tochiRes.osbTK.Api
         /// Apply a named color operation to every keyframe in a color channel. Apply a named color operation to every keyframe in a color channel.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult ApplyChannel(ColorRequest colorRequest)
+        /// <param name="colorApplyChannelRequest"></param>
+        /// <returns>ChannelResult</returns>
+        public ChannelResult ApplyChannel(ColorApplyChannelRequest colorApplyChannelRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _ApplyChannelWithHttpInfo(colorRequest);
+            tochiRes.osbTK.Client.ApiResponse<ChannelResult> localVarResponse = _ApplyChannelWithHttpInfo(colorApplyChannelRequest);
             return localVarResponse.Data;
         }
 
@@ -1845,13 +1845,13 @@ namespace tochiRes.osbTK.Api
         /// Apply a named color operation to every keyframe in a color channel. Apply a named color operation to every keyframe in a color channel.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _ApplyChannelWithHttpInfo(ColorRequest colorRequest)
+        /// <param name="colorApplyChannelRequest"></param>
+        /// <returns>ApiResponse of ChannelResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ChannelResult> _ApplyChannelWithHttpInfo(ColorApplyChannelRequest colorApplyChannelRequest)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->ApplyChannel");
+            // verify the required parameter 'colorApplyChannelRequest' is set
+            if (colorApplyChannelRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorApplyChannelRequest' when calling ColorAPI->ApplyChannel");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -1870,11 +1870,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorApplyChannelRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Color.applyChannel", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<ChannelResult>("/bridge/Color.applyChannel", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1889,12 +1889,12 @@ namespace tochiRes.osbTK.Api
         /// Apply a named color operation to every keyframe in a color channel. Apply a named color operation to every keyframe in a color channel.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorApplyChannelRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> ApplyChannelAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ChannelResult</returns>
+        public async System.Threading.Tasks.Task<ChannelResult> ApplyChannelAsync(ColorApplyChannelRequest colorApplyChannelRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _ApplyChannelWithHttpInfoAsync(colorRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<ChannelResult> localVarResponse = await _ApplyChannelWithHttpInfoAsync(colorApplyChannelRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1902,14 +1902,14 @@ namespace tochiRes.osbTK.Api
         /// Apply a named color operation to every keyframe in a color channel. Apply a named color operation to every keyframe in a color channel.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorApplyChannelRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _ApplyChannelWithHttpInfoAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (ChannelResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ChannelResult>> _ApplyChannelWithHttpInfoAsync(ColorApplyChannelRequest colorApplyChannelRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->ApplyChannel");
+            // verify the required parameter 'colorApplyChannelRequest' is set
+            if (colorApplyChannelRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorApplyChannelRequest' when calling ColorAPI->ApplyChannel");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -1930,12 +1930,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorApplyChannelRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Color.applyChannel", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ChannelResult>("/bridge/Color.applyChannel", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -2067,11 +2067,11 @@ namespace tochiRes.osbTK.Api
         /// Return the color with its HSL hue rotated by 180 degrees. Return the color with its HSL hue rotated by 180 degrees.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult Complement(ColorRequest colorRequest)
+        /// <param name="colorComplementRequest"></param>
+        /// <returns>ColorResult</returns>
+        public ColorResult Complement(ColorComplementRequest colorComplementRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _ComplementWithHttpInfo(colorRequest);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = _ComplementWithHttpInfo(colorComplementRequest);
             return localVarResponse.Data;
         }
 
@@ -2079,13 +2079,13 @@ namespace tochiRes.osbTK.Api
         /// Return the color with its HSL hue rotated by 180 degrees. Return the color with its HSL hue rotated by 180 degrees.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _ComplementWithHttpInfo(ColorRequest colorRequest)
+        /// <param name="colorComplementRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ColorResult> _ComplementWithHttpInfo(ColorComplementRequest colorComplementRequest)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->Complement");
+            // verify the required parameter 'colorComplementRequest' is set
+            if (colorComplementRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorComplementRequest' when calling ColorAPI->Complement");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -2104,11 +2104,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorComplementRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Color.complement", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<ColorResult>("/bridge/Color.complement", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -2123,12 +2123,12 @@ namespace tochiRes.osbTK.Api
         /// Return the color with its HSL hue rotated by 180 degrees. Return the color with its HSL hue rotated by 180 degrees.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorComplementRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> ComplementAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ColorResult</returns>
+        public async System.Threading.Tasks.Task<ColorResult> ComplementAsync(ColorComplementRequest colorComplementRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _ComplementWithHttpInfoAsync(colorRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = await _ComplementWithHttpInfoAsync(colorComplementRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2136,14 +2136,14 @@ namespace tochiRes.osbTK.Api
         /// Return the color with its HSL hue rotated by 180 degrees. Return the color with its HSL hue rotated by 180 degrees.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorComplementRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _ComplementWithHttpInfoAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ColorResult>> _ComplementWithHttpInfoAsync(ColorComplementRequest colorComplementRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->Complement");
+            // verify the required parameter 'colorComplementRequest' is set
+            if (colorComplementRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorComplementRequest' when calling ColorAPI->Complement");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2164,12 +2164,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorComplementRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Color.complement", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ColorResult>("/bridge/Color.complement", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -2184,11 +2184,11 @@ namespace tochiRes.osbTK.Api
         /// Reduce a color&#39;s HSL lightness by the given amount. Reduce a color&#39;s HSL lightness by the given amount.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult Darken(ColorRequest colorRequest)
+        /// <param name="colorDarkenRequest"></param>
+        /// <returns>ColorResult</returns>
+        public ColorResult Darken(ColorDarkenRequest colorDarkenRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _DarkenWithHttpInfo(colorRequest);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = _DarkenWithHttpInfo(colorDarkenRequest);
             return localVarResponse.Data;
         }
 
@@ -2196,13 +2196,13 @@ namespace tochiRes.osbTK.Api
         /// Reduce a color&#39;s HSL lightness by the given amount. Reduce a color&#39;s HSL lightness by the given amount.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _DarkenWithHttpInfo(ColorRequest colorRequest)
+        /// <param name="colorDarkenRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ColorResult> _DarkenWithHttpInfo(ColorDarkenRequest colorDarkenRequest)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->Darken");
+            // verify the required parameter 'colorDarkenRequest' is set
+            if (colorDarkenRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorDarkenRequest' when calling ColorAPI->Darken");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -2221,11 +2221,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorDarkenRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Color.darken", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<ColorResult>("/bridge/Color.darken", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -2240,12 +2240,12 @@ namespace tochiRes.osbTK.Api
         /// Reduce a color&#39;s HSL lightness by the given amount. Reduce a color&#39;s HSL lightness by the given amount.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorDarkenRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> DarkenAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ColorResult</returns>
+        public async System.Threading.Tasks.Task<ColorResult> DarkenAsync(ColorDarkenRequest colorDarkenRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _DarkenWithHttpInfoAsync(colorRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = await _DarkenWithHttpInfoAsync(colorDarkenRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2253,14 +2253,14 @@ namespace tochiRes.osbTK.Api
         /// Reduce a color&#39;s HSL lightness by the given amount. Reduce a color&#39;s HSL lightness by the given amount.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorDarkenRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _DarkenWithHttpInfoAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ColorResult>> _DarkenWithHttpInfoAsync(ColorDarkenRequest colorDarkenRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->Darken");
+            // verify the required parameter 'colorDarkenRequest' is set
+            if (colorDarkenRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorDarkenRequest' when calling ColorAPI->Darken");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2281,12 +2281,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorDarkenRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Color.darken", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ColorResult>("/bridge/Color.darken", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -2301,11 +2301,11 @@ namespace tochiRes.osbTK.Api
         /// Reduce a color&#39;s HSL saturation by the given amount. Reduce a color&#39;s HSL saturation by the given amount.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult Desaturate(ColorRequest colorRequest)
+        /// <param name="colorDesaturateRequest"></param>
+        /// <returns>ColorResult</returns>
+        public ColorResult Desaturate(ColorDesaturateRequest colorDesaturateRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _DesaturateWithHttpInfo(colorRequest);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = _DesaturateWithHttpInfo(colorDesaturateRequest);
             return localVarResponse.Data;
         }
 
@@ -2313,13 +2313,13 @@ namespace tochiRes.osbTK.Api
         /// Reduce a color&#39;s HSL saturation by the given amount. Reduce a color&#39;s HSL saturation by the given amount.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _DesaturateWithHttpInfo(ColorRequest colorRequest)
+        /// <param name="colorDesaturateRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ColorResult> _DesaturateWithHttpInfo(ColorDesaturateRequest colorDesaturateRequest)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->Desaturate");
+            // verify the required parameter 'colorDesaturateRequest' is set
+            if (colorDesaturateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorDesaturateRequest' when calling ColorAPI->Desaturate");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -2338,11 +2338,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorDesaturateRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Color.desaturate", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<ColorResult>("/bridge/Color.desaturate", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -2357,12 +2357,12 @@ namespace tochiRes.osbTK.Api
         /// Reduce a color&#39;s HSL saturation by the given amount. Reduce a color&#39;s HSL saturation by the given amount.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorDesaturateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> DesaturateAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ColorResult</returns>
+        public async System.Threading.Tasks.Task<ColorResult> DesaturateAsync(ColorDesaturateRequest colorDesaturateRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _DesaturateWithHttpInfoAsync(colorRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = await _DesaturateWithHttpInfoAsync(colorDesaturateRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2370,14 +2370,14 @@ namespace tochiRes.osbTK.Api
         /// Reduce a color&#39;s HSL saturation by the given amount. Reduce a color&#39;s HSL saturation by the given amount.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorDesaturateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _DesaturateWithHttpInfoAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ColorResult>> _DesaturateWithHttpInfoAsync(ColorDesaturateRequest colorDesaturateRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->Desaturate");
+            // verify the required parameter 'colorDesaturateRequest' is set
+            if (colorDesaturateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorDesaturateRequest' when calling ColorAPI->Desaturate");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2398,12 +2398,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorDesaturateRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Color.desaturate", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ColorResult>("/bridge/Color.desaturate", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -2418,11 +2418,11 @@ namespace tochiRes.osbTK.Api
         /// Set a color&#39;s alpha channel to the given alpha value. Set a color&#39;s alpha channel to the given alpha value.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult Fade(ColorRequest colorRequest)
+        /// <param name="colorFadeRequest"></param>
+        /// <returns>ColorResult</returns>
+        public ColorResult Fade(ColorFadeRequest colorFadeRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _FadeWithHttpInfo(colorRequest);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = _FadeWithHttpInfo(colorFadeRequest);
             return localVarResponse.Data;
         }
 
@@ -2430,13 +2430,13 @@ namespace tochiRes.osbTK.Api
         /// Set a color&#39;s alpha channel to the given alpha value. Set a color&#39;s alpha channel to the given alpha value.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _FadeWithHttpInfo(ColorRequest colorRequest)
+        /// <param name="colorFadeRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ColorResult> _FadeWithHttpInfo(ColorFadeRequest colorFadeRequest)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->Fade");
+            // verify the required parameter 'colorFadeRequest' is set
+            if (colorFadeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorFadeRequest' when calling ColorAPI->Fade");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -2455,11 +2455,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorFadeRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Color.fade", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<ColorResult>("/bridge/Color.fade", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -2474,12 +2474,12 @@ namespace tochiRes.osbTK.Api
         /// Set a color&#39;s alpha channel to the given alpha value. Set a color&#39;s alpha channel to the given alpha value.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorFadeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> FadeAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ColorResult</returns>
+        public async System.Threading.Tasks.Task<ColorResult> FadeAsync(ColorFadeRequest colorFadeRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _FadeWithHttpInfoAsync(colorRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = await _FadeWithHttpInfoAsync(colorFadeRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2487,14 +2487,14 @@ namespace tochiRes.osbTK.Api
         /// Set a color&#39;s alpha channel to the given alpha value. Set a color&#39;s alpha channel to the given alpha value.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorFadeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _FadeWithHttpInfoAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ColorResult>> _FadeWithHttpInfoAsync(ColorFadeRequest colorFadeRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->Fade");
+            // verify the required parameter 'colorFadeRequest' is set
+            if (colorFadeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorFadeRequest' when calling ColorAPI->Fade");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2515,12 +2515,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorFadeRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Color.fade", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ColorResult>("/bridge/Color.fade", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -2535,11 +2535,11 @@ namespace tochiRes.osbTK.Api
         /// Raise a color&#39;s alpha channel by the given amount. Raise a color&#39;s alpha channel by the given amount.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult FadeIn(ColorRequest colorRequest)
+        /// <param name="colorFadeInRequest"></param>
+        /// <returns>ColorResult</returns>
+        public ColorResult FadeIn(ColorFadeInRequest colorFadeInRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _FadeInWithHttpInfo(colorRequest);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = _FadeInWithHttpInfo(colorFadeInRequest);
             return localVarResponse.Data;
         }
 
@@ -2547,13 +2547,13 @@ namespace tochiRes.osbTK.Api
         /// Raise a color&#39;s alpha channel by the given amount. Raise a color&#39;s alpha channel by the given amount.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _FadeInWithHttpInfo(ColorRequest colorRequest)
+        /// <param name="colorFadeInRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ColorResult> _FadeInWithHttpInfo(ColorFadeInRequest colorFadeInRequest)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->FadeIn");
+            // verify the required parameter 'colorFadeInRequest' is set
+            if (colorFadeInRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorFadeInRequest' when calling ColorAPI->FadeIn");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -2572,11 +2572,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorFadeInRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Color.fadeIn", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<ColorResult>("/bridge/Color.fadeIn", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -2591,12 +2591,12 @@ namespace tochiRes.osbTK.Api
         /// Raise a color&#39;s alpha channel by the given amount. Raise a color&#39;s alpha channel by the given amount.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorFadeInRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> FadeInAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ColorResult</returns>
+        public async System.Threading.Tasks.Task<ColorResult> FadeInAsync(ColorFadeInRequest colorFadeInRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _FadeInWithHttpInfoAsync(colorRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = await _FadeInWithHttpInfoAsync(colorFadeInRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2604,14 +2604,14 @@ namespace tochiRes.osbTK.Api
         /// Raise a color&#39;s alpha channel by the given amount. Raise a color&#39;s alpha channel by the given amount.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorFadeInRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _FadeInWithHttpInfoAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ColorResult>> _FadeInWithHttpInfoAsync(ColorFadeInRequest colorFadeInRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->FadeIn");
+            // verify the required parameter 'colorFadeInRequest' is set
+            if (colorFadeInRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorFadeInRequest' when calling ColorAPI->FadeIn");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2632,12 +2632,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorFadeInRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Color.fadeIn", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ColorResult>("/bridge/Color.fadeIn", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -2652,11 +2652,11 @@ namespace tochiRes.osbTK.Api
         /// Lower a color&#39;s alpha channel by the given amount. Lower a color&#39;s alpha channel by the given amount.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult FadeOut(ColorRequest colorRequest)
+        /// <param name="colorFadeOutRequest"></param>
+        /// <returns>ColorResult</returns>
+        public ColorResult FadeOut(ColorFadeOutRequest colorFadeOutRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _FadeOutWithHttpInfo(colorRequest);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = _FadeOutWithHttpInfo(colorFadeOutRequest);
             return localVarResponse.Data;
         }
 
@@ -2664,13 +2664,13 @@ namespace tochiRes.osbTK.Api
         /// Lower a color&#39;s alpha channel by the given amount. Lower a color&#39;s alpha channel by the given amount.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _FadeOutWithHttpInfo(ColorRequest colorRequest)
+        /// <param name="colorFadeOutRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ColorResult> _FadeOutWithHttpInfo(ColorFadeOutRequest colorFadeOutRequest)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->FadeOut");
+            // verify the required parameter 'colorFadeOutRequest' is set
+            if (colorFadeOutRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorFadeOutRequest' when calling ColorAPI->FadeOut");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -2689,11 +2689,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorFadeOutRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Color.fadeOut", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<ColorResult>("/bridge/Color.fadeOut", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -2708,12 +2708,12 @@ namespace tochiRes.osbTK.Api
         /// Lower a color&#39;s alpha channel by the given amount. Lower a color&#39;s alpha channel by the given amount.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorFadeOutRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> FadeOutAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ColorResult</returns>
+        public async System.Threading.Tasks.Task<ColorResult> FadeOutAsync(ColorFadeOutRequest colorFadeOutRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _FadeOutWithHttpInfoAsync(colorRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = await _FadeOutWithHttpInfoAsync(colorFadeOutRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2721,14 +2721,14 @@ namespace tochiRes.osbTK.Api
         /// Lower a color&#39;s alpha channel by the given amount. Lower a color&#39;s alpha channel by the given amount.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorFadeOutRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _FadeOutWithHttpInfoAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ColorResult>> _FadeOutWithHttpInfoAsync(ColorFadeOutRequest colorFadeOutRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->FadeOut");
+            // verify the required parameter 'colorFadeOutRequest' is set
+            if (colorFadeOutRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorFadeOutRequest' when calling ColorAPI->FadeOut");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2749,12 +2749,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorFadeOutRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Color.fadeOut", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ColorResult>("/bridge/Color.fadeOut", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -2769,11 +2769,11 @@ namespace tochiRes.osbTK.Api
         /// Convert an (x, y, z, w) tuple from the chosen color space back to a color. Convert an (x, y, z, w) tuple from the chosen color space back to a color.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult FromSpace(ColorRequest colorRequest)
+        /// <param name="colorFromSpaceRequest"></param>
+        /// <returns>ColorResult</returns>
+        public ColorResult FromSpace(ColorFromSpaceRequest colorFromSpaceRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _FromSpaceWithHttpInfo(colorRequest);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = _FromSpaceWithHttpInfo(colorFromSpaceRequest);
             return localVarResponse.Data;
         }
 
@@ -2781,13 +2781,13 @@ namespace tochiRes.osbTK.Api
         /// Convert an (x, y, z, w) tuple from the chosen color space back to a color. Convert an (x, y, z, w) tuple from the chosen color space back to a color.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _FromSpaceWithHttpInfo(ColorRequest colorRequest)
+        /// <param name="colorFromSpaceRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ColorResult> _FromSpaceWithHttpInfo(ColorFromSpaceRequest colorFromSpaceRequest)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->FromSpace");
+            // verify the required parameter 'colorFromSpaceRequest' is set
+            if (colorFromSpaceRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorFromSpaceRequest' when calling ColorAPI->FromSpace");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -2806,11 +2806,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorFromSpaceRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Color.fromSpace", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<ColorResult>("/bridge/Color.fromSpace", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -2825,12 +2825,12 @@ namespace tochiRes.osbTK.Api
         /// Convert an (x, y, z, w) tuple from the chosen color space back to a color. Convert an (x, y, z, w) tuple from the chosen color space back to a color.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorFromSpaceRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> FromSpaceAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ColorResult</returns>
+        public async System.Threading.Tasks.Task<ColorResult> FromSpaceAsync(ColorFromSpaceRequest colorFromSpaceRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _FromSpaceWithHttpInfoAsync(colorRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = await _FromSpaceWithHttpInfoAsync(colorFromSpaceRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2838,14 +2838,14 @@ namespace tochiRes.osbTK.Api
         /// Convert an (x, y, z, w) tuple from the chosen color space back to a color. Convert an (x, y, z, w) tuple from the chosen color space back to a color.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorFromSpaceRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _FromSpaceWithHttpInfoAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ColorResult>> _FromSpaceWithHttpInfoAsync(ColorFromSpaceRequest colorFromSpaceRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->FromSpace");
+            // verify the required parameter 'colorFromSpaceRequest' is set
+            if (colorFromSpaceRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorFromSpaceRequest' when calling ColorAPI->FromSpace");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2866,12 +2866,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorFromSpaceRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Color.fromSpace", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ColorResult>("/bridge/Color.fromSpace", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -2886,11 +2886,11 @@ namespace tochiRes.osbTK.Api
         /// Sample a multi-stop gradient at a normalized time in the chosen color space. Sample a multi-stop gradient at a normalized time in the chosen color space.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult Gradient(ColorRequest colorRequest)
+        /// <param name="colorGradientRequest"></param>
+        /// <returns>ColorResult</returns>
+        public ColorResult Gradient(ColorGradientRequest colorGradientRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _GradientWithHttpInfo(colorRequest);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = _GradientWithHttpInfo(colorGradientRequest);
             return localVarResponse.Data;
         }
 
@@ -2898,13 +2898,13 @@ namespace tochiRes.osbTK.Api
         /// Sample a multi-stop gradient at a normalized time in the chosen color space. Sample a multi-stop gradient at a normalized time in the chosen color space.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _GradientWithHttpInfo(ColorRequest colorRequest)
+        /// <param name="colorGradientRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ColorResult> _GradientWithHttpInfo(ColorGradientRequest colorGradientRequest)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->Gradient");
+            // verify the required parameter 'colorGradientRequest' is set
+            if (colorGradientRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorGradientRequest' when calling ColorAPI->Gradient");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -2923,11 +2923,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorGradientRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Color.gradient", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<ColorResult>("/bridge/Color.gradient", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -2942,12 +2942,12 @@ namespace tochiRes.osbTK.Api
         /// Sample a multi-stop gradient at a normalized time in the chosen color space. Sample a multi-stop gradient at a normalized time in the chosen color space.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorGradientRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> GradientAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ColorResult</returns>
+        public async System.Threading.Tasks.Task<ColorResult> GradientAsync(ColorGradientRequest colorGradientRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _GradientWithHttpInfoAsync(colorRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = await _GradientWithHttpInfoAsync(colorGradientRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2955,14 +2955,14 @@ namespace tochiRes.osbTK.Api
         /// Sample a multi-stop gradient at a normalized time in the chosen color space. Sample a multi-stop gradient at a normalized time in the chosen color space.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorGradientRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _GradientWithHttpInfoAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ColorResult>> _GradientWithHttpInfoAsync(ColorGradientRequest colorGradientRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->Gradient");
+            // verify the required parameter 'colorGradientRequest' is set
+            if (colorGradientRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorGradientRequest' when calling ColorAPI->Gradient");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2983,12 +2983,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorGradientRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Color.gradient", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ColorResult>("/bridge/Color.gradient", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -3003,11 +3003,11 @@ namespace tochiRes.osbTK.Api
         /// Build a color keyframe channel by sampling a gradient across a time range. Build a color keyframe channel by sampling a gradient across a time range.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult GradientChannel(ColorRequest colorRequest)
+        /// <param name="colorGradientChannelRequest"></param>
+        /// <returns>ChannelResult</returns>
+        public ChannelResult GradientChannel(ColorGradientChannelRequest colorGradientChannelRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _GradientChannelWithHttpInfo(colorRequest);
+            tochiRes.osbTK.Client.ApiResponse<ChannelResult> localVarResponse = _GradientChannelWithHttpInfo(colorGradientChannelRequest);
             return localVarResponse.Data;
         }
 
@@ -3015,13 +3015,13 @@ namespace tochiRes.osbTK.Api
         /// Build a color keyframe channel by sampling a gradient across a time range. Build a color keyframe channel by sampling a gradient across a time range.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _GradientChannelWithHttpInfo(ColorRequest colorRequest)
+        /// <param name="colorGradientChannelRequest"></param>
+        /// <returns>ApiResponse of ChannelResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ChannelResult> _GradientChannelWithHttpInfo(ColorGradientChannelRequest colorGradientChannelRequest)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->GradientChannel");
+            // verify the required parameter 'colorGradientChannelRequest' is set
+            if (colorGradientChannelRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorGradientChannelRequest' when calling ColorAPI->GradientChannel");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -3040,11 +3040,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorGradientChannelRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Color.gradientChannel", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<ChannelResult>("/bridge/Color.gradientChannel", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -3059,12 +3059,12 @@ namespace tochiRes.osbTK.Api
         /// Build a color keyframe channel by sampling a gradient across a time range. Build a color keyframe channel by sampling a gradient across a time range.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorGradientChannelRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> GradientChannelAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ChannelResult</returns>
+        public async System.Threading.Tasks.Task<ChannelResult> GradientChannelAsync(ColorGradientChannelRequest colorGradientChannelRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _GradientChannelWithHttpInfoAsync(colorRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<ChannelResult> localVarResponse = await _GradientChannelWithHttpInfoAsync(colorGradientChannelRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -3072,14 +3072,14 @@ namespace tochiRes.osbTK.Api
         /// Build a color keyframe channel by sampling a gradient across a time range. Build a color keyframe channel by sampling a gradient across a time range.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorGradientChannelRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _GradientChannelWithHttpInfoAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (ChannelResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ChannelResult>> _GradientChannelWithHttpInfoAsync(ColorGradientChannelRequest colorGradientChannelRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->GradientChannel");
+            // verify the required parameter 'colorGradientChannelRequest' is set
+            if (colorGradientChannelRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorGradientChannelRequest' when calling ColorAPI->GradientChannel");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -3100,12 +3100,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorGradientChannelRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Color.gradientChannel", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ChannelResult>("/bridge/Color.gradientChannel", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -3120,11 +3120,11 @@ namespace tochiRes.osbTK.Api
         /// Drop HSL saturation to zero while preserving lightness and alpha. Drop HSL saturation to zero while preserving lightness and alpha.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult Grayscale(ColorRequest colorRequest)
+        /// <param name="colorGrayscaleRequest"></param>
+        /// <returns>ColorResult</returns>
+        public ColorResult Grayscale(ColorGrayscaleRequest colorGrayscaleRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _GrayscaleWithHttpInfo(colorRequest);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = _GrayscaleWithHttpInfo(colorGrayscaleRequest);
             return localVarResponse.Data;
         }
 
@@ -3132,13 +3132,13 @@ namespace tochiRes.osbTK.Api
         /// Drop HSL saturation to zero while preserving lightness and alpha. Drop HSL saturation to zero while preserving lightness and alpha.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _GrayscaleWithHttpInfo(ColorRequest colorRequest)
+        /// <param name="colorGrayscaleRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ColorResult> _GrayscaleWithHttpInfo(ColorGrayscaleRequest colorGrayscaleRequest)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->Grayscale");
+            // verify the required parameter 'colorGrayscaleRequest' is set
+            if (colorGrayscaleRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorGrayscaleRequest' when calling ColorAPI->Grayscale");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -3157,11 +3157,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorGrayscaleRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Color.grayscale", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<ColorResult>("/bridge/Color.grayscale", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -3176,12 +3176,12 @@ namespace tochiRes.osbTK.Api
         /// Drop HSL saturation to zero while preserving lightness and alpha. Drop HSL saturation to zero while preserving lightness and alpha.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorGrayscaleRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> GrayscaleAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ColorResult</returns>
+        public async System.Threading.Tasks.Task<ColorResult> GrayscaleAsync(ColorGrayscaleRequest colorGrayscaleRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _GrayscaleWithHttpInfoAsync(colorRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = await _GrayscaleWithHttpInfoAsync(colorGrayscaleRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -3189,14 +3189,14 @@ namespace tochiRes.osbTK.Api
         /// Drop HSL saturation to zero while preserving lightness and alpha. Drop HSL saturation to zero while preserving lightness and alpha.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorGrayscaleRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _GrayscaleWithHttpInfoAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ColorResult>> _GrayscaleWithHttpInfoAsync(ColorGrayscaleRequest colorGrayscaleRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->Grayscale");
+            // verify the required parameter 'colorGrayscaleRequest' is set
+            if (colorGrayscaleRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorGrayscaleRequest' when calling ColorAPI->Grayscale");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -3217,12 +3217,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorGrayscaleRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Color.grayscale", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ColorResult>("/bridge/Color.grayscale", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -3237,11 +3237,11 @@ namespace tochiRes.osbTK.Api
         /// Invert RGB channels while keeping alpha unchanged. Invert RGB channels while keeping alpha unchanged.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult Invert(ColorRequest colorRequest)
+        /// <param name="colorInvertRequest"></param>
+        /// <returns>ColorResult</returns>
+        public ColorResult Invert(ColorInvertRequest colorInvertRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _InvertWithHttpInfo(colorRequest);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = _InvertWithHttpInfo(colorInvertRequest);
             return localVarResponse.Data;
         }
 
@@ -3249,13 +3249,13 @@ namespace tochiRes.osbTK.Api
         /// Invert RGB channels while keeping alpha unchanged. Invert RGB channels while keeping alpha unchanged.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _InvertWithHttpInfo(ColorRequest colorRequest)
+        /// <param name="colorInvertRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ColorResult> _InvertWithHttpInfo(ColorInvertRequest colorInvertRequest)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->Invert");
+            // verify the required parameter 'colorInvertRequest' is set
+            if (colorInvertRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorInvertRequest' when calling ColorAPI->Invert");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -3274,11 +3274,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorInvertRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Color.invert", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<ColorResult>("/bridge/Color.invert", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -3293,12 +3293,12 @@ namespace tochiRes.osbTK.Api
         /// Invert RGB channels while keeping alpha unchanged. Invert RGB channels while keeping alpha unchanged.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorInvertRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> InvertAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ColorResult</returns>
+        public async System.Threading.Tasks.Task<ColorResult> InvertAsync(ColorInvertRequest colorInvertRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _InvertWithHttpInfoAsync(colorRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = await _InvertWithHttpInfoAsync(colorInvertRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -3306,14 +3306,14 @@ namespace tochiRes.osbTK.Api
         /// Invert RGB channels while keeping alpha unchanged. Invert RGB channels while keeping alpha unchanged.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorInvertRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _InvertWithHttpInfoAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ColorResult>> _InvertWithHttpInfoAsync(ColorInvertRequest colorInvertRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->Invert");
+            // verify the required parameter 'colorInvertRequest' is set
+            if (colorInvertRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorInvertRequest' when calling ColorAPI->Invert");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -3334,12 +3334,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorInvertRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Color.invert", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ColorResult>("/bridge/Color.invert", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -3354,11 +3354,11 @@ namespace tochiRes.osbTK.Api
         /// Raise a color&#39;s HSL lightness by the given amount. Raise a color&#39;s HSL lightness by the given amount.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult Lighten(ColorRequest colorRequest)
+        /// <param name="colorLightenRequest"></param>
+        /// <returns>ColorResult</returns>
+        public ColorResult Lighten(ColorLightenRequest colorLightenRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _LightenWithHttpInfo(colorRequest);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = _LightenWithHttpInfo(colorLightenRequest);
             return localVarResponse.Data;
         }
 
@@ -3366,13 +3366,13 @@ namespace tochiRes.osbTK.Api
         /// Raise a color&#39;s HSL lightness by the given amount. Raise a color&#39;s HSL lightness by the given amount.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _LightenWithHttpInfo(ColorRequest colorRequest)
+        /// <param name="colorLightenRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ColorResult> _LightenWithHttpInfo(ColorLightenRequest colorLightenRequest)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->Lighten");
+            // verify the required parameter 'colorLightenRequest' is set
+            if (colorLightenRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorLightenRequest' when calling ColorAPI->Lighten");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -3391,11 +3391,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorLightenRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Color.lighten", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<ColorResult>("/bridge/Color.lighten", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -3410,12 +3410,12 @@ namespace tochiRes.osbTK.Api
         /// Raise a color&#39;s HSL lightness by the given amount. Raise a color&#39;s HSL lightness by the given amount.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorLightenRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> LightenAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ColorResult</returns>
+        public async System.Threading.Tasks.Task<ColorResult> LightenAsync(ColorLightenRequest colorLightenRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _LightenWithHttpInfoAsync(colorRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = await _LightenWithHttpInfoAsync(colorLightenRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -3423,14 +3423,14 @@ namespace tochiRes.osbTK.Api
         /// Raise a color&#39;s HSL lightness by the given amount. Raise a color&#39;s HSL lightness by the given amount.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorLightenRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _LightenWithHttpInfoAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ColorResult>> _LightenWithHttpInfoAsync(ColorLightenRequest colorLightenRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->Lighten");
+            // verify the required parameter 'colorLightenRequest' is set
+            if (colorLightenRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorLightenRequest' when calling ColorAPI->Lighten");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -3451,12 +3451,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorLightenRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Color.lighten", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ColorResult>("/bridge/Color.lighten", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -3471,11 +3471,11 @@ namespace tochiRes.osbTK.Api
         /// Blend two colors using a weighted mix that accounts for alpha. Blend two colors using a weighted mix that accounts for alpha.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult Mix(ColorRequest colorRequest)
+        /// <param name="colorMixRequest"></param>
+        /// <returns>ColorResult</returns>
+        public ColorResult Mix(ColorMixRequest colorMixRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _MixWithHttpInfo(colorRequest);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = _MixWithHttpInfo(colorMixRequest);
             return localVarResponse.Data;
         }
 
@@ -3483,13 +3483,13 @@ namespace tochiRes.osbTK.Api
         /// Blend two colors using a weighted mix that accounts for alpha. Blend two colors using a weighted mix that accounts for alpha.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _MixWithHttpInfo(ColorRequest colorRequest)
+        /// <param name="colorMixRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ColorResult> _MixWithHttpInfo(ColorMixRequest colorMixRequest)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->Mix");
+            // verify the required parameter 'colorMixRequest' is set
+            if (colorMixRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorMixRequest' when calling ColorAPI->Mix");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -3508,11 +3508,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorMixRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Color.mix", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<ColorResult>("/bridge/Color.mix", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -3527,12 +3527,12 @@ namespace tochiRes.osbTK.Api
         /// Blend two colors using a weighted mix that accounts for alpha. Blend two colors using a weighted mix that accounts for alpha.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorMixRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> MixAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ColorResult</returns>
+        public async System.Threading.Tasks.Task<ColorResult> MixAsync(ColorMixRequest colorMixRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _MixWithHttpInfoAsync(colorRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = await _MixWithHttpInfoAsync(colorMixRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -3540,14 +3540,14 @@ namespace tochiRes.osbTK.Api
         /// Blend two colors using a weighted mix that accounts for alpha. Blend two colors using a weighted mix that accounts for alpha.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorMixRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _MixWithHttpInfoAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ColorResult>> _MixWithHttpInfoAsync(ColorMixRequest colorMixRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->Mix");
+            // verify the required parameter 'colorMixRequest' is set
+            if (colorMixRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorMixRequest' when calling ColorAPI->Mix");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -3568,12 +3568,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorMixRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Color.mix", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ColorResult>("/bridge/Color.mix", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -3588,11 +3588,11 @@ namespace tochiRes.osbTK.Api
         /// Add a per-component (x, y, z, w) delta to a color in the chosen color space. Add a per-component (x, y, z, w) delta to a color in the chosen color space.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult Offset(ColorRequest colorRequest)
+        /// <param name="colorOffsetRequest"></param>
+        /// <returns>ColorResult</returns>
+        public ColorResult Offset(ColorOffsetRequest colorOffsetRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _OffsetWithHttpInfo(colorRequest);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = _OffsetWithHttpInfo(colorOffsetRequest);
             return localVarResponse.Data;
         }
 
@@ -3600,13 +3600,13 @@ namespace tochiRes.osbTK.Api
         /// Add a per-component (x, y, z, w) delta to a color in the chosen color space. Add a per-component (x, y, z, w) delta to a color in the chosen color space.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _OffsetWithHttpInfo(ColorRequest colorRequest)
+        /// <param name="colorOffsetRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ColorResult> _OffsetWithHttpInfo(ColorOffsetRequest colorOffsetRequest)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->Offset");
+            // verify the required parameter 'colorOffsetRequest' is set
+            if (colorOffsetRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorOffsetRequest' when calling ColorAPI->Offset");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -3625,11 +3625,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorOffsetRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Color.offset", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<ColorResult>("/bridge/Color.offset", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -3644,12 +3644,12 @@ namespace tochiRes.osbTK.Api
         /// Add a per-component (x, y, z, w) delta to a color in the chosen color space. Add a per-component (x, y, z, w) delta to a color in the chosen color space.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorOffsetRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> OffsetAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ColorResult</returns>
+        public async System.Threading.Tasks.Task<ColorResult> OffsetAsync(ColorOffsetRequest colorOffsetRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _OffsetWithHttpInfoAsync(colorRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = await _OffsetWithHttpInfoAsync(colorOffsetRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -3657,14 +3657,14 @@ namespace tochiRes.osbTK.Api
         /// Add a per-component (x, y, z, w) delta to a color in the chosen color space. Add a per-component (x, y, z, w) delta to a color in the chosen color space.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorOffsetRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _OffsetWithHttpInfoAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ColorResult>> _OffsetWithHttpInfoAsync(ColorOffsetRequest colorOffsetRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->Offset");
+            // verify the required parameter 'colorOffsetRequest' is set
+            if (colorOffsetRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorOffsetRequest' when calling ColorAPI->Offset");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -3685,12 +3685,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorOffsetRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Color.offset", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ColorResult>("/bridge/Color.offset", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -3705,11 +3705,11 @@ namespace tochiRes.osbTK.Api
         /// Offset every keyframe in a color channel by a per-component delta. Offset every keyframe in a color channel by a per-component delta.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult OffsetChannel(ColorRequest colorRequest)
+        /// <param name="colorOffsetChannelRequest"></param>
+        /// <returns>ChannelResult</returns>
+        public ChannelResult OffsetChannel(ColorOffsetChannelRequest colorOffsetChannelRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _OffsetChannelWithHttpInfo(colorRequest);
+            tochiRes.osbTK.Client.ApiResponse<ChannelResult> localVarResponse = _OffsetChannelWithHttpInfo(colorOffsetChannelRequest);
             return localVarResponse.Data;
         }
 
@@ -3717,13 +3717,13 @@ namespace tochiRes.osbTK.Api
         /// Offset every keyframe in a color channel by a per-component delta. Offset every keyframe in a color channel by a per-component delta.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _OffsetChannelWithHttpInfo(ColorRequest colorRequest)
+        /// <param name="colorOffsetChannelRequest"></param>
+        /// <returns>ApiResponse of ChannelResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ChannelResult> _OffsetChannelWithHttpInfo(ColorOffsetChannelRequest colorOffsetChannelRequest)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->OffsetChannel");
+            // verify the required parameter 'colorOffsetChannelRequest' is set
+            if (colorOffsetChannelRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorOffsetChannelRequest' when calling ColorAPI->OffsetChannel");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -3742,11 +3742,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorOffsetChannelRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Color.offsetChannel", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<ChannelResult>("/bridge/Color.offsetChannel", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -3761,12 +3761,12 @@ namespace tochiRes.osbTK.Api
         /// Offset every keyframe in a color channel by a per-component delta. Offset every keyframe in a color channel by a per-component delta.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorOffsetChannelRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> OffsetChannelAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ChannelResult</returns>
+        public async System.Threading.Tasks.Task<ChannelResult> OffsetChannelAsync(ColorOffsetChannelRequest colorOffsetChannelRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _OffsetChannelWithHttpInfoAsync(colorRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<ChannelResult> localVarResponse = await _OffsetChannelWithHttpInfoAsync(colorOffsetChannelRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -3774,14 +3774,14 @@ namespace tochiRes.osbTK.Api
         /// Offset every keyframe in a color channel by a per-component delta. Offset every keyframe in a color channel by a per-component delta.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorOffsetChannelRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _OffsetChannelWithHttpInfoAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (ChannelResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ChannelResult>> _OffsetChannelWithHttpInfoAsync(ColorOffsetChannelRequest colorOffsetChannelRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->OffsetChannel");
+            // verify the required parameter 'colorOffsetChannelRequest' is set
+            if (colorOffsetChannelRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorOffsetChannelRequest' when calling ColorAPI->OffsetChannel");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -3802,12 +3802,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorOffsetChannelRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Color.offsetChannel", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ChannelResult>("/bridge/Color.offsetChannel", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -3822,11 +3822,11 @@ namespace tochiRes.osbTK.Api
         /// Increase a color&#39;s alpha channel by the given amount. Increase a color&#39;s alpha channel by the given amount.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult Opacify(ColorRequest colorRequest)
+        /// <param name="colorOpacifyRequest"></param>
+        /// <returns>ColorResult</returns>
+        public ColorResult Opacify(ColorOpacifyRequest colorOpacifyRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _OpacifyWithHttpInfo(colorRequest);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = _OpacifyWithHttpInfo(colorOpacifyRequest);
             return localVarResponse.Data;
         }
 
@@ -3834,13 +3834,13 @@ namespace tochiRes.osbTK.Api
         /// Increase a color&#39;s alpha channel by the given amount. Increase a color&#39;s alpha channel by the given amount.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _OpacifyWithHttpInfo(ColorRequest colorRequest)
+        /// <param name="colorOpacifyRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ColorResult> _OpacifyWithHttpInfo(ColorOpacifyRequest colorOpacifyRequest)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->Opacify");
+            // verify the required parameter 'colorOpacifyRequest' is set
+            if (colorOpacifyRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorOpacifyRequest' when calling ColorAPI->Opacify");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -3859,11 +3859,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorOpacifyRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Color.opacify", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<ColorResult>("/bridge/Color.opacify", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -3878,12 +3878,12 @@ namespace tochiRes.osbTK.Api
         /// Increase a color&#39;s alpha channel by the given amount. Increase a color&#39;s alpha channel by the given amount.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorOpacifyRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> OpacifyAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ColorResult</returns>
+        public async System.Threading.Tasks.Task<ColorResult> OpacifyAsync(ColorOpacifyRequest colorOpacifyRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _OpacifyWithHttpInfoAsync(colorRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = await _OpacifyWithHttpInfoAsync(colorOpacifyRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -3891,14 +3891,14 @@ namespace tochiRes.osbTK.Api
         /// Increase a color&#39;s alpha channel by the given amount. Increase a color&#39;s alpha channel by the given amount.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorOpacifyRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _OpacifyWithHttpInfoAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ColorResult>> _OpacifyWithHttpInfoAsync(ColorOpacifyRequest colorOpacifyRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->Opacify");
+            // verify the required parameter 'colorOpacifyRequest' is set
+            if (colorOpacifyRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorOpacifyRequest' when calling ColorAPI->Opacify");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -3919,12 +3919,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorOpacifyRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Color.opacify", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ColorResult>("/bridge/Color.opacify", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -3939,11 +3939,11 @@ namespace tochiRes.osbTK.Api
         /// Jitter a color&#39;s components within seeded per-component ranges in the chosen space. Jitter a color&#39;s components within seeded per-component ranges in the chosen space.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult Randomize(ColorRequest colorRequest)
+        /// <param name="colorRandomizeRequest"></param>
+        /// <returns>ColorResult</returns>
+        public ColorResult Randomize(ColorRandomizeRequest colorRandomizeRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _RandomizeWithHttpInfo(colorRequest);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = _RandomizeWithHttpInfo(colorRandomizeRequest);
             return localVarResponse.Data;
         }
 
@@ -3951,13 +3951,13 @@ namespace tochiRes.osbTK.Api
         /// Jitter a color&#39;s components within seeded per-component ranges in the chosen space. Jitter a color&#39;s components within seeded per-component ranges in the chosen space.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _RandomizeWithHttpInfo(ColorRequest colorRequest)
+        /// <param name="colorRandomizeRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ColorResult> _RandomizeWithHttpInfo(ColorRandomizeRequest colorRandomizeRequest)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->Randomize");
+            // verify the required parameter 'colorRandomizeRequest' is set
+            if (colorRandomizeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRandomizeRequest' when calling ColorAPI->Randomize");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -3976,11 +3976,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorRandomizeRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Color.randomize", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<ColorResult>("/bridge/Color.randomize", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -3995,12 +3995,12 @@ namespace tochiRes.osbTK.Api
         /// Jitter a color&#39;s components within seeded per-component ranges in the chosen space. Jitter a color&#39;s components within seeded per-component ranges in the chosen space.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorRandomizeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> RandomizeAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ColorResult</returns>
+        public async System.Threading.Tasks.Task<ColorResult> RandomizeAsync(ColorRandomizeRequest colorRandomizeRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _RandomizeWithHttpInfoAsync(colorRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = await _RandomizeWithHttpInfoAsync(colorRandomizeRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -4008,14 +4008,14 @@ namespace tochiRes.osbTK.Api
         /// Jitter a color&#39;s components within seeded per-component ranges in the chosen space. Jitter a color&#39;s components within seeded per-component ranges in the chosen space.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorRandomizeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _RandomizeWithHttpInfoAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ColorResult>> _RandomizeWithHttpInfoAsync(ColorRandomizeRequest colorRandomizeRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->Randomize");
+            // verify the required parameter 'colorRandomizeRequest' is set
+            if (colorRandomizeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRandomizeRequest' when calling ColorAPI->Randomize");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -4036,12 +4036,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorRandomizeRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Color.randomize", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ColorResult>("/bridge/Color.randomize", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -4056,11 +4056,11 @@ namespace tochiRes.osbTK.Api
         /// Jitter every keyframe of a color channel within seeded per-component ranges. Jitter every keyframe of a color channel within seeded per-component ranges.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult RandomizeChannel(ColorRequest colorRequest)
+        /// <param name="colorRandomizeChannelRequest"></param>
+        /// <returns>ChannelResult</returns>
+        public ChannelResult RandomizeChannel(ColorRandomizeChannelRequest colorRandomizeChannelRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _RandomizeChannelWithHttpInfo(colorRequest);
+            tochiRes.osbTK.Client.ApiResponse<ChannelResult> localVarResponse = _RandomizeChannelWithHttpInfo(colorRandomizeChannelRequest);
             return localVarResponse.Data;
         }
 
@@ -4068,13 +4068,13 @@ namespace tochiRes.osbTK.Api
         /// Jitter every keyframe of a color channel within seeded per-component ranges. Jitter every keyframe of a color channel within seeded per-component ranges.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _RandomizeChannelWithHttpInfo(ColorRequest colorRequest)
+        /// <param name="colorRandomizeChannelRequest"></param>
+        /// <returns>ApiResponse of ChannelResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ChannelResult> _RandomizeChannelWithHttpInfo(ColorRandomizeChannelRequest colorRandomizeChannelRequest)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->RandomizeChannel");
+            // verify the required parameter 'colorRandomizeChannelRequest' is set
+            if (colorRandomizeChannelRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRandomizeChannelRequest' when calling ColorAPI->RandomizeChannel");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -4093,11 +4093,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorRandomizeChannelRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Color.randomizeChannel", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<ChannelResult>("/bridge/Color.randomizeChannel", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -4112,12 +4112,12 @@ namespace tochiRes.osbTK.Api
         /// Jitter every keyframe of a color channel within seeded per-component ranges. Jitter every keyframe of a color channel within seeded per-component ranges.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorRandomizeChannelRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> RandomizeChannelAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ChannelResult</returns>
+        public async System.Threading.Tasks.Task<ChannelResult> RandomizeChannelAsync(ColorRandomizeChannelRequest colorRandomizeChannelRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _RandomizeChannelWithHttpInfoAsync(colorRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<ChannelResult> localVarResponse = await _RandomizeChannelWithHttpInfoAsync(colorRandomizeChannelRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -4125,14 +4125,14 @@ namespace tochiRes.osbTK.Api
         /// Jitter every keyframe of a color channel within seeded per-component ranges. Jitter every keyframe of a color channel within seeded per-component ranges.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorRandomizeChannelRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _RandomizeChannelWithHttpInfoAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (ChannelResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ChannelResult>> _RandomizeChannelWithHttpInfoAsync(ColorRandomizeChannelRequest colorRandomizeChannelRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->RandomizeChannel");
+            // verify the required parameter 'colorRandomizeChannelRequest' is set
+            if (colorRandomizeChannelRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRandomizeChannelRequest' when calling ColorAPI->RandomizeChannel");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -4153,12 +4153,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorRandomizeChannelRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Color.randomizeChannel", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ChannelResult>("/bridge/Color.randomizeChannel", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -4173,11 +4173,11 @@ namespace tochiRes.osbTK.Api
         /// Rotate a color&#39;s HSL hue by the given angle in degrees. Rotate a color&#39;s HSL hue by the given angle in degrees.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult RotateHue(ColorRequest colorRequest)
+        /// <param name="colorRotateHueRequest"></param>
+        /// <returns>ColorResult</returns>
+        public ColorResult RotateHue(ColorRotateHueRequest colorRotateHueRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _RotateHueWithHttpInfo(colorRequest);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = _RotateHueWithHttpInfo(colorRotateHueRequest);
             return localVarResponse.Data;
         }
 
@@ -4185,13 +4185,13 @@ namespace tochiRes.osbTK.Api
         /// Rotate a color&#39;s HSL hue by the given angle in degrees. Rotate a color&#39;s HSL hue by the given angle in degrees.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _RotateHueWithHttpInfo(ColorRequest colorRequest)
+        /// <param name="colorRotateHueRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ColorResult> _RotateHueWithHttpInfo(ColorRotateHueRequest colorRotateHueRequest)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->RotateHue");
+            // verify the required parameter 'colorRotateHueRequest' is set
+            if (colorRotateHueRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRotateHueRequest' when calling ColorAPI->RotateHue");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -4210,11 +4210,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorRotateHueRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Color.rotateHue", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<ColorResult>("/bridge/Color.rotateHue", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -4229,12 +4229,12 @@ namespace tochiRes.osbTK.Api
         /// Rotate a color&#39;s HSL hue by the given angle in degrees. Rotate a color&#39;s HSL hue by the given angle in degrees.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorRotateHueRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> RotateHueAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ColorResult</returns>
+        public async System.Threading.Tasks.Task<ColorResult> RotateHueAsync(ColorRotateHueRequest colorRotateHueRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _RotateHueWithHttpInfoAsync(colorRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = await _RotateHueWithHttpInfoAsync(colorRotateHueRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -4242,14 +4242,14 @@ namespace tochiRes.osbTK.Api
         /// Rotate a color&#39;s HSL hue by the given angle in degrees. Rotate a color&#39;s HSL hue by the given angle in degrees.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorRotateHueRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _RotateHueWithHttpInfoAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ColorResult>> _RotateHueWithHttpInfoAsync(ColorRotateHueRequest colorRotateHueRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->RotateHue");
+            // verify the required parameter 'colorRotateHueRequest' is set
+            if (colorRotateHueRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRotateHueRequest' when calling ColorAPI->RotateHue");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -4270,12 +4270,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorRotateHueRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Color.rotateHue", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ColorResult>("/bridge/Color.rotateHue", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -4290,11 +4290,11 @@ namespace tochiRes.osbTK.Api
         /// Raise a color&#39;s HSL saturation by the given amount. Raise a color&#39;s HSL saturation by the given amount.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult Saturate(ColorRequest colorRequest)
+        /// <param name="colorSaturateRequest"></param>
+        /// <returns>ColorResult</returns>
+        public ColorResult Saturate(ColorSaturateRequest colorSaturateRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _SaturateWithHttpInfo(colorRequest);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = _SaturateWithHttpInfo(colorSaturateRequest);
             return localVarResponse.Data;
         }
 
@@ -4302,13 +4302,13 @@ namespace tochiRes.osbTK.Api
         /// Raise a color&#39;s HSL saturation by the given amount. Raise a color&#39;s HSL saturation by the given amount.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _SaturateWithHttpInfo(ColorRequest colorRequest)
+        /// <param name="colorSaturateRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ColorResult> _SaturateWithHttpInfo(ColorSaturateRequest colorSaturateRequest)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->Saturate");
+            // verify the required parameter 'colorSaturateRequest' is set
+            if (colorSaturateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorSaturateRequest' when calling ColorAPI->Saturate");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -4327,11 +4327,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorSaturateRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Color.saturate", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<ColorResult>("/bridge/Color.saturate", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -4346,12 +4346,12 @@ namespace tochiRes.osbTK.Api
         /// Raise a color&#39;s HSL saturation by the given amount. Raise a color&#39;s HSL saturation by the given amount.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorSaturateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> SaturateAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ColorResult</returns>
+        public async System.Threading.Tasks.Task<ColorResult> SaturateAsync(ColorSaturateRequest colorSaturateRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _SaturateWithHttpInfoAsync(colorRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = await _SaturateWithHttpInfoAsync(colorSaturateRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -4359,14 +4359,14 @@ namespace tochiRes.osbTK.Api
         /// Raise a color&#39;s HSL saturation by the given amount. Raise a color&#39;s HSL saturation by the given amount.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorSaturateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _SaturateWithHttpInfoAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ColorResult>> _SaturateWithHttpInfoAsync(ColorSaturateRequest colorSaturateRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->Saturate");
+            // verify the required parameter 'colorSaturateRequest' is set
+            if (colorSaturateRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorSaturateRequest' when calling ColorAPI->Saturate");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -4387,12 +4387,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorSaturateRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Color.saturate", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ColorResult>("/bridge/Color.saturate", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -4407,11 +4407,11 @@ namespace tochiRes.osbTK.Api
         /// Multiply a color&#39;s components by a per-component factor in the chosen color space. Multiply a color&#39;s components by a per-component factor in the chosen color space.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult Scale(ColorRequest colorRequest)
+        /// <param name="colorScaleRequest"></param>
+        /// <returns>ColorResult</returns>
+        public ColorResult Scale(ColorScaleRequest colorScaleRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _ScaleWithHttpInfo(colorRequest);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = _ScaleWithHttpInfo(colorScaleRequest);
             return localVarResponse.Data;
         }
 
@@ -4419,13 +4419,13 @@ namespace tochiRes.osbTK.Api
         /// Multiply a color&#39;s components by a per-component factor in the chosen color space. Multiply a color&#39;s components by a per-component factor in the chosen color space.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _ScaleWithHttpInfo(ColorRequest colorRequest)
+        /// <param name="colorScaleRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ColorResult> _ScaleWithHttpInfo(ColorScaleRequest colorScaleRequest)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->Scale");
+            // verify the required parameter 'colorScaleRequest' is set
+            if (colorScaleRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorScaleRequest' when calling ColorAPI->Scale");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -4444,11 +4444,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorScaleRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Color.scale", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<ColorResult>("/bridge/Color.scale", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -4463,12 +4463,12 @@ namespace tochiRes.osbTK.Api
         /// Multiply a color&#39;s components by a per-component factor in the chosen color space. Multiply a color&#39;s components by a per-component factor in the chosen color space.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorScaleRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> ScaleAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ColorResult</returns>
+        public async System.Threading.Tasks.Task<ColorResult> ScaleAsync(ColorScaleRequest colorScaleRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _ScaleWithHttpInfoAsync(colorRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = await _ScaleWithHttpInfoAsync(colorScaleRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -4476,14 +4476,14 @@ namespace tochiRes.osbTK.Api
         /// Multiply a color&#39;s components by a per-component factor in the chosen color space. Multiply a color&#39;s components by a per-component factor in the chosen color space.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorScaleRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _ScaleWithHttpInfoAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ColorResult>> _ScaleWithHttpInfoAsync(ColorScaleRequest colorScaleRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->Scale");
+            // verify the required parameter 'colorScaleRequest' is set
+            if (colorScaleRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorScaleRequest' when calling ColorAPI->Scale");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -4504,12 +4504,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorScaleRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Color.scale", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ColorResult>("/bridge/Color.scale", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -4524,11 +4524,11 @@ namespace tochiRes.osbTK.Api
         /// Multiply every keyframe of a color channel by a per-component factor. Multiply every keyframe of a color channel by a per-component factor.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult ScaleChannel(ColorRequest colorRequest)
+        /// <param name="colorScaleChannelRequest"></param>
+        /// <returns>ChannelResult</returns>
+        public ChannelResult ScaleChannel(ColorScaleChannelRequest colorScaleChannelRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _ScaleChannelWithHttpInfo(colorRequest);
+            tochiRes.osbTK.Client.ApiResponse<ChannelResult> localVarResponse = _ScaleChannelWithHttpInfo(colorScaleChannelRequest);
             return localVarResponse.Data;
         }
 
@@ -4536,13 +4536,13 @@ namespace tochiRes.osbTK.Api
         /// Multiply every keyframe of a color channel by a per-component factor. Multiply every keyframe of a color channel by a per-component factor.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _ScaleChannelWithHttpInfo(ColorRequest colorRequest)
+        /// <param name="colorScaleChannelRequest"></param>
+        /// <returns>ApiResponse of ChannelResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ChannelResult> _ScaleChannelWithHttpInfo(ColorScaleChannelRequest colorScaleChannelRequest)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->ScaleChannel");
+            // verify the required parameter 'colorScaleChannelRequest' is set
+            if (colorScaleChannelRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorScaleChannelRequest' when calling ColorAPI->ScaleChannel");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -4561,11 +4561,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorScaleChannelRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Color.scaleChannel", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<ChannelResult>("/bridge/Color.scaleChannel", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -4580,12 +4580,12 @@ namespace tochiRes.osbTK.Api
         /// Multiply every keyframe of a color channel by a per-component factor. Multiply every keyframe of a color channel by a per-component factor.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorScaleChannelRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> ScaleChannelAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ChannelResult</returns>
+        public async System.Threading.Tasks.Task<ChannelResult> ScaleChannelAsync(ColorScaleChannelRequest colorScaleChannelRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _ScaleChannelWithHttpInfoAsync(colorRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<ChannelResult> localVarResponse = await _ScaleChannelWithHttpInfoAsync(colorScaleChannelRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -4593,14 +4593,14 @@ namespace tochiRes.osbTK.Api
         /// Multiply every keyframe of a color channel by a per-component factor. Multiply every keyframe of a color channel by a per-component factor.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorScaleChannelRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _ScaleChannelWithHttpInfoAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (ChannelResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ChannelResult>> _ScaleChannelWithHttpInfoAsync(ColorScaleChannelRequest colorScaleChannelRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->ScaleChannel");
+            // verify the required parameter 'colorScaleChannelRequest' is set
+            if (colorScaleChannelRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorScaleChannelRequest' when calling ColorAPI->ScaleChannel");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -4621,12 +4621,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorScaleChannelRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Color.scaleChannel", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ChannelResult>("/bridge/Color.scaleChannel", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -4641,11 +4641,11 @@ namespace tochiRes.osbTK.Api
         /// Replace one component of a color in the chosen color space. Replace one component of a color in the chosen color space.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult SetComponent(ColorRequest colorRequest)
+        /// <param name="colorSetComponentRequest"></param>
+        /// <returns>ColorResult</returns>
+        public ColorResult SetComponent(ColorSetComponentRequest colorSetComponentRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _SetComponentWithHttpInfo(colorRequest);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = _SetComponentWithHttpInfo(colorSetComponentRequest);
             return localVarResponse.Data;
         }
 
@@ -4653,13 +4653,13 @@ namespace tochiRes.osbTK.Api
         /// Replace one component of a color in the chosen color space. Replace one component of a color in the chosen color space.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _SetComponentWithHttpInfo(ColorRequest colorRequest)
+        /// <param name="colorSetComponentRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ColorResult> _SetComponentWithHttpInfo(ColorSetComponentRequest colorSetComponentRequest)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->SetComponent");
+            // verify the required parameter 'colorSetComponentRequest' is set
+            if (colorSetComponentRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorSetComponentRequest' when calling ColorAPI->SetComponent");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -4678,11 +4678,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorSetComponentRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Color.setComponent", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<ColorResult>("/bridge/Color.setComponent", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -4697,12 +4697,12 @@ namespace tochiRes.osbTK.Api
         /// Replace one component of a color in the chosen color space. Replace one component of a color in the chosen color space.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorSetComponentRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> SetComponentAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ColorResult</returns>
+        public async System.Threading.Tasks.Task<ColorResult> SetComponentAsync(ColorSetComponentRequest colorSetComponentRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _SetComponentWithHttpInfoAsync(colorRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = await _SetComponentWithHttpInfoAsync(colorSetComponentRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -4710,14 +4710,14 @@ namespace tochiRes.osbTK.Api
         /// Replace one component of a color in the chosen color space. Replace one component of a color in the chosen color space.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorSetComponentRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _SetComponentWithHttpInfoAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ColorResult>> _SetComponentWithHttpInfoAsync(ColorSetComponentRequest colorSetComponentRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->SetComponent");
+            // verify the required parameter 'colorSetComponentRequest' is set
+            if (colorSetComponentRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorSetComponentRequest' when calling ColorAPI->SetComponent");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -4738,12 +4738,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorSetComponentRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Color.setComponent", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ColorResult>("/bridge/Color.setComponent", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -4758,11 +4758,11 @@ namespace tochiRes.osbTK.Api
         /// Mix a color toward black by the given weight. Mix a color toward black by the given weight.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult Shade(ColorRequest colorRequest)
+        /// <param name="colorShadeRequest"></param>
+        /// <returns>ColorResult</returns>
+        public ColorResult Shade(ColorShadeRequest colorShadeRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _ShadeWithHttpInfo(colorRequest);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = _ShadeWithHttpInfo(colorShadeRequest);
             return localVarResponse.Data;
         }
 
@@ -4770,13 +4770,13 @@ namespace tochiRes.osbTK.Api
         /// Mix a color toward black by the given weight. Mix a color toward black by the given weight.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _ShadeWithHttpInfo(ColorRequest colorRequest)
+        /// <param name="colorShadeRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ColorResult> _ShadeWithHttpInfo(ColorShadeRequest colorShadeRequest)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->Shade");
+            // verify the required parameter 'colorShadeRequest' is set
+            if (colorShadeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorShadeRequest' when calling ColorAPI->Shade");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -4795,11 +4795,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorShadeRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Color.shade", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<ColorResult>("/bridge/Color.shade", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -4814,12 +4814,12 @@ namespace tochiRes.osbTK.Api
         /// Mix a color toward black by the given weight. Mix a color toward black by the given weight.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorShadeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> ShadeAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ColorResult</returns>
+        public async System.Threading.Tasks.Task<ColorResult> ShadeAsync(ColorShadeRequest colorShadeRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _ShadeWithHttpInfoAsync(colorRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = await _ShadeWithHttpInfoAsync(colorShadeRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -4827,14 +4827,14 @@ namespace tochiRes.osbTK.Api
         /// Mix a color toward black by the given weight. Mix a color toward black by the given weight.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorShadeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _ShadeWithHttpInfoAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ColorResult>> _ShadeWithHttpInfoAsync(ColorShadeRequest colorShadeRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->Shade");
+            // verify the required parameter 'colorShadeRequest' is set
+            if (colorShadeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorShadeRequest' when calling ColorAPI->Shade");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -4855,12 +4855,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorShadeRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Color.shade", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ColorResult>("/bridge/Color.shade", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -4875,11 +4875,11 @@ namespace tochiRes.osbTK.Api
         /// Mix a color toward white by the given weight. Mix a color toward white by the given weight.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult Tint(ColorRequest colorRequest)
+        /// <param name="colorTintRequest"></param>
+        /// <returns>ColorResult</returns>
+        public ColorResult Tint(ColorTintRequest colorTintRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _TintWithHttpInfo(colorRequest);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = _TintWithHttpInfo(colorTintRequest);
             return localVarResponse.Data;
         }
 
@@ -4887,13 +4887,13 @@ namespace tochiRes.osbTK.Api
         /// Mix a color toward white by the given weight. Mix a color toward white by the given weight.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _TintWithHttpInfo(ColorRequest colorRequest)
+        /// <param name="colorTintRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ColorResult> _TintWithHttpInfo(ColorTintRequest colorTintRequest)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->Tint");
+            // verify the required parameter 'colorTintRequest' is set
+            if (colorTintRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorTintRequest' when calling ColorAPI->Tint");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -4912,11 +4912,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorTintRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Color.tint", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<ColorResult>("/bridge/Color.tint", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -4931,12 +4931,12 @@ namespace tochiRes.osbTK.Api
         /// Mix a color toward white by the given weight. Mix a color toward white by the given weight.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorTintRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> TintAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ColorResult</returns>
+        public async System.Threading.Tasks.Task<ColorResult> TintAsync(ColorTintRequest colorTintRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _TintWithHttpInfoAsync(colorRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = await _TintWithHttpInfoAsync(colorTintRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -4944,14 +4944,14 @@ namespace tochiRes.osbTK.Api
         /// Mix a color toward white by the given weight. Mix a color toward white by the given weight.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorTintRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _TintWithHttpInfoAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ColorResult>> _TintWithHttpInfoAsync(ColorTintRequest colorTintRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->Tint");
+            // verify the required parameter 'colorTintRequest' is set
+            if (colorTintRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorTintRequest' when calling ColorAPI->Tint");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -4972,12 +4972,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorTintRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Color.tint", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ColorResult>("/bridge/Color.tint", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -4992,11 +4992,11 @@ namespace tochiRes.osbTK.Api
         /// Convert a color to an (x, y, z, w) tuple in the chosen color space. Convert a color to an (x, y, z, w) tuple in the chosen color space.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult ToSpace(ColorRequest colorRequest)
+        /// <param name="colorToSpaceRequest"></param>
+        /// <returns>NumberListResult</returns>
+        public NumberListResult ToSpace(ColorToSpaceRequest colorToSpaceRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _ToSpaceWithHttpInfo(colorRequest);
+            tochiRes.osbTK.Client.ApiResponse<NumberListResult> localVarResponse = _ToSpaceWithHttpInfo(colorToSpaceRequest);
             return localVarResponse.Data;
         }
 
@@ -5004,13 +5004,13 @@ namespace tochiRes.osbTK.Api
         /// Convert a color to an (x, y, z, w) tuple in the chosen color space. Convert a color to an (x, y, z, w) tuple in the chosen color space.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _ToSpaceWithHttpInfo(ColorRequest colorRequest)
+        /// <param name="colorToSpaceRequest"></param>
+        /// <returns>ApiResponse of NumberListResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<NumberListResult> _ToSpaceWithHttpInfo(ColorToSpaceRequest colorToSpaceRequest)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->ToSpace");
+            // verify the required parameter 'colorToSpaceRequest' is set
+            if (colorToSpaceRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorToSpaceRequest' when calling ColorAPI->ToSpace");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -5029,11 +5029,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorToSpaceRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Color.toSpace", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<NumberListResult>("/bridge/Color.toSpace", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -5048,12 +5048,12 @@ namespace tochiRes.osbTK.Api
         /// Convert a color to an (x, y, z, w) tuple in the chosen color space. Convert a color to an (x, y, z, w) tuple in the chosen color space.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorToSpaceRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> ToSpaceAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of NumberListResult</returns>
+        public async System.Threading.Tasks.Task<NumberListResult> ToSpaceAsync(ColorToSpaceRequest colorToSpaceRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _ToSpaceWithHttpInfoAsync(colorRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<NumberListResult> localVarResponse = await _ToSpaceWithHttpInfoAsync(colorToSpaceRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -5061,14 +5061,14 @@ namespace tochiRes.osbTK.Api
         /// Convert a color to an (x, y, z, w) tuple in the chosen color space. Convert a color to an (x, y, z, w) tuple in the chosen color space.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorToSpaceRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _ToSpaceWithHttpInfoAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (NumberListResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<NumberListResult>> _ToSpaceWithHttpInfoAsync(ColorToSpaceRequest colorToSpaceRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->ToSpace");
+            // verify the required parameter 'colorToSpaceRequest' is set
+            if (colorToSpaceRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorToSpaceRequest' when calling ColorAPI->ToSpace");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -5089,12 +5089,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorToSpaceRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Color.toSpace", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<NumberListResult>("/bridge/Color.toSpace", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -5109,11 +5109,11 @@ namespace tochiRes.osbTK.Api
         /// Decrease a color&#39;s alpha channel by the given amount. Decrease a color&#39;s alpha channel by the given amount.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult Transparentize(ColorRequest colorRequest)
+        /// <param name="colorTransparentizeRequest"></param>
+        /// <returns>ColorResult</returns>
+        public ColorResult Transparentize(ColorTransparentizeRequest colorTransparentizeRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _TransparentizeWithHttpInfo(colorRequest);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = _TransparentizeWithHttpInfo(colorTransparentizeRequest);
             return localVarResponse.Data;
         }
 
@@ -5121,13 +5121,13 @@ namespace tochiRes.osbTK.Api
         /// Decrease a color&#39;s alpha channel by the given amount. Decrease a color&#39;s alpha channel by the given amount.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _TransparentizeWithHttpInfo(ColorRequest colorRequest)
+        /// <param name="colorTransparentizeRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ColorResult> _TransparentizeWithHttpInfo(ColorTransparentizeRequest colorTransparentizeRequest)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->Transparentize");
+            // verify the required parameter 'colorTransparentizeRequest' is set
+            if (colorTransparentizeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorTransparentizeRequest' when calling ColorAPI->Transparentize");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -5146,11 +5146,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorTransparentizeRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Color.transparentize", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<ColorResult>("/bridge/Color.transparentize", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -5165,12 +5165,12 @@ namespace tochiRes.osbTK.Api
         /// Decrease a color&#39;s alpha channel by the given amount. Decrease a color&#39;s alpha channel by the given amount.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorTransparentizeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> TransparentizeAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ColorResult</returns>
+        public async System.Threading.Tasks.Task<ColorResult> TransparentizeAsync(ColorTransparentizeRequest colorTransparentizeRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _TransparentizeWithHttpInfoAsync(colorRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = await _TransparentizeWithHttpInfoAsync(colorTransparentizeRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -5178,14 +5178,14 @@ namespace tochiRes.osbTK.Api
         /// Decrease a color&#39;s alpha channel by the given amount. Decrease a color&#39;s alpha channel by the given amount.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorTransparentizeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _TransparentizeWithHttpInfoAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ColorResult>> _TransparentizeWithHttpInfoAsync(ColorTransparentizeRequest colorTransparentizeRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->Transparentize");
+            // verify the required parameter 'colorTransparentizeRequest' is set
+            if (colorTransparentizeRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorTransparentizeRequest' when calling ColorAPI->Transparentize");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -5206,12 +5206,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorTransparentizeRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Color.transparentize", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ColorResult>("/bridge/Color.transparentize", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -5226,11 +5226,11 @@ namespace tochiRes.osbTK.Api
         /// Return a color with its alpha channel set to the given value. Return a color with its alpha channel set to the given value.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult WithAlpha(ColorRequest colorRequest)
+        /// <param name="colorWithAlphaRequest"></param>
+        /// <returns>ColorResult</returns>
+        public ColorResult WithAlpha(ColorWithAlphaRequest colorWithAlphaRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _WithAlphaWithHttpInfo(colorRequest);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = _WithAlphaWithHttpInfo(colorWithAlphaRequest);
             return localVarResponse.Data;
         }
 
@@ -5238,13 +5238,13 @@ namespace tochiRes.osbTK.Api
         /// Return a color with its alpha channel set to the given value. Return a color with its alpha channel set to the given value.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _WithAlphaWithHttpInfo(ColorRequest colorRequest)
+        /// <param name="colorWithAlphaRequest"></param>
+        /// <returns>ApiResponse of ColorResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<ColorResult> _WithAlphaWithHttpInfo(ColorWithAlphaRequest colorWithAlphaRequest)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->WithAlpha");
+            // verify the required parameter 'colorWithAlphaRequest' is set
+            if (colorWithAlphaRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorWithAlphaRequest' when calling ColorAPI->WithAlpha");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -5263,11 +5263,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorWithAlphaRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Color.withAlpha", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<ColorResult>("/bridge/Color.withAlpha", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -5282,12 +5282,12 @@ namespace tochiRes.osbTK.Api
         /// Return a color with its alpha channel set to the given value. Return a color with its alpha channel set to the given value.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorWithAlphaRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> WithAlphaAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ColorResult</returns>
+        public async System.Threading.Tasks.Task<ColorResult> WithAlphaAsync(ColorWithAlphaRequest colorWithAlphaRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _WithAlphaWithHttpInfoAsync(colorRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<ColorResult> localVarResponse = await _WithAlphaWithHttpInfoAsync(colorWithAlphaRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -5295,14 +5295,14 @@ namespace tochiRes.osbTK.Api
         /// Return a color with its alpha channel set to the given value. Return a color with its alpha channel set to the given value.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="colorRequest"></param>
+        /// <param name="colorWithAlphaRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _WithAlphaWithHttpInfoAsync(ColorRequest colorRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (ColorResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ColorResult>> _WithAlphaWithHttpInfoAsync(ColorWithAlphaRequest colorWithAlphaRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'colorRequest' is set
-            if (colorRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorRequest' when calling ColorAPI->WithAlpha");
+            // verify the required parameter 'colorWithAlphaRequest' is set
+            if (colorWithAlphaRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'colorWithAlphaRequest' when calling ColorAPI->WithAlpha");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -5323,12 +5323,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = colorRequest;
+            localVarRequestOptions.Data = colorWithAlphaRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Color.withAlpha", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<ColorResult>("/bridge/Color.withAlpha", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {

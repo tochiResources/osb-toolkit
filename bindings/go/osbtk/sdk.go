@@ -407,52 +407,52 @@ func (s *Sprite) Info() (map[string]any, error) {
 }
 
 // Move adds a move command (`Move`).
-func (s *Sprite) Move(startTime, endTime float64, start, end Vector2, easing Easing) (*Sprite, error) {
+func (s *Sprite) Move(startTime, endTime float64, start, end Vector2, easing any) (*Sprite, error) {
 	return s.add("move", startTime, endTime, easing, start, end, "")
 }
 
 // Scale adds a uniform scale command (`Scale`).
-func (s *Sprite) Scale(startTime, endTime, start, end float64, easing Easing) (*Sprite, error) {
+func (s *Sprite) Scale(startTime, endTime, start, end float64, easing any) (*Sprite, error) {
 	return s.add("scale", startTime, endTime, easing, start, end, "")
 }
 
 // Rotate adds a rotation command (`Rotate`).
-func (s *Sprite) Rotate(startTime, endTime, start, end float64, easing Easing) (*Sprite, error) {
+func (s *Sprite) Rotate(startTime, endTime, start, end float64, easing any) (*Sprite, error) {
 	return s.add("rotate", startTime, endTime, easing, start, end, "")
 }
 
 // Fade adds a fade command (`Fade`).
-func (s *Sprite) Fade(startTime, endTime, start, end float64, easing Easing) (*Sprite, error) {
+func (s *Sprite) Fade(startTime, endTime, start, end float64, easing any) (*Sprite, error) {
 	return s.add("fade", startTime, endTime, easing, start, end, "")
 }
 
 // Color adds a color command (`Color`).
-func (s *Sprite) Color(startTime, endTime float64, start, end Color4, easing Easing) (*Sprite, error) {
+func (s *Sprite) Color(startTime, endTime float64, start, end Color4, easing any) (*Sprite, error) {
 	return s.add("color", startTime, endTime, easing, start, end, "")
 }
 
 // MoveX adds a horizontal move command (`MoveX`).
-func (s *Sprite) MoveX(startTime, endTime, start, end float64, easing Easing) (*Sprite, error) {
+func (s *Sprite) MoveX(startTime, endTime, start, end float64, easing any) (*Sprite, error) {
 	return s.add("moveX", startTime, endTime, easing, start, end, "")
 }
 
 // MoveY adds a vertical move command (`MoveY`).
-func (s *Sprite) MoveY(startTime, endTime, start, end float64, easing Easing) (*Sprite, error) {
+func (s *Sprite) MoveY(startTime, endTime, start, end float64, easing any) (*Sprite, error) {
 	return s.add("moveY", startTime, endTime, easing, start, end, "")
 }
 
 // ScaleVec adds a per-axis scale command (`ScaleVec`).
-func (s *Sprite) ScaleVec(startTime, endTime float64, start, end Vector2, easing Easing) (*Sprite, error) {
+func (s *Sprite) ScaleVec(startTime, endTime float64, start, end Vector2, easing any) (*Sprite, error) {
 	return s.add("scaleVec", startTime, endTime, easing, start, end, "")
 }
 
 // ColorHsb adds a hue/saturation/brightness color command (`ColorHsb`).
-func (s *Sprite) ColorHsb(startTime, endTime float64, start, end Color4, easing Easing) (*Sprite, error) {
+func (s *Sprite) ColorHsb(startTime, endTime float64, start, end Color4, easing any) (*Sprite, error) {
 	return s.add("colorHsb", startTime, endTime, easing, start, end, "")
 }
 
 // Parameter adds a parameter command (`Parameter`).
-func (s *Sprite) Parameter(parameter ParameterType, startTime, endTime, start, end float64, easing Easing) (*Sprite, error) {
+func (s *Sprite) Parameter(parameter ParameterType, startTime, endTime, start, end float64, easing any) (*Sprite, error) {
 	return s.add("parameter", startTime, endTime, easing, start, end, parameter)
 }
 
@@ -473,7 +473,7 @@ func (s *Sprite) Additive(startTime, endTime float64) (*Sprite, error) {
 
 // Anchor adds an animatable origin-offset command (`Anchor`). The offset is in
 // texture pixels and is added to the sprite's enum origin.
-func (s *Sprite) Anchor(startTime, endTime float64, start, end Vector2, easing Easing) (*Sprite, error) {
+func (s *Sprite) Anchor(startTime, endTime float64, start, end Vector2, easing any) (*Sprite, error) {
 	return s.add("anchor", startTime, endTime, easing, start, end, "")
 }
 
@@ -592,13 +592,41 @@ func asFloat(value any) float64 {
 	return 0
 }
 
+func commandEasingFields(easing any) (Easing, any) {
+	switch value := easing.(type) {
+	case Easing:
+		return value, nil
+	case string:
+		return Easing(value), nil
+	case CubicBezierEasing:
+		return EASING_NONE, value
+	case *CubicBezierEasing:
+		if value != nil {
+			return EASING_NONE, *value
+		}
+		return EASING_NONE, nil
+	case []float64:
+		if len(value) == 4 {
+			return EASING_NONE, map[string]any{
+				"x1": value[0], "y1": value[1], "x2": value[2], "y2": value[3],
+			}
+		}
+	case [4]float64:
+		return EASING_NONE, map[string]any{
+			"x1": value[0], "y1": value[1], "x2": value[2], "y2": value[3],
+		}
+	}
+	return EASING_NONE, nil
+}
+
 func (s *Sprite) add(
 	kind string,
 	startTime, endTime float64,
-	easing Easing,
+	easing any,
 	start, end any,
 	parameter ParameterType,
 ) (*Sprite, error) {
+	easingValue, cubicBezier := commandEasingFields(easing)
 	request := map[string]any{
 		"op":        "Sprite.command",
 		"kind":      kind,
@@ -606,9 +634,12 @@ func (s *Sprite) add(
 		"sprite":    s.sprite,
 		"startTime": startTime,
 		"endTime":   endTime,
-		"easing":    easing,
+		"easing":    easingValue,
 		"start":     start,
 		"end":       end,
+	}
+	if cubicBezier != nil {
+		request["cubicBezier"] = cubicBezier
 	}
 	if parameter != "" {
 		request["parameter"] = parameter

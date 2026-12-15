@@ -88,6 +88,42 @@ func Ptr[T any](value T) *T {
 	return &value
 }
 
+// Call runs an options-based client call and captures failures.
+func Call[T any](run func(T) (any, error), options T) any {
+	value, err := run(options)
+	if err != nil {
+		return map[string]any{"error": err.Error()}
+	}
+	return value
+}
+
+// Channel returns the shared 2D keyframe channel fixture.
+func Channel() osbtk.Channel2d {
+	var channel osbtk.Channel2d
+	if err := json.Unmarshal([]byte(`{"keys":[{"time":0,"value":[0,0]},{"time":1000,"value":[100,50]}]}`), &channel); err != nil {
+		panic(err)
+	}
+	return channel
+}
+
+// ColorChannel returns the shared color keyframe channel fixture.
+func ColorChannel() osbtk.Channel2d {
+	var channel osbtk.Channel2d
+	if err := json.Unmarshal([]byte(`{"keys":[{"time":0,"value":[1,0,0,1]},{"time":100,"value":[0,0,1,1]}]}`), &channel); err != nil {
+		panic(err)
+	}
+	return channel
+}
+
+// Timeline returns the shared timeline fixture.
+func Timeline() osbtk.TimelineTree {
+	var timeline osbtk.TimelineTree
+	if err := json.Unmarshal([]byte(`{"clips":[{"start":0,"channel":{"keys":[{"time":0,"value":[0]},{"time":100,"value":[1]}]}},{"start":200,"channel":{"keys":[{"time":0,"value":[0,0]},{"time":1000,"value":[100,50]}]}}]}`), &timeline); err != nil {
+		panic(err)
+	}
+	return timeline
+}
+
 // CreateTempRoot creates a deterministic temporary directory for an example.
 func CreateTempRoot(name string) string {
 	root := filepath.Join(os.TempDir(), "osbtk-go-examples", name)

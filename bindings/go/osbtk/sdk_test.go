@@ -119,6 +119,46 @@ func TestRuntime(t *testing.T) {
 	}
 }
 
+func TestCubicBezierCommandEasings(t *testing.T) {
+	generator, err := NewGenerator(640, 480)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer generator.Close()
+	layer, err := generator.GetLayer("Foreground")
+	if err != nil {
+		t.Fatal(err)
+	}
+	sprite, err := layer.CreateSprite("sb/dot.png", OSBORIGIN_CENTRE)
+	if err != nil {
+		t.Fatal(err)
+	}
+	amplified := NewCubicBezierEasingWithAmplify(0.42, 0.0, 0.58, 1.0, 2.0)
+	if amplified.GetX1() != 0.42 || amplified.GetAmplify() != 2.0 {
+		t.Fatalf("cubic model: %+v", amplified)
+	}
+	if _, err := sprite.Fade(0, 1000, 0, 1, amplified); err != nil {
+		t.Fatal(err)
+	}
+	if _, err := sprite.MoveX(0, 1000, 0, 1, []float64{0.42, 0.0, 0.58, 1.0}); err != nil {
+		t.Fatal(err)
+	}
+	opacity, err := sprite.OpacityAt(250)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if opacity >= 0.05 {
+		t.Fatalf("amplified opacity: %v", opacity)
+	}
+	position, err := sprite.PositionAt(250)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if position.X <= 0.1 || position.X >= 0.16 {
+		t.Fatalf("inline cubic position: %v", position.X)
+	}
+}
+
 func TestGroups(t *testing.T) {
 	generator, err := NewGenerator(640, 480)
 	if err != nil {

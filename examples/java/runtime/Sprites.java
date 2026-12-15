@@ -11,6 +11,7 @@ import moe.tochi.osbtk.client.SpriteWriteOsbOptions;
 import moe.tochi.osbtk.client.runtime.Layer;
 import moe.tochi.osbtk.client.runtime.Sprite;
 import moe.tochi.osbtk.model.Color4;
+import moe.tochi.osbtk.model.CubicBezierEasing;
 import moe.tochi.osbtk.model.Easing;
 import moe.tochi.osbtk.model.ExportSettingsInput;
 import moe.tochi.osbtk.model.OsbOrigin;
@@ -58,7 +59,7 @@ public final class Sprites {
                             .easing(Easing.NONE)
                             .start(0.0)
                             .end(1.0)
-                            .cubicBezier(java.util.List.of(0.42, 0.0, 0.58, 1.0))
+                            .cubicBezier(new CubicBezierEasing(0.42, 0.0, 0.58, 1.0))
                             .build());
             sprite.move(
                     Easing.OUT_QUAD,

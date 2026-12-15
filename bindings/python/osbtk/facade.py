@@ -14,9 +14,49 @@ from typing import Any, Callable
 Bridge = Callable[[dict[str, Any]], Any]
 
 
+def _is_easing_like(value: Any) -> bool:
+    """Whether a command's first argument is a named or cubic-bezier easing."""
+    if isinstance(value, str):
+        return True
+    if isinstance(value, (list, tuple)):
+        return len(value) == 4
+    return isinstance(value, dict) and "x1" in value or hasattr(value, "x1")
+
+
+def _easing_fields(
+    easing: Any, cubic_bezier: Any = None
+) -> tuple[Any, Any]:
+    """Splits an easing argument into the wire (easing, cubicBezier) pair."""
+    if isinstance(easing, (list, tuple)):
+        cubic_bezier = {
+            "x1": easing[0],
+            "y1": easing[1],
+            "x2": easing[2],
+            "y2": easing[3],
+        }
+        easing = "None"
+    elif hasattr(easing, "to_dict"):
+        cubic_bezier = easing.to_dict()
+        easing = "None"
+    elif isinstance(easing, dict) and "x1" in easing:
+        cubic_bezier = easing
+        easing = "None"
+    if cubic_bezier is not None and not isinstance(cubic_bezier, dict):
+        if hasattr(cubic_bezier, "to_dict"):
+            cubic_bezier = cubic_bezier.to_dict()
+        elif isinstance(cubic_bezier, (list, tuple)) and len(cubic_bezier) == 4:
+            cubic_bezier = {
+                "x1": cubic_bezier[0],
+                "y1": cubic_bezier[1],
+                "x2": cubic_bezier[2],
+                "y2": cubic_bezier[3],
+            }
+    return easing if easing is not None else "None", cubic_bezier
+
+
 def _normalize(args: tuple[Any, ...]) -> tuple[Any, Any, Any, Any, Any]:
     """Normalizes the three command shapes to (start, end, easing, startValue, endValue)."""
-    if isinstance(args[0], str):
+    if _is_easing_like(args[0]):
         return args[1], args[2], args[0], args[3], args[4]
     if len(args) == 2:
         return args[0], args[0], "None", args[1], args[1]
@@ -154,6 +194,7 @@ class Group(Layer):
         parameter: str | None = None,
         cubic_bezier: Any = None,
     ) -> "Group":
+        easing, cubic_bezier = _easing_fields(easing, cubic_bezier)
         request: dict[str, Any] = {
             "op": "Group.command",
             "layer": self.handle,
@@ -382,9 +423,10 @@ class Sprite:
         end_time: float,
         start: float = 1.0,
         end: float = 1.0,
-        easing: str = "None",
+        easing: Any = "None",
+        cubic_bezier: Any = None,
     ) -> "Sprite":
-        return self._add("parameter", start_time, end_time, easing, start, end, parameter)
+        return self._add("parameter", start_time, end_time, easing, start, end, parameter, cubic_bezier)
 
     def flip_h(self, start_time: float, end_time: float) -> "Sprite":
         return self.parameter("FlipHorizontal", start_time, end_time)
@@ -472,11 +514,13 @@ class Sprite:
         kind: str,
         start_time: float,
         end_time: float,
-        easing: str,
+        easing: Any,
         start: Any,
         end: Any,
         parameter: str | None = None,
+        cubic_bezier: Any = None,
     ) -> "Sprite":
+        easing, cubic_bezier = _easing_fields(easing, cubic_bezier)
         request: dict[str, Any] = {
             "op": "Sprite.command",
             "kind": kind,
@@ -490,5 +534,7 @@ class Sprite:
         }
         if parameter is not None:
             request["parameter"] = parameter
+        if cubic_bezier is not None:
+            request["cubicBezier"] = cubic_bezier
         self._bridge(request)
         return self

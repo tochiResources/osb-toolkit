@@ -15,9 +15,24 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.easing_helper_request import EasingHelperRequest
+from osbtk.models.easing_amplify_bezier_request import EasingAmplifyBezierRequest
+from osbtk.models.easing_amplify_easing_request import EasingAmplifyEasingRequest
+from osbtk.models.easing_bezier_value_request import EasingBezierValueRequest
+from osbtk.models.easing_blend_easing_request import EasingBlendEasingRequest
+from osbtk.models.easing_compose_easing_request import EasingComposeEasingRequest
+from osbtk.models.easing_mirror_easing_request import EasingMirrorEasingRequest
+from osbtk.models.easing_ping_pong_easing_request import EasingPingPongEasingRequest
+from osbtk.models.easing_remap_easing_request import EasingRemapEasingRequest
+from osbtk.models.easing_repeat_easing_request import EasingRepeatEasingRequest
+from osbtk.models.easing_result import EasingResult
+from osbtk.models.easing_reverse_easing_request import EasingReverseEasingRequest
+from osbtk.models.easing_sample_bezier_request import EasingSampleBezierRequest
+from osbtk.models.easing_sample_easing_request import EasingSampleEasingRequest
+from osbtk.models.easing_stagger_easing_request import EasingStaggerEasingRequest
+from osbtk.models.easing_stretch_easing_request import EasingStretchEasingRequest
 from osbtk.models.helper_request import HelperRequest
 from osbtk.models.helper_result import HelperResult
+from osbtk.models.number_list_result import NumberListResult
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse
@@ -40,7 +55,7 @@ class EasingAPI:
     @validate_call
     def amplify_bezier(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_amplify_bezier_request: EasingAmplifyBezierRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -53,13 +68,13 @@ class EasingAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> EasingResult:
         """Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 
         Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_amplify_bezier_request: (required)
+        :type easing_amplify_bezier_request: EasingAmplifyBezierRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -83,7 +98,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._amplify_bezier_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_amplify_bezier_request=easing_amplify_bezier_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -91,7 +106,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "EasingResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -107,7 +122,7 @@ class EasingAPI:
     @validate_call
     def _amplify_bezier_with_http_info(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_amplify_bezier_request: EasingAmplifyBezierRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -120,13 +135,13 @@ class EasingAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[EasingResult]:
         """Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 
         Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_amplify_bezier_request: (required)
+        :type easing_amplify_bezier_request: EasingAmplifyBezierRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -150,7 +165,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._amplify_bezier_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_amplify_bezier_request=easing_amplify_bezier_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -158,7 +173,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "EasingResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -174,7 +189,7 @@ class EasingAPI:
     @validate_call
     def _amplify_bezier_without_preload_content(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_amplify_bezier_request: EasingAmplifyBezierRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -192,8 +207,8 @@ class EasingAPI:
 
         Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_amplify_bezier_request: (required)
+        :type easing_amplify_bezier_request: EasingAmplifyBezierRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -217,7 +232,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._amplify_bezier_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_amplify_bezier_request=easing_amplify_bezier_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -225,7 +240,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "EasingResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -236,7 +251,7 @@ class EasingAPI:
 
     def _amplify_bezier_serialize(
         self,
-        easing_helper_request,
+        easing_amplify_bezier_request,
         _request_auth,
         _content_type,
         _headers,
@@ -262,8 +277,8 @@ class EasingAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if easing_helper_request is not None:
-            _body_params = easing_helper_request
+        if easing_amplify_bezier_request is not None:
+            _body_params = easing_amplify_bezier_request
 
 
         # set the HTTP header `Accept`
@@ -313,7 +328,7 @@ class EasingAPI:
     @validate_call
     def amplify_easing(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_amplify_easing_request: EasingAmplifyEasingRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -326,13 +341,13 @@ class EasingAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> EasingResult:
         """Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 
         Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_amplify_easing_request: (required)
+        :type easing_amplify_easing_request: EasingAmplifyEasingRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -356,7 +371,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._amplify_easing_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_amplify_easing_request=easing_amplify_easing_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -364,7 +379,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "EasingResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -380,7 +395,7 @@ class EasingAPI:
     @validate_call
     def _amplify_easing_with_http_info(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_amplify_easing_request: EasingAmplifyEasingRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -393,13 +408,13 @@ class EasingAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[EasingResult]:
         """Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 
         Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_amplify_easing_request: (required)
+        :type easing_amplify_easing_request: EasingAmplifyEasingRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -423,7 +438,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._amplify_easing_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_amplify_easing_request=easing_amplify_easing_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -431,7 +446,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "EasingResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -447,7 +462,7 @@ class EasingAPI:
     @validate_call
     def _amplify_easing_without_preload_content(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_amplify_easing_request: EasingAmplifyEasingRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -465,8 +480,8 @@ class EasingAPI:
 
         Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_amplify_easing_request: (required)
+        :type easing_amplify_easing_request: EasingAmplifyEasingRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -490,7 +505,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._amplify_easing_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_amplify_easing_request=easing_amplify_easing_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -498,7 +513,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "EasingResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -509,7 +524,7 @@ class EasingAPI:
 
     def _amplify_easing_serialize(
         self,
-        easing_helper_request,
+        easing_amplify_easing_request,
         _request_auth,
         _content_type,
         _headers,
@@ -535,8 +550,8 @@ class EasingAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if easing_helper_request is not None:
-            _body_params = easing_helper_request
+        if easing_amplify_easing_request is not None:
+            _body_params = easing_amplify_easing_request
 
 
         # set the HTTP header `Accept`
@@ -586,7 +601,7 @@ class EasingAPI:
     @validate_call
     def bezier_value(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_bezier_value_request: EasingBezierValueRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -599,13 +614,13 @@ class EasingAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> EasingResult:
         """Evaluate a cubic-bezier easing curve at normalized time t.
 
         Evaluate a cubic-bezier easing curve at normalized time t.
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_bezier_value_request: (required)
+        :type easing_bezier_value_request: EasingBezierValueRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -629,7 +644,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._bezier_value_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_bezier_value_request=easing_bezier_value_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -637,7 +652,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "EasingResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -653,7 +668,7 @@ class EasingAPI:
     @validate_call
     def _bezier_value_with_http_info(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_bezier_value_request: EasingBezierValueRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -666,13 +681,13 @@ class EasingAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[EasingResult]:
         """Evaluate a cubic-bezier easing curve at normalized time t.
 
         Evaluate a cubic-bezier easing curve at normalized time t.
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_bezier_value_request: (required)
+        :type easing_bezier_value_request: EasingBezierValueRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -696,7 +711,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._bezier_value_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_bezier_value_request=easing_bezier_value_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -704,7 +719,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "EasingResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -720,7 +735,7 @@ class EasingAPI:
     @validate_call
     def _bezier_value_without_preload_content(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_bezier_value_request: EasingBezierValueRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -738,8 +753,8 @@ class EasingAPI:
 
         Evaluate a cubic-bezier easing curve at normalized time t.
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_bezier_value_request: (required)
+        :type easing_bezier_value_request: EasingBezierValueRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -763,7 +778,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._bezier_value_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_bezier_value_request=easing_bezier_value_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -771,7 +786,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "EasingResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -782,7 +797,7 @@ class EasingAPI:
 
     def _bezier_value_serialize(
         self,
-        easing_helper_request,
+        easing_bezier_value_request,
         _request_auth,
         _content_type,
         _headers,
@@ -808,8 +823,8 @@ class EasingAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if easing_helper_request is not None:
-            _body_params = easing_helper_request
+        if easing_bezier_value_request is not None:
+            _body_params = easing_bezier_value_request
 
 
         # set the HTTP header `Accept`
@@ -859,7 +874,7 @@ class EasingAPI:
     @validate_call
     def blend_easing(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_blend_easing_request: EasingBlendEasingRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -872,13 +887,13 @@ class EasingAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> EasingResult:
         """Blend the outputs of two easing functions by an amount in 0..1.
 
         Blend the outputs of two easing functions by an amount in 0..1.
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_blend_easing_request: (required)
+        :type easing_blend_easing_request: EasingBlendEasingRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -902,7 +917,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._blend_easing_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_blend_easing_request=easing_blend_easing_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -910,7 +925,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "EasingResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -926,7 +941,7 @@ class EasingAPI:
     @validate_call
     def _blend_easing_with_http_info(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_blend_easing_request: EasingBlendEasingRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -939,13 +954,13 @@ class EasingAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[EasingResult]:
         """Blend the outputs of two easing functions by an amount in 0..1.
 
         Blend the outputs of two easing functions by an amount in 0..1.
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_blend_easing_request: (required)
+        :type easing_blend_easing_request: EasingBlendEasingRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -969,7 +984,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._blend_easing_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_blend_easing_request=easing_blend_easing_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -977,7 +992,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "EasingResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -993,7 +1008,7 @@ class EasingAPI:
     @validate_call
     def _blend_easing_without_preload_content(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_blend_easing_request: EasingBlendEasingRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1011,8 +1026,8 @@ class EasingAPI:
 
         Blend the outputs of two easing functions by an amount in 0..1.
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_blend_easing_request: (required)
+        :type easing_blend_easing_request: EasingBlendEasingRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1036,7 +1051,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._blend_easing_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_blend_easing_request=easing_blend_easing_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1044,7 +1059,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "EasingResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1055,7 +1070,7 @@ class EasingAPI:
 
     def _blend_easing_serialize(
         self,
-        easing_helper_request,
+        easing_blend_easing_request,
         _request_auth,
         _content_type,
         _headers,
@@ -1081,8 +1096,8 @@ class EasingAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if easing_helper_request is not None:
-            _body_params = easing_helper_request
+        if easing_blend_easing_request is not None:
+            _body_params = easing_blend_easing_request
 
 
         # set the HTTP header `Accept`
@@ -1405,7 +1420,7 @@ class EasingAPI:
     @validate_call
     def compose_easing(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_compose_easing_request: EasingComposeEasingRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1418,13 +1433,13 @@ class EasingAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> EasingResult:
         """Compose two easing functions as outer(inner(t)).
 
         Compose two easing functions as outer(inner(t)).
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_compose_easing_request: (required)
+        :type easing_compose_easing_request: EasingComposeEasingRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1448,7 +1463,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._compose_easing_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_compose_easing_request=easing_compose_easing_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1456,7 +1471,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "EasingResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1472,7 +1487,7 @@ class EasingAPI:
     @validate_call
     def _compose_easing_with_http_info(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_compose_easing_request: EasingComposeEasingRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1485,13 +1500,13 @@ class EasingAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[EasingResult]:
         """Compose two easing functions as outer(inner(t)).
 
         Compose two easing functions as outer(inner(t)).
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_compose_easing_request: (required)
+        :type easing_compose_easing_request: EasingComposeEasingRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1515,7 +1530,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._compose_easing_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_compose_easing_request=easing_compose_easing_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1523,7 +1538,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "EasingResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1539,7 +1554,7 @@ class EasingAPI:
     @validate_call
     def _compose_easing_without_preload_content(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_compose_easing_request: EasingComposeEasingRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1557,8 +1572,8 @@ class EasingAPI:
 
         Compose two easing functions as outer(inner(t)).
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_compose_easing_request: (required)
+        :type easing_compose_easing_request: EasingComposeEasingRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1582,7 +1597,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._compose_easing_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_compose_easing_request=easing_compose_easing_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1590,7 +1605,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "EasingResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1601,7 +1616,7 @@ class EasingAPI:
 
     def _compose_easing_serialize(
         self,
-        easing_helper_request,
+        easing_compose_easing_request,
         _request_auth,
         _content_type,
         _headers,
@@ -1627,8 +1642,8 @@ class EasingAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if easing_helper_request is not None:
-            _body_params = easing_helper_request
+        if easing_compose_easing_request is not None:
+            _body_params = easing_compose_easing_request
 
 
         # set the HTTP header `Accept`
@@ -1678,7 +1693,7 @@ class EasingAPI:
     @validate_call
     def mirror_easing(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_mirror_easing_request: EasingMirrorEasingRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1691,13 +1706,13 @@ class EasingAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> EasingResult:
         """Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
         Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_mirror_easing_request: (required)
+        :type easing_mirror_easing_request: EasingMirrorEasingRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1721,7 +1736,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._mirror_easing_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_mirror_easing_request=easing_mirror_easing_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1729,7 +1744,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "EasingResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1745,7 +1760,7 @@ class EasingAPI:
     @validate_call
     def _mirror_easing_with_http_info(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_mirror_easing_request: EasingMirrorEasingRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1758,13 +1773,13 @@ class EasingAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[EasingResult]:
         """Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
         Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_mirror_easing_request: (required)
+        :type easing_mirror_easing_request: EasingMirrorEasingRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1788,7 +1803,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._mirror_easing_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_mirror_easing_request=easing_mirror_easing_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1796,7 +1811,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "EasingResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1812,7 +1827,7 @@ class EasingAPI:
     @validate_call
     def _mirror_easing_without_preload_content(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_mirror_easing_request: EasingMirrorEasingRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1830,8 +1845,8 @@ class EasingAPI:
 
         Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_mirror_easing_request: (required)
+        :type easing_mirror_easing_request: EasingMirrorEasingRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1855,7 +1870,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._mirror_easing_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_mirror_easing_request=easing_mirror_easing_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1863,7 +1878,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "EasingResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1874,7 +1889,7 @@ class EasingAPI:
 
     def _mirror_easing_serialize(
         self,
-        easing_helper_request,
+        easing_mirror_easing_request,
         _request_auth,
         _content_type,
         _headers,
@@ -1900,8 +1915,8 @@ class EasingAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if easing_helper_request is not None:
-            _body_params = easing_helper_request
+        if easing_mirror_easing_request is not None:
+            _body_params = easing_mirror_easing_request
 
 
         # set the HTTP header `Accept`
@@ -1951,7 +1966,7 @@ class EasingAPI:
     @validate_call
     def ping_pong_easing(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_ping_pong_easing_request: EasingPingPongEasingRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1964,13 +1979,13 @@ class EasingAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> EasingResult:
         """Run an easing forward over the first half and backward over the second.
 
         Run an easing forward over the first half and backward over the second.
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_ping_pong_easing_request: (required)
+        :type easing_ping_pong_easing_request: EasingPingPongEasingRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1994,7 +2009,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._ping_pong_easing_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_ping_pong_easing_request=easing_ping_pong_easing_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2002,7 +2017,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "EasingResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2018,7 +2033,7 @@ class EasingAPI:
     @validate_call
     def _ping_pong_easing_with_http_info(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_ping_pong_easing_request: EasingPingPongEasingRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2031,13 +2046,13 @@ class EasingAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[EasingResult]:
         """Run an easing forward over the first half and backward over the second.
 
         Run an easing forward over the first half and backward over the second.
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_ping_pong_easing_request: (required)
+        :type easing_ping_pong_easing_request: EasingPingPongEasingRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2061,7 +2076,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._ping_pong_easing_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_ping_pong_easing_request=easing_ping_pong_easing_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2069,7 +2084,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "EasingResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2085,7 +2100,7 @@ class EasingAPI:
     @validate_call
     def _ping_pong_easing_without_preload_content(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_ping_pong_easing_request: EasingPingPongEasingRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2103,8 +2118,8 @@ class EasingAPI:
 
         Run an easing forward over the first half and backward over the second.
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_ping_pong_easing_request: (required)
+        :type easing_ping_pong_easing_request: EasingPingPongEasingRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2128,7 +2143,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._ping_pong_easing_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_ping_pong_easing_request=easing_ping_pong_easing_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2136,7 +2151,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "EasingResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2147,7 +2162,7 @@ class EasingAPI:
 
     def _ping_pong_easing_serialize(
         self,
-        easing_helper_request,
+        easing_ping_pong_easing_request,
         _request_auth,
         _content_type,
         _headers,
@@ -2173,8 +2188,8 @@ class EasingAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if easing_helper_request is not None:
-            _body_params = easing_helper_request
+        if easing_ping_pong_easing_request is not None:
+            _body_params = easing_ping_pong_easing_request
 
 
         # set the HTTP header `Accept`
@@ -2224,7 +2239,7 @@ class EasingAPI:
     @validate_call
     def remap_easing(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_remap_easing_request: EasingRemapEasingRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2237,13 +2252,13 @@ class EasingAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> EasingResult:
         """Evaluate a piecewise easing remap defined by segments.
 
         Evaluate a piecewise easing remap defined by segments.
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_remap_easing_request: (required)
+        :type easing_remap_easing_request: EasingRemapEasingRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2267,7 +2282,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._remap_easing_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_remap_easing_request=easing_remap_easing_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2275,7 +2290,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "EasingResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2291,7 +2306,7 @@ class EasingAPI:
     @validate_call
     def _remap_easing_with_http_info(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_remap_easing_request: EasingRemapEasingRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2304,13 +2319,13 @@ class EasingAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[EasingResult]:
         """Evaluate a piecewise easing remap defined by segments.
 
         Evaluate a piecewise easing remap defined by segments.
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_remap_easing_request: (required)
+        :type easing_remap_easing_request: EasingRemapEasingRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2334,7 +2349,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._remap_easing_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_remap_easing_request=easing_remap_easing_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2342,7 +2357,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "EasingResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2358,7 +2373,7 @@ class EasingAPI:
     @validate_call
     def _remap_easing_without_preload_content(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_remap_easing_request: EasingRemapEasingRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2376,8 +2391,8 @@ class EasingAPI:
 
         Evaluate a piecewise easing remap defined by segments.
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_remap_easing_request: (required)
+        :type easing_remap_easing_request: EasingRemapEasingRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2401,7 +2416,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._remap_easing_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_remap_easing_request=easing_remap_easing_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2409,7 +2424,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "EasingResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2420,7 +2435,7 @@ class EasingAPI:
 
     def _remap_easing_serialize(
         self,
-        easing_helper_request,
+        easing_remap_easing_request,
         _request_auth,
         _content_type,
         _headers,
@@ -2446,8 +2461,8 @@ class EasingAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if easing_helper_request is not None:
-            _body_params = easing_helper_request
+        if easing_remap_easing_request is not None:
+            _body_params = easing_remap_easing_request
 
 
         # set the HTTP header `Accept`
@@ -2497,7 +2512,7 @@ class EasingAPI:
     @validate_call
     def repeat_easing(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_repeat_easing_request: EasingRepeatEasingRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2510,13 +2525,13 @@ class EasingAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> EasingResult:
         """Tile an easing function a number of times across normalized time.
 
         Tile an easing function a number of times across normalized time.
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_repeat_easing_request: (required)
+        :type easing_repeat_easing_request: EasingRepeatEasingRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2540,7 +2555,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._repeat_easing_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_repeat_easing_request=easing_repeat_easing_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2548,7 +2563,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "EasingResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2564,7 +2579,7 @@ class EasingAPI:
     @validate_call
     def _repeat_easing_with_http_info(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_repeat_easing_request: EasingRepeatEasingRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2577,13 +2592,13 @@ class EasingAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[EasingResult]:
         """Tile an easing function a number of times across normalized time.
 
         Tile an easing function a number of times across normalized time.
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_repeat_easing_request: (required)
+        :type easing_repeat_easing_request: EasingRepeatEasingRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2607,7 +2622,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._repeat_easing_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_repeat_easing_request=easing_repeat_easing_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2615,7 +2630,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "EasingResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2631,7 +2646,7 @@ class EasingAPI:
     @validate_call
     def _repeat_easing_without_preload_content(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_repeat_easing_request: EasingRepeatEasingRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2649,8 +2664,8 @@ class EasingAPI:
 
         Tile an easing function a number of times across normalized time.
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_repeat_easing_request: (required)
+        :type easing_repeat_easing_request: EasingRepeatEasingRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2674,7 +2689,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._repeat_easing_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_repeat_easing_request=easing_repeat_easing_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2682,7 +2697,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "EasingResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2693,7 +2708,7 @@ class EasingAPI:
 
     def _repeat_easing_serialize(
         self,
-        easing_helper_request,
+        easing_repeat_easing_request,
         _request_auth,
         _content_type,
         _headers,
@@ -2719,8 +2734,8 @@ class EasingAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if easing_helper_request is not None:
-            _body_params = easing_helper_request
+        if easing_repeat_easing_request is not None:
+            _body_params = easing_repeat_easing_request
 
 
         # set the HTTP header `Accept`
@@ -2770,7 +2785,7 @@ class EasingAPI:
     @validate_call
     def reverse_easing(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_reverse_easing_request: EasingReverseEasingRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2783,13 +2798,13 @@ class EasingAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> EasingResult:
         """Time-reverse an easing function while keeping the endpoints fixed.
 
         Time-reverse an easing function while keeping the endpoints fixed.
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_reverse_easing_request: (required)
+        :type easing_reverse_easing_request: EasingReverseEasingRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2813,7 +2828,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._reverse_easing_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_reverse_easing_request=easing_reverse_easing_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2821,7 +2836,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "EasingResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2837,7 +2852,7 @@ class EasingAPI:
     @validate_call
     def _reverse_easing_with_http_info(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_reverse_easing_request: EasingReverseEasingRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2850,13 +2865,13 @@ class EasingAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[EasingResult]:
         """Time-reverse an easing function while keeping the endpoints fixed.
 
         Time-reverse an easing function while keeping the endpoints fixed.
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_reverse_easing_request: (required)
+        :type easing_reverse_easing_request: EasingReverseEasingRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2880,7 +2895,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._reverse_easing_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_reverse_easing_request=easing_reverse_easing_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2888,7 +2903,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "EasingResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2904,7 +2919,7 @@ class EasingAPI:
     @validate_call
     def _reverse_easing_without_preload_content(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_reverse_easing_request: EasingReverseEasingRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2922,8 +2937,8 @@ class EasingAPI:
 
         Time-reverse an easing function while keeping the endpoints fixed.
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_reverse_easing_request: (required)
+        :type easing_reverse_easing_request: EasingReverseEasingRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2947,7 +2962,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._reverse_easing_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_reverse_easing_request=easing_reverse_easing_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2955,7 +2970,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "EasingResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2966,7 +2981,7 @@ class EasingAPI:
 
     def _reverse_easing_serialize(
         self,
-        easing_helper_request,
+        easing_reverse_easing_request,
         _request_auth,
         _content_type,
         _headers,
@@ -2992,8 +3007,8 @@ class EasingAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if easing_helper_request is not None:
-            _body_params = easing_helper_request
+        if easing_reverse_easing_request is not None:
+            _body_params = easing_reverse_easing_request
 
 
         # set the HTTP header `Accept`
@@ -3043,7 +3058,7 @@ class EasingAPI:
     @validate_call
     def sample_bezier(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_sample_bezier_request: EasingSampleBezierRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3056,13 +3071,13 @@ class EasingAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> NumberListResult:
         """Sample a cubic-bezier easing curve into a list of values.
 
         Sample a cubic-bezier easing curve into a list of values.
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_sample_bezier_request: (required)
+        :type easing_sample_bezier_request: EasingSampleBezierRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3086,7 +3101,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._sample_bezier_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_sample_bezier_request=easing_sample_bezier_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3094,7 +3109,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "NumberListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3110,7 +3125,7 @@ class EasingAPI:
     @validate_call
     def _sample_bezier_with_http_info(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_sample_bezier_request: EasingSampleBezierRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3123,13 +3138,13 @@ class EasingAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[NumberListResult]:
         """Sample a cubic-bezier easing curve into a list of values.
 
         Sample a cubic-bezier easing curve into a list of values.
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_sample_bezier_request: (required)
+        :type easing_sample_bezier_request: EasingSampleBezierRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3153,7 +3168,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._sample_bezier_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_sample_bezier_request=easing_sample_bezier_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3161,7 +3176,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "NumberListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3177,7 +3192,7 @@ class EasingAPI:
     @validate_call
     def _sample_bezier_without_preload_content(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_sample_bezier_request: EasingSampleBezierRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3195,8 +3210,8 @@ class EasingAPI:
 
         Sample a cubic-bezier easing curve into a list of values.
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_sample_bezier_request: (required)
+        :type easing_sample_bezier_request: EasingSampleBezierRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3220,7 +3235,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._sample_bezier_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_sample_bezier_request=easing_sample_bezier_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3228,7 +3243,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "NumberListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3239,7 +3254,7 @@ class EasingAPI:
 
     def _sample_bezier_serialize(
         self,
-        easing_helper_request,
+        easing_sample_bezier_request,
         _request_auth,
         _content_type,
         _headers,
@@ -3265,8 +3280,8 @@ class EasingAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if easing_helper_request is not None:
-            _body_params = easing_helper_request
+        if easing_sample_bezier_request is not None:
+            _body_params = easing_sample_bezier_request
 
 
         # set the HTTP header `Accept`
@@ -3316,7 +3331,7 @@ class EasingAPI:
     @validate_call
     def sample_easing(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_sample_easing_request: EasingSampleEasingRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3329,13 +3344,13 @@ class EasingAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> NumberListResult:
         """Sample a named easing function into a list of evenly spaced values.
 
         Sample a named easing function into a list of evenly spaced values.
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_sample_easing_request: (required)
+        :type easing_sample_easing_request: EasingSampleEasingRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3359,7 +3374,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._sample_easing_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_sample_easing_request=easing_sample_easing_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3367,7 +3382,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "NumberListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3383,7 +3398,7 @@ class EasingAPI:
     @validate_call
     def _sample_easing_with_http_info(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_sample_easing_request: EasingSampleEasingRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3396,13 +3411,13 @@ class EasingAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[NumberListResult]:
         """Sample a named easing function into a list of evenly spaced values.
 
         Sample a named easing function into a list of evenly spaced values.
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_sample_easing_request: (required)
+        :type easing_sample_easing_request: EasingSampleEasingRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3426,7 +3441,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._sample_easing_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_sample_easing_request=easing_sample_easing_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3434,7 +3449,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "NumberListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3450,7 +3465,7 @@ class EasingAPI:
     @validate_call
     def _sample_easing_without_preload_content(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_sample_easing_request: EasingSampleEasingRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3468,8 +3483,8 @@ class EasingAPI:
 
         Sample a named easing function into a list of evenly spaced values.
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_sample_easing_request: (required)
+        :type easing_sample_easing_request: EasingSampleEasingRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3493,7 +3508,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._sample_easing_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_sample_easing_request=easing_sample_easing_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3501,7 +3516,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "NumberListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3512,7 +3527,7 @@ class EasingAPI:
 
     def _sample_easing_serialize(
         self,
-        easing_helper_request,
+        easing_sample_easing_request,
         _request_auth,
         _content_type,
         _headers,
@@ -3538,8 +3553,8 @@ class EasingAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if easing_helper_request is not None:
-            _body_params = easing_helper_request
+        if easing_sample_easing_request is not None:
+            _body_params = easing_sample_easing_request
 
 
         # set the HTTP header `Accept`
@@ -3589,7 +3604,7 @@ class EasingAPI:
     @validate_call
     def stagger_easing(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_stagger_easing_request: EasingStaggerEasingRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3602,13 +3617,13 @@ class EasingAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> EasingResult:
         """Return the stagger offset for an element index and step.
 
         Return the stagger offset for an element index and step.
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_stagger_easing_request: (required)
+        :type easing_stagger_easing_request: EasingStaggerEasingRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3632,7 +3647,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._stagger_easing_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_stagger_easing_request=easing_stagger_easing_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3640,7 +3655,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "EasingResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3656,7 +3671,7 @@ class EasingAPI:
     @validate_call
     def _stagger_easing_with_http_info(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_stagger_easing_request: EasingStaggerEasingRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3669,13 +3684,13 @@ class EasingAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[EasingResult]:
         """Return the stagger offset for an element index and step.
 
         Return the stagger offset for an element index and step.
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_stagger_easing_request: (required)
+        :type easing_stagger_easing_request: EasingStaggerEasingRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3699,7 +3714,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._stagger_easing_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_stagger_easing_request=easing_stagger_easing_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3707,7 +3722,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "EasingResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3723,7 +3738,7 @@ class EasingAPI:
     @validate_call
     def _stagger_easing_without_preload_content(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_stagger_easing_request: EasingStaggerEasingRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3741,8 +3756,8 @@ class EasingAPI:
 
         Return the stagger offset for an element index and step.
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_stagger_easing_request: (required)
+        :type easing_stagger_easing_request: EasingStaggerEasingRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3766,7 +3781,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._stagger_easing_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_stagger_easing_request=easing_stagger_easing_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3774,7 +3789,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "EasingResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3785,7 +3800,7 @@ class EasingAPI:
 
     def _stagger_easing_serialize(
         self,
-        easing_helper_request,
+        easing_stagger_easing_request,
         _request_auth,
         _content_type,
         _headers,
@@ -3811,8 +3826,8 @@ class EasingAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if easing_helper_request is not None:
-            _body_params = easing_helper_request
+        if easing_stagger_easing_request is not None:
+            _body_params = easing_stagger_easing_request
 
 
         # set the HTTP header `Accept`
@@ -3862,7 +3877,7 @@ class EasingAPI:
     @validate_call
     def stretch_easing(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_stretch_easing_request: EasingStretchEasingRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3875,13 +3890,13 @@ class EasingAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> EasingResult:
         """Evaluate an easing over a subrange by remapping normalized time before applying it.
 
         Evaluate an easing over a subrange by remapping normalized time before applying it.
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_stretch_easing_request: (required)
+        :type easing_stretch_easing_request: EasingStretchEasingRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3905,7 +3920,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._stretch_easing_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_stretch_easing_request=easing_stretch_easing_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3913,7 +3928,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "EasingResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3929,7 +3944,7 @@ class EasingAPI:
     @validate_call
     def _stretch_easing_with_http_info(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_stretch_easing_request: EasingStretchEasingRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3942,13 +3957,13 @@ class EasingAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[EasingResult]:
         """Evaluate an easing over a subrange by remapping normalized time before applying it.
 
         Evaluate an easing over a subrange by remapping normalized time before applying it.
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_stretch_easing_request: (required)
+        :type easing_stretch_easing_request: EasingStretchEasingRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3972,7 +3987,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._stretch_easing_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_stretch_easing_request=easing_stretch_easing_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3980,7 +3995,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "EasingResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3996,7 +4011,7 @@ class EasingAPI:
     @validate_call
     def _stretch_easing_without_preload_content(
         self,
-        easing_helper_request: EasingHelperRequest,
+        easing_stretch_easing_request: EasingStretchEasingRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4014,8 +4029,8 @@ class EasingAPI:
 
         Evaluate an easing over a subrange by remapping normalized time before applying it.
 
-        :param easing_helper_request: (required)
-        :type easing_helper_request: EasingHelperRequest
+        :param easing_stretch_easing_request: (required)
+        :type easing_stretch_easing_request: EasingStretchEasingRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4039,7 +4054,7 @@ class EasingAPI:
         """ # noqa: E501
 
         _param = self._stretch_easing_serialize(
-            easing_helper_request=easing_helper_request,
+            easing_stretch_easing_request=easing_stretch_easing_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4047,7 +4062,7 @@ class EasingAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "EasingResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4058,7 +4073,7 @@ class EasingAPI:
 
     def _stretch_easing_serialize(
         self,
-        easing_helper_request,
+        easing_stretch_easing_request,
         _request_auth,
         _content_type,
         _headers,
@@ -4084,8 +4099,8 @@ class EasingAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if easing_helper_request is not None:
-            _body_params = easing_helper_request
+        if easing_stretch_easing_request is not None:
+            _body_params = easing_stretch_easing_request
 
 
         # set the HTTP header `Accept`

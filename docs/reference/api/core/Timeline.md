@@ -11,80 +11,37 @@ unwrapped into ordinary values.
 Add a keyframe channel clip to a timeline at a start time.
 
 ```ts
-add(): unknown
-add(anchor: number | null): unknown
-add(anchor: number | null, channel: unknown): unknown
-add(anchor: number | null, channel: unknown, child: unknown): unknown
-add(anchor: number | null, channel: unknown, child: unknown, count: number | null): unknown
-add(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null): unknown
-add(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null): unknown
-add(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null): unknown
-add(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown): unknown
-add(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null): unknown
-add(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null): unknown
-add(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null, step: number | null): unknown
-add(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null, step: number | null, timeline: unknown): unknown
-add(options: TimelineOptions): unknown
+add(channel: Channel2d, timeline: TimelineTree): TimelineTree
+add(channel: Channel2d, timeline: TimelineTree, start: number | null): TimelineTree
+add(options: TimelineAddOptions): TimelineTree
 ```
 
-**Options — `TimelineOptions`**
+**Options — `TimelineAddOptions`**
 
-A timeline helper's typed input.
+A `Timeline.add` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `anchor` | `number | null` | no | The scaling anchor time. |
-| `channel` | `unknown` | no | A channel to add as a clip. |
-| `child` | `unknown` | no | A child timeline to group. |
-| `count` | `number | null` | no | The repeat count. |
-| `delta` | `number | null` | no | The shift delta. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `other` | `unknown` | no | Another timeline for merge. |
-| `pingPong` | `boolean | null` | no | Whether repeats ping-pong. |
-| `start` | `number | null` | no | The range start time. |
-| `step` | `number | null` | no | The stagger step. |
-| `timeline` | `unknown` | no | The timeline model (`{ clips, children }`). |
+| `channel` | `Channel2d` | yes | The channel to add as a clip. |
+| `timeline` | `TimelineTree` | yes | The timeline tree. |
+| `start` | `number | null` | no | The clip start time. |
 
 ### `allClips`
 
 Return every clip in a timeline tree in shared time coordinates.
 
 ```ts
-allClips(): unknown
-allClips(anchor: number | null): unknown
-allClips(anchor: number | null, channel: unknown): unknown
-allClips(anchor: number | null, channel: unknown, child: unknown): unknown
-allClips(anchor: number | null, channel: unknown, child: unknown, count: number | null): unknown
-allClips(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null): unknown
-allClips(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null): unknown
-allClips(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null): unknown
-allClips(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown): unknown
-allClips(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null): unknown
-allClips(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null): unknown
-allClips(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null, step: number | null): unknown
-allClips(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null, step: number | null, timeline: unknown): unknown
-allClips(options: TimelineOptions): unknown
+allClips(timeline: TimelineTree): TimelineClipItem[]
+allClips(options: TimelineAllClipsOptions): TimelineClipItem[]
 ```
 
-**Options — `TimelineOptions`**
+**Options — `TimelineAllClipsOptions`**
 
-A timeline helper's typed input.
+A `Timeline.allClips` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `anchor` | `number | null` | no | The scaling anchor time. |
-| `channel` | `unknown` | no | A channel to add as a clip. |
-| `child` | `unknown` | no | A child timeline to group. |
-| `count` | `number | null` | no | The repeat count. |
-| `delta` | `number | null` | no | The shift delta. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `other` | `unknown` | no | Another timeline for merge. |
-| `pingPong` | `boolean | null` | no | Whether repeats ping-pong. |
-| `start` | `number | null` | no | The range start time. |
-| `step` | `number | null` | no | The stagger step. |
-| `timeline` | `unknown` | no | The timeline model (`{ clips, children }`). |
+| `timeline` | `TimelineTree` | yes | The timeline tree. |
 
 ### `call`
 
@@ -110,557 +67,245 @@ A motion-graphics helper call: a helper `name` plus its input.
 Return the number of direct child timelines.
 
 ```ts
-childCount(): unknown
-childCount(anchor: number | null): unknown
-childCount(anchor: number | null, channel: unknown): unknown
-childCount(anchor: number | null, channel: unknown, child: unknown): unknown
-childCount(anchor: number | null, channel: unknown, child: unknown, count: number | null): unknown
-childCount(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null): unknown
-childCount(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null): unknown
-childCount(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null): unknown
-childCount(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown): unknown
-childCount(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null): unknown
-childCount(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null): unknown
-childCount(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null, step: number | null): unknown
-childCount(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null, step: number | null, timeline: unknown): unknown
-childCount(options: TimelineOptions): unknown
+childCount(timeline: TimelineTree): number
+childCount(options: TimelineChildCountOptions): number
 ```
 
-**Options — `TimelineOptions`**
+**Options — `TimelineChildCountOptions`**
 
-A timeline helper's typed input.
+A `Timeline.childCount` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `anchor` | `number | null` | no | The scaling anchor time. |
-| `channel` | `unknown` | no | A channel to add as a clip. |
-| `child` | `unknown` | no | A child timeline to group. |
-| `count` | `number | null` | no | The repeat count. |
-| `delta` | `number | null` | no | The shift delta. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `other` | `unknown` | no | Another timeline for merge. |
-| `pingPong` | `boolean | null` | no | Whether repeats ping-pong. |
-| `start` | `number | null` | no | The range start time. |
-| `step` | `number | null` | no | The stagger step. |
-| `timeline` | `unknown` | no | The timeline model (`{ clips, children }`). |
+| `timeline` | `TimelineTree` | yes | The timeline tree. |
 
 ### `clipCount`
 
 Return the total number of clips across a timeline tree.
 
 ```ts
-clipCount(): unknown
-clipCount(anchor: number | null): unknown
-clipCount(anchor: number | null, channel: unknown): unknown
-clipCount(anchor: number | null, channel: unknown, child: unknown): unknown
-clipCount(anchor: number | null, channel: unknown, child: unknown, count: number | null): unknown
-clipCount(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null): unknown
-clipCount(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null): unknown
-clipCount(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null): unknown
-clipCount(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown): unknown
-clipCount(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null): unknown
-clipCount(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null): unknown
-clipCount(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null, step: number | null): unknown
-clipCount(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null, step: number | null, timeline: unknown): unknown
-clipCount(options: TimelineOptions): unknown
+clipCount(timeline: TimelineTree): number
+clipCount(options: TimelineClipCountOptions): number
 ```
 
-**Options — `TimelineOptions`**
+**Options — `TimelineClipCountOptions`**
 
-A timeline helper's typed input.
+A `Timeline.clipCount` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `anchor` | `number | null` | no | The scaling anchor time. |
-| `channel` | `unknown` | no | A channel to add as a clip. |
-| `child` | `unknown` | no | A child timeline to group. |
-| `count` | `number | null` | no | The repeat count. |
-| `delta` | `number | null` | no | The shift delta. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `other` | `unknown` | no | Another timeline for merge. |
-| `pingPong` | `boolean | null` | no | Whether repeats ping-pong. |
-| `start` | `number | null` | no | The range start time. |
-| `step` | `number | null` | no | The stagger step. |
-| `timeline` | `unknown` | no | The timeline model (`{ clips, children }`). |
+| `timeline` | `TimelineTree` | yes | The timeline tree. |
 
 ### `duration`
 
 Return a timeline tree's latest clip end time.
 
 ```ts
-duration(): unknown
-duration(anchor: number | null): unknown
-duration(anchor: number | null, channel: unknown): unknown
-duration(anchor: number | null, channel: unknown, child: unknown): unknown
-duration(anchor: number | null, channel: unknown, child: unknown, count: number | null): unknown
-duration(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null): unknown
-duration(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null): unknown
-duration(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null): unknown
-duration(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown): unknown
-duration(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null): unknown
-duration(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null): unknown
-duration(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null, step: number | null): unknown
-duration(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null, step: number | null, timeline: unknown): unknown
-duration(options: TimelineOptions): unknown
+duration(timeline: TimelineTree): number
+duration(options: TimelineDurationOptions): number
 ```
 
-**Options — `TimelineOptions`**
+**Options — `TimelineDurationOptions`**
 
-A timeline helper's typed input.
+A `Timeline.duration` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `anchor` | `number | null` | no | The scaling anchor time. |
-| `channel` | `unknown` | no | A channel to add as a clip. |
-| `child` | `unknown` | no | A child timeline to group. |
-| `count` | `number | null` | no | The repeat count. |
-| `delta` | `number | null` | no | The shift delta. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `other` | `unknown` | no | Another timeline for merge. |
-| `pingPong` | `boolean | null` | no | Whether repeats ping-pong. |
-| `start` | `number | null` | no | The range start time. |
-| `step` | `number | null` | no | The stagger step. |
-| `timeline` | `unknown` | no | The timeline model (`{ clips, children }`). |
+| `timeline` | `TimelineTree` | yes | The timeline tree. |
 
 ### `flush`
 
 Flatten a timeline tree and resolve every clip to absolute time.
 
 ```ts
-flush(): unknown
-flush(anchor: number | null): unknown
-flush(anchor: number | null, channel: unknown): unknown
-flush(anchor: number | null, channel: unknown, child: unknown): unknown
-flush(anchor: number | null, channel: unknown, child: unknown, count: number | null): unknown
-flush(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null): unknown
-flush(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null): unknown
-flush(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null): unknown
-flush(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown): unknown
-flush(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null): unknown
-flush(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null): unknown
-flush(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null, step: number | null): unknown
-flush(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null, step: number | null, timeline: unknown): unknown
-flush(options: TimelineOptions): unknown
+flush(timeline: TimelineTree): TimelineTree
+flush(options: TimelineFlushOptions): TimelineTree
 ```
 
-**Options — `TimelineOptions`**
+**Options — `TimelineFlushOptions`**
 
-A timeline helper's typed input.
+A `Timeline.flush` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `anchor` | `number | null` | no | The scaling anchor time. |
-| `channel` | `unknown` | no | A channel to add as a clip. |
-| `child` | `unknown` | no | A child timeline to group. |
-| `count` | `number | null` | no | The repeat count. |
-| `delta` | `number | null` | no | The shift delta. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `other` | `unknown` | no | Another timeline for merge. |
-| `pingPong` | `boolean | null` | no | Whether repeats ping-pong. |
-| `start` | `number | null` | no | The range start time. |
-| `step` | `number | null` | no | The stagger step. |
-| `timeline` | `unknown` | no | The timeline model (`{ clips, children }`). |
+| `timeline` | `TimelineTree` | yes | The timeline tree. |
 
 ### `group`
 
 Add a child timeline group and return the updated timeline.
 
 ```ts
-group(): unknown
-group(anchor: number | null): unknown
-group(anchor: number | null, channel: unknown): unknown
-group(anchor: number | null, channel: unknown, child: unknown): unknown
-group(anchor: number | null, channel: unknown, child: unknown, count: number | null): unknown
-group(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null): unknown
-group(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null): unknown
-group(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null): unknown
-group(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown): unknown
-group(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null): unknown
-group(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null): unknown
-group(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null, step: number | null): unknown
-group(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null, step: number | null, timeline: unknown): unknown
-group(options: TimelineOptions): unknown
+group(timeline: TimelineTree): TimelineTree
+group(timeline: TimelineTree, child: TimelineTree | null): TimelineTree
+group(options: TimelineGroupOptions): TimelineTree
 ```
 
-**Options — `TimelineOptions`**
+**Options — `TimelineGroupOptions`**
 
-A timeline helper's typed input.
+A `Timeline.group` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `anchor` | `number | null` | no | The scaling anchor time. |
-| `channel` | `unknown` | no | A channel to add as a clip. |
-| `child` | `unknown` | no | A child timeline to group. |
-| `count` | `number | null` | no | The repeat count. |
-| `delta` | `number | null` | no | The shift delta. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `other` | `unknown` | no | Another timeline for merge. |
-| `pingPong` | `boolean | null` | no | Whether repeats ping-pong. |
-| `start` | `number | null` | no | The range start time. |
-| `step` | `number | null` | no | The stagger step. |
-| `timeline` | `unknown` | no | The timeline model (`{ clips, children }`). |
+| `timeline` | `TimelineTree` | yes | The timeline tree. |
+| `child` | `TimelineTree | null` | no | The `child` value. |
 
 ### `merge`
 
 Overlay another timeline's clips and children onto a timeline.
 
 ```ts
-merge(): unknown
-merge(anchor: number | null): unknown
-merge(anchor: number | null, channel: unknown): unknown
-merge(anchor: number | null, channel: unknown, child: unknown): unknown
-merge(anchor: number | null, channel: unknown, child: unknown, count: number | null): unknown
-merge(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null): unknown
-merge(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null): unknown
-merge(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null): unknown
-merge(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown): unknown
-merge(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null): unknown
-merge(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null): unknown
-merge(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null, step: number | null): unknown
-merge(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null, step: number | null, timeline: unknown): unknown
-merge(options: TimelineOptions): unknown
+merge(other: TimelineTree, timeline: TimelineTree): TimelineTree
+merge(options: TimelineMergeOptions): TimelineTree
 ```
 
-**Options — `TimelineOptions`**
+**Options — `TimelineMergeOptions`**
 
-A timeline helper's typed input.
+A `Timeline.merge` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `anchor` | `number | null` | no | The scaling anchor time. |
-| `channel` | `unknown` | no | A channel to add as a clip. |
-| `child` | `unknown` | no | A child timeline to group. |
-| `count` | `number | null` | no | The repeat count. |
-| `delta` | `number | null` | no | The shift delta. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `other` | `unknown` | no | Another timeline for merge. |
-| `pingPong` | `boolean | null` | no | Whether repeats ping-pong. |
-| `start` | `number | null` | no | The range start time. |
-| `step` | `number | null` | no | The stagger step. |
-| `timeline` | `unknown` | no | The timeline model (`{ clips, children }`). |
+| `other` | `TimelineTree` | yes | The other timeline. |
+| `timeline` | `TimelineTree` | yes | The timeline tree. |
 
 ### `new`
 
 Create an empty timeline model.
 
 ```ts
-new(): unknown
-new(anchor: number | null): unknown
-new(anchor: number | null, channel: unknown): unknown
-new(anchor: number | null, channel: unknown, child: unknown): unknown
-new(anchor: number | null, channel: unknown, child: unknown, count: number | null): unknown
-new(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null): unknown
-new(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null): unknown
-new(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null): unknown
-new(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown): unknown
-new(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null): unknown
-new(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null): unknown
-new(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null, step: number | null): unknown
-new(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null, step: number | null, timeline: unknown): unknown
-new(options: TimelineOptions): unknown
+new(): TimelineTree
 ```
-
-**Options — `TimelineOptions`**
-
-A timeline helper's typed input.
-
-| Property | Type | Required | Description |
-| --- | --- | --- | --- |
-| `anchor` | `number | null` | no | The scaling anchor time. |
-| `channel` | `unknown` | no | A channel to add as a clip. |
-| `child` | `unknown` | no | A child timeline to group. |
-| `count` | `number | null` | no | The repeat count. |
-| `delta` | `number | null` | no | The shift delta. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `other` | `unknown` | no | Another timeline for merge. |
-| `pingPong` | `boolean | null` | no | Whether repeats ping-pong. |
-| `start` | `number | null` | no | The range start time. |
-| `step` | `number | null` | no | The stagger step. |
-| `timeline` | `unknown` | no | The timeline model (`{ clips, children }`). |
 
 ### `repeat`
 
 Tile a timeline several times, optionally ping-ponging alternate copies.
 
 ```ts
-repeat(): unknown
-repeat(anchor: number | null): unknown
-repeat(anchor: number | null, channel: unknown): unknown
-repeat(anchor: number | null, channel: unknown, child: unknown): unknown
-repeat(anchor: number | null, channel: unknown, child: unknown, count: number | null): unknown
-repeat(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null): unknown
-repeat(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null): unknown
-repeat(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null): unknown
-repeat(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown): unknown
-repeat(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null): unknown
-repeat(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null): unknown
-repeat(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null, step: number | null): unknown
-repeat(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null, step: number | null, timeline: unknown): unknown
-repeat(options: TimelineOptions): unknown
+repeat(timeline: TimelineTree): TimelineTree
+repeat(timeline: TimelineTree, count: number | null): TimelineTree
+repeat(timeline: TimelineTree, count: number | null, pingPong: boolean | null): TimelineTree
+repeat(options: TimelineRepeatOptions): TimelineTree
 ```
 
-**Options — `TimelineOptions`**
+**Options — `TimelineRepeatOptions`**
 
-A timeline helper's typed input.
+A `Timeline.repeat` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `anchor` | `number | null` | no | The scaling anchor time. |
-| `channel` | `unknown` | no | A channel to add as a clip. |
-| `child` | `unknown` | no | A child timeline to group. |
+| `timeline` | `TimelineTree` | yes | The timeline tree. |
 | `count` | `number | null` | no | The repeat count. |
-| `delta` | `number | null` | no | The shift delta. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `other` | `unknown` | no | Another timeline for merge. |
-| `pingPong` | `boolean | null` | no | Whether repeats ping-pong. |
-| `start` | `number | null` | no | The range start time. |
-| `step` | `number | null` | no | The stagger step. |
-| `timeline` | `unknown` | no | The timeline model (`{ clips, children }`). |
+| `pingPong` | `boolean | null` | no | Whether alternating copies ping-pong. |
 
 ### `reverse`
 
 Reverse a timeline in time about a start and end time.
 
 ```ts
-reverse(): unknown
-reverse(anchor: number | null): unknown
-reverse(anchor: number | null, channel: unknown): unknown
-reverse(anchor: number | null, channel: unknown, child: unknown): unknown
-reverse(anchor: number | null, channel: unknown, child: unknown, count: number | null): unknown
-reverse(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null): unknown
-reverse(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null): unknown
-reverse(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null): unknown
-reverse(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown): unknown
-reverse(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null): unknown
-reverse(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null): unknown
-reverse(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null, step: number | null): unknown
-reverse(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null, step: number | null, timeline: unknown): unknown
-reverse(options: TimelineOptions): unknown
+reverse(timeline: TimelineTree): TimelineTree
+reverse(timeline: TimelineTree, end: number | null): TimelineTree
+reverse(timeline: TimelineTree, end: number | null, start: number | null): TimelineTree
+reverse(options: TimelineReverseOptions): TimelineTree
 ```
 
-**Options — `TimelineOptions`**
+**Options — `TimelineReverseOptions`**
 
-A timeline helper's typed input.
+A `Timeline.reverse` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `anchor` | `number | null` | no | The scaling anchor time. |
-| `channel` | `unknown` | no | A channel to add as a clip. |
-| `child` | `unknown` | no | A child timeline to group. |
-| `count` | `number | null` | no | The repeat count. |
-| `delta` | `number | null` | no | The shift delta. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `other` | `unknown` | no | Another timeline for merge. |
-| `pingPong` | `boolean | null` | no | Whether repeats ping-pong. |
-| `start` | `number | null` | no | The range start time. |
-| `step` | `number | null` | no | The stagger step. |
-| `timeline` | `unknown` | no | The timeline model (`{ clips, children }`). |
+| `timeline` | `TimelineTree` | yes | The timeline tree. |
+| `end` | `number | null` | no | The range end. |
+| `start` | `number | null` | no | The range start. |
 
 ### `scale`
 
 Scale a timeline in time about an anchor by a factor.
 
 ```ts
-scale(): unknown
-scale(anchor: number | null): unknown
-scale(anchor: number | null, channel: unknown): unknown
-scale(anchor: number | null, channel: unknown, child: unknown): unknown
-scale(anchor: number | null, channel: unknown, child: unknown, count: number | null): unknown
-scale(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null): unknown
-scale(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null): unknown
-scale(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null): unknown
-scale(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown): unknown
-scale(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null): unknown
-scale(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null): unknown
-scale(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null, step: number | null): unknown
-scale(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null, step: number | null, timeline: unknown): unknown
-scale(options: TimelineOptions): unknown
+scale(factor: number, timeline: TimelineTree): TimelineTree
+scale(factor: number, timeline: TimelineTree, anchor: number | null): TimelineTree
+scale(options: TimelineScaleOptions): TimelineTree
 ```
 
-**Options — `TimelineOptions`**
+**Options — `TimelineScaleOptions`**
 
-A timeline helper's typed input.
+A `Timeline.scale` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
+| `factor` | `number` | yes | The scaling factor. |
+| `timeline` | `TimelineTree` | yes | The timeline tree. |
 | `anchor` | `number | null` | no | The scaling anchor time. |
-| `channel` | `unknown` | no | A channel to add as a clip. |
-| `child` | `unknown` | no | A child timeline to group. |
-| `count` | `number | null` | no | The repeat count. |
-| `delta` | `number | null` | no | The shift delta. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `other` | `unknown` | no | Another timeline for merge. |
-| `pingPong` | `boolean | null` | no | Whether repeats ping-pong. |
-| `start` | `number | null` | no | The range start time. |
-| `step` | `number | null` | no | The stagger step. |
-| `timeline` | `unknown` | no | The timeline model (`{ clips, children }`). |
 
 ### `shift`
 
 Shift a timeline and its children by a delta in milliseconds.
 
 ```ts
-shift(): unknown
-shift(anchor: number | null): unknown
-shift(anchor: number | null, channel: unknown): unknown
-shift(anchor: number | null, channel: unknown, child: unknown): unknown
-shift(anchor: number | null, channel: unknown, child: unknown, count: number | null): unknown
-shift(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null): unknown
-shift(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null): unknown
-shift(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null): unknown
-shift(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown): unknown
-shift(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null): unknown
-shift(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null): unknown
-shift(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null, step: number | null): unknown
-shift(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null, step: number | null, timeline: unknown): unknown
-shift(options: TimelineOptions): unknown
+shift(delta: number, timeline: TimelineTree): TimelineTree
+shift(options: TimelineShiftOptions): TimelineTree
 ```
 
-**Options — `TimelineOptions`**
+**Options — `TimelineShiftOptions`**
 
-A timeline helper's typed input.
+A `Timeline.shift` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `anchor` | `number | null` | no | The scaling anchor time. |
-| `channel` | `unknown` | no | A channel to add as a clip. |
-| `child` | `unknown` | no | A child timeline to group. |
-| `count` | `number | null` | no | The repeat count. |
-| `delta` | `number | null` | no | The shift delta. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `other` | `unknown` | no | Another timeline for merge. |
-| `pingPong` | `boolean | null` | no | Whether repeats ping-pong. |
-| `start` | `number | null` | no | The range start time. |
-| `step` | `number | null` | no | The stagger step. |
-| `timeline` | `unknown` | no | The timeline model (`{ clips, children }`). |
+| `delta` | `number` | yes | The shift delta. |
+| `timeline` | `TimelineTree` | yes | The timeline tree. |
 
 ### `slice`
 
 Extract a sub-timeline over a time range and rebase it to zero.
 
 ```ts
-slice(): unknown
-slice(anchor: number | null): unknown
-slice(anchor: number | null, channel: unknown): unknown
-slice(anchor: number | null, channel: unknown, child: unknown): unknown
-slice(anchor: number | null, channel: unknown, child: unknown, count: number | null): unknown
-slice(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null): unknown
-slice(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null): unknown
-slice(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null): unknown
-slice(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown): unknown
-slice(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null): unknown
-slice(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null): unknown
-slice(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null, step: number | null): unknown
-slice(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null, step: number | null, timeline: unknown): unknown
-slice(options: TimelineOptions): unknown
+slice(start: number, timeline: TimelineTree): TimelineTree
+slice(start: number, timeline: TimelineTree, end: number | null): TimelineTree
+slice(options: TimelineSliceOptions): TimelineTree
 ```
 
-**Options — `TimelineOptions`**
+**Options — `TimelineSliceOptions`**
 
-A timeline helper's typed input.
+A `Timeline.slice` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `anchor` | `number | null` | no | The scaling anchor time. |
-| `channel` | `unknown` | no | A channel to add as a clip. |
-| `child` | `unknown` | no | A child timeline to group. |
-| `count` | `number | null` | no | The repeat count. |
-| `delta` | `number | null` | no | The shift delta. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `other` | `unknown` | no | Another timeline for merge. |
-| `pingPong` | `boolean | null` | no | Whether repeats ping-pong. |
-| `start` | `number | null` | no | The range start time. |
-| `step` | `number | null` | no | The stagger step. |
-| `timeline` | `unknown` | no | The timeline model (`{ clips, children }`). |
+| `start` | `number` | yes | The slice start. |
+| `timeline` | `TimelineTree` | yes | The timeline tree. |
+| `end` | `number | null` | no | The slice end. |
 
 ### `stagger`
 
 Offset each clip in a timeline by an index times a step.
 
 ```ts
-stagger(): unknown
-stagger(anchor: number | null): unknown
-stagger(anchor: number | null, channel: unknown): unknown
-stagger(anchor: number | null, channel: unknown, child: unknown): unknown
-stagger(anchor: number | null, channel: unknown, child: unknown, count: number | null): unknown
-stagger(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null): unknown
-stagger(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null): unknown
-stagger(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null): unknown
-stagger(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown): unknown
-stagger(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null): unknown
-stagger(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null): unknown
-stagger(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null, step: number | null): unknown
-stagger(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null, step: number | null, timeline: unknown): unknown
-stagger(options: TimelineOptions): unknown
+stagger(step: number, timeline: TimelineTree): TimelineTree
+stagger(options: TimelineStaggerOptions): TimelineTree
 ```
 
-**Options — `TimelineOptions`**
+**Options — `TimelineStaggerOptions`**
 
-A timeline helper's typed input.
+A `Timeline.stagger` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `anchor` | `number | null` | no | The scaling anchor time. |
-| `channel` | `unknown` | no | A channel to add as a clip. |
-| `child` | `unknown` | no | A child timeline to group. |
-| `count` | `number | null` | no | The repeat count. |
-| `delta` | `number | null` | no | The shift delta. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `other` | `unknown` | no | Another timeline for merge. |
-| `pingPong` | `boolean | null` | no | Whether repeats ping-pong. |
-| `start` | `number | null` | no | The range start time. |
-| `step` | `number | null` | no | The stagger step. |
-| `timeline` | `unknown` | no | The timeline model (`{ clips, children }`). |
+| `step` | `number` | yes | The stagger step. |
+| `timeline` | `TimelineTree` | yes | The timeline tree. |
 
 ### `timeRange`
 
 Return a timeline's occupied start and end time, or null when empty.
 
 ```ts
-timeRange(): unknown
-timeRange(anchor: number | null): unknown
-timeRange(anchor: number | null, channel: unknown): unknown
-timeRange(anchor: number | null, channel: unknown, child: unknown): unknown
-timeRange(anchor: number | null, channel: unknown, child: unknown, count: number | null): unknown
-timeRange(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null): unknown
-timeRange(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null): unknown
-timeRange(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null): unknown
-timeRange(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown): unknown
-timeRange(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null): unknown
-timeRange(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null): unknown
-timeRange(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null, step: number | null): unknown
-timeRange(anchor: number | null, channel: unknown, child: unknown, count: number | null, delta: number | null, end: number | null, factor: number | null, other: unknown, pingPong: boolean | null, start: number | null, step: number | null, timeline: unknown): unknown
-timeRange(options: TimelineOptions): unknown
+timeRange(timeline: TimelineTree): TimeRangeResult | null
+timeRange(options: TimelineTimeRangeOptions): TimeRangeResult | null
 ```
 
-**Options — `TimelineOptions`**
+**Options — `TimelineTimeRangeOptions`**
 
-A timeline helper's typed input.
+A `Timeline.timeRange` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `anchor` | `number | null` | no | The scaling anchor time. |
-| `channel` | `unknown` | no | A channel to add as a clip. |
-| `child` | `unknown` | no | A child timeline to group. |
-| `count` | `number | null` | no | The repeat count. |
-| `delta` | `number | null` | no | The shift delta. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `other` | `unknown` | no | Another timeline for merge. |
-| `pingPong` | `boolean | null` | no | Whether repeats ping-pong. |
-| `start` | `number | null` | no | The range start time. |
-| `step` | `number | null` | no | The stagger step. |
-| `timeline` | `unknown` | no | The timeline model (`{ clips, children }`). |
+| `timeline` | `TimelineTree` | yes | The timeline tree. |

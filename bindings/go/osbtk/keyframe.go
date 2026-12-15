@@ -22,17 +22,17 @@ import (
 type KeyframeService service
 
 type KeyframeAPIAlignKeyframesRequest struct {
-	ctx             context.Context
-	ApiService      *KeyframeService
-	keyframeRequest *KeyframeRequest
+	ctx                           context.Context
+	ApiService                    *KeyframeService
+	keyframeAlignKeyframesRequest *KeyframeAlignKeyframesRequest
 }
 
-func (r KeyframeAPIAlignKeyframesRequest) KeyframeRequest(keyframeRequest KeyframeRequest) KeyframeAPIAlignKeyframesRequest {
-	r.keyframeRequest = &keyframeRequest
+func (r KeyframeAPIAlignKeyframesRequest) KeyframeAlignKeyframesRequest(keyframeAlignKeyframesRequest KeyframeAlignKeyframesRequest) KeyframeAPIAlignKeyframesRequest {
+	r.keyframeAlignKeyframesRequest = &keyframeAlignKeyframesRequest
 	return r
 }
 
-func (r KeyframeAPIAlignKeyframesRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r KeyframeAPIAlignKeyframesRequest) Execute() (*KeyframeTransformResult, *http.Response, error) {
 	return r.ApiService.alignKeyframesExecute(r)
 }
 
@@ -53,13 +53,13 @@ func (a *KeyframeService) AlignKeyframes(ctx context.Context) KeyframeAPIAlignKe
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *KeyframeService) alignKeyframesExecute(r KeyframeAPIAlignKeyframesRequest) (*HelperResult, *http.Response, error) {
+//	@return KeyframeTransformResult
+func (a *KeyframeService) alignKeyframesExecute(r KeyframeAPIAlignKeyframesRequest) (*KeyframeTransformResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *KeyframeTransformResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "KeyframeService.AlignKeyframes")
@@ -72,8 +72,8 @@ func (a *KeyframeService) alignKeyframesExecute(r KeyframeAPIAlignKeyframesReque
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.keyframeRequest == nil {
-		return localVarReturnValue, nil, reportError("keyframeRequest is required and must be specified")
+	if r.keyframeAlignKeyframesRequest == nil {
+		return localVarReturnValue, nil, reportError("keyframeAlignKeyframesRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -94,7 +94,7 @@ func (a *KeyframeService) alignKeyframesExecute(r KeyframeAPIAlignKeyframesReque
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.keyframeRequest
+	localVarPostBody = r.keyframeAlignKeyframesRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -244,17 +244,17 @@ func (a *KeyframeService) callExecute(r KeyframeAPICallRequest) (*HelperResult, 
 }
 
 type KeyframeAPIEaseKeyframesRequest struct {
-	ctx             context.Context
-	ApiService      *KeyframeService
-	keyframeRequest *KeyframeRequest
+	ctx                          context.Context
+	ApiService                   *KeyframeService
+	keyframeEaseKeyframesRequest *KeyframeEaseKeyframesRequest
 }
 
-func (r KeyframeAPIEaseKeyframesRequest) KeyframeRequest(keyframeRequest KeyframeRequest) KeyframeAPIEaseKeyframesRequest {
-	r.keyframeRequest = &keyframeRequest
+func (r KeyframeAPIEaseKeyframesRequest) KeyframeEaseKeyframesRequest(keyframeEaseKeyframesRequest KeyframeEaseKeyframesRequest) KeyframeAPIEaseKeyframesRequest {
+	r.keyframeEaseKeyframesRequest = &keyframeEaseKeyframesRequest
 	return r
 }
 
-func (r KeyframeAPIEaseKeyframesRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r KeyframeAPIEaseKeyframesRequest) Execute() (*KeyframeTransformResult, *http.Response, error) {
 	return r.ApiService.easeKeyframesExecute(r)
 }
 
@@ -275,13 +275,13 @@ func (a *KeyframeService) EaseKeyframes(ctx context.Context) KeyframeAPIEaseKeyf
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *KeyframeService) easeKeyframesExecute(r KeyframeAPIEaseKeyframesRequest) (*HelperResult, *http.Response, error) {
+//	@return KeyframeTransformResult
+func (a *KeyframeService) easeKeyframesExecute(r KeyframeAPIEaseKeyframesRequest) (*KeyframeTransformResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *KeyframeTransformResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "KeyframeService.EaseKeyframes")
@@ -294,8 +294,8 @@ func (a *KeyframeService) easeKeyframesExecute(r KeyframeAPIEaseKeyframesRequest
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.keyframeRequest == nil {
-		return localVarReturnValue, nil, reportError("keyframeRequest is required and must be specified")
+	if r.keyframeEaseKeyframesRequest == nil {
+		return localVarReturnValue, nil, reportError("keyframeEaseKeyframesRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -316,7 +316,7 @@ func (a *KeyframeService) easeKeyframesExecute(r KeyframeAPIEaseKeyframesRequest
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.keyframeRequest
+	localVarPostBody = r.keyframeEaseKeyframesRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -355,17 +355,17 @@ func (a *KeyframeService) easeKeyframesExecute(r KeyframeAPIEaseKeyframesRequest
 }
 
 type KeyframeAPIFlattenRequest struct {
-	ctx             context.Context
-	ApiService      *KeyframeService
-	keyframeRequest *KeyframeRequest
+	ctx                    context.Context
+	ApiService             *KeyframeService
+	keyframeFlattenRequest *KeyframeFlattenRequest
 }
 
-func (r KeyframeAPIFlattenRequest) KeyframeRequest(keyframeRequest KeyframeRequest) KeyframeAPIFlattenRequest {
-	r.keyframeRequest = &keyframeRequest
+func (r KeyframeAPIFlattenRequest) KeyframeFlattenRequest(keyframeFlattenRequest KeyframeFlattenRequest) KeyframeAPIFlattenRequest {
+	r.keyframeFlattenRequest = &keyframeFlattenRequest
 	return r
 }
 
-func (r KeyframeAPIFlattenRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r KeyframeAPIFlattenRequest) Execute() (*KeyframeTransformResult, *http.Response, error) {
 	return r.ApiService.flattenExecute(r)
 }
 
@@ -386,13 +386,13 @@ func (a *KeyframeService) Flatten(ctx context.Context) KeyframeAPIFlattenRequest
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *KeyframeService) flattenExecute(r KeyframeAPIFlattenRequest) (*HelperResult, *http.Response, error) {
+//	@return KeyframeTransformResult
+func (a *KeyframeService) flattenExecute(r KeyframeAPIFlattenRequest) (*KeyframeTransformResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *KeyframeTransformResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "KeyframeService.Flatten")
@@ -405,8 +405,8 @@ func (a *KeyframeService) flattenExecute(r KeyframeAPIFlattenRequest) (*HelperRe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.keyframeRequest == nil {
-		return localVarReturnValue, nil, reportError("keyframeRequest is required and must be specified")
+	if r.keyframeFlattenRequest == nil {
+		return localVarReturnValue, nil, reportError("keyframeFlattenRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -427,7 +427,7 @@ func (a *KeyframeService) flattenExecute(r KeyframeAPIFlattenRequest) (*HelperRe
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.keyframeRequest
+	localVarPostBody = r.keyframeFlattenRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -466,17 +466,17 @@ func (a *KeyframeService) flattenExecute(r KeyframeAPIFlattenRequest) (*HelperRe
 }
 
 type KeyframeAPILoopKeyframesRequest struct {
-	ctx             context.Context
-	ApiService      *KeyframeService
-	keyframeRequest *KeyframeRequest
+	ctx                          context.Context
+	ApiService                   *KeyframeService
+	keyframeLoopKeyframesRequest *KeyframeLoopKeyframesRequest
 }
 
-func (r KeyframeAPILoopKeyframesRequest) KeyframeRequest(keyframeRequest KeyframeRequest) KeyframeAPILoopKeyframesRequest {
-	r.keyframeRequest = &keyframeRequest
+func (r KeyframeAPILoopKeyframesRequest) KeyframeLoopKeyframesRequest(keyframeLoopKeyframesRequest KeyframeLoopKeyframesRequest) KeyframeAPILoopKeyframesRequest {
+	r.keyframeLoopKeyframesRequest = &keyframeLoopKeyframesRequest
 	return r
 }
 
-func (r KeyframeAPILoopKeyframesRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r KeyframeAPILoopKeyframesRequest) Execute() (*KeyframeTransformResult, *http.Response, error) {
 	return r.ApiService.loopKeyframesExecute(r)
 }
 
@@ -497,13 +497,13 @@ func (a *KeyframeService) LoopKeyframes(ctx context.Context) KeyframeAPILoopKeyf
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *KeyframeService) loopKeyframesExecute(r KeyframeAPILoopKeyframesRequest) (*HelperResult, *http.Response, error) {
+//	@return KeyframeTransformResult
+func (a *KeyframeService) loopKeyframesExecute(r KeyframeAPILoopKeyframesRequest) (*KeyframeTransformResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *KeyframeTransformResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "KeyframeService.LoopKeyframes")
@@ -516,8 +516,8 @@ func (a *KeyframeService) loopKeyframesExecute(r KeyframeAPILoopKeyframesRequest
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.keyframeRequest == nil {
-		return localVarReturnValue, nil, reportError("keyframeRequest is required and must be specified")
+	if r.keyframeLoopKeyframesRequest == nil {
+		return localVarReturnValue, nil, reportError("keyframeLoopKeyframesRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -538,7 +538,7 @@ func (a *KeyframeService) loopKeyframesExecute(r KeyframeAPILoopKeyframesRequest
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.keyframeRequest
+	localVarPostBody = r.keyframeLoopKeyframesRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -577,17 +577,17 @@ func (a *KeyframeService) loopKeyframesExecute(r KeyframeAPILoopKeyframesRequest
 }
 
 type KeyframeAPIMergeKeyframesRequest struct {
-	ctx             context.Context
-	ApiService      *KeyframeService
-	keyframeRequest *KeyframeRequest
+	ctx                           context.Context
+	ApiService                    *KeyframeService
+	keyframeMergeKeyframesRequest *KeyframeMergeKeyframesRequest
 }
 
-func (r KeyframeAPIMergeKeyframesRequest) KeyframeRequest(keyframeRequest KeyframeRequest) KeyframeAPIMergeKeyframesRequest {
-	r.keyframeRequest = &keyframeRequest
+func (r KeyframeAPIMergeKeyframesRequest) KeyframeMergeKeyframesRequest(keyframeMergeKeyframesRequest KeyframeMergeKeyframesRequest) KeyframeAPIMergeKeyframesRequest {
+	r.keyframeMergeKeyframesRequest = &keyframeMergeKeyframesRequest
 	return r
 }
 
-func (r KeyframeAPIMergeKeyframesRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r KeyframeAPIMergeKeyframesRequest) Execute() (*KeyframeTransformResult, *http.Response, error) {
 	return r.ApiService.mergeKeyframesExecute(r)
 }
 
@@ -608,13 +608,13 @@ func (a *KeyframeService) MergeKeyframes(ctx context.Context) KeyframeAPIMergeKe
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *KeyframeService) mergeKeyframesExecute(r KeyframeAPIMergeKeyframesRequest) (*HelperResult, *http.Response, error) {
+//	@return KeyframeTransformResult
+func (a *KeyframeService) mergeKeyframesExecute(r KeyframeAPIMergeKeyframesRequest) (*KeyframeTransformResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *KeyframeTransformResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "KeyframeService.MergeKeyframes")
@@ -627,8 +627,8 @@ func (a *KeyframeService) mergeKeyframesExecute(r KeyframeAPIMergeKeyframesReque
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.keyframeRequest == nil {
-		return localVarReturnValue, nil, reportError("keyframeRequest is required and must be specified")
+	if r.keyframeMergeKeyframesRequest == nil {
+		return localVarReturnValue, nil, reportError("keyframeMergeKeyframesRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -649,7 +649,7 @@ func (a *KeyframeService) mergeKeyframesExecute(r KeyframeAPIMergeKeyframesReque
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.keyframeRequest
+	localVarPostBody = r.keyframeMergeKeyframesRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -688,17 +688,17 @@ func (a *KeyframeService) mergeKeyframesExecute(r KeyframeAPIMergeKeyframesReque
 }
 
 type KeyframeAPIMirrorRequest struct {
-	ctx             context.Context
-	ApiService      *KeyframeService
-	keyframeRequest *KeyframeRequest
+	ctx                   context.Context
+	ApiService            *KeyframeService
+	keyframeMirrorRequest *KeyframeMirrorRequest
 }
 
-func (r KeyframeAPIMirrorRequest) KeyframeRequest(keyframeRequest KeyframeRequest) KeyframeAPIMirrorRequest {
-	r.keyframeRequest = &keyframeRequest
+func (r KeyframeAPIMirrorRequest) KeyframeMirrorRequest(keyframeMirrorRequest KeyframeMirrorRequest) KeyframeAPIMirrorRequest {
+	r.keyframeMirrorRequest = &keyframeMirrorRequest
 	return r
 }
 
-func (r KeyframeAPIMirrorRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r KeyframeAPIMirrorRequest) Execute() (*KeyframeTransformResult, *http.Response, error) {
 	return r.ApiService.mirrorExecute(r)
 }
 
@@ -719,13 +719,13 @@ func (a *KeyframeService) Mirror(ctx context.Context) KeyframeAPIMirrorRequest {
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *KeyframeService) mirrorExecute(r KeyframeAPIMirrorRequest) (*HelperResult, *http.Response, error) {
+//	@return KeyframeTransformResult
+func (a *KeyframeService) mirrorExecute(r KeyframeAPIMirrorRequest) (*KeyframeTransformResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *KeyframeTransformResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "KeyframeService.Mirror")
@@ -738,8 +738,8 @@ func (a *KeyframeService) mirrorExecute(r KeyframeAPIMirrorRequest) (*HelperResu
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.keyframeRequest == nil {
-		return localVarReturnValue, nil, reportError("keyframeRequest is required and must be specified")
+	if r.keyframeMirrorRequest == nil {
+		return localVarReturnValue, nil, reportError("keyframeMirrorRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -760,7 +760,7 @@ func (a *KeyframeService) mirrorExecute(r KeyframeAPIMirrorRequest) (*HelperResu
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.keyframeRequest
+	localVarPostBody = r.keyframeMirrorRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -799,17 +799,17 @@ func (a *KeyframeService) mirrorExecute(r KeyframeAPIMirrorRequest) (*HelperResu
 }
 
 type KeyframeAPIOffsetKeyframesRequest struct {
-	ctx             context.Context
-	ApiService      *KeyframeService
-	keyframeRequest *KeyframeRequest
+	ctx                            context.Context
+	ApiService                     *KeyframeService
+	keyframeOffsetKeyframesRequest *KeyframeOffsetKeyframesRequest
 }
 
-func (r KeyframeAPIOffsetKeyframesRequest) KeyframeRequest(keyframeRequest KeyframeRequest) KeyframeAPIOffsetKeyframesRequest {
-	r.keyframeRequest = &keyframeRequest
+func (r KeyframeAPIOffsetKeyframesRequest) KeyframeOffsetKeyframesRequest(keyframeOffsetKeyframesRequest KeyframeOffsetKeyframesRequest) KeyframeAPIOffsetKeyframesRequest {
+	r.keyframeOffsetKeyframesRequest = &keyframeOffsetKeyframesRequest
 	return r
 }
 
-func (r KeyframeAPIOffsetKeyframesRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r KeyframeAPIOffsetKeyframesRequest) Execute() (*KeyframeTransformResult, *http.Response, error) {
 	return r.ApiService.offsetKeyframesExecute(r)
 }
 
@@ -830,13 +830,13 @@ func (a *KeyframeService) OffsetKeyframes(ctx context.Context) KeyframeAPIOffset
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *KeyframeService) offsetKeyframesExecute(r KeyframeAPIOffsetKeyframesRequest) (*HelperResult, *http.Response, error) {
+//	@return KeyframeTransformResult
+func (a *KeyframeService) offsetKeyframesExecute(r KeyframeAPIOffsetKeyframesRequest) (*KeyframeTransformResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *KeyframeTransformResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "KeyframeService.OffsetKeyframes")
@@ -849,8 +849,8 @@ func (a *KeyframeService) offsetKeyframesExecute(r KeyframeAPIOffsetKeyframesReq
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.keyframeRequest == nil {
-		return localVarReturnValue, nil, reportError("keyframeRequest is required and must be specified")
+	if r.keyframeOffsetKeyframesRequest == nil {
+		return localVarReturnValue, nil, reportError("keyframeOffsetKeyframesRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -871,7 +871,7 @@ func (a *KeyframeService) offsetKeyframesExecute(r KeyframeAPIOffsetKeyframesReq
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.keyframeRequest
+	localVarPostBody = r.keyframeOffsetKeyframesRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -910,17 +910,17 @@ func (a *KeyframeService) offsetKeyframesExecute(r KeyframeAPIOffsetKeyframesReq
 }
 
 type KeyframeAPIPulseRequest struct {
-	ctx             context.Context
-	ApiService      *KeyframeService
-	keyframeRequest *KeyframeRequest
+	ctx                  context.Context
+	ApiService           *KeyframeService
+	keyframePulseRequest *KeyframePulseRequest
 }
 
-func (r KeyframeAPIPulseRequest) KeyframeRequest(keyframeRequest KeyframeRequest) KeyframeAPIPulseRequest {
-	r.keyframeRequest = &keyframeRequest
+func (r KeyframeAPIPulseRequest) KeyframePulseRequest(keyframePulseRequest KeyframePulseRequest) KeyframeAPIPulseRequest {
+	r.keyframePulseRequest = &keyframePulseRequest
 	return r
 }
 
-func (r KeyframeAPIPulseRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r KeyframeAPIPulseRequest) Execute() (*ChannelResult, *http.Response, error) {
 	return r.ApiService.pulseExecute(r)
 }
 
@@ -941,13 +941,13 @@ func (a *KeyframeService) Pulse(ctx context.Context) KeyframeAPIPulseRequest {
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *KeyframeService) pulseExecute(r KeyframeAPIPulseRequest) (*HelperResult, *http.Response, error) {
+//	@return ChannelResult
+func (a *KeyframeService) pulseExecute(r KeyframeAPIPulseRequest) (*ChannelResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *ChannelResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "KeyframeService.Pulse")
@@ -960,8 +960,8 @@ func (a *KeyframeService) pulseExecute(r KeyframeAPIPulseRequest) (*HelperResult
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.keyframeRequest == nil {
-		return localVarReturnValue, nil, reportError("keyframeRequest is required and must be specified")
+	if r.keyframePulseRequest == nil {
+		return localVarReturnValue, nil, reportError("keyframePulseRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -982,7 +982,7 @@ func (a *KeyframeService) pulseExecute(r KeyframeAPIPulseRequest) (*HelperResult
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.keyframeRequest
+	localVarPostBody = r.keyframePulseRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1021,17 +1021,17 @@ func (a *KeyframeService) pulseExecute(r KeyframeAPIPulseRequest) (*HelperResult
 }
 
 type KeyframeAPIRandomizeRequest struct {
-	ctx             context.Context
-	ApiService      *KeyframeService
-	keyframeRequest *KeyframeRequest
+	ctx                      context.Context
+	ApiService               *KeyframeService
+	keyframeRandomizeRequest *KeyframeRandomizeRequest
 }
 
-func (r KeyframeAPIRandomizeRequest) KeyframeRequest(keyframeRequest KeyframeRequest) KeyframeAPIRandomizeRequest {
-	r.keyframeRequest = &keyframeRequest
+func (r KeyframeAPIRandomizeRequest) KeyframeRandomizeRequest(keyframeRandomizeRequest KeyframeRandomizeRequest) KeyframeAPIRandomizeRequest {
+	r.keyframeRandomizeRequest = &keyframeRandomizeRequest
 	return r
 }
 
-func (r KeyframeAPIRandomizeRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r KeyframeAPIRandomizeRequest) Execute() (*KeyframeTransformResult, *http.Response, error) {
 	return r.ApiService.randomizeExecute(r)
 }
 
@@ -1052,13 +1052,13 @@ func (a *KeyframeService) Randomize(ctx context.Context) KeyframeAPIRandomizeReq
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *KeyframeService) randomizeExecute(r KeyframeAPIRandomizeRequest) (*HelperResult, *http.Response, error) {
+//	@return KeyframeTransformResult
+func (a *KeyframeService) randomizeExecute(r KeyframeAPIRandomizeRequest) (*KeyframeTransformResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *KeyframeTransformResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "KeyframeService.Randomize")
@@ -1071,8 +1071,8 @@ func (a *KeyframeService) randomizeExecute(r KeyframeAPIRandomizeRequest) (*Help
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.keyframeRequest == nil {
-		return localVarReturnValue, nil, reportError("keyframeRequest is required and must be specified")
+	if r.keyframeRandomizeRequest == nil {
+		return localVarReturnValue, nil, reportError("keyframeRandomizeRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1093,7 +1093,7 @@ func (a *KeyframeService) randomizeExecute(r KeyframeAPIRandomizeRequest) (*Help
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.keyframeRequest
+	localVarPostBody = r.keyframeRandomizeRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1132,17 +1132,17 @@ func (a *KeyframeService) randomizeExecute(r KeyframeAPIRandomizeRequest) (*Help
 }
 
 type KeyframeAPIRepeatKeyframesRequest struct {
-	ctx             context.Context
-	ApiService      *KeyframeService
-	keyframeRequest *KeyframeRequest
+	ctx                            context.Context
+	ApiService                     *KeyframeService
+	keyframeRepeatKeyframesRequest *KeyframeRepeatKeyframesRequest
 }
 
-func (r KeyframeAPIRepeatKeyframesRequest) KeyframeRequest(keyframeRequest KeyframeRequest) KeyframeAPIRepeatKeyframesRequest {
-	r.keyframeRequest = &keyframeRequest
+func (r KeyframeAPIRepeatKeyframesRequest) KeyframeRepeatKeyframesRequest(keyframeRepeatKeyframesRequest KeyframeRepeatKeyframesRequest) KeyframeAPIRepeatKeyframesRequest {
+	r.keyframeRepeatKeyframesRequest = &keyframeRepeatKeyframesRequest
 	return r
 }
 
-func (r KeyframeAPIRepeatKeyframesRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r KeyframeAPIRepeatKeyframesRequest) Execute() (*KeyframeTransformResult, *http.Response, error) {
 	return r.ApiService.repeatKeyframesExecute(r)
 }
 
@@ -1163,13 +1163,13 @@ func (a *KeyframeService) RepeatKeyframes(ctx context.Context) KeyframeAPIRepeat
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *KeyframeService) repeatKeyframesExecute(r KeyframeAPIRepeatKeyframesRequest) (*HelperResult, *http.Response, error) {
+//	@return KeyframeTransformResult
+func (a *KeyframeService) repeatKeyframesExecute(r KeyframeAPIRepeatKeyframesRequest) (*KeyframeTransformResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *KeyframeTransformResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "KeyframeService.RepeatKeyframes")
@@ -1182,8 +1182,8 @@ func (a *KeyframeService) repeatKeyframesExecute(r KeyframeAPIRepeatKeyframesReq
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.keyframeRequest == nil {
-		return localVarReturnValue, nil, reportError("keyframeRequest is required and must be specified")
+	if r.keyframeRepeatKeyframesRequest == nil {
+		return localVarReturnValue, nil, reportError("keyframeRepeatKeyframesRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1204,7 +1204,7 @@ func (a *KeyframeService) repeatKeyframesExecute(r KeyframeAPIRepeatKeyframesReq
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.keyframeRequest
+	localVarPostBody = r.keyframeRepeatKeyframesRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1243,17 +1243,17 @@ func (a *KeyframeService) repeatKeyframesExecute(r KeyframeAPIRepeatKeyframesReq
 }
 
 type KeyframeAPIResampleKeyframesRequest struct {
-	ctx             context.Context
-	ApiService      *KeyframeService
-	keyframeRequest *KeyframeRequest
+	ctx                              context.Context
+	ApiService                       *KeyframeService
+	keyframeResampleKeyframesRequest *KeyframeResampleKeyframesRequest
 }
 
-func (r KeyframeAPIResampleKeyframesRequest) KeyframeRequest(keyframeRequest KeyframeRequest) KeyframeAPIResampleKeyframesRequest {
-	r.keyframeRequest = &keyframeRequest
+func (r KeyframeAPIResampleKeyframesRequest) KeyframeResampleKeyframesRequest(keyframeResampleKeyframesRequest KeyframeResampleKeyframesRequest) KeyframeAPIResampleKeyframesRequest {
+	r.keyframeResampleKeyframesRequest = &keyframeResampleKeyframesRequest
 	return r
 }
 
-func (r KeyframeAPIResampleKeyframesRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r KeyframeAPIResampleKeyframesRequest) Execute() (*KeyframeTransformResult, *http.Response, error) {
 	return r.ApiService.resampleKeyframesExecute(r)
 }
 
@@ -1274,13 +1274,13 @@ func (a *KeyframeService) ResampleKeyframes(ctx context.Context) KeyframeAPIResa
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *KeyframeService) resampleKeyframesExecute(r KeyframeAPIResampleKeyframesRequest) (*HelperResult, *http.Response, error) {
+//	@return KeyframeTransformResult
+func (a *KeyframeService) resampleKeyframesExecute(r KeyframeAPIResampleKeyframesRequest) (*KeyframeTransformResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *KeyframeTransformResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "KeyframeService.ResampleKeyframes")
@@ -1293,8 +1293,8 @@ func (a *KeyframeService) resampleKeyframesExecute(r KeyframeAPIResampleKeyframe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.keyframeRequest == nil {
-		return localVarReturnValue, nil, reportError("keyframeRequest is required and must be specified")
+	if r.keyframeResampleKeyframesRequest == nil {
+		return localVarReturnValue, nil, reportError("keyframeResampleKeyframesRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1315,7 +1315,7 @@ func (a *KeyframeService) resampleKeyframesExecute(r KeyframeAPIResampleKeyframe
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.keyframeRequest
+	localVarPostBody = r.keyframeResampleKeyframesRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1354,17 +1354,17 @@ func (a *KeyframeService) resampleKeyframesExecute(r KeyframeAPIResampleKeyframe
 }
 
 type KeyframeAPIReverseKeyframesRequest struct {
-	ctx             context.Context
-	ApiService      *KeyframeService
-	keyframeRequest *KeyframeRequest
+	ctx                             context.Context
+	ApiService                      *KeyframeService
+	keyframeReverseKeyframesRequest *KeyframeReverseKeyframesRequest
 }
 
-func (r KeyframeAPIReverseKeyframesRequest) KeyframeRequest(keyframeRequest KeyframeRequest) KeyframeAPIReverseKeyframesRequest {
-	r.keyframeRequest = &keyframeRequest
+func (r KeyframeAPIReverseKeyframesRequest) KeyframeReverseKeyframesRequest(keyframeReverseKeyframesRequest KeyframeReverseKeyframesRequest) KeyframeAPIReverseKeyframesRequest {
+	r.keyframeReverseKeyframesRequest = &keyframeReverseKeyframesRequest
 	return r
 }
 
-func (r KeyframeAPIReverseKeyframesRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r KeyframeAPIReverseKeyframesRequest) Execute() (*KeyframeTransformResult, *http.Response, error) {
 	return r.ApiService.reverseKeyframesExecute(r)
 }
 
@@ -1385,13 +1385,13 @@ func (a *KeyframeService) ReverseKeyframes(ctx context.Context) KeyframeAPIRever
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *KeyframeService) reverseKeyframesExecute(r KeyframeAPIReverseKeyframesRequest) (*HelperResult, *http.Response, error) {
+//	@return KeyframeTransformResult
+func (a *KeyframeService) reverseKeyframesExecute(r KeyframeAPIReverseKeyframesRequest) (*KeyframeTransformResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *KeyframeTransformResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "KeyframeService.ReverseKeyframes")
@@ -1404,8 +1404,8 @@ func (a *KeyframeService) reverseKeyframesExecute(r KeyframeAPIReverseKeyframesR
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.keyframeRequest == nil {
-		return localVarReturnValue, nil, reportError("keyframeRequest is required and must be specified")
+	if r.keyframeReverseKeyframesRequest == nil {
+		return localVarReturnValue, nil, reportError("keyframeReverseKeyframesRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1426,7 +1426,7 @@ func (a *KeyframeService) reverseKeyframesExecute(r KeyframeAPIReverseKeyframesR
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.keyframeRequest
+	localVarPostBody = r.keyframeReverseKeyframesRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1465,17 +1465,17 @@ func (a *KeyframeService) reverseKeyframesExecute(r KeyframeAPIReverseKeyframesR
 }
 
 type KeyframeAPIScaleKeyframesRequest struct {
-	ctx             context.Context
-	ApiService      *KeyframeService
-	keyframeRequest *KeyframeRequest
+	ctx                           context.Context
+	ApiService                    *KeyframeService
+	keyframeScaleKeyframesRequest *KeyframeScaleKeyframesRequest
 }
 
-func (r KeyframeAPIScaleKeyframesRequest) KeyframeRequest(keyframeRequest KeyframeRequest) KeyframeAPIScaleKeyframesRequest {
-	r.keyframeRequest = &keyframeRequest
+func (r KeyframeAPIScaleKeyframesRequest) KeyframeScaleKeyframesRequest(keyframeScaleKeyframesRequest KeyframeScaleKeyframesRequest) KeyframeAPIScaleKeyframesRequest {
+	r.keyframeScaleKeyframesRequest = &keyframeScaleKeyframesRequest
 	return r
 }
 
-func (r KeyframeAPIScaleKeyframesRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r KeyframeAPIScaleKeyframesRequest) Execute() (*KeyframeTransformResult, *http.Response, error) {
 	return r.ApiService.scaleKeyframesExecute(r)
 }
 
@@ -1496,13 +1496,13 @@ func (a *KeyframeService) ScaleKeyframes(ctx context.Context) KeyframeAPIScaleKe
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *KeyframeService) scaleKeyframesExecute(r KeyframeAPIScaleKeyframesRequest) (*HelperResult, *http.Response, error) {
+//	@return KeyframeTransformResult
+func (a *KeyframeService) scaleKeyframesExecute(r KeyframeAPIScaleKeyframesRequest) (*KeyframeTransformResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *KeyframeTransformResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "KeyframeService.ScaleKeyframes")
@@ -1515,8 +1515,8 @@ func (a *KeyframeService) scaleKeyframesExecute(r KeyframeAPIScaleKeyframesReque
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.keyframeRequest == nil {
-		return localVarReturnValue, nil, reportError("keyframeRequest is required and must be specified")
+	if r.keyframeScaleKeyframesRequest == nil {
+		return localVarReturnValue, nil, reportError("keyframeScaleKeyframesRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1537,7 +1537,7 @@ func (a *KeyframeService) scaleKeyframesExecute(r KeyframeAPIScaleKeyframesReque
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.keyframeRequest
+	localVarPostBody = r.keyframeScaleKeyframesRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1576,17 +1576,17 @@ func (a *KeyframeService) scaleKeyframesExecute(r KeyframeAPIScaleKeyframesReque
 }
 
 type KeyframeAPIScatterRequest struct {
-	ctx             context.Context
-	ApiService      *KeyframeService
-	keyframeRequest *KeyframeRequest
+	ctx                    context.Context
+	ApiService             *KeyframeService
+	keyframeScatterRequest *KeyframeScatterRequest
 }
 
-func (r KeyframeAPIScatterRequest) KeyframeRequest(keyframeRequest KeyframeRequest) KeyframeAPIScatterRequest {
-	r.keyframeRequest = &keyframeRequest
+func (r KeyframeAPIScatterRequest) KeyframeScatterRequest(keyframeScatterRequest KeyframeScatterRequest) KeyframeAPIScatterRequest {
+	r.keyframeScatterRequest = &keyframeScatterRequest
 	return r
 }
 
-func (r KeyframeAPIScatterRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r KeyframeAPIScatterRequest) Execute() (*Vector3ListResult, *http.Response, error) {
 	return r.ApiService.scatterExecute(r)
 }
 
@@ -1607,13 +1607,13 @@ func (a *KeyframeService) Scatter(ctx context.Context) KeyframeAPIScatterRequest
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *KeyframeService) scatterExecute(r KeyframeAPIScatterRequest) (*HelperResult, *http.Response, error) {
+//	@return Vector3ListResult
+func (a *KeyframeService) scatterExecute(r KeyframeAPIScatterRequest) (*Vector3ListResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *Vector3ListResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "KeyframeService.Scatter")
@@ -1626,8 +1626,8 @@ func (a *KeyframeService) scatterExecute(r KeyframeAPIScatterRequest) (*HelperRe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.keyframeRequest == nil {
-		return localVarReturnValue, nil, reportError("keyframeRequest is required and must be specified")
+	if r.keyframeScatterRequest == nil {
+		return localVarReturnValue, nil, reportError("keyframeScatterRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1648,7 +1648,7 @@ func (a *KeyframeService) scatterExecute(r KeyframeAPIScatterRequest) (*HelperRe
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.keyframeRequest
+	localVarPostBody = r.keyframeScatterRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1687,17 +1687,17 @@ func (a *KeyframeService) scatterExecute(r KeyframeAPIScatterRequest) (*HelperRe
 }
 
 type KeyframeAPISimplifyKeyframesRequest struct {
-	ctx             context.Context
-	ApiService      *KeyframeService
-	keyframeRequest *KeyframeRequest
+	ctx                              context.Context
+	ApiService                       *KeyframeService
+	keyframeSimplifyKeyframesRequest *KeyframeSimplifyKeyframesRequest
 }
 
-func (r KeyframeAPISimplifyKeyframesRequest) KeyframeRequest(keyframeRequest KeyframeRequest) KeyframeAPISimplifyKeyframesRequest {
-	r.keyframeRequest = &keyframeRequest
+func (r KeyframeAPISimplifyKeyframesRequest) KeyframeSimplifyKeyframesRequest(keyframeSimplifyKeyframesRequest KeyframeSimplifyKeyframesRequest) KeyframeAPISimplifyKeyframesRequest {
+	r.keyframeSimplifyKeyframesRequest = &keyframeSimplifyKeyframesRequest
 	return r
 }
 
-func (r KeyframeAPISimplifyKeyframesRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r KeyframeAPISimplifyKeyframesRequest) Execute() (*KeyframeTransformResult, *http.Response, error) {
 	return r.ApiService.simplifyKeyframesExecute(r)
 }
 
@@ -1718,13 +1718,13 @@ func (a *KeyframeService) SimplifyKeyframes(ctx context.Context) KeyframeAPISimp
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *KeyframeService) simplifyKeyframesExecute(r KeyframeAPISimplifyKeyframesRequest) (*HelperResult, *http.Response, error) {
+//	@return KeyframeTransformResult
+func (a *KeyframeService) simplifyKeyframesExecute(r KeyframeAPISimplifyKeyframesRequest) (*KeyframeTransformResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *KeyframeTransformResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "KeyframeService.SimplifyKeyframes")
@@ -1737,8 +1737,8 @@ func (a *KeyframeService) simplifyKeyframesExecute(r KeyframeAPISimplifyKeyframe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.keyframeRequest == nil {
-		return localVarReturnValue, nil, reportError("keyframeRequest is required and must be specified")
+	if r.keyframeSimplifyKeyframesRequest == nil {
+		return localVarReturnValue, nil, reportError("keyframeSimplifyKeyframesRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1759,7 +1759,7 @@ func (a *KeyframeService) simplifyKeyframesExecute(r KeyframeAPISimplifyKeyframe
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.keyframeRequest
+	localVarPostBody = r.keyframeSimplifyKeyframesRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1798,17 +1798,17 @@ func (a *KeyframeService) simplifyKeyframesExecute(r KeyframeAPISimplifyKeyframe
 }
 
 type KeyframeAPISmoothKeyframesRequest struct {
-	ctx             context.Context
-	ApiService      *KeyframeService
-	keyframeRequest *KeyframeRequest
+	ctx                            context.Context
+	ApiService                     *KeyframeService
+	keyframeSmoothKeyframesRequest *KeyframeSmoothKeyframesRequest
 }
 
-func (r KeyframeAPISmoothKeyframesRequest) KeyframeRequest(keyframeRequest KeyframeRequest) KeyframeAPISmoothKeyframesRequest {
-	r.keyframeRequest = &keyframeRequest
+func (r KeyframeAPISmoothKeyframesRequest) KeyframeSmoothKeyframesRequest(keyframeSmoothKeyframesRequest KeyframeSmoothKeyframesRequest) KeyframeAPISmoothKeyframesRequest {
+	r.keyframeSmoothKeyframesRequest = &keyframeSmoothKeyframesRequest
 	return r
 }
 
-func (r KeyframeAPISmoothKeyframesRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r KeyframeAPISmoothKeyframesRequest) Execute() (*KeyframeTransformResult, *http.Response, error) {
 	return r.ApiService.smoothKeyframesExecute(r)
 }
 
@@ -1829,13 +1829,13 @@ func (a *KeyframeService) SmoothKeyframes(ctx context.Context) KeyframeAPISmooth
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *KeyframeService) smoothKeyframesExecute(r KeyframeAPISmoothKeyframesRequest) (*HelperResult, *http.Response, error) {
+//	@return KeyframeTransformResult
+func (a *KeyframeService) smoothKeyframesExecute(r KeyframeAPISmoothKeyframesRequest) (*KeyframeTransformResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *KeyframeTransformResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "KeyframeService.SmoothKeyframes")
@@ -1848,8 +1848,8 @@ func (a *KeyframeService) smoothKeyframesExecute(r KeyframeAPISmoothKeyframesReq
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.keyframeRequest == nil {
-		return localVarReturnValue, nil, reportError("keyframeRequest is required and must be specified")
+	if r.keyframeSmoothKeyframesRequest == nil {
+		return localVarReturnValue, nil, reportError("keyframeSmoothKeyframesRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1870,7 +1870,7 @@ func (a *KeyframeService) smoothKeyframesExecute(r KeyframeAPISmoothKeyframesReq
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.keyframeRequest
+	localVarPostBody = r.keyframeSmoothKeyframesRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1909,17 +1909,17 @@ func (a *KeyframeService) smoothKeyframesExecute(r KeyframeAPISmoothKeyframesReq
 }
 
 type KeyframeAPIStaggerRequest struct {
-	ctx             context.Context
-	ApiService      *KeyframeService
-	keyframeRequest *KeyframeRequest
+	ctx                    context.Context
+	ApiService             *KeyframeService
+	keyframeStaggerRequest *KeyframeStaggerRequest
 }
 
-func (r KeyframeAPIStaggerRequest) KeyframeRequest(keyframeRequest KeyframeRequest) KeyframeAPIStaggerRequest {
-	r.keyframeRequest = &keyframeRequest
+func (r KeyframeAPIStaggerRequest) KeyframeStaggerRequest(keyframeStaggerRequest KeyframeStaggerRequest) KeyframeAPIStaggerRequest {
+	r.keyframeStaggerRequest = &keyframeStaggerRequest
 	return r
 }
 
-func (r KeyframeAPIStaggerRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r KeyframeAPIStaggerRequest) Execute() (*ScalarResult, *http.Response, error) {
 	return r.ApiService.staggerExecute(r)
 }
 
@@ -1940,13 +1940,13 @@ func (a *KeyframeService) Stagger(ctx context.Context) KeyframeAPIStaggerRequest
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *KeyframeService) staggerExecute(r KeyframeAPIStaggerRequest) (*HelperResult, *http.Response, error) {
+//	@return ScalarResult
+func (a *KeyframeService) staggerExecute(r KeyframeAPIStaggerRequest) (*ScalarResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *ScalarResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "KeyframeService.Stagger")
@@ -1959,8 +1959,8 @@ func (a *KeyframeService) staggerExecute(r KeyframeAPIStaggerRequest) (*HelperRe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.keyframeRequest == nil {
-		return localVarReturnValue, nil, reportError("keyframeRequest is required and must be specified")
+	if r.keyframeStaggerRequest == nil {
+		return localVarReturnValue, nil, reportError("keyframeStaggerRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1981,7 +1981,7 @@ func (a *KeyframeService) staggerExecute(r KeyframeAPIStaggerRequest) (*HelperRe
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.keyframeRequest
+	localVarPostBody = r.keyframeStaggerRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

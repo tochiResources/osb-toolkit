@@ -16,9 +16,9 @@ public static class Helpers
 {
     public static void Main()
     {
-        JObject channel = JObject.Parse(ExampleHelpers.ChannelJson);
+        Channel2d channel = ExampleHelpers.Channel();
         List<StoryboardCommand> commands = ExampleHelpers.FadeCommands();
-        JObject timeline = JObject.Parse("""{"clips":[]}""");
+        TimelineTree timeline = new();
 
         var helperResults = new
         {
@@ -33,13 +33,13 @@ public static class Helpers
                 }
             ),
             keyframeCall = osb.Keyframe.ScaleKeyframes(
-                new KeyframeOptions { Channel = channel, Factor = 2 }
+                new KeyframeScaleKeyframesOptions { Channel = channel, Factor = 2 }
             ),
             commandCall = osb.Command.ShiftCommands(
-                new CommandHelperOptions { Commands = commands, Delta = 50 }
+                new CommandShiftCommandsOptions { Commands = commands, Delta = 50 }
             ),
             colorCall = osb.Color.Lighten(
-                new ColorOptions { Color = ExampleHelpers.Rgb, Amount = 0.2 }
+                new ColorLightenOptions { Color = ExampleHelpers.Rgb, Amount = 0.2 }
             ),
             originCall = osb.Helpers.ResolveAnchor(
                 OsbOrigin.Centre,
@@ -48,7 +48,7 @@ public static class Helpers
                 100
             ),
             easingCall = osb.EasingHelpers.StretchEasing(
-                new EasingHelperOptions
+                new EasingStretchEasingOptions
                 {
                     Easing = EasingValue.InQuad,
                     T = 50,
@@ -56,7 +56,7 @@ public static class Helpers
                     To = 100,
                 }
             ),
-            timelineCall = osb.Helpers.TimelineDuration(timeline),
+            timelineCall = osb.Helpers.TimelineDuration(JToken.FromObject(timeline)),
             scene2dCall = osb.Helpers.ResolveScene2d(
                 new JObject
                 {
@@ -104,7 +104,7 @@ public static class Helpers
                 new HelperOptions
                 {
                     Name = "keyframe.scaleKeyframes",
-                    Input = new JObject { ["channel"] = channel, ["factor"] = 2 },
+                    Input = new JObject { ["channel"] = JToken.FromObject(channel), ["factor"] = 2 },
                 }
             ),
         };

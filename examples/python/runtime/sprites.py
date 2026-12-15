@@ -27,6 +27,7 @@ from osbtk.client.options import (
     SpriteWriteOsbOptions,
 )
 from osbtk.models import (
+    CubicBezierEasing,
     Easing,
     OsbOrigin,
     ParameterType,
@@ -63,7 +64,7 @@ def main() -> None:
                 easing=Easing.NONE,
                 start=0,
                 end=1,
-                cubicBezier=[0.42, 0, 0.58, 1],
+                cubicBezier=CubicBezierEasing(0.42, 0, 0.58, 1),
             )
         )
         sprite.move(Easing.OUTQUAD, 0, 1000, {"x": 0, "y": 0}, {"x": 200, "y": 0})

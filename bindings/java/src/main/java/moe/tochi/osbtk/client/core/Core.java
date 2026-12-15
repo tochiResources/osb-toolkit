@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client.core;
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.api.CoreAPI;
 import moe.tochi.osbtk.model.ApplyEasingRequest;
+import moe.tochi.osbtk.model.CubicBezierEasing;
 import moe.tochi.osbtk.model.Easing;
 import moe.tochi.osbtk.model.EasingValueRequest;
 import moe.tochi.osbtk.model.GetOriginVectorRequest;
@@ -96,11 +97,11 @@ public final class Core {
      *
      * @param t The normalized time in `0.0..=1.0`.
      * @param easing The `easing` value.
-     * @param cubicBezier A CSS-style cubic-bezier's control points `[x1, y1, x2, y2]`.
+     * @param cubicBezier The `cubicBezier` value.
      *
      * @return The eased value (named easing or cubic-bezier)
      */
-    public double easingValue(Double t, Easing easing, List<Double> cubicBezier) throws ApiException {
+    public double easingValue(Double t, Easing easing, CubicBezierEasing cubicBezier) throws ApiException {
         return easingValue(EasingValueOptions.builder().t(t).easing(easing).cubicBezier(cubicBezier).build());
     }
 

@@ -14,8 +14,7 @@
 
 import { mapValues } from '../runtime';
 /**
- * The result of a motion-graphics helper (a keyframe channel, a command list,
- * a list of vectors, or a scalar).
+ * The result of a generic motion-graphics helper call.
  * @export
  * @interface HelperResult
  */

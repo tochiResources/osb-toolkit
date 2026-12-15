@@ -36,9 +36,9 @@ namespace tochiRes.osbTK.Api
         /// Snap command times to a beat grid and quantize scalar values to a step.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult AlignCommands(CommandHelperRequest commandHelperRequest);
+        /// <param name="commandAlignCommandsRequest"></param>
+        /// <returns>CommandListResult</returns>
+        CommandListResult AlignCommands(CommandAlignCommandsRequest commandAlignCommandsRequest);
 
         /// <summary>
         /// Snap command times to a beat grid and quantize scalar values to a step.
@@ -47,8 +47,8 @@ namespace tochiRes.osbTK.Api
         /// Snap command times to a beat grid and quantize scalar values to a step.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="commandAlignCommandsRequest"></param>
+        /// <returns>ApiResponse of CommandListResult</returns>
         /// <summary>
         /// Re-ease command spans using a cubic-bezier control curve.
         /// </summary>
@@ -56,9 +56,9 @@ namespace tochiRes.osbTK.Api
         /// Re-ease command spans using a cubic-bezier control curve.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult ApplyBezier(CommandHelperRequest commandHelperRequest);
+        /// <param name="commandApplyBezierRequest"></param>
+        /// <returns>CommandListResult</returns>
+        CommandListResult ApplyBezier(CommandApplyBezierRequest commandApplyBezierRequest);
 
         /// <summary>
         /// Re-ease command spans using a cubic-bezier control curve.
@@ -67,8 +67,8 @@ namespace tochiRes.osbTK.Api
         /// Re-ease command spans using a cubic-bezier control curve.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="commandApplyBezierRequest"></param>
+        /// <returns>ApiResponse of CommandListResult</returns>
         /// <summary>
         /// Re-ease command spans using the requested easing function.
         /// </summary>
@@ -76,9 +76,9 @@ namespace tochiRes.osbTK.Api
         /// Re-ease command spans using the requested easing function.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult ApplyEasing(CommandHelperRequest commandHelperRequest);
+        /// <param name="commandApplyEasingRequest"></param>
+        /// <returns>CommandListResult</returns>
+        CommandListResult ApplyEasing(CommandApplyEasingRequest commandApplyEasingRequest);
 
         /// <summary>
         /// Re-ease command spans using the requested easing function.
@@ -87,8 +87,8 @@ namespace tochiRes.osbTK.Api
         /// Re-ease command spans using the requested easing function.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="commandApplyEasingRequest"></param>
+        /// <returns>ApiResponse of CommandListResult</returns>
         /// <summary>
         /// Dispatch a raw storyboard command helper by name.
         /// </summary>
@@ -116,9 +116,9 @@ namespace tochiRes.osbTK.Api
         /// Clone a command set several times, shifting each copy by an offset in milliseconds.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult DuplicateCommands(CommandHelperRequest commandHelperRequest);
+        /// <param name="commandDuplicateCommandsRequest"></param>
+        /// <returns>CommandListResult</returns>
+        CommandListResult DuplicateCommands(CommandDuplicateCommandsRequest commandDuplicateCommandsRequest);
 
         /// <summary>
         /// Clone a command set several times, shifting each copy by an offset in milliseconds.
@@ -127,8 +127,8 @@ namespace tochiRes.osbTK.Api
         /// Clone a command set several times, shifting each copy by an offset in milliseconds.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="commandDuplicateCommandsRequest"></param>
+        /// <returns>ApiResponse of CommandListResult</returns>
         /// <summary>
         /// Keep only commands matching the kind or time range.
         /// </summary>
@@ -136,9 +136,9 @@ namespace tochiRes.osbTK.Api
         /// Keep only commands matching the kind or time range.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult FilterCommands(CommandHelperRequest commandHelperRequest);
+        /// <param name="commandFilterCommandsRequest"></param>
+        /// <returns>CommandListResult</returns>
+        CommandListResult FilterCommands(CommandFilterCommandsRequest commandFilterCommandsRequest);
 
         /// <summary>
         /// Keep only commands matching the kind or time range.
@@ -147,8 +147,8 @@ namespace tochiRes.osbTK.Api
         /// Keep only commands matching the kind or time range.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="commandFilterCommandsRequest"></param>
+        /// <returns>ApiResponse of CommandListResult</returns>
         /// <summary>
         /// Collapse commands to a single constant span using the chosen flatten mode.
         /// </summary>
@@ -156,9 +156,9 @@ namespace tochiRes.osbTK.Api
         /// Collapse commands to a single constant span using the chosen flatten mode.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult FlattenCommands(CommandHelperRequest commandHelperRequest);
+        /// <param name="commandFlattenCommandsRequest"></param>
+        /// <returns>CommandListResult</returns>
+        CommandListResult FlattenCommands(CommandFlattenCommandsRequest commandFlattenCommandsRequest);
 
         /// <summary>
         /// Collapse commands to a single constant span using the chosen flatten mode.
@@ -167,8 +167,8 @@ namespace tochiRes.osbTK.Api
         /// Collapse commands to a single constant span using the chosen flatten mode.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="commandFlattenCommandsRequest"></param>
+        /// <returns>ApiResponse of CommandListResult</returns>
         /// <summary>
         /// Map scalar command values through a scale and offset transform.
         /// </summary>
@@ -176,9 +176,9 @@ namespace tochiRes.osbTK.Api
         /// Map scalar command values through a scale and offset transform.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult MapCommands(CommandHelperRequest commandHelperRequest);
+        /// <param name="commandMapCommandsRequest"></param>
+        /// <returns>CommandListResult</returns>
+        CommandListResult MapCommands(CommandMapCommandsRequest commandMapCommandsRequest);
 
         /// <summary>
         /// Map scalar command values through a scale and offset transform.
@@ -187,8 +187,8 @@ namespace tochiRes.osbTK.Api
         /// Map scalar command values through a scale and offset transform.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="commandMapCommandsRequest"></param>
+        /// <returns>ApiResponse of CommandListResult</returns>
         /// <summary>
         /// Merge adjacent continuous commands of the same kind within a tolerance.
         /// </summary>
@@ -196,9 +196,9 @@ namespace tochiRes.osbTK.Api
         /// Merge adjacent continuous commands of the same kind within a tolerance.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult MergeCommands(CommandHelperRequest commandHelperRequest);
+        /// <param name="commandMergeCommandsRequest"></param>
+        /// <returns>CommandListResult</returns>
+        CommandListResult MergeCommands(CommandMergeCommandsRequest commandMergeCommandsRequest);
 
         /// <summary>
         /// Merge adjacent continuous commands of the same kind within a tolerance.
@@ -207,8 +207,8 @@ namespace tochiRes.osbTK.Api
         /// Merge adjacent continuous commands of the same kind within a tolerance.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="commandMergeCommandsRequest"></param>
+        /// <returns>ApiResponse of CommandListResult</returns>
         /// <summary>
         /// Round command times and scalar values to the requested steps.
         /// </summary>
@@ -216,9 +216,9 @@ namespace tochiRes.osbTK.Api
         /// Round command times and scalar values to the requested steps.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult QuantizeCommands(CommandHelperRequest commandHelperRequest);
+        /// <param name="commandQuantizeCommandsRequest"></param>
+        /// <returns>CommandListResult</returns>
+        CommandListResult QuantizeCommands(CommandQuantizeCommandsRequest commandQuantizeCommandsRequest);
 
         /// <summary>
         /// Round command times and scalar values to the requested steps.
@@ -227,8 +227,8 @@ namespace tochiRes.osbTK.Api
         /// Round command times and scalar values to the requested steps.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="commandQuantizeCommandsRequest"></param>
+        /// <returns>ApiResponse of CommandListResult</returns>
         /// <summary>
         /// Add seeded jitter to command endpoint values within a range.
         /// </summary>
@@ -236,9 +236,9 @@ namespace tochiRes.osbTK.Api
         /// Add seeded jitter to command endpoint values within a range.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult RandomizeCommands(CommandHelperRequest commandHelperRequest);
+        /// <param name="commandRandomizeCommandsRequest"></param>
+        /// <returns>CommandListResult</returns>
+        CommandListResult RandomizeCommands(CommandRandomizeCommandsRequest commandRandomizeCommandsRequest);
 
         /// <summary>
         /// Add seeded jitter to command endpoint values within a range.
@@ -247,8 +247,8 @@ namespace tochiRes.osbTK.Api
         /// Add seeded jitter to command endpoint values within a range.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="commandRandomizeCommandsRequest"></param>
+        /// <returns>ApiResponse of CommandListResult</returns>
         /// <summary>
         /// Remove commands matching the kind or time range.
         /// </summary>
@@ -256,9 +256,9 @@ namespace tochiRes.osbTK.Api
         /// Remove commands matching the kind or time range.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult RemoveCommands(CommandHelperRequest commandHelperRequest);
+        /// <param name="commandRemoveCommandsRequest"></param>
+        /// <returns>CommandListResult</returns>
+        CommandListResult RemoveCommands(CommandRemoveCommandsRequest commandRemoveCommandsRequest);
 
         /// <summary>
         /// Remove commands matching the kind or time range.
@@ -267,8 +267,8 @@ namespace tochiRes.osbTK.Api
         /// Remove commands matching the kind or time range.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="commandRemoveCommandsRequest"></param>
+        /// <returns>ApiResponse of CommandListResult</returns>
         /// <summary>
         /// Reverse command order and values in time about a span.
         /// </summary>
@@ -276,9 +276,9 @@ namespace tochiRes.osbTK.Api
         /// Reverse command order and values in time about a span.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult ReverseCommands(CommandHelperRequest commandHelperRequest);
+        /// <param name="commandReverseCommandsRequest"></param>
+        /// <returns>CommandListResult</returns>
+        CommandListResult ReverseCommands(CommandReverseCommandsRequest commandReverseCommandsRequest);
 
         /// <summary>
         /// Reverse command order and values in time about a span.
@@ -287,8 +287,8 @@ namespace tochiRes.osbTK.Api
         /// Reverse command order and values in time about a span.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="commandReverseCommandsRequest"></param>
+        /// <returns>ApiResponse of CommandListResult</returns>
         /// <summary>
         /// Scale command times about an anchor by a factor.
         /// </summary>
@@ -296,9 +296,9 @@ namespace tochiRes.osbTK.Api
         /// Scale command times about an anchor by a factor.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult ScaleCommands(CommandHelperRequest commandHelperRequest);
+        /// <param name="commandScaleCommandsRequest"></param>
+        /// <returns>CommandListResult</returns>
+        CommandListResult ScaleCommands(CommandScaleCommandsRequest commandScaleCommandsRequest);
 
         /// <summary>
         /// Scale command times about an anchor by a factor.
@@ -307,8 +307,8 @@ namespace tochiRes.osbTK.Api
         /// Scale command times about an anchor by a factor.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="commandScaleCommandsRequest"></param>
+        /// <returns>ApiResponse of CommandListResult</returns>
         /// <summary>
         /// Select commands matching a kind and/or time range without mutating the input.
         /// </summary>
@@ -316,9 +316,9 @@ namespace tochiRes.osbTK.Api
         /// Select commands matching a kind and/or time range without mutating the input.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult SelectCommands(CommandHelperRequest commandHelperRequest);
+        /// <param name="commandSelectCommandsRequest"></param>
+        /// <returns>CommandListResult</returns>
+        CommandListResult SelectCommands(CommandSelectCommandsRequest commandSelectCommandsRequest);
 
         /// <summary>
         /// Select commands matching a kind and/or time range without mutating the input.
@@ -327,8 +327,8 @@ namespace tochiRes.osbTK.Api
         /// Select commands matching a kind and/or time range without mutating the input.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="commandSelectCommandsRequest"></param>
+        /// <returns>ApiResponse of CommandListResult</returns>
         /// <summary>
         /// Set the easing function on every command in the set.
         /// </summary>
@@ -336,9 +336,9 @@ namespace tochiRes.osbTK.Api
         /// Set the easing function on every command in the set.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult SetEasing(CommandHelperRequest commandHelperRequest);
+        /// <param name="commandSetEasingRequest"></param>
+        /// <returns>CommandListResult</returns>
+        CommandListResult SetEasing(CommandSetEasingRequest commandSetEasingRequest);
 
         /// <summary>
         /// Set the easing function on every command in the set.
@@ -347,8 +347,8 @@ namespace tochiRes.osbTK.Api
         /// Set the easing function on every command in the set.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="commandSetEasingRequest"></param>
+        /// <returns>ApiResponse of CommandListResult</returns>
         /// <summary>
         /// Shift every command&#39;s start and end time by a delta in milliseconds.
         /// </summary>
@@ -356,9 +356,9 @@ namespace tochiRes.osbTK.Api
         /// Shift every command&#39;s start and end time by a delta in milliseconds.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult ShiftCommands(CommandHelperRequest commandHelperRequest);
+        /// <param name="commandShiftCommandsRequest"></param>
+        /// <returns>CommandListResult</returns>
+        CommandListResult ShiftCommands(CommandShiftCommandsRequest commandShiftCommandsRequest);
 
         /// <summary>
         /// Shift every command&#39;s start and end time by a delta in milliseconds.
@@ -367,8 +367,8 @@ namespace tochiRes.osbTK.Api
         /// Shift every command&#39;s start and end time by a delta in milliseconds.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="commandShiftCommandsRequest"></param>
+        /// <returns>ApiResponse of CommandListResult</returns>
         /// <summary>
         /// Split commands spanning a time into two linear pieces.
         /// </summary>
@@ -376,9 +376,9 @@ namespace tochiRes.osbTK.Api
         /// Split commands spanning a time into two linear pieces.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult SplitCommands(CommandHelperRequest commandHelperRequest);
+        /// <param name="commandSplitCommandsRequest"></param>
+        /// <returns>CommandListResult</returns>
+        CommandListResult SplitCommands(CommandSplitCommandsRequest commandSplitCommandsRequest);
 
         /// <summary>
         /// Split commands spanning a time into two linear pieces.
@@ -387,8 +387,8 @@ namespace tochiRes.osbTK.Api
         /// Split commands spanning a time into two linear pieces.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="commandSplitCommandsRequest"></param>
+        /// <returns>ApiResponse of CommandListResult</returns>
         #endregion Synchronous Operations
     }
 
@@ -405,10 +405,10 @@ namespace tochiRes.osbTK.Api
         /// Snap command times to a beat grid and quantize scalar values to a step.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandAlignCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> AlignCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of CommandListResult</returns>
+        System.Threading.Tasks.Task<CommandListResult> AlignCommandsAsync(CommandAlignCommandsRequest commandAlignCommandsRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Snap command times to a beat grid and quantize scalar values to a step.
@@ -417,9 +417,9 @@ namespace tochiRes.osbTK.Api
         /// Snap command times to a beat grid and quantize scalar values to a step.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandAlignCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (CommandListResult)</returns>
         /// <summary>
         /// Re-ease command spans using a cubic-bezier control curve.
         /// </summary>
@@ -427,10 +427,10 @@ namespace tochiRes.osbTK.Api
         /// Re-ease command spans using a cubic-bezier control curve.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandApplyBezierRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> ApplyBezierAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of CommandListResult</returns>
+        System.Threading.Tasks.Task<CommandListResult> ApplyBezierAsync(CommandApplyBezierRequest commandApplyBezierRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Re-ease command spans using a cubic-bezier control curve.
@@ -439,9 +439,9 @@ namespace tochiRes.osbTK.Api
         /// Re-ease command spans using a cubic-bezier control curve.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandApplyBezierRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (CommandListResult)</returns>
         /// <summary>
         /// Re-ease command spans using the requested easing function.
         /// </summary>
@@ -449,10 +449,10 @@ namespace tochiRes.osbTK.Api
         /// Re-ease command spans using the requested easing function.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandApplyEasingRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> ApplyEasingAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of CommandListResult</returns>
+        System.Threading.Tasks.Task<CommandListResult> ApplyEasingAsync(CommandApplyEasingRequest commandApplyEasingRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Re-ease command spans using the requested easing function.
@@ -461,9 +461,9 @@ namespace tochiRes.osbTK.Api
         /// Re-ease command spans using the requested easing function.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandApplyEasingRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (CommandListResult)</returns>
         /// <summary>
         /// Dispatch a raw storyboard command helper by name.
         /// </summary>
@@ -493,10 +493,10 @@ namespace tochiRes.osbTK.Api
         /// Clone a command set several times, shifting each copy by an offset in milliseconds.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandDuplicateCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> DuplicateCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of CommandListResult</returns>
+        System.Threading.Tasks.Task<CommandListResult> DuplicateCommandsAsync(CommandDuplicateCommandsRequest commandDuplicateCommandsRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Clone a command set several times, shifting each copy by an offset in milliseconds.
@@ -505,9 +505,9 @@ namespace tochiRes.osbTK.Api
         /// Clone a command set several times, shifting each copy by an offset in milliseconds.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandDuplicateCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (CommandListResult)</returns>
         /// <summary>
         /// Keep only commands matching the kind or time range.
         /// </summary>
@@ -515,10 +515,10 @@ namespace tochiRes.osbTK.Api
         /// Keep only commands matching the kind or time range.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandFilterCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> FilterCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of CommandListResult</returns>
+        System.Threading.Tasks.Task<CommandListResult> FilterCommandsAsync(CommandFilterCommandsRequest commandFilterCommandsRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Keep only commands matching the kind or time range.
@@ -527,9 +527,9 @@ namespace tochiRes.osbTK.Api
         /// Keep only commands matching the kind or time range.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandFilterCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (CommandListResult)</returns>
         /// <summary>
         /// Collapse commands to a single constant span using the chosen flatten mode.
         /// </summary>
@@ -537,10 +537,10 @@ namespace tochiRes.osbTK.Api
         /// Collapse commands to a single constant span using the chosen flatten mode.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandFlattenCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> FlattenCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of CommandListResult</returns>
+        System.Threading.Tasks.Task<CommandListResult> FlattenCommandsAsync(CommandFlattenCommandsRequest commandFlattenCommandsRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Collapse commands to a single constant span using the chosen flatten mode.
@@ -549,9 +549,9 @@ namespace tochiRes.osbTK.Api
         /// Collapse commands to a single constant span using the chosen flatten mode.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandFlattenCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (CommandListResult)</returns>
         /// <summary>
         /// Map scalar command values through a scale and offset transform.
         /// </summary>
@@ -559,10 +559,10 @@ namespace tochiRes.osbTK.Api
         /// Map scalar command values through a scale and offset transform.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandMapCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> MapCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of CommandListResult</returns>
+        System.Threading.Tasks.Task<CommandListResult> MapCommandsAsync(CommandMapCommandsRequest commandMapCommandsRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Map scalar command values through a scale and offset transform.
@@ -571,9 +571,9 @@ namespace tochiRes.osbTK.Api
         /// Map scalar command values through a scale and offset transform.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandMapCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (CommandListResult)</returns>
         /// <summary>
         /// Merge adjacent continuous commands of the same kind within a tolerance.
         /// </summary>
@@ -581,10 +581,10 @@ namespace tochiRes.osbTK.Api
         /// Merge adjacent continuous commands of the same kind within a tolerance.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandMergeCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> MergeCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of CommandListResult</returns>
+        System.Threading.Tasks.Task<CommandListResult> MergeCommandsAsync(CommandMergeCommandsRequest commandMergeCommandsRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Merge adjacent continuous commands of the same kind within a tolerance.
@@ -593,9 +593,9 @@ namespace tochiRes.osbTK.Api
         /// Merge adjacent continuous commands of the same kind within a tolerance.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandMergeCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (CommandListResult)</returns>
         /// <summary>
         /// Round command times and scalar values to the requested steps.
         /// </summary>
@@ -603,10 +603,10 @@ namespace tochiRes.osbTK.Api
         /// Round command times and scalar values to the requested steps.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandQuantizeCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> QuantizeCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of CommandListResult</returns>
+        System.Threading.Tasks.Task<CommandListResult> QuantizeCommandsAsync(CommandQuantizeCommandsRequest commandQuantizeCommandsRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Round command times and scalar values to the requested steps.
@@ -615,9 +615,9 @@ namespace tochiRes.osbTK.Api
         /// Round command times and scalar values to the requested steps.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandQuantizeCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (CommandListResult)</returns>
         /// <summary>
         /// Add seeded jitter to command endpoint values within a range.
         /// </summary>
@@ -625,10 +625,10 @@ namespace tochiRes.osbTK.Api
         /// Add seeded jitter to command endpoint values within a range.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandRandomizeCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> RandomizeCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of CommandListResult</returns>
+        System.Threading.Tasks.Task<CommandListResult> RandomizeCommandsAsync(CommandRandomizeCommandsRequest commandRandomizeCommandsRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Add seeded jitter to command endpoint values within a range.
@@ -637,9 +637,9 @@ namespace tochiRes.osbTK.Api
         /// Add seeded jitter to command endpoint values within a range.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandRandomizeCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (CommandListResult)</returns>
         /// <summary>
         /// Remove commands matching the kind or time range.
         /// </summary>
@@ -647,10 +647,10 @@ namespace tochiRes.osbTK.Api
         /// Remove commands matching the kind or time range.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandRemoveCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> RemoveCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of CommandListResult</returns>
+        System.Threading.Tasks.Task<CommandListResult> RemoveCommandsAsync(CommandRemoveCommandsRequest commandRemoveCommandsRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Remove commands matching the kind or time range.
@@ -659,9 +659,9 @@ namespace tochiRes.osbTK.Api
         /// Remove commands matching the kind or time range.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandRemoveCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (CommandListResult)</returns>
         /// <summary>
         /// Reverse command order and values in time about a span.
         /// </summary>
@@ -669,10 +669,10 @@ namespace tochiRes.osbTK.Api
         /// Reverse command order and values in time about a span.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandReverseCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> ReverseCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of CommandListResult</returns>
+        System.Threading.Tasks.Task<CommandListResult> ReverseCommandsAsync(CommandReverseCommandsRequest commandReverseCommandsRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Reverse command order and values in time about a span.
@@ -681,9 +681,9 @@ namespace tochiRes.osbTK.Api
         /// Reverse command order and values in time about a span.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandReverseCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (CommandListResult)</returns>
         /// <summary>
         /// Scale command times about an anchor by a factor.
         /// </summary>
@@ -691,10 +691,10 @@ namespace tochiRes.osbTK.Api
         /// Scale command times about an anchor by a factor.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandScaleCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> ScaleCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of CommandListResult</returns>
+        System.Threading.Tasks.Task<CommandListResult> ScaleCommandsAsync(CommandScaleCommandsRequest commandScaleCommandsRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Scale command times about an anchor by a factor.
@@ -703,9 +703,9 @@ namespace tochiRes.osbTK.Api
         /// Scale command times about an anchor by a factor.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandScaleCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (CommandListResult)</returns>
         /// <summary>
         /// Select commands matching a kind and/or time range without mutating the input.
         /// </summary>
@@ -713,10 +713,10 @@ namespace tochiRes.osbTK.Api
         /// Select commands matching a kind and/or time range without mutating the input.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandSelectCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> SelectCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of CommandListResult</returns>
+        System.Threading.Tasks.Task<CommandListResult> SelectCommandsAsync(CommandSelectCommandsRequest commandSelectCommandsRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Select commands matching a kind and/or time range without mutating the input.
@@ -725,9 +725,9 @@ namespace tochiRes.osbTK.Api
         /// Select commands matching a kind and/or time range without mutating the input.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandSelectCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (CommandListResult)</returns>
         /// <summary>
         /// Set the easing function on every command in the set.
         /// </summary>
@@ -735,10 +735,10 @@ namespace tochiRes.osbTK.Api
         /// Set the easing function on every command in the set.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandSetEasingRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> SetEasingAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of CommandListResult</returns>
+        System.Threading.Tasks.Task<CommandListResult> SetEasingAsync(CommandSetEasingRequest commandSetEasingRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Set the easing function on every command in the set.
@@ -747,9 +747,9 @@ namespace tochiRes.osbTK.Api
         /// Set the easing function on every command in the set.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandSetEasingRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (CommandListResult)</returns>
         /// <summary>
         /// Shift every command&#39;s start and end time by a delta in milliseconds.
         /// </summary>
@@ -757,10 +757,10 @@ namespace tochiRes.osbTK.Api
         /// Shift every command&#39;s start and end time by a delta in milliseconds.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandShiftCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> ShiftCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of CommandListResult</returns>
+        System.Threading.Tasks.Task<CommandListResult> ShiftCommandsAsync(CommandShiftCommandsRequest commandShiftCommandsRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Shift every command&#39;s start and end time by a delta in milliseconds.
@@ -769,9 +769,9 @@ namespace tochiRes.osbTK.Api
         /// Shift every command&#39;s start and end time by a delta in milliseconds.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandShiftCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (CommandListResult)</returns>
         /// <summary>
         /// Split commands spanning a time into two linear pieces.
         /// </summary>
@@ -779,10 +779,10 @@ namespace tochiRes.osbTK.Api
         /// Split commands spanning a time into two linear pieces.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandSplitCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> SplitCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of CommandListResult</returns>
+        System.Threading.Tasks.Task<CommandListResult> SplitCommandsAsync(CommandSplitCommandsRequest commandSplitCommandsRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Split commands spanning a time into two linear pieces.
@@ -791,9 +791,9 @@ namespace tochiRes.osbTK.Api
         /// Split commands spanning a time into two linear pieces.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandSplitCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (CommandListResult)</returns>
         #endregion Asynchronous Operations
     }
 
@@ -1011,11 +1011,11 @@ namespace tochiRes.osbTK.Api
         /// Snap command times to a beat grid and quantize scalar values to a step. Snap command times to a beat grid and quantize scalar values to a step.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult AlignCommands(CommandHelperRequest commandHelperRequest)
+        /// <param name="commandAlignCommandsRequest"></param>
+        /// <returns>CommandListResult</returns>
+        public CommandListResult AlignCommands(CommandAlignCommandsRequest commandAlignCommandsRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _AlignCommandsWithHttpInfo(commandHelperRequest);
+            tochiRes.osbTK.Client.ApiResponse<CommandListResult> localVarResponse = _AlignCommandsWithHttpInfo(commandAlignCommandsRequest);
             return localVarResponse.Data;
         }
 
@@ -1023,13 +1023,13 @@ namespace tochiRes.osbTK.Api
         /// Snap command times to a beat grid and quantize scalar values to a step. Snap command times to a beat grid and quantize scalar values to a step.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _AlignCommandsWithHttpInfo(CommandHelperRequest commandHelperRequest)
+        /// <param name="commandAlignCommandsRequest"></param>
+        /// <returns>ApiResponse of CommandListResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<CommandListResult> _AlignCommandsWithHttpInfo(CommandAlignCommandsRequest commandAlignCommandsRequest)
         {
-            // verify the required parameter 'commandHelperRequest' is set
-            if (commandHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandHelperRequest' when calling CommandAPI->AlignCommands");
+            // verify the required parameter 'commandAlignCommandsRequest' is set
+            if (commandAlignCommandsRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandAlignCommandsRequest' when calling CommandAPI->AlignCommands");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -1048,11 +1048,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = commandHelperRequest;
+            localVarRequestOptions.Data = commandAlignCommandsRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Command.alignCommands", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<CommandListResult>("/bridge/Command.alignCommands", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1067,12 +1067,12 @@ namespace tochiRes.osbTK.Api
         /// Snap command times to a beat grid and quantize scalar values to a step. Snap command times to a beat grid and quantize scalar values to a step.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandAlignCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> AlignCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of CommandListResult</returns>
+        public async System.Threading.Tasks.Task<CommandListResult> AlignCommandsAsync(CommandAlignCommandsRequest commandAlignCommandsRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _AlignCommandsWithHttpInfoAsync(commandHelperRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<CommandListResult> localVarResponse = await _AlignCommandsWithHttpInfoAsync(commandAlignCommandsRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1080,14 +1080,14 @@ namespace tochiRes.osbTK.Api
         /// Snap command times to a beat grid and quantize scalar values to a step. Snap command times to a beat grid and quantize scalar values to a step.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandAlignCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _AlignCommandsWithHttpInfoAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (CommandListResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<CommandListResult>> _AlignCommandsWithHttpInfoAsync(CommandAlignCommandsRequest commandAlignCommandsRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'commandHelperRequest' is set
-            if (commandHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandHelperRequest' when calling CommandAPI->AlignCommands");
+            // verify the required parameter 'commandAlignCommandsRequest' is set
+            if (commandAlignCommandsRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandAlignCommandsRequest' when calling CommandAPI->AlignCommands");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -1108,12 +1108,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = commandHelperRequest;
+            localVarRequestOptions.Data = commandAlignCommandsRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Command.alignCommands", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<CommandListResult>("/bridge/Command.alignCommands", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -1128,11 +1128,11 @@ namespace tochiRes.osbTK.Api
         /// Re-ease command spans using a cubic-bezier control curve. Re-ease command spans using a cubic-bezier control curve.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult ApplyBezier(CommandHelperRequest commandHelperRequest)
+        /// <param name="commandApplyBezierRequest"></param>
+        /// <returns>CommandListResult</returns>
+        public CommandListResult ApplyBezier(CommandApplyBezierRequest commandApplyBezierRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _ApplyBezierWithHttpInfo(commandHelperRequest);
+            tochiRes.osbTK.Client.ApiResponse<CommandListResult> localVarResponse = _ApplyBezierWithHttpInfo(commandApplyBezierRequest);
             return localVarResponse.Data;
         }
 
@@ -1140,13 +1140,13 @@ namespace tochiRes.osbTK.Api
         /// Re-ease command spans using a cubic-bezier control curve. Re-ease command spans using a cubic-bezier control curve.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _ApplyBezierWithHttpInfo(CommandHelperRequest commandHelperRequest)
+        /// <param name="commandApplyBezierRequest"></param>
+        /// <returns>ApiResponse of CommandListResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<CommandListResult> _ApplyBezierWithHttpInfo(CommandApplyBezierRequest commandApplyBezierRequest)
         {
-            // verify the required parameter 'commandHelperRequest' is set
-            if (commandHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandHelperRequest' when calling CommandAPI->ApplyBezier");
+            // verify the required parameter 'commandApplyBezierRequest' is set
+            if (commandApplyBezierRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandApplyBezierRequest' when calling CommandAPI->ApplyBezier");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -1165,11 +1165,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = commandHelperRequest;
+            localVarRequestOptions.Data = commandApplyBezierRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Command.applyBezier", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<CommandListResult>("/bridge/Command.applyBezier", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1184,12 +1184,12 @@ namespace tochiRes.osbTK.Api
         /// Re-ease command spans using a cubic-bezier control curve. Re-ease command spans using a cubic-bezier control curve.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandApplyBezierRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> ApplyBezierAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of CommandListResult</returns>
+        public async System.Threading.Tasks.Task<CommandListResult> ApplyBezierAsync(CommandApplyBezierRequest commandApplyBezierRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _ApplyBezierWithHttpInfoAsync(commandHelperRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<CommandListResult> localVarResponse = await _ApplyBezierWithHttpInfoAsync(commandApplyBezierRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1197,14 +1197,14 @@ namespace tochiRes.osbTK.Api
         /// Re-ease command spans using a cubic-bezier control curve. Re-ease command spans using a cubic-bezier control curve.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandApplyBezierRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _ApplyBezierWithHttpInfoAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (CommandListResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<CommandListResult>> _ApplyBezierWithHttpInfoAsync(CommandApplyBezierRequest commandApplyBezierRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'commandHelperRequest' is set
-            if (commandHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandHelperRequest' when calling CommandAPI->ApplyBezier");
+            // verify the required parameter 'commandApplyBezierRequest' is set
+            if (commandApplyBezierRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandApplyBezierRequest' when calling CommandAPI->ApplyBezier");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -1225,12 +1225,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = commandHelperRequest;
+            localVarRequestOptions.Data = commandApplyBezierRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Command.applyBezier", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<CommandListResult>("/bridge/Command.applyBezier", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -1245,11 +1245,11 @@ namespace tochiRes.osbTK.Api
         /// Re-ease command spans using the requested easing function. Re-ease command spans using the requested easing function.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult ApplyEasing(CommandHelperRequest commandHelperRequest)
+        /// <param name="commandApplyEasingRequest"></param>
+        /// <returns>CommandListResult</returns>
+        public CommandListResult ApplyEasing(CommandApplyEasingRequest commandApplyEasingRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _ApplyEasingWithHttpInfo(commandHelperRequest);
+            tochiRes.osbTK.Client.ApiResponse<CommandListResult> localVarResponse = _ApplyEasingWithHttpInfo(commandApplyEasingRequest);
             return localVarResponse.Data;
         }
 
@@ -1257,13 +1257,13 @@ namespace tochiRes.osbTK.Api
         /// Re-ease command spans using the requested easing function. Re-ease command spans using the requested easing function.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _ApplyEasingWithHttpInfo(CommandHelperRequest commandHelperRequest)
+        /// <param name="commandApplyEasingRequest"></param>
+        /// <returns>ApiResponse of CommandListResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<CommandListResult> _ApplyEasingWithHttpInfo(CommandApplyEasingRequest commandApplyEasingRequest)
         {
-            // verify the required parameter 'commandHelperRequest' is set
-            if (commandHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandHelperRequest' when calling CommandAPI->ApplyEasing");
+            // verify the required parameter 'commandApplyEasingRequest' is set
+            if (commandApplyEasingRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandApplyEasingRequest' when calling CommandAPI->ApplyEasing");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -1282,11 +1282,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = commandHelperRequest;
+            localVarRequestOptions.Data = commandApplyEasingRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Command.applyEasing", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<CommandListResult>("/bridge/Command.applyEasing", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1301,12 +1301,12 @@ namespace tochiRes.osbTK.Api
         /// Re-ease command spans using the requested easing function. Re-ease command spans using the requested easing function.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandApplyEasingRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> ApplyEasingAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of CommandListResult</returns>
+        public async System.Threading.Tasks.Task<CommandListResult> ApplyEasingAsync(CommandApplyEasingRequest commandApplyEasingRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _ApplyEasingWithHttpInfoAsync(commandHelperRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<CommandListResult> localVarResponse = await _ApplyEasingWithHttpInfoAsync(commandApplyEasingRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1314,14 +1314,14 @@ namespace tochiRes.osbTK.Api
         /// Re-ease command spans using the requested easing function. Re-ease command spans using the requested easing function.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandApplyEasingRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _ApplyEasingWithHttpInfoAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (CommandListResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<CommandListResult>> _ApplyEasingWithHttpInfoAsync(CommandApplyEasingRequest commandApplyEasingRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'commandHelperRequest' is set
-            if (commandHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandHelperRequest' when calling CommandAPI->ApplyEasing");
+            // verify the required parameter 'commandApplyEasingRequest' is set
+            if (commandApplyEasingRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandApplyEasingRequest' when calling CommandAPI->ApplyEasing");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -1342,12 +1342,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = commandHelperRequest;
+            localVarRequestOptions.Data = commandApplyEasingRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Command.applyEasing", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<CommandListResult>("/bridge/Command.applyEasing", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -1479,11 +1479,11 @@ namespace tochiRes.osbTK.Api
         /// Clone a command set several times, shifting each copy by an offset in milliseconds. Clone a command set several times, shifting each copy by an offset in milliseconds.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult DuplicateCommands(CommandHelperRequest commandHelperRequest)
+        /// <param name="commandDuplicateCommandsRequest"></param>
+        /// <returns>CommandListResult</returns>
+        public CommandListResult DuplicateCommands(CommandDuplicateCommandsRequest commandDuplicateCommandsRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _DuplicateCommandsWithHttpInfo(commandHelperRequest);
+            tochiRes.osbTK.Client.ApiResponse<CommandListResult> localVarResponse = _DuplicateCommandsWithHttpInfo(commandDuplicateCommandsRequest);
             return localVarResponse.Data;
         }
 
@@ -1491,13 +1491,13 @@ namespace tochiRes.osbTK.Api
         /// Clone a command set several times, shifting each copy by an offset in milliseconds. Clone a command set several times, shifting each copy by an offset in milliseconds.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _DuplicateCommandsWithHttpInfo(CommandHelperRequest commandHelperRequest)
+        /// <param name="commandDuplicateCommandsRequest"></param>
+        /// <returns>ApiResponse of CommandListResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<CommandListResult> _DuplicateCommandsWithHttpInfo(CommandDuplicateCommandsRequest commandDuplicateCommandsRequest)
         {
-            // verify the required parameter 'commandHelperRequest' is set
-            if (commandHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandHelperRequest' when calling CommandAPI->DuplicateCommands");
+            // verify the required parameter 'commandDuplicateCommandsRequest' is set
+            if (commandDuplicateCommandsRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandDuplicateCommandsRequest' when calling CommandAPI->DuplicateCommands");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -1516,11 +1516,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = commandHelperRequest;
+            localVarRequestOptions.Data = commandDuplicateCommandsRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Command.duplicateCommands", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<CommandListResult>("/bridge/Command.duplicateCommands", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1535,12 +1535,12 @@ namespace tochiRes.osbTK.Api
         /// Clone a command set several times, shifting each copy by an offset in milliseconds. Clone a command set several times, shifting each copy by an offset in milliseconds.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandDuplicateCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> DuplicateCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of CommandListResult</returns>
+        public async System.Threading.Tasks.Task<CommandListResult> DuplicateCommandsAsync(CommandDuplicateCommandsRequest commandDuplicateCommandsRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _DuplicateCommandsWithHttpInfoAsync(commandHelperRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<CommandListResult> localVarResponse = await _DuplicateCommandsWithHttpInfoAsync(commandDuplicateCommandsRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1548,14 +1548,14 @@ namespace tochiRes.osbTK.Api
         /// Clone a command set several times, shifting each copy by an offset in milliseconds. Clone a command set several times, shifting each copy by an offset in milliseconds.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandDuplicateCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _DuplicateCommandsWithHttpInfoAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (CommandListResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<CommandListResult>> _DuplicateCommandsWithHttpInfoAsync(CommandDuplicateCommandsRequest commandDuplicateCommandsRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'commandHelperRequest' is set
-            if (commandHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandHelperRequest' when calling CommandAPI->DuplicateCommands");
+            // verify the required parameter 'commandDuplicateCommandsRequest' is set
+            if (commandDuplicateCommandsRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandDuplicateCommandsRequest' when calling CommandAPI->DuplicateCommands");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -1576,12 +1576,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = commandHelperRequest;
+            localVarRequestOptions.Data = commandDuplicateCommandsRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Command.duplicateCommands", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<CommandListResult>("/bridge/Command.duplicateCommands", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -1596,11 +1596,11 @@ namespace tochiRes.osbTK.Api
         /// Keep only commands matching the kind or time range. Keep only commands matching the kind or time range.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult FilterCommands(CommandHelperRequest commandHelperRequest)
+        /// <param name="commandFilterCommandsRequest"></param>
+        /// <returns>CommandListResult</returns>
+        public CommandListResult FilterCommands(CommandFilterCommandsRequest commandFilterCommandsRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _FilterCommandsWithHttpInfo(commandHelperRequest);
+            tochiRes.osbTK.Client.ApiResponse<CommandListResult> localVarResponse = _FilterCommandsWithHttpInfo(commandFilterCommandsRequest);
             return localVarResponse.Data;
         }
 
@@ -1608,13 +1608,13 @@ namespace tochiRes.osbTK.Api
         /// Keep only commands matching the kind or time range. Keep only commands matching the kind or time range.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _FilterCommandsWithHttpInfo(CommandHelperRequest commandHelperRequest)
+        /// <param name="commandFilterCommandsRequest"></param>
+        /// <returns>ApiResponse of CommandListResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<CommandListResult> _FilterCommandsWithHttpInfo(CommandFilterCommandsRequest commandFilterCommandsRequest)
         {
-            // verify the required parameter 'commandHelperRequest' is set
-            if (commandHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandHelperRequest' when calling CommandAPI->FilterCommands");
+            // verify the required parameter 'commandFilterCommandsRequest' is set
+            if (commandFilterCommandsRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandFilterCommandsRequest' when calling CommandAPI->FilterCommands");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -1633,11 +1633,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = commandHelperRequest;
+            localVarRequestOptions.Data = commandFilterCommandsRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Command.filterCommands", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<CommandListResult>("/bridge/Command.filterCommands", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1652,12 +1652,12 @@ namespace tochiRes.osbTK.Api
         /// Keep only commands matching the kind or time range. Keep only commands matching the kind or time range.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandFilterCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> FilterCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of CommandListResult</returns>
+        public async System.Threading.Tasks.Task<CommandListResult> FilterCommandsAsync(CommandFilterCommandsRequest commandFilterCommandsRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _FilterCommandsWithHttpInfoAsync(commandHelperRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<CommandListResult> localVarResponse = await _FilterCommandsWithHttpInfoAsync(commandFilterCommandsRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1665,14 +1665,14 @@ namespace tochiRes.osbTK.Api
         /// Keep only commands matching the kind or time range. Keep only commands matching the kind or time range.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandFilterCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _FilterCommandsWithHttpInfoAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (CommandListResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<CommandListResult>> _FilterCommandsWithHttpInfoAsync(CommandFilterCommandsRequest commandFilterCommandsRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'commandHelperRequest' is set
-            if (commandHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandHelperRequest' when calling CommandAPI->FilterCommands");
+            // verify the required parameter 'commandFilterCommandsRequest' is set
+            if (commandFilterCommandsRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandFilterCommandsRequest' when calling CommandAPI->FilterCommands");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -1693,12 +1693,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = commandHelperRequest;
+            localVarRequestOptions.Data = commandFilterCommandsRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Command.filterCommands", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<CommandListResult>("/bridge/Command.filterCommands", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -1713,11 +1713,11 @@ namespace tochiRes.osbTK.Api
         /// Collapse commands to a single constant span using the chosen flatten mode. Collapse commands to a single constant span using the chosen flatten mode.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult FlattenCommands(CommandHelperRequest commandHelperRequest)
+        /// <param name="commandFlattenCommandsRequest"></param>
+        /// <returns>CommandListResult</returns>
+        public CommandListResult FlattenCommands(CommandFlattenCommandsRequest commandFlattenCommandsRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _FlattenCommandsWithHttpInfo(commandHelperRequest);
+            tochiRes.osbTK.Client.ApiResponse<CommandListResult> localVarResponse = _FlattenCommandsWithHttpInfo(commandFlattenCommandsRequest);
             return localVarResponse.Data;
         }
 
@@ -1725,13 +1725,13 @@ namespace tochiRes.osbTK.Api
         /// Collapse commands to a single constant span using the chosen flatten mode. Collapse commands to a single constant span using the chosen flatten mode.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _FlattenCommandsWithHttpInfo(CommandHelperRequest commandHelperRequest)
+        /// <param name="commandFlattenCommandsRequest"></param>
+        /// <returns>ApiResponse of CommandListResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<CommandListResult> _FlattenCommandsWithHttpInfo(CommandFlattenCommandsRequest commandFlattenCommandsRequest)
         {
-            // verify the required parameter 'commandHelperRequest' is set
-            if (commandHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandHelperRequest' when calling CommandAPI->FlattenCommands");
+            // verify the required parameter 'commandFlattenCommandsRequest' is set
+            if (commandFlattenCommandsRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandFlattenCommandsRequest' when calling CommandAPI->FlattenCommands");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -1750,11 +1750,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = commandHelperRequest;
+            localVarRequestOptions.Data = commandFlattenCommandsRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Command.flattenCommands", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<CommandListResult>("/bridge/Command.flattenCommands", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1769,12 +1769,12 @@ namespace tochiRes.osbTK.Api
         /// Collapse commands to a single constant span using the chosen flatten mode. Collapse commands to a single constant span using the chosen flatten mode.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandFlattenCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> FlattenCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of CommandListResult</returns>
+        public async System.Threading.Tasks.Task<CommandListResult> FlattenCommandsAsync(CommandFlattenCommandsRequest commandFlattenCommandsRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _FlattenCommandsWithHttpInfoAsync(commandHelperRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<CommandListResult> localVarResponse = await _FlattenCommandsWithHttpInfoAsync(commandFlattenCommandsRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1782,14 +1782,14 @@ namespace tochiRes.osbTK.Api
         /// Collapse commands to a single constant span using the chosen flatten mode. Collapse commands to a single constant span using the chosen flatten mode.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandFlattenCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _FlattenCommandsWithHttpInfoAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (CommandListResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<CommandListResult>> _FlattenCommandsWithHttpInfoAsync(CommandFlattenCommandsRequest commandFlattenCommandsRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'commandHelperRequest' is set
-            if (commandHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandHelperRequest' when calling CommandAPI->FlattenCommands");
+            // verify the required parameter 'commandFlattenCommandsRequest' is set
+            if (commandFlattenCommandsRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandFlattenCommandsRequest' when calling CommandAPI->FlattenCommands");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -1810,12 +1810,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = commandHelperRequest;
+            localVarRequestOptions.Data = commandFlattenCommandsRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Command.flattenCommands", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<CommandListResult>("/bridge/Command.flattenCommands", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -1830,11 +1830,11 @@ namespace tochiRes.osbTK.Api
         /// Map scalar command values through a scale and offset transform. Map scalar command values through a scale and offset transform.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult MapCommands(CommandHelperRequest commandHelperRequest)
+        /// <param name="commandMapCommandsRequest"></param>
+        /// <returns>CommandListResult</returns>
+        public CommandListResult MapCommands(CommandMapCommandsRequest commandMapCommandsRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _MapCommandsWithHttpInfo(commandHelperRequest);
+            tochiRes.osbTK.Client.ApiResponse<CommandListResult> localVarResponse = _MapCommandsWithHttpInfo(commandMapCommandsRequest);
             return localVarResponse.Data;
         }
 
@@ -1842,13 +1842,13 @@ namespace tochiRes.osbTK.Api
         /// Map scalar command values through a scale and offset transform. Map scalar command values through a scale and offset transform.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _MapCommandsWithHttpInfo(CommandHelperRequest commandHelperRequest)
+        /// <param name="commandMapCommandsRequest"></param>
+        /// <returns>ApiResponse of CommandListResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<CommandListResult> _MapCommandsWithHttpInfo(CommandMapCommandsRequest commandMapCommandsRequest)
         {
-            // verify the required parameter 'commandHelperRequest' is set
-            if (commandHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandHelperRequest' when calling CommandAPI->MapCommands");
+            // verify the required parameter 'commandMapCommandsRequest' is set
+            if (commandMapCommandsRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandMapCommandsRequest' when calling CommandAPI->MapCommands");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -1867,11 +1867,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = commandHelperRequest;
+            localVarRequestOptions.Data = commandMapCommandsRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Command.mapCommands", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<CommandListResult>("/bridge/Command.mapCommands", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1886,12 +1886,12 @@ namespace tochiRes.osbTK.Api
         /// Map scalar command values through a scale and offset transform. Map scalar command values through a scale and offset transform.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandMapCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> MapCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of CommandListResult</returns>
+        public async System.Threading.Tasks.Task<CommandListResult> MapCommandsAsync(CommandMapCommandsRequest commandMapCommandsRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _MapCommandsWithHttpInfoAsync(commandHelperRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<CommandListResult> localVarResponse = await _MapCommandsWithHttpInfoAsync(commandMapCommandsRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1899,14 +1899,14 @@ namespace tochiRes.osbTK.Api
         /// Map scalar command values through a scale and offset transform. Map scalar command values through a scale and offset transform.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandMapCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _MapCommandsWithHttpInfoAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (CommandListResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<CommandListResult>> _MapCommandsWithHttpInfoAsync(CommandMapCommandsRequest commandMapCommandsRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'commandHelperRequest' is set
-            if (commandHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandHelperRequest' when calling CommandAPI->MapCommands");
+            // verify the required parameter 'commandMapCommandsRequest' is set
+            if (commandMapCommandsRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandMapCommandsRequest' when calling CommandAPI->MapCommands");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -1927,12 +1927,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = commandHelperRequest;
+            localVarRequestOptions.Data = commandMapCommandsRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Command.mapCommands", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<CommandListResult>("/bridge/Command.mapCommands", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -1947,11 +1947,11 @@ namespace tochiRes.osbTK.Api
         /// Merge adjacent continuous commands of the same kind within a tolerance. Merge adjacent continuous commands of the same kind within a tolerance.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult MergeCommands(CommandHelperRequest commandHelperRequest)
+        /// <param name="commandMergeCommandsRequest"></param>
+        /// <returns>CommandListResult</returns>
+        public CommandListResult MergeCommands(CommandMergeCommandsRequest commandMergeCommandsRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _MergeCommandsWithHttpInfo(commandHelperRequest);
+            tochiRes.osbTK.Client.ApiResponse<CommandListResult> localVarResponse = _MergeCommandsWithHttpInfo(commandMergeCommandsRequest);
             return localVarResponse.Data;
         }
 
@@ -1959,13 +1959,13 @@ namespace tochiRes.osbTK.Api
         /// Merge adjacent continuous commands of the same kind within a tolerance. Merge adjacent continuous commands of the same kind within a tolerance.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _MergeCommandsWithHttpInfo(CommandHelperRequest commandHelperRequest)
+        /// <param name="commandMergeCommandsRequest"></param>
+        /// <returns>ApiResponse of CommandListResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<CommandListResult> _MergeCommandsWithHttpInfo(CommandMergeCommandsRequest commandMergeCommandsRequest)
         {
-            // verify the required parameter 'commandHelperRequest' is set
-            if (commandHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandHelperRequest' when calling CommandAPI->MergeCommands");
+            // verify the required parameter 'commandMergeCommandsRequest' is set
+            if (commandMergeCommandsRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandMergeCommandsRequest' when calling CommandAPI->MergeCommands");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -1984,11 +1984,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = commandHelperRequest;
+            localVarRequestOptions.Data = commandMergeCommandsRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Command.mergeCommands", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<CommandListResult>("/bridge/Command.mergeCommands", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -2003,12 +2003,12 @@ namespace tochiRes.osbTK.Api
         /// Merge adjacent continuous commands of the same kind within a tolerance. Merge adjacent continuous commands of the same kind within a tolerance.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandMergeCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> MergeCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of CommandListResult</returns>
+        public async System.Threading.Tasks.Task<CommandListResult> MergeCommandsAsync(CommandMergeCommandsRequest commandMergeCommandsRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _MergeCommandsWithHttpInfoAsync(commandHelperRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<CommandListResult> localVarResponse = await _MergeCommandsWithHttpInfoAsync(commandMergeCommandsRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2016,14 +2016,14 @@ namespace tochiRes.osbTK.Api
         /// Merge adjacent continuous commands of the same kind within a tolerance. Merge adjacent continuous commands of the same kind within a tolerance.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandMergeCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _MergeCommandsWithHttpInfoAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (CommandListResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<CommandListResult>> _MergeCommandsWithHttpInfoAsync(CommandMergeCommandsRequest commandMergeCommandsRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'commandHelperRequest' is set
-            if (commandHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandHelperRequest' when calling CommandAPI->MergeCommands");
+            // verify the required parameter 'commandMergeCommandsRequest' is set
+            if (commandMergeCommandsRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandMergeCommandsRequest' when calling CommandAPI->MergeCommands");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2044,12 +2044,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = commandHelperRequest;
+            localVarRequestOptions.Data = commandMergeCommandsRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Command.mergeCommands", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<CommandListResult>("/bridge/Command.mergeCommands", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -2064,11 +2064,11 @@ namespace tochiRes.osbTK.Api
         /// Round command times and scalar values to the requested steps. Round command times and scalar values to the requested steps.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult QuantizeCommands(CommandHelperRequest commandHelperRequest)
+        /// <param name="commandQuantizeCommandsRequest"></param>
+        /// <returns>CommandListResult</returns>
+        public CommandListResult QuantizeCommands(CommandQuantizeCommandsRequest commandQuantizeCommandsRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _QuantizeCommandsWithHttpInfo(commandHelperRequest);
+            tochiRes.osbTK.Client.ApiResponse<CommandListResult> localVarResponse = _QuantizeCommandsWithHttpInfo(commandQuantizeCommandsRequest);
             return localVarResponse.Data;
         }
 
@@ -2076,13 +2076,13 @@ namespace tochiRes.osbTK.Api
         /// Round command times and scalar values to the requested steps. Round command times and scalar values to the requested steps.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _QuantizeCommandsWithHttpInfo(CommandHelperRequest commandHelperRequest)
+        /// <param name="commandQuantizeCommandsRequest"></param>
+        /// <returns>ApiResponse of CommandListResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<CommandListResult> _QuantizeCommandsWithHttpInfo(CommandQuantizeCommandsRequest commandQuantizeCommandsRequest)
         {
-            // verify the required parameter 'commandHelperRequest' is set
-            if (commandHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandHelperRequest' when calling CommandAPI->QuantizeCommands");
+            // verify the required parameter 'commandQuantizeCommandsRequest' is set
+            if (commandQuantizeCommandsRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandQuantizeCommandsRequest' when calling CommandAPI->QuantizeCommands");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -2101,11 +2101,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = commandHelperRequest;
+            localVarRequestOptions.Data = commandQuantizeCommandsRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Command.quantizeCommands", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<CommandListResult>("/bridge/Command.quantizeCommands", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -2120,12 +2120,12 @@ namespace tochiRes.osbTK.Api
         /// Round command times and scalar values to the requested steps. Round command times and scalar values to the requested steps.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandQuantizeCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> QuantizeCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of CommandListResult</returns>
+        public async System.Threading.Tasks.Task<CommandListResult> QuantizeCommandsAsync(CommandQuantizeCommandsRequest commandQuantizeCommandsRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _QuantizeCommandsWithHttpInfoAsync(commandHelperRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<CommandListResult> localVarResponse = await _QuantizeCommandsWithHttpInfoAsync(commandQuantizeCommandsRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2133,14 +2133,14 @@ namespace tochiRes.osbTK.Api
         /// Round command times and scalar values to the requested steps. Round command times and scalar values to the requested steps.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandQuantizeCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _QuantizeCommandsWithHttpInfoAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (CommandListResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<CommandListResult>> _QuantizeCommandsWithHttpInfoAsync(CommandQuantizeCommandsRequest commandQuantizeCommandsRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'commandHelperRequest' is set
-            if (commandHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandHelperRequest' when calling CommandAPI->QuantizeCommands");
+            // verify the required parameter 'commandQuantizeCommandsRequest' is set
+            if (commandQuantizeCommandsRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandQuantizeCommandsRequest' when calling CommandAPI->QuantizeCommands");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2161,12 +2161,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = commandHelperRequest;
+            localVarRequestOptions.Data = commandQuantizeCommandsRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Command.quantizeCommands", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<CommandListResult>("/bridge/Command.quantizeCommands", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -2181,11 +2181,11 @@ namespace tochiRes.osbTK.Api
         /// Add seeded jitter to command endpoint values within a range. Add seeded jitter to command endpoint values within a range.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult RandomizeCommands(CommandHelperRequest commandHelperRequest)
+        /// <param name="commandRandomizeCommandsRequest"></param>
+        /// <returns>CommandListResult</returns>
+        public CommandListResult RandomizeCommands(CommandRandomizeCommandsRequest commandRandomizeCommandsRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _RandomizeCommandsWithHttpInfo(commandHelperRequest);
+            tochiRes.osbTK.Client.ApiResponse<CommandListResult> localVarResponse = _RandomizeCommandsWithHttpInfo(commandRandomizeCommandsRequest);
             return localVarResponse.Data;
         }
 
@@ -2193,13 +2193,13 @@ namespace tochiRes.osbTK.Api
         /// Add seeded jitter to command endpoint values within a range. Add seeded jitter to command endpoint values within a range.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _RandomizeCommandsWithHttpInfo(CommandHelperRequest commandHelperRequest)
+        /// <param name="commandRandomizeCommandsRequest"></param>
+        /// <returns>ApiResponse of CommandListResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<CommandListResult> _RandomizeCommandsWithHttpInfo(CommandRandomizeCommandsRequest commandRandomizeCommandsRequest)
         {
-            // verify the required parameter 'commandHelperRequest' is set
-            if (commandHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandHelperRequest' when calling CommandAPI->RandomizeCommands");
+            // verify the required parameter 'commandRandomizeCommandsRequest' is set
+            if (commandRandomizeCommandsRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandRandomizeCommandsRequest' when calling CommandAPI->RandomizeCommands");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -2218,11 +2218,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = commandHelperRequest;
+            localVarRequestOptions.Data = commandRandomizeCommandsRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Command.randomizeCommands", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<CommandListResult>("/bridge/Command.randomizeCommands", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -2237,12 +2237,12 @@ namespace tochiRes.osbTK.Api
         /// Add seeded jitter to command endpoint values within a range. Add seeded jitter to command endpoint values within a range.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandRandomizeCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> RandomizeCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of CommandListResult</returns>
+        public async System.Threading.Tasks.Task<CommandListResult> RandomizeCommandsAsync(CommandRandomizeCommandsRequest commandRandomizeCommandsRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _RandomizeCommandsWithHttpInfoAsync(commandHelperRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<CommandListResult> localVarResponse = await _RandomizeCommandsWithHttpInfoAsync(commandRandomizeCommandsRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2250,14 +2250,14 @@ namespace tochiRes.osbTK.Api
         /// Add seeded jitter to command endpoint values within a range. Add seeded jitter to command endpoint values within a range.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandRandomizeCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _RandomizeCommandsWithHttpInfoAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (CommandListResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<CommandListResult>> _RandomizeCommandsWithHttpInfoAsync(CommandRandomizeCommandsRequest commandRandomizeCommandsRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'commandHelperRequest' is set
-            if (commandHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandHelperRequest' when calling CommandAPI->RandomizeCommands");
+            // verify the required parameter 'commandRandomizeCommandsRequest' is set
+            if (commandRandomizeCommandsRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandRandomizeCommandsRequest' when calling CommandAPI->RandomizeCommands");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2278,12 +2278,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = commandHelperRequest;
+            localVarRequestOptions.Data = commandRandomizeCommandsRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Command.randomizeCommands", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<CommandListResult>("/bridge/Command.randomizeCommands", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -2298,11 +2298,11 @@ namespace tochiRes.osbTK.Api
         /// Remove commands matching the kind or time range. Remove commands matching the kind or time range.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult RemoveCommands(CommandHelperRequest commandHelperRequest)
+        /// <param name="commandRemoveCommandsRequest"></param>
+        /// <returns>CommandListResult</returns>
+        public CommandListResult RemoveCommands(CommandRemoveCommandsRequest commandRemoveCommandsRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _RemoveCommandsWithHttpInfo(commandHelperRequest);
+            tochiRes.osbTK.Client.ApiResponse<CommandListResult> localVarResponse = _RemoveCommandsWithHttpInfo(commandRemoveCommandsRequest);
             return localVarResponse.Data;
         }
 
@@ -2310,13 +2310,13 @@ namespace tochiRes.osbTK.Api
         /// Remove commands matching the kind or time range. Remove commands matching the kind or time range.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _RemoveCommandsWithHttpInfo(CommandHelperRequest commandHelperRequest)
+        /// <param name="commandRemoveCommandsRequest"></param>
+        /// <returns>ApiResponse of CommandListResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<CommandListResult> _RemoveCommandsWithHttpInfo(CommandRemoveCommandsRequest commandRemoveCommandsRequest)
         {
-            // verify the required parameter 'commandHelperRequest' is set
-            if (commandHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandHelperRequest' when calling CommandAPI->RemoveCommands");
+            // verify the required parameter 'commandRemoveCommandsRequest' is set
+            if (commandRemoveCommandsRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandRemoveCommandsRequest' when calling CommandAPI->RemoveCommands");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -2335,11 +2335,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = commandHelperRequest;
+            localVarRequestOptions.Data = commandRemoveCommandsRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Command.removeCommands", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<CommandListResult>("/bridge/Command.removeCommands", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -2354,12 +2354,12 @@ namespace tochiRes.osbTK.Api
         /// Remove commands matching the kind or time range. Remove commands matching the kind or time range.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandRemoveCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> RemoveCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of CommandListResult</returns>
+        public async System.Threading.Tasks.Task<CommandListResult> RemoveCommandsAsync(CommandRemoveCommandsRequest commandRemoveCommandsRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _RemoveCommandsWithHttpInfoAsync(commandHelperRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<CommandListResult> localVarResponse = await _RemoveCommandsWithHttpInfoAsync(commandRemoveCommandsRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2367,14 +2367,14 @@ namespace tochiRes.osbTK.Api
         /// Remove commands matching the kind or time range. Remove commands matching the kind or time range.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandRemoveCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _RemoveCommandsWithHttpInfoAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (CommandListResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<CommandListResult>> _RemoveCommandsWithHttpInfoAsync(CommandRemoveCommandsRequest commandRemoveCommandsRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'commandHelperRequest' is set
-            if (commandHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandHelperRequest' when calling CommandAPI->RemoveCommands");
+            // verify the required parameter 'commandRemoveCommandsRequest' is set
+            if (commandRemoveCommandsRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandRemoveCommandsRequest' when calling CommandAPI->RemoveCommands");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2395,12 +2395,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = commandHelperRequest;
+            localVarRequestOptions.Data = commandRemoveCommandsRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Command.removeCommands", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<CommandListResult>("/bridge/Command.removeCommands", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -2415,11 +2415,11 @@ namespace tochiRes.osbTK.Api
         /// Reverse command order and values in time about a span. Reverse command order and values in time about a span.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult ReverseCommands(CommandHelperRequest commandHelperRequest)
+        /// <param name="commandReverseCommandsRequest"></param>
+        /// <returns>CommandListResult</returns>
+        public CommandListResult ReverseCommands(CommandReverseCommandsRequest commandReverseCommandsRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _ReverseCommandsWithHttpInfo(commandHelperRequest);
+            tochiRes.osbTK.Client.ApiResponse<CommandListResult> localVarResponse = _ReverseCommandsWithHttpInfo(commandReverseCommandsRequest);
             return localVarResponse.Data;
         }
 
@@ -2427,13 +2427,13 @@ namespace tochiRes.osbTK.Api
         /// Reverse command order and values in time about a span. Reverse command order and values in time about a span.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _ReverseCommandsWithHttpInfo(CommandHelperRequest commandHelperRequest)
+        /// <param name="commandReverseCommandsRequest"></param>
+        /// <returns>ApiResponse of CommandListResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<CommandListResult> _ReverseCommandsWithHttpInfo(CommandReverseCommandsRequest commandReverseCommandsRequest)
         {
-            // verify the required parameter 'commandHelperRequest' is set
-            if (commandHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandHelperRequest' when calling CommandAPI->ReverseCommands");
+            // verify the required parameter 'commandReverseCommandsRequest' is set
+            if (commandReverseCommandsRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandReverseCommandsRequest' when calling CommandAPI->ReverseCommands");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -2452,11 +2452,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = commandHelperRequest;
+            localVarRequestOptions.Data = commandReverseCommandsRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Command.reverseCommands", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<CommandListResult>("/bridge/Command.reverseCommands", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -2471,12 +2471,12 @@ namespace tochiRes.osbTK.Api
         /// Reverse command order and values in time about a span. Reverse command order and values in time about a span.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandReverseCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> ReverseCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of CommandListResult</returns>
+        public async System.Threading.Tasks.Task<CommandListResult> ReverseCommandsAsync(CommandReverseCommandsRequest commandReverseCommandsRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _ReverseCommandsWithHttpInfoAsync(commandHelperRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<CommandListResult> localVarResponse = await _ReverseCommandsWithHttpInfoAsync(commandReverseCommandsRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2484,14 +2484,14 @@ namespace tochiRes.osbTK.Api
         /// Reverse command order and values in time about a span. Reverse command order and values in time about a span.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandReverseCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _ReverseCommandsWithHttpInfoAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (CommandListResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<CommandListResult>> _ReverseCommandsWithHttpInfoAsync(CommandReverseCommandsRequest commandReverseCommandsRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'commandHelperRequest' is set
-            if (commandHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandHelperRequest' when calling CommandAPI->ReverseCommands");
+            // verify the required parameter 'commandReverseCommandsRequest' is set
+            if (commandReverseCommandsRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandReverseCommandsRequest' when calling CommandAPI->ReverseCommands");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2512,12 +2512,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = commandHelperRequest;
+            localVarRequestOptions.Data = commandReverseCommandsRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Command.reverseCommands", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<CommandListResult>("/bridge/Command.reverseCommands", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -2532,11 +2532,11 @@ namespace tochiRes.osbTK.Api
         /// Scale command times about an anchor by a factor. Scale command times about an anchor by a factor.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult ScaleCommands(CommandHelperRequest commandHelperRequest)
+        /// <param name="commandScaleCommandsRequest"></param>
+        /// <returns>CommandListResult</returns>
+        public CommandListResult ScaleCommands(CommandScaleCommandsRequest commandScaleCommandsRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _ScaleCommandsWithHttpInfo(commandHelperRequest);
+            tochiRes.osbTK.Client.ApiResponse<CommandListResult> localVarResponse = _ScaleCommandsWithHttpInfo(commandScaleCommandsRequest);
             return localVarResponse.Data;
         }
 
@@ -2544,13 +2544,13 @@ namespace tochiRes.osbTK.Api
         /// Scale command times about an anchor by a factor. Scale command times about an anchor by a factor.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _ScaleCommandsWithHttpInfo(CommandHelperRequest commandHelperRequest)
+        /// <param name="commandScaleCommandsRequest"></param>
+        /// <returns>ApiResponse of CommandListResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<CommandListResult> _ScaleCommandsWithHttpInfo(CommandScaleCommandsRequest commandScaleCommandsRequest)
         {
-            // verify the required parameter 'commandHelperRequest' is set
-            if (commandHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandHelperRequest' when calling CommandAPI->ScaleCommands");
+            // verify the required parameter 'commandScaleCommandsRequest' is set
+            if (commandScaleCommandsRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandScaleCommandsRequest' when calling CommandAPI->ScaleCommands");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -2569,11 +2569,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = commandHelperRequest;
+            localVarRequestOptions.Data = commandScaleCommandsRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Command.scaleCommands", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<CommandListResult>("/bridge/Command.scaleCommands", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -2588,12 +2588,12 @@ namespace tochiRes.osbTK.Api
         /// Scale command times about an anchor by a factor. Scale command times about an anchor by a factor.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandScaleCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> ScaleCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of CommandListResult</returns>
+        public async System.Threading.Tasks.Task<CommandListResult> ScaleCommandsAsync(CommandScaleCommandsRequest commandScaleCommandsRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _ScaleCommandsWithHttpInfoAsync(commandHelperRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<CommandListResult> localVarResponse = await _ScaleCommandsWithHttpInfoAsync(commandScaleCommandsRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2601,14 +2601,14 @@ namespace tochiRes.osbTK.Api
         /// Scale command times about an anchor by a factor. Scale command times about an anchor by a factor.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandScaleCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _ScaleCommandsWithHttpInfoAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (CommandListResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<CommandListResult>> _ScaleCommandsWithHttpInfoAsync(CommandScaleCommandsRequest commandScaleCommandsRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'commandHelperRequest' is set
-            if (commandHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandHelperRequest' when calling CommandAPI->ScaleCommands");
+            // verify the required parameter 'commandScaleCommandsRequest' is set
+            if (commandScaleCommandsRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandScaleCommandsRequest' when calling CommandAPI->ScaleCommands");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2629,12 +2629,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = commandHelperRequest;
+            localVarRequestOptions.Data = commandScaleCommandsRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Command.scaleCommands", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<CommandListResult>("/bridge/Command.scaleCommands", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -2649,11 +2649,11 @@ namespace tochiRes.osbTK.Api
         /// Select commands matching a kind and/or time range without mutating the input. Select commands matching a kind and/or time range without mutating the input.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult SelectCommands(CommandHelperRequest commandHelperRequest)
+        /// <param name="commandSelectCommandsRequest"></param>
+        /// <returns>CommandListResult</returns>
+        public CommandListResult SelectCommands(CommandSelectCommandsRequest commandSelectCommandsRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _SelectCommandsWithHttpInfo(commandHelperRequest);
+            tochiRes.osbTK.Client.ApiResponse<CommandListResult> localVarResponse = _SelectCommandsWithHttpInfo(commandSelectCommandsRequest);
             return localVarResponse.Data;
         }
 
@@ -2661,13 +2661,13 @@ namespace tochiRes.osbTK.Api
         /// Select commands matching a kind and/or time range without mutating the input. Select commands matching a kind and/or time range without mutating the input.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _SelectCommandsWithHttpInfo(CommandHelperRequest commandHelperRequest)
+        /// <param name="commandSelectCommandsRequest"></param>
+        /// <returns>ApiResponse of CommandListResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<CommandListResult> _SelectCommandsWithHttpInfo(CommandSelectCommandsRequest commandSelectCommandsRequest)
         {
-            // verify the required parameter 'commandHelperRequest' is set
-            if (commandHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandHelperRequest' when calling CommandAPI->SelectCommands");
+            // verify the required parameter 'commandSelectCommandsRequest' is set
+            if (commandSelectCommandsRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandSelectCommandsRequest' when calling CommandAPI->SelectCommands");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -2686,11 +2686,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = commandHelperRequest;
+            localVarRequestOptions.Data = commandSelectCommandsRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Command.selectCommands", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<CommandListResult>("/bridge/Command.selectCommands", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -2705,12 +2705,12 @@ namespace tochiRes.osbTK.Api
         /// Select commands matching a kind and/or time range without mutating the input. Select commands matching a kind and/or time range without mutating the input.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandSelectCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> SelectCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of CommandListResult</returns>
+        public async System.Threading.Tasks.Task<CommandListResult> SelectCommandsAsync(CommandSelectCommandsRequest commandSelectCommandsRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _SelectCommandsWithHttpInfoAsync(commandHelperRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<CommandListResult> localVarResponse = await _SelectCommandsWithHttpInfoAsync(commandSelectCommandsRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2718,14 +2718,14 @@ namespace tochiRes.osbTK.Api
         /// Select commands matching a kind and/or time range without mutating the input. Select commands matching a kind and/or time range without mutating the input.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandSelectCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _SelectCommandsWithHttpInfoAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (CommandListResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<CommandListResult>> _SelectCommandsWithHttpInfoAsync(CommandSelectCommandsRequest commandSelectCommandsRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'commandHelperRequest' is set
-            if (commandHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandHelperRequest' when calling CommandAPI->SelectCommands");
+            // verify the required parameter 'commandSelectCommandsRequest' is set
+            if (commandSelectCommandsRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandSelectCommandsRequest' when calling CommandAPI->SelectCommands");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2746,12 +2746,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = commandHelperRequest;
+            localVarRequestOptions.Data = commandSelectCommandsRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Command.selectCommands", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<CommandListResult>("/bridge/Command.selectCommands", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -2766,11 +2766,11 @@ namespace tochiRes.osbTK.Api
         /// Set the easing function on every command in the set. Set the easing function on every command in the set.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult SetEasing(CommandHelperRequest commandHelperRequest)
+        /// <param name="commandSetEasingRequest"></param>
+        /// <returns>CommandListResult</returns>
+        public CommandListResult SetEasing(CommandSetEasingRequest commandSetEasingRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _SetEasingWithHttpInfo(commandHelperRequest);
+            tochiRes.osbTK.Client.ApiResponse<CommandListResult> localVarResponse = _SetEasingWithHttpInfo(commandSetEasingRequest);
             return localVarResponse.Data;
         }
 
@@ -2778,13 +2778,13 @@ namespace tochiRes.osbTK.Api
         /// Set the easing function on every command in the set. Set the easing function on every command in the set.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _SetEasingWithHttpInfo(CommandHelperRequest commandHelperRequest)
+        /// <param name="commandSetEasingRequest"></param>
+        /// <returns>ApiResponse of CommandListResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<CommandListResult> _SetEasingWithHttpInfo(CommandSetEasingRequest commandSetEasingRequest)
         {
-            // verify the required parameter 'commandHelperRequest' is set
-            if (commandHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandHelperRequest' when calling CommandAPI->SetEasing");
+            // verify the required parameter 'commandSetEasingRequest' is set
+            if (commandSetEasingRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandSetEasingRequest' when calling CommandAPI->SetEasing");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -2803,11 +2803,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = commandHelperRequest;
+            localVarRequestOptions.Data = commandSetEasingRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Command.setEasing", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<CommandListResult>("/bridge/Command.setEasing", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -2822,12 +2822,12 @@ namespace tochiRes.osbTK.Api
         /// Set the easing function on every command in the set. Set the easing function on every command in the set.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandSetEasingRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> SetEasingAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of CommandListResult</returns>
+        public async System.Threading.Tasks.Task<CommandListResult> SetEasingAsync(CommandSetEasingRequest commandSetEasingRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _SetEasingWithHttpInfoAsync(commandHelperRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<CommandListResult> localVarResponse = await _SetEasingWithHttpInfoAsync(commandSetEasingRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2835,14 +2835,14 @@ namespace tochiRes.osbTK.Api
         /// Set the easing function on every command in the set. Set the easing function on every command in the set.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandSetEasingRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _SetEasingWithHttpInfoAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (CommandListResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<CommandListResult>> _SetEasingWithHttpInfoAsync(CommandSetEasingRequest commandSetEasingRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'commandHelperRequest' is set
-            if (commandHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandHelperRequest' when calling CommandAPI->SetEasing");
+            // verify the required parameter 'commandSetEasingRequest' is set
+            if (commandSetEasingRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandSetEasingRequest' when calling CommandAPI->SetEasing");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2863,12 +2863,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = commandHelperRequest;
+            localVarRequestOptions.Data = commandSetEasingRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Command.setEasing", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<CommandListResult>("/bridge/Command.setEasing", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -2883,11 +2883,11 @@ namespace tochiRes.osbTK.Api
         /// Shift every command&#39;s start and end time by a delta in milliseconds. Shift every command&#39;s start and end time by a delta in milliseconds.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult ShiftCommands(CommandHelperRequest commandHelperRequest)
+        /// <param name="commandShiftCommandsRequest"></param>
+        /// <returns>CommandListResult</returns>
+        public CommandListResult ShiftCommands(CommandShiftCommandsRequest commandShiftCommandsRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _ShiftCommandsWithHttpInfo(commandHelperRequest);
+            tochiRes.osbTK.Client.ApiResponse<CommandListResult> localVarResponse = _ShiftCommandsWithHttpInfo(commandShiftCommandsRequest);
             return localVarResponse.Data;
         }
 
@@ -2895,13 +2895,13 @@ namespace tochiRes.osbTK.Api
         /// Shift every command&#39;s start and end time by a delta in milliseconds. Shift every command&#39;s start and end time by a delta in milliseconds.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _ShiftCommandsWithHttpInfo(CommandHelperRequest commandHelperRequest)
+        /// <param name="commandShiftCommandsRequest"></param>
+        /// <returns>ApiResponse of CommandListResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<CommandListResult> _ShiftCommandsWithHttpInfo(CommandShiftCommandsRequest commandShiftCommandsRequest)
         {
-            // verify the required parameter 'commandHelperRequest' is set
-            if (commandHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandHelperRequest' when calling CommandAPI->ShiftCommands");
+            // verify the required parameter 'commandShiftCommandsRequest' is set
+            if (commandShiftCommandsRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandShiftCommandsRequest' when calling CommandAPI->ShiftCommands");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -2920,11 +2920,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = commandHelperRequest;
+            localVarRequestOptions.Data = commandShiftCommandsRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Command.shiftCommands", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<CommandListResult>("/bridge/Command.shiftCommands", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -2939,12 +2939,12 @@ namespace tochiRes.osbTK.Api
         /// Shift every command&#39;s start and end time by a delta in milliseconds. Shift every command&#39;s start and end time by a delta in milliseconds.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandShiftCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> ShiftCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of CommandListResult</returns>
+        public async System.Threading.Tasks.Task<CommandListResult> ShiftCommandsAsync(CommandShiftCommandsRequest commandShiftCommandsRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _ShiftCommandsWithHttpInfoAsync(commandHelperRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<CommandListResult> localVarResponse = await _ShiftCommandsWithHttpInfoAsync(commandShiftCommandsRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -2952,14 +2952,14 @@ namespace tochiRes.osbTK.Api
         /// Shift every command&#39;s start and end time by a delta in milliseconds. Shift every command&#39;s start and end time by a delta in milliseconds.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandShiftCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _ShiftCommandsWithHttpInfoAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (CommandListResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<CommandListResult>> _ShiftCommandsWithHttpInfoAsync(CommandShiftCommandsRequest commandShiftCommandsRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'commandHelperRequest' is set
-            if (commandHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandHelperRequest' when calling CommandAPI->ShiftCommands");
+            // verify the required parameter 'commandShiftCommandsRequest' is set
+            if (commandShiftCommandsRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandShiftCommandsRequest' when calling CommandAPI->ShiftCommands");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2980,12 +2980,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = commandHelperRequest;
+            localVarRequestOptions.Data = commandShiftCommandsRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Command.shiftCommands", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<CommandListResult>("/bridge/Command.shiftCommands", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -3000,11 +3000,11 @@ namespace tochiRes.osbTK.Api
         /// Split commands spanning a time into two linear pieces. Split commands spanning a time into two linear pieces.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult SplitCommands(CommandHelperRequest commandHelperRequest)
+        /// <param name="commandSplitCommandsRequest"></param>
+        /// <returns>CommandListResult</returns>
+        public CommandListResult SplitCommands(CommandSplitCommandsRequest commandSplitCommandsRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _SplitCommandsWithHttpInfo(commandHelperRequest);
+            tochiRes.osbTK.Client.ApiResponse<CommandListResult> localVarResponse = _SplitCommandsWithHttpInfo(commandSplitCommandsRequest);
             return localVarResponse.Data;
         }
 
@@ -3012,13 +3012,13 @@ namespace tochiRes.osbTK.Api
         /// Split commands spanning a time into two linear pieces. Split commands spanning a time into two linear pieces.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _SplitCommandsWithHttpInfo(CommandHelperRequest commandHelperRequest)
+        /// <param name="commandSplitCommandsRequest"></param>
+        /// <returns>ApiResponse of CommandListResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<CommandListResult> _SplitCommandsWithHttpInfo(CommandSplitCommandsRequest commandSplitCommandsRequest)
         {
-            // verify the required parameter 'commandHelperRequest' is set
-            if (commandHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandHelperRequest' when calling CommandAPI->SplitCommands");
+            // verify the required parameter 'commandSplitCommandsRequest' is set
+            if (commandSplitCommandsRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandSplitCommandsRequest' when calling CommandAPI->SplitCommands");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -3037,11 +3037,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = commandHelperRequest;
+            localVarRequestOptions.Data = commandSplitCommandsRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Command.splitCommands", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<CommandListResult>("/bridge/Command.splitCommands", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -3056,12 +3056,12 @@ namespace tochiRes.osbTK.Api
         /// Split commands spanning a time into two linear pieces. Split commands spanning a time into two linear pieces.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandSplitCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> SplitCommandsAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of CommandListResult</returns>
+        public async System.Threading.Tasks.Task<CommandListResult> SplitCommandsAsync(CommandSplitCommandsRequest commandSplitCommandsRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _SplitCommandsWithHttpInfoAsync(commandHelperRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<CommandListResult> localVarResponse = await _SplitCommandsWithHttpInfoAsync(commandSplitCommandsRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -3069,14 +3069,14 @@ namespace tochiRes.osbTK.Api
         /// Split commands spanning a time into two linear pieces. Split commands spanning a time into two linear pieces.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="commandHelperRequest"></param>
+        /// <param name="commandSplitCommandsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _SplitCommandsWithHttpInfoAsync(CommandHelperRequest commandHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (CommandListResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<CommandListResult>> _SplitCommandsWithHttpInfoAsync(CommandSplitCommandsRequest commandSplitCommandsRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'commandHelperRequest' is set
-            if (commandHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandHelperRequest' when calling CommandAPI->SplitCommands");
+            // verify the required parameter 'commandSplitCommandsRequest' is set
+            if (commandSplitCommandsRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'commandSplitCommandsRequest' when calling CommandAPI->SplitCommands");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -3097,12 +3097,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = commandHelperRequest;
+            localVarRequestOptions.Data = commandSplitCommandsRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Command.splitCommands", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<CommandListResult>("/bridge/Command.splitCommands", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {

@@ -16,6 +16,7 @@ import moe.tochi.osbtk.client.runtime.Layer;
 import moe.tochi.osbtk.client.runtime.Sample;
 import moe.tochi.osbtk.client.runtime.Sprite;
 import moe.tochi.osbtk.model.DiagnosticReport;
+import moe.tochi.osbtk.model.CubicBezierEasing;
 import moe.tochi.osbtk.model.Easing;
 import moe.tochi.osbtk.model.ExportSettingsInput;
 import moe.tochi.osbtk.model.LoadBeatmapResult;
@@ -130,7 +131,7 @@ final class SimpleStoryboard extends osb.Generator {
                         .easing(Easing.NONE)
                         .start(Map.of("x", 320.0, "y", 360.0))
                         .end(Map.of("x", 320.0, "y", 300.0))
-                        .cubicBezier(java.util.List.of(0.42, 0.0, 0.58, 1.0))
+                        .cubicBezier(new CubicBezierEasing(0.42, 0.0, 0.58, 1.0))
                         .build());
     }
 

@@ -203,6 +203,16 @@ int main() {
         return fail("sprite position");
     }
 
+    osbtk::sdk::Sprite cubic_sprite = effect.get_layer("Anchor").create_sprite("sb/dot.png");
+    cubic_sprite.fade(osbtk::sdk::CubicBezierEasing(0.42, 0.0, 0.58, 1.0, 2.0), 0.0, 1000.0, 0.0, 1.0);
+    cubic_sprite.move_x({0.42, 0.0, 0.58, 1.0}, 0.0, 1000.0, 0.0, 1.0);
+    if (cubic_sprite.opacity_at(250.0) >= 0.05) {
+        return fail("amplified cubic opacity");
+    }
+    if (cubic_sprite.position_at(250.0).x <= 0.1 || cubic_sprite.position_at(250.0).x >= 0.16) {
+        return fail("inline cubic position");
+    }
+
     osbtk::sdk::Sprite anchored = effect.get_layer("Anchor").create_sprite("sb/dot.png");
     anchored.anchor("None", 0.0, 1000.0, {0.0, 0.0}, {100.0, 50.0});
     if (std::abs(anchored.anchor_at(500.0).x - 50.0) > 0.1 ||

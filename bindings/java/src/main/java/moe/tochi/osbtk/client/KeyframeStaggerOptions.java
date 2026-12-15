@@ -1,0 +1,66 @@
+package moe.tochi.osbtk.client;
+
+import java.util.List;
+
+/**
+ * A `Keyframe.stagger` request.
+ */
+public final class KeyframeStaggerOptions {
+    /**
+     * The stagger index.
+     */
+    public final Integer index;
+    /**
+     * The stagger step.
+     */
+    public final Double step;
+
+    private KeyframeStaggerOptions(Builder builder) {
+        this.index = builder.index;
+        this.step = builder.step;
+    }
+
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    /**
+     * Builder for {@link KeyframeStaggerOptions}.
+     */
+    public static final class Builder {
+        private Integer index;
+        private Double step;
+
+        /**
+         * The stagger index.
+         */
+        public Builder index(Integer value) {
+            this.index = value;
+            return this;
+        }
+
+        /**
+         * The stagger step.
+         */
+        public Builder step(Double value) {
+            this.step = value;
+            return this;
+        }
+
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
+        public KeyframeStaggerOptions build() {
+            java.util.Objects.requireNonNull(index, "index");
+            java.util.Objects.requireNonNull(step, "step");
+            return new KeyframeStaggerOptions(this);
+        }
+    }
+}

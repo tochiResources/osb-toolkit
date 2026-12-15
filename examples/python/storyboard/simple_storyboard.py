@@ -29,7 +29,7 @@ from osbtk.client.options import (
     OptimizeStoryboardOptions,
     TextOptions,
 )
-from osbtk.models import Easing, OsbLoopType, OsbOrigin, Vector2
+from osbtk.models import CubicBezierEasing, Easing, OsbLoopType, OsbOrigin, Vector2
 
 
 class SimpleStoryboard(Generator):
@@ -122,7 +122,7 @@ class SimpleStoryboard(Generator):
                 easing=Easing.NONE,
                 start={"x": 320, "y": 360},
                 end={"x": 320, "y": 300},
-                cubicBezier=[0.42, 0, 0.58, 1],
+                cubicBezier=CubicBezierEasing(0.42, 0, 0.58, 1),
             )
         )
 

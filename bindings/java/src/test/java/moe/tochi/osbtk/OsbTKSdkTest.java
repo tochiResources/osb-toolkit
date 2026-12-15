@@ -18,7 +18,7 @@ import moe.tochi.osbtk.client.CommandOptions;
 import moe.tochi.osbtk.client.CreateAnimationOptions;
 import moe.tochi.osbtk.client.CreateSampleOptions;
 import moe.tochi.osbtk.client.CreateSpriteOptions;
-import moe.tochi.osbtk.client.EasingHelperOptions;
+import moe.tochi.osbtk.client.EasingStretchEasingOptions;
 import moe.tochi.osbtk.client.HelperOptions;
 import moe.tochi.osbtk.client.LayerHandleOptions;
 import moe.tochi.osbtk.client.RandomIntOptions;
@@ -37,6 +37,7 @@ import moe.tochi.osbtk.model.CreateSpriteRequest;
 import moe.tochi.osbtk.model.CurveKind;
 import moe.tochi.osbtk.model.CurveSpec;
 import moe.tochi.osbtk.model.DiagnosticReport;
+import moe.tochi.osbtk.model.CubicBezierEasing;
 import moe.tochi.osbtk.model.Easing;
 import moe.tochi.osbtk.model.FftRequest;
 import moe.tochi.osbtk.model.Handle;
@@ -243,6 +244,31 @@ class OsbTKSdkTest {
     }
 
     @Test
+    void acceptsInlineAndAmplifiedCubicBezierCommandEasings() throws Exception {
+        try (Runtime runtime = new Runtime()) {
+            int handle = runtime.generator().layerHandle("Foreground");
+            Layer layer = new Layer(runtime.layer(), runtime.sprite(), handle);
+            Sprite sprite =
+                    layer.createSprite(
+                            CreateSpriteOptions.builder()
+                                    .path("sb/dot.png")
+                                    .origin(OsbOrigin.CENTRE)
+                                    .build());
+            CubicBezierEasing amplified = new CubicBezierEasing(0.42, 0.0, 0.58, 1.0, 2.0);
+            assertEquals(0.42, amplified.getX1(), 1e-6);
+            assertEquals(2.0, amplified.getAmplify(), 1e-6);
+            sprite.fade(amplified, 0.0, 1000.0, 0.0, 1.0);
+            sprite.moveX(new double[] {0.42, 0.0, 0.58, 1.0}, 0.0, 1000.0, 0.0, 1.0);
+            SpriteState early =
+                    sprite.stateAt(
+                            SpriteTimeOptions.builder().time(250.0).build());
+            assertTrue(early.getOpacity() < 0.05);
+            assertTrue(early.getPosition().getX() > 0.1);
+            assertTrue(early.getPosition().getX() < 0.16);
+        }
+    }
+
+    @Test
     void drivesTypedAnimationAndSampleHandles() throws Exception {
         try (Runtime runtime = new Runtime()) {
             int handle = runtime.generator().layerHandle("Foreground");
@@ -329,7 +355,7 @@ class OsbTKSdkTest {
         Object eased =
                 new moe.tochi.osbtk.client.core.Easing(new EasingAPI(client))
                         .stretchEasing(
-                                EasingHelperOptions.builder()
+                                EasingStretchEasingOptions.builder()
                                         .easing(Easing.IN_QUAD)
                                         .t(25.0)
                                         .from(0.0)

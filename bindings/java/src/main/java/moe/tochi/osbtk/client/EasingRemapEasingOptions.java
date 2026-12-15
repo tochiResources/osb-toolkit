@@ -1,0 +1,67 @@
+package moe.tochi.osbtk.client;
+
+import moe.tochi.osbtk.model.EasingSegmentInput;
+import java.util.List;
+
+/**
+ * A `Easing.remapEasing` request.
+ */
+public final class EasingRemapEasingOptions {
+    /**
+     * The piecewise remap segments.
+     */
+    public final List<EasingSegmentInput> segments;
+    /**
+     * The normalized time.
+     */
+    public final Double t;
+
+    private EasingRemapEasingOptions(Builder builder) {
+        this.segments = builder.segments;
+        this.t = builder.t;
+    }
+
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    /**
+     * Builder for {@link EasingRemapEasingOptions}.
+     */
+    public static final class Builder {
+        private List<EasingSegmentInput> segments;
+        private Double t;
+
+        /**
+         * The piecewise remap segments.
+         */
+        public Builder segments(List<EasingSegmentInput> value) {
+            this.segments = value;
+            return this;
+        }
+
+        /**
+         * The normalized time.
+         */
+        public Builder t(Double value) {
+            this.t = value;
+            return this;
+        }
+
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
+        public EasingRemapEasingOptions build() {
+            java.util.Objects.requireNonNull(segments, "segments");
+            java.util.Objects.requireNonNull(t, "t");
+            return new EasingRemapEasingOptions(this);
+        }
+    }
+}

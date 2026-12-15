@@ -21,14 +21,57 @@ export function tsPropertyType(property: OptionProperty): string {
   return `${property.type}${property.nullable ? ' | null' : ''}`;
 }
 
-const helperOptionSources = [
-  'KeyframeRequest',
-  'TimelineRequest',
-  'ColorRequest',
-  'CommandHelperRequest',
-  'OriginHelperRequest',
-  'EasingHelperRequest',
-];
+function isCommandOptionsSource(source: string): boolean {
+  return source === 'CommandRequest' || source === 'GroupCommandRequest';
+}
+
+function tsPropertyTypeFor(option: OptionModel, property: OptionProperty): string {
+  if (isCommandOptionsSource(option.source)) {
+    if (property.name === 'easing') return 'CommandEasing';
+    if (property.name === 'cubicBezier') {
+      return `CubicBezierEasingInput${property.nullable ? ' | null' : ''}`;
+    }
+  }
+  return tsPropertyType(property);
+}
+
+const commandEasingHelpers = `
+/** A cubic-bezier easing input: the \`CubicBezierEasing\` model or \`[x1, y1, x2, y2]\`. */
+export type CubicBezierEasingInput = CubicBezierEasing | readonly [number, number, number, number];
+
+/** An easing accepted by sprite/group command helpers: a named easing, a cubic-bezier model, or its control points. */
+export type CommandEasing = Easing | CubicBezierEasingInput;
+
+/** Whether \`value\` is an inline cubic-bezier easing input. */
+export function isCubicBezierEasingInput(value: unknown): value is CubicBezierEasingInput {
+    return Array.isArray(value) || (typeof value === 'object' && value !== null && 'x1' in value);
+}
+
+/** Whether \`value\` is an accepted command easing input. */
+export function isCommandEasing(value: unknown): value is CommandEasing {
+    return typeof value === 'string' || isCubicBezierEasingInput(value);
+}
+
+function toCubicBezier(value: CubicBezierEasingInput): CubicBezierEasing {
+    return Array.isArray(value)
+        ? { x1: value[0], y1: value[1], x2: value[2], y2: value[3], amplify: null }
+        : (value as CubicBezierEasing);
+}
+
+/** Normalizes a command easing into wire easing + cubic-bezier fields. */
+export function normalizeCommandEasing(
+    easing: CommandEasing | null | undefined,
+    cubicBezier?: CubicBezierEasingInput | null
+): { easing: Easing; cubicBezier: CubicBezierEasing | null } {
+    if (isCubicBezierEasingInput(easing)) {
+        return { easing: 'None' as Easing, cubicBezier: toCubicBezier(easing) };
+    }
+    return {
+        easing: (easing ?? ('None' as Easing)) as Easing,
+        cubicBezier: cubicBezier === null || cubicBezier === undefined ? null : toCubicBezier(cubicBezier),
+    };
+}
+`;
 
 function tsGuardName(option: OptionModel): string {
   return `is${option.name}`;
@@ -59,9 +102,8 @@ function emitTypeScriptOptions(dir: string, contract: Contract): void {
       const properties = option.properties
         .map(property => {
           const optional = property.required ? '' : '?';
-          const nullable = property.nullable ? ' | null' : '';
           const description = property.description || `The \`${property.name}\` value.`;
-          return `${jsdoc(description, '    ')}    ${property.name}${optional}: ${property.type}${nullable};`;
+          return `${jsdoc(description, '    ')}    ${property.name}${optional}: ${tsPropertyTypeFor(option, property)};`;
         })
         .join('\n');
       const guard =
@@ -72,7 +114,7 @@ function emitTypeScriptOptions(dir: string, contract: Contract): void {
       return `${jsdoc(description)}export interface ${option.name} {\n${properties}\n}${guard}`;
     })
     .join('\n\n');
-  const text = `${imports.length ? `${imports.join('\n')}\n\n` : ''}${interfaces}\n`;
+  const text = `${imports.length ? `${imports.join('\n')}\n\n` : ''}${interfaces}\n${commandEasingHelpers}`;
   writeFileSync(join(dir, 'options.ts'), text, 'utf8');
 }
 
@@ -103,6 +145,12 @@ export function tsResultType(tag: string, op: Operation): string {
       return 'Vector2 | null';
     case 'unknown':
       return 'unknown';
+    case 'numberArray':
+      return 'number[]';
+    case 'model':
+      return `${info.raw}${info.nullable ? ' | null' : ''}`;
+    case 'modelArray':
+      return `${info.raw}[]`;
     default: {
       const raw = info.raw === tag ? `${tag}Model` : info.raw;
       return info.array ? `${raw}[]` : (raw ?? 'void');
@@ -194,7 +242,6 @@ function tsMethod(tag: string, op: Operation, option: OptionModel | undefined): 
   const apiMethod = tsApiMethodName(op.name);
   const result = tsResultType(tag, op);
   const hasOptions = (option?.properties.length ?? 0) > 0;
-  const helperOption = option !== undefined && helperOptionSources.includes(option.source);
   const isLayer = tag === 'Layer' || tag === 'Group';
   const isSprite = tag === 'Sprite';
   const isSample = tag === 'Sample';
@@ -233,18 +280,14 @@ function tsMethod(tag: string, op: Operation, option: OptionModel | undefined): 
   } else if (isBound && op.body === 'HandleRequest') {
     call = boundFields;
   } else if (option) {
-    args = hasOptions
-      ? helperOption && option.properties.every(property => !property.required)
-        ? `options: ${option.name} = {}`
-        : `options: ${option.name}`
-      : '';
+    args = hasOptions ? `options: ${option.name}` : '';
     call = hasOptions ? 'options' : '{}';
   }
   if (isSprite && op.name === 'command') {
-    call = `${call} as Parameters<SpriteAPI['command']>[0]`;
+    call = `({ layer: this.layer, sprite: this.sprite, ...options, ...normalizeCommandEasing(options.easing, options.cubicBezier) }) as Parameters<SpriteAPI['command']>[0]`;
   }
   if (tag === 'Group' && op.name === 'command') {
-    call = `${call} as Parameters<GroupAPI['command']>[0]`;
+    call = `({ layer: this.handle, ...options, ...normalizeCommandEasing(options.easing, options.cubicBezier) }) as Parameters<GroupAPI['command']>[0]`;
   }
 
   const info = osbClientResultInfo(tag, op);
@@ -265,7 +308,7 @@ function tsMethod(tag: string, op: Operation, option: OptionModel | undefined): 
     statement = `        await ${clientApi}.${apiMethod}(${call});`;
   } else if (info.property) {
     const value = `(await ${clientApi}.${apiMethod}(${call})).${info.property}`;
-    statement = `        return ${info.kind === 'point' ? `${value} ?? null` : value};`;
+    statement = `        return ${info.kind === 'point' || info.nullable ? `${value} ?? null` : value};`;
   } else {
     statement = `        return ${clientApi}.${apiMethod}(${call});`;
   }
@@ -273,7 +316,6 @@ function tsMethod(tag: string, op: Operation, option: OptionModel | undefined): 
   const overload =
     option &&
     option.properties.length > 0 &&
-    !helperOption &&
     !option.properties.some(property => property.type === tag)
       ? orderedProperties(option)
       : [];
@@ -288,10 +330,10 @@ function tsMethod(tag: string, op: Operation, option: OptionModel | undefined): 
   const first = overload[0];
   const firstVar = `optionsOr${pascal(first.name)}`;
   const implementation = [
-    `${firstVar}?: ${option.name} | ${tsPropertyType(first)}`,
+    `${firstVar}?: ${option.name} | ${tsPropertyTypeFor(option, first)}`,
     ...overload
       .slice(1)
-      .map(property => `${tsParamName(property.name)}?: ${tsPropertyType(property)}`),
+      .map(property => `${tsParamName(property.name)}?: ${tsPropertyTypeFor(option, property)}`),
   ].join(', ');
   const fields = overload
     .map(
@@ -305,7 +347,7 @@ function tsMethod(tag: string, op: Operation, option: OptionModel | undefined): 
   for (let arity = start; arity <= overload.length; arity++) {
     const subset = overload.slice(0, arity);
     const parameters = subset
-      .map(property => `${tsParamName(property.name)}: ${tsPropertyType(property)}`)
+      .map(property => `${tsParamName(property.name)}: ${tsPropertyTypeFor(option, property)}`)
       .join(', ');
     const doc = tsDoc(
       tag,
@@ -334,11 +376,11 @@ function tsSpriteExtras(): string {
   const doc = (text: string) => `    /**\n     * ${text}\n     */\n`;
   const scalar = (name: string, kind: string): string => {
     const d = doc(`Adds a \`${kind}\` command with scalar start/end values.`);
-    return `${d}    async ${name}(easing: Easing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    return `${d}    async ${name}(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
 ${d}    async ${name}(startTime: number, endTime: number, start: number, end: number): Promise<void>;
 ${d}    async ${name}(time: number, value: number): Promise<void>;
-${d}    async ${name}(a: Easing | number, b: number, c?: number, d?: number, e?: number): Promise<void> {
-        if (typeof a === 'string') {
+${d}    async ${name}(a: CommandEasing | number, b: number, c?: number, d?: number, e?: number): Promise<void> {
+        if (isCommandEasing(a)) {
             await this.command({ kind: '${kind}', easing: a, startTime: b, endTime: c ?? b, start: d, end: e });
         } else if (e !== undefined) {
             await this.command({ kind: '${kind}', easing: 'None' as Easing, startTime: a, endTime: b, start: c, end: d });
@@ -349,11 +391,11 @@ ${d}    async ${name}(a: Easing | number, b: number, c?: number, d?: number, e?:
   };
   const vector = (name: string, kind: string): string => {
     const d = doc(`Adds a \`${kind}\` command with vector start/end values.`);
-    return `${d}    async ${name}(easing: Easing, startTime: number, endTime: number, start: ${point}, end: ${point}): Promise<void>;
+    return `${d}    async ${name}(easing: CommandEasing, startTime: number, endTime: number, start: ${point}, end: ${point}): Promise<void>;
 ${d}    async ${name}(startTime: number, endTime: number, start: ${point}, end: ${point}): Promise<void>;
 ${d}    async ${name}(time: number, value: ${point}): Promise<void>;
-${d}    async ${name}(a: Easing | number, b: number | ${point}, c?: number | ${point}, d?: ${point}, e?: ${point}): Promise<void> {
-        if (typeof a === 'string') {
+${d}    async ${name}(a: CommandEasing | number, b: number | ${point}, c?: number | ${point}, d?: ${point}, e?: ${point}): Promise<void> {
+        if (isCommandEasing(a)) {
             await this.command({ kind: '${kind}', easing: a, startTime: b as number, endTime: c as number, start: d, end: e });
         } else if (e !== undefined) {
             await this.command({ kind: '${kind}', easing: 'None' as Easing, startTime: a, endTime: b as number, start: c as ${point}, end: d });
@@ -364,11 +406,11 @@ ${d}    async ${name}(a: Easing | number, b: number | ${point}, c?: number | ${p
   };
   const rgba = (name: string, kind: string): string => {
     const d = doc(`Adds a \`${kind}\` command with color start/end values.`);
-    return `${d}    async ${name}(easing: Easing, startTime: number, endTime: number, start: ${color}, end: ${color}): Promise<void>;
+    return `${d}    async ${name}(easing: CommandEasing, startTime: number, endTime: number, start: ${color}, end: ${color}): Promise<void>;
 ${d}    async ${name}(startTime: number, endTime: number, start: ${color}, end: ${color}): Promise<void>;
 ${d}    async ${name}(time: number, value: ${color}): Promise<void>;
-${d}    async ${name}(a: Easing | number, b: number | ${color}, c?: number | ${color}, d?: ${color}, e?: ${color}): Promise<void> {
-        if (typeof a === 'string') {
+${d}    async ${name}(a: CommandEasing | number, b: number | ${color}, c?: number | ${color}, d?: ${color}, e?: ${color}): Promise<void> {
+        if (isCommandEasing(a)) {
             await this.command({ kind: '${kind}', easing: a, startTime: b as number, endTime: c as number, start: d, end: e });
         } else if (e !== undefined) {
             await this.command({ kind: '${kind}', easing: 'None' as Easing, startTime: a, endTime: b as number, start: c as ${color}, end: d });
@@ -410,7 +452,7 @@ ${d}    async ${name}(a: number, b?: number): Promise<void> {
     parameter('flipH', 'FlipHorizontal'),
     parameter('flipV', 'FlipVertical'),
     simple(
-      'async parameter(easing: Easing, startTime: number, endTime: number, parameter: ParameterType): Promise<void>',
+      'async parameter(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType): Promise<void>',
       'Adds a parameter command with an explicit parameter kind.',
       "        await this.command({ kind: 'parameter', parameter, startTime, endTime, easing, start: 1, end: 1 });"
     ),
@@ -481,12 +523,20 @@ function emitTypeScript(contract: Contract): void {
     const results = new Set<string>();
     for (const op of operations) {
       const info = osbClientResultInfo(tag, op);
-      if (info.kind === 'raw' && info.raw) results.add(info.raw);
+      if (
+        (info.kind === 'raw' || info.kind === 'model' || info.kind === 'modelArray') &&
+        info.raw
+      ) {
+        results.add(info.raw);
+      }
       if (info.kind === 'point') results.add('Vector2');
       const option = optionFor(contract, op);
-      if (option && !helperOptionSources.includes(option.source)) {
+      if (option) {
         for (const property of option.properties) {
-          for (const ref of property.refs) results.add(ref);
+          for (const ref of property.refs) {
+            if ((tag === 'Sprite' || tag === 'Group') && ref === 'CubicBezierEasing') continue;
+            results.add(ref);
+          }
         }
       }
     }
@@ -533,10 +583,7 @@ function emitTypeScript(contract: Contract): void {
       const option = optionFor(contract, op);
       if (option && option.properties.length > 0) {
         options.add(option.name);
-        if (
-          !helperOptionSources.includes(option.source) &&
-          !option.properties.some(property => property.type === tag)
-        ) {
+        if (!option.properties.some(property => property.type === tag)) {
           guards.add(tsGuardName(option));
         }
       }
@@ -546,6 +593,10 @@ function emitTypeScript(contract: Contract): void {
     }
     if (guards.size) {
       imports.push(`import { ${[...guards].sort().join(', ')} } from '../options';`);
+    }
+    if (tag === 'Sprite' || tag === 'Group') {
+      imports.push(`import type { CommandEasing, CubicBezierEasingInput } from '../options';`);
+      imports.push(`import { isCommandEasing, normalizeCommandEasing } from '../options';`);
     }
     const methods = operations.map(op => tsMethod(tag, op, optionFor(contract, op))).join('\n\n');
     const extras =

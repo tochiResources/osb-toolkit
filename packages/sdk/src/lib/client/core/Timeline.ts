@@ -1,6 +1,10 @@
 import { TimelineAPI } from '../../api/TimelineAPI';
-import type { HelperOptions, TimelineOptions } from '../options';
-import { isHelperOptions } from '../options';
+import type { Channel2d } from '../../models/Channel2d';
+import type { TimeRangeResult } from '../../models/TimeRangeResult';
+import type { TimelineClipItem } from '../../models/TimelineClipItem';
+import type { TimelineTree } from '../../models/TimelineTree';
+import type { HelperOptions, TimelineAddOptions, TimelineAllClipsOptions, TimelineChildCountOptions, TimelineClipCountOptions, TimelineDurationOptions, TimelineFlushOptions, TimelineGroupOptions, TimelineMergeOptions, TimelineRepeatOptions, TimelineReverseOptions, TimelineScaleOptions, TimelineShiftOptions, TimelineSliceOptions, TimelineStaggerOptions, TimelineTimeRangeOptions } from '../options';
+import { isHelperOptions, isTimelineAddOptions, isTimelineAllClipsOptions, isTimelineChildCountOptions, isTimelineClipCountOptions, isTimelineDurationOptions, isTimelineFlushOptions, isTimelineGroupOptions, isTimelineMergeOptions, isTimelineRepeatOptions, isTimelineReverseOptions, isTimelineScaleOptions, isTimelineShiftOptions, isTimelineSliceOptions, isTimelineStaggerOptions, isTimelineTimeRangeOptions } from '../options';
 
 /**
  * The osbClient `Timeline` client.
@@ -21,18 +25,71 @@ export class Timeline {
     /**
      * Add a keyframe channel clip to a timeline at a start time.
      *
+     * @param channel The channel to add as a clip.
+     * @param timeline The timeline tree.
+     *
      * @returns The Timeline.add helper result
      */
-    async add(options: TimelineOptions = {}): Promise<unknown> {
+    async add(channel: Channel2d, timeline: TimelineTree): Promise<TimelineTree>;
+    /**
+     * Add a keyframe channel clip to a timeline at a start time.
+     *
+     * @param channel The channel to add as a clip.
+     * @param timeline The timeline tree.
+     * @param start The clip start time.
+     *
+     * @returns The Timeline.add helper result
+     */
+    async add(channel: Channel2d, timeline: TimelineTree, start: number | null): Promise<TimelineTree>;
+    /**
+     * Add a keyframe channel clip to a timeline at a start time.
+     *
+     * @param options A `Timeline.add` request.
+     *
+     * @returns The Timeline.add helper result
+     */
+    async add(options: TimelineAddOptions): Promise<TimelineTree>;
+    /**
+     * Add a keyframe channel clip to a timeline at a start time.
+     *
+     * @param options A `Timeline.add` request.
+     *
+     * @returns The Timeline.add helper result
+     */
+    async add(optionsOrChannel?: TimelineAddOptions | Channel2d, timeline?: TimelineTree, start?: number | null): Promise<TimelineTree> {
+        const options: TimelineAddOptions = isTimelineAddOptions(optionsOrChannel)
+            ? optionsOrChannel
+            : ({ channel: optionsOrChannel, timeline: timeline, start: start } as TimelineAddOptions);
         return (await this.api.add(options)).value;
     }
 
     /**
      * Return every clip in a timeline tree in shared time coordinates.
      *
+     * @param timeline The timeline tree.
+     *
      * @returns The Timeline.allClips helper result
      */
-    async allClips(options: TimelineOptions = {}): Promise<unknown> {
+    async allClips(timeline: TimelineTree): Promise<TimelineClipItem[]>;
+    /**
+     * Return every clip in a timeline tree in shared time coordinates.
+     *
+     * @param options A `Timeline.allClips` request.
+     *
+     * @returns The Timeline.allClips helper result
+     */
+    async allClips(options: TimelineAllClipsOptions): Promise<TimelineClipItem[]>;
+    /**
+     * Return every clip in a timeline tree in shared time coordinates.
+     *
+     * @param options A `Timeline.allClips` request.
+     *
+     * @returns The Timeline.allClips helper result
+     */
+    async allClips(optionsOrTimeline?: TimelineAllClipsOptions | TimelineTree): Promise<TimelineClipItem[]> {
+        const options: TimelineAllClipsOptions = isTimelineAllClipsOptions(optionsOrTimeline)
+            ? optionsOrTimeline
+            : ({ timeline: optionsOrTimeline } as TimelineAllClipsOptions);
         return (await this.api.allClips(options)).value;
     }
 
@@ -78,54 +135,190 @@ export class Timeline {
     /**
      * Return the number of direct child timelines.
      *
+     * @param timeline The timeline tree.
+     *
      * @returns The Timeline.childCount helper result
      */
-    async childCount(options: TimelineOptions = {}): Promise<unknown> {
+    async childCount(timeline: TimelineTree): Promise<number>;
+    /**
+     * Return the number of direct child timelines.
+     *
+     * @param options A `Timeline.childCount` request.
+     *
+     * @returns The Timeline.childCount helper result
+     */
+    async childCount(options: TimelineChildCountOptions): Promise<number>;
+    /**
+     * Return the number of direct child timelines.
+     *
+     * @param options A `Timeline.childCount` request.
+     *
+     * @returns The Timeline.childCount helper result
+     */
+    async childCount(optionsOrTimeline?: TimelineChildCountOptions | TimelineTree): Promise<number> {
+        const options: TimelineChildCountOptions = isTimelineChildCountOptions(optionsOrTimeline)
+            ? optionsOrTimeline
+            : ({ timeline: optionsOrTimeline } as TimelineChildCountOptions);
         return (await this.api.childCount(options)).value;
     }
 
     /**
      * Return the total number of clips across a timeline tree.
      *
+     * @param timeline The timeline tree.
+     *
      * @returns The Timeline.clipCount helper result
      */
-    async clipCount(options: TimelineOptions = {}): Promise<unknown> {
+    async clipCount(timeline: TimelineTree): Promise<number>;
+    /**
+     * Return the total number of clips across a timeline tree.
+     *
+     * @param options A `Timeline.clipCount` request.
+     *
+     * @returns The Timeline.clipCount helper result
+     */
+    async clipCount(options: TimelineClipCountOptions): Promise<number>;
+    /**
+     * Return the total number of clips across a timeline tree.
+     *
+     * @param options A `Timeline.clipCount` request.
+     *
+     * @returns The Timeline.clipCount helper result
+     */
+    async clipCount(optionsOrTimeline?: TimelineClipCountOptions | TimelineTree): Promise<number> {
+        const options: TimelineClipCountOptions = isTimelineClipCountOptions(optionsOrTimeline)
+            ? optionsOrTimeline
+            : ({ timeline: optionsOrTimeline } as TimelineClipCountOptions);
         return (await this.api.clipCount(options)).value;
     }
 
     /**
      * Return a timeline tree's latest clip end time.
      *
+     * @param timeline The timeline tree.
+     *
      * @returns The Timeline.duration helper result
      */
-    async duration(options: TimelineOptions = {}): Promise<unknown> {
+    async duration(timeline: TimelineTree): Promise<number>;
+    /**
+     * Return a timeline tree's latest clip end time.
+     *
+     * @param options A `Timeline.duration` request.
+     *
+     * @returns The Timeline.duration helper result
+     */
+    async duration(options: TimelineDurationOptions): Promise<number>;
+    /**
+     * Return a timeline tree's latest clip end time.
+     *
+     * @param options A `Timeline.duration` request.
+     *
+     * @returns The Timeline.duration helper result
+     */
+    async duration(optionsOrTimeline?: TimelineDurationOptions | TimelineTree): Promise<number> {
+        const options: TimelineDurationOptions = isTimelineDurationOptions(optionsOrTimeline)
+            ? optionsOrTimeline
+            : ({ timeline: optionsOrTimeline } as TimelineDurationOptions);
         return (await this.api.duration(options)).value;
     }
 
     /**
      * Flatten a timeline tree and resolve every clip to absolute time.
      *
+     * @param timeline The timeline tree.
+     *
      * @returns The Timeline.flush helper result
      */
-    async flush(options: TimelineOptions = {}): Promise<unknown> {
+    async flush(timeline: TimelineTree): Promise<TimelineTree>;
+    /**
+     * Flatten a timeline tree and resolve every clip to absolute time.
+     *
+     * @param options A `Timeline.flush` request.
+     *
+     * @returns The Timeline.flush helper result
+     */
+    async flush(options: TimelineFlushOptions): Promise<TimelineTree>;
+    /**
+     * Flatten a timeline tree and resolve every clip to absolute time.
+     *
+     * @param options A `Timeline.flush` request.
+     *
+     * @returns The Timeline.flush helper result
+     */
+    async flush(optionsOrTimeline?: TimelineFlushOptions | TimelineTree): Promise<TimelineTree> {
+        const options: TimelineFlushOptions = isTimelineFlushOptions(optionsOrTimeline)
+            ? optionsOrTimeline
+            : ({ timeline: optionsOrTimeline } as TimelineFlushOptions);
         return (await this.api.flush(options)).value;
     }
 
     /**
      * Add a child timeline group and return the updated timeline.
      *
+     * @param timeline The timeline tree.
+     *
      * @returns The Timeline.group helper result
      */
-    async group(options: TimelineOptions = {}): Promise<unknown> {
+    async group(timeline: TimelineTree): Promise<TimelineTree>;
+    /**
+     * Add a child timeline group and return the updated timeline.
+     *
+     * @param timeline The timeline tree.
+     * @param child The `child` value.
+     *
+     * @returns The Timeline.group helper result
+     */
+    async group(timeline: TimelineTree, child: TimelineTree | null): Promise<TimelineTree>;
+    /**
+     * Add a child timeline group and return the updated timeline.
+     *
+     * @param options A `Timeline.group` request.
+     *
+     * @returns The Timeline.group helper result
+     */
+    async group(options: TimelineGroupOptions): Promise<TimelineTree>;
+    /**
+     * Add a child timeline group and return the updated timeline.
+     *
+     * @param options A `Timeline.group` request.
+     *
+     * @returns The Timeline.group helper result
+     */
+    async group(optionsOrTimeline?: TimelineGroupOptions | TimelineTree, child?: TimelineTree | null): Promise<TimelineTree> {
+        const options: TimelineGroupOptions = isTimelineGroupOptions(optionsOrTimeline)
+            ? optionsOrTimeline
+            : ({ timeline: optionsOrTimeline, child: child } as TimelineGroupOptions);
         return (await this.api.group(options)).value;
     }
 
     /**
      * Overlay another timeline's clips and children onto a timeline.
      *
+     * @param other The other timeline.
+     * @param timeline The timeline tree.
+     *
      * @returns The Timeline.merge helper result
      */
-    async merge(options: TimelineOptions = {}): Promise<unknown> {
+    async merge(other: TimelineTree, timeline: TimelineTree): Promise<TimelineTree>;
+    /**
+     * Overlay another timeline's clips and children onto a timeline.
+     *
+     * @param options A `Timeline.merge` request.
+     *
+     * @returns The Timeline.merge helper result
+     */
+    async merge(options: TimelineMergeOptions): Promise<TimelineTree>;
+    /**
+     * Overlay another timeline's clips and children onto a timeline.
+     *
+     * @param options A `Timeline.merge` request.
+     *
+     * @returns The Timeline.merge helper result
+     */
+    async merge(optionsOrOther?: TimelineMergeOptions | TimelineTree, timeline?: TimelineTree): Promise<TimelineTree> {
+        const options: TimelineMergeOptions = isTimelineMergeOptions(optionsOrOther)
+            ? optionsOrOther
+            : ({ other: optionsOrOther, timeline: timeline } as TimelineMergeOptions);
         return (await this.api.merge(options)).value;
     }
 
@@ -134,70 +327,279 @@ export class Timeline {
      *
      * @returns The Timeline.new helper result
      */
-    async new(options: TimelineOptions = {}): Promise<unknown> {
-        return (await this.api._new(options)).value;
+    async new(): Promise<TimelineTree> {
+        return (await this.api._new({})).value;
     }
 
     /**
      * Tile a timeline several times, optionally ping-ponging alternate copies.
      *
+     * @param timeline The timeline tree.
+     *
      * @returns The Timeline.repeat helper result
      */
-    async repeat(options: TimelineOptions = {}): Promise<unknown> {
+    async repeat(timeline: TimelineTree): Promise<TimelineTree>;
+    /**
+     * Tile a timeline several times, optionally ping-ponging alternate copies.
+     *
+     * @param timeline The timeline tree.
+     * @param count The repeat count.
+     *
+     * @returns The Timeline.repeat helper result
+     */
+    async repeat(timeline: TimelineTree, count: number | null): Promise<TimelineTree>;
+    /**
+     * Tile a timeline several times, optionally ping-ponging alternate copies.
+     *
+     * @param timeline The timeline tree.
+     * @param count The repeat count.
+     * @param pingPong Whether alternating copies ping-pong.
+     *
+     * @returns The Timeline.repeat helper result
+     */
+    async repeat(timeline: TimelineTree, count: number | null, pingPong: boolean | null): Promise<TimelineTree>;
+    /**
+     * Tile a timeline several times, optionally ping-ponging alternate copies.
+     *
+     * @param options A `Timeline.repeat` request.
+     *
+     * @returns The Timeline.repeat helper result
+     */
+    async repeat(options: TimelineRepeatOptions): Promise<TimelineTree>;
+    /**
+     * Tile a timeline several times, optionally ping-ponging alternate copies.
+     *
+     * @param options A `Timeline.repeat` request.
+     *
+     * @returns The Timeline.repeat helper result
+     */
+    async repeat(optionsOrTimeline?: TimelineRepeatOptions | TimelineTree, count?: number | null, pingPong?: boolean | null): Promise<TimelineTree> {
+        const options: TimelineRepeatOptions = isTimelineRepeatOptions(optionsOrTimeline)
+            ? optionsOrTimeline
+            : ({ timeline: optionsOrTimeline, count: count, pingPong: pingPong } as TimelineRepeatOptions);
         return (await this.api.repeat(options)).value;
     }
 
     /**
      * Reverse a timeline in time about a start and end time.
      *
+     * @param timeline The timeline tree.
+     *
      * @returns The Timeline.reverse helper result
      */
-    async reverse(options: TimelineOptions = {}): Promise<unknown> {
+    async reverse(timeline: TimelineTree): Promise<TimelineTree>;
+    /**
+     * Reverse a timeline in time about a start and end time.
+     *
+     * @param timeline The timeline tree.
+     * @param end The range end.
+     *
+     * @returns The Timeline.reverse helper result
+     */
+    async reverse(timeline: TimelineTree, end: number | null): Promise<TimelineTree>;
+    /**
+     * Reverse a timeline in time about a start and end time.
+     *
+     * @param timeline The timeline tree.
+     * @param end The range end.
+     * @param start The range start.
+     *
+     * @returns The Timeline.reverse helper result
+     */
+    async reverse(timeline: TimelineTree, end: number | null, start: number | null): Promise<TimelineTree>;
+    /**
+     * Reverse a timeline in time about a start and end time.
+     *
+     * @param options A `Timeline.reverse` request.
+     *
+     * @returns The Timeline.reverse helper result
+     */
+    async reverse(options: TimelineReverseOptions): Promise<TimelineTree>;
+    /**
+     * Reverse a timeline in time about a start and end time.
+     *
+     * @param options A `Timeline.reverse` request.
+     *
+     * @returns The Timeline.reverse helper result
+     */
+    async reverse(optionsOrTimeline?: TimelineReverseOptions | TimelineTree, end?: number | null, start?: number | null): Promise<TimelineTree> {
+        const options: TimelineReverseOptions = isTimelineReverseOptions(optionsOrTimeline)
+            ? optionsOrTimeline
+            : ({ timeline: optionsOrTimeline, end: end, start: start } as TimelineReverseOptions);
         return (await this.api.reverse(options)).value;
     }
 
     /**
      * Scale a timeline in time about an anchor by a factor.
      *
+     * @param factor The scaling factor.
+     * @param timeline The timeline tree.
+     *
      * @returns The Timeline.scale helper result
      */
-    async scale(options: TimelineOptions = {}): Promise<unknown> {
+    async scale(factor: number, timeline: TimelineTree): Promise<TimelineTree>;
+    /**
+     * Scale a timeline in time about an anchor by a factor.
+     *
+     * @param factor The scaling factor.
+     * @param timeline The timeline tree.
+     * @param anchor The scaling anchor time.
+     *
+     * @returns The Timeline.scale helper result
+     */
+    async scale(factor: number, timeline: TimelineTree, anchor: number | null): Promise<TimelineTree>;
+    /**
+     * Scale a timeline in time about an anchor by a factor.
+     *
+     * @param options A `Timeline.scale` request.
+     *
+     * @returns The Timeline.scale helper result
+     */
+    async scale(options: TimelineScaleOptions): Promise<TimelineTree>;
+    /**
+     * Scale a timeline in time about an anchor by a factor.
+     *
+     * @param options A `Timeline.scale` request.
+     *
+     * @returns The Timeline.scale helper result
+     */
+    async scale(optionsOrFactor?: TimelineScaleOptions | number, timeline?: TimelineTree, anchor?: number | null): Promise<TimelineTree> {
+        const options: TimelineScaleOptions = isTimelineScaleOptions(optionsOrFactor)
+            ? optionsOrFactor
+            : ({ factor: optionsOrFactor, timeline: timeline, anchor: anchor } as TimelineScaleOptions);
         return (await this.api.scale(options)).value;
     }
 
     /**
      * Shift a timeline and its children by a delta in milliseconds.
      *
+     * @param delta The shift delta.
+     * @param timeline The timeline tree.
+     *
      * @returns The Timeline.shift helper result
      */
-    async shift(options: TimelineOptions = {}): Promise<unknown> {
+    async shift(delta: number, timeline: TimelineTree): Promise<TimelineTree>;
+    /**
+     * Shift a timeline and its children by a delta in milliseconds.
+     *
+     * @param options A `Timeline.shift` request.
+     *
+     * @returns The Timeline.shift helper result
+     */
+    async shift(options: TimelineShiftOptions): Promise<TimelineTree>;
+    /**
+     * Shift a timeline and its children by a delta in milliseconds.
+     *
+     * @param options A `Timeline.shift` request.
+     *
+     * @returns The Timeline.shift helper result
+     */
+    async shift(optionsOrDelta?: TimelineShiftOptions | number, timeline?: TimelineTree): Promise<TimelineTree> {
+        const options: TimelineShiftOptions = isTimelineShiftOptions(optionsOrDelta)
+            ? optionsOrDelta
+            : ({ delta: optionsOrDelta, timeline: timeline } as TimelineShiftOptions);
         return (await this.api.shift(options)).value;
     }
 
     /**
      * Extract a sub-timeline over a time range and rebase it to zero.
      *
+     * @param start The slice start.
+     * @param timeline The timeline tree.
+     *
      * @returns The Timeline.slice helper result
      */
-    async slice(options: TimelineOptions = {}): Promise<unknown> {
+    async slice(start: number, timeline: TimelineTree): Promise<TimelineTree>;
+    /**
+     * Extract a sub-timeline over a time range and rebase it to zero.
+     *
+     * @param start The slice start.
+     * @param timeline The timeline tree.
+     * @param end The slice end.
+     *
+     * @returns The Timeline.slice helper result
+     */
+    async slice(start: number, timeline: TimelineTree, end: number | null): Promise<TimelineTree>;
+    /**
+     * Extract a sub-timeline over a time range and rebase it to zero.
+     *
+     * @param options A `Timeline.slice` request.
+     *
+     * @returns The Timeline.slice helper result
+     */
+    async slice(options: TimelineSliceOptions): Promise<TimelineTree>;
+    /**
+     * Extract a sub-timeline over a time range and rebase it to zero.
+     *
+     * @param options A `Timeline.slice` request.
+     *
+     * @returns The Timeline.slice helper result
+     */
+    async slice(optionsOrStart?: TimelineSliceOptions | number, timeline?: TimelineTree, end?: number | null): Promise<TimelineTree> {
+        const options: TimelineSliceOptions = isTimelineSliceOptions(optionsOrStart)
+            ? optionsOrStart
+            : ({ start: optionsOrStart, timeline: timeline, end: end } as TimelineSliceOptions);
         return (await this.api.slice(options)).value;
     }
 
     /**
      * Offset each clip in a timeline by an index times a step.
      *
+     * @param step The stagger step.
+     * @param timeline The timeline tree.
+     *
      * @returns The Timeline.stagger helper result
      */
-    async stagger(options: TimelineOptions = {}): Promise<unknown> {
+    async stagger(step: number, timeline: TimelineTree): Promise<TimelineTree>;
+    /**
+     * Offset each clip in a timeline by an index times a step.
+     *
+     * @param options A `Timeline.stagger` request.
+     *
+     * @returns The Timeline.stagger helper result
+     */
+    async stagger(options: TimelineStaggerOptions): Promise<TimelineTree>;
+    /**
+     * Offset each clip in a timeline by an index times a step.
+     *
+     * @param options A `Timeline.stagger` request.
+     *
+     * @returns The Timeline.stagger helper result
+     */
+    async stagger(optionsOrStep?: TimelineStaggerOptions | number, timeline?: TimelineTree): Promise<TimelineTree> {
+        const options: TimelineStaggerOptions = isTimelineStaggerOptions(optionsOrStep)
+            ? optionsOrStep
+            : ({ step: optionsOrStep, timeline: timeline } as TimelineStaggerOptions);
         return (await this.api.stagger(options)).value;
     }
 
     /**
      * Return a timeline's occupied start and end time, or null when empty.
      *
+     * @param timeline The timeline tree.
+     *
      * @returns The Timeline.timeRange helper result
      */
-    async timeRange(options: TimelineOptions = {}): Promise<unknown> {
-        return (await this.api.timeRange(options)).value;
+    async timeRange(timeline: TimelineTree): Promise<TimeRangeResult | null>;
+    /**
+     * Return a timeline's occupied start and end time, or null when empty.
+     *
+     * @param options A `Timeline.timeRange` request.
+     *
+     * @returns The Timeline.timeRange helper result
+     */
+    async timeRange(options: TimelineTimeRangeOptions): Promise<TimeRangeResult | null>;
+    /**
+     * Return a timeline's occupied start and end time, or null when empty.
+     *
+     * @param options A `Timeline.timeRange` request.
+     *
+     * @returns The Timeline.timeRange helper result
+     */
+    async timeRange(optionsOrTimeline?: TimelineTimeRangeOptions | TimelineTree): Promise<TimeRangeResult | null> {
+        const options: TimelineTimeRangeOptions = isTimelineTimeRangeOptions(optionsOrTimeline)
+            ? optionsOrTimeline
+            : ({ timeline: optionsOrTimeline } as TimelineTimeRangeOptions);
+        return (await this.api.timeRange(options)).value ?? null;
     }
 }

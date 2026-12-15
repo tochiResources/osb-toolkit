@@ -35,24 +35,13 @@ func main() {
 		shape.SetCenter(osbtk.Vector2{X: 16, Y: 16})
 		shape.SetSize(osbtk.Vector2{X: 16, Y: 16})
 		shape.SetFill(osbtk.RgbaColor{R: 255, G: 80, B: 40, A: 255})
-		rendered, _, err := client.ImageGen.RenderShapes(ctx, options.RenderShapesOptions{
-			Width:       32,
-			Height:      32,
-			Output:      shapeOutput,
-			Shapes:      []osbtk.Shape{shape},
-			Background:  &osbtk.RgbaColor{A: 0},
-			Supersample: shared.Ptr(int32(2)),
-		})
+		rendered, _, err := client.ImageGen.RenderShapes(ctx, options.RenderShapesOptions{Width: 32, Height: 32, Output: shapeOutput, Shapes: []osbtk.Shape{shape}, Background: &osbtk.RgbaColor{A: 0}, Supersample: shared.Ptr(int32(2))})
 		if err != nil {
 			return nil, err
 		}
 		var imageOptions osbtk.ImageOptions
 		imageOptions.SetGrayscale(true)
-		processed, _, err := client.Image.Process(ctx, options.ImageProcessOptions{
-			Path:    shapeOutput,
-			Output:  processedPath,
-			Options: imageOptions,
-		})
+		processed, _, err := client.Image.Process(ctx, options.ImageProcessOptions{Path: shapeOutput, Output: processedPath, Options: imageOptions})
 		if err != nil {
 			return nil, err
 		}
@@ -60,12 +49,7 @@ func main() {
 		if err != nil {
 			return nil, err
 		}
-		atlas, _, err := client.ImageGen.PackAtlas(ctx, options.AtlasOptions{
-			MaxWidth: 64,
-			Output:   filepath.Join(root, "atlas.png"),
-			Paths:    []string{shapeOutput, processedPath},
-			Padding:  shared.Ptr(int32(1)),
-		})
+		atlas, _, err := client.ImageGen.PackAtlas(ctx, options.AtlasOptions{MaxWidth: 64, Output: filepath.Join(root, "atlas.png"), Paths: []string{shapeOutput, processedPath}, Padding: shared.Ptr(int32(1))})
 		if err != nil {
 			return nil, err
 		}

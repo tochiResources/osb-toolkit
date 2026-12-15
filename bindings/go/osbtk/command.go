@@ -22,17 +22,17 @@ import (
 type CommandService service
 
 type CommandAPIAlignCommandsRequest struct {
-	ctx                  context.Context
-	ApiService           *CommandService
-	commandHelperRequest *CommandHelperRequest
+	ctx                         context.Context
+	ApiService                  *CommandService
+	commandAlignCommandsRequest *CommandAlignCommandsRequest
 }
 
-func (r CommandAPIAlignCommandsRequest) CommandHelperRequest(commandHelperRequest CommandHelperRequest) CommandAPIAlignCommandsRequest {
-	r.commandHelperRequest = &commandHelperRequest
+func (r CommandAPIAlignCommandsRequest) CommandAlignCommandsRequest(commandAlignCommandsRequest CommandAlignCommandsRequest) CommandAPIAlignCommandsRequest {
+	r.commandAlignCommandsRequest = &commandAlignCommandsRequest
 	return r
 }
 
-func (r CommandAPIAlignCommandsRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r CommandAPIAlignCommandsRequest) Execute() (*CommandListResult, *http.Response, error) {
 	return r.ApiService.alignCommandsExecute(r)
 }
 
@@ -53,13 +53,13 @@ func (a *CommandService) AlignCommands(ctx context.Context) CommandAPIAlignComma
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *CommandService) alignCommandsExecute(r CommandAPIAlignCommandsRequest) (*HelperResult, *http.Response, error) {
+//	@return CommandListResult
+func (a *CommandService) alignCommandsExecute(r CommandAPIAlignCommandsRequest) (*CommandListResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *CommandListResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CommandService.AlignCommands")
@@ -72,8 +72,8 @@ func (a *CommandService) alignCommandsExecute(r CommandAPIAlignCommandsRequest) 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.commandHelperRequest == nil {
-		return localVarReturnValue, nil, reportError("commandHelperRequest is required and must be specified")
+	if r.commandAlignCommandsRequest == nil {
+		return localVarReturnValue, nil, reportError("commandAlignCommandsRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -94,7 +94,7 @@ func (a *CommandService) alignCommandsExecute(r CommandAPIAlignCommandsRequest) 
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.commandHelperRequest
+	localVarPostBody = r.commandAlignCommandsRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -133,17 +133,17 @@ func (a *CommandService) alignCommandsExecute(r CommandAPIAlignCommandsRequest) 
 }
 
 type CommandAPIApplyBezierRequest struct {
-	ctx                  context.Context
-	ApiService           *CommandService
-	commandHelperRequest *CommandHelperRequest
+	ctx                       context.Context
+	ApiService                *CommandService
+	commandApplyBezierRequest *CommandApplyBezierRequest
 }
 
-func (r CommandAPIApplyBezierRequest) CommandHelperRequest(commandHelperRequest CommandHelperRequest) CommandAPIApplyBezierRequest {
-	r.commandHelperRequest = &commandHelperRequest
+func (r CommandAPIApplyBezierRequest) CommandApplyBezierRequest(commandApplyBezierRequest CommandApplyBezierRequest) CommandAPIApplyBezierRequest {
+	r.commandApplyBezierRequest = &commandApplyBezierRequest
 	return r
 }
 
-func (r CommandAPIApplyBezierRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r CommandAPIApplyBezierRequest) Execute() (*CommandListResult, *http.Response, error) {
 	return r.ApiService.applyBezierExecute(r)
 }
 
@@ -164,13 +164,13 @@ func (a *CommandService) ApplyBezier(ctx context.Context) CommandAPIApplyBezierR
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *CommandService) applyBezierExecute(r CommandAPIApplyBezierRequest) (*HelperResult, *http.Response, error) {
+//	@return CommandListResult
+func (a *CommandService) applyBezierExecute(r CommandAPIApplyBezierRequest) (*CommandListResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *CommandListResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CommandService.ApplyBezier")
@@ -183,8 +183,8 @@ func (a *CommandService) applyBezierExecute(r CommandAPIApplyBezierRequest) (*He
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.commandHelperRequest == nil {
-		return localVarReturnValue, nil, reportError("commandHelperRequest is required and must be specified")
+	if r.commandApplyBezierRequest == nil {
+		return localVarReturnValue, nil, reportError("commandApplyBezierRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -205,7 +205,7 @@ func (a *CommandService) applyBezierExecute(r CommandAPIApplyBezierRequest) (*He
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.commandHelperRequest
+	localVarPostBody = r.commandApplyBezierRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -244,17 +244,17 @@ func (a *CommandService) applyBezierExecute(r CommandAPIApplyBezierRequest) (*He
 }
 
 type CommandAPIApplyEasingRequest struct {
-	ctx                  context.Context
-	ApiService           *CommandService
-	commandHelperRequest *CommandHelperRequest
+	ctx                       context.Context
+	ApiService                *CommandService
+	commandApplyEasingRequest *CommandApplyEasingRequest
 }
 
-func (r CommandAPIApplyEasingRequest) CommandHelperRequest(commandHelperRequest CommandHelperRequest) CommandAPIApplyEasingRequest {
-	r.commandHelperRequest = &commandHelperRequest
+func (r CommandAPIApplyEasingRequest) CommandApplyEasingRequest(commandApplyEasingRequest CommandApplyEasingRequest) CommandAPIApplyEasingRequest {
+	r.commandApplyEasingRequest = &commandApplyEasingRequest
 	return r
 }
 
-func (r CommandAPIApplyEasingRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r CommandAPIApplyEasingRequest) Execute() (*CommandListResult, *http.Response, error) {
 	return r.ApiService.applyEasingExecute(r)
 }
 
@@ -275,13 +275,13 @@ func (a *CommandService) ApplyEasing(ctx context.Context) CommandAPIApplyEasingR
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *CommandService) applyEasingExecute(r CommandAPIApplyEasingRequest) (*HelperResult, *http.Response, error) {
+//	@return CommandListResult
+func (a *CommandService) applyEasingExecute(r CommandAPIApplyEasingRequest) (*CommandListResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *CommandListResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CommandService.ApplyEasing")
@@ -294,8 +294,8 @@ func (a *CommandService) applyEasingExecute(r CommandAPIApplyEasingRequest) (*He
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.commandHelperRequest == nil {
-		return localVarReturnValue, nil, reportError("commandHelperRequest is required and must be specified")
+	if r.commandApplyEasingRequest == nil {
+		return localVarReturnValue, nil, reportError("commandApplyEasingRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -316,7 +316,7 @@ func (a *CommandService) applyEasingExecute(r CommandAPIApplyEasingRequest) (*He
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.commandHelperRequest
+	localVarPostBody = r.commandApplyEasingRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -466,17 +466,17 @@ func (a *CommandService) callExecute(r CommandAPICallRequest) (*HelperResult, *h
 }
 
 type CommandAPIDuplicateCommandsRequest struct {
-	ctx                  context.Context
-	ApiService           *CommandService
-	commandHelperRequest *CommandHelperRequest
+	ctx                             context.Context
+	ApiService                      *CommandService
+	commandDuplicateCommandsRequest *CommandDuplicateCommandsRequest
 }
 
-func (r CommandAPIDuplicateCommandsRequest) CommandHelperRequest(commandHelperRequest CommandHelperRequest) CommandAPIDuplicateCommandsRequest {
-	r.commandHelperRequest = &commandHelperRequest
+func (r CommandAPIDuplicateCommandsRequest) CommandDuplicateCommandsRequest(commandDuplicateCommandsRequest CommandDuplicateCommandsRequest) CommandAPIDuplicateCommandsRequest {
+	r.commandDuplicateCommandsRequest = &commandDuplicateCommandsRequest
 	return r
 }
 
-func (r CommandAPIDuplicateCommandsRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r CommandAPIDuplicateCommandsRequest) Execute() (*CommandListResult, *http.Response, error) {
 	return r.ApiService.duplicateCommandsExecute(r)
 }
 
@@ -497,13 +497,13 @@ func (a *CommandService) DuplicateCommands(ctx context.Context) CommandAPIDuplic
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *CommandService) duplicateCommandsExecute(r CommandAPIDuplicateCommandsRequest) (*HelperResult, *http.Response, error) {
+//	@return CommandListResult
+func (a *CommandService) duplicateCommandsExecute(r CommandAPIDuplicateCommandsRequest) (*CommandListResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *CommandListResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CommandService.DuplicateCommands")
@@ -516,8 +516,8 @@ func (a *CommandService) duplicateCommandsExecute(r CommandAPIDuplicateCommandsR
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.commandHelperRequest == nil {
-		return localVarReturnValue, nil, reportError("commandHelperRequest is required and must be specified")
+	if r.commandDuplicateCommandsRequest == nil {
+		return localVarReturnValue, nil, reportError("commandDuplicateCommandsRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -538,7 +538,7 @@ func (a *CommandService) duplicateCommandsExecute(r CommandAPIDuplicateCommandsR
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.commandHelperRequest
+	localVarPostBody = r.commandDuplicateCommandsRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -577,17 +577,17 @@ func (a *CommandService) duplicateCommandsExecute(r CommandAPIDuplicateCommandsR
 }
 
 type CommandAPIFilterCommandsRequest struct {
-	ctx                  context.Context
-	ApiService           *CommandService
-	commandHelperRequest *CommandHelperRequest
+	ctx                          context.Context
+	ApiService                   *CommandService
+	commandFilterCommandsRequest *CommandFilterCommandsRequest
 }
 
-func (r CommandAPIFilterCommandsRequest) CommandHelperRequest(commandHelperRequest CommandHelperRequest) CommandAPIFilterCommandsRequest {
-	r.commandHelperRequest = &commandHelperRequest
+func (r CommandAPIFilterCommandsRequest) CommandFilterCommandsRequest(commandFilterCommandsRequest CommandFilterCommandsRequest) CommandAPIFilterCommandsRequest {
+	r.commandFilterCommandsRequest = &commandFilterCommandsRequest
 	return r
 }
 
-func (r CommandAPIFilterCommandsRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r CommandAPIFilterCommandsRequest) Execute() (*CommandListResult, *http.Response, error) {
 	return r.ApiService.filterCommandsExecute(r)
 }
 
@@ -608,13 +608,13 @@ func (a *CommandService) FilterCommands(ctx context.Context) CommandAPIFilterCom
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *CommandService) filterCommandsExecute(r CommandAPIFilterCommandsRequest) (*HelperResult, *http.Response, error) {
+//	@return CommandListResult
+func (a *CommandService) filterCommandsExecute(r CommandAPIFilterCommandsRequest) (*CommandListResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *CommandListResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CommandService.FilterCommands")
@@ -627,8 +627,8 @@ func (a *CommandService) filterCommandsExecute(r CommandAPIFilterCommandsRequest
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.commandHelperRequest == nil {
-		return localVarReturnValue, nil, reportError("commandHelperRequest is required and must be specified")
+	if r.commandFilterCommandsRequest == nil {
+		return localVarReturnValue, nil, reportError("commandFilterCommandsRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -649,7 +649,7 @@ func (a *CommandService) filterCommandsExecute(r CommandAPIFilterCommandsRequest
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.commandHelperRequest
+	localVarPostBody = r.commandFilterCommandsRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -688,17 +688,17 @@ func (a *CommandService) filterCommandsExecute(r CommandAPIFilterCommandsRequest
 }
 
 type CommandAPIFlattenCommandsRequest struct {
-	ctx                  context.Context
-	ApiService           *CommandService
-	commandHelperRequest *CommandHelperRequest
+	ctx                           context.Context
+	ApiService                    *CommandService
+	commandFlattenCommandsRequest *CommandFlattenCommandsRequest
 }
 
-func (r CommandAPIFlattenCommandsRequest) CommandHelperRequest(commandHelperRequest CommandHelperRequest) CommandAPIFlattenCommandsRequest {
-	r.commandHelperRequest = &commandHelperRequest
+func (r CommandAPIFlattenCommandsRequest) CommandFlattenCommandsRequest(commandFlattenCommandsRequest CommandFlattenCommandsRequest) CommandAPIFlattenCommandsRequest {
+	r.commandFlattenCommandsRequest = &commandFlattenCommandsRequest
 	return r
 }
 
-func (r CommandAPIFlattenCommandsRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r CommandAPIFlattenCommandsRequest) Execute() (*CommandListResult, *http.Response, error) {
 	return r.ApiService.flattenCommandsExecute(r)
 }
 
@@ -719,13 +719,13 @@ func (a *CommandService) FlattenCommands(ctx context.Context) CommandAPIFlattenC
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *CommandService) flattenCommandsExecute(r CommandAPIFlattenCommandsRequest) (*HelperResult, *http.Response, error) {
+//	@return CommandListResult
+func (a *CommandService) flattenCommandsExecute(r CommandAPIFlattenCommandsRequest) (*CommandListResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *CommandListResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CommandService.FlattenCommands")
@@ -738,8 +738,8 @@ func (a *CommandService) flattenCommandsExecute(r CommandAPIFlattenCommandsReque
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.commandHelperRequest == nil {
-		return localVarReturnValue, nil, reportError("commandHelperRequest is required and must be specified")
+	if r.commandFlattenCommandsRequest == nil {
+		return localVarReturnValue, nil, reportError("commandFlattenCommandsRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -760,7 +760,7 @@ func (a *CommandService) flattenCommandsExecute(r CommandAPIFlattenCommandsReque
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.commandHelperRequest
+	localVarPostBody = r.commandFlattenCommandsRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -799,17 +799,17 @@ func (a *CommandService) flattenCommandsExecute(r CommandAPIFlattenCommandsReque
 }
 
 type CommandAPIMapCommandsRequest struct {
-	ctx                  context.Context
-	ApiService           *CommandService
-	commandHelperRequest *CommandHelperRequest
+	ctx                       context.Context
+	ApiService                *CommandService
+	commandMapCommandsRequest *CommandMapCommandsRequest
 }
 
-func (r CommandAPIMapCommandsRequest) CommandHelperRequest(commandHelperRequest CommandHelperRequest) CommandAPIMapCommandsRequest {
-	r.commandHelperRequest = &commandHelperRequest
+func (r CommandAPIMapCommandsRequest) CommandMapCommandsRequest(commandMapCommandsRequest CommandMapCommandsRequest) CommandAPIMapCommandsRequest {
+	r.commandMapCommandsRequest = &commandMapCommandsRequest
 	return r
 }
 
-func (r CommandAPIMapCommandsRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r CommandAPIMapCommandsRequest) Execute() (*CommandListResult, *http.Response, error) {
 	return r.ApiService.mapCommandsExecute(r)
 }
 
@@ -830,13 +830,13 @@ func (a *CommandService) MapCommands(ctx context.Context) CommandAPIMapCommandsR
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *CommandService) mapCommandsExecute(r CommandAPIMapCommandsRequest) (*HelperResult, *http.Response, error) {
+//	@return CommandListResult
+func (a *CommandService) mapCommandsExecute(r CommandAPIMapCommandsRequest) (*CommandListResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *CommandListResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CommandService.MapCommands")
@@ -849,8 +849,8 @@ func (a *CommandService) mapCommandsExecute(r CommandAPIMapCommandsRequest) (*He
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.commandHelperRequest == nil {
-		return localVarReturnValue, nil, reportError("commandHelperRequest is required and must be specified")
+	if r.commandMapCommandsRequest == nil {
+		return localVarReturnValue, nil, reportError("commandMapCommandsRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -871,7 +871,7 @@ func (a *CommandService) mapCommandsExecute(r CommandAPIMapCommandsRequest) (*He
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.commandHelperRequest
+	localVarPostBody = r.commandMapCommandsRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -910,17 +910,17 @@ func (a *CommandService) mapCommandsExecute(r CommandAPIMapCommandsRequest) (*He
 }
 
 type CommandAPIMergeCommandsRequest struct {
-	ctx                  context.Context
-	ApiService           *CommandService
-	commandHelperRequest *CommandHelperRequest
+	ctx                         context.Context
+	ApiService                  *CommandService
+	commandMergeCommandsRequest *CommandMergeCommandsRequest
 }
 
-func (r CommandAPIMergeCommandsRequest) CommandHelperRequest(commandHelperRequest CommandHelperRequest) CommandAPIMergeCommandsRequest {
-	r.commandHelperRequest = &commandHelperRequest
+func (r CommandAPIMergeCommandsRequest) CommandMergeCommandsRequest(commandMergeCommandsRequest CommandMergeCommandsRequest) CommandAPIMergeCommandsRequest {
+	r.commandMergeCommandsRequest = &commandMergeCommandsRequest
 	return r
 }
 
-func (r CommandAPIMergeCommandsRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r CommandAPIMergeCommandsRequest) Execute() (*CommandListResult, *http.Response, error) {
 	return r.ApiService.mergeCommandsExecute(r)
 }
 
@@ -941,13 +941,13 @@ func (a *CommandService) MergeCommands(ctx context.Context) CommandAPIMergeComma
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *CommandService) mergeCommandsExecute(r CommandAPIMergeCommandsRequest) (*HelperResult, *http.Response, error) {
+//	@return CommandListResult
+func (a *CommandService) mergeCommandsExecute(r CommandAPIMergeCommandsRequest) (*CommandListResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *CommandListResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CommandService.MergeCommands")
@@ -960,8 +960,8 @@ func (a *CommandService) mergeCommandsExecute(r CommandAPIMergeCommandsRequest) 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.commandHelperRequest == nil {
-		return localVarReturnValue, nil, reportError("commandHelperRequest is required and must be specified")
+	if r.commandMergeCommandsRequest == nil {
+		return localVarReturnValue, nil, reportError("commandMergeCommandsRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -982,7 +982,7 @@ func (a *CommandService) mergeCommandsExecute(r CommandAPIMergeCommandsRequest) 
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.commandHelperRequest
+	localVarPostBody = r.commandMergeCommandsRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1021,17 +1021,17 @@ func (a *CommandService) mergeCommandsExecute(r CommandAPIMergeCommandsRequest) 
 }
 
 type CommandAPIQuantizeCommandsRequest struct {
-	ctx                  context.Context
-	ApiService           *CommandService
-	commandHelperRequest *CommandHelperRequest
+	ctx                            context.Context
+	ApiService                     *CommandService
+	commandQuantizeCommandsRequest *CommandQuantizeCommandsRequest
 }
 
-func (r CommandAPIQuantizeCommandsRequest) CommandHelperRequest(commandHelperRequest CommandHelperRequest) CommandAPIQuantizeCommandsRequest {
-	r.commandHelperRequest = &commandHelperRequest
+func (r CommandAPIQuantizeCommandsRequest) CommandQuantizeCommandsRequest(commandQuantizeCommandsRequest CommandQuantizeCommandsRequest) CommandAPIQuantizeCommandsRequest {
+	r.commandQuantizeCommandsRequest = &commandQuantizeCommandsRequest
 	return r
 }
 
-func (r CommandAPIQuantizeCommandsRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r CommandAPIQuantizeCommandsRequest) Execute() (*CommandListResult, *http.Response, error) {
 	return r.ApiService.quantizeCommandsExecute(r)
 }
 
@@ -1052,13 +1052,13 @@ func (a *CommandService) QuantizeCommands(ctx context.Context) CommandAPIQuantiz
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *CommandService) quantizeCommandsExecute(r CommandAPIQuantizeCommandsRequest) (*HelperResult, *http.Response, error) {
+//	@return CommandListResult
+func (a *CommandService) quantizeCommandsExecute(r CommandAPIQuantizeCommandsRequest) (*CommandListResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *CommandListResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CommandService.QuantizeCommands")
@@ -1071,8 +1071,8 @@ func (a *CommandService) quantizeCommandsExecute(r CommandAPIQuantizeCommandsReq
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.commandHelperRequest == nil {
-		return localVarReturnValue, nil, reportError("commandHelperRequest is required and must be specified")
+	if r.commandQuantizeCommandsRequest == nil {
+		return localVarReturnValue, nil, reportError("commandQuantizeCommandsRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1093,7 +1093,7 @@ func (a *CommandService) quantizeCommandsExecute(r CommandAPIQuantizeCommandsReq
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.commandHelperRequest
+	localVarPostBody = r.commandQuantizeCommandsRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1132,17 +1132,17 @@ func (a *CommandService) quantizeCommandsExecute(r CommandAPIQuantizeCommandsReq
 }
 
 type CommandAPIRandomizeCommandsRequest struct {
-	ctx                  context.Context
-	ApiService           *CommandService
-	commandHelperRequest *CommandHelperRequest
+	ctx                             context.Context
+	ApiService                      *CommandService
+	commandRandomizeCommandsRequest *CommandRandomizeCommandsRequest
 }
 
-func (r CommandAPIRandomizeCommandsRequest) CommandHelperRequest(commandHelperRequest CommandHelperRequest) CommandAPIRandomizeCommandsRequest {
-	r.commandHelperRequest = &commandHelperRequest
+func (r CommandAPIRandomizeCommandsRequest) CommandRandomizeCommandsRequest(commandRandomizeCommandsRequest CommandRandomizeCommandsRequest) CommandAPIRandomizeCommandsRequest {
+	r.commandRandomizeCommandsRequest = &commandRandomizeCommandsRequest
 	return r
 }
 
-func (r CommandAPIRandomizeCommandsRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r CommandAPIRandomizeCommandsRequest) Execute() (*CommandListResult, *http.Response, error) {
 	return r.ApiService.randomizeCommandsExecute(r)
 }
 
@@ -1163,13 +1163,13 @@ func (a *CommandService) RandomizeCommands(ctx context.Context) CommandAPIRandom
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *CommandService) randomizeCommandsExecute(r CommandAPIRandomizeCommandsRequest) (*HelperResult, *http.Response, error) {
+//	@return CommandListResult
+func (a *CommandService) randomizeCommandsExecute(r CommandAPIRandomizeCommandsRequest) (*CommandListResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *CommandListResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CommandService.RandomizeCommands")
@@ -1182,8 +1182,8 @@ func (a *CommandService) randomizeCommandsExecute(r CommandAPIRandomizeCommandsR
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.commandHelperRequest == nil {
-		return localVarReturnValue, nil, reportError("commandHelperRequest is required and must be specified")
+	if r.commandRandomizeCommandsRequest == nil {
+		return localVarReturnValue, nil, reportError("commandRandomizeCommandsRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1204,7 +1204,7 @@ func (a *CommandService) randomizeCommandsExecute(r CommandAPIRandomizeCommandsR
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.commandHelperRequest
+	localVarPostBody = r.commandRandomizeCommandsRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1243,17 +1243,17 @@ func (a *CommandService) randomizeCommandsExecute(r CommandAPIRandomizeCommandsR
 }
 
 type CommandAPIRemoveCommandsRequest struct {
-	ctx                  context.Context
-	ApiService           *CommandService
-	commandHelperRequest *CommandHelperRequest
+	ctx                          context.Context
+	ApiService                   *CommandService
+	commandRemoveCommandsRequest *CommandRemoveCommandsRequest
 }
 
-func (r CommandAPIRemoveCommandsRequest) CommandHelperRequest(commandHelperRequest CommandHelperRequest) CommandAPIRemoveCommandsRequest {
-	r.commandHelperRequest = &commandHelperRequest
+func (r CommandAPIRemoveCommandsRequest) CommandRemoveCommandsRequest(commandRemoveCommandsRequest CommandRemoveCommandsRequest) CommandAPIRemoveCommandsRequest {
+	r.commandRemoveCommandsRequest = &commandRemoveCommandsRequest
 	return r
 }
 
-func (r CommandAPIRemoveCommandsRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r CommandAPIRemoveCommandsRequest) Execute() (*CommandListResult, *http.Response, error) {
 	return r.ApiService.removeCommandsExecute(r)
 }
 
@@ -1274,13 +1274,13 @@ func (a *CommandService) RemoveCommands(ctx context.Context) CommandAPIRemoveCom
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *CommandService) removeCommandsExecute(r CommandAPIRemoveCommandsRequest) (*HelperResult, *http.Response, error) {
+//	@return CommandListResult
+func (a *CommandService) removeCommandsExecute(r CommandAPIRemoveCommandsRequest) (*CommandListResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *CommandListResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CommandService.RemoveCommands")
@@ -1293,8 +1293,8 @@ func (a *CommandService) removeCommandsExecute(r CommandAPIRemoveCommandsRequest
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.commandHelperRequest == nil {
-		return localVarReturnValue, nil, reportError("commandHelperRequest is required and must be specified")
+	if r.commandRemoveCommandsRequest == nil {
+		return localVarReturnValue, nil, reportError("commandRemoveCommandsRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1315,7 +1315,7 @@ func (a *CommandService) removeCommandsExecute(r CommandAPIRemoveCommandsRequest
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.commandHelperRequest
+	localVarPostBody = r.commandRemoveCommandsRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1354,17 +1354,17 @@ func (a *CommandService) removeCommandsExecute(r CommandAPIRemoveCommandsRequest
 }
 
 type CommandAPIReverseCommandsRequest struct {
-	ctx                  context.Context
-	ApiService           *CommandService
-	commandHelperRequest *CommandHelperRequest
+	ctx                           context.Context
+	ApiService                    *CommandService
+	commandReverseCommandsRequest *CommandReverseCommandsRequest
 }
 
-func (r CommandAPIReverseCommandsRequest) CommandHelperRequest(commandHelperRequest CommandHelperRequest) CommandAPIReverseCommandsRequest {
-	r.commandHelperRequest = &commandHelperRequest
+func (r CommandAPIReverseCommandsRequest) CommandReverseCommandsRequest(commandReverseCommandsRequest CommandReverseCommandsRequest) CommandAPIReverseCommandsRequest {
+	r.commandReverseCommandsRequest = &commandReverseCommandsRequest
 	return r
 }
 
-func (r CommandAPIReverseCommandsRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r CommandAPIReverseCommandsRequest) Execute() (*CommandListResult, *http.Response, error) {
 	return r.ApiService.reverseCommandsExecute(r)
 }
 
@@ -1385,13 +1385,13 @@ func (a *CommandService) ReverseCommands(ctx context.Context) CommandAPIReverseC
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *CommandService) reverseCommandsExecute(r CommandAPIReverseCommandsRequest) (*HelperResult, *http.Response, error) {
+//	@return CommandListResult
+func (a *CommandService) reverseCommandsExecute(r CommandAPIReverseCommandsRequest) (*CommandListResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *CommandListResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CommandService.ReverseCommands")
@@ -1404,8 +1404,8 @@ func (a *CommandService) reverseCommandsExecute(r CommandAPIReverseCommandsReque
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.commandHelperRequest == nil {
-		return localVarReturnValue, nil, reportError("commandHelperRequest is required and must be specified")
+	if r.commandReverseCommandsRequest == nil {
+		return localVarReturnValue, nil, reportError("commandReverseCommandsRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1426,7 +1426,7 @@ func (a *CommandService) reverseCommandsExecute(r CommandAPIReverseCommandsReque
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.commandHelperRequest
+	localVarPostBody = r.commandReverseCommandsRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1465,17 +1465,17 @@ func (a *CommandService) reverseCommandsExecute(r CommandAPIReverseCommandsReque
 }
 
 type CommandAPIScaleCommandsRequest struct {
-	ctx                  context.Context
-	ApiService           *CommandService
-	commandHelperRequest *CommandHelperRequest
+	ctx                         context.Context
+	ApiService                  *CommandService
+	commandScaleCommandsRequest *CommandScaleCommandsRequest
 }
 
-func (r CommandAPIScaleCommandsRequest) CommandHelperRequest(commandHelperRequest CommandHelperRequest) CommandAPIScaleCommandsRequest {
-	r.commandHelperRequest = &commandHelperRequest
+func (r CommandAPIScaleCommandsRequest) CommandScaleCommandsRequest(commandScaleCommandsRequest CommandScaleCommandsRequest) CommandAPIScaleCommandsRequest {
+	r.commandScaleCommandsRequest = &commandScaleCommandsRequest
 	return r
 }
 
-func (r CommandAPIScaleCommandsRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r CommandAPIScaleCommandsRequest) Execute() (*CommandListResult, *http.Response, error) {
 	return r.ApiService.scaleCommandsExecute(r)
 }
 
@@ -1496,13 +1496,13 @@ func (a *CommandService) ScaleCommands(ctx context.Context) CommandAPIScaleComma
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *CommandService) scaleCommandsExecute(r CommandAPIScaleCommandsRequest) (*HelperResult, *http.Response, error) {
+//	@return CommandListResult
+func (a *CommandService) scaleCommandsExecute(r CommandAPIScaleCommandsRequest) (*CommandListResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *CommandListResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CommandService.ScaleCommands")
@@ -1515,8 +1515,8 @@ func (a *CommandService) scaleCommandsExecute(r CommandAPIScaleCommandsRequest) 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.commandHelperRequest == nil {
-		return localVarReturnValue, nil, reportError("commandHelperRequest is required and must be specified")
+	if r.commandScaleCommandsRequest == nil {
+		return localVarReturnValue, nil, reportError("commandScaleCommandsRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1537,7 +1537,7 @@ func (a *CommandService) scaleCommandsExecute(r CommandAPIScaleCommandsRequest) 
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.commandHelperRequest
+	localVarPostBody = r.commandScaleCommandsRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1576,17 +1576,17 @@ func (a *CommandService) scaleCommandsExecute(r CommandAPIScaleCommandsRequest) 
 }
 
 type CommandAPISelectCommandsRequest struct {
-	ctx                  context.Context
-	ApiService           *CommandService
-	commandHelperRequest *CommandHelperRequest
+	ctx                          context.Context
+	ApiService                   *CommandService
+	commandSelectCommandsRequest *CommandSelectCommandsRequest
 }
 
-func (r CommandAPISelectCommandsRequest) CommandHelperRequest(commandHelperRequest CommandHelperRequest) CommandAPISelectCommandsRequest {
-	r.commandHelperRequest = &commandHelperRequest
+func (r CommandAPISelectCommandsRequest) CommandSelectCommandsRequest(commandSelectCommandsRequest CommandSelectCommandsRequest) CommandAPISelectCommandsRequest {
+	r.commandSelectCommandsRequest = &commandSelectCommandsRequest
 	return r
 }
 
-func (r CommandAPISelectCommandsRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r CommandAPISelectCommandsRequest) Execute() (*CommandListResult, *http.Response, error) {
 	return r.ApiService.selectCommandsExecute(r)
 }
 
@@ -1607,13 +1607,13 @@ func (a *CommandService) SelectCommands(ctx context.Context) CommandAPISelectCom
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *CommandService) selectCommandsExecute(r CommandAPISelectCommandsRequest) (*HelperResult, *http.Response, error) {
+//	@return CommandListResult
+func (a *CommandService) selectCommandsExecute(r CommandAPISelectCommandsRequest) (*CommandListResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *CommandListResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CommandService.SelectCommands")
@@ -1626,8 +1626,8 @@ func (a *CommandService) selectCommandsExecute(r CommandAPISelectCommandsRequest
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.commandHelperRequest == nil {
-		return localVarReturnValue, nil, reportError("commandHelperRequest is required and must be specified")
+	if r.commandSelectCommandsRequest == nil {
+		return localVarReturnValue, nil, reportError("commandSelectCommandsRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1648,7 +1648,7 @@ func (a *CommandService) selectCommandsExecute(r CommandAPISelectCommandsRequest
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.commandHelperRequest
+	localVarPostBody = r.commandSelectCommandsRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1687,17 +1687,17 @@ func (a *CommandService) selectCommandsExecute(r CommandAPISelectCommandsRequest
 }
 
 type CommandAPISetEasingRequest struct {
-	ctx                  context.Context
-	ApiService           *CommandService
-	commandHelperRequest *CommandHelperRequest
+	ctx                     context.Context
+	ApiService              *CommandService
+	commandSetEasingRequest *CommandSetEasingRequest
 }
 
-func (r CommandAPISetEasingRequest) CommandHelperRequest(commandHelperRequest CommandHelperRequest) CommandAPISetEasingRequest {
-	r.commandHelperRequest = &commandHelperRequest
+func (r CommandAPISetEasingRequest) CommandSetEasingRequest(commandSetEasingRequest CommandSetEasingRequest) CommandAPISetEasingRequest {
+	r.commandSetEasingRequest = &commandSetEasingRequest
 	return r
 }
 
-func (r CommandAPISetEasingRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r CommandAPISetEasingRequest) Execute() (*CommandListResult, *http.Response, error) {
 	return r.ApiService.setEasingExecute(r)
 }
 
@@ -1718,13 +1718,13 @@ func (a *CommandService) SetEasing(ctx context.Context) CommandAPISetEasingReque
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *CommandService) setEasingExecute(r CommandAPISetEasingRequest) (*HelperResult, *http.Response, error) {
+//	@return CommandListResult
+func (a *CommandService) setEasingExecute(r CommandAPISetEasingRequest) (*CommandListResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *CommandListResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CommandService.SetEasing")
@@ -1737,8 +1737,8 @@ func (a *CommandService) setEasingExecute(r CommandAPISetEasingRequest) (*Helper
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.commandHelperRequest == nil {
-		return localVarReturnValue, nil, reportError("commandHelperRequest is required and must be specified")
+	if r.commandSetEasingRequest == nil {
+		return localVarReturnValue, nil, reportError("commandSetEasingRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1759,7 +1759,7 @@ func (a *CommandService) setEasingExecute(r CommandAPISetEasingRequest) (*Helper
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.commandHelperRequest
+	localVarPostBody = r.commandSetEasingRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1798,17 +1798,17 @@ func (a *CommandService) setEasingExecute(r CommandAPISetEasingRequest) (*Helper
 }
 
 type CommandAPIShiftCommandsRequest struct {
-	ctx                  context.Context
-	ApiService           *CommandService
-	commandHelperRequest *CommandHelperRequest
+	ctx                         context.Context
+	ApiService                  *CommandService
+	commandShiftCommandsRequest *CommandShiftCommandsRequest
 }
 
-func (r CommandAPIShiftCommandsRequest) CommandHelperRequest(commandHelperRequest CommandHelperRequest) CommandAPIShiftCommandsRequest {
-	r.commandHelperRequest = &commandHelperRequest
+func (r CommandAPIShiftCommandsRequest) CommandShiftCommandsRequest(commandShiftCommandsRequest CommandShiftCommandsRequest) CommandAPIShiftCommandsRequest {
+	r.commandShiftCommandsRequest = &commandShiftCommandsRequest
 	return r
 }
 
-func (r CommandAPIShiftCommandsRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r CommandAPIShiftCommandsRequest) Execute() (*CommandListResult, *http.Response, error) {
 	return r.ApiService.shiftCommandsExecute(r)
 }
 
@@ -1829,13 +1829,13 @@ func (a *CommandService) ShiftCommands(ctx context.Context) CommandAPIShiftComma
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *CommandService) shiftCommandsExecute(r CommandAPIShiftCommandsRequest) (*HelperResult, *http.Response, error) {
+//	@return CommandListResult
+func (a *CommandService) shiftCommandsExecute(r CommandAPIShiftCommandsRequest) (*CommandListResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *CommandListResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CommandService.ShiftCommands")
@@ -1848,8 +1848,8 @@ func (a *CommandService) shiftCommandsExecute(r CommandAPIShiftCommandsRequest) 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.commandHelperRequest == nil {
-		return localVarReturnValue, nil, reportError("commandHelperRequest is required and must be specified")
+	if r.commandShiftCommandsRequest == nil {
+		return localVarReturnValue, nil, reportError("commandShiftCommandsRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1870,7 +1870,7 @@ func (a *CommandService) shiftCommandsExecute(r CommandAPIShiftCommandsRequest) 
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.commandHelperRequest
+	localVarPostBody = r.commandShiftCommandsRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1909,17 +1909,17 @@ func (a *CommandService) shiftCommandsExecute(r CommandAPIShiftCommandsRequest) 
 }
 
 type CommandAPISplitCommandsRequest struct {
-	ctx                  context.Context
-	ApiService           *CommandService
-	commandHelperRequest *CommandHelperRequest
+	ctx                         context.Context
+	ApiService                  *CommandService
+	commandSplitCommandsRequest *CommandSplitCommandsRequest
 }
 
-func (r CommandAPISplitCommandsRequest) CommandHelperRequest(commandHelperRequest CommandHelperRequest) CommandAPISplitCommandsRequest {
-	r.commandHelperRequest = &commandHelperRequest
+func (r CommandAPISplitCommandsRequest) CommandSplitCommandsRequest(commandSplitCommandsRequest CommandSplitCommandsRequest) CommandAPISplitCommandsRequest {
+	r.commandSplitCommandsRequest = &commandSplitCommandsRequest
 	return r
 }
 
-func (r CommandAPISplitCommandsRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r CommandAPISplitCommandsRequest) Execute() (*CommandListResult, *http.Response, error) {
 	return r.ApiService.splitCommandsExecute(r)
 }
 
@@ -1940,13 +1940,13 @@ func (a *CommandService) SplitCommands(ctx context.Context) CommandAPISplitComma
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *CommandService) splitCommandsExecute(r CommandAPISplitCommandsRequest) (*HelperResult, *http.Response, error) {
+//	@return CommandListResult
+func (a *CommandService) splitCommandsExecute(r CommandAPISplitCommandsRequest) (*CommandListResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *CommandListResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "CommandService.SplitCommands")
@@ -1959,8 +1959,8 @@ func (a *CommandService) splitCommandsExecute(r CommandAPISplitCommandsRequest) 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.commandHelperRequest == nil {
-		return localVarReturnValue, nil, reportError("commandHelperRequest is required and must be specified")
+	if r.commandSplitCommandsRequest == nil {
+		return localVarReturnValue, nil, reportError("commandSplitCommandsRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1981,7 +1981,7 @@ func (a *CommandService) splitCommandsExecute(r CommandAPISplitCommandsRequest) 
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.commandHelperRequest
+	localVarPostBody = r.commandSplitCommandsRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

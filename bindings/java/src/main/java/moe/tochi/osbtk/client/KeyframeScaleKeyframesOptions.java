@@ -1,0 +1,96 @@
+package moe.tochi.osbtk.client;
+
+import moe.tochi.osbtk.model.Channel2d;
+import moe.tochi.osbtk.model.StoryboardCommand;
+import moe.tochi.osbtk.model.StoryboardCommandKind;
+import java.util.List;
+
+/**
+ * A `Keyframe.scaleKeyframes` request.
+ */
+public final class KeyframeScaleKeyframesOptions {
+    /**
+     * The `channel` value.
+     */
+    public final Channel2d channel;
+    /**
+     * A command list to transform through its keyframe channel.
+     */
+    public final List<StoryboardCommand> commands;
+    /**
+     * The scaling factor.
+     */
+    public final Double factor;
+    /**
+     * The `kind` value.
+     */
+    public final StoryboardCommandKind kind;
+
+    private KeyframeScaleKeyframesOptions(Builder builder) {
+        this.channel = builder.channel;
+        this.commands = builder.commands;
+        this.factor = builder.factor;
+        this.kind = builder.kind;
+    }
+
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    /**
+     * Builder for {@link KeyframeScaleKeyframesOptions}.
+     */
+    public static final class Builder {
+        private Channel2d channel;
+        private List<StoryboardCommand> commands;
+        private Double factor;
+        private StoryboardCommandKind kind;
+
+        /**
+         * The `channel` value.
+         */
+        public Builder channel(Channel2d value) {
+            this.channel = value;
+            return this;
+        }
+
+        /**
+         * A command list to transform through its keyframe channel.
+         */
+        public Builder commands(List<StoryboardCommand> value) {
+            this.commands = value;
+            return this;
+        }
+
+        /**
+         * The scaling factor.
+         */
+        public Builder factor(Double value) {
+            this.factor = value;
+            return this;
+        }
+
+        /**
+         * The `kind` value.
+         */
+        public Builder kind(StoryboardCommandKind value) {
+            this.kind = value;
+            return this;
+        }
+
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
+        public KeyframeScaleKeyframesOptions build() {
+            java.util.Objects.requireNonNull(factor, "factor");
+            return new KeyframeScaleKeyframesOptions(this);
+        }
+    }
+}

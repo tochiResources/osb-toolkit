@@ -1,0 +1,111 @@
+package moe.tochi.osbtk.client;
+
+import moe.tochi.osbtk.model.Channel2d;
+import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.StoryboardCommand;
+import moe.tochi.osbtk.model.StoryboardCommandKind;
+import java.util.List;
+
+/**
+ * A `Keyframe.easeKeyframes` request.
+ */
+public final class KeyframeEaseKeyframesOptions {
+    /**
+     * The `channel` value.
+     */
+    public final Channel2d channel;
+    /**
+     * A command list to transform through its keyframe channel.
+     */
+    public final List<StoryboardCommand> commands;
+    /**
+     * The easing function.
+     */
+    public final Easing easing;
+    /**
+     * The `kind` value.
+     */
+    public final StoryboardCommandKind kind;
+    /**
+     * The sample count.
+     */
+    public final Integer samples;
+
+    private KeyframeEaseKeyframesOptions(Builder builder) {
+        this.channel = builder.channel;
+        this.commands = builder.commands;
+        this.easing = builder.easing;
+        this.kind = builder.kind;
+        this.samples = builder.samples;
+    }
+
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    /**
+     * Builder for {@link KeyframeEaseKeyframesOptions}.
+     */
+    public static final class Builder {
+        private Channel2d channel;
+        private List<StoryboardCommand> commands;
+        private Easing easing;
+        private StoryboardCommandKind kind;
+        private Integer samples;
+
+        /**
+         * The `channel` value.
+         */
+        public Builder channel(Channel2d value) {
+            this.channel = value;
+            return this;
+        }
+
+        /**
+         * A command list to transform through its keyframe channel.
+         */
+        public Builder commands(List<StoryboardCommand> value) {
+            this.commands = value;
+            return this;
+        }
+
+        /**
+         * The easing function.
+         */
+        public Builder easing(Easing value) {
+            this.easing = value;
+            return this;
+        }
+
+        /**
+         * The `kind` value.
+         */
+        public Builder kind(StoryboardCommandKind value) {
+            this.kind = value;
+            return this;
+        }
+
+        /**
+         * The sample count.
+         */
+        public Builder samples(Integer value) {
+            this.samples = value;
+            return this;
+        }
+
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
+        public KeyframeEaseKeyframesOptions build() {
+            java.util.Objects.requireNonNull(easing, "easing");
+            return new KeyframeEaseKeyframesOptions(this);
+        }
+    }
+}

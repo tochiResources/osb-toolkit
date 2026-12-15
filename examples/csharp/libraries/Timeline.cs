@@ -14,35 +14,35 @@ public static class Timeline
 {
     public static void Main()
     {
-        JObject channel = JObject.Parse(ExampleHelpers.ChannelJson);
-        JObject timeline = JObject.Parse(ExampleHelpers.TimelineJson);
+        Channel2d channel = ExampleHelpers.Channel();
+        TimelineTree timeline = ExampleHelpers.Timeline();
         var results = new
         {
             add = osb.Timeline.Add(
-                new TimelineOptions { Timeline = timeline, Channel = channel, Start = 500 }
+                new TimelineAddOptions { Timeline = timeline, Channel = channel, Start = 500 }
             ),
-            allClips = osb.Timeline.AllClips(new TimelineOptions { Timeline = timeline }),
-            childCount = osb.Timeline.ChildCount(new TimelineOptions { Timeline = timeline }),
-            clipCount = osb.Timeline.ClipCount(new TimelineOptions { Timeline = timeline }),
-            duration = osb.Timeline.Duration(new TimelineOptions { Timeline = timeline }),
-            flush = osb.Timeline.Flush(new TimelineOptions { Timeline = timeline }),
-            group = osb.Timeline.Group(new TimelineOptions { Child = timeline }),
-            merge = osb.Timeline.Merge(new TimelineOptions { Timeline = timeline, Other = timeline }),
-            create = osb.Timeline.New(new TimelineOptions { Channel = channel }),
-            repeat = osb.Timeline.Repeat(new TimelineOptions { Timeline = timeline, Count = 2 }),
-            reverse = osb.Timeline.Reverse(new TimelineOptions { Timeline = timeline }),
-            scale = osb.Timeline.Scale(new TimelineOptions { Timeline = timeline, Factor = 2 }),
-            shift = osb.Timeline.Shift(new TimelineOptions { Timeline = timeline, Delta = 100 }),
+            allClips = osb.Timeline.AllClips(new TimelineAllClipsOptions { Timeline = timeline }),
+            childCount = osb.Timeline.ChildCount(new TimelineChildCountOptions { Timeline = timeline }),
+            clipCount = osb.Timeline.ClipCount(new TimelineClipCountOptions { Timeline = timeline }),
+            duration = osb.Timeline.Duration(new TimelineDurationOptions { Timeline = timeline }),
+            flush = osb.Timeline.Flush(new TimelineFlushOptions { Timeline = timeline }),
+            group = osb.Timeline.Group(new TimelineGroupOptions { Timeline = timeline, Child = timeline }),
+            merge = osb.Timeline.Merge(new TimelineMergeOptions { Timeline = timeline, Other = timeline }),
+            create = osb.Timeline.New(),
+            repeat = osb.Timeline.Repeat(new TimelineRepeatOptions { Timeline = timeline, Count = 2 }),
+            reverse = osb.Timeline.Reverse(new TimelineReverseOptions { Timeline = timeline }),
+            scale = osb.Timeline.Scale(new TimelineScaleOptions { Timeline = timeline, Factor = 2 }),
+            shift = osb.Timeline.Shift(new TimelineShiftOptions { Timeline = timeline, Delta = 100 }),
             slice = osb.Timeline.Slice(
-                new TimelineOptions { Timeline = timeline, Start = 0, End = 100 }
+                new TimelineSliceOptions { Timeline = timeline, Start = 0, End = 100 }
             ),
             stagger = osb.Timeline.Stagger(
-                new TimelineOptions { Timeline = timeline, Start = 0, Step = 100, Count = 3 }
+                new TimelineStaggerOptions { Timeline = timeline, Step = 100 }
             ),
-            timeRange = osb.Timeline.TimeRange(new TimelineOptions { Timeline = timeline }),
+            timeRange = osb.Timeline.TimeRange(new TimelineTimeRangeOptions { Timeline = timeline }),
             call = osb.Timeline.Call(
                 "timeline.durationOf",
-                new JObject { ["timeline"] = timeline }
+                new JObject { ["timeline"] = JToken.FromObject(timeline) }
             ),
         };
 

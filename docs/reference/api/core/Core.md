@@ -31,7 +31,7 @@ Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
 ```ts
 easingValue(t: number): number
 easingValue(t: number, easing: Easing | null): number
-easingValue(t: number, easing: Easing | null, cubicBezier: number[] | null): number
+easingValue(t: number, easing: Easing | null, cubicBezier: CubicBezierEasing | null): number
 easingValue(options: EasingValueOptions): number
 ```
 
@@ -43,7 +43,7 @@ A named-or-custom easing evaluation request.
 | --- | --- | --- | --- |
 | `t` | `number` | yes | The normalized time in `0.0..=1.0`. |
 | `easing` | `Easing | null` | no | The `easing` value. |
-| `cubicBezier` | `number[] | null` | no | A CSS-style cubic-bezier's control points `[x1, y1, x2, y2]`. |
+| `cubicBezier` | `CubicBezierEasing | null` | no | The `cubicBezier` value. |
 
 ### `getOriginVector`
 

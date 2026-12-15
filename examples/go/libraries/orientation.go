@@ -28,10 +28,7 @@ func main() {
 		Mode: "legacy",
 		Axis: &axis,
 	})
-	resolved, _, err := client.Orientation.Resolve(ctx, options.OrientationResolveOptions{
-		Orientation: orientation,
-		Context:     shared.CameraContext(),
-	})
+	resolved, _, err := client.Orientation.Resolve(ctx, options.OrientationResolveOptions{Orientation: orientation, Context: shared.CameraContext()})
 	if err != nil {
 		panic(err)
 	}

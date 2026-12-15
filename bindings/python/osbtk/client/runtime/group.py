@@ -7,6 +7,7 @@ from ...models.command_value import CommandValue
 from ...models.create_animation_request import CreateAnimationRequest
 from ...models.create_sample_request import CreateSampleRequest
 from ...models.create_sprite_request import CreateSpriteRequest
+from ...models.cubic_bezier_easing import CubicBezierEasing
 from ...models.easing import Easing
 from ...models.group_add_index_request import GroupAddIndexRequest
 from ...models.group_bounds_request import GroupBoundsRequest
@@ -38,7 +39,7 @@ from ...api.sprite_api import SpriteAPI
 from .animation import Animation
 from .sample import Sample
 from .sprite import Sprite
-from ..options import CreateAnimationOptions, CreateSampleOptions, CreateSpriteOptions, GroupAddIndexOptions, GroupBoundsOptions, GroupChangePositionOptions, GroupClearCommandsOptions, GroupClearOptions, GroupCommandOptions, GroupInitialStateOptions, GroupReverseDepthOptions, GroupTimeOptions, to_kwargs
+from ..options import CreateAnimationOptions, CreateSampleOptions, CreateSpriteOptions, GroupAddIndexOptions, GroupBoundsOptions, GroupChangePositionOptions, GroupClearCommandsOptions, GroupClearOptions, GroupCommandOptions, GroupInitialStateOptions, GroupReverseDepthOptions, GroupTimeOptions, normalize_command_easing, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
@@ -270,7 +271,7 @@ class Group:
         return self._api.clear_commands(GroupClearCommandsRequest(layer=self._handle, **to_kwargs(options))).value
 
     @overload
-    def command(self, kind: str, startTime: float, endTime: float, easing: Easing) -> None:
+    def command(self, kind: str, startTime: float, endTime: float, easing: Union[Easing, CubicBezierEasing, List[float]]) -> None:
         """Append a transform command to the group that applies vector math to all descendant sprites.
 
         Args:
@@ -285,23 +286,7 @@ class Group:
         ...
 
     @overload
-    def command(self, kind: str, startTime: float, endTime: float, easing: Easing, start: Optional[Any]) -> None:
-        """Append a transform command to the group that applies vector math to all descendant sprites.
-
-        Args:
-            kind: The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            easing: The easing function.
-            start: The start value (scalar, point or color).
-
-        Returns:
-            Acknowledged
-        """
-        ...
-
-    @overload
-    def command(self, kind: str, startTime: float, endTime: float, easing: Easing, start: Optional[Any], end: Optional[Any]) -> None:
+    def command(self, kind: str, startTime: float, endTime: float, easing: Union[Easing, CubicBezierEasing, List[float]], start: Optional[Any]) -> None:
         """Append a transform command to the group that applies vector math to all descendant sprites.
 
         Args:
@@ -310,7 +295,6 @@ class Group:
             endTime: The command end time in milliseconds.
             easing: The easing function.
             start: The start value (scalar, point or color).
-            end: The end value (scalar, point or color).
 
         Returns:
             Acknowledged
@@ -318,7 +302,7 @@ class Group:
         ...
 
     @overload
-    def command(self, kind: str, startTime: float, endTime: float, easing: Easing, start: Optional[Any], end: Optional[Any], parameter: Optional[ParameterType]) -> None:
+    def command(self, kind: str, startTime: float, endTime: float, easing: Union[Easing, CubicBezierEasing, List[float]], start: Optional[Any], end: Optional[Any]) -> None:
         """Append a transform command to the group that applies vector math to all descendant sprites.
 
         Args:
@@ -328,7 +312,6 @@ class Group:
             easing: The easing function.
             start: The start value (scalar, point or color).
             end: The end value (scalar, point or color).
-            parameter: The `parameter` value.
 
         Returns:
             Acknowledged
@@ -336,7 +319,7 @@ class Group:
         ...
 
     @overload
-    def command(self, kind: str, startTime: float, endTime: float, easing: Easing, start: Optional[Any], end: Optional[Any], parameter: Optional[ParameterType], cubicBezier: Optional[List[float]]) -> None:
+    def command(self, kind: str, startTime: float, endTime: float, easing: Union[Easing, CubicBezierEasing, List[float]], start: Optional[Any], end: Optional[Any], parameter: Optional[ParameterType]) -> None:
         """Append a transform command to the group that applies vector math to all descendant sprites.
 
         Args:
@@ -347,7 +330,6 @@ class Group:
             start: The start value (scalar, point or color).
             end: The end value (scalar, point or color).
             parameter: The `parameter` value.
-            cubicBezier: An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
 
         Returns:
             Acknowledged
@@ -355,7 +337,7 @@ class Group:
         ...
 
     @overload
-    def command(self, kind: str, startTime: float, endTime: float, easing: Easing, start: Optional[Any], end: Optional[Any], parameter: Optional[ParameterType], cubicBezier: Optional[List[float]], endValue: Optional[CommandValue]) -> None:
+    def command(self, kind: str, startTime: float, endTime: float, easing: Union[Easing, CubicBezierEasing, List[float]], start: Optional[Any], end: Optional[Any], parameter: Optional[ParameterType], cubicBezier: Optional[Union[CubicBezierEasing, List[float]]]) -> None:
         """Append a transform command to the group that applies vector math to all descendant sprites.
 
         Args:
@@ -366,7 +348,26 @@ class Group:
             start: The start value (scalar, point or color).
             end: The end value (scalar, point or color).
             parameter: The `parameter` value.
-            cubicBezier: An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+            cubicBezier: The `cubicBezier` value.
+
+        Returns:
+            Acknowledged
+        """
+        ...
+
+    @overload
+    def command(self, kind: str, startTime: float, endTime: float, easing: Union[Easing, CubicBezierEasing, List[float]], start: Optional[Any], end: Optional[Any], parameter: Optional[ParameterType], cubicBezier: Optional[Union[CubicBezierEasing, List[float]]], endValue: Optional[CommandValue]) -> None:
+        """Append a transform command to the group that applies vector math to all descendant sprites.
+
+        Args:
+            kind: The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            easing: The easing function.
+            start: The start value (scalar, point or color).
+            end: The end value (scalar, point or color).
+            parameter: The `parameter` value.
+            cubicBezier: The `cubicBezier` value.
             endValue: The `endValue` value.
 
         Returns:
@@ -375,7 +376,7 @@ class Group:
         ...
 
     @overload
-    def command(self, kind: str, startTime: float, endTime: float, easing: Easing, start: Optional[Any], end: Optional[Any], parameter: Optional[ParameterType], cubicBezier: Optional[List[float]], endValue: Optional[CommandValue], startValue: Optional[CommandValue]) -> None:
+    def command(self, kind: str, startTime: float, endTime: float, easing: Union[Easing, CubicBezierEasing, List[float]], start: Optional[Any], end: Optional[Any], parameter: Optional[ParameterType], cubicBezier: Optional[Union[CubicBezierEasing, List[float]]], endValue: Optional[CommandValue], startValue: Optional[CommandValue]) -> None:
         """Append a transform command to the group that applies vector math to all descendant sprites.
 
         Args:
@@ -386,7 +387,7 @@ class Group:
             start: The start value (scalar, point or color).
             end: The end value (scalar, point or color).
             parameter: The `parameter` value.
-            cubicBezier: An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+            cubicBezier: The `cubicBezier` value.
             endValue: The `endValue` value.
             startValue: The `startValue` value.
 
@@ -414,6 +415,7 @@ class Group:
             Acknowledged
         """
         options = args[0] if args and isinstance(args[0], GroupCommandOptions) else GroupCommandOptions(*args, **kwargs)
+        options.easing, options.cubicBezier = normalize_command_easing(options.easing, options.cubicBezier)
         self._api.command(GroupCommandRequest(layer=self._handle, **to_kwargs(options)))
 
     def command_stats(self) -> SpriteCommandStats:
@@ -1039,7 +1041,7 @@ class Group:
 
     def move_x(self, *args: object) -> None:
         """Adds a `moveX` command to the group."""
-        if isinstance(args[0], Easing):
+        if isinstance(args[0], (Easing, CubicBezierEasing, list, tuple)) or (isinstance(args[0], dict) and "x1" in args[0]):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
             easing = Easing.NONE
@@ -1051,7 +1053,7 @@ class Group:
 
     def move_y(self, *args: object) -> None:
         """Adds a `moveY` command to the group."""
-        if isinstance(args[0], Easing):
+        if isinstance(args[0], (Easing, CubicBezierEasing, list, tuple)) or (isinstance(args[0], dict) and "x1" in args[0]):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
             easing = Easing.NONE
@@ -1063,7 +1065,7 @@ class Group:
 
     def scale(self, *args: object) -> None:
         """Adds a `scale` command to the group."""
-        if isinstance(args[0], Easing):
+        if isinstance(args[0], (Easing, CubicBezierEasing, list, tuple)) or (isinstance(args[0], dict) and "x1" in args[0]):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
             easing = Easing.NONE
@@ -1075,7 +1077,7 @@ class Group:
 
     def rotate(self, *args: object) -> None:
         """Adds a `rotate` command to the group."""
-        if isinstance(args[0], Easing):
+        if isinstance(args[0], (Easing, CubicBezierEasing, list, tuple)) or (isinstance(args[0], dict) and "x1" in args[0]):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
             easing = Easing.NONE
@@ -1087,7 +1089,7 @@ class Group:
 
     def fade(self, *args: object) -> None:
         """Adds a `fade` command to the group."""
-        if isinstance(args[0], Easing):
+        if isinstance(args[0], (Easing, CubicBezierEasing, list, tuple)) or (isinstance(args[0], dict) and "x1" in args[0]):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
             easing = Easing.NONE
@@ -1099,7 +1101,7 @@ class Group:
 
     def move(self, *args: object) -> None:
         """Adds a `move` command to the group."""
-        if isinstance(args[0], Easing):
+        if isinstance(args[0], (Easing, CubicBezierEasing, list, tuple)) or (isinstance(args[0], dict) and "x1" in args[0]):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
             easing = Easing.NONE
@@ -1111,7 +1113,7 @@ class Group:
 
     def scale_vec(self, *args: object) -> None:
         """Adds a `scaleVec` command to the group."""
-        if isinstance(args[0], Easing):
+        if isinstance(args[0], (Easing, CubicBezierEasing, list, tuple)) or (isinstance(args[0], dict) and "x1" in args[0]):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
             easing = Easing.NONE
@@ -1123,7 +1125,7 @@ class Group:
 
     def anchor(self, *args: object) -> None:
         """Adds a `anchor` command to the group."""
-        if isinstance(args[0], Easing):
+        if isinstance(args[0], (Easing, CubicBezierEasing, list, tuple)) or (isinstance(args[0], dict) and "x1" in args[0]):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
             easing = Easing.NONE
@@ -1135,7 +1137,7 @@ class Group:
 
     def color(self, *args: object) -> None:
         """Adds a `color` command to the group."""
-        if isinstance(args[0], Easing):
+        if isinstance(args[0], (Easing, CubicBezierEasing, list, tuple)) or (isinstance(args[0], dict) and "x1" in args[0]):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
             easing = Easing.NONE
@@ -1147,7 +1149,7 @@ class Group:
 
     def color_hsb(self, *args: object) -> None:
         """Adds a `colorHsb` command to the group."""
-        if isinstance(args[0], Easing):
+        if isinstance(args[0], (Easing, CubicBezierEasing, list, tuple)) or (isinstance(args[0], dict) and "x1" in args[0]):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
             easing = Easing.NONE
@@ -1199,6 +1201,6 @@ class Group:
             )
         )
 
-    def parameter(self, easing: Easing, start_time: float, end_time: float, parameter: ParameterType) -> None:
+    def parameter(self, easing: Any, start_time: float, end_time: float, parameter: ParameterType) -> None:
         """Adds a `parameter` command to the group."""
         self.command(GroupCommandOptions(kind="parameter", easing=easing, startTime=start_time, endTime=end_time, start=1, end=1, parameter=parameter))

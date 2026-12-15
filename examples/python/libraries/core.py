@@ -21,14 +21,14 @@ from osbtk.client.options import (
     InScreenBoundsOptions,
     MathOptions,
 )
-from osbtk.models import Easing, OsbOrigin, Vector2
+from osbtk.models import CubicBezierEasing, Easing, OsbOrigin, Vector2
 
 
 def main() -> None:
     version = osb.version()
     eased = osb.core.apply_easing(ApplyEasingOptions(easing=Easing.INQUAD, t=0.5))
     custom_eased = osb.core.easing_value(
-        EasingValueOptions(t=0.5, cubicBezier=[0.42, 0, 0.58, 1])
+        EasingValueOptions(t=0.5, cubicBezier=CubicBezierEasing(0.42, 0, 0.58, 1))
     )
     origin_vector = osb.core.get_origin_vector(
         GetOriginVectorOptions(origin=OsbOrigin.CENTRE, width=100, height=100)

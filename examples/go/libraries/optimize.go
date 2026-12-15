@@ -37,10 +37,7 @@ func main() {
 	var floatSettings osbtk.ExportSettingsInput
 	floatSettings.SetUseFloatForMove(true)
 
-	optimizedOsb, _, err := client.Optimize.OptimizeOsb(ctx, options.OptimizeOptions{
-		Text:    shared.OSB,
-		Options: optimizeOptions,
-	})
+	optimizedOsb, _, err := client.Optimize.OptimizeOsb(ctx, options.OptimizeOptions{Text: shared.OSB, Options: optimizeOptions})
 	if err != nil {
 		panic(err)
 	}
@@ -48,26 +45,16 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	exportedOsb, _, err := client.Optimize.ExportOsb(ctx, options.ExportOsbOptions{
-		Text:           shared.OSB,
-		ExportSettings: &precisionSettings,
-	})
+	exportedOsb, _, err := client.Optimize.ExportOsb(ctx, options.ExportOsbOptions{Text: shared.OSB, ExportSettings: &precisionSettings})
 	if err != nil {
 		panic(err)
 	}
 	emptyStoryboard := osbtk.Storyboard{Layers: []osbtk.StoryboardLayer{}}
-	exportedStoryboard, _, err := client.Optimize.ExportStoryboard(ctx, options.ExportStoryboardOptions{
-		Storyboard:     emptyStoryboard,
-		ExportSettings: &floatSettings,
-	})
+	exportedStoryboard, _, err := client.Optimize.ExportStoryboard(ctx, options.ExportStoryboardOptions{Storyboard: emptyStoryboard, ExportSettings: &floatSettings})
 	if err != nil {
 		panic(err)
 	}
-	optimizedStoryboard, _, err := client.Optimize.OptimizeStoryboard(ctx, options.OptimizeStoryboardOptions{
-		Storyboard:     emptyStoryboard,
-		Options:        optimizeOptions,
-		ExportSettings: &precisionSettings,
-	})
+	optimizedStoryboard, _, err := client.Optimize.OptimizeStoryboard(ctx, options.OptimizeStoryboardOptions{Storyboard: emptyStoryboard, Options: optimizeOptions, ExportSettings: &precisionSettings})
 	if err != nil {
 		panic(err)
 	}

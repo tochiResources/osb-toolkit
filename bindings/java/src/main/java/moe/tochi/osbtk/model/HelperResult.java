@@ -47,7 +47,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * The result of a motion-graphics helper (a keyframe channel, a command list, a list of vectors, or a scalar).
+ * The result of a generic motion-graphics helper call.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class HelperResult {

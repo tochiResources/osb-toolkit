@@ -51,6 +51,15 @@ public static class ExampleHelpers
         ]}
         """;
 
+    public static Channel2d Channel() => JsonConvert.DeserializeObject<Channel2d>(ChannelJson)!;
+
+    public static Channel2d ColorChannel() =>
+        JsonConvert.DeserializeObject<Channel2d>(
+            """{"keys":[{"time":0,"value":[1,0,0,1]},{"time":100,"value":[0,0,1,1]}]}"""
+        )!;
+
+    public static TimelineTree Timeline() => JsonConvert.DeserializeObject<TimelineTree>(TimelineJson)!;
+
     public static Color4 Rgb => new(a: 1, b: 0.25, g: 0.5, r: 1);
 
     public static Matrix4 Identity => new([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);

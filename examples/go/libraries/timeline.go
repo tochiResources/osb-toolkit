@@ -22,109 +22,81 @@ func main() {
 		panic(err)
 	}
 
-	channel := map[string]any{
-		"keys": []any{
-			map[string]any{"time": 0.0, "value": []float64{0, 0}},
-			map[string]any{"time": 1000.0, "value": []float64{100, 50}},
-		},
-	}
-	timeline := map[string]any{
-		"clips": []any{
-			map[string]any{
-				"start": 0.0,
-				"channel": map[string]any{
-					"keys": []any{
-						map[string]any{"time": 0.0, "value": []float64{0}},
-						map[string]any{"time": 100.0, "value": []float64{1}},
-					},
-				},
-			},
-			map[string]any{"start": 200.0, "channel": channel},
-		},
-	}
-	call := func(fn func(options.TimelineOptions) (any, error), opts options.TimelineOptions) any {
-		value, err := fn(opts)
-		if err != nil {
-			return map[string]any{"error": err.Error()}
-		}
-		return value
-	}
+	channel := shared.Channel()
+	timeline := shared.Timeline()
 
 	results := map[string]any{
-		"add": call(func(o options.TimelineOptions) (any, error) {
+		"add": shared.Call(func(o options.TimelineAddOptions) (any, error) {
 			v, _, e := client.Timeline.Add(ctx, o)
 			return v, e
-		}, options.TimelineOptions{Timeline: timeline, Channel: channel, Start: shared.Ptr(500.0)}),
-		"allClips": call(func(o options.TimelineOptions) (any, error) {
+		}, options.TimelineAddOptions{Timeline: timeline, Channel: channel, Start: shared.Ptr(500.0)}),
+		"allClips": shared.Call(func(o options.TimelineAllClipsOptions) (any, error) {
 			v, _, e := client.Timeline.AllClips(ctx, o)
 			return v, e
-		}, options.TimelineOptions{Timeline: timeline}),
-		"childCount": call(func(o options.TimelineOptions) (any, error) {
+		}, options.TimelineAllClipsOptions{Timeline: timeline}),
+		"childCount": shared.Call(func(o options.TimelineChildCountOptions) (any, error) {
 			v, _, e := client.Timeline.ChildCount(ctx, o)
 			return v, e
-		}, options.TimelineOptions{Timeline: timeline}),
-		"clipCount": call(func(o options.TimelineOptions) (any, error) {
+		}, options.TimelineChildCountOptions{Timeline: timeline}),
+		"clipCount": shared.Call(func(o options.TimelineClipCountOptions) (any, error) {
 			v, _, e := client.Timeline.ClipCount(ctx, o)
 			return v, e
-		}, options.TimelineOptions{Timeline: timeline}),
-		"duration": call(func(o options.TimelineOptions) (any, error) {
+		}, options.TimelineClipCountOptions{Timeline: timeline}),
+		"duration": shared.Call(func(o options.TimelineDurationOptions) (any, error) {
 			v, _, e := client.Timeline.Duration(ctx, o)
 			return v, e
-		}, options.TimelineOptions{Timeline: timeline}),
-		"flush": call(func(o options.TimelineOptions) (any, error) {
+		}, options.TimelineDurationOptions{Timeline: timeline}),
+		"flush": shared.Call(func(o options.TimelineFlushOptions) (any, error) {
 			v, _, e := client.Timeline.Flush(ctx, o)
 			return v, e
-		}, options.TimelineOptions{Timeline: timeline}),
-		"group": call(func(o options.TimelineOptions) (any, error) {
+		}, options.TimelineFlushOptions{Timeline: timeline}),
+		"group": shared.Call(func(o options.TimelineGroupOptions) (any, error) {
 			v, _, e := client.Timeline.Group(ctx, o)
 			return v, e
-		}, options.TimelineOptions{Timeline: timeline, Child: timeline}),
-		"merge": call(func(o options.TimelineOptions) (any, error) {
+		}, options.TimelineGroupOptions{Timeline: timeline, Child: &timeline}),
+		"merge": shared.Call(func(o options.TimelineMergeOptions) (any, error) {
 			v, _, e := client.Timeline.Merge(ctx, o)
 			return v, e
-		}, options.TimelineOptions{Timeline: timeline, Other: timeline}),
-		"create": call(func(o options.TimelineOptions) (any, error) {
-			v, _, e := client.Timeline.New(ctx, o)
-			return v, e
-		}, options.TimelineOptions{Channel: channel}),
-		"repeat": call(func(o options.TimelineOptions) (any, error) {
+		}, options.TimelineMergeOptions{Timeline: timeline, Other: timeline}),
+		"create": func() any {
+			v, _, e := client.Timeline.New(ctx)
+			if e != nil {
+				return map[string]any{"error": e.Error()}
+			}
+			return v
+		}(),
+		"repeat": shared.Call(func(o options.TimelineRepeatOptions) (any, error) {
 			v, _, e := client.Timeline.Repeat(ctx, o)
 			return v, e
-		}, options.TimelineOptions{Timeline: timeline, Count: shared.Ptr(int32(2))}),
-		"reverse": call(func(o options.TimelineOptions) (any, error) {
+		}, options.TimelineRepeatOptions{Timeline: timeline, Count: shared.Ptr(int32(2))}),
+		"reverse": shared.Call(func(o options.TimelineReverseOptions) (any, error) {
 			v, _, e := client.Timeline.Reverse(ctx, o)
 			return v, e
-		}, options.TimelineOptions{Timeline: timeline}),
-		"scale": call(func(o options.TimelineOptions) (any, error) {
+		}, options.TimelineReverseOptions{Timeline: timeline}),
+		"scale": shared.Call(func(o options.TimelineScaleOptions) (any, error) {
 			v, _, e := client.Timeline.Scale(ctx, o)
 			return v, e
-		}, options.TimelineOptions{Timeline: timeline, Factor: shared.Ptr(2.0)}),
-		"shift": call(func(o options.TimelineOptions) (any, error) {
+		}, options.TimelineScaleOptions{Timeline: timeline, Factor: 2.0}),
+		"shift": shared.Call(func(o options.TimelineShiftOptions) (any, error) {
 			v, _, e := client.Timeline.Shift(ctx, o)
 			return v, e
-		}, options.TimelineOptions{Timeline: timeline, Delta: shared.Ptr(100.0)}),
-		"slice": call(func(o options.TimelineOptions) (any, error) {
+		}, options.TimelineShiftOptions{Timeline: timeline, Delta: 100.0}),
+		"slice": shared.Call(func(o options.TimelineSliceOptions) (any, error) {
 			v, _, e := client.Timeline.Slice(ctx, o)
 			return v, e
-		}, options.TimelineOptions{Timeline: timeline, Start: shared.Ptr(0.0), End: shared.Ptr(100.0)}),
-		"stagger": call(func(o options.TimelineOptions) (any, error) {
+		}, options.TimelineSliceOptions{Timeline: timeline, Start: 0.0, End: shared.Ptr(100.0)}),
+		"stagger": shared.Call(func(o options.TimelineStaggerOptions) (any, error) {
 			v, _, e := client.Timeline.Stagger(ctx, o)
 			return v, e
-		}, options.TimelineOptions{
-			Timeline: timeline, Start: shared.Ptr(0.0),
-			Step: shared.Ptr(100.0), Count: shared.Ptr(int32(3)),
-		}),
-		"timeRange": call(func(o options.TimelineOptions) (any, error) {
+		}, options.TimelineStaggerOptions{Timeline: timeline, Step: 100.0}),
+		"timeRange": shared.Call(func(o options.TimelineTimeRangeOptions) (any, error) {
 			v, _, e := client.Timeline.TimeRange(ctx, o)
 			return v, e
-		}, options.TimelineOptions{Timeline: timeline}),
-		"call": call(func(o options.TimelineOptions) (any, error) {
-			v, _, e := client.Timeline.Call(ctx, options.HelperOptions{
-				Name:  "timeline.durationOf",
-				Input: map[string]any{"timeline": timeline},
-			})
+		}, options.TimelineTimeRangeOptions{Timeline: timeline}),
+		"call": shared.Call(func(o options.HelperOptions) (any, error) {
+			v, _, e := client.Timeline.Call(ctx, options.HelperOptions{Name: "timeline.durationOf", Input: map[string]any{"timeline": timeline}})
 			return v, e
-		}, options.TimelineOptions{}),
+		}, options.HelperOptions{}),
 	}
 
 	shared.Print(results)

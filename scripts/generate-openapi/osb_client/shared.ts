@@ -251,6 +251,9 @@ export type ResultKind =
   | 'sample'
   | 'layerObject'
   | 'groupObject'
+  | 'numberArray'
+  | 'model'
+  | 'modelArray'
   | 'raw';
 
 export interface ResultInfo {
@@ -258,14 +261,42 @@ export interface ResultInfo {
   property?: string;
   raw?: string;
   array?: boolean;
+  nullable?: boolean;
+}
+
+interface ResultAdapter {
+  kind: ResultKind;
+  property: string;
+  raw?: string;
+  nullable?: boolean;
 }
 
 /** Result wrappers the osbClient surface unwraps into ordinary values. */
-const resultAdapters: Record<string, { kind: ResultKind; property: string }> = {
+const resultAdapters: Record<string, ResultAdapter> = {
   OkResult: { kind: 'void', property: 'ok' },
   BoolResult: { kind: 'bool', property: 'value' },
   ScalarResult: { kind: 'float', property: 'value' },
   EasingResult: { kind: 'float', property: 'value' },
+  NumberListResult: { kind: 'numberArray', property: 'value' },
+  Vector2Result: { kind: 'model', property: 'value', raw: 'Vector2' },
+  Vector3Result: { kind: 'model', property: 'value', raw: 'Vector3' },
+  Vector3ListResult: { kind: 'modelArray', property: 'value', raw: 'Vector3' },
+  ColorResult: { kind: 'model', property: 'value', raw: 'Color4' },
+  ChannelResult: { kind: 'model', property: 'value', raw: 'Channel2d' },
+  CommandListResult: { kind: 'modelArray', property: 'value', raw: 'StoryboardCommand' },
+  TimelineResult: { kind: 'model', property: 'value', raw: 'TimelineTree' },
+  TimelineClipListResult: { kind: 'modelArray', property: 'value', raw: 'TimelineClipItem' },
+  KeyframeTransformResult: {
+    kind: 'model',
+    property: 'value',
+    raw: 'KeyframeTransformValue',
+  },
+  OptionalTimeRangeResult: {
+    kind: 'model',
+    property: 'value',
+    raw: 'TimeRangeResult',
+    nullable: true,
+  },
   AudioDurationResult: { kind: 'float', property: 'audioDuration' },
   SpriteCountResult: { kind: 'int', property: 'spriteCount' },
   VersionResult: { kind: 'string', property: 'version' },
@@ -290,7 +321,12 @@ export function osbClientResultInfo(tag: string, op: Operation): ResultInfo {
   if (op.resultArray) return { kind: 'raw', raw: op.result, array: true };
   const adapter = resultAdapters[op.result];
   return adapter
-    ? { kind: adapter.kind, property: adapter.property }
+    ? {
+        kind: adapter.kind,
+        property: adapter.property,
+        raw: adapter.raw,
+        nullable: adapter.nullable,
+      }
     : { kind: 'raw', raw: op.result };
 }
 
@@ -314,6 +350,11 @@ export function allRequestProperties(
 
 export function optionFor(contract: Contract, op: Operation): OptionModel | undefined {
   return op.body ? contract.options.get(op.body) : undefined;
+}
+
+/** Empty request schemas are not emitted as generated model classes. */
+export function requestModelGenerated(contract: Contract, source: string): boolean {
+  return Object.keys(contract.schemas[source]?.properties ?? {}).length > 0;
 }
 
 /** The short summary shown above an osbClient accessor. */

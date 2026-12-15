@@ -4,7 +4,12 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { runGenerator, targets } from '../shared';
-import { normalizeGoNames, emitGoClient, renameGoTransport } from './post-process';
+import {
+  fixGoCubicBezierConstructor,
+  normalizeGoNames,
+  emitGoClient,
+  renameGoTransport,
+} from './post-process';
 
 /** Generates the Go SDK (models + one service per tag + the client). */
 export function generateGo(): void {
@@ -42,6 +47,7 @@ export function generateGo(): void {
     }
     renameGoTransport(targets.go);
     normalizeGoNames(targets.go);
+    fixGoCubicBezierConstructor(targets.go);
     emitGoClient();
     // Format the whole package tree, including the root models/APIs, the
     // emitters' osbClient clients and `clientkit`; `gofmt` recurses directories.

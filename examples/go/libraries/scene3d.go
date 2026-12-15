@@ -23,35 +23,23 @@ func main() {
 		panic(err)
 	}
 
-	node, _, err := client.Scene3d.CreateNode(ctx, options.Node3dCreateOptions{
-		Layer: shared.Ptr(osbtk.OSBLAYER_FOREGROUND),
-		Name:  shared.Ptr("root3d"),
-	})
+	node, _, err := client.Scene3d.CreateNode(ctx, options.Node3dCreateOptions{Layer: shared.Ptr(osbtk.OSBLAYER_FOREGROUND), Name: shared.Ptr("root3d")})
 	if err != nil {
 		panic(err)
 	}
-	sprite, _, err := client.Scene3d.CreateSprite(ctx, options.Scene3dCreateSpriteOptions{
-		TexturePath: "sb/dot3d.png",
-		Origin:      shared.Ptr(int32(4)),
-	})
+	sprite, _, err := client.Scene3d.CreateSprite(ctx, options.Scene3dCreateSpriteOptions{TexturePath: "sb/dot3d.png", Origin: shared.Ptr(int32(4))})
 	if err != nil {
 		panic(err)
 	}
-	line, _, err := client.Scene3d.CreateLine(ctx, options.Line3dCreateOptions{
-		TexturePath: "sb/line3d.png",
-	})
+	line, _, err := client.Scene3d.CreateLine(ctx, options.Line3dCreateOptions{TexturePath: "sb/line3d.png"})
 	if err != nil {
 		panic(err)
 	}
-	triangle, _, err := client.Scene3d.CreateTriangle(ctx, options.Triangle3dCreateOptions{
-		TexturePath: "sb/tri3d.png",
-	})
+	triangle, _, err := client.Scene3d.CreateTriangle(ctx, options.Triangle3dCreateOptions{TexturePath: "sb/tri3d.png"})
 	if err != nil {
 		panic(err)
 	}
-	mesh, _, err := client.Scene3d.CreateMesh(ctx, options.Mesh3dCreateOptions{
-		Name: shared.Ptr("mesh3d"),
-	})
+	mesh, _, err := client.Scene3d.CreateMesh(ctx, options.Mesh3dCreateOptions{Name: shared.Ptr("mesh3d")})
 	if err != nil {
 		panic(err)
 	}
@@ -64,31 +52,19 @@ func main() {
 		Nodes:  []osbtk.Node3dInput{*node},
 		Camera: camera,
 	}
-	withSprite, _, err := client.Scene3d.AddChild(ctx, options.Scene3dAddChildOptions{
-		Child: *sprite,
-		Scene: scene,
-	})
+	withSprite, _, err := client.Scene3d.AddChild(ctx, options.Scene3dAddChildOptions{Child: *sprite, Scene: scene})
 	if err != nil {
 		panic(err)
 	}
-	withLine, _, err := client.Scene3d.AddChild(ctx, options.Scene3dAddChildOptions{
-		Child: *line,
-		Scene: *withSprite,
-	})
+	withLine, _, err := client.Scene3d.AddChild(ctx, options.Scene3dAddChildOptions{Child: *line, Scene: *withSprite})
 	if err != nil {
 		panic(err)
 	}
-	withTriangle, _, err := client.Scene3d.AddChild(ctx, options.Scene3dAddChildOptions{
-		Child: *triangle,
-		Scene: *withLine,
-	})
+	withTriangle, _, err := client.Scene3d.AddChild(ctx, options.Scene3dAddChildOptions{Child: *triangle, Scene: *withLine})
 	if err != nil {
 		panic(err)
 	}
-	complete, _, err := client.Scene3d.AddChild(ctx, options.Scene3dAddChildOptions{
-		Child: *mesh,
-		Scene: *withTriangle,
-	})
+	complete, _, err := client.Scene3d.AddChild(ctx, options.Scene3dAddChildOptions{Child: *mesh, Scene: *withTriangle})
 	if err != nil {
 		panic(err)
 	}

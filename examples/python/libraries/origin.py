@@ -15,7 +15,7 @@ from shared.helpers import STATELESS
 
 from osbtk.api.origin_api import OriginAPI
 from osbtk.client import Origin
-from osbtk.client.options import HelperOptions, OriginHelperOptions
+from osbtk.client.options import HelperOptions, OriginGetOriginVectorOptions, OriginInScreenBoundsOptions, OriginResolveAnchor3dOptions, OriginResolveAnchorOptions
 from osbtk.models import OsbOrigin, Vector2, Vector3
 
 
@@ -34,26 +34,26 @@ def main() -> None:
             )
         ),
         "getOriginVector": origin.get_origin_vector(
-            OriginHelperOptions(origin=OsbOrigin.CENTRE, width=100, height=100)
+            OriginGetOriginVectorOptions(origin=OsbOrigin.CENTRE, width=100, height=100)
         ),
         "inScreenBounds": origin.in_screen_bounds(
-            OriginHelperOptions(
+            OriginInScreenBoundsOptions(
+                origin=Vector2(x=50, y=50),
                 position=Vector2(x=427, y=240),
                 size=Vector2(x=100, y=100),
                 rotation=0,
-                originOffset=Vector2(x=50, y=50),
             )
         ),
         "resolveAnchor": origin.resolve_anchor(
-            OriginHelperOptions(
+            OriginResolveAnchorOptions(
                 origin=OsbOrigin.CENTRE,
-                anchor=Vector3(x=10, y=-5, z=0),
+                anchor=Vector2(x=10, y=-5),
                 width=100,
                 height=100,
             )
         ),
         "resolveAnchor3d": origin.resolve_anchor3d(
-            OriginHelperOptions(
+            OriginResolveAnchor3dOptions(
                 origin=OsbOrigin.CENTRE,
                 anchor=Vector3(x=10, y=-5, z=42),
                 width=100,

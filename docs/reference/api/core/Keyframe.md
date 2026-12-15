@@ -11,86 +11,28 @@ unwrapped into ordinary values.
 Snap keyframe times to a beat grid with optional offset and subdivision.
 
 ```ts
-alignKeyframes(): unknown
-alignKeyframes(amount: number | null): unknown
-alignKeyframes(amount: number | null, amplitude: number | null): unknown
-alignKeyframes(amount: number | null, amplitude: number | null, axis: string | null): unknown
-alignKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null): unknown
-alignKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null): unknown
-alignKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown): unknown
-alignKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null): unknown
-alignKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null): unknown
-alignKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null): unknown
-alignKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null): unknown
-alignKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown): unknown
-alignKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null): unknown
-alignKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null): unknown
-alignKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null): unknown
-alignKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null): unknown
-alignKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null): unknown
-alignKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null): unknown
-alignKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null): unknown
-alignKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown): unknown
-alignKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown): unknown
-alignKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null): unknown
-alignKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null): unknown
-alignKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown): unknown
-alignKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null): unknown
-alignKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null): unknown
-alignKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null): unknown
-alignKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null): unknown
-alignKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null): unknown
-alignKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null): unknown
-alignKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null): unknown
-alignKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null): unknown
-alignKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null): unknown
-alignKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null): unknown
-alignKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null, value: number | null): unknown
-alignKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null, value: number | null, window: number | null): unknown
-alignKeyframes(options: KeyframeOptions): unknown
+alignKeyframes(): KeyframeTransformValue
+alignKeyframes(beat: number | null): KeyframeTransformValue
+alignKeyframes(beat: number | null, channel: Channel2d | null): KeyframeTransformValue
+alignKeyframes(beat: number | null, channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
+alignKeyframes(beat: number | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
+alignKeyframes(beat: number | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, offset: number | null): KeyframeTransformValue
+alignKeyframes(beat: number | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, offset: number | null, subdivision: number | null): KeyframeTransformValue
+alignKeyframes(options: KeyframeAlignKeyframesOptions): KeyframeTransformValue
 ```
 
-**Options — `KeyframeOptions`**
+**Options — `KeyframeAlignKeyframesOptions`**
 
-A keyframe helper's typed input (channel/command transforms and constructors).
+A `Keyframe.alignKeyframes` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `amount` | `number | null` | no | The merge/blend amount. |
-| `amplitude` | `number | null` | no | The pulse amplitude. |
-| `axis` | `string | null` | no | The channel axis (`x`, `y` or `z`). |
-| `base` | `number | null` | no | The pulse base value. |
 | `beat` | `number | null` | no | The alignment beat duration. |
-| `channel` | `unknown` | no | A keyframe channel (`{ keys: [{ time, value: [...] }] }`). |
+| `channel` | `Channel2d | null` | no | The `channel` value. |
 | `commands` | `StoryboardCommand[] | null` | no | A command list to transform through its keyframe channel. |
-| `count` | `number | null` | no | The repeat/resample/scatter count. |
-| `decimals` | `number | null` | no | The simplification decimal precision. |
-| `delta` | `number | null` | no | The offset delta. |
-| `deltaChannel` | `unknown` | no | A delta channel for offsetKeyframes. |
-| `duration` | `number | null` | no | The pulse duration. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `frequency` | `number | null` | no | The pulse frequency. |
-| `index` | `number | null` | no | The stagger index. |
 | `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
-| `max` | `unknown` | no | The maximum randomization value (number or vec3 array depending on op). |
-| `min` | `unknown` | no | The minimum randomization value (number or vec3 array depending on op). |
-| `mode` | `string | null` | no | The flatten mode (`mean`, `first`, `last` or `value`). |
 | `offset` | `number | null` | no | The alignment offset. |
-| `other` | `unknown` | no | A second channel for mergeKeyframes. |
-| `phase` | `number | null` | no | The pulse phase. |
-| `pingPong` | `boolean | null` | no | Whether repeats ping-pong. |
-| `pivot` | `number | null` | no | The mirror pivot value. |
-| `samples` | `number | null` | no | The easing sample count. |
-| `seed` | `number | null` | no | The deterministic randomization seed. |
-| `spread` | `number | null` | no | The scatter spread. |
-| `start` | `number | null` | no | The range start time. |
-| `step` | `number | null` | no | The time/randomization step. |
 | `subdivision` | `number | null` | no | The alignment subdivision. |
-| `tolerance` | `number | null` | no | The simplification tolerance. |
-| `value` | `number | null` | no | The flatten value when `mode` is `value`. |
-| `window` | `number | null` | no | The smoothing window size. |
 
 ### `call`
 
@@ -116,1289 +58,400 @@ A motion-graphics helper call: a helper `name` plus its input.
 Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
 ```ts
-easeKeyframes(): unknown
-easeKeyframes(amount: number | null): unknown
-easeKeyframes(amount: number | null, amplitude: number | null): unknown
-easeKeyframes(amount: number | null, amplitude: number | null, axis: string | null): unknown
-easeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null): unknown
-easeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null): unknown
-easeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown): unknown
-easeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null): unknown
-easeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null): unknown
-easeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null): unknown
-easeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null): unknown
-easeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown): unknown
-easeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null): unknown
-easeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null): unknown
-easeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null): unknown
-easeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null): unknown
-easeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null): unknown
-easeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null): unknown
-easeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null): unknown
-easeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown): unknown
-easeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown): unknown
-easeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null): unknown
-easeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null): unknown
-easeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown): unknown
-easeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null): unknown
-easeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null): unknown
-easeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null): unknown
-easeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null): unknown
-easeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null): unknown
-easeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null): unknown
-easeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null): unknown
-easeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null): unknown
-easeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null): unknown
-easeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null): unknown
-easeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null, value: number | null): unknown
-easeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null, value: number | null, window: number | null): unknown
-easeKeyframes(options: KeyframeOptions): unknown
+easeKeyframes(easing: Easing): KeyframeTransformValue
+easeKeyframes(easing: Easing, channel: Channel2d | null): KeyframeTransformValue
+easeKeyframes(easing: Easing, channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
+easeKeyframes(easing: Easing, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
+easeKeyframes(easing: Easing, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, samples: number | null): KeyframeTransformValue
+easeKeyframes(options: KeyframeEaseKeyframesOptions): KeyframeTransformValue
 ```
 
-**Options — `KeyframeOptions`**
+**Options — `KeyframeEaseKeyframesOptions`**
 
-A keyframe helper's typed input (channel/command transforms and constructors).
+A `Keyframe.easeKeyframes` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `amount` | `number | null` | no | The merge/blend amount. |
-| `amplitude` | `number | null` | no | The pulse amplitude. |
-| `axis` | `string | null` | no | The channel axis (`x`, `y` or `z`). |
-| `base` | `number | null` | no | The pulse base value. |
-| `beat` | `number | null` | no | The alignment beat duration. |
-| `channel` | `unknown` | no | A keyframe channel (`{ keys: [{ time, value: [...] }] }`). |
+| `easing` | `Easing` | yes | The easing function. |
+| `channel` | `Channel2d | null` | no | The `channel` value. |
 | `commands` | `StoryboardCommand[] | null` | no | A command list to transform through its keyframe channel. |
-| `count` | `number | null` | no | The repeat/resample/scatter count. |
-| `decimals` | `number | null` | no | The simplification decimal precision. |
-| `delta` | `number | null` | no | The offset delta. |
-| `deltaChannel` | `unknown` | no | A delta channel for offsetKeyframes. |
-| `duration` | `number | null` | no | The pulse duration. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `frequency` | `number | null` | no | The pulse frequency. |
-| `index` | `number | null` | no | The stagger index. |
 | `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
-| `max` | `unknown` | no | The maximum randomization value (number or vec3 array depending on op). |
-| `min` | `unknown` | no | The minimum randomization value (number or vec3 array depending on op). |
-| `mode` | `string | null` | no | The flatten mode (`mean`, `first`, `last` or `value`). |
-| `offset` | `number | null` | no | The alignment offset. |
-| `other` | `unknown` | no | A second channel for mergeKeyframes. |
-| `phase` | `number | null` | no | The pulse phase. |
-| `pingPong` | `boolean | null` | no | Whether repeats ping-pong. |
-| `pivot` | `number | null` | no | The mirror pivot value. |
-| `samples` | `number | null` | no | The easing sample count. |
-| `seed` | `number | null` | no | The deterministic randomization seed. |
-| `spread` | `number | null` | no | The scatter spread. |
-| `start` | `number | null` | no | The range start time. |
-| `step` | `number | null` | no | The time/randomization step. |
-| `subdivision` | `number | null` | no | The alignment subdivision. |
-| `tolerance` | `number | null` | no | The simplification tolerance. |
-| `value` | `number | null` | no | The flatten value when `mode` is `value`. |
-| `window` | `number | null` | no | The smoothing window size. |
+| `samples` | `number | null` | no | The sample count. |
 
 ### `flatten`
 
 Collapse a keyframe channel to a constant value using the chosen mode.
 
 ```ts
-flatten(): unknown
-flatten(amount: number | null): unknown
-flatten(amount: number | null, amplitude: number | null): unknown
-flatten(amount: number | null, amplitude: number | null, axis: string | null): unknown
-flatten(amount: number | null, amplitude: number | null, axis: string | null, base: number | null): unknown
-flatten(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null): unknown
-flatten(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown): unknown
-flatten(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null): unknown
-flatten(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null): unknown
-flatten(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null): unknown
-flatten(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null): unknown
-flatten(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown): unknown
-flatten(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null): unknown
-flatten(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null): unknown
-flatten(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null): unknown
-flatten(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null): unknown
-flatten(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null): unknown
-flatten(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null): unknown
-flatten(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null): unknown
-flatten(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown): unknown
-flatten(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown): unknown
-flatten(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null): unknown
-flatten(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null): unknown
-flatten(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown): unknown
-flatten(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null): unknown
-flatten(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null): unknown
-flatten(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null): unknown
-flatten(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null): unknown
-flatten(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null): unknown
-flatten(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null): unknown
-flatten(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null): unknown
-flatten(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null): unknown
-flatten(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null): unknown
-flatten(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null): unknown
-flatten(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null, value: number | null): unknown
-flatten(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null, value: number | null, window: number | null): unknown
-flatten(options: KeyframeOptions): unknown
+flatten(): KeyframeTransformValue
+flatten(axis: string | null): KeyframeTransformValue
+flatten(axis: string | null, channel: Channel2d | null): KeyframeTransformValue
+flatten(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
+flatten(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
+flatten(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, mode: string | null): KeyframeTransformValue
+flatten(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, mode: string | null, value: number | null): KeyframeTransformValue
+flatten(options: KeyframeFlattenOptions): KeyframeTransformValue
 ```
 
-**Options — `KeyframeOptions`**
+**Options — `KeyframeFlattenOptions`**
 
-A keyframe helper's typed input (channel/command transforms and constructors).
+A `Keyframe.flatten` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `amount` | `number | null` | no | The merge/blend amount. |
-| `amplitude` | `number | null` | no | The pulse amplitude. |
-| `axis` | `string | null` | no | The channel axis (`x`, `y` or `z`). |
-| `base` | `number | null` | no | The pulse base value. |
-| `beat` | `number | null` | no | The alignment beat duration. |
-| `channel` | `unknown` | no | A keyframe channel (`{ keys: [{ time, value: [...] }] }`). |
+| `axis` | `string | null` | no | The channel axis. |
+| `channel` | `Channel2d | null` | no | The `channel` value. |
 | `commands` | `StoryboardCommand[] | null` | no | A command list to transform through its keyframe channel. |
-| `count` | `number | null` | no | The repeat/resample/scatter count. |
-| `decimals` | `number | null` | no | The simplification decimal precision. |
-| `delta` | `number | null` | no | The offset delta. |
-| `deltaChannel` | `unknown` | no | A delta channel for offsetKeyframes. |
-| `duration` | `number | null` | no | The pulse duration. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `frequency` | `number | null` | no | The pulse frequency. |
-| `index` | `number | null` | no | The stagger index. |
 | `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
-| `max` | `unknown` | no | The maximum randomization value (number or vec3 array depending on op). |
-| `min` | `unknown` | no | The minimum randomization value (number or vec3 array depending on op). |
-| `mode` | `string | null` | no | The flatten mode (`mean`, `first`, `last` or `value`). |
-| `offset` | `number | null` | no | The alignment offset. |
-| `other` | `unknown` | no | A second channel for mergeKeyframes. |
-| `phase` | `number | null` | no | The pulse phase. |
-| `pingPong` | `boolean | null` | no | Whether repeats ping-pong. |
-| `pivot` | `number | null` | no | The mirror pivot value. |
-| `samples` | `number | null` | no | The easing sample count. |
-| `seed` | `number | null` | no | The deterministic randomization seed. |
-| `spread` | `number | null` | no | The scatter spread. |
-| `start` | `number | null` | no | The range start time. |
-| `step` | `number | null` | no | The time/randomization step. |
-| `subdivision` | `number | null` | no | The alignment subdivision. |
-| `tolerance` | `number | null` | no | The simplification tolerance. |
-| `value` | `number | null` | no | The flatten value when `mode` is `value`. |
-| `window` | `number | null` | no | The smoothing window size. |
+| `mode` | `string | null` | no | The flatten mode. |
+| `value` | `number | null` | no | The constant value when `mode` is `value`. |
 
 ### `loopKeyframes`
 
 Repeat a keyframe channel several times, optionally ping-ponging copies.
 
 ```ts
-loopKeyframes(): unknown
-loopKeyframes(amount: number | null): unknown
-loopKeyframes(amount: number | null, amplitude: number | null): unknown
-loopKeyframes(amount: number | null, amplitude: number | null, axis: string | null): unknown
-loopKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null): unknown
-loopKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null): unknown
-loopKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown): unknown
-loopKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null): unknown
-loopKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null): unknown
-loopKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null): unknown
-loopKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null): unknown
-loopKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown): unknown
-loopKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null): unknown
-loopKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null): unknown
-loopKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null): unknown
-loopKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null): unknown
-loopKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null): unknown
-loopKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null): unknown
-loopKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null): unknown
-loopKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown): unknown
-loopKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown): unknown
-loopKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null): unknown
-loopKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null): unknown
-loopKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown): unknown
-loopKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null): unknown
-loopKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null): unknown
-loopKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null): unknown
-loopKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null): unknown
-loopKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null): unknown
-loopKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null): unknown
-loopKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null): unknown
-loopKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null): unknown
-loopKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null): unknown
-loopKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null): unknown
-loopKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null, value: number | null): unknown
-loopKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null, value: number | null, window: number | null): unknown
-loopKeyframes(options: KeyframeOptions): unknown
+loopKeyframes(): KeyframeTransformValue
+loopKeyframes(channel: Channel2d | null): KeyframeTransformValue
+loopKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
+loopKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null): KeyframeTransformValue
+loopKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, end: number | null): KeyframeTransformValue
+loopKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, end: number | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
+loopKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, end: number | null, kind: StoryboardCommandKind | null, pingPong: boolean | null): KeyframeTransformValue
+loopKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, end: number | null, kind: StoryboardCommandKind | null, pingPong: boolean | null, start: number | null): KeyframeTransformValue
+loopKeyframes(options: KeyframeLoopKeyframesOptions): KeyframeTransformValue
 ```
 
-**Options — `KeyframeOptions`**
+**Options — `KeyframeLoopKeyframesOptions`**
 
-A keyframe helper's typed input (channel/command transforms and constructors).
+A `Keyframe.loopKeyframes` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `amount` | `number | null` | no | The merge/blend amount. |
-| `amplitude` | `number | null` | no | The pulse amplitude. |
-| `axis` | `string | null` | no | The channel axis (`x`, `y` or `z`). |
-| `base` | `number | null` | no | The pulse base value. |
-| `beat` | `number | null` | no | The alignment beat duration. |
-| `channel` | `unknown` | no | A keyframe channel (`{ keys: [{ time, value: [...] }] }`). |
+| `channel` | `Channel2d | null` | no | The `channel` value. |
 | `commands` | `StoryboardCommand[] | null` | no | A command list to transform through its keyframe channel. |
-| `count` | `number | null` | no | The repeat/resample/scatter count. |
-| `decimals` | `number | null` | no | The simplification decimal precision. |
-| `delta` | `number | null` | no | The offset delta. |
-| `deltaChannel` | `unknown` | no | A delta channel for offsetKeyframes. |
-| `duration` | `number | null` | no | The pulse duration. |
-| `easing` | `Easing | null` | no | The `easing` value. |
+| `count` | `number | null` | no | The repeat count. |
 | `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `frequency` | `number | null` | no | The pulse frequency. |
-| `index` | `number | null` | no | The stagger index. |
 | `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
-| `max` | `unknown` | no | The maximum randomization value (number or vec3 array depending on op). |
-| `min` | `unknown` | no | The minimum randomization value (number or vec3 array depending on op). |
-| `mode` | `string | null` | no | The flatten mode (`mean`, `first`, `last` or `value`). |
-| `offset` | `number | null` | no | The alignment offset. |
-| `other` | `unknown` | no | A second channel for mergeKeyframes. |
-| `phase` | `number | null` | no | The pulse phase. |
 | `pingPong` | `boolean | null` | no | Whether repeats ping-pong. |
-| `pivot` | `number | null` | no | The mirror pivot value. |
-| `samples` | `number | null` | no | The easing sample count. |
-| `seed` | `number | null` | no | The deterministic randomization seed. |
-| `spread` | `number | null` | no | The scatter spread. |
 | `start` | `number | null` | no | The range start time. |
-| `step` | `number | null` | no | The time/randomization step. |
-| `subdivision` | `number | null` | no | The alignment subdivision. |
-| `tolerance` | `number | null` | no | The simplification tolerance. |
-| `value` | `number | null` | no | The flatten value when `mode` is `value`. |
-| `window` | `number | null` | no | The smoothing window size. |
 
 ### `mergeKeyframes`
 
 Blend a second keyframe channel into the first by the requested amount.
 
 ```ts
-mergeKeyframes(): unknown
-mergeKeyframes(amount: number | null): unknown
-mergeKeyframes(amount: number | null, amplitude: number | null): unknown
-mergeKeyframes(amount: number | null, amplitude: number | null, axis: string | null): unknown
-mergeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null): unknown
-mergeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null): unknown
-mergeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown): unknown
-mergeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null): unknown
-mergeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null): unknown
-mergeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null): unknown
-mergeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null): unknown
-mergeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown): unknown
-mergeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null): unknown
-mergeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null): unknown
-mergeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null): unknown
-mergeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null): unknown
-mergeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null): unknown
-mergeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null): unknown
-mergeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null): unknown
-mergeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown): unknown
-mergeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown): unknown
-mergeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null): unknown
-mergeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null): unknown
-mergeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown): unknown
-mergeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null): unknown
-mergeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null): unknown
-mergeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null): unknown
-mergeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null): unknown
-mergeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null): unknown
-mergeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null): unknown
-mergeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null): unknown
-mergeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null): unknown
-mergeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null): unknown
-mergeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null): unknown
-mergeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null, value: number | null): unknown
-mergeKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null, value: number | null, window: number | null): unknown
-mergeKeyframes(options: KeyframeOptions): unknown
+mergeKeyframes(other: Channel2d): KeyframeTransformValue
+mergeKeyframes(other: Channel2d, amount: number | null): KeyframeTransformValue
+mergeKeyframes(other: Channel2d, amount: number | null, channel: Channel2d | null): KeyframeTransformValue
+mergeKeyframes(other: Channel2d, amount: number | null, channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
+mergeKeyframes(other: Channel2d, amount: number | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
+mergeKeyframes(options: KeyframeMergeKeyframesOptions): KeyframeTransformValue
 ```
 
-**Options — `KeyframeOptions`**
+**Options — `KeyframeMergeKeyframesOptions`**
 
-A keyframe helper's typed input (channel/command transforms and constructors).
+A `Keyframe.mergeKeyframes` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `amount` | `number | null` | no | The merge/blend amount. |
-| `amplitude` | `number | null` | no | The pulse amplitude. |
-| `axis` | `string | null` | no | The channel axis (`x`, `y` or `z`). |
-| `base` | `number | null` | no | The pulse base value. |
-| `beat` | `number | null` | no | The alignment beat duration. |
-| `channel` | `unknown` | no | A keyframe channel (`{ keys: [{ time, value: [...] }] }`). |
+| `other` | `Channel2d` | yes | The second keyframe channel. |
+| `amount` | `number | null` | no | The merge amount. |
+| `channel` | `Channel2d | null` | no | The `channel` value. |
 | `commands` | `StoryboardCommand[] | null` | no | A command list to transform through its keyframe channel. |
-| `count` | `number | null` | no | The repeat/resample/scatter count. |
-| `decimals` | `number | null` | no | The simplification decimal precision. |
-| `delta` | `number | null` | no | The offset delta. |
-| `deltaChannel` | `unknown` | no | A delta channel for offsetKeyframes. |
-| `duration` | `number | null` | no | The pulse duration. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `frequency` | `number | null` | no | The pulse frequency. |
-| `index` | `number | null` | no | The stagger index. |
 | `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
-| `max` | `unknown` | no | The maximum randomization value (number or vec3 array depending on op). |
-| `min` | `unknown` | no | The minimum randomization value (number or vec3 array depending on op). |
-| `mode` | `string | null` | no | The flatten mode (`mean`, `first`, `last` or `value`). |
-| `offset` | `number | null` | no | The alignment offset. |
-| `other` | `unknown` | no | A second channel for mergeKeyframes. |
-| `phase` | `number | null` | no | The pulse phase. |
-| `pingPong` | `boolean | null` | no | Whether repeats ping-pong. |
-| `pivot` | `number | null` | no | The mirror pivot value. |
-| `samples` | `number | null` | no | The easing sample count. |
-| `seed` | `number | null` | no | The deterministic randomization seed. |
-| `spread` | `number | null` | no | The scatter spread. |
-| `start` | `number | null` | no | The range start time. |
-| `step` | `number | null` | no | The time/randomization step. |
-| `subdivision` | `number | null` | no | The alignment subdivision. |
-| `tolerance` | `number | null` | no | The simplification tolerance. |
-| `value` | `number | null` | no | The flatten value when `mode` is `value`. |
-| `window` | `number | null` | no | The smoothing window size. |
 
 ### `mirror`
 
 Reflect keyframe values about a pivot value.
 
 ```ts
-mirror(): unknown
-mirror(amount: number | null): unknown
-mirror(amount: number | null, amplitude: number | null): unknown
-mirror(amount: number | null, amplitude: number | null, axis: string | null): unknown
-mirror(amount: number | null, amplitude: number | null, axis: string | null, base: number | null): unknown
-mirror(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null): unknown
-mirror(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown): unknown
-mirror(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null): unknown
-mirror(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null): unknown
-mirror(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null): unknown
-mirror(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null): unknown
-mirror(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown): unknown
-mirror(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null): unknown
-mirror(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null): unknown
-mirror(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null): unknown
-mirror(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null): unknown
-mirror(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null): unknown
-mirror(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null): unknown
-mirror(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null): unknown
-mirror(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown): unknown
-mirror(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown): unknown
-mirror(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null): unknown
-mirror(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null): unknown
-mirror(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown): unknown
-mirror(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null): unknown
-mirror(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null): unknown
-mirror(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null): unknown
-mirror(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null): unknown
-mirror(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null): unknown
-mirror(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null): unknown
-mirror(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null): unknown
-mirror(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null): unknown
-mirror(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null): unknown
-mirror(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null): unknown
-mirror(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null, value: number | null): unknown
-mirror(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null, value: number | null, window: number | null): unknown
-mirror(options: KeyframeOptions): unknown
+mirror(): KeyframeTransformValue
+mirror(axis: string | null): KeyframeTransformValue
+mirror(axis: string | null, channel: Channel2d | null): KeyframeTransformValue
+mirror(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
+mirror(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
+mirror(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, pivot: number | null): KeyframeTransformValue
+mirror(options: KeyframeMirrorOptions): KeyframeTransformValue
 ```
 
-**Options — `KeyframeOptions`**
+**Options — `KeyframeMirrorOptions`**
 
-A keyframe helper's typed input (channel/command transforms and constructors).
+A `Keyframe.mirror` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `amount` | `number | null` | no | The merge/blend amount. |
-| `amplitude` | `number | null` | no | The pulse amplitude. |
-| `axis` | `string | null` | no | The channel axis (`x`, `y` or `z`). |
-| `base` | `number | null` | no | The pulse base value. |
-| `beat` | `number | null` | no | The alignment beat duration. |
-| `channel` | `unknown` | no | A keyframe channel (`{ keys: [{ time, value: [...] }] }`). |
+| `axis` | `string | null` | no | The channel axis. |
+| `channel` | `Channel2d | null` | no | The `channel` value. |
 | `commands` | `StoryboardCommand[] | null` | no | A command list to transform through its keyframe channel. |
-| `count` | `number | null` | no | The repeat/resample/scatter count. |
-| `decimals` | `number | null` | no | The simplification decimal precision. |
-| `delta` | `number | null` | no | The offset delta. |
-| `deltaChannel` | `unknown` | no | A delta channel for offsetKeyframes. |
-| `duration` | `number | null` | no | The pulse duration. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `frequency` | `number | null` | no | The pulse frequency. |
-| `index` | `number | null` | no | The stagger index. |
 | `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
-| `max` | `unknown` | no | The maximum randomization value (number or vec3 array depending on op). |
-| `min` | `unknown` | no | The minimum randomization value (number or vec3 array depending on op). |
-| `mode` | `string | null` | no | The flatten mode (`mean`, `first`, `last` or `value`). |
-| `offset` | `number | null` | no | The alignment offset. |
-| `other` | `unknown` | no | A second channel for mergeKeyframes. |
-| `phase` | `number | null` | no | The pulse phase. |
-| `pingPong` | `boolean | null` | no | Whether repeats ping-pong. |
 | `pivot` | `number | null` | no | The mirror pivot value. |
-| `samples` | `number | null` | no | The easing sample count. |
-| `seed` | `number | null` | no | The deterministic randomization seed. |
-| `spread` | `number | null` | no | The scatter spread. |
-| `start` | `number | null` | no | The range start time. |
-| `step` | `number | null` | no | The time/randomization step. |
-| `subdivision` | `number | null` | no | The alignment subdivision. |
-| `tolerance` | `number | null` | no | The simplification tolerance. |
-| `value` | `number | null` | no | The flatten value when `mode` is `value`. |
-| `window` | `number | null` | no | The smoothing window size. |
 
 ### `offsetKeyframes`
 
 Offset keyframe values by a scalar delta or a delta channel.
 
 ```ts
-offsetKeyframes(): unknown
-offsetKeyframes(amount: number | null): unknown
-offsetKeyframes(amount: number | null, amplitude: number | null): unknown
-offsetKeyframes(amount: number | null, amplitude: number | null, axis: string | null): unknown
-offsetKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null): unknown
-offsetKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null): unknown
-offsetKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown): unknown
-offsetKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null): unknown
-offsetKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null): unknown
-offsetKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null): unknown
-offsetKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null): unknown
-offsetKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown): unknown
-offsetKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null): unknown
-offsetKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null): unknown
-offsetKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null): unknown
-offsetKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null): unknown
-offsetKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null): unknown
-offsetKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null): unknown
-offsetKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null): unknown
-offsetKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown): unknown
-offsetKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown): unknown
-offsetKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null): unknown
-offsetKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null): unknown
-offsetKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown): unknown
-offsetKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null): unknown
-offsetKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null): unknown
-offsetKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null): unknown
-offsetKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null): unknown
-offsetKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null): unknown
-offsetKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null): unknown
-offsetKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null): unknown
-offsetKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null): unknown
-offsetKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null): unknown
-offsetKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null): unknown
-offsetKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null, value: number | null): unknown
-offsetKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null, value: number | null, window: number | null): unknown
-offsetKeyframes(options: KeyframeOptions): unknown
+offsetKeyframes(): KeyframeTransformValue
+offsetKeyframes(channel: Channel2d | null): KeyframeTransformValue
+offsetKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
+offsetKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, delta: number | null): KeyframeTransformValue
+offsetKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, delta: number | null, deltaChannel: Channel2d | null): KeyframeTransformValue
+offsetKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, delta: number | null, deltaChannel: Channel2d | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
+offsetKeyframes(options: KeyframeOffsetKeyframesOptions): KeyframeTransformValue
 ```
 
-**Options — `KeyframeOptions`**
+**Options — `KeyframeOffsetKeyframesOptions`**
 
-A keyframe helper's typed input (channel/command transforms and constructors).
+A `Keyframe.offsetKeyframes` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `amount` | `number | null` | no | The merge/blend amount. |
-| `amplitude` | `number | null` | no | The pulse amplitude. |
-| `axis` | `string | null` | no | The channel axis (`x`, `y` or `z`). |
-| `base` | `number | null` | no | The pulse base value. |
-| `beat` | `number | null` | no | The alignment beat duration. |
-| `channel` | `unknown` | no | A keyframe channel (`{ keys: [{ time, value: [...] }] }`). |
+| `channel` | `Channel2d | null` | no | The `channel` value. |
 | `commands` | `StoryboardCommand[] | null` | no | A command list to transform through its keyframe channel. |
-| `count` | `number | null` | no | The repeat/resample/scatter count. |
-| `decimals` | `number | null` | no | The simplification decimal precision. |
 | `delta` | `number | null` | no | The offset delta. |
-| `deltaChannel` | `unknown` | no | A delta channel for offsetKeyframes. |
-| `duration` | `number | null` | no | The pulse duration. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `frequency` | `number | null` | no | The pulse frequency. |
-| `index` | `number | null` | no | The stagger index. |
+| `deltaChannel` | `Channel2d | null` | no | The `deltaChannel` value. |
 | `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
-| `max` | `unknown` | no | The maximum randomization value (number or vec3 array depending on op). |
-| `min` | `unknown` | no | The minimum randomization value (number or vec3 array depending on op). |
-| `mode` | `string | null` | no | The flatten mode (`mean`, `first`, `last` or `value`). |
-| `offset` | `number | null` | no | The alignment offset. |
-| `other` | `unknown` | no | A second channel for mergeKeyframes. |
-| `phase` | `number | null` | no | The pulse phase. |
-| `pingPong` | `boolean | null` | no | Whether repeats ping-pong. |
-| `pivot` | `number | null` | no | The mirror pivot value. |
-| `samples` | `number | null` | no | The easing sample count. |
-| `seed` | `number | null` | no | The deterministic randomization seed. |
-| `spread` | `number | null` | no | The scatter spread. |
-| `start` | `number | null` | no | The range start time. |
-| `step` | `number | null` | no | The time/randomization step. |
-| `subdivision` | `number | null` | no | The alignment subdivision. |
-| `tolerance` | `number | null` | no | The simplification tolerance. |
-| `value` | `number | null` | no | The flatten value when `mode` is `value`. |
-| `window` | `number | null` | no | The smoothing window size. |
 
 ### `pulse`
 
 Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
 ```ts
-pulse(): unknown
-pulse(amount: number | null): unknown
-pulse(amount: number | null, amplitude: number | null): unknown
-pulse(amount: number | null, amplitude: number | null, axis: string | null): unknown
-pulse(amount: number | null, amplitude: number | null, axis: string | null, base: number | null): unknown
-pulse(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null): unknown
-pulse(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown): unknown
-pulse(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null): unknown
-pulse(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null): unknown
-pulse(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null): unknown
-pulse(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null): unknown
-pulse(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown): unknown
-pulse(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null): unknown
-pulse(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null): unknown
-pulse(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null): unknown
-pulse(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null): unknown
-pulse(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null): unknown
-pulse(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null): unknown
-pulse(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null): unknown
-pulse(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown): unknown
-pulse(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown): unknown
-pulse(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null): unknown
-pulse(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null): unknown
-pulse(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown): unknown
-pulse(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null): unknown
-pulse(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null): unknown
-pulse(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null): unknown
-pulse(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null): unknown
-pulse(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null): unknown
-pulse(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null): unknown
-pulse(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null): unknown
-pulse(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null): unknown
-pulse(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null): unknown
-pulse(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null): unknown
-pulse(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null, value: number | null): unknown
-pulse(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null, value: number | null, window: number | null): unknown
-pulse(options: KeyframeOptions): unknown
+pulse(): Channel2d
+pulse(amplitude: number | null): Channel2d
+pulse(amplitude: number | null, base: number | null): Channel2d
+pulse(amplitude: number | null, base: number | null, duration: number | null): Channel2d
+pulse(amplitude: number | null, base: number | null, duration: number | null, frequency: number | null): Channel2d
+pulse(amplitude: number | null, base: number | null, duration: number | null, frequency: number | null, phase: number | null): Channel2d
+pulse(amplitude: number | null, base: number | null, duration: number | null, frequency: number | null, phase: number | null, step: number | null): Channel2d
+pulse(options: KeyframePulseOptions): Channel2d
 ```
 
-**Options — `KeyframeOptions`**
+**Options — `KeyframePulseOptions`**
 
-A keyframe helper's typed input (channel/command transforms and constructors).
+A `Keyframe.pulse` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `amount` | `number | null` | no | The merge/blend amount. |
 | `amplitude` | `number | null` | no | The pulse amplitude. |
-| `axis` | `string | null` | no | The channel axis (`x`, `y` or `z`). |
 | `base` | `number | null` | no | The pulse base value. |
-| `beat` | `number | null` | no | The alignment beat duration. |
-| `channel` | `unknown` | no | A keyframe channel (`{ keys: [{ time, value: [...] }] }`). |
-| `commands` | `StoryboardCommand[] | null` | no | A command list to transform through its keyframe channel. |
-| `count` | `number | null` | no | The repeat/resample/scatter count. |
-| `decimals` | `number | null` | no | The simplification decimal precision. |
-| `delta` | `number | null` | no | The offset delta. |
-| `deltaChannel` | `unknown` | no | A delta channel for offsetKeyframes. |
 | `duration` | `number | null` | no | The pulse duration. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
 | `frequency` | `number | null` | no | The pulse frequency. |
-| `index` | `number | null` | no | The stagger index. |
-| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
-| `max` | `unknown` | no | The maximum randomization value (number or vec3 array depending on op). |
-| `min` | `unknown` | no | The minimum randomization value (number or vec3 array depending on op). |
-| `mode` | `string | null` | no | The flatten mode (`mean`, `first`, `last` or `value`). |
-| `offset` | `number | null` | no | The alignment offset. |
-| `other` | `unknown` | no | A second channel for mergeKeyframes. |
 | `phase` | `number | null` | no | The pulse phase. |
-| `pingPong` | `boolean | null` | no | Whether repeats ping-pong. |
-| `pivot` | `number | null` | no | The mirror pivot value. |
-| `samples` | `number | null` | no | The easing sample count. |
-| `seed` | `number | null` | no | The deterministic randomization seed. |
-| `spread` | `number | null` | no | The scatter spread. |
-| `start` | `number | null` | no | The range start time. |
-| `step` | `number | null` | no | The time/randomization step. |
-| `subdivision` | `number | null` | no | The alignment subdivision. |
-| `tolerance` | `number | null` | no | The simplification tolerance. |
-| `value` | `number | null` | no | The flatten value when `mode` is `value`. |
-| `window` | `number | null` | no | The smoothing window size. |
+| `step` | `number | null` | no | The sample step. |
 
 ### `randomize`
 
 Add seeded jitter to keyframe values within the requested range and step.
 
 ```ts
-randomize(): unknown
-randomize(amount: number | null): unknown
-randomize(amount: number | null, amplitude: number | null): unknown
-randomize(amount: number | null, amplitude: number | null, axis: string | null): unknown
-randomize(amount: number | null, amplitude: number | null, axis: string | null, base: number | null): unknown
-randomize(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null): unknown
-randomize(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown): unknown
-randomize(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null): unknown
-randomize(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null): unknown
-randomize(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null): unknown
-randomize(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null): unknown
-randomize(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown): unknown
-randomize(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null): unknown
-randomize(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null): unknown
-randomize(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null): unknown
-randomize(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null): unknown
-randomize(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null): unknown
-randomize(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null): unknown
-randomize(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null): unknown
-randomize(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown): unknown
-randomize(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown): unknown
-randomize(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null): unknown
-randomize(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null): unknown
-randomize(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown): unknown
-randomize(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null): unknown
-randomize(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null): unknown
-randomize(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null): unknown
-randomize(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null): unknown
-randomize(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null): unknown
-randomize(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null): unknown
-randomize(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null): unknown
-randomize(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null): unknown
-randomize(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null): unknown
-randomize(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null): unknown
-randomize(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null, value: number | null): unknown
-randomize(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null, value: number | null, window: number | null): unknown
-randomize(options: KeyframeOptions): unknown
+randomize(): KeyframeTransformValue
+randomize(axis: string | null): KeyframeTransformValue
+randomize(axis: string | null, channel: Channel2d | null): KeyframeTransformValue
+randomize(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
+randomize(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
+randomize(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, max: number | null): KeyframeTransformValue
+randomize(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null): KeyframeTransformValue
+randomize(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, seed: number | null): KeyframeTransformValue
+randomize(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, seed: number | null, step: number | null): KeyframeTransformValue
+randomize(options: KeyframeRandomizeOptions): KeyframeTransformValue
 ```
 
-**Options — `KeyframeOptions`**
+**Options — `KeyframeRandomizeOptions`**
 
-A keyframe helper's typed input (channel/command transforms and constructors).
+A `Keyframe.randomize` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `amount` | `number | null` | no | The merge/blend amount. |
-| `amplitude` | `number | null` | no | The pulse amplitude. |
-| `axis` | `string | null` | no | The channel axis (`x`, `y` or `z`). |
-| `base` | `number | null` | no | The pulse base value. |
-| `beat` | `number | null` | no | The alignment beat duration. |
-| `channel` | `unknown` | no | A keyframe channel (`{ keys: [{ time, value: [...] }] }`). |
+| `axis` | `string | null` | no | The channel axis. |
+| `channel` | `Channel2d | null` | no | The `channel` value. |
 | `commands` | `StoryboardCommand[] | null` | no | A command list to transform through its keyframe channel. |
-| `count` | `number | null` | no | The repeat/resample/scatter count. |
-| `decimals` | `number | null` | no | The simplification decimal precision. |
-| `delta` | `number | null` | no | The offset delta. |
-| `deltaChannel` | `unknown` | no | A delta channel for offsetKeyframes. |
-| `duration` | `number | null` | no | The pulse duration. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `frequency` | `number | null` | no | The pulse frequency. |
-| `index` | `number | null` | no | The stagger index. |
 | `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
-| `max` | `unknown` | no | The maximum randomization value (number or vec3 array depending on op). |
-| `min` | `unknown` | no | The minimum randomization value (number or vec3 array depending on op). |
-| `mode` | `string | null` | no | The flatten mode (`mean`, `first`, `last` or `value`). |
-| `offset` | `number | null` | no | The alignment offset. |
-| `other` | `unknown` | no | A second channel for mergeKeyframes. |
-| `phase` | `number | null` | no | The pulse phase. |
-| `pingPong` | `boolean | null` | no | Whether repeats ping-pong. |
-| `pivot` | `number | null` | no | The mirror pivot value. |
-| `samples` | `number | null` | no | The easing sample count. |
+| `max` | `number | null` | no | The randomization maximum. |
+| `min` | `number | null` | no | The randomization minimum. |
 | `seed` | `number | null` | no | The deterministic randomization seed. |
-| `spread` | `number | null` | no | The scatter spread. |
-| `start` | `number | null` | no | The range start time. |
-| `step` | `number | null` | no | The time/randomization step. |
-| `subdivision` | `number | null` | no | The alignment subdivision. |
-| `tolerance` | `number | null` | no | The simplification tolerance. |
-| `value` | `number | null` | no | The flatten value when `mode` is `value`. |
-| `window` | `number | null` | no | The smoothing window size. |
+| `step` | `number | null` | no | The sample step. |
 
 ### `repeatKeyframes`
 
 Repeat a keyframe channel several times across a time span.
 
 ```ts
-repeatKeyframes(): unknown
-repeatKeyframes(amount: number | null): unknown
-repeatKeyframes(amount: number | null, amplitude: number | null): unknown
-repeatKeyframes(amount: number | null, amplitude: number | null, axis: string | null): unknown
-repeatKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null): unknown
-repeatKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null): unknown
-repeatKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown): unknown
-repeatKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null): unknown
-repeatKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null): unknown
-repeatKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null): unknown
-repeatKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null): unknown
-repeatKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown): unknown
-repeatKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null): unknown
-repeatKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null): unknown
-repeatKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null): unknown
-repeatKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null): unknown
-repeatKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null): unknown
-repeatKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null): unknown
-repeatKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null): unknown
-repeatKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown): unknown
-repeatKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown): unknown
-repeatKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null): unknown
-repeatKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null): unknown
-repeatKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown): unknown
-repeatKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null): unknown
-repeatKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null): unknown
-repeatKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null): unknown
-repeatKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null): unknown
-repeatKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null): unknown
-repeatKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null): unknown
-repeatKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null): unknown
-repeatKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null): unknown
-repeatKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null): unknown
-repeatKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null): unknown
-repeatKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null, value: number | null): unknown
-repeatKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null, value: number | null, window: number | null): unknown
-repeatKeyframes(options: KeyframeOptions): unknown
+repeatKeyframes(): KeyframeTransformValue
+repeatKeyframes(channel: Channel2d | null): KeyframeTransformValue
+repeatKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
+repeatKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null): KeyframeTransformValue
+repeatKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, end: number | null): KeyframeTransformValue
+repeatKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, end: number | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
+repeatKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, end: number | null, kind: StoryboardCommandKind | null, pingPong: boolean | null): KeyframeTransformValue
+repeatKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, end: number | null, kind: StoryboardCommandKind | null, pingPong: boolean | null, start: number | null): KeyframeTransformValue
+repeatKeyframes(options: KeyframeRepeatKeyframesOptions): KeyframeTransformValue
 ```
 
-**Options — `KeyframeOptions`**
+**Options — `KeyframeRepeatKeyframesOptions`**
 
-A keyframe helper's typed input (channel/command transforms and constructors).
+A `Keyframe.repeatKeyframes` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `amount` | `number | null` | no | The merge/blend amount. |
-| `amplitude` | `number | null` | no | The pulse amplitude. |
-| `axis` | `string | null` | no | The channel axis (`x`, `y` or `z`). |
-| `base` | `number | null` | no | The pulse base value. |
-| `beat` | `number | null` | no | The alignment beat duration. |
-| `channel` | `unknown` | no | A keyframe channel (`{ keys: [{ time, value: [...] }] }`). |
+| `channel` | `Channel2d | null` | no | The `channel` value. |
 | `commands` | `StoryboardCommand[] | null` | no | A command list to transform through its keyframe channel. |
-| `count` | `number | null` | no | The repeat/resample/scatter count. |
-| `decimals` | `number | null` | no | The simplification decimal precision. |
-| `delta` | `number | null` | no | The offset delta. |
-| `deltaChannel` | `unknown` | no | A delta channel for offsetKeyframes. |
-| `duration` | `number | null` | no | The pulse duration. |
-| `easing` | `Easing | null` | no | The `easing` value. |
+| `count` | `number | null` | no | The repeat count. |
 | `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `frequency` | `number | null` | no | The pulse frequency. |
-| `index` | `number | null` | no | The stagger index. |
 | `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
-| `max` | `unknown` | no | The maximum randomization value (number or vec3 array depending on op). |
-| `min` | `unknown` | no | The minimum randomization value (number or vec3 array depending on op). |
-| `mode` | `string | null` | no | The flatten mode (`mean`, `first`, `last` or `value`). |
-| `offset` | `number | null` | no | The alignment offset. |
-| `other` | `unknown` | no | A second channel for mergeKeyframes. |
-| `phase` | `number | null` | no | The pulse phase. |
 | `pingPong` | `boolean | null` | no | Whether repeats ping-pong. |
-| `pivot` | `number | null` | no | The mirror pivot value. |
-| `samples` | `number | null` | no | The easing sample count. |
-| `seed` | `number | null` | no | The deterministic randomization seed. |
-| `spread` | `number | null` | no | The scatter spread. |
 | `start` | `number | null` | no | The range start time. |
-| `step` | `number | null` | no | The time/randomization step. |
-| `subdivision` | `number | null` | no | The alignment subdivision. |
-| `tolerance` | `number | null` | no | The simplification tolerance. |
-| `value` | `number | null` | no | The flatten value when `mode` is `value`. |
-| `window` | `number | null` | no | The smoothing window size. |
 
 ### `resampleKeyframes`
 
 Resample a keyframe channel to a fixed time step or sample count.
 
 ```ts
-resampleKeyframes(): unknown
-resampleKeyframes(amount: number | null): unknown
-resampleKeyframes(amount: number | null, amplitude: number | null): unknown
-resampleKeyframes(amount: number | null, amplitude: number | null, axis: string | null): unknown
-resampleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null): unknown
-resampleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null): unknown
-resampleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown): unknown
-resampleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null): unknown
-resampleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null): unknown
-resampleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null): unknown
-resampleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null): unknown
-resampleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown): unknown
-resampleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null): unknown
-resampleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null): unknown
-resampleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null): unknown
-resampleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null): unknown
-resampleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null): unknown
-resampleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null): unknown
-resampleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null): unknown
-resampleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown): unknown
-resampleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown): unknown
-resampleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null): unknown
-resampleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null): unknown
-resampleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown): unknown
-resampleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null): unknown
-resampleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null): unknown
-resampleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null): unknown
-resampleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null): unknown
-resampleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null): unknown
-resampleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null): unknown
-resampleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null): unknown
-resampleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null): unknown
-resampleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null): unknown
-resampleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null): unknown
-resampleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null, value: number | null): unknown
-resampleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null, value: number | null, window: number | null): unknown
-resampleKeyframes(options: KeyframeOptions): unknown
+resampleKeyframes(): KeyframeTransformValue
+resampleKeyframes(channel: Channel2d | null): KeyframeTransformValue
+resampleKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
+resampleKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null): KeyframeTransformValue
+resampleKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
+resampleKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, kind: StoryboardCommandKind | null, step: number | null): KeyframeTransformValue
+resampleKeyframes(options: KeyframeResampleKeyframesOptions): KeyframeTransformValue
 ```
 
-**Options — `KeyframeOptions`**
+**Options — `KeyframeResampleKeyframesOptions`**
 
-A keyframe helper's typed input (channel/command transforms and constructors).
+A `Keyframe.resampleKeyframes` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `amount` | `number | null` | no | The merge/blend amount. |
-| `amplitude` | `number | null` | no | The pulse amplitude. |
-| `axis` | `string | null` | no | The channel axis (`x`, `y` or `z`). |
-| `base` | `number | null` | no | The pulse base value. |
-| `beat` | `number | null` | no | The alignment beat duration. |
-| `channel` | `unknown` | no | A keyframe channel (`{ keys: [{ time, value: [...] }] }`). |
+| `channel` | `Channel2d | null` | no | The `channel` value. |
 | `commands` | `StoryboardCommand[] | null` | no | A command list to transform through its keyframe channel. |
-| `count` | `number | null` | no | The repeat/resample/scatter count. |
-| `decimals` | `number | null` | no | The simplification decimal precision. |
-| `delta` | `number | null` | no | The offset delta. |
-| `deltaChannel` | `unknown` | no | A delta channel for offsetKeyframes. |
-| `duration` | `number | null` | no | The pulse duration. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `frequency` | `number | null` | no | The pulse frequency. |
-| `index` | `number | null` | no | The stagger index. |
+| `count` | `number | null` | no | The sample count. |
 | `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
-| `max` | `unknown` | no | The maximum randomization value (number or vec3 array depending on op). |
-| `min` | `unknown` | no | The minimum randomization value (number or vec3 array depending on op). |
-| `mode` | `string | null` | no | The flatten mode (`mean`, `first`, `last` or `value`). |
-| `offset` | `number | null` | no | The alignment offset. |
-| `other` | `unknown` | no | A second channel for mergeKeyframes. |
-| `phase` | `number | null` | no | The pulse phase. |
-| `pingPong` | `boolean | null` | no | Whether repeats ping-pong. |
-| `pivot` | `number | null` | no | The mirror pivot value. |
-| `samples` | `number | null` | no | The easing sample count. |
-| `seed` | `number | null` | no | The deterministic randomization seed. |
-| `spread` | `number | null` | no | The scatter spread. |
-| `start` | `number | null` | no | The range start time. |
-| `step` | `number | null` | no | The time/randomization step. |
-| `subdivision` | `number | null` | no | The alignment subdivision. |
-| `tolerance` | `number | null` | no | The simplification tolerance. |
-| `value` | `number | null` | no | The flatten value when `mode` is `value`. |
-| `window` | `number | null` | no | The smoothing window size. |
+| `step` | `number | null` | no | The sample step. |
 
 ### `reverseKeyframes`
 
 Reverse keyframe timing within a time range while preserving values.
 
 ```ts
-reverseKeyframes(): unknown
-reverseKeyframes(amount: number | null): unknown
-reverseKeyframes(amount: number | null, amplitude: number | null): unknown
-reverseKeyframes(amount: number | null, amplitude: number | null, axis: string | null): unknown
-reverseKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null): unknown
-reverseKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null): unknown
-reverseKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown): unknown
-reverseKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null): unknown
-reverseKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null): unknown
-reverseKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null): unknown
-reverseKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null): unknown
-reverseKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown): unknown
-reverseKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null): unknown
-reverseKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null): unknown
-reverseKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null): unknown
-reverseKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null): unknown
-reverseKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null): unknown
-reverseKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null): unknown
-reverseKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null): unknown
-reverseKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown): unknown
-reverseKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown): unknown
-reverseKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null): unknown
-reverseKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null): unknown
-reverseKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown): unknown
-reverseKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null): unknown
-reverseKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null): unknown
-reverseKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null): unknown
-reverseKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null): unknown
-reverseKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null): unknown
-reverseKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null): unknown
-reverseKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null): unknown
-reverseKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null): unknown
-reverseKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null): unknown
-reverseKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null): unknown
-reverseKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null, value: number | null): unknown
-reverseKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null, value: number | null, window: number | null): unknown
-reverseKeyframes(options: KeyframeOptions): unknown
+reverseKeyframes(): KeyframeTransformValue
+reverseKeyframes(channel: Channel2d | null): KeyframeTransformValue
+reverseKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
+reverseKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, end: number | null): KeyframeTransformValue
+reverseKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, end: number | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
+reverseKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, end: number | null, kind: StoryboardCommandKind | null, start: number | null): KeyframeTransformValue
+reverseKeyframes(options: KeyframeReverseKeyframesOptions): KeyframeTransformValue
 ```
 
-**Options — `KeyframeOptions`**
+**Options — `KeyframeReverseKeyframesOptions`**
 
-A keyframe helper's typed input (channel/command transforms and constructors).
+A `Keyframe.reverseKeyframes` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `amount` | `number | null` | no | The merge/blend amount. |
-| `amplitude` | `number | null` | no | The pulse amplitude. |
-| `axis` | `string | null` | no | The channel axis (`x`, `y` or `z`). |
-| `base` | `number | null` | no | The pulse base value. |
-| `beat` | `number | null` | no | The alignment beat duration. |
-| `channel` | `unknown` | no | A keyframe channel (`{ keys: [{ time, value: [...] }] }`). |
+| `channel` | `Channel2d | null` | no | The `channel` value. |
 | `commands` | `StoryboardCommand[] | null` | no | A command list to transform through its keyframe channel. |
-| `count` | `number | null` | no | The repeat/resample/scatter count. |
-| `decimals` | `number | null` | no | The simplification decimal precision. |
-| `delta` | `number | null` | no | The offset delta. |
-| `deltaChannel` | `unknown` | no | A delta channel for offsetKeyframes. |
-| `duration` | `number | null` | no | The pulse duration. |
-| `easing` | `Easing | null` | no | The `easing` value. |
 | `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `frequency` | `number | null` | no | The pulse frequency. |
-| `index` | `number | null` | no | The stagger index. |
 | `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
-| `max` | `unknown` | no | The maximum randomization value (number or vec3 array depending on op). |
-| `min` | `unknown` | no | The minimum randomization value (number or vec3 array depending on op). |
-| `mode` | `string | null` | no | The flatten mode (`mean`, `first`, `last` or `value`). |
-| `offset` | `number | null` | no | The alignment offset. |
-| `other` | `unknown` | no | A second channel for mergeKeyframes. |
-| `phase` | `number | null` | no | The pulse phase. |
-| `pingPong` | `boolean | null` | no | Whether repeats ping-pong. |
-| `pivot` | `number | null` | no | The mirror pivot value. |
-| `samples` | `number | null` | no | The easing sample count. |
-| `seed` | `number | null` | no | The deterministic randomization seed. |
-| `spread` | `number | null` | no | The scatter spread. |
 | `start` | `number | null` | no | The range start time. |
-| `step` | `number | null` | no | The time/randomization step. |
-| `subdivision` | `number | null` | no | The alignment subdivision. |
-| `tolerance` | `number | null` | no | The simplification tolerance. |
-| `value` | `number | null` | no | The flatten value when `mode` is `value`. |
-| `window` | `number | null` | no | The smoothing window size. |
 
 ### `scaleKeyframes`
 
 Multiply keyframe values by a scaling factor.
 
 ```ts
-scaleKeyframes(): unknown
-scaleKeyframes(amount: number | null): unknown
-scaleKeyframes(amount: number | null, amplitude: number | null): unknown
-scaleKeyframes(amount: number | null, amplitude: number | null, axis: string | null): unknown
-scaleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null): unknown
-scaleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null): unknown
-scaleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown): unknown
-scaleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null): unknown
-scaleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null): unknown
-scaleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null): unknown
-scaleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null): unknown
-scaleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown): unknown
-scaleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null): unknown
-scaleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null): unknown
-scaleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null): unknown
-scaleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null): unknown
-scaleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null): unknown
-scaleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null): unknown
-scaleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null): unknown
-scaleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown): unknown
-scaleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown): unknown
-scaleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null): unknown
-scaleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null): unknown
-scaleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown): unknown
-scaleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null): unknown
-scaleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null): unknown
-scaleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null): unknown
-scaleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null): unknown
-scaleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null): unknown
-scaleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null): unknown
-scaleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null): unknown
-scaleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null): unknown
-scaleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null): unknown
-scaleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null): unknown
-scaleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null, value: number | null): unknown
-scaleKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null, value: number | null, window: number | null): unknown
-scaleKeyframes(options: KeyframeOptions): unknown
+scaleKeyframes(factor: number): KeyframeTransformValue
+scaleKeyframes(factor: number, channel: Channel2d | null): KeyframeTransformValue
+scaleKeyframes(factor: number, channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
+scaleKeyframes(factor: number, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
+scaleKeyframes(options: KeyframeScaleKeyframesOptions): KeyframeTransformValue
 ```
 
-**Options — `KeyframeOptions`**
+**Options — `KeyframeScaleKeyframesOptions`**
 
-A keyframe helper's typed input (channel/command transforms and constructors).
+A `Keyframe.scaleKeyframes` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `amount` | `number | null` | no | The merge/blend amount. |
-| `amplitude` | `number | null` | no | The pulse amplitude. |
-| `axis` | `string | null` | no | The channel axis (`x`, `y` or `z`). |
-| `base` | `number | null` | no | The pulse base value. |
-| `beat` | `number | null` | no | The alignment beat duration. |
-| `channel` | `unknown` | no | A keyframe channel (`{ keys: [{ time, value: [...] }] }`). |
+| `factor` | `number` | yes | The scaling factor. |
+| `channel` | `Channel2d | null` | no | The `channel` value. |
 | `commands` | `StoryboardCommand[] | null` | no | A command list to transform through its keyframe channel. |
-| `count` | `number | null` | no | The repeat/resample/scatter count. |
-| `decimals` | `number | null` | no | The simplification decimal precision. |
-| `delta` | `number | null` | no | The offset delta. |
-| `deltaChannel` | `unknown` | no | A delta channel for offsetKeyframes. |
-| `duration` | `number | null` | no | The pulse duration. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `frequency` | `number | null` | no | The pulse frequency. |
-| `index` | `number | null` | no | The stagger index. |
 | `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
-| `max` | `unknown` | no | The maximum randomization value (number or vec3 array depending on op). |
-| `min` | `unknown` | no | The minimum randomization value (number or vec3 array depending on op). |
-| `mode` | `string | null` | no | The flatten mode (`mean`, `first`, `last` or `value`). |
-| `offset` | `number | null` | no | The alignment offset. |
-| `other` | `unknown` | no | A second channel for mergeKeyframes. |
-| `phase` | `number | null` | no | The pulse phase. |
-| `pingPong` | `boolean | null` | no | Whether repeats ping-pong. |
-| `pivot` | `number | null` | no | The mirror pivot value. |
-| `samples` | `number | null` | no | The easing sample count. |
-| `seed` | `number | null` | no | The deterministic randomization seed. |
-| `spread` | `number | null` | no | The scatter spread. |
-| `start` | `number | null` | no | The range start time. |
-| `step` | `number | null` | no | The time/randomization step. |
-| `subdivision` | `number | null` | no | The alignment subdivision. |
-| `tolerance` | `number | null` | no | The simplification tolerance. |
-| `value` | `number | null` | no | The flatten value when `mode` is `value`. |
-| `window` | `number | null` | no | The smoothing window size. |
 
 ### `scatter`
 
 Generate seeded scattered 3D points around a center with a spread.
 
 ```ts
-scatter(): unknown
-scatter(amount: number | null): unknown
-scatter(amount: number | null, amplitude: number | null): unknown
-scatter(amount: number | null, amplitude: number | null, axis: string | null): unknown
-scatter(amount: number | null, amplitude: number | null, axis: string | null, base: number | null): unknown
-scatter(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null): unknown
-scatter(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown): unknown
-scatter(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null): unknown
-scatter(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null): unknown
-scatter(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null): unknown
-scatter(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null): unknown
-scatter(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown): unknown
-scatter(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null): unknown
-scatter(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null): unknown
-scatter(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null): unknown
-scatter(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null): unknown
-scatter(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null): unknown
-scatter(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null): unknown
-scatter(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null): unknown
-scatter(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown): unknown
-scatter(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown): unknown
-scatter(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null): unknown
-scatter(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null): unknown
-scatter(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown): unknown
-scatter(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null): unknown
-scatter(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null): unknown
-scatter(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null): unknown
-scatter(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null): unknown
-scatter(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null): unknown
-scatter(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null): unknown
-scatter(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null): unknown
-scatter(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null): unknown
-scatter(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null): unknown
-scatter(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null): unknown
-scatter(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null, value: number | null): unknown
-scatter(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null, value: number | null, window: number | null): unknown
-scatter(options: KeyframeOptions): unknown
+scatter(): Vector3[]
+scatter(count: number | null): Vector3[]
+scatter(count: number | null, max: number[] | null): Vector3[]
+scatter(count: number | null, max: number[] | null, min: number[] | null): Vector3[]
+scatter(count: number | null, max: number[] | null, min: number[] | null, seed: number | null): Vector3[]
+scatter(count: number | null, max: number[] | null, min: number[] | null, seed: number | null, spread: number | null): Vector3[]
+scatter(options: KeyframeScatterOptions): Vector3[]
 ```
 
-**Options — `KeyframeOptions`**
+**Options — `KeyframeScatterOptions`**
 
-A keyframe helper's typed input (channel/command transforms and constructors).
+A `Keyframe.scatter` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `amount` | `number | null` | no | The merge/blend amount. |
-| `amplitude` | `number | null` | no | The pulse amplitude. |
-| `axis` | `string | null` | no | The channel axis (`x`, `y` or `z`). |
-| `base` | `number | null` | no | The pulse base value. |
-| `beat` | `number | null` | no | The alignment beat duration. |
-| `channel` | `unknown` | no | A keyframe channel (`{ keys: [{ time, value: [...] }] }`). |
-| `commands` | `StoryboardCommand[] | null` | no | A command list to transform through its keyframe channel. |
-| `count` | `number | null` | no | The repeat/resample/scatter count. |
-| `decimals` | `number | null` | no | The simplification decimal precision. |
-| `delta` | `number | null` | no | The offset delta. |
-| `deltaChannel` | `unknown` | no | A delta channel for offsetKeyframes. |
-| `duration` | `number | null` | no | The pulse duration. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `frequency` | `number | null` | no | The pulse frequency. |
-| `index` | `number | null` | no | The stagger index. |
-| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
-| `max` | `unknown` | no | The maximum randomization value (number or vec3 array depending on op). |
-| `min` | `unknown` | no | The minimum randomization value (number or vec3 array depending on op). |
-| `mode` | `string | null` | no | The flatten mode (`mean`, `first`, `last` or `value`). |
-| `offset` | `number | null` | no | The alignment offset. |
-| `other` | `unknown` | no | A second channel for mergeKeyframes. |
-| `phase` | `number | null` | no | The pulse phase. |
-| `pingPong` | `boolean | null` | no | Whether repeats ping-pong. |
-| `pivot` | `number | null` | no | The mirror pivot value. |
-| `samples` | `number | null` | no | The easing sample count. |
+| `count` | `number | null` | no | The point count. |
+| `max` | `number[] | null` | no | The maximum corner. |
+| `min` | `number[] | null` | no | The minimum corner. |
 | `seed` | `number | null` | no | The deterministic randomization seed. |
 | `spread` | `number | null` | no | The scatter spread. |
-| `start` | `number | null` | no | The range start time. |
-| `step` | `number | null` | no | The time/randomization step. |
-| `subdivision` | `number | null` | no | The alignment subdivision. |
-| `tolerance` | `number | null` | no | The simplification tolerance. |
-| `value` | `number | null` | no | The flatten value when `mode` is `value`. |
-| `window` | `number | null` | no | The smoothing window size. |
 
 ### `simplifyKeyframes`
 
 Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
 ```ts
-simplifyKeyframes(): unknown
-simplifyKeyframes(amount: number | null): unknown
-simplifyKeyframes(amount: number | null, amplitude: number | null): unknown
-simplifyKeyframes(amount: number | null, amplitude: number | null, axis: string | null): unknown
-simplifyKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null): unknown
-simplifyKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null): unknown
-simplifyKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown): unknown
-simplifyKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null): unknown
-simplifyKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null): unknown
-simplifyKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null): unknown
-simplifyKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null): unknown
-simplifyKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown): unknown
-simplifyKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null): unknown
-simplifyKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null): unknown
-simplifyKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null): unknown
-simplifyKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null): unknown
-simplifyKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null): unknown
-simplifyKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null): unknown
-simplifyKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null): unknown
-simplifyKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown): unknown
-simplifyKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown): unknown
-simplifyKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null): unknown
-simplifyKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null): unknown
-simplifyKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown): unknown
-simplifyKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null): unknown
-simplifyKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null): unknown
-simplifyKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null): unknown
-simplifyKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null): unknown
-simplifyKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null): unknown
-simplifyKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null): unknown
-simplifyKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null): unknown
-simplifyKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null): unknown
-simplifyKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null): unknown
-simplifyKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null): unknown
-simplifyKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null, value: number | null): unknown
-simplifyKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null, value: number | null, window: number | null): unknown
-simplifyKeyframes(options: KeyframeOptions): unknown
+simplifyKeyframes(): KeyframeTransformValue
+simplifyKeyframes(channel: Channel2d | null): KeyframeTransformValue
+simplifyKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
+simplifyKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, decimals: number | null): KeyframeTransformValue
+simplifyKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, decimals: number | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
+simplifyKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, decimals: number | null, kind: StoryboardCommandKind | null, tolerance: number | null): KeyframeTransformValue
+simplifyKeyframes(options: KeyframeSimplifyKeyframesOptions): KeyframeTransformValue
 ```
 
-**Options — `KeyframeOptions`**
+**Options — `KeyframeSimplifyKeyframesOptions`**
 
-A keyframe helper's typed input (channel/command transforms and constructors).
+A `Keyframe.simplifyKeyframes` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `amount` | `number | null` | no | The merge/blend amount. |
-| `amplitude` | `number | null` | no | The pulse amplitude. |
-| `axis` | `string | null` | no | The channel axis (`x`, `y` or `z`). |
-| `base` | `number | null` | no | The pulse base value. |
-| `beat` | `number | null` | no | The alignment beat duration. |
-| `channel` | `unknown` | no | A keyframe channel (`{ keys: [{ time, value: [...] }] }`). |
+| `channel` | `Channel2d | null` | no | The `channel` value. |
 | `commands` | `StoryboardCommand[] | null` | no | A command list to transform through its keyframe channel. |
-| `count` | `number | null` | no | The repeat/resample/scatter count. |
-| `decimals` | `number | null` | no | The simplification decimal precision. |
-| `delta` | `number | null` | no | The offset delta. |
-| `deltaChannel` | `unknown` | no | A delta channel for offsetKeyframes. |
-| `duration` | `number | null` | no | The pulse duration. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `frequency` | `number | null` | no | The pulse frequency. |
-| `index` | `number | null` | no | The stagger index. |
+| `decimals` | `number | null` | no | The decimal precision. |
 | `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
-| `max` | `unknown` | no | The maximum randomization value (number or vec3 array depending on op). |
-| `min` | `unknown` | no | The minimum randomization value (number or vec3 array depending on op). |
-| `mode` | `string | null` | no | The flatten mode (`mean`, `first`, `last` or `value`). |
-| `offset` | `number | null` | no | The alignment offset. |
-| `other` | `unknown` | no | A second channel for mergeKeyframes. |
-| `phase` | `number | null` | no | The pulse phase. |
-| `pingPong` | `boolean | null` | no | Whether repeats ping-pong. |
-| `pivot` | `number | null` | no | The mirror pivot value. |
-| `samples` | `number | null` | no | The easing sample count. |
-| `seed` | `number | null` | no | The deterministic randomization seed. |
-| `spread` | `number | null` | no | The scatter spread. |
-| `start` | `number | null` | no | The range start time. |
-| `step` | `number | null` | no | The time/randomization step. |
-| `subdivision` | `number | null` | no | The alignment subdivision. |
 | `tolerance` | `number | null` | no | The simplification tolerance. |
-| `value` | `number | null` | no | The flatten value when `mode` is `value`. |
-| `window` | `number | null` | no | The smoothing window size. |
 
 ### `smoothKeyframes`
 
 Smooth keyframe values with a moving-average window.
 
 ```ts
-smoothKeyframes(): unknown
-smoothKeyframes(amount: number | null): unknown
-smoothKeyframes(amount: number | null, amplitude: number | null): unknown
-smoothKeyframes(amount: number | null, amplitude: number | null, axis: string | null): unknown
-smoothKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null): unknown
-smoothKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null): unknown
-smoothKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown): unknown
-smoothKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null): unknown
-smoothKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null): unknown
-smoothKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null): unknown
-smoothKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null): unknown
-smoothKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown): unknown
-smoothKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null): unknown
-smoothKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null): unknown
-smoothKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null): unknown
-smoothKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null): unknown
-smoothKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null): unknown
-smoothKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null): unknown
-smoothKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null): unknown
-smoothKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown): unknown
-smoothKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown): unknown
-smoothKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null): unknown
-smoothKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null): unknown
-smoothKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown): unknown
-smoothKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null): unknown
-smoothKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null): unknown
-smoothKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null): unknown
-smoothKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null): unknown
-smoothKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null): unknown
-smoothKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null): unknown
-smoothKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null): unknown
-smoothKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null): unknown
-smoothKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null): unknown
-smoothKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null): unknown
-smoothKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null, value: number | null): unknown
-smoothKeyframes(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null, value: number | null, window: number | null): unknown
-smoothKeyframes(options: KeyframeOptions): unknown
+smoothKeyframes(): KeyframeTransformValue
+smoothKeyframes(channel: Channel2d | null): KeyframeTransformValue
+smoothKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
+smoothKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
+smoothKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, window: number | null): KeyframeTransformValue
+smoothKeyframes(options: KeyframeSmoothKeyframesOptions): KeyframeTransformValue
 ```
 
-**Options — `KeyframeOptions`**
+**Options — `KeyframeSmoothKeyframesOptions`**
 
-A keyframe helper's typed input (channel/command transforms and constructors).
+A `Keyframe.smoothKeyframes` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `amount` | `number | null` | no | The merge/blend amount. |
-| `amplitude` | `number | null` | no | The pulse amplitude. |
-| `axis` | `string | null` | no | The channel axis (`x`, `y` or `z`). |
-| `base` | `number | null` | no | The pulse base value. |
-| `beat` | `number | null` | no | The alignment beat duration. |
-| `channel` | `unknown` | no | A keyframe channel (`{ keys: [{ time, value: [...] }] }`). |
+| `channel` | `Channel2d | null` | no | The `channel` value. |
 | `commands` | `StoryboardCommand[] | null` | no | A command list to transform through its keyframe channel. |
-| `count` | `number | null` | no | The repeat/resample/scatter count. |
-| `decimals` | `number | null` | no | The simplification decimal precision. |
-| `delta` | `number | null` | no | The offset delta. |
-| `deltaChannel` | `unknown` | no | A delta channel for offsetKeyframes. |
-| `duration` | `number | null` | no | The pulse duration. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `frequency` | `number | null` | no | The pulse frequency. |
-| `index` | `number | null` | no | The stagger index. |
 | `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
-| `max` | `unknown` | no | The maximum randomization value (number or vec3 array depending on op). |
-| `min` | `unknown` | no | The minimum randomization value (number or vec3 array depending on op). |
-| `mode` | `string | null` | no | The flatten mode (`mean`, `first`, `last` or `value`). |
-| `offset` | `number | null` | no | The alignment offset. |
-| `other` | `unknown` | no | A second channel for mergeKeyframes. |
-| `phase` | `number | null` | no | The pulse phase. |
-| `pingPong` | `boolean | null` | no | Whether repeats ping-pong. |
-| `pivot` | `number | null` | no | The mirror pivot value. |
-| `samples` | `number | null` | no | The easing sample count. |
-| `seed` | `number | null` | no | The deterministic randomization seed. |
-| `spread` | `number | null` | no | The scatter spread. |
-| `start` | `number | null` | no | The range start time. |
-| `step` | `number | null` | no | The time/randomization step. |
-| `subdivision` | `number | null` | no | The alignment subdivision. |
-| `tolerance` | `number | null` | no | The simplification tolerance. |
-| `value` | `number | null` | no | The flatten value when `mode` is `value`. |
 | `window` | `number | null` | no | The smoothing window size. |
 
 ### `stagger`
@@ -1406,83 +459,15 @@ A keyframe helper's typed input (channel/command transforms and constructors).
 Return the stagger offset for an element index and step.
 
 ```ts
-stagger(): unknown
-stagger(amount: number | null): unknown
-stagger(amount: number | null, amplitude: number | null): unknown
-stagger(amount: number | null, amplitude: number | null, axis: string | null): unknown
-stagger(amount: number | null, amplitude: number | null, axis: string | null, base: number | null): unknown
-stagger(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null): unknown
-stagger(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown): unknown
-stagger(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null): unknown
-stagger(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null): unknown
-stagger(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null): unknown
-stagger(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null): unknown
-stagger(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown): unknown
-stagger(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null): unknown
-stagger(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null): unknown
-stagger(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null): unknown
-stagger(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null): unknown
-stagger(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null): unknown
-stagger(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null): unknown
-stagger(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null): unknown
-stagger(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown): unknown
-stagger(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown): unknown
-stagger(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null): unknown
-stagger(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null): unknown
-stagger(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown): unknown
-stagger(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null): unknown
-stagger(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null): unknown
-stagger(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null): unknown
-stagger(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null): unknown
-stagger(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null): unknown
-stagger(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null): unknown
-stagger(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null): unknown
-stagger(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null): unknown
-stagger(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null): unknown
-stagger(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null): unknown
-stagger(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null, value: number | null): unknown
-stagger(amount: number | null, amplitude: number | null, axis: string | null, base: number | null, beat: number | null, channel: unknown, commands: StoryboardCommand[] | null, count: number | null, decimals: number | null, delta: number | null, deltaChannel: unknown, duration: number | null, easing: Easing | null, end: number | null, factor: number | null, frequency: number | null, index: number | null, kind: StoryboardCommandKind | null, max: unknown, min: unknown, mode: string | null, offset: number | null, other: unknown, phase: number | null, pingPong: boolean | null, pivot: number | null, samples: number | null, seed: number | null, spread: number | null, start: number | null, step: number | null, subdivision: number | null, tolerance: number | null, value: number | null, window: number | null): unknown
-stagger(options: KeyframeOptions): unknown
+stagger(index: number, step: number): number
+stagger(options: KeyframeStaggerOptions): number
 ```
 
-**Options — `KeyframeOptions`**
+**Options — `KeyframeStaggerOptions`**
 
-A keyframe helper's typed input (channel/command transforms and constructors).
+A `Keyframe.stagger` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `amount` | `number | null` | no | The merge/blend amount. |
-| `amplitude` | `number | null` | no | The pulse amplitude. |
-| `axis` | `string | null` | no | The channel axis (`x`, `y` or `z`). |
-| `base` | `number | null` | no | The pulse base value. |
-| `beat` | `number | null` | no | The alignment beat duration. |
-| `channel` | `unknown` | no | A keyframe channel (`{ keys: [{ time, value: [...] }] }`). |
-| `commands` | `StoryboardCommand[] | null` | no | A command list to transform through its keyframe channel. |
-| `count` | `number | null` | no | The repeat/resample/scatter count. |
-| `decimals` | `number | null` | no | The simplification decimal precision. |
-| `delta` | `number | null` | no | The offset delta. |
-| `deltaChannel` | `unknown` | no | A delta channel for offsetKeyframes. |
-| `duration` | `number | null` | no | The pulse duration. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `end` | `number | null` | no | The range end time. |
-| `factor` | `number | null` | no | The scaling factor. |
-| `frequency` | `number | null` | no | The pulse frequency. |
-| `index` | `number | null` | no | The stagger index. |
-| `kind` | `StoryboardCommandKind | null` | no | The `kind` value. |
-| `max` | `unknown` | no | The maximum randomization value (number or vec3 array depending on op). |
-| `min` | `unknown` | no | The minimum randomization value (number or vec3 array depending on op). |
-| `mode` | `string | null` | no | The flatten mode (`mean`, `first`, `last` or `value`). |
-| `offset` | `number | null` | no | The alignment offset. |
-| `other` | `unknown` | no | A second channel for mergeKeyframes. |
-| `phase` | `number | null` | no | The pulse phase. |
-| `pingPong` | `boolean | null` | no | Whether repeats ping-pong. |
-| `pivot` | `number | null` | no | The mirror pivot value. |
-| `samples` | `number | null` | no | The easing sample count. |
-| `seed` | `number | null` | no | The deterministic randomization seed. |
-| `spread` | `number | null` | no | The scatter spread. |
-| `start` | `number | null` | no | The range start time. |
-| `step` | `number | null` | no | The time/randomization step. |
-| `subdivision` | `number | null` | no | The alignment subdivision. |
-| `tolerance` | `number | null` | no | The simplification tolerance. |
-| `value` | `number | null` | no | The flatten value when `mode` is `value`. |
-| `window` | `number | null` | no | The smoothing window size. |
+| `index` | `number` | yes | The stagger index. |
+| `step` | `number` | yes | The stagger step. |

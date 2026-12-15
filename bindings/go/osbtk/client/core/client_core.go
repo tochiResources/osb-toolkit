@@ -48,7 +48,7 @@ func (c *Core) ApplyEasing(ctx context.Context, options osbClient.ApplyEasingOpt
 func (c *Core) EasingValue(ctx context.Context, options osbClient.EasingValueOptions) (float64, *http.Response, error) {
 	body := osbtk.NewEasingValueRequest(options.T)
 	if options.CubicBezier != nil {
-		body.SetCubicBezier(options.CubicBezier)
+		body.SetCubicBezier(*options.CubicBezier)
 	}
 	if options.Easing != nil {
 		body.SetEasing(*options.Easing)

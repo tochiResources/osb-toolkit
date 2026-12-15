@@ -5,6 +5,7 @@ from ...models.box2 import Box2
 from ...models.color4 import Color4
 from ...models.command_request import CommandRequest
 from ...models.command_value import CommandValue
+from ...models.cubic_bezier_easing import CubicBezierEasing
 from ...models.easing import Easing
 from ...models.export_settings_input import ExportSettingsInput
 from ...models.handle_request import HandleRequest
@@ -27,7 +28,7 @@ from ...models.start_trigger_group_request import StartTriggerGroupRequest
 from ...models.storyboard_command_kind import StoryboardCommandKind
 from ...models.time_range_result import TimeRangeResult
 from ...models.vector2 import Vector2
-from ..options import CommandOptions, SpriteBoundsOptions, SpriteClearCommandsOptions, SpriteClearOptions, SpriteExcludeOptions, SpriteInitialStateOptions, SpriteNameOptions, SpriteTimeOptions, SpriteWriteOsbOptions, StartLoopGroupOptions, StartTriggerGroupOptions, to_kwargs
+from ..options import CommandOptions, SpriteBoundsOptions, SpriteClearCommandsOptions, SpriteClearOptions, SpriteExcludeOptions, SpriteInitialStateOptions, SpriteNameOptions, SpriteTimeOptions, SpriteWriteOsbOptions, StartLoopGroupOptions, StartTriggerGroupOptions, normalize_command_easing, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
@@ -191,7 +192,7 @@ class Sprite:
         return self._api.clear_commands(SpriteClearCommandsRequest(layer=self._layer, sprite=self._sprite, **to_kwargs(options))).value
 
     @overload
-    def command(self, kind: str, startTime: float, endTime: float, easing: Easing) -> None:
+    def command(self, kind: str, startTime: float, endTime: float, easing: Union[Easing, CubicBezierEasing, List[float]]) -> None:
         """Append a typed sprite command such as move, scale, fade or parameter.
 
         Args:
@@ -206,23 +207,7 @@ class Sprite:
         ...
 
     @overload
-    def command(self, kind: str, startTime: float, endTime: float, easing: Easing, start: Optional[Any]) -> None:
-        """Append a typed sprite command such as move, scale, fade or parameter.
-
-        Args:
-            kind: The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
-            startTime: The command start time in milliseconds.
-            endTime: The command end time in milliseconds.
-            easing: The easing function.
-            start: The start value (scalar, point or color).
-
-        Returns:
-            Acknowledged
-        """
-        ...
-
-    @overload
-    def command(self, kind: str, startTime: float, endTime: float, easing: Easing, start: Optional[Any], end: Optional[Any]) -> None:
+    def command(self, kind: str, startTime: float, endTime: float, easing: Union[Easing, CubicBezierEasing, List[float]], start: Optional[Any]) -> None:
         """Append a typed sprite command such as move, scale, fade or parameter.
 
         Args:
@@ -231,7 +216,6 @@ class Sprite:
             endTime: The command end time in milliseconds.
             easing: The easing function.
             start: The start value (scalar, point or color).
-            end: The end value (scalar, point or color).
 
         Returns:
             Acknowledged
@@ -239,7 +223,7 @@ class Sprite:
         ...
 
     @overload
-    def command(self, kind: str, startTime: float, endTime: float, easing: Easing, start: Optional[Any], end: Optional[Any], parameter: Optional[ParameterType]) -> None:
+    def command(self, kind: str, startTime: float, endTime: float, easing: Union[Easing, CubicBezierEasing, List[float]], start: Optional[Any], end: Optional[Any]) -> None:
         """Append a typed sprite command such as move, scale, fade or parameter.
 
         Args:
@@ -249,7 +233,6 @@ class Sprite:
             easing: The easing function.
             start: The start value (scalar, point or color).
             end: The end value (scalar, point or color).
-            parameter: The `parameter` value.
 
         Returns:
             Acknowledged
@@ -257,7 +240,7 @@ class Sprite:
         ...
 
     @overload
-    def command(self, kind: str, startTime: float, endTime: float, easing: Easing, start: Optional[Any], end: Optional[Any], parameter: Optional[ParameterType], cubicBezier: Optional[List[float]]) -> None:
+    def command(self, kind: str, startTime: float, endTime: float, easing: Union[Easing, CubicBezierEasing, List[float]], start: Optional[Any], end: Optional[Any], parameter: Optional[ParameterType]) -> None:
         """Append a typed sprite command such as move, scale, fade or parameter.
 
         Args:
@@ -268,7 +251,6 @@ class Sprite:
             start: The start value (scalar, point or color).
             end: The end value (scalar, point or color).
             parameter: The `parameter` value.
-            cubicBezier: An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
 
         Returns:
             Acknowledged
@@ -276,7 +258,7 @@ class Sprite:
         ...
 
     @overload
-    def command(self, kind: str, startTime: float, endTime: float, easing: Easing, start: Optional[Any], end: Optional[Any], parameter: Optional[ParameterType], cubicBezier: Optional[List[float]], endValue: Optional[CommandValue]) -> None:
+    def command(self, kind: str, startTime: float, endTime: float, easing: Union[Easing, CubicBezierEasing, List[float]], start: Optional[Any], end: Optional[Any], parameter: Optional[ParameterType], cubicBezier: Optional[Union[CubicBezierEasing, List[float]]]) -> None:
         """Append a typed sprite command such as move, scale, fade or parameter.
 
         Args:
@@ -287,7 +269,26 @@ class Sprite:
             start: The start value (scalar, point or color).
             end: The end value (scalar, point or color).
             parameter: The `parameter` value.
-            cubicBezier: An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+            cubicBezier: The `cubicBezier` value.
+
+        Returns:
+            Acknowledged
+        """
+        ...
+
+    @overload
+    def command(self, kind: str, startTime: float, endTime: float, easing: Union[Easing, CubicBezierEasing, List[float]], start: Optional[Any], end: Optional[Any], parameter: Optional[ParameterType], cubicBezier: Optional[Union[CubicBezierEasing, List[float]]], endValue: Optional[CommandValue]) -> None:
+        """Append a typed sprite command such as move, scale, fade or parameter.
+
+        Args:
+            kind: The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
+            startTime: The command start time in milliseconds.
+            endTime: The command end time in milliseconds.
+            easing: The easing function.
+            start: The start value (scalar, point or color).
+            end: The end value (scalar, point or color).
+            parameter: The `parameter` value.
+            cubicBezier: The `cubicBezier` value.
             endValue: The `endValue` value.
 
         Returns:
@@ -296,7 +297,7 @@ class Sprite:
         ...
 
     @overload
-    def command(self, kind: str, startTime: float, endTime: float, easing: Easing, start: Optional[Any], end: Optional[Any], parameter: Optional[ParameterType], cubicBezier: Optional[List[float]], endValue: Optional[CommandValue], startValue: Optional[CommandValue]) -> None:
+    def command(self, kind: str, startTime: float, endTime: float, easing: Union[Easing, CubicBezierEasing, List[float]], start: Optional[Any], end: Optional[Any], parameter: Optional[ParameterType], cubicBezier: Optional[Union[CubicBezierEasing, List[float]]], endValue: Optional[CommandValue], startValue: Optional[CommandValue]) -> None:
         """Append a typed sprite command such as move, scale, fade or parameter.
 
         Args:
@@ -307,7 +308,7 @@ class Sprite:
             start: The start value (scalar, point or color).
             end: The end value (scalar, point or color).
             parameter: The `parameter` value.
-            cubicBezier: An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+            cubicBezier: The `cubicBezier` value.
             endValue: The `endValue` value.
             startValue: The `startValue` value.
 
@@ -335,6 +336,7 @@ class Sprite:
             Acknowledged
         """
         options = args[0] if args and isinstance(args[0], CommandOptions) else CommandOptions(*args, **kwargs)
+        options.easing, options.cubicBezier = normalize_command_easing(options.easing, options.cubicBezier)
         self._api.command(CommandRequest(layer=self._layer, sprite=self._sprite, **to_kwargs(options)))
 
     def command_stats(self) -> SpriteCommandStats:
@@ -950,7 +952,7 @@ class Sprite:
 
     def move_x(self, *args: object) -> None:
         """Adds a `moveX` command to the sprite."""
-        if isinstance(args[0], Easing):
+        if isinstance(args[0], (Easing, CubicBezierEasing, list, tuple)) or (isinstance(args[0], dict) and "x1" in args[0]):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
             easing = Easing.NONE
@@ -962,7 +964,7 @@ class Sprite:
 
     def move_y(self, *args: object) -> None:
         """Adds a `moveY` command to the sprite."""
-        if isinstance(args[0], Easing):
+        if isinstance(args[0], (Easing, CubicBezierEasing, list, tuple)) or (isinstance(args[0], dict) and "x1" in args[0]):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
             easing = Easing.NONE
@@ -974,7 +976,7 @@ class Sprite:
 
     def scale(self, *args: object) -> None:
         """Adds a `scale` command to the sprite."""
-        if isinstance(args[0], Easing):
+        if isinstance(args[0], (Easing, CubicBezierEasing, list, tuple)) or (isinstance(args[0], dict) and "x1" in args[0]):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
             easing = Easing.NONE
@@ -986,7 +988,7 @@ class Sprite:
 
     def rotate(self, *args: object) -> None:
         """Adds a `rotate` command to the sprite."""
-        if isinstance(args[0], Easing):
+        if isinstance(args[0], (Easing, CubicBezierEasing, list, tuple)) or (isinstance(args[0], dict) and "x1" in args[0]):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
             easing = Easing.NONE
@@ -998,7 +1000,7 @@ class Sprite:
 
     def fade(self, *args: object) -> None:
         """Adds a `fade` command to the sprite."""
-        if isinstance(args[0], Easing):
+        if isinstance(args[0], (Easing, CubicBezierEasing, list, tuple)) or (isinstance(args[0], dict) and "x1" in args[0]):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
             easing = Easing.NONE
@@ -1010,7 +1012,7 @@ class Sprite:
 
     def move(self, *args: object) -> None:
         """Adds a `move` command to the sprite."""
-        if isinstance(args[0], Easing):
+        if isinstance(args[0], (Easing, CubicBezierEasing, list, tuple)) or (isinstance(args[0], dict) and "x1" in args[0]):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
             easing = Easing.NONE
@@ -1022,7 +1024,7 @@ class Sprite:
 
     def scale_vec(self, *args: object) -> None:
         """Adds a `scaleVec` command to the sprite."""
-        if isinstance(args[0], Easing):
+        if isinstance(args[0], (Easing, CubicBezierEasing, list, tuple)) or (isinstance(args[0], dict) and "x1" in args[0]):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
             easing = Easing.NONE
@@ -1034,7 +1036,7 @@ class Sprite:
 
     def anchor(self, *args: object) -> None:
         """Adds a `anchor` command to the sprite."""
-        if isinstance(args[0], Easing):
+        if isinstance(args[0], (Easing, CubicBezierEasing, list, tuple)) or (isinstance(args[0], dict) and "x1" in args[0]):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
             easing = Easing.NONE
@@ -1046,7 +1048,7 @@ class Sprite:
 
     def color(self, *args: object) -> None:
         """Adds a `color` command to the sprite."""
-        if isinstance(args[0], Easing):
+        if isinstance(args[0], (Easing, CubicBezierEasing, list, tuple)) or (isinstance(args[0], dict) and "x1" in args[0]):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
             easing = Easing.NONE
@@ -1058,7 +1060,7 @@ class Sprite:
 
     def color_hsb(self, *args: object) -> None:
         """Adds a `colorHsb` command to the sprite."""
-        if isinstance(args[0], Easing):
+        if isinstance(args[0], (Easing, CubicBezierEasing, list, tuple)) or (isinstance(args[0], dict) and "x1" in args[0]):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
             easing = Easing.NONE
@@ -1110,6 +1112,6 @@ class Sprite:
             )
         )
 
-    def parameter(self, easing: Easing, start_time: float, end_time: float, parameter: ParameterType) -> None:
+    def parameter(self, easing: Any, start_time: float, end_time: float, parameter: ParameterType) -> None:
         """Adds a `parameter` command to the sprite."""
         self.command(CommandOptions(kind="parameter", easing=easing, startTime=start_time, endTime=end_time, start=1, end=1, parameter=parameter))

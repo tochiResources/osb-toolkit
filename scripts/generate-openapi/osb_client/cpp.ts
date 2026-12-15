@@ -108,6 +108,20 @@ interface CppField {
  * already takes their request body as JSON.
  */
 const fieldOverrides: Record<string, CppField[]> = {
+  EasingValueRequest: [
+    { name: 't', type: 'double', default: '0.0', doc: 'The normalized time in `0.0..=1.0`.' },
+    {
+      name: 'easing',
+      type: 'std::string',
+      default: '"None"',
+      doc: 'A named easing (used when `cubicBezier` is absent).',
+    },
+    {
+      name: 'cubic_bezier',
+      type: 'std::optional<sdk::CubicBezierEasing>',
+      doc: 'A CSS-style cubic-bezier easing.',
+    },
+  ],
   OptimizeRequest: [
     { name: 'text', type: 'std::string', default: '""', doc: 'The storyboard text.' },
     {
@@ -326,6 +340,11 @@ const fieldOverrides: Record<string, CppField[]> = {
     { name: 'end_time', type: 'double', default: '0.0', doc: 'The end time.' },
     { name: 'easing', type: 'std::string', default: '"None"', doc: 'The easing function.' },
     {
+      name: 'cubic_bezier',
+      type: 'std::optional<sdk::CubicBezierEasing>',
+      doc: 'An optional CSS-style cubic-bezier custom easing.',
+    },
+    {
       name: 'start_json',
       type: 'std::string',
       default: '""',
@@ -349,6 +368,11 @@ const fieldOverrides: Record<string, CppField[]> = {
     { name: 'start_time', type: 'double', default: '0.0', doc: 'The start time.' },
     { name: 'end_time', type: 'double', default: '0.0', doc: 'The end time.' },
     { name: 'easing', type: 'std::string', default: '"None"', doc: 'The easing function.' },
+    {
+      name: 'cubic_bezier',
+      type: 'std::optional<sdk::CubicBezierEasing>',
+      doc: 'An optional CSS-style cubic-bezier custom easing.',
+    },
     {
       name: 'start_json',
       type: 'std::string',
@@ -752,6 +776,7 @@ function encodeLegacyValue(type: string, expression: string, raw: boolean): stri
   if (type === 'bool') return `(${expression} ? "true" : "false")`;
   if (type === 'sdk::Vector2') return `detail::vec(${expression})`;
   if (type === 'sdk::CurveSpec') return `detail::curve_spec(${expression})`;
+  if (type === 'sdk::CubicBezierEasing') return `sdk::cubic_bezier_json(${expression})`;
   if (type === 'sdk::Box2') return `detail::box2(${expression})`;
   if (
     type === 'sdk::OsbOrigin' ||
@@ -1071,13 +1096,8 @@ function cppBody(tag: string, op: Operation): string {
     case 'Core.easingValue':
       return [
         'std::string body = "{\\"t\\":" + sdk::detail::number(options.t);',
-        'if (!options.cubic_bezier.empty()) {',
-        '    body += ",\\"cubicBezier\\":[";',
-        '    for (std::size_t index = 0; index < options.cubic_bezier.size(); ++index) {',
-        '        if (index != 0) body += ",";',
-        '        body += sdk::detail::number(options.cubic_bezier[index]);',
-        '    }',
-        '    body += "]";',
+        'if (options.cubic_bezier) {',
+        '    body += ",\\"cubicBezier\\":" + sdk::cubic_bezier_json(*options.cubic_bezier);',
         '} else {',
         '    body += ",\\"easing\\":" + sdk::detail::quote(options.easing);',
         '}',
@@ -1330,6 +1350,7 @@ function cppRuntimeBody(tag: string, op: Operation): string {
         '    + ",\\"startTime\\":" + sdk::detail::number(options.start_time)',
         '    + ",\\"endTime\\":" + sdk::detail::number(options.end_time)',
         '    + ",\\"easing\\":" + sdk::detail::quote(options.easing);',
+        'if (options.cubic_bezier) body += ",\\"cubicBezier\\":" + sdk::cubic_bezier_json(*options.cubic_bezier);',
         'if (!options.start_json.empty()) body += ",\\"start\\":" + options.start_json;',
         'if (!options.end_json.empty()) body += ",\\"end\\":" + options.end_json;',
         'if (!options.parameter.empty()) body += ",\\"parameter\\":" + sdk::detail::quote(options.parameter);',
@@ -1346,6 +1367,7 @@ function cppRuntimeBody(tag: string, op: Operation): string {
         '    + ",\\"startTime\\":" + sdk::detail::number(options.start_time)',
         '    + ",\\"endTime\\":" + sdk::detail::number(options.end_time)',
         '    + ",\\"easing\\":" + sdk::detail::quote(options.easing);',
+        'if (options.cubic_bezier) body += ",\\"cubicBezier\\":" + sdk::cubic_bezier_json(*options.cubic_bezier);',
         'if (!options.start_json.empty()) body += ",\\"start\\":" + options.start_json;',
         'if (!options.end_json.empty()) body += ",\\"end\\":" + options.end_json;',
         'if (!options.parameter.empty()) body += ",\\"parameter\\":" + sdk::detail::quote(options.parameter);',
@@ -1417,15 +1439,18 @@ function cppPrivateMembers(tag: string): string {
 
 function genericResult(tag: string, op: Operation, callExpression: string): string {
   const result = cppResultType(tag, op);
+  const info = osbClientResultInfo(tag, op);
+  const property = info.property ?? 'value';
   if (result === 'void') return `${callExpression};`;
   if (result === 'sdk::Beatmap') return `return sdk::parse_beatmap_json(${callExpression});`;
   if (result === 'sdk::SpriteState') return `return sdk::parse_state(${callExpression});`;
   if (result === 'sdk::Box2') return `return detail::parse_box2(${callExpression});`;
-  if (result === 'sdk::Vector2') return `return sdk::parse_vec2(${callExpression});`;
+  if (result === 'sdk::Vector2') {
+    const source = info.kind === 'model' ? `${callExpression}.at("${property}")` : callExpression;
+    return `return sdk::parse_vec2(${source});`;
+  }
   if (result === 'sdk::PointList') return `return detail::parse_points(${callExpression});`;
   if (result === 'std::string') return `return ${callExpression}.at("value").string();`;
-  const info = osbClientResultInfo(tag, op);
-  const property = info.property ?? 'value';
   switch (info.kind) {
     case 'bool':
       return `return ${callExpression}.at("${property}").boolean();`;
@@ -1438,6 +1463,9 @@ function genericResult(tag: string, op: Operation, callExpression: string): stri
       return `return ${callExpression}.at("${property}").string();`;
     case 'unknown':
     case 'point':
+    case 'numberArray':
+    case 'model':
+    case 'modelArray':
       return `return ${callExpression}.at("${property}");`;
     default:
       return `return ${callExpression};`;
@@ -1834,8 +1862,14 @@ inline std::string array_json(const std::vector<T>& values, Encode encode) {
 }
 
 inline Json call(const Library& library, const std::string& op, const std::string& body) {
-    Json json = sdk::detail::parse_json(
-        library.exec("{\\"op\\":" + sdk::detail::quote(op) + "," + body.substr(1)));
+    std::string fields = body;
+    if (fields.size() >= 2 && fields.front() == '{' && fields.back() == '}') {
+        fields = fields.substr(1, fields.size() - 2);
+    }
+    std::string request = "{\\"op\\":" + sdk::detail::quote(op);
+    if (!fields.empty()) request += "," + fields;
+    request += "}";
+    Json json = sdk::detail::parse_json(library.exec(request));
     if (const Json* error = json.find("error"); error != nullptr) {
         throw std::runtime_error("osbtk: " + error->string());
     }

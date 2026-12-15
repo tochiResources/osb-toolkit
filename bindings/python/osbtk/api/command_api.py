@@ -15,7 +15,24 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.command_helper_request import CommandHelperRequest
+from osbtk.models.command_align_commands_request import CommandAlignCommandsRequest
+from osbtk.models.command_apply_bezier_request import CommandApplyBezierRequest
+from osbtk.models.command_apply_easing_request import CommandApplyEasingRequest
+from osbtk.models.command_duplicate_commands_request import CommandDuplicateCommandsRequest
+from osbtk.models.command_filter_commands_request import CommandFilterCommandsRequest
+from osbtk.models.command_flatten_commands_request import CommandFlattenCommandsRequest
+from osbtk.models.command_list_result import CommandListResult
+from osbtk.models.command_map_commands_request import CommandMapCommandsRequest
+from osbtk.models.command_merge_commands_request import CommandMergeCommandsRequest
+from osbtk.models.command_quantize_commands_request import CommandQuantizeCommandsRequest
+from osbtk.models.command_randomize_commands_request import CommandRandomizeCommandsRequest
+from osbtk.models.command_remove_commands_request import CommandRemoveCommandsRequest
+from osbtk.models.command_reverse_commands_request import CommandReverseCommandsRequest
+from osbtk.models.command_scale_commands_request import CommandScaleCommandsRequest
+from osbtk.models.command_select_commands_request import CommandSelectCommandsRequest
+from osbtk.models.command_set_easing_request import CommandSetEasingRequest
+from osbtk.models.command_shift_commands_request import CommandShiftCommandsRequest
+from osbtk.models.command_split_commands_request import CommandSplitCommandsRequest
 from osbtk.models.helper_request import HelperRequest
 from osbtk.models.helper_result import HelperResult
 
@@ -40,7 +57,7 @@ class CommandAPI:
     @validate_call
     def align_commands(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_align_commands_request: CommandAlignCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -53,13 +70,13 @@ class CommandAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> CommandListResult:
         """Snap command times to a beat grid and quantize scalar values to a step.
 
         Snap command times to a beat grid and quantize scalar values to a step.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_align_commands_request: (required)
+        :type command_align_commands_request: CommandAlignCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -83,7 +100,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._align_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_align_commands_request=command_align_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -91,7 +108,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -107,7 +124,7 @@ class CommandAPI:
     @validate_call
     def _align_commands_with_http_info(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_align_commands_request: CommandAlignCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -120,13 +137,13 @@ class CommandAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[CommandListResult]:
         """Snap command times to a beat grid and quantize scalar values to a step.
 
         Snap command times to a beat grid and quantize scalar values to a step.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_align_commands_request: (required)
+        :type command_align_commands_request: CommandAlignCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -150,7 +167,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._align_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_align_commands_request=command_align_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -158,7 +175,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -174,7 +191,7 @@ class CommandAPI:
     @validate_call
     def _align_commands_without_preload_content(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_align_commands_request: CommandAlignCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -192,8 +209,8 @@ class CommandAPI:
 
         Snap command times to a beat grid and quantize scalar values to a step.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_align_commands_request: (required)
+        :type command_align_commands_request: CommandAlignCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -217,7 +234,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._align_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_align_commands_request=command_align_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -225,7 +242,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -236,7 +253,7 @@ class CommandAPI:
 
     def _align_commands_serialize(
         self,
-        command_helper_request,
+        command_align_commands_request,
         _request_auth,
         _content_type,
         _headers,
@@ -262,8 +279,8 @@ class CommandAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if command_helper_request is not None:
-            _body_params = command_helper_request
+        if command_align_commands_request is not None:
+            _body_params = command_align_commands_request
 
 
         # set the HTTP header `Accept`
@@ -313,7 +330,7 @@ class CommandAPI:
     @validate_call
     def apply_bezier(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_apply_bezier_request: CommandApplyBezierRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -326,13 +343,13 @@ class CommandAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> CommandListResult:
         """Re-ease command spans using a cubic-bezier control curve.
 
         Re-ease command spans using a cubic-bezier control curve.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_apply_bezier_request: (required)
+        :type command_apply_bezier_request: CommandApplyBezierRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -356,7 +373,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._apply_bezier_serialize(
-            command_helper_request=command_helper_request,
+            command_apply_bezier_request=command_apply_bezier_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -364,7 +381,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -380,7 +397,7 @@ class CommandAPI:
     @validate_call
     def _apply_bezier_with_http_info(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_apply_bezier_request: CommandApplyBezierRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -393,13 +410,13 @@ class CommandAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[CommandListResult]:
         """Re-ease command spans using a cubic-bezier control curve.
 
         Re-ease command spans using a cubic-bezier control curve.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_apply_bezier_request: (required)
+        :type command_apply_bezier_request: CommandApplyBezierRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -423,7 +440,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._apply_bezier_serialize(
-            command_helper_request=command_helper_request,
+            command_apply_bezier_request=command_apply_bezier_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -431,7 +448,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -447,7 +464,7 @@ class CommandAPI:
     @validate_call
     def _apply_bezier_without_preload_content(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_apply_bezier_request: CommandApplyBezierRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -465,8 +482,8 @@ class CommandAPI:
 
         Re-ease command spans using a cubic-bezier control curve.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_apply_bezier_request: (required)
+        :type command_apply_bezier_request: CommandApplyBezierRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -490,7 +507,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._apply_bezier_serialize(
-            command_helper_request=command_helper_request,
+            command_apply_bezier_request=command_apply_bezier_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -498,7 +515,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -509,7 +526,7 @@ class CommandAPI:
 
     def _apply_bezier_serialize(
         self,
-        command_helper_request,
+        command_apply_bezier_request,
         _request_auth,
         _content_type,
         _headers,
@@ -535,8 +552,8 @@ class CommandAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if command_helper_request is not None:
-            _body_params = command_helper_request
+        if command_apply_bezier_request is not None:
+            _body_params = command_apply_bezier_request
 
 
         # set the HTTP header `Accept`
@@ -586,7 +603,7 @@ class CommandAPI:
     @validate_call
     def apply_easing(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_apply_easing_request: CommandApplyEasingRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -599,13 +616,13 @@ class CommandAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> CommandListResult:
         """Re-ease command spans using the requested easing function.
 
         Re-ease command spans using the requested easing function.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_apply_easing_request: (required)
+        :type command_apply_easing_request: CommandApplyEasingRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -629,7 +646,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._apply_easing_serialize(
-            command_helper_request=command_helper_request,
+            command_apply_easing_request=command_apply_easing_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -637,7 +654,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -653,7 +670,7 @@ class CommandAPI:
     @validate_call
     def _apply_easing_with_http_info(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_apply_easing_request: CommandApplyEasingRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -666,13 +683,13 @@ class CommandAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[CommandListResult]:
         """Re-ease command spans using the requested easing function.
 
         Re-ease command spans using the requested easing function.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_apply_easing_request: (required)
+        :type command_apply_easing_request: CommandApplyEasingRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -696,7 +713,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._apply_easing_serialize(
-            command_helper_request=command_helper_request,
+            command_apply_easing_request=command_apply_easing_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -704,7 +721,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -720,7 +737,7 @@ class CommandAPI:
     @validate_call
     def _apply_easing_without_preload_content(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_apply_easing_request: CommandApplyEasingRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -738,8 +755,8 @@ class CommandAPI:
 
         Re-ease command spans using the requested easing function.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_apply_easing_request: (required)
+        :type command_apply_easing_request: CommandApplyEasingRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -763,7 +780,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._apply_easing_serialize(
-            command_helper_request=command_helper_request,
+            command_apply_easing_request=command_apply_easing_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -771,7 +788,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -782,7 +799,7 @@ class CommandAPI:
 
     def _apply_easing_serialize(
         self,
-        command_helper_request,
+        command_apply_easing_request,
         _request_auth,
         _content_type,
         _headers,
@@ -808,8 +825,8 @@ class CommandAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if command_helper_request is not None:
-            _body_params = command_helper_request
+        if command_apply_easing_request is not None:
+            _body_params = command_apply_easing_request
 
 
         # set the HTTP header `Accept`
@@ -1132,7 +1149,7 @@ class CommandAPI:
     @validate_call
     def duplicate_commands(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_duplicate_commands_request: CommandDuplicateCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1145,13 +1162,13 @@ class CommandAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> CommandListResult:
         """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         Clone a command set several times, shifting each copy by an offset in milliseconds.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_duplicate_commands_request: (required)
+        :type command_duplicate_commands_request: CommandDuplicateCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1175,7 +1192,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._duplicate_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_duplicate_commands_request=command_duplicate_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1183,7 +1200,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1199,7 +1216,7 @@ class CommandAPI:
     @validate_call
     def _duplicate_commands_with_http_info(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_duplicate_commands_request: CommandDuplicateCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1212,13 +1229,13 @@ class CommandAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[CommandListResult]:
         """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         Clone a command set several times, shifting each copy by an offset in milliseconds.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_duplicate_commands_request: (required)
+        :type command_duplicate_commands_request: CommandDuplicateCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1242,7 +1259,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._duplicate_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_duplicate_commands_request=command_duplicate_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1250,7 +1267,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1266,7 +1283,7 @@ class CommandAPI:
     @validate_call
     def _duplicate_commands_without_preload_content(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_duplicate_commands_request: CommandDuplicateCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1284,8 +1301,8 @@ class CommandAPI:
 
         Clone a command set several times, shifting each copy by an offset in milliseconds.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_duplicate_commands_request: (required)
+        :type command_duplicate_commands_request: CommandDuplicateCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1309,7 +1326,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._duplicate_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_duplicate_commands_request=command_duplicate_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1317,7 +1334,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1328,7 +1345,7 @@ class CommandAPI:
 
     def _duplicate_commands_serialize(
         self,
-        command_helper_request,
+        command_duplicate_commands_request,
         _request_auth,
         _content_type,
         _headers,
@@ -1354,8 +1371,8 @@ class CommandAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if command_helper_request is not None:
-            _body_params = command_helper_request
+        if command_duplicate_commands_request is not None:
+            _body_params = command_duplicate_commands_request
 
 
         # set the HTTP header `Accept`
@@ -1405,7 +1422,7 @@ class CommandAPI:
     @validate_call
     def filter_commands(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_filter_commands_request: CommandFilterCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1418,13 +1435,13 @@ class CommandAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> CommandListResult:
         """Keep only commands matching the kind or time range.
 
         Keep only commands matching the kind or time range.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_filter_commands_request: (required)
+        :type command_filter_commands_request: CommandFilterCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1448,7 +1465,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._filter_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_filter_commands_request=command_filter_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1456,7 +1473,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1472,7 +1489,7 @@ class CommandAPI:
     @validate_call
     def _filter_commands_with_http_info(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_filter_commands_request: CommandFilterCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1485,13 +1502,13 @@ class CommandAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[CommandListResult]:
         """Keep only commands matching the kind or time range.
 
         Keep only commands matching the kind or time range.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_filter_commands_request: (required)
+        :type command_filter_commands_request: CommandFilterCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1515,7 +1532,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._filter_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_filter_commands_request=command_filter_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1523,7 +1540,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1539,7 +1556,7 @@ class CommandAPI:
     @validate_call
     def _filter_commands_without_preload_content(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_filter_commands_request: CommandFilterCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1557,8 +1574,8 @@ class CommandAPI:
 
         Keep only commands matching the kind or time range.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_filter_commands_request: (required)
+        :type command_filter_commands_request: CommandFilterCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1582,7 +1599,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._filter_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_filter_commands_request=command_filter_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1590,7 +1607,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1601,7 +1618,7 @@ class CommandAPI:
 
     def _filter_commands_serialize(
         self,
-        command_helper_request,
+        command_filter_commands_request,
         _request_auth,
         _content_type,
         _headers,
@@ -1627,8 +1644,8 @@ class CommandAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if command_helper_request is not None:
-            _body_params = command_helper_request
+        if command_filter_commands_request is not None:
+            _body_params = command_filter_commands_request
 
 
         # set the HTTP header `Accept`
@@ -1678,7 +1695,7 @@ class CommandAPI:
     @validate_call
     def flatten_commands(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_flatten_commands_request: CommandFlattenCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1691,13 +1708,13 @@ class CommandAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> CommandListResult:
         """Collapse commands to a single constant span using the chosen flatten mode.
 
         Collapse commands to a single constant span using the chosen flatten mode.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_flatten_commands_request: (required)
+        :type command_flatten_commands_request: CommandFlattenCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1721,7 +1738,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._flatten_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_flatten_commands_request=command_flatten_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1729,7 +1746,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1745,7 +1762,7 @@ class CommandAPI:
     @validate_call
     def _flatten_commands_with_http_info(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_flatten_commands_request: CommandFlattenCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1758,13 +1775,13 @@ class CommandAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[CommandListResult]:
         """Collapse commands to a single constant span using the chosen flatten mode.
 
         Collapse commands to a single constant span using the chosen flatten mode.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_flatten_commands_request: (required)
+        :type command_flatten_commands_request: CommandFlattenCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1788,7 +1805,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._flatten_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_flatten_commands_request=command_flatten_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1796,7 +1813,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1812,7 +1829,7 @@ class CommandAPI:
     @validate_call
     def _flatten_commands_without_preload_content(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_flatten_commands_request: CommandFlattenCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1830,8 +1847,8 @@ class CommandAPI:
 
         Collapse commands to a single constant span using the chosen flatten mode.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_flatten_commands_request: (required)
+        :type command_flatten_commands_request: CommandFlattenCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1855,7 +1872,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._flatten_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_flatten_commands_request=command_flatten_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1863,7 +1880,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1874,7 +1891,7 @@ class CommandAPI:
 
     def _flatten_commands_serialize(
         self,
-        command_helper_request,
+        command_flatten_commands_request,
         _request_auth,
         _content_type,
         _headers,
@@ -1900,8 +1917,8 @@ class CommandAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if command_helper_request is not None:
-            _body_params = command_helper_request
+        if command_flatten_commands_request is not None:
+            _body_params = command_flatten_commands_request
 
 
         # set the HTTP header `Accept`
@@ -1951,7 +1968,7 @@ class CommandAPI:
     @validate_call
     def map_commands(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_map_commands_request: CommandMapCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1964,13 +1981,13 @@ class CommandAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> CommandListResult:
         """Map scalar command values through a scale and offset transform.
 
         Map scalar command values through a scale and offset transform.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_map_commands_request: (required)
+        :type command_map_commands_request: CommandMapCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1994,7 +2011,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._map_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_map_commands_request=command_map_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2002,7 +2019,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2018,7 +2035,7 @@ class CommandAPI:
     @validate_call
     def _map_commands_with_http_info(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_map_commands_request: CommandMapCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2031,13 +2048,13 @@ class CommandAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[CommandListResult]:
         """Map scalar command values through a scale and offset transform.
 
         Map scalar command values through a scale and offset transform.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_map_commands_request: (required)
+        :type command_map_commands_request: CommandMapCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2061,7 +2078,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._map_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_map_commands_request=command_map_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2069,7 +2086,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2085,7 +2102,7 @@ class CommandAPI:
     @validate_call
     def _map_commands_without_preload_content(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_map_commands_request: CommandMapCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2103,8 +2120,8 @@ class CommandAPI:
 
         Map scalar command values through a scale and offset transform.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_map_commands_request: (required)
+        :type command_map_commands_request: CommandMapCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2128,7 +2145,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._map_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_map_commands_request=command_map_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2136,7 +2153,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2147,7 +2164,7 @@ class CommandAPI:
 
     def _map_commands_serialize(
         self,
-        command_helper_request,
+        command_map_commands_request,
         _request_auth,
         _content_type,
         _headers,
@@ -2173,8 +2190,8 @@ class CommandAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if command_helper_request is not None:
-            _body_params = command_helper_request
+        if command_map_commands_request is not None:
+            _body_params = command_map_commands_request
 
 
         # set the HTTP header `Accept`
@@ -2224,7 +2241,7 @@ class CommandAPI:
     @validate_call
     def merge_commands(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_merge_commands_request: CommandMergeCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2237,13 +2254,13 @@ class CommandAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> CommandListResult:
         """Merge adjacent continuous commands of the same kind within a tolerance.
 
         Merge adjacent continuous commands of the same kind within a tolerance.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_merge_commands_request: (required)
+        :type command_merge_commands_request: CommandMergeCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2267,7 +2284,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._merge_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_merge_commands_request=command_merge_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2275,7 +2292,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2291,7 +2308,7 @@ class CommandAPI:
     @validate_call
     def _merge_commands_with_http_info(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_merge_commands_request: CommandMergeCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2304,13 +2321,13 @@ class CommandAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[CommandListResult]:
         """Merge adjacent continuous commands of the same kind within a tolerance.
 
         Merge adjacent continuous commands of the same kind within a tolerance.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_merge_commands_request: (required)
+        :type command_merge_commands_request: CommandMergeCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2334,7 +2351,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._merge_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_merge_commands_request=command_merge_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2342,7 +2359,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2358,7 +2375,7 @@ class CommandAPI:
     @validate_call
     def _merge_commands_without_preload_content(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_merge_commands_request: CommandMergeCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2376,8 +2393,8 @@ class CommandAPI:
 
         Merge adjacent continuous commands of the same kind within a tolerance.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_merge_commands_request: (required)
+        :type command_merge_commands_request: CommandMergeCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2401,7 +2418,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._merge_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_merge_commands_request=command_merge_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2409,7 +2426,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2420,7 +2437,7 @@ class CommandAPI:
 
     def _merge_commands_serialize(
         self,
-        command_helper_request,
+        command_merge_commands_request,
         _request_auth,
         _content_type,
         _headers,
@@ -2446,8 +2463,8 @@ class CommandAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if command_helper_request is not None:
-            _body_params = command_helper_request
+        if command_merge_commands_request is not None:
+            _body_params = command_merge_commands_request
 
 
         # set the HTTP header `Accept`
@@ -2497,7 +2514,7 @@ class CommandAPI:
     @validate_call
     def quantize_commands(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_quantize_commands_request: CommandQuantizeCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2510,13 +2527,13 @@ class CommandAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> CommandListResult:
         """Round command times and scalar values to the requested steps.
 
         Round command times and scalar values to the requested steps.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_quantize_commands_request: (required)
+        :type command_quantize_commands_request: CommandQuantizeCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2540,7 +2557,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._quantize_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_quantize_commands_request=command_quantize_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2548,7 +2565,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2564,7 +2581,7 @@ class CommandAPI:
     @validate_call
     def _quantize_commands_with_http_info(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_quantize_commands_request: CommandQuantizeCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2577,13 +2594,13 @@ class CommandAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[CommandListResult]:
         """Round command times and scalar values to the requested steps.
 
         Round command times and scalar values to the requested steps.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_quantize_commands_request: (required)
+        :type command_quantize_commands_request: CommandQuantizeCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2607,7 +2624,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._quantize_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_quantize_commands_request=command_quantize_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2615,7 +2632,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2631,7 +2648,7 @@ class CommandAPI:
     @validate_call
     def _quantize_commands_without_preload_content(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_quantize_commands_request: CommandQuantizeCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2649,8 +2666,8 @@ class CommandAPI:
 
         Round command times and scalar values to the requested steps.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_quantize_commands_request: (required)
+        :type command_quantize_commands_request: CommandQuantizeCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2674,7 +2691,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._quantize_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_quantize_commands_request=command_quantize_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2682,7 +2699,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2693,7 +2710,7 @@ class CommandAPI:
 
     def _quantize_commands_serialize(
         self,
-        command_helper_request,
+        command_quantize_commands_request,
         _request_auth,
         _content_type,
         _headers,
@@ -2719,8 +2736,8 @@ class CommandAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if command_helper_request is not None:
-            _body_params = command_helper_request
+        if command_quantize_commands_request is not None:
+            _body_params = command_quantize_commands_request
 
 
         # set the HTTP header `Accept`
@@ -2770,7 +2787,7 @@ class CommandAPI:
     @validate_call
     def randomize_commands(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_randomize_commands_request: CommandRandomizeCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2783,13 +2800,13 @@ class CommandAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> CommandListResult:
         """Add seeded jitter to command endpoint values within a range.
 
         Add seeded jitter to command endpoint values within a range.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_randomize_commands_request: (required)
+        :type command_randomize_commands_request: CommandRandomizeCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2813,7 +2830,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._randomize_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_randomize_commands_request=command_randomize_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2821,7 +2838,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2837,7 +2854,7 @@ class CommandAPI:
     @validate_call
     def _randomize_commands_with_http_info(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_randomize_commands_request: CommandRandomizeCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2850,13 +2867,13 @@ class CommandAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[CommandListResult]:
         """Add seeded jitter to command endpoint values within a range.
 
         Add seeded jitter to command endpoint values within a range.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_randomize_commands_request: (required)
+        :type command_randomize_commands_request: CommandRandomizeCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2880,7 +2897,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._randomize_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_randomize_commands_request=command_randomize_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2888,7 +2905,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2904,7 +2921,7 @@ class CommandAPI:
     @validate_call
     def _randomize_commands_without_preload_content(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_randomize_commands_request: CommandRandomizeCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2922,8 +2939,8 @@ class CommandAPI:
 
         Add seeded jitter to command endpoint values within a range.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_randomize_commands_request: (required)
+        :type command_randomize_commands_request: CommandRandomizeCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2947,7 +2964,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._randomize_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_randomize_commands_request=command_randomize_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2955,7 +2972,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2966,7 +2983,7 @@ class CommandAPI:
 
     def _randomize_commands_serialize(
         self,
-        command_helper_request,
+        command_randomize_commands_request,
         _request_auth,
         _content_type,
         _headers,
@@ -2992,8 +3009,8 @@ class CommandAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if command_helper_request is not None:
-            _body_params = command_helper_request
+        if command_randomize_commands_request is not None:
+            _body_params = command_randomize_commands_request
 
 
         # set the HTTP header `Accept`
@@ -3043,7 +3060,7 @@ class CommandAPI:
     @validate_call
     def remove_commands(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_remove_commands_request: CommandRemoveCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3056,13 +3073,13 @@ class CommandAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> CommandListResult:
         """Remove commands matching the kind or time range.
 
         Remove commands matching the kind or time range.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_remove_commands_request: (required)
+        :type command_remove_commands_request: CommandRemoveCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3086,7 +3103,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._remove_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_remove_commands_request=command_remove_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3094,7 +3111,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3110,7 +3127,7 @@ class CommandAPI:
     @validate_call
     def _remove_commands_with_http_info(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_remove_commands_request: CommandRemoveCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3123,13 +3140,13 @@ class CommandAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[CommandListResult]:
         """Remove commands matching the kind or time range.
 
         Remove commands matching the kind or time range.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_remove_commands_request: (required)
+        :type command_remove_commands_request: CommandRemoveCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3153,7 +3170,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._remove_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_remove_commands_request=command_remove_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3161,7 +3178,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3177,7 +3194,7 @@ class CommandAPI:
     @validate_call
     def _remove_commands_without_preload_content(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_remove_commands_request: CommandRemoveCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3195,8 +3212,8 @@ class CommandAPI:
 
         Remove commands matching the kind or time range.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_remove_commands_request: (required)
+        :type command_remove_commands_request: CommandRemoveCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3220,7 +3237,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._remove_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_remove_commands_request=command_remove_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3228,7 +3245,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3239,7 +3256,7 @@ class CommandAPI:
 
     def _remove_commands_serialize(
         self,
-        command_helper_request,
+        command_remove_commands_request,
         _request_auth,
         _content_type,
         _headers,
@@ -3265,8 +3282,8 @@ class CommandAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if command_helper_request is not None:
-            _body_params = command_helper_request
+        if command_remove_commands_request is not None:
+            _body_params = command_remove_commands_request
 
 
         # set the HTTP header `Accept`
@@ -3316,7 +3333,7 @@ class CommandAPI:
     @validate_call
     def reverse_commands(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_reverse_commands_request: CommandReverseCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3329,13 +3346,13 @@ class CommandAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> CommandListResult:
         """Reverse command order and values in time about a span.
 
         Reverse command order and values in time about a span.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_reverse_commands_request: (required)
+        :type command_reverse_commands_request: CommandReverseCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3359,7 +3376,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._reverse_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_reverse_commands_request=command_reverse_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3367,7 +3384,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3383,7 +3400,7 @@ class CommandAPI:
     @validate_call
     def _reverse_commands_with_http_info(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_reverse_commands_request: CommandReverseCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3396,13 +3413,13 @@ class CommandAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[CommandListResult]:
         """Reverse command order and values in time about a span.
 
         Reverse command order and values in time about a span.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_reverse_commands_request: (required)
+        :type command_reverse_commands_request: CommandReverseCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3426,7 +3443,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._reverse_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_reverse_commands_request=command_reverse_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3434,7 +3451,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3450,7 +3467,7 @@ class CommandAPI:
     @validate_call
     def _reverse_commands_without_preload_content(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_reverse_commands_request: CommandReverseCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3468,8 +3485,8 @@ class CommandAPI:
 
         Reverse command order and values in time about a span.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_reverse_commands_request: (required)
+        :type command_reverse_commands_request: CommandReverseCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3493,7 +3510,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._reverse_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_reverse_commands_request=command_reverse_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3501,7 +3518,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3512,7 +3529,7 @@ class CommandAPI:
 
     def _reverse_commands_serialize(
         self,
-        command_helper_request,
+        command_reverse_commands_request,
         _request_auth,
         _content_type,
         _headers,
@@ -3538,8 +3555,8 @@ class CommandAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if command_helper_request is not None:
-            _body_params = command_helper_request
+        if command_reverse_commands_request is not None:
+            _body_params = command_reverse_commands_request
 
 
         # set the HTTP header `Accept`
@@ -3589,7 +3606,7 @@ class CommandAPI:
     @validate_call
     def scale_commands(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_scale_commands_request: CommandScaleCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3602,13 +3619,13 @@ class CommandAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> CommandListResult:
         """Scale command times about an anchor by a factor.
 
         Scale command times about an anchor by a factor.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_scale_commands_request: (required)
+        :type command_scale_commands_request: CommandScaleCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3632,7 +3649,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._scale_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_scale_commands_request=command_scale_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3640,7 +3657,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3656,7 +3673,7 @@ class CommandAPI:
     @validate_call
     def _scale_commands_with_http_info(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_scale_commands_request: CommandScaleCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3669,13 +3686,13 @@ class CommandAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[CommandListResult]:
         """Scale command times about an anchor by a factor.
 
         Scale command times about an anchor by a factor.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_scale_commands_request: (required)
+        :type command_scale_commands_request: CommandScaleCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3699,7 +3716,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._scale_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_scale_commands_request=command_scale_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3707,7 +3724,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3723,7 +3740,7 @@ class CommandAPI:
     @validate_call
     def _scale_commands_without_preload_content(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_scale_commands_request: CommandScaleCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3741,8 +3758,8 @@ class CommandAPI:
 
         Scale command times about an anchor by a factor.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_scale_commands_request: (required)
+        :type command_scale_commands_request: CommandScaleCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3766,7 +3783,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._scale_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_scale_commands_request=command_scale_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3774,7 +3791,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3785,7 +3802,7 @@ class CommandAPI:
 
     def _scale_commands_serialize(
         self,
-        command_helper_request,
+        command_scale_commands_request,
         _request_auth,
         _content_type,
         _headers,
@@ -3811,8 +3828,8 @@ class CommandAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if command_helper_request is not None:
-            _body_params = command_helper_request
+        if command_scale_commands_request is not None:
+            _body_params = command_scale_commands_request
 
 
         # set the HTTP header `Accept`
@@ -3862,7 +3879,7 @@ class CommandAPI:
     @validate_call
     def select_commands(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_select_commands_request: CommandSelectCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3875,13 +3892,13 @@ class CommandAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> CommandListResult:
         """Select commands matching a kind and/or time range without mutating the input.
 
         Select commands matching a kind and/or time range without mutating the input.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_select_commands_request: (required)
+        :type command_select_commands_request: CommandSelectCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3905,7 +3922,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._select_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_select_commands_request=command_select_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3913,7 +3930,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3929,7 +3946,7 @@ class CommandAPI:
     @validate_call
     def _select_commands_with_http_info(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_select_commands_request: CommandSelectCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3942,13 +3959,13 @@ class CommandAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[CommandListResult]:
         """Select commands matching a kind and/or time range without mutating the input.
 
         Select commands matching a kind and/or time range without mutating the input.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_select_commands_request: (required)
+        :type command_select_commands_request: CommandSelectCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3972,7 +3989,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._select_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_select_commands_request=command_select_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3980,7 +3997,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3996,7 +4013,7 @@ class CommandAPI:
     @validate_call
     def _select_commands_without_preload_content(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_select_commands_request: CommandSelectCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4014,8 +4031,8 @@ class CommandAPI:
 
         Select commands matching a kind and/or time range without mutating the input.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_select_commands_request: (required)
+        :type command_select_commands_request: CommandSelectCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4039,7 +4056,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._select_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_select_commands_request=command_select_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4047,7 +4064,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4058,7 +4075,7 @@ class CommandAPI:
 
     def _select_commands_serialize(
         self,
-        command_helper_request,
+        command_select_commands_request,
         _request_auth,
         _content_type,
         _headers,
@@ -4084,8 +4101,8 @@ class CommandAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if command_helper_request is not None:
-            _body_params = command_helper_request
+        if command_select_commands_request is not None:
+            _body_params = command_select_commands_request
 
 
         # set the HTTP header `Accept`
@@ -4135,7 +4152,7 @@ class CommandAPI:
     @validate_call
     def set_easing(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_set_easing_request: CommandSetEasingRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4148,13 +4165,13 @@ class CommandAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> CommandListResult:
         """Set the easing function on every command in the set.
 
         Set the easing function on every command in the set.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_set_easing_request: (required)
+        :type command_set_easing_request: CommandSetEasingRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4178,7 +4195,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._set_easing_serialize(
-            command_helper_request=command_helper_request,
+            command_set_easing_request=command_set_easing_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4186,7 +4203,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4202,7 +4219,7 @@ class CommandAPI:
     @validate_call
     def _set_easing_with_http_info(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_set_easing_request: CommandSetEasingRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4215,13 +4232,13 @@ class CommandAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[CommandListResult]:
         """Set the easing function on every command in the set.
 
         Set the easing function on every command in the set.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_set_easing_request: (required)
+        :type command_set_easing_request: CommandSetEasingRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4245,7 +4262,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._set_easing_serialize(
-            command_helper_request=command_helper_request,
+            command_set_easing_request=command_set_easing_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4253,7 +4270,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4269,7 +4286,7 @@ class CommandAPI:
     @validate_call
     def _set_easing_without_preload_content(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_set_easing_request: CommandSetEasingRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4287,8 +4304,8 @@ class CommandAPI:
 
         Set the easing function on every command in the set.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_set_easing_request: (required)
+        :type command_set_easing_request: CommandSetEasingRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4312,7 +4329,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._set_easing_serialize(
-            command_helper_request=command_helper_request,
+            command_set_easing_request=command_set_easing_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4320,7 +4337,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4331,7 +4348,7 @@ class CommandAPI:
 
     def _set_easing_serialize(
         self,
-        command_helper_request,
+        command_set_easing_request,
         _request_auth,
         _content_type,
         _headers,
@@ -4357,8 +4374,8 @@ class CommandAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if command_helper_request is not None:
-            _body_params = command_helper_request
+        if command_set_easing_request is not None:
+            _body_params = command_set_easing_request
 
 
         # set the HTTP header `Accept`
@@ -4408,7 +4425,7 @@ class CommandAPI:
     @validate_call
     def shift_commands(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_shift_commands_request: CommandShiftCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4421,13 +4438,13 @@ class CommandAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> CommandListResult:
         """Shift every command's start and end time by a delta in milliseconds.
 
         Shift every command's start and end time by a delta in milliseconds.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_shift_commands_request: (required)
+        :type command_shift_commands_request: CommandShiftCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4451,7 +4468,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._shift_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_shift_commands_request=command_shift_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4459,7 +4476,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4475,7 +4492,7 @@ class CommandAPI:
     @validate_call
     def _shift_commands_with_http_info(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_shift_commands_request: CommandShiftCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4488,13 +4505,13 @@ class CommandAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[CommandListResult]:
         """Shift every command's start and end time by a delta in milliseconds.
 
         Shift every command's start and end time by a delta in milliseconds.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_shift_commands_request: (required)
+        :type command_shift_commands_request: CommandShiftCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4518,7 +4535,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._shift_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_shift_commands_request=command_shift_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4526,7 +4543,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4542,7 +4559,7 @@ class CommandAPI:
     @validate_call
     def _shift_commands_without_preload_content(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_shift_commands_request: CommandShiftCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4560,8 +4577,8 @@ class CommandAPI:
 
         Shift every command's start and end time by a delta in milliseconds.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_shift_commands_request: (required)
+        :type command_shift_commands_request: CommandShiftCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4585,7 +4602,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._shift_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_shift_commands_request=command_shift_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4593,7 +4610,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4604,7 +4621,7 @@ class CommandAPI:
 
     def _shift_commands_serialize(
         self,
-        command_helper_request,
+        command_shift_commands_request,
         _request_auth,
         _content_type,
         _headers,
@@ -4630,8 +4647,8 @@ class CommandAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if command_helper_request is not None:
-            _body_params = command_helper_request
+        if command_shift_commands_request is not None:
+            _body_params = command_shift_commands_request
 
 
         # set the HTTP header `Accept`
@@ -4681,7 +4698,7 @@ class CommandAPI:
     @validate_call
     def split_commands(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_split_commands_request: CommandSplitCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4694,13 +4711,13 @@ class CommandAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> CommandListResult:
         """Split commands spanning a time into two linear pieces.
 
         Split commands spanning a time into two linear pieces.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_split_commands_request: (required)
+        :type command_split_commands_request: CommandSplitCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4724,7 +4741,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._split_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_split_commands_request=command_split_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4732,7 +4749,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4748,7 +4765,7 @@ class CommandAPI:
     @validate_call
     def _split_commands_with_http_info(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_split_commands_request: CommandSplitCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4761,13 +4778,13 @@ class CommandAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[CommandListResult]:
         """Split commands spanning a time into two linear pieces.
 
         Split commands spanning a time into two linear pieces.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_split_commands_request: (required)
+        :type command_split_commands_request: CommandSplitCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4791,7 +4808,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._split_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_split_commands_request=command_split_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4799,7 +4816,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4815,7 +4832,7 @@ class CommandAPI:
     @validate_call
     def _split_commands_without_preload_content(
         self,
-        command_helper_request: CommandHelperRequest,
+        command_split_commands_request: CommandSplitCommandsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4833,8 +4850,8 @@ class CommandAPI:
 
         Split commands spanning a time into two linear pieces.
 
-        :param command_helper_request: (required)
-        :type command_helper_request: CommandHelperRequest
+        :param command_split_commands_request: (required)
+        :type command_split_commands_request: CommandSplitCommandsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4858,7 +4875,7 @@ class CommandAPI:
         """ # noqa: E501
 
         _param = self._split_commands_serialize(
-            command_helper_request=command_helper_request,
+            command_split_commands_request=command_split_commands_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4866,7 +4883,7 @@ class CommandAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "CommandListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4877,7 +4894,7 @@ class CommandAPI:
 
     def _split_commands_serialize(
         self,
-        command_helper_request,
+        command_split_commands_request,
         _request_auth,
         _content_type,
         _headers,
@@ -4903,8 +4920,8 @@ class CommandAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if command_helper_request is not None:
-            _body_params = command_helper_request
+        if command_split_commands_request is not None:
+            _body_params = command_split_commands_request
 
 
         # set the HTTP header `Accept`

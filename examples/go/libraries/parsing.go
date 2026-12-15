@@ -48,14 +48,11 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	simplified, _, err := client.Parsing.Simplify(ctx, options.SimplifyOptions{
-		Points: []osbtk.Vector2{
-			{X: 0, Y: 0},
-			{X: 1, Y: 0.05},
-			{X: 2, Y: 0},
-		},
-		Tolerance: 0.1,
-	})
+	simplified, _, err := client.Parsing.Simplify(ctx, options.SimplifyOptions{Points: []osbtk.Vector2{
+		{X: 0, Y: 0},
+		{X: 1, Y: 0.05},
+		{X: 2, Y: 0},
+	}, Tolerance: 0.1})
 	if err != nil {
 		panic(err)
 	}
@@ -64,17 +61,11 @@ func main() {
 		panic(err)
 	}
 	exportArchive := shared.Attempt("Parsing.exportOsz", func() (*osbtk.OszManifest, error) {
-		value, _, err := client.Parsing.ExportOsz(ctx, options.OszExportOptions{
-			Output: oszPath,
-			Files:  []string{osuPath},
-		})
+		value, _, err := client.Parsing.ExportOsz(ctx, options.OszExportOptions{Output: oszPath, Files: []string{osuPath}})
 		return value, err
 	})
 	importArchive := shared.Attempt("Parsing.importOsz", func() (*osbtk.OszManifest, error) {
-		value, _, err := client.Parsing.ImportOsz(ctx, options.OszImportOptions{
-			Path:      oszPath,
-			OutputDir: oszDir,
-		})
+		value, _, err := client.Parsing.ImportOsz(ctx, options.OszImportOptions{Path: oszPath, OutputDir: oszDir})
 		return value, err
 	})
 

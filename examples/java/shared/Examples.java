@@ -13,12 +13,15 @@ import java.util.Map;
 import java.util.stream.Stream;
 
 import moe.tochi.osbtk.ApiClient;
+import moe.tochi.osbtk.JSON;
 import moe.tochi.osbtk.bridge.BridgeInterceptor;
 import moe.tochi.osbtk.bridge.NativeBridge;
 import moe.tochi.osbtk.model.Camera3dState;
+import moe.tochi.osbtk.model.Channel2d;
 import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.Matrix4;
 import moe.tochi.osbtk.model.ProjectionContextInput;
+import moe.tochi.osbtk.model.TimelineTree;
 import moe.tochi.osbtk.model.Vector2;
 import moe.tochi.osbtk.model.Vector3;
 import okhttp3.OkHttpClient;
@@ -88,6 +91,32 @@ public final class Examples {
 
     public static Color4 rgb() {
         return new Color4().r(1.0).g(0.5).b(0.25).a(1.0);
+    }
+
+    public static Channel2d channel() {
+        return JSON.getGson()
+                .fromJson(
+                        "{\"keys\":[{\"time\":0,\"value\":[0,0]},{\"time\":1000,\"value\":[100,50]}]}",
+                        Channel2d.class);
+    }
+
+    public static Channel2d colorChannel() {
+        return JSON.getGson()
+                .fromJson(
+                        "{\"keys\":[{\"time\":0,\"value\":[1,0,0,1]},{\"time\":100,\"value\":[0,0,1,1]}]}",
+                        Channel2d.class);
+    }
+
+    public static TimelineTree timeline() {
+        return JSON.getGson()
+                .fromJson(
+                        """
+                        {"clips":[
+                          {"start":0,"channel":{"keys":[{"time":0,"value":[0]},{"time":100,"value":[1]}]}},
+                          {"start":200,"channel":{"keys":[{"time":0,"value":[0,0]},{"time":100,"value":[100,50]}]}}
+                        ]}
+                        """,
+                        TimelineTree.class);
     }
 
     public static Matrix4 identity() {

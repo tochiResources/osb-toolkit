@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// The result of a motion-graphics helper (a keyframe channel, a command list, a list of vectors, or a scalar).
+    /// The result of a generic motion-graphics helper call.
     /// </summary>
     [DataContract(Name = "HelperResult")]
     public partial class HelperResult : IValidatableObject

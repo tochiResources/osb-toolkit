@@ -12,6 +12,7 @@ import {
   parameterDescription,
   readContract,
   refName,
+  requestModelGenerated,
   sectionOf,
   snake,
 } from './shared';
@@ -101,6 +102,29 @@ function pythonType(property: { name: string; property: any; required: boolean }
   return optional && !base.startsWith('Optional[') ? `Optional[${base}]` : base;
 }
 
+function pythonOptionType(
+  option: OptionModel,
+  property: { name: string; schema: any; required: boolean }
+): string {
+  if (
+    (option.source === 'CommandRequest' || option.source === 'GroupCommandRequest') &&
+    property.name === 'easing'
+  ) {
+    return 'Union[Easing, CubicBezierEasing, List[float]]';
+  }
+  if (
+    (option.source === 'CommandRequest' || option.source === 'GroupCommandRequest') &&
+    property.name === 'cubicBezier'
+  ) {
+    return 'Optional[Union[CubicBezierEasing, List[float]]]';
+  }
+  return pythonType({
+    name: property.name,
+    property: property.schema,
+    required: property.required,
+  });
+}
+
 function pythonDoc(text: string | undefined, indent = ''): string {
   if (!text) return '';
   return text
@@ -151,9 +175,9 @@ function emitPythonOptions(dir: string, contract: Contract): void {
     .map(option => {
       const properties = orderedProperties(option)
         .map(property => {
-          const type = pythonType({
+          const type = pythonOptionType(option, {
             name: property.name,
-            property: property.schema,
+            schema: property.schema,
             required: property.required,
           });
           const doc = pythonDoc(property.description ?? `The \`${property.name}\` value.`, '    ');
@@ -172,14 +196,39 @@ function emitPythonOptions(dir: string, contract: Contract): void {
     .join('\n');
   const mapping = renames ? `_FIELD_NAMES: Dict[str, str] = {\n${renames}\n}\n\n` : '';
   const keyExpression = fieldNames.size ? '_FIELD_NAMES.get(key, key)' : 'key';
-  const text = `from __future__ import annotations\n\nfrom dataclasses import asdict, dataclass\nfrom typing import Any, Dict, List, Optional\n${[
+  const normalizeHelpers = `
+def normalize_command_easing(easing: Any, cubic_bezier: Any = None) -> tuple[Any, Any]:
+    \"\"\"Normalize a named, cubic-bezier model, or control-point array command easing.\"\"\"
+    def as_cubic(value: Any) -> CubicBezierEasing:
+        \"\"\"Coerce a cubic-bezier model, mapping, or point sequence.\"\"\"
+        if isinstance(value, CubicBezierEasing):
+            return value
+        if isinstance(value, dict):
+            return CubicBezierEasing.from_dict(value)
+        if isinstance(value, (list, tuple)):
+            if len(value) != 4:
+                raise ValueError("Cubic-bezier easing needs four control points [x1, y1, x2, y2]")
+            return CubicBezierEasing(x1=value[0], y1=value[1], x2=value[2], y2=value[3])
+        raise TypeError("Unsupported cubic-bezier easing value")
+
+    if isinstance(easing, (CubicBezierEasing, list, tuple)) or (
+        isinstance(easing, dict) and "x1" in easing
+    ):
+        return Easing.NONE, as_cubic(easing)
+    if cubic_bezier is not None and not isinstance(cubic_bezier, CubicBezierEasing):
+        cubic_bezier = as_cubic(cubic_bezier)
+    if easing is None:
+        easing = Easing.NONE
+    return easing, cubic_bezier
+`;
+  const text = `from __future__ import annotations\n\nfrom dataclasses import asdict, dataclass\nfrom typing import Any, Dict, List, Optional, Union\n${[
     ...refs,
   ]
     .sort()
     .map(type => `\nfrom ..models.${snake(type)} import ${type}`)
     .join(
       ''
-    )}\n\n${classes}\n\n\n${mapping}def to_kwargs(options: object) -> Dict[str, Any]:\n    """Convert an osb_client options dataclass to request model keyword arguments."""\n    return {${keyExpression}: value for key, value in asdict(options).items() if value is not None}\n`;
+    )}\n\n${classes}\n\n\n${mapping}def to_kwargs(options: object) -> Dict[str, Any]:\n    """Convert an osb_client options dataclass to request model keyword arguments."""\n    return {${keyExpression}: value for key, value in asdict(options).items() if value is not None}\n${normalizeHelpers}`;
   writeFileSync(join(dir, 'options.py'), text, 'utf8');
 }
 
@@ -211,12 +260,21 @@ function pythonResult(tag: string, name: string, op: Operation): string {
       return 'Optional[Vector2]';
     case 'unknown':
       return 'Any';
+    case 'numberArray':
+      return 'List[float]';
+    case 'model':
+      return `${info.raw}${info.nullable ? ' | None' : ''}`;
+    case 'modelArray':
+      return `List[${info.raw}]`;
     default:
       return info.array ? `List[${info.raw}]` : (info.raw ?? 'None');
   }
 }
 
-function pythonRequest(tag: string, source: string, options: boolean): string {
+function pythonRequest(tag: string, source: string, options: boolean, contract: Contract): string {
+  if (!requestModelGenerated(contract, source)) {
+    return '{}';
+  }
   if (tag === 'Layer' || tag === 'Group') {
     if (source.startsWith('Create')) {
       return `${source}(layer_handle=self._handle${options ? ', **to_kwargs(options)' : ''})`;
@@ -241,7 +299,7 @@ function pythonRequest(tag: string, source: string, options: boolean): string {
 function pythonSpriteExtras(): string {
   const scalar = (name: string, kind: string) => `    def ${name}(self, *args: object) -> None:
         """Adds a \`${kind}\` command to the sprite."""
-        if isinstance(args[0], Easing):
+        if isinstance(args[0], (Easing, CubicBezierEasing, list, tuple)) or (isinstance(args[0], dict) and "x1" in args[0]):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
             easing = Easing.NONE
@@ -252,7 +310,7 @@ function pythonSpriteExtras(): string {
         self.command(CommandOptions(kind="${kind}", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))`;
   const vector = (name: string, kind: string) => `    def ${name}(self, *args: object) -> None:
         """Adds a \`${kind}\` command to the sprite."""
-        if isinstance(args[0], Easing):
+        if isinstance(args[0], (Easing, CubicBezierEasing, list, tuple)) or (isinstance(args[0], dict) and "x1" in args[0]):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
             easing = Easing.NONE
@@ -291,7 +349,7 @@ function pythonSpriteExtras(): string {
     parameter('additive', 'ADDITIVE'),
     parameter('flip_h', 'FLIPHORIZONTAL'),
     parameter('flip_v', 'FLIPVERTICAL'),
-    `    def parameter(self, easing: Easing, start_time: float, end_time: float, parameter: ParameterType) -> None:
+    `    def parameter(self, easing: Any, start_time: float, end_time: float, parameter: ParameterType) -> None:
         """Adds a \`parameter\` command to the sprite."""
         self.command(CommandOptions(kind="parameter", easing=easing, startTime=start_time, endTime=end_time, start=1, end=1, parameter=parameter))`,
   ].join('\n\n');
@@ -322,9 +380,14 @@ function emitPython(contract: Contract): void {
     const optionNames = new Set<string>();
     let hasOverload = false;
     for (const op of operations) {
-      if (op.body) models.add(op.body);
+      if (op.body && requestModelGenerated(contract, op.body)) models.add(op.body);
       const info = osbClientResultInfo(tag, op);
-      if (info.kind === 'raw' && info.raw) models.add(info.raw);
+      if (
+        (info.kind === 'raw' || info.kind === 'model' || info.kind === 'modelArray') &&
+        info.raw
+      ) {
+        models.add(info.raw);
+      }
       if (info.kind === 'point') models.add('Vector2');
       const option = optionFor(contract, op);
       if (option) {
@@ -337,6 +400,7 @@ function emitPython(contract: Contract): void {
         }
       }
     }
+    const hasCommand = operations.some(op => op.name === 'command');
     const imports = [
       'from __future__ import annotations',
       '',
@@ -357,8 +421,10 @@ function emitPython(contract: Contract): void {
         : isAnimation
           ? ['from ...api.sprite_api import SpriteAPI', 'from .sprite import Sprite']
           : []),
-      ...(optionNames.size
-        ? [`from ..options import ${[...optionNames].sort().join(', ')}, to_kwargs`]
+      ...(optionNames.size || hasCommand
+        ? [
+            `from ..options import ${(hasCommand ? [...optionNames, 'normalize_command_easing'] : [...optionNames]).filter(Boolean).sort().join(', ')}, to_kwargs`,
+          ]
         : []),
       'from typing import Any, Dict, List, Optional',
       ...(hasOverload ? ['from typing import overload'] : []),
@@ -374,7 +440,7 @@ function emitPython(contract: Contract): void {
           call = 'HandleRequest(layer=self._handle, sprite=sprite)';
         } else if (option) {
           args = hasOptions ? `, options: ${option.name}` : '';
-          call = pythonRequest(tag, option.source, hasOptions);
+          call = pythonRequest(tag, option.source, hasOptions, contract);
         }
         const result = pythonResult(tag, op.name, op);
         const name = snake(op.name);
@@ -393,12 +459,16 @@ function emitPython(contract: Contract): void {
           body = `        handle = self._api.${name}(${call})\n        return Sample(self._api, handle.layer, handle.sample)`;
         } else {
           const info = osbClientResultInfo(tag, op);
+          const commandPrelude =
+            op.name === 'command' && option
+              ? `        options.easing, options.cubicBezier = normalize_command_easing(options.easing, options.cubicBezier)\n`
+              : '';
           if (info.kind === 'void') {
-            body = `        ${apiField}.${name}(${call})`;
+            body = `${commandPrelude}        ${apiField}.${name}(${call})`;
           } else if (info.property) {
-            body = `        return ${apiField}.${name}(${call}).${snake(info.property)}`;
+            body = `${commandPrelude}        return ${apiField}.${name}(${call}).${snake(info.property)}`;
           } else {
-            body = `        return ${apiField}.${name}(${call})`;
+            body = `${commandPrelude}        return ${apiField}.${name}(${call})`;
           }
         }
         const overload = option && option.properties.length > 0 ? orderedProperties(option) : [];
@@ -416,9 +486,9 @@ function emitPython(contract: Contract): void {
           const subset = overload.slice(0, arity);
           const parameters = subset
             .map(property => {
-              const type = pythonType({
+              const type = pythonOptionType(option, {
                 name: property.name,
-                property: property.schema,
+                schema: property.schema,
                 required: property.required,
               });
               return `${pythonIdentifier(property.name)}: ${type}`;

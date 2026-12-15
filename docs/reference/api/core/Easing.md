@@ -11,200 +11,84 @@ unwrapped into ordinary values.
 Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 
 ```ts
-amplifyBezier(): unknown
-amplifyBezier(a: Easing | null): unknown
-amplifyBezier(a: Easing | null, amount: number | null): unknown
-amplifyBezier(a: Easing | null, amount: number | null, b: Easing | null): unknown
-amplifyBezier(a: Easing | null, amount: number | null, b: Easing | null, count: number | null): unknown
-amplifyBezier(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null): unknown
-amplifyBezier(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null): unknown
-amplifyBezier(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null): unknown
-amplifyBezier(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null): unknown
-amplifyBezier(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null): unknown
-amplifyBezier(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null): unknown
-amplifyBezier(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null): unknown
-amplifyBezier(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null): unknown
-amplifyBezier(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null): unknown
-amplifyBezier(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null): unknown
-amplifyBezier(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null): unknown
-amplifyBezier(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null, y1: number | null): unknown
-amplifyBezier(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null, y1: number | null, y2: number | null): unknown
-amplifyBezier(options: EasingHelperOptions): unknown
+amplifyBezier(t: number, x1: number, x2: number, y1: number, y2: number): number
+amplifyBezier(t: number, x1: number, x2: number, y1: number, y2: number, amount: number | null): number
+amplifyBezier(options: EasingAmplifyBezierOptions): number
 ```
 
-**Options — `EasingHelperOptions`**
+**Options — `EasingAmplifyBezierOptions`**
 
-An easing helper's typed input.
+A `Easing.amplifyBezier` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `a` | `Easing | null` | no | The `a` value. |
-| `amount` | `number | null` | no | The amplification amount. |
-| `b` | `Easing | null` | no | The `b` value. |
-| `count` | `number | null` | no | The repeat/sample count. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `from` | `number | null` | no | The remap range start. |
-| `index` | `number | null` | no | The stagger index. |
-| `inner` | `Easing | null` | no | The `inner` value. |
-| `outer` | `Easing | null` | no | The `outer` value. |
-| `segments` | `EasingSegmentInput[] | null` | no | The piecewise remap segments. |
-| `step` | `number | null` | no | The stagger step. |
-| `t` | `number | null` | no | The normalized time. |
-| `to` | `number | null` | no | The remap range end. |
-| `x1` | `number | null` | no | The cubic-bezier x1 control point. |
-| `x2` | `number | null` | no | The cubic-bezier x2 control point. |
-| `y1` | `number | null` | no | The cubic-bezier y1 control point. |
-| `y2` | `number | null` | no | The cubic-bezier y2 control point. |
+| `t` | `number` | yes | The normalized time. |
+| `x1` | `number` | yes | The cubic-bezier x1 control point. |
+| `x2` | `number` | yes | The cubic-bezier x2 control point. |
+| `y1` | `number` | yes | The cubic-bezier y1 control point. |
+| `y2` | `number` | yes | The cubic-bezier y2 control point. |
+| `amount` | `number | null` | no | The amplification amount (default `2`). |
 
 ### `amplifyEasing`
 
 Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 
 ```ts
-amplifyEasing(): unknown
-amplifyEasing(a: Easing | null): unknown
-amplifyEasing(a: Easing | null, amount: number | null): unknown
-amplifyEasing(a: Easing | null, amount: number | null, b: Easing | null): unknown
-amplifyEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null): unknown
-amplifyEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null): unknown
-amplifyEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null): unknown
-amplifyEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null): unknown
-amplifyEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null): unknown
-amplifyEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null): unknown
-amplifyEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null): unknown
-amplifyEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null): unknown
-amplifyEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null): unknown
-amplifyEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null): unknown
-amplifyEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null): unknown
-amplifyEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null): unknown
-amplifyEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null, y1: number | null): unknown
-amplifyEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null, y1: number | null, y2: number | null): unknown
-amplifyEasing(options: EasingHelperOptions): unknown
+amplifyEasing(amount: number, easing: Easing, t: number): number
+amplifyEasing(options: EasingAmplifyEasingOptions): number
 ```
 
-**Options — `EasingHelperOptions`**
+**Options — `EasingAmplifyEasingOptions`**
 
-An easing helper's typed input.
+A `Easing.amplifyEasing` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `a` | `Easing | null` | no | The `a` value. |
-| `amount` | `number | null` | no | The amplification amount. |
-| `b` | `Easing | null` | no | The `b` value. |
-| `count` | `number | null` | no | The repeat/sample count. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `from` | `number | null` | no | The remap range start. |
-| `index` | `number | null` | no | The stagger index. |
-| `inner` | `Easing | null` | no | The `inner` value. |
-| `outer` | `Easing | null` | no | The `outer` value. |
-| `segments` | `EasingSegmentInput[] | null` | no | The piecewise remap segments. |
-| `step` | `number | null` | no | The stagger step. |
-| `t` | `number | null` | no | The normalized time. |
-| `to` | `number | null` | no | The remap range end. |
-| `x1` | `number | null` | no | The cubic-bezier x1 control point. |
-| `x2` | `number | null` | no | The cubic-bezier x2 control point. |
-| `y1` | `number | null` | no | The cubic-bezier y1 control point. |
-| `y2` | `number | null` | no | The cubic-bezier y2 control point. |
+| `amount` | `number` | yes | The amplification amount. |
+| `easing` | `Easing` | yes | The easing function. |
+| `t` | `number` | yes | The normalized time. |
 
 ### `bezierValue`
 
 Evaluate a cubic-bezier easing curve at normalized time t.
 
 ```ts
-bezierValue(): unknown
-bezierValue(a: Easing | null): unknown
-bezierValue(a: Easing | null, amount: number | null): unknown
-bezierValue(a: Easing | null, amount: number | null, b: Easing | null): unknown
-bezierValue(a: Easing | null, amount: number | null, b: Easing | null, count: number | null): unknown
-bezierValue(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null): unknown
-bezierValue(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null): unknown
-bezierValue(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null): unknown
-bezierValue(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null): unknown
-bezierValue(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null): unknown
-bezierValue(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null): unknown
-bezierValue(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null): unknown
-bezierValue(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null): unknown
-bezierValue(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null): unknown
-bezierValue(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null): unknown
-bezierValue(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null): unknown
-bezierValue(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null, y1: number | null): unknown
-bezierValue(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null, y1: number | null, y2: number | null): unknown
-bezierValue(options: EasingHelperOptions): unknown
+bezierValue(t: number, x1: number, x2: number, y1: number, y2: number): number
+bezierValue(options: EasingBezierValueOptions): number
 ```
 
-**Options — `EasingHelperOptions`**
+**Options — `EasingBezierValueOptions`**
 
-An easing helper's typed input.
+A `Easing.bezierValue` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `a` | `Easing | null` | no | The `a` value. |
-| `amount` | `number | null` | no | The amplification amount. |
-| `b` | `Easing | null` | no | The `b` value. |
-| `count` | `number | null` | no | The repeat/sample count. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `from` | `number | null` | no | The remap range start. |
-| `index` | `number | null` | no | The stagger index. |
-| `inner` | `Easing | null` | no | The `inner` value. |
-| `outer` | `Easing | null` | no | The `outer` value. |
-| `segments` | `EasingSegmentInput[] | null` | no | The piecewise remap segments. |
-| `step` | `number | null` | no | The stagger step. |
-| `t` | `number | null` | no | The normalized time. |
-| `to` | `number | null` | no | The remap range end. |
-| `x1` | `number | null` | no | The cubic-bezier x1 control point. |
-| `x2` | `number | null` | no | The cubic-bezier x2 control point. |
-| `y1` | `number | null` | no | The cubic-bezier y1 control point. |
-| `y2` | `number | null` | no | The cubic-bezier y2 control point. |
+| `t` | `number` | yes | The normalized time. |
+| `x1` | `number` | yes | The cubic-bezier x1 control point. |
+| `x2` | `number` | yes | The cubic-bezier x2 control point. |
+| `y1` | `number` | yes | The cubic-bezier y1 control point. |
+| `y2` | `number` | yes | The cubic-bezier y2 control point. |
 
 ### `blendEasing`
 
 Blend the outputs of two easing functions by an amount in 0..1.
 
 ```ts
-blendEasing(): unknown
-blendEasing(a: Easing | null): unknown
-blendEasing(a: Easing | null, amount: number | null): unknown
-blendEasing(a: Easing | null, amount: number | null, b: Easing | null): unknown
-blendEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null): unknown
-blendEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null): unknown
-blendEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null): unknown
-blendEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null): unknown
-blendEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null): unknown
-blendEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null): unknown
-blendEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null): unknown
-blendEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null): unknown
-blendEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null): unknown
-blendEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null): unknown
-blendEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null): unknown
-blendEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null): unknown
-blendEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null, y1: number | null): unknown
-blendEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null, y1: number | null, y2: number | null): unknown
-blendEasing(options: EasingHelperOptions): unknown
+blendEasing(a: Easing, b: Easing, t: number): number
+blendEasing(a: Easing, b: Easing, t: number, amount: number | null): number
+blendEasing(options: EasingBlendEasingOptions): number
 ```
 
-**Options — `EasingHelperOptions`**
+**Options — `EasingBlendEasingOptions`**
 
-An easing helper's typed input.
+A `Easing.blendEasing` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `a` | `Easing | null` | no | The `a` value. |
-| `amount` | `number | null` | no | The amplification amount. |
-| `b` | `Easing | null` | no | The `b` value. |
-| `count` | `number | null` | no | The repeat/sample count. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `from` | `number | null` | no | The remap range start. |
-| `index` | `number | null` | no | The stagger index. |
-| `inner` | `Easing | null` | no | The `inner` value. |
-| `outer` | `Easing | null` | no | The `outer` value. |
-| `segments` | `EasingSegmentInput[] | null` | no | The piecewise remap segments. |
-| `step` | `number | null` | no | The stagger step. |
-| `t` | `number | null` | no | The normalized time. |
-| `to` | `number | null` | no | The remap range end. |
-| `x1` | `number | null` | no | The cubic-bezier x1 control point. |
-| `x2` | `number | null` | no | The cubic-bezier x2 control point. |
-| `y1` | `number | null` | no | The cubic-bezier y1 control point. |
-| `y2` | `number | null` | no | The cubic-bezier y2 control point. |
+| `a` | `Easing` | yes | The first easing. |
+| `b` | `Easing` | yes | The second easing. |
+| `t` | `number` | yes | The normalized time. |
+| `amount` | `number | null` | no | The blend amount (default `0.5`). |
 
 ### `call`
 
@@ -230,497 +114,187 @@ A motion-graphics helper call: a helper `name` plus its input.
 Compose two easing functions as outer(inner(t)).
 
 ```ts
-composeEasing(): unknown
-composeEasing(a: Easing | null): unknown
-composeEasing(a: Easing | null, amount: number | null): unknown
-composeEasing(a: Easing | null, amount: number | null, b: Easing | null): unknown
-composeEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null): unknown
-composeEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null): unknown
-composeEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null): unknown
-composeEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null): unknown
-composeEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null): unknown
-composeEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null): unknown
-composeEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null): unknown
-composeEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null): unknown
-composeEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null): unknown
-composeEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null): unknown
-composeEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null): unknown
-composeEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null): unknown
-composeEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null, y1: number | null): unknown
-composeEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null, y1: number | null, y2: number | null): unknown
-composeEasing(options: EasingHelperOptions): unknown
+composeEasing(inner: Easing, outer: Easing, t: number): number
+composeEasing(options: EasingComposeEasingOptions): number
 ```
 
-**Options — `EasingHelperOptions`**
+**Options — `EasingComposeEasingOptions`**
 
-An easing helper's typed input.
+A `Easing.composeEasing` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `a` | `Easing | null` | no | The `a` value. |
-| `amount` | `number | null` | no | The amplification amount. |
-| `b` | `Easing | null` | no | The `b` value. |
-| `count` | `number | null` | no | The repeat/sample count. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `from` | `number | null` | no | The remap range start. |
-| `index` | `number | null` | no | The stagger index. |
-| `inner` | `Easing | null` | no | The `inner` value. |
-| `outer` | `Easing | null` | no | The `outer` value. |
-| `segments` | `EasingSegmentInput[] | null` | no | The piecewise remap segments. |
-| `step` | `number | null` | no | The stagger step. |
-| `t` | `number | null` | no | The normalized time. |
-| `to` | `number | null` | no | The remap range end. |
-| `x1` | `number | null` | no | The cubic-bezier x1 control point. |
-| `x2` | `number | null` | no | The cubic-bezier x2 control point. |
-| `y1` | `number | null` | no | The cubic-bezier y1 control point. |
-| `y2` | `number | null` | no | The cubic-bezier y2 control point. |
+| `inner` | `Easing` | yes | The inner easing. |
+| `outer` | `Easing` | yes | The outer easing. |
+| `t` | `number` | yes | The normalized time. |
 
 ### `mirrorEasing`
 
 Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
 ```ts
-mirrorEasing(): unknown
-mirrorEasing(a: Easing | null): unknown
-mirrorEasing(a: Easing | null, amount: number | null): unknown
-mirrorEasing(a: Easing | null, amount: number | null, b: Easing | null): unknown
-mirrorEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null): unknown
-mirrorEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null): unknown
-mirrorEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null): unknown
-mirrorEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null): unknown
-mirrorEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null): unknown
-mirrorEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null): unknown
-mirrorEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null): unknown
-mirrorEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null): unknown
-mirrorEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null): unknown
-mirrorEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null): unknown
-mirrorEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null): unknown
-mirrorEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null): unknown
-mirrorEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null, y1: number | null): unknown
-mirrorEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null, y1: number | null, y2: number | null): unknown
-mirrorEasing(options: EasingHelperOptions): unknown
+mirrorEasing(easing: Easing, t: number): number
+mirrorEasing(options: EasingMirrorEasingOptions): number
 ```
 
-**Options — `EasingHelperOptions`**
+**Options — `EasingMirrorEasingOptions`**
 
-An easing helper's typed input.
+A `Easing.mirrorEasing` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `a` | `Easing | null` | no | The `a` value. |
-| `amount` | `number | null` | no | The amplification amount. |
-| `b` | `Easing | null` | no | The `b` value. |
-| `count` | `number | null` | no | The repeat/sample count. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `from` | `number | null` | no | The remap range start. |
-| `index` | `number | null` | no | The stagger index. |
-| `inner` | `Easing | null` | no | The `inner` value. |
-| `outer` | `Easing | null` | no | The `outer` value. |
-| `segments` | `EasingSegmentInput[] | null` | no | The piecewise remap segments. |
-| `step` | `number | null` | no | The stagger step. |
-| `t` | `number | null` | no | The normalized time. |
-| `to` | `number | null` | no | The remap range end. |
-| `x1` | `number | null` | no | The cubic-bezier x1 control point. |
-| `x2` | `number | null` | no | The cubic-bezier x2 control point. |
-| `y1` | `number | null` | no | The cubic-bezier y1 control point. |
-| `y2` | `number | null` | no | The cubic-bezier y2 control point. |
+| `easing` | `Easing` | yes | The easing function. |
+| `t` | `number` | yes | The normalized time. |
 
 ### `pingPongEasing`
 
 Run an easing forward over the first half and backward over the second.
 
 ```ts
-pingPongEasing(): unknown
-pingPongEasing(a: Easing | null): unknown
-pingPongEasing(a: Easing | null, amount: number | null): unknown
-pingPongEasing(a: Easing | null, amount: number | null, b: Easing | null): unknown
-pingPongEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null): unknown
-pingPongEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null): unknown
-pingPongEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null): unknown
-pingPongEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null): unknown
-pingPongEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null): unknown
-pingPongEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null): unknown
-pingPongEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null): unknown
-pingPongEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null): unknown
-pingPongEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null): unknown
-pingPongEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null): unknown
-pingPongEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null): unknown
-pingPongEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null): unknown
-pingPongEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null, y1: number | null): unknown
-pingPongEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null, y1: number | null, y2: number | null): unknown
-pingPongEasing(options: EasingHelperOptions): unknown
+pingPongEasing(easing: Easing, t: number): number
+pingPongEasing(options: EasingPingPongEasingOptions): number
 ```
 
-**Options — `EasingHelperOptions`**
+**Options — `EasingPingPongEasingOptions`**
 
-An easing helper's typed input.
+A `Easing.pingPongEasing` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `a` | `Easing | null` | no | The `a` value. |
-| `amount` | `number | null` | no | The amplification amount. |
-| `b` | `Easing | null` | no | The `b` value. |
-| `count` | `number | null` | no | The repeat/sample count. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `from` | `number | null` | no | The remap range start. |
-| `index` | `number | null` | no | The stagger index. |
-| `inner` | `Easing | null` | no | The `inner` value. |
-| `outer` | `Easing | null` | no | The `outer` value. |
-| `segments` | `EasingSegmentInput[] | null` | no | The piecewise remap segments. |
-| `step` | `number | null` | no | The stagger step. |
-| `t` | `number | null` | no | The normalized time. |
-| `to` | `number | null` | no | The remap range end. |
-| `x1` | `number | null` | no | The cubic-bezier x1 control point. |
-| `x2` | `number | null` | no | The cubic-bezier x2 control point. |
-| `y1` | `number | null` | no | The cubic-bezier y1 control point. |
-| `y2` | `number | null` | no | The cubic-bezier y2 control point. |
+| `easing` | `Easing` | yes | The easing function. |
+| `t` | `number` | yes | The normalized time. |
 
 ### `remapEasing`
 
 Evaluate a piecewise easing remap defined by segments.
 
 ```ts
-remapEasing(): unknown
-remapEasing(a: Easing | null): unknown
-remapEasing(a: Easing | null, amount: number | null): unknown
-remapEasing(a: Easing | null, amount: number | null, b: Easing | null): unknown
-remapEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null): unknown
-remapEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null): unknown
-remapEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null): unknown
-remapEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null): unknown
-remapEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null): unknown
-remapEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null): unknown
-remapEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null): unknown
-remapEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null): unknown
-remapEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null): unknown
-remapEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null): unknown
-remapEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null): unknown
-remapEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null): unknown
-remapEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null, y1: number | null): unknown
-remapEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null, y1: number | null, y2: number | null): unknown
-remapEasing(options: EasingHelperOptions): unknown
+remapEasing(segments: EasingSegmentInput[], t: number): number
+remapEasing(options: EasingRemapEasingOptions): number
 ```
 
-**Options — `EasingHelperOptions`**
+**Options — `EasingRemapEasingOptions`**
 
-An easing helper's typed input.
+A `Easing.remapEasing` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `a` | `Easing | null` | no | The `a` value. |
-| `amount` | `number | null` | no | The amplification amount. |
-| `b` | `Easing | null` | no | The `b` value. |
-| `count` | `number | null` | no | The repeat/sample count. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `from` | `number | null` | no | The remap range start. |
-| `index` | `number | null` | no | The stagger index. |
-| `inner` | `Easing | null` | no | The `inner` value. |
-| `outer` | `Easing | null` | no | The `outer` value. |
-| `segments` | `EasingSegmentInput[] | null` | no | The piecewise remap segments. |
-| `step` | `number | null` | no | The stagger step. |
-| `t` | `number | null` | no | The normalized time. |
-| `to` | `number | null` | no | The remap range end. |
-| `x1` | `number | null` | no | The cubic-bezier x1 control point. |
-| `x2` | `number | null` | no | The cubic-bezier x2 control point. |
-| `y1` | `number | null` | no | The cubic-bezier y1 control point. |
-| `y2` | `number | null` | no | The cubic-bezier y2 control point. |
+| `segments` | `EasingSegmentInput[]` | yes | The piecewise remap segments. |
+| `t` | `number` | yes | The normalized time. |
 
 ### `repeatEasing`
 
 Tile an easing function a number of times across normalized time.
 
 ```ts
-repeatEasing(): unknown
-repeatEasing(a: Easing | null): unknown
-repeatEasing(a: Easing | null, amount: number | null): unknown
-repeatEasing(a: Easing | null, amount: number | null, b: Easing | null): unknown
-repeatEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null): unknown
-repeatEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null): unknown
-repeatEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null): unknown
-repeatEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null): unknown
-repeatEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null): unknown
-repeatEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null): unknown
-repeatEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null): unknown
-repeatEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null): unknown
-repeatEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null): unknown
-repeatEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null): unknown
-repeatEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null): unknown
-repeatEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null): unknown
-repeatEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null, y1: number | null): unknown
-repeatEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null, y1: number | null, y2: number | null): unknown
-repeatEasing(options: EasingHelperOptions): unknown
+repeatEasing(easing: Easing, t: number): number
+repeatEasing(easing: Easing, t: number, count: number | null): number
+repeatEasing(options: EasingRepeatEasingOptions): number
 ```
 
-**Options — `EasingHelperOptions`**
+**Options — `EasingRepeatEasingOptions`**
 
-An easing helper's typed input.
+A `Easing.repeatEasing` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `a` | `Easing | null` | no | The `a` value. |
-| `amount` | `number | null` | no | The amplification amount. |
-| `b` | `Easing | null` | no | The `b` value. |
-| `count` | `number | null` | no | The repeat/sample count. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `from` | `number | null` | no | The remap range start. |
-| `index` | `number | null` | no | The stagger index. |
-| `inner` | `Easing | null` | no | The `inner` value. |
-| `outer` | `Easing | null` | no | The `outer` value. |
-| `segments` | `EasingSegmentInput[] | null` | no | The piecewise remap segments. |
-| `step` | `number | null` | no | The stagger step. |
-| `t` | `number | null` | no | The normalized time. |
-| `to` | `number | null` | no | The remap range end. |
-| `x1` | `number | null` | no | The cubic-bezier x1 control point. |
-| `x2` | `number | null` | no | The cubic-bezier x2 control point. |
-| `y1` | `number | null` | no | The cubic-bezier y1 control point. |
-| `y2` | `number | null` | no | The cubic-bezier y2 control point. |
+| `easing` | `Easing` | yes | The easing function. |
+| `t` | `number` | yes | The normalized time. |
+| `count` | `number | null` | no | The repeat count (default `2`). |
 
 ### `reverseEasing`
 
 Time-reverse an easing function while keeping the endpoints fixed.
 
 ```ts
-reverseEasing(): unknown
-reverseEasing(a: Easing | null): unknown
-reverseEasing(a: Easing | null, amount: number | null): unknown
-reverseEasing(a: Easing | null, amount: number | null, b: Easing | null): unknown
-reverseEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null): unknown
-reverseEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null): unknown
-reverseEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null): unknown
-reverseEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null): unknown
-reverseEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null): unknown
-reverseEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null): unknown
-reverseEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null): unknown
-reverseEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null): unknown
-reverseEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null): unknown
-reverseEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null): unknown
-reverseEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null): unknown
-reverseEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null): unknown
-reverseEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null, y1: number | null): unknown
-reverseEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null, y1: number | null, y2: number | null): unknown
-reverseEasing(options: EasingHelperOptions): unknown
+reverseEasing(easing: Easing, t: number): number
+reverseEasing(options: EasingReverseEasingOptions): number
 ```
 
-**Options — `EasingHelperOptions`**
+**Options — `EasingReverseEasingOptions`**
 
-An easing helper's typed input.
+A `Easing.reverseEasing` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `a` | `Easing | null` | no | The `a` value. |
-| `amount` | `number | null` | no | The amplification amount. |
-| `b` | `Easing | null` | no | The `b` value. |
-| `count` | `number | null` | no | The repeat/sample count. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `from` | `number | null` | no | The remap range start. |
-| `index` | `number | null` | no | The stagger index. |
-| `inner` | `Easing | null` | no | The `inner` value. |
-| `outer` | `Easing | null` | no | The `outer` value. |
-| `segments` | `EasingSegmentInput[] | null` | no | The piecewise remap segments. |
-| `step` | `number | null` | no | The stagger step. |
-| `t` | `number | null` | no | The normalized time. |
-| `to` | `number | null` | no | The remap range end. |
-| `x1` | `number | null` | no | The cubic-bezier x1 control point. |
-| `x2` | `number | null` | no | The cubic-bezier x2 control point. |
-| `y1` | `number | null` | no | The cubic-bezier y1 control point. |
-| `y2` | `number | null` | no | The cubic-bezier y2 control point. |
+| `easing` | `Easing` | yes | The easing function. |
+| `t` | `number` | yes | The normalized time. |
 
 ### `sampleBezier`
 
 Sample a cubic-bezier easing curve into a list of values.
 
 ```ts
-sampleBezier(): unknown
-sampleBezier(a: Easing | null): unknown
-sampleBezier(a: Easing | null, amount: number | null): unknown
-sampleBezier(a: Easing | null, amount: number | null, b: Easing | null): unknown
-sampleBezier(a: Easing | null, amount: number | null, b: Easing | null, count: number | null): unknown
-sampleBezier(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null): unknown
-sampleBezier(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null): unknown
-sampleBezier(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null): unknown
-sampleBezier(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null): unknown
-sampleBezier(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null): unknown
-sampleBezier(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null): unknown
-sampleBezier(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null): unknown
-sampleBezier(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null): unknown
-sampleBezier(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null): unknown
-sampleBezier(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null): unknown
-sampleBezier(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null): unknown
-sampleBezier(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null, y1: number | null): unknown
-sampleBezier(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null, y1: number | null, y2: number | null): unknown
-sampleBezier(options: EasingHelperOptions): unknown
+sampleBezier(x1: number, x2: number, y1: number, y2: number): number[]
+sampleBezier(x1: number, x2: number, y1: number, y2: number, count: number | null): number[]
+sampleBezier(options: EasingSampleBezierOptions): number[]
 ```
 
-**Options — `EasingHelperOptions`**
+**Options — `EasingSampleBezierOptions`**
 
-An easing helper's typed input.
+A `Easing.sampleBezier` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `a` | `Easing | null` | no | The `a` value. |
-| `amount` | `number | null` | no | The amplification amount. |
-| `b` | `Easing | null` | no | The `b` value. |
-| `count` | `number | null` | no | The repeat/sample count. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `from` | `number | null` | no | The remap range start. |
-| `index` | `number | null` | no | The stagger index. |
-| `inner` | `Easing | null` | no | The `inner` value. |
-| `outer` | `Easing | null` | no | The `outer` value. |
-| `segments` | `EasingSegmentInput[] | null` | no | The piecewise remap segments. |
-| `step` | `number | null` | no | The stagger step. |
-| `t` | `number | null` | no | The normalized time. |
-| `to` | `number | null` | no | The remap range end. |
-| `x1` | `number | null` | no | The cubic-bezier x1 control point. |
-| `x2` | `number | null` | no | The cubic-bezier x2 control point. |
-| `y1` | `number | null` | no | The cubic-bezier y1 control point. |
-| `y2` | `number | null` | no | The cubic-bezier y2 control point. |
+| `x1` | `number` | yes | The cubic-bezier x1 control point. |
+| `x2` | `number` | yes | The cubic-bezier x2 control point. |
+| `y1` | `number` | yes | The cubic-bezier y1 control point. |
+| `y2` | `number` | yes | The cubic-bezier y2 control point. |
+| `count` | `number | null` | no | The sample count (default `8`). |
 
 ### `sampleEasing`
 
 Sample a named easing function into a list of evenly spaced values.
 
 ```ts
-sampleEasing(): unknown
-sampleEasing(a: Easing | null): unknown
-sampleEasing(a: Easing | null, amount: number | null): unknown
-sampleEasing(a: Easing | null, amount: number | null, b: Easing | null): unknown
-sampleEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null): unknown
-sampleEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null): unknown
-sampleEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null): unknown
-sampleEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null): unknown
-sampleEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null): unknown
-sampleEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null): unknown
-sampleEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null): unknown
-sampleEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null): unknown
-sampleEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null): unknown
-sampleEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null): unknown
-sampleEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null): unknown
-sampleEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null): unknown
-sampleEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null, y1: number | null): unknown
-sampleEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null, y1: number | null, y2: number | null): unknown
-sampleEasing(options: EasingHelperOptions): unknown
+sampleEasing(easing: Easing): number[]
+sampleEasing(easing: Easing, count: number | null): number[]
+sampleEasing(options: EasingSampleEasingOptions): number[]
 ```
 
-**Options — `EasingHelperOptions`**
+**Options — `EasingSampleEasingOptions`**
 
-An easing helper's typed input.
+A `Easing.sampleEasing` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `a` | `Easing | null` | no | The `a` value. |
-| `amount` | `number | null` | no | The amplification amount. |
-| `b` | `Easing | null` | no | The `b` value. |
-| `count` | `number | null` | no | The repeat/sample count. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `from` | `number | null` | no | The remap range start. |
-| `index` | `number | null` | no | The stagger index. |
-| `inner` | `Easing | null` | no | The `inner` value. |
-| `outer` | `Easing | null` | no | The `outer` value. |
-| `segments` | `EasingSegmentInput[] | null` | no | The piecewise remap segments. |
-| `step` | `number | null` | no | The stagger step. |
-| `t` | `number | null` | no | The normalized time. |
-| `to` | `number | null` | no | The remap range end. |
-| `x1` | `number | null` | no | The cubic-bezier x1 control point. |
-| `x2` | `number | null` | no | The cubic-bezier x2 control point. |
-| `y1` | `number | null` | no | The cubic-bezier y1 control point. |
-| `y2` | `number | null` | no | The cubic-bezier y2 control point. |
+| `easing` | `Easing` | yes | The easing function. |
+| `count` | `number | null` | no | The sample count (default `8`). |
 
 ### `staggerEasing`
 
 Return the stagger offset for an element index and step.
 
 ```ts
-staggerEasing(): unknown
-staggerEasing(a: Easing | null): unknown
-staggerEasing(a: Easing | null, amount: number | null): unknown
-staggerEasing(a: Easing | null, amount: number | null, b: Easing | null): unknown
-staggerEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null): unknown
-staggerEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null): unknown
-staggerEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null): unknown
-staggerEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null): unknown
-staggerEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null): unknown
-staggerEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null): unknown
-staggerEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null): unknown
-staggerEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null): unknown
-staggerEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null): unknown
-staggerEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null): unknown
-staggerEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null): unknown
-staggerEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null): unknown
-staggerEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null, y1: number | null): unknown
-staggerEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null, y1: number | null, y2: number | null): unknown
-staggerEasing(options: EasingHelperOptions): unknown
+staggerEasing(index: number, step: number): number
+staggerEasing(options: EasingStaggerEasingOptions): number
 ```
 
-**Options — `EasingHelperOptions`**
+**Options — `EasingStaggerEasingOptions`**
 
-An easing helper's typed input.
+A `Easing.staggerEasing` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `a` | `Easing | null` | no | The `a` value. |
-| `amount` | `number | null` | no | The amplification amount. |
-| `b` | `Easing | null` | no | The `b` value. |
-| `count` | `number | null` | no | The repeat/sample count. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `from` | `number | null` | no | The remap range start. |
-| `index` | `number | null` | no | The stagger index. |
-| `inner` | `Easing | null` | no | The `inner` value. |
-| `outer` | `Easing | null` | no | The `outer` value. |
-| `segments` | `EasingSegmentInput[] | null` | no | The piecewise remap segments. |
-| `step` | `number | null` | no | The stagger step. |
-| `t` | `number | null` | no | The normalized time. |
-| `to` | `number | null` | no | The remap range end. |
-| `x1` | `number | null` | no | The cubic-bezier x1 control point. |
-| `x2` | `number | null` | no | The cubic-bezier x2 control point. |
-| `y1` | `number | null` | no | The cubic-bezier y1 control point. |
-| `y2` | `number | null` | no | The cubic-bezier y2 control point. |
+| `index` | `number` | yes | The stagger index. |
+| `step` | `number` | yes | The stagger step. |
 
 ### `stretchEasing`
 
 Evaluate an easing over a subrange by remapping normalized time before applying it.
 
 ```ts
-stretchEasing(): unknown
-stretchEasing(a: Easing | null): unknown
-stretchEasing(a: Easing | null, amount: number | null): unknown
-stretchEasing(a: Easing | null, amount: number | null, b: Easing | null): unknown
-stretchEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null): unknown
-stretchEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null): unknown
-stretchEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null): unknown
-stretchEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null): unknown
-stretchEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null): unknown
-stretchEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null): unknown
-stretchEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null): unknown
-stretchEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null): unknown
-stretchEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null): unknown
-stretchEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null): unknown
-stretchEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null): unknown
-stretchEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null): unknown
-stretchEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null, y1: number | null): unknown
-stretchEasing(a: Easing | null, amount: number | null, b: Easing | null, count: number | null, easing: Easing | null, from: number | null, index: number | null, inner: Easing | null, outer: Easing | null, segments: EasingSegmentInput[] | null, step: number | null, t: number | null, to: number | null, x1: number | null, x2: number | null, y1: number | null, y2: number | null): unknown
-stretchEasing(options: EasingHelperOptions): unknown
+stretchEasing(easing: Easing, from: number, t: number, to: number): number
+stretchEasing(options: EasingStretchEasingOptions): number
 ```
 
-**Options — `EasingHelperOptions`**
+**Options — `EasingStretchEasingOptions`**
 
-An easing helper's typed input.
+A `Easing.stretchEasing` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `a` | `Easing | null` | no | The `a` value. |
-| `amount` | `number | null` | no | The amplification amount. |
-| `b` | `Easing | null` | no | The `b` value. |
-| `count` | `number | null` | no | The repeat/sample count. |
-| `easing` | `Easing | null` | no | The `easing` value. |
-| `from` | `number | null` | no | The remap range start. |
-| `index` | `number | null` | no | The stagger index. |
-| `inner` | `Easing | null` | no | The `inner` value. |
-| `outer` | `Easing | null` | no | The `outer` value. |
-| `segments` | `EasingSegmentInput[] | null` | no | The piecewise remap segments. |
-| `step` | `number | null` | no | The stagger step. |
-| `t` | `number | null` | no | The normalized time. |
-| `to` | `number | null` | no | The remap range end. |
-| `x1` | `number | null` | no | The cubic-bezier x1 control point. |
-| `x2` | `number | null` | no | The cubic-bezier x2 control point. |
-| `y1` | `number | null` | no | The cubic-bezier y1 control point. |
-| `y2` | `number | null` | no | The cubic-bezier y2 control point. |
+| `easing` | `Easing` | yes | The easing function. |
+| `from` | `number` | yes | The remap range start. |
+| `t` | `number` | yes | The normalized time. |
+| `to` | `number` | yes | The remap range end. |

@@ -17,132 +17,40 @@ public static class Command
     public static void Main()
     {
         List<StoryboardCommand> commands = ExampleHelpers.FadeCommands();
-        CommandHelperOptions Base() => new() { Commands = commands };
-
-        CommandHelperOptions Align()
-        {
-            CommandHelperOptions options = Base();
-            options.Beat = 500;
-            options.Offset = 0;
-            options.Subdivision = 4;
-            options.ValueStep = 0;
-            return options;
-        }
-
-        CommandHelperOptions Bezier()
-        {
-            CommandHelperOptions options = Base();
-            options.Kind = StoryboardCommandKind.Fade;
-            options.X1 = 0.42;
-            options.Y1 = 0;
-            options.X2 = 0.58;
-            options.Y2 = 1;
-            options.Samples = 4;
-            return options;
-        }
-
-        CommandHelperOptions Ease()
-        {
-            CommandHelperOptions options = Base();
-            options.Kind = StoryboardCommandKind.Fade;
-            options.Easing = EasingValue.OutQuad;
-            options.Samples = 4;
-            return options;
-        }
-
-        CommandHelperOptions Duplicate()
-        {
-            CommandHelperOptions options = Base();
-            options.Offset = 1000;
-            options.Count = 2;
-            return options;
-        }
-
-        CommandHelperOptions Filter()
-        {
-            CommandHelperOptions options = Base();
-            options.Kind = StoryboardCommandKind.Fade;
-            options.Start = 0;
-            options.End = 150;
-            return options;
-        }
-
-        CommandHelperOptions Map()
-        {
-            CommandHelperOptions options = Base();
-            options.Kind = StoryboardCommandKind.Fade;
-            options.ValueScale = 2;
-            options.ValueOffset = 0;
-            return options;
-        }
-
-        CommandHelperOptions Quantize()
-        {
-            CommandHelperOptions options = Base();
-            options.TimeStep = 50;
-            options.ValueStep = 0.1;
-            return options;
-        }
-
-        CommandHelperOptions Randomize()
-        {
-            CommandHelperOptions options = Base();
-            options.Seed = 1;
-            options.Min = 0;
-            options.Max = 1;
-            return options;
-        }
-
-        CommandHelperOptions Remove()
-        {
-            CommandHelperOptions options = Base();
-            options.Kind = StoryboardCommandKind.Fade;
-            options.Start = 0;
-            options.End = 100;
-            return options;
-        }
-
-        CommandHelperOptions Scale()
-        {
-            CommandHelperOptions options = Base();
-            options.Factor = 2;
-            options.Anchor = 0;
-            return options;
-        }
-
-        CommandHelperOptions Select()
-        {
-            CommandHelperOptions options = Base();
-            options.Start = 150;
-            return options;
-        }
-
-        CommandHelperOptions SetEase()
-        {
-            CommandHelperOptions options = Base();
-            options.Easing = EasingValue.OutQuad;
-            return options;
-        }
-
-        CommandHelperOptions Shift()
-        {
-            CommandHelperOptions options = Base();
-            options.Delta = 100;
-            return options;
-        }
-
-        CommandHelperOptions Split()
-        {
-            CommandHelperOptions options = Base();
-            options.At = 150;
-            return options;
-        }
 
         var results = new
         {
-            align = osb.Command.AlignCommands(Align()),
-            applyBezier = osb.Command.ApplyBezier(Bezier()),
-            applyEasing = osb.Command.ApplyEasing(Ease()),
+            align = osb.Command.AlignCommands(
+                new CommandAlignCommandsOptions
+                {
+                    Commands = commands,
+                    Beat = 500,
+                    Offset = 0,
+                    Subdivision = 4,
+                    ValueStep = 0,
+                }
+            ),
+            applyBezier = osb.Command.ApplyBezier(
+                new CommandApplyBezierOptions
+                {
+                    Commands = commands,
+                    Kind = StoryboardCommandKind.Fade,
+                    X1 = 0.42,
+                    Y1 = 0,
+                    X2 = 0.58,
+                    Y2 = 1,
+                    Samples = 4,
+                }
+            ),
+            applyEasing = osb.Command.ApplyEasing(
+                new CommandApplyEasingOptions
+                {
+                    Commands = commands,
+                    Kind = StoryboardCommandKind.Fade,
+                    Easing = EasingValue.OutQuad,
+                    Samples = 4,
+                }
+            ),
             call = osb.Command.Call(
                 "command.shiftCommands",
                 new JObject
@@ -151,24 +59,95 @@ public static class Command
                     ["delta"] = 50,
                 }
             ),
-            duplicate = osb.Command.DuplicateCommands(Duplicate()),
-            filter = osb.Command.FilterCommands(Filter()),
+            duplicate = osb.Command.DuplicateCommands(
+                new CommandDuplicateCommandsOptions
+                {
+                    Commands = commands,
+                    Offset = 1000,
+                    Count = 2,
+                }
+            ),
+            filter = osb.Command.FilterCommands(
+                new CommandFilterCommandsOptions
+                {
+                    Commands = commands,
+                    Kind = StoryboardCommandKind.Fade,
+                    Start = 0,
+                    End = 150,
+                }
+            ),
             flatten = osb.Command.FlattenCommands(
-                new CommandHelperOptions { Commands = commands, Mode = "mean" }
+                new CommandFlattenCommandsOptions { Commands = commands, Mode = "mean" }
             ),
-            map = osb.Command.MapCommands(Map()),
+            map = osb.Command.MapCommands(
+                new CommandMapCommandsOptions
+                {
+                    Commands = commands,
+                    ValueScale = 2,
+                    ValueOffset = 0,
+                }
+            ),
             merge = osb.Command.MergeCommands(
-                new CommandHelperOptions { Commands = commands, Tolerance = 0 }
+                new CommandMergeCommandsOptions { Commands = commands, Tolerance = 0 }
             ),
-            quantize = osb.Command.QuantizeCommands(Quantize()),
-            randomize = osb.Command.RandomizeCommands(Randomize()),
-            remove = osb.Command.RemoveCommands(Remove()),
-            reverse = osb.Command.ReverseCommands(Base()),
-            scale = osb.Command.ScaleCommands(Scale()),
-            select = osb.Command.SelectCommands(Select()),
-            setEasing = osb.Command.SetEasing(SetEase()),
-            shift = osb.Command.ShiftCommands(Shift()),
-            split = osb.Command.SplitCommands(Split()),
+            quantize = osb.Command.QuantizeCommands(
+                new CommandQuantizeCommandsOptions
+                {
+                    Commands = commands,
+                    TimeStep = 50,
+                    ValueStep = 0.1,
+                }
+            ),
+            randomize = osb.Command.RandomizeCommands(
+                new CommandRandomizeCommandsOptions
+                {
+                    Commands = commands,
+                    Seed = 1,
+                    Min = 0,
+                    Max = 1,
+                }
+            ),
+            remove = osb.Command.RemoveCommands(
+                new CommandRemoveCommandsOptions
+                {
+                    Commands = commands,
+                    Kind = StoryboardCommandKind.Fade,
+                    Start = 0,
+                    End = 100,
+                }
+            ),
+            reverse = osb.Command.ReverseCommands(
+                new CommandReverseCommandsOptions
+                {
+                    Commands = commands,
+                    Start = 0,
+                    End = 300,
+                }
+            ),
+            scale = osb.Command.ScaleCommands(
+                new CommandScaleCommandsOptions
+                {
+                    Commands = commands,
+                    Factor = 2,
+                    Anchor = 0,
+                }
+            ),
+            select = osb.Command.SelectCommands(
+                new CommandSelectCommandsOptions { Commands = commands, Start = 150 }
+            ),
+            setEasing = osb.Command.SetEasing(
+                new CommandSetEasingOptions
+                {
+                    Commands = commands,
+                    Easing = EasingValue.OutQuad,
+                }
+            ),
+            shift = osb.Command.ShiftCommands(
+                new CommandShiftCommandsOptions { Commands = commands, Delta = 100 }
+            ),
+            split = osb.Command.SplitCommands(
+                new CommandSplitCommandsOptions { Commands = commands, At = 150 }
+            ),
         };
 
         ExampleHelpers.Print(results);

@@ -15,10 +15,7 @@
 //! The legacy `storyboarding3dHelper`/`storyboardHelper` ops are aliases that
 //! prefix an unprefixed name for the matching library.
 
-use osb_api::helper::{
-    ColorRequest, CommandHelperRequest, EasingHelperRequest, HelperRequest, HelperResult,
-    KeyframeRequest, OriginHelperRequest, TimelineRequest,
-};
+use osb_api::helper::{HelperRequest, HelperResult};
 use osb_api::storyboard::{
     CommandValue as ApiCommandValue, StoryboardCommand, StoryboardCommandKind,
 };
@@ -57,49 +54,10 @@ pub fn typed_helper_op(op: &str, value: &Value) -> String {
     let Some((tag, name)) = op.split_once('.') else {
         return error_json(&format!("unknown op: {op}"));
     };
-    let mut body = value.clone();
-    if let Some(object) = body.as_object_mut() {
+    let mut input = value.clone();
+    if let Some(object) = input.as_object_mut() {
         object.remove("op");
     }
-    let input = match tag {
-        "Keyframe" => match serde_json::from_value::<KeyframeRequest>(body) {
-            Ok(request) => serde_json::to_value(request).unwrap_or(Value::Null),
-            Err(error) => return error_json(&error.to_string()),
-        },
-        "Timeline" => match serde_json::from_value::<TimelineRequest>(body) {
-            Ok(request) => serde_json::to_value(request).unwrap_or(Value::Null),
-            Err(error) => return error_json(&error.to_string()),
-        },
-        "Color" => match serde_json::from_value::<ColorRequest>(body) {
-            Ok(request) => serde_json::to_value(request).unwrap_or(Value::Null),
-            Err(error) => return error_json(&error.to_string()),
-        },
-        "Command" => match serde_json::from_value::<CommandHelperRequest>(body) {
-            Ok(request) => serde_json::to_value(request).unwrap_or(Value::Null),
-            Err(error) => return error_json(&error.to_string()),
-        },
-        "Origin" => {
-            let request = match serde_json::from_value::<OriginHelperRequest>(body) {
-                Ok(request) => request,
-                Err(error) => return error_json(&error.to_string()),
-            };
-            let mut input = serde_json::to_value(&request).unwrap_or(Value::Null);
-            if name == "inScreenBounds" {
-                if let Some(object) = input.as_object_mut() {
-                    object.remove("origin");
-                    if let Some(offset) = request.origin_offset {
-                        object.insert("origin".to_string(), json!(offset));
-                    }
-                }
-            }
-            input
-        }
-        "Easing" => match serde_json::from_value::<EasingHelperRequest>(body) {
-            Ok(request) => serde_json::to_value(request).unwrap_or(Value::Null),
-            Err(error) => return error_json(&error.to_string()),
-        },
-        other => return error_json(&format!("unknown helper library: {other}")),
-    };
     let normalized = format!("{}.{}", tag.to_ascii_lowercase(), name);
     match dispatch(&normalized, &input) {
         Ok(result) => to_json(&HelperResult { value: result }),
@@ -396,7 +354,7 @@ enum KeyframeTarget {
 }
 
 fn read_keyframe_target(input: &Value) -> Result<(Channel, KeyframeTarget), String> {
-    if input.get("commands").is_some() {
+    if input.get("commands").and_then(Value::as_array).is_some() {
         let commands = parse_commands(input)?;
         let kind = kind_field(input)
             .ok_or_else(|| "`kind` is required when transforming a command channel".to_string())?;

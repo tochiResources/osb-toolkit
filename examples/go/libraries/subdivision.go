@@ -29,12 +29,7 @@ func main() {
 		SlicesY: shared.Ptr(int32(2)),
 	})
 	subdivided := shared.Attempt("Subdivision.sprite", func() (int, error) {
-		result, _, err := client.Subdivision.Sprite(ctx, options.SubdivisionOptions{
-			Anchor:     []float64{0.5, 0.5},
-			BitmapSize: osbtk.Vector2{X: 100, Y: 100},
-			Context:    shared.CameraContext(),
-			Projection: projection,
-		})
+		result, _, err := client.Subdivision.Sprite(ctx, options.SubdivisionOptions{Anchor: []float64{0.5, 0.5}, BitmapSize: osbtk.Vector2{X: 100, Y: 100}, Context: shared.CameraContext(), Projection: projection})
 		if err != nil {
 			return 0, err
 		}

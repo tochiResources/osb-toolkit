@@ -14,14 +14,14 @@ use serde::{Deserialize, Serialize};
 /// EasingValueRequest : A named-or-custom easing evaluation request.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct EasingValueRequest {
-    /// A CSS-style cubic-bezier's control points `[x1, y1, x2, y2]`.
+    /// A CSS-style cubic-bezier easing.
     #[serde(
         rename = "cubicBezier",
         default,
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub cubic_bezier: Option<Option<Vec<f64>>>,
+    pub cubic_bezier: Option<Option<Box<models::CubicBezierEasing>>>,
     /// A named easing (used when `cubicBezier` is absent).
     #[serde(
         rename = "easing",

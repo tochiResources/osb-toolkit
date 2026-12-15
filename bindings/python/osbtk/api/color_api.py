@@ -15,9 +15,42 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.color_request import ColorRequest
+from osbtk.models.channel_result import ChannelResult
+from osbtk.models.color_adjust_hue_request import ColorAdjustHueRequest
+from osbtk.models.color_apply_channel_request import ColorApplyChannelRequest
+from osbtk.models.color_apply_request import ColorApplyRequest
+from osbtk.models.color_complement_request import ColorComplementRequest
+from osbtk.models.color_darken_request import ColorDarkenRequest
+from osbtk.models.color_desaturate_request import ColorDesaturateRequest
+from osbtk.models.color_fade_in_request import ColorFadeInRequest
+from osbtk.models.color_fade_out_request import ColorFadeOutRequest
+from osbtk.models.color_fade_request import ColorFadeRequest
+from osbtk.models.color_from_space_request import ColorFromSpaceRequest
+from osbtk.models.color_gradient_channel_request import ColorGradientChannelRequest
+from osbtk.models.color_gradient_request import ColorGradientRequest
+from osbtk.models.color_grayscale_request import ColorGrayscaleRequest
+from osbtk.models.color_invert_request import ColorInvertRequest
+from osbtk.models.color_lighten_request import ColorLightenRequest
+from osbtk.models.color_mix_request import ColorMixRequest
+from osbtk.models.color_offset_channel_request import ColorOffsetChannelRequest
+from osbtk.models.color_offset_request import ColorOffsetRequest
+from osbtk.models.color_opacify_request import ColorOpacifyRequest
+from osbtk.models.color_randomize_channel_request import ColorRandomizeChannelRequest
+from osbtk.models.color_randomize_request import ColorRandomizeRequest
+from osbtk.models.color_result import ColorResult
+from osbtk.models.color_rotate_hue_request import ColorRotateHueRequest
+from osbtk.models.color_saturate_request import ColorSaturateRequest
+from osbtk.models.color_scale_channel_request import ColorScaleChannelRequest
+from osbtk.models.color_scale_request import ColorScaleRequest
+from osbtk.models.color_set_component_request import ColorSetComponentRequest
+from osbtk.models.color_shade_request import ColorShadeRequest
+from osbtk.models.color_tint_request import ColorTintRequest
+from osbtk.models.color_to_space_request import ColorToSpaceRequest
+from osbtk.models.color_transparentize_request import ColorTransparentizeRequest
+from osbtk.models.color_with_alpha_request import ColorWithAlphaRequest
 from osbtk.models.helper_request import HelperRequest
 from osbtk.models.helper_result import HelperResult
+from osbtk.models.number_list_result import NumberListResult
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse
@@ -40,7 +73,7 @@ class ColorAPI:
     @validate_call
     def adjust_hue(
         self,
-        color_request: ColorRequest,
+        color_adjust_hue_request: ColorAdjustHueRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -53,13 +86,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> ColorResult:
         """Rotate a color's HSL hue by the given angle in degrees.
 
         Rotate a color's HSL hue by the given angle in degrees.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_adjust_hue_request: (required)
+        :type color_adjust_hue_request: ColorAdjustHueRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -83,7 +116,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._adjust_hue_serialize(
-            color_request=color_request,
+            color_adjust_hue_request=color_adjust_hue_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -91,7 +124,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -107,7 +140,7 @@ class ColorAPI:
     @validate_call
     def _adjust_hue_with_http_info(
         self,
-        color_request: ColorRequest,
+        color_adjust_hue_request: ColorAdjustHueRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -120,13 +153,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[ColorResult]:
         """Rotate a color's HSL hue by the given angle in degrees.
 
         Rotate a color's HSL hue by the given angle in degrees.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_adjust_hue_request: (required)
+        :type color_adjust_hue_request: ColorAdjustHueRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -150,7 +183,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._adjust_hue_serialize(
-            color_request=color_request,
+            color_adjust_hue_request=color_adjust_hue_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -158,7 +191,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -174,7 +207,7 @@ class ColorAPI:
     @validate_call
     def _adjust_hue_without_preload_content(
         self,
-        color_request: ColorRequest,
+        color_adjust_hue_request: ColorAdjustHueRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -192,8 +225,8 @@ class ColorAPI:
 
         Rotate a color's HSL hue by the given angle in degrees.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_adjust_hue_request: (required)
+        :type color_adjust_hue_request: ColorAdjustHueRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -217,7 +250,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._adjust_hue_serialize(
-            color_request=color_request,
+            color_adjust_hue_request=color_adjust_hue_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -225,7 +258,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -236,7 +269,7 @@ class ColorAPI:
 
     def _adjust_hue_serialize(
         self,
-        color_request,
+        color_adjust_hue_request,
         _request_auth,
         _content_type,
         _headers,
@@ -262,8 +295,8 @@ class ColorAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if color_request is not None:
-            _body_params = color_request
+        if color_adjust_hue_request is not None:
+            _body_params = color_adjust_hue_request
 
 
         # set the HTTP header `Accept`
@@ -313,7 +346,7 @@ class ColorAPI:
     @validate_call
     def apply(
         self,
-        color_request: ColorRequest,
+        color_apply_request: ColorApplyRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -326,13 +359,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> ColorResult:
         """Apply a named color operation to a single color.
 
         Apply a named color operation to a single color.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_apply_request: (required)
+        :type color_apply_request: ColorApplyRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -356,7 +389,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._apply_serialize(
-            color_request=color_request,
+            color_apply_request=color_apply_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -364,7 +397,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -380,7 +413,7 @@ class ColorAPI:
     @validate_call
     def _apply_with_http_info(
         self,
-        color_request: ColorRequest,
+        color_apply_request: ColorApplyRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -393,13 +426,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[ColorResult]:
         """Apply a named color operation to a single color.
 
         Apply a named color operation to a single color.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_apply_request: (required)
+        :type color_apply_request: ColorApplyRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -423,7 +456,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._apply_serialize(
-            color_request=color_request,
+            color_apply_request=color_apply_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -431,7 +464,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -447,7 +480,7 @@ class ColorAPI:
     @validate_call
     def _apply_without_preload_content(
         self,
-        color_request: ColorRequest,
+        color_apply_request: ColorApplyRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -465,8 +498,8 @@ class ColorAPI:
 
         Apply a named color operation to a single color.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_apply_request: (required)
+        :type color_apply_request: ColorApplyRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -490,7 +523,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._apply_serialize(
-            color_request=color_request,
+            color_apply_request=color_apply_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -498,7 +531,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -509,7 +542,7 @@ class ColorAPI:
 
     def _apply_serialize(
         self,
-        color_request,
+        color_apply_request,
         _request_auth,
         _content_type,
         _headers,
@@ -535,8 +568,8 @@ class ColorAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if color_request is not None:
-            _body_params = color_request
+        if color_apply_request is not None:
+            _body_params = color_apply_request
 
 
         # set the HTTP header `Accept`
@@ -586,7 +619,7 @@ class ColorAPI:
     @validate_call
     def apply_channel(
         self,
-        color_request: ColorRequest,
+        color_apply_channel_request: ColorApplyChannelRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -599,13 +632,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> ChannelResult:
         """Apply a named color operation to every keyframe in a color channel.
 
         Apply a named color operation to every keyframe in a color channel.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_apply_channel_request: (required)
+        :type color_apply_channel_request: ColorApplyChannelRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -629,7 +662,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._apply_channel_serialize(
-            color_request=color_request,
+            color_apply_channel_request=color_apply_channel_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -637,7 +670,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ChannelResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -653,7 +686,7 @@ class ColorAPI:
     @validate_call
     def _apply_channel_with_http_info(
         self,
-        color_request: ColorRequest,
+        color_apply_channel_request: ColorApplyChannelRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -666,13 +699,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[ChannelResult]:
         """Apply a named color operation to every keyframe in a color channel.
 
         Apply a named color operation to every keyframe in a color channel.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_apply_channel_request: (required)
+        :type color_apply_channel_request: ColorApplyChannelRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -696,7 +729,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._apply_channel_serialize(
-            color_request=color_request,
+            color_apply_channel_request=color_apply_channel_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -704,7 +737,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ChannelResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -720,7 +753,7 @@ class ColorAPI:
     @validate_call
     def _apply_channel_without_preload_content(
         self,
-        color_request: ColorRequest,
+        color_apply_channel_request: ColorApplyChannelRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -738,8 +771,8 @@ class ColorAPI:
 
         Apply a named color operation to every keyframe in a color channel.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_apply_channel_request: (required)
+        :type color_apply_channel_request: ColorApplyChannelRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -763,7 +796,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._apply_channel_serialize(
-            color_request=color_request,
+            color_apply_channel_request=color_apply_channel_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -771,7 +804,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ChannelResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -782,7 +815,7 @@ class ColorAPI:
 
     def _apply_channel_serialize(
         self,
-        color_request,
+        color_apply_channel_request,
         _request_auth,
         _content_type,
         _headers,
@@ -808,8 +841,8 @@ class ColorAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if color_request is not None:
-            _body_params = color_request
+        if color_apply_channel_request is not None:
+            _body_params = color_apply_channel_request
 
 
         # set the HTTP header `Accept`
@@ -1132,7 +1165,7 @@ class ColorAPI:
     @validate_call
     def complement(
         self,
-        color_request: ColorRequest,
+        color_complement_request: ColorComplementRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1145,13 +1178,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> ColorResult:
         """Return the color with its HSL hue rotated by 180 degrees.
 
         Return the color with its HSL hue rotated by 180 degrees.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_complement_request: (required)
+        :type color_complement_request: ColorComplementRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1175,7 +1208,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._complement_serialize(
-            color_request=color_request,
+            color_complement_request=color_complement_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1183,7 +1216,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1199,7 +1232,7 @@ class ColorAPI:
     @validate_call
     def _complement_with_http_info(
         self,
-        color_request: ColorRequest,
+        color_complement_request: ColorComplementRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1212,13 +1245,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[ColorResult]:
         """Return the color with its HSL hue rotated by 180 degrees.
 
         Return the color with its HSL hue rotated by 180 degrees.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_complement_request: (required)
+        :type color_complement_request: ColorComplementRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1242,7 +1275,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._complement_serialize(
-            color_request=color_request,
+            color_complement_request=color_complement_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1250,7 +1283,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1266,7 +1299,7 @@ class ColorAPI:
     @validate_call
     def _complement_without_preload_content(
         self,
-        color_request: ColorRequest,
+        color_complement_request: ColorComplementRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1284,8 +1317,8 @@ class ColorAPI:
 
         Return the color with its HSL hue rotated by 180 degrees.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_complement_request: (required)
+        :type color_complement_request: ColorComplementRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1309,7 +1342,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._complement_serialize(
-            color_request=color_request,
+            color_complement_request=color_complement_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1317,7 +1350,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1328,7 +1361,7 @@ class ColorAPI:
 
     def _complement_serialize(
         self,
-        color_request,
+        color_complement_request,
         _request_auth,
         _content_type,
         _headers,
@@ -1354,8 +1387,8 @@ class ColorAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if color_request is not None:
-            _body_params = color_request
+        if color_complement_request is not None:
+            _body_params = color_complement_request
 
 
         # set the HTTP header `Accept`
@@ -1405,7 +1438,7 @@ class ColorAPI:
     @validate_call
     def darken(
         self,
-        color_request: ColorRequest,
+        color_darken_request: ColorDarkenRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1418,13 +1451,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> ColorResult:
         """Reduce a color's HSL lightness by the given amount.
 
         Reduce a color's HSL lightness by the given amount.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_darken_request: (required)
+        :type color_darken_request: ColorDarkenRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1448,7 +1481,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._darken_serialize(
-            color_request=color_request,
+            color_darken_request=color_darken_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1456,7 +1489,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1472,7 +1505,7 @@ class ColorAPI:
     @validate_call
     def _darken_with_http_info(
         self,
-        color_request: ColorRequest,
+        color_darken_request: ColorDarkenRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1485,13 +1518,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[ColorResult]:
         """Reduce a color's HSL lightness by the given amount.
 
         Reduce a color's HSL lightness by the given amount.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_darken_request: (required)
+        :type color_darken_request: ColorDarkenRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1515,7 +1548,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._darken_serialize(
-            color_request=color_request,
+            color_darken_request=color_darken_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1523,7 +1556,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1539,7 +1572,7 @@ class ColorAPI:
     @validate_call
     def _darken_without_preload_content(
         self,
-        color_request: ColorRequest,
+        color_darken_request: ColorDarkenRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1557,8 +1590,8 @@ class ColorAPI:
 
         Reduce a color's HSL lightness by the given amount.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_darken_request: (required)
+        :type color_darken_request: ColorDarkenRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1582,7 +1615,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._darken_serialize(
-            color_request=color_request,
+            color_darken_request=color_darken_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1590,7 +1623,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1601,7 +1634,7 @@ class ColorAPI:
 
     def _darken_serialize(
         self,
-        color_request,
+        color_darken_request,
         _request_auth,
         _content_type,
         _headers,
@@ -1627,8 +1660,8 @@ class ColorAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if color_request is not None:
-            _body_params = color_request
+        if color_darken_request is not None:
+            _body_params = color_darken_request
 
 
         # set the HTTP header `Accept`
@@ -1678,7 +1711,7 @@ class ColorAPI:
     @validate_call
     def desaturate(
         self,
-        color_request: ColorRequest,
+        color_desaturate_request: ColorDesaturateRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1691,13 +1724,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> ColorResult:
         """Reduce a color's HSL saturation by the given amount.
 
         Reduce a color's HSL saturation by the given amount.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_desaturate_request: (required)
+        :type color_desaturate_request: ColorDesaturateRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1721,7 +1754,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._desaturate_serialize(
-            color_request=color_request,
+            color_desaturate_request=color_desaturate_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1729,7 +1762,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1745,7 +1778,7 @@ class ColorAPI:
     @validate_call
     def _desaturate_with_http_info(
         self,
-        color_request: ColorRequest,
+        color_desaturate_request: ColorDesaturateRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1758,13 +1791,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[ColorResult]:
         """Reduce a color's HSL saturation by the given amount.
 
         Reduce a color's HSL saturation by the given amount.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_desaturate_request: (required)
+        :type color_desaturate_request: ColorDesaturateRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1788,7 +1821,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._desaturate_serialize(
-            color_request=color_request,
+            color_desaturate_request=color_desaturate_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1796,7 +1829,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1812,7 +1845,7 @@ class ColorAPI:
     @validate_call
     def _desaturate_without_preload_content(
         self,
-        color_request: ColorRequest,
+        color_desaturate_request: ColorDesaturateRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1830,8 +1863,8 @@ class ColorAPI:
 
         Reduce a color's HSL saturation by the given amount.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_desaturate_request: (required)
+        :type color_desaturate_request: ColorDesaturateRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1855,7 +1888,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._desaturate_serialize(
-            color_request=color_request,
+            color_desaturate_request=color_desaturate_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1863,7 +1896,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1874,7 +1907,7 @@ class ColorAPI:
 
     def _desaturate_serialize(
         self,
-        color_request,
+        color_desaturate_request,
         _request_auth,
         _content_type,
         _headers,
@@ -1900,8 +1933,8 @@ class ColorAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if color_request is not None:
-            _body_params = color_request
+        if color_desaturate_request is not None:
+            _body_params = color_desaturate_request
 
 
         # set the HTTP header `Accept`
@@ -1951,7 +1984,7 @@ class ColorAPI:
     @validate_call
     def fade(
         self,
-        color_request: ColorRequest,
+        color_fade_request: ColorFadeRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1964,13 +1997,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> ColorResult:
         """Set a color's alpha channel to the given alpha value.
 
         Set a color's alpha channel to the given alpha value.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_fade_request: (required)
+        :type color_fade_request: ColorFadeRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1994,7 +2027,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._fade_serialize(
-            color_request=color_request,
+            color_fade_request=color_fade_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2002,7 +2035,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2018,7 +2051,7 @@ class ColorAPI:
     @validate_call
     def _fade_with_http_info(
         self,
-        color_request: ColorRequest,
+        color_fade_request: ColorFadeRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2031,13 +2064,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[ColorResult]:
         """Set a color's alpha channel to the given alpha value.
 
         Set a color's alpha channel to the given alpha value.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_fade_request: (required)
+        :type color_fade_request: ColorFadeRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2061,7 +2094,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._fade_serialize(
-            color_request=color_request,
+            color_fade_request=color_fade_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2069,7 +2102,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2085,7 +2118,7 @@ class ColorAPI:
     @validate_call
     def _fade_without_preload_content(
         self,
-        color_request: ColorRequest,
+        color_fade_request: ColorFadeRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2103,8 +2136,8 @@ class ColorAPI:
 
         Set a color's alpha channel to the given alpha value.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_fade_request: (required)
+        :type color_fade_request: ColorFadeRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2128,7 +2161,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._fade_serialize(
-            color_request=color_request,
+            color_fade_request=color_fade_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2136,7 +2169,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2147,7 +2180,7 @@ class ColorAPI:
 
     def _fade_serialize(
         self,
-        color_request,
+        color_fade_request,
         _request_auth,
         _content_type,
         _headers,
@@ -2173,8 +2206,8 @@ class ColorAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if color_request is not None:
-            _body_params = color_request
+        if color_fade_request is not None:
+            _body_params = color_fade_request
 
 
         # set the HTTP header `Accept`
@@ -2224,7 +2257,7 @@ class ColorAPI:
     @validate_call
     def fade_in(
         self,
-        color_request: ColorRequest,
+        color_fade_in_request: ColorFadeInRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2237,13 +2270,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> ColorResult:
         """Raise a color's alpha channel by the given amount.
 
         Raise a color's alpha channel by the given amount.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_fade_in_request: (required)
+        :type color_fade_in_request: ColorFadeInRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2267,7 +2300,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._fade_in_serialize(
-            color_request=color_request,
+            color_fade_in_request=color_fade_in_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2275,7 +2308,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2291,7 +2324,7 @@ class ColorAPI:
     @validate_call
     def _fade_in_with_http_info(
         self,
-        color_request: ColorRequest,
+        color_fade_in_request: ColorFadeInRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2304,13 +2337,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[ColorResult]:
         """Raise a color's alpha channel by the given amount.
 
         Raise a color's alpha channel by the given amount.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_fade_in_request: (required)
+        :type color_fade_in_request: ColorFadeInRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2334,7 +2367,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._fade_in_serialize(
-            color_request=color_request,
+            color_fade_in_request=color_fade_in_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2342,7 +2375,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2358,7 +2391,7 @@ class ColorAPI:
     @validate_call
     def _fade_in_without_preload_content(
         self,
-        color_request: ColorRequest,
+        color_fade_in_request: ColorFadeInRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2376,8 +2409,8 @@ class ColorAPI:
 
         Raise a color's alpha channel by the given amount.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_fade_in_request: (required)
+        :type color_fade_in_request: ColorFadeInRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2401,7 +2434,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._fade_in_serialize(
-            color_request=color_request,
+            color_fade_in_request=color_fade_in_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2409,7 +2442,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2420,7 +2453,7 @@ class ColorAPI:
 
     def _fade_in_serialize(
         self,
-        color_request,
+        color_fade_in_request,
         _request_auth,
         _content_type,
         _headers,
@@ -2446,8 +2479,8 @@ class ColorAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if color_request is not None:
-            _body_params = color_request
+        if color_fade_in_request is not None:
+            _body_params = color_fade_in_request
 
 
         # set the HTTP header `Accept`
@@ -2497,7 +2530,7 @@ class ColorAPI:
     @validate_call
     def fade_out(
         self,
-        color_request: ColorRequest,
+        color_fade_out_request: ColorFadeOutRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2510,13 +2543,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> ColorResult:
         """Lower a color's alpha channel by the given amount.
 
         Lower a color's alpha channel by the given amount.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_fade_out_request: (required)
+        :type color_fade_out_request: ColorFadeOutRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2540,7 +2573,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._fade_out_serialize(
-            color_request=color_request,
+            color_fade_out_request=color_fade_out_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2548,7 +2581,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2564,7 +2597,7 @@ class ColorAPI:
     @validate_call
     def _fade_out_with_http_info(
         self,
-        color_request: ColorRequest,
+        color_fade_out_request: ColorFadeOutRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2577,13 +2610,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[ColorResult]:
         """Lower a color's alpha channel by the given amount.
 
         Lower a color's alpha channel by the given amount.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_fade_out_request: (required)
+        :type color_fade_out_request: ColorFadeOutRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2607,7 +2640,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._fade_out_serialize(
-            color_request=color_request,
+            color_fade_out_request=color_fade_out_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2615,7 +2648,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2631,7 +2664,7 @@ class ColorAPI:
     @validate_call
     def _fade_out_without_preload_content(
         self,
-        color_request: ColorRequest,
+        color_fade_out_request: ColorFadeOutRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2649,8 +2682,8 @@ class ColorAPI:
 
         Lower a color's alpha channel by the given amount.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_fade_out_request: (required)
+        :type color_fade_out_request: ColorFadeOutRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2674,7 +2707,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._fade_out_serialize(
-            color_request=color_request,
+            color_fade_out_request=color_fade_out_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2682,7 +2715,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2693,7 +2726,7 @@ class ColorAPI:
 
     def _fade_out_serialize(
         self,
-        color_request,
+        color_fade_out_request,
         _request_auth,
         _content_type,
         _headers,
@@ -2719,8 +2752,8 @@ class ColorAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if color_request is not None:
-            _body_params = color_request
+        if color_fade_out_request is not None:
+            _body_params = color_fade_out_request
 
 
         # set the HTTP header `Accept`
@@ -2770,7 +2803,7 @@ class ColorAPI:
     @validate_call
     def from_space(
         self,
-        color_request: ColorRequest,
+        color_from_space_request: ColorFromSpaceRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2783,13 +2816,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> ColorResult:
         """Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
         Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_from_space_request: (required)
+        :type color_from_space_request: ColorFromSpaceRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2813,7 +2846,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._from_space_serialize(
-            color_request=color_request,
+            color_from_space_request=color_from_space_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2821,7 +2854,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2837,7 +2870,7 @@ class ColorAPI:
     @validate_call
     def _from_space_with_http_info(
         self,
-        color_request: ColorRequest,
+        color_from_space_request: ColorFromSpaceRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2850,13 +2883,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[ColorResult]:
         """Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
         Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_from_space_request: (required)
+        :type color_from_space_request: ColorFromSpaceRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2880,7 +2913,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._from_space_serialize(
-            color_request=color_request,
+            color_from_space_request=color_from_space_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2888,7 +2921,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2904,7 +2937,7 @@ class ColorAPI:
     @validate_call
     def _from_space_without_preload_content(
         self,
-        color_request: ColorRequest,
+        color_from_space_request: ColorFromSpaceRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2922,8 +2955,8 @@ class ColorAPI:
 
         Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_from_space_request: (required)
+        :type color_from_space_request: ColorFromSpaceRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2947,7 +2980,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._from_space_serialize(
-            color_request=color_request,
+            color_from_space_request=color_from_space_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2955,7 +2988,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2966,7 +2999,7 @@ class ColorAPI:
 
     def _from_space_serialize(
         self,
-        color_request,
+        color_from_space_request,
         _request_auth,
         _content_type,
         _headers,
@@ -2992,8 +3025,8 @@ class ColorAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if color_request is not None:
-            _body_params = color_request
+        if color_from_space_request is not None:
+            _body_params = color_from_space_request
 
 
         # set the HTTP header `Accept`
@@ -3043,7 +3076,7 @@ class ColorAPI:
     @validate_call
     def gradient(
         self,
-        color_request: ColorRequest,
+        color_gradient_request: ColorGradientRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3056,13 +3089,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> ColorResult:
         """Sample a multi-stop gradient at a normalized time in the chosen color space.
 
         Sample a multi-stop gradient at a normalized time in the chosen color space.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_gradient_request: (required)
+        :type color_gradient_request: ColorGradientRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3086,7 +3119,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._gradient_serialize(
-            color_request=color_request,
+            color_gradient_request=color_gradient_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3094,7 +3127,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3110,7 +3143,7 @@ class ColorAPI:
     @validate_call
     def _gradient_with_http_info(
         self,
-        color_request: ColorRequest,
+        color_gradient_request: ColorGradientRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3123,13 +3156,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[ColorResult]:
         """Sample a multi-stop gradient at a normalized time in the chosen color space.
 
         Sample a multi-stop gradient at a normalized time in the chosen color space.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_gradient_request: (required)
+        :type color_gradient_request: ColorGradientRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3153,7 +3186,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._gradient_serialize(
-            color_request=color_request,
+            color_gradient_request=color_gradient_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3161,7 +3194,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3177,7 +3210,7 @@ class ColorAPI:
     @validate_call
     def _gradient_without_preload_content(
         self,
-        color_request: ColorRequest,
+        color_gradient_request: ColorGradientRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3195,8 +3228,8 @@ class ColorAPI:
 
         Sample a multi-stop gradient at a normalized time in the chosen color space.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_gradient_request: (required)
+        :type color_gradient_request: ColorGradientRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3220,7 +3253,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._gradient_serialize(
-            color_request=color_request,
+            color_gradient_request=color_gradient_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3228,7 +3261,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3239,7 +3272,7 @@ class ColorAPI:
 
     def _gradient_serialize(
         self,
-        color_request,
+        color_gradient_request,
         _request_auth,
         _content_type,
         _headers,
@@ -3265,8 +3298,8 @@ class ColorAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if color_request is not None:
-            _body_params = color_request
+        if color_gradient_request is not None:
+            _body_params = color_gradient_request
 
 
         # set the HTTP header `Accept`
@@ -3316,7 +3349,7 @@ class ColorAPI:
     @validate_call
     def gradient_channel(
         self,
-        color_request: ColorRequest,
+        color_gradient_channel_request: ColorGradientChannelRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3329,13 +3362,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> ChannelResult:
         """Build a color keyframe channel by sampling a gradient across a time range.
 
         Build a color keyframe channel by sampling a gradient across a time range.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_gradient_channel_request: (required)
+        :type color_gradient_channel_request: ColorGradientChannelRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3359,7 +3392,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._gradient_channel_serialize(
-            color_request=color_request,
+            color_gradient_channel_request=color_gradient_channel_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3367,7 +3400,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ChannelResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3383,7 +3416,7 @@ class ColorAPI:
     @validate_call
     def _gradient_channel_with_http_info(
         self,
-        color_request: ColorRequest,
+        color_gradient_channel_request: ColorGradientChannelRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3396,13 +3429,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[ChannelResult]:
         """Build a color keyframe channel by sampling a gradient across a time range.
 
         Build a color keyframe channel by sampling a gradient across a time range.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_gradient_channel_request: (required)
+        :type color_gradient_channel_request: ColorGradientChannelRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3426,7 +3459,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._gradient_channel_serialize(
-            color_request=color_request,
+            color_gradient_channel_request=color_gradient_channel_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3434,7 +3467,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ChannelResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3450,7 +3483,7 @@ class ColorAPI:
     @validate_call
     def _gradient_channel_without_preload_content(
         self,
-        color_request: ColorRequest,
+        color_gradient_channel_request: ColorGradientChannelRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3468,8 +3501,8 @@ class ColorAPI:
 
         Build a color keyframe channel by sampling a gradient across a time range.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_gradient_channel_request: (required)
+        :type color_gradient_channel_request: ColorGradientChannelRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3493,7 +3526,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._gradient_channel_serialize(
-            color_request=color_request,
+            color_gradient_channel_request=color_gradient_channel_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3501,7 +3534,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ChannelResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3512,7 +3545,7 @@ class ColorAPI:
 
     def _gradient_channel_serialize(
         self,
-        color_request,
+        color_gradient_channel_request,
         _request_auth,
         _content_type,
         _headers,
@@ -3538,8 +3571,8 @@ class ColorAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if color_request is not None:
-            _body_params = color_request
+        if color_gradient_channel_request is not None:
+            _body_params = color_gradient_channel_request
 
 
         # set the HTTP header `Accept`
@@ -3589,7 +3622,7 @@ class ColorAPI:
     @validate_call
     def grayscale(
         self,
-        color_request: ColorRequest,
+        color_grayscale_request: ColorGrayscaleRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3602,13 +3635,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> ColorResult:
         """Drop HSL saturation to zero while preserving lightness and alpha.
 
         Drop HSL saturation to zero while preserving lightness and alpha.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_grayscale_request: (required)
+        :type color_grayscale_request: ColorGrayscaleRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3632,7 +3665,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._grayscale_serialize(
-            color_request=color_request,
+            color_grayscale_request=color_grayscale_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3640,7 +3673,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3656,7 +3689,7 @@ class ColorAPI:
     @validate_call
     def _grayscale_with_http_info(
         self,
-        color_request: ColorRequest,
+        color_grayscale_request: ColorGrayscaleRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3669,13 +3702,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[ColorResult]:
         """Drop HSL saturation to zero while preserving lightness and alpha.
 
         Drop HSL saturation to zero while preserving lightness and alpha.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_grayscale_request: (required)
+        :type color_grayscale_request: ColorGrayscaleRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3699,7 +3732,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._grayscale_serialize(
-            color_request=color_request,
+            color_grayscale_request=color_grayscale_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3707,7 +3740,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3723,7 +3756,7 @@ class ColorAPI:
     @validate_call
     def _grayscale_without_preload_content(
         self,
-        color_request: ColorRequest,
+        color_grayscale_request: ColorGrayscaleRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3741,8 +3774,8 @@ class ColorAPI:
 
         Drop HSL saturation to zero while preserving lightness and alpha.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_grayscale_request: (required)
+        :type color_grayscale_request: ColorGrayscaleRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3766,7 +3799,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._grayscale_serialize(
-            color_request=color_request,
+            color_grayscale_request=color_grayscale_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3774,7 +3807,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3785,7 +3818,7 @@ class ColorAPI:
 
     def _grayscale_serialize(
         self,
-        color_request,
+        color_grayscale_request,
         _request_auth,
         _content_type,
         _headers,
@@ -3811,8 +3844,8 @@ class ColorAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if color_request is not None:
-            _body_params = color_request
+        if color_grayscale_request is not None:
+            _body_params = color_grayscale_request
 
 
         # set the HTTP header `Accept`
@@ -3862,7 +3895,7 @@ class ColorAPI:
     @validate_call
     def invert(
         self,
-        color_request: ColorRequest,
+        color_invert_request: ColorInvertRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3875,13 +3908,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> ColorResult:
         """Invert RGB channels while keeping alpha unchanged.
 
         Invert RGB channels while keeping alpha unchanged.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_invert_request: (required)
+        :type color_invert_request: ColorInvertRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3905,7 +3938,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._invert_serialize(
-            color_request=color_request,
+            color_invert_request=color_invert_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3913,7 +3946,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3929,7 +3962,7 @@ class ColorAPI:
     @validate_call
     def _invert_with_http_info(
         self,
-        color_request: ColorRequest,
+        color_invert_request: ColorInvertRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3942,13 +3975,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[ColorResult]:
         """Invert RGB channels while keeping alpha unchanged.
 
         Invert RGB channels while keeping alpha unchanged.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_invert_request: (required)
+        :type color_invert_request: ColorInvertRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3972,7 +4005,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._invert_serialize(
-            color_request=color_request,
+            color_invert_request=color_invert_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3980,7 +4013,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3996,7 +4029,7 @@ class ColorAPI:
     @validate_call
     def _invert_without_preload_content(
         self,
-        color_request: ColorRequest,
+        color_invert_request: ColorInvertRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4014,8 +4047,8 @@ class ColorAPI:
 
         Invert RGB channels while keeping alpha unchanged.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_invert_request: (required)
+        :type color_invert_request: ColorInvertRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4039,7 +4072,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._invert_serialize(
-            color_request=color_request,
+            color_invert_request=color_invert_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4047,7 +4080,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4058,7 +4091,7 @@ class ColorAPI:
 
     def _invert_serialize(
         self,
-        color_request,
+        color_invert_request,
         _request_auth,
         _content_type,
         _headers,
@@ -4084,8 +4117,8 @@ class ColorAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if color_request is not None:
-            _body_params = color_request
+        if color_invert_request is not None:
+            _body_params = color_invert_request
 
 
         # set the HTTP header `Accept`
@@ -4135,7 +4168,7 @@ class ColorAPI:
     @validate_call
     def lighten(
         self,
-        color_request: ColorRequest,
+        color_lighten_request: ColorLightenRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4148,13 +4181,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> ColorResult:
         """Raise a color's HSL lightness by the given amount.
 
         Raise a color's HSL lightness by the given amount.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_lighten_request: (required)
+        :type color_lighten_request: ColorLightenRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4178,7 +4211,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._lighten_serialize(
-            color_request=color_request,
+            color_lighten_request=color_lighten_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4186,7 +4219,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4202,7 +4235,7 @@ class ColorAPI:
     @validate_call
     def _lighten_with_http_info(
         self,
-        color_request: ColorRequest,
+        color_lighten_request: ColorLightenRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4215,13 +4248,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[ColorResult]:
         """Raise a color's HSL lightness by the given amount.
 
         Raise a color's HSL lightness by the given amount.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_lighten_request: (required)
+        :type color_lighten_request: ColorLightenRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4245,7 +4278,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._lighten_serialize(
-            color_request=color_request,
+            color_lighten_request=color_lighten_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4253,7 +4286,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4269,7 +4302,7 @@ class ColorAPI:
     @validate_call
     def _lighten_without_preload_content(
         self,
-        color_request: ColorRequest,
+        color_lighten_request: ColorLightenRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4287,8 +4320,8 @@ class ColorAPI:
 
         Raise a color's HSL lightness by the given amount.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_lighten_request: (required)
+        :type color_lighten_request: ColorLightenRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4312,7 +4345,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._lighten_serialize(
-            color_request=color_request,
+            color_lighten_request=color_lighten_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4320,7 +4353,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4331,7 +4364,7 @@ class ColorAPI:
 
     def _lighten_serialize(
         self,
-        color_request,
+        color_lighten_request,
         _request_auth,
         _content_type,
         _headers,
@@ -4357,8 +4390,8 @@ class ColorAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if color_request is not None:
-            _body_params = color_request
+        if color_lighten_request is not None:
+            _body_params = color_lighten_request
 
 
         # set the HTTP header `Accept`
@@ -4408,7 +4441,7 @@ class ColorAPI:
     @validate_call
     def mix(
         self,
-        color_request: ColorRequest,
+        color_mix_request: ColorMixRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4421,13 +4454,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> ColorResult:
         """Blend two colors using a weighted mix that accounts for alpha.
 
         Blend two colors using a weighted mix that accounts for alpha.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_mix_request: (required)
+        :type color_mix_request: ColorMixRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4451,7 +4484,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._mix_serialize(
-            color_request=color_request,
+            color_mix_request=color_mix_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4459,7 +4492,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4475,7 +4508,7 @@ class ColorAPI:
     @validate_call
     def _mix_with_http_info(
         self,
-        color_request: ColorRequest,
+        color_mix_request: ColorMixRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4488,13 +4521,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[ColorResult]:
         """Blend two colors using a weighted mix that accounts for alpha.
 
         Blend two colors using a weighted mix that accounts for alpha.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_mix_request: (required)
+        :type color_mix_request: ColorMixRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4518,7 +4551,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._mix_serialize(
-            color_request=color_request,
+            color_mix_request=color_mix_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4526,7 +4559,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4542,7 +4575,7 @@ class ColorAPI:
     @validate_call
     def _mix_without_preload_content(
         self,
-        color_request: ColorRequest,
+        color_mix_request: ColorMixRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4560,8 +4593,8 @@ class ColorAPI:
 
         Blend two colors using a weighted mix that accounts for alpha.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_mix_request: (required)
+        :type color_mix_request: ColorMixRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4585,7 +4618,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._mix_serialize(
-            color_request=color_request,
+            color_mix_request=color_mix_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4593,7 +4626,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4604,7 +4637,7 @@ class ColorAPI:
 
     def _mix_serialize(
         self,
-        color_request,
+        color_mix_request,
         _request_auth,
         _content_type,
         _headers,
@@ -4630,8 +4663,8 @@ class ColorAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if color_request is not None:
-            _body_params = color_request
+        if color_mix_request is not None:
+            _body_params = color_mix_request
 
 
         # set the HTTP header `Accept`
@@ -4681,7 +4714,7 @@ class ColorAPI:
     @validate_call
     def offset(
         self,
-        color_request: ColorRequest,
+        color_offset_request: ColorOffsetRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4694,13 +4727,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> ColorResult:
         """Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
         Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_offset_request: (required)
+        :type color_offset_request: ColorOffsetRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4724,7 +4757,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._offset_serialize(
-            color_request=color_request,
+            color_offset_request=color_offset_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4732,7 +4765,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4748,7 +4781,7 @@ class ColorAPI:
     @validate_call
     def _offset_with_http_info(
         self,
-        color_request: ColorRequest,
+        color_offset_request: ColorOffsetRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4761,13 +4794,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[ColorResult]:
         """Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
         Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_offset_request: (required)
+        :type color_offset_request: ColorOffsetRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4791,7 +4824,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._offset_serialize(
-            color_request=color_request,
+            color_offset_request=color_offset_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4799,7 +4832,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4815,7 +4848,7 @@ class ColorAPI:
     @validate_call
     def _offset_without_preload_content(
         self,
-        color_request: ColorRequest,
+        color_offset_request: ColorOffsetRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4833,8 +4866,8 @@ class ColorAPI:
 
         Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_offset_request: (required)
+        :type color_offset_request: ColorOffsetRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4858,7 +4891,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._offset_serialize(
-            color_request=color_request,
+            color_offset_request=color_offset_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4866,7 +4899,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4877,7 +4910,7 @@ class ColorAPI:
 
     def _offset_serialize(
         self,
-        color_request,
+        color_offset_request,
         _request_auth,
         _content_type,
         _headers,
@@ -4903,8 +4936,8 @@ class ColorAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if color_request is not None:
-            _body_params = color_request
+        if color_offset_request is not None:
+            _body_params = color_offset_request
 
 
         # set the HTTP header `Accept`
@@ -4954,7 +4987,7 @@ class ColorAPI:
     @validate_call
     def offset_channel(
         self,
-        color_request: ColorRequest,
+        color_offset_channel_request: ColorOffsetChannelRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4967,13 +5000,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> ChannelResult:
         """Offset every keyframe in a color channel by a per-component delta.
 
         Offset every keyframe in a color channel by a per-component delta.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_offset_channel_request: (required)
+        :type color_offset_channel_request: ColorOffsetChannelRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4997,7 +5030,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._offset_channel_serialize(
-            color_request=color_request,
+            color_offset_channel_request=color_offset_channel_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5005,7 +5038,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ChannelResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5021,7 +5054,7 @@ class ColorAPI:
     @validate_call
     def _offset_channel_with_http_info(
         self,
-        color_request: ColorRequest,
+        color_offset_channel_request: ColorOffsetChannelRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5034,13 +5067,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[ChannelResult]:
         """Offset every keyframe in a color channel by a per-component delta.
 
         Offset every keyframe in a color channel by a per-component delta.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_offset_channel_request: (required)
+        :type color_offset_channel_request: ColorOffsetChannelRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5064,7 +5097,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._offset_channel_serialize(
-            color_request=color_request,
+            color_offset_channel_request=color_offset_channel_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5072,7 +5105,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ChannelResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5088,7 +5121,7 @@ class ColorAPI:
     @validate_call
     def _offset_channel_without_preload_content(
         self,
-        color_request: ColorRequest,
+        color_offset_channel_request: ColorOffsetChannelRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5106,8 +5139,8 @@ class ColorAPI:
 
         Offset every keyframe in a color channel by a per-component delta.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_offset_channel_request: (required)
+        :type color_offset_channel_request: ColorOffsetChannelRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5131,7 +5164,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._offset_channel_serialize(
-            color_request=color_request,
+            color_offset_channel_request=color_offset_channel_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5139,7 +5172,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ChannelResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5150,7 +5183,7 @@ class ColorAPI:
 
     def _offset_channel_serialize(
         self,
-        color_request,
+        color_offset_channel_request,
         _request_auth,
         _content_type,
         _headers,
@@ -5176,8 +5209,8 @@ class ColorAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if color_request is not None:
-            _body_params = color_request
+        if color_offset_channel_request is not None:
+            _body_params = color_offset_channel_request
 
 
         # set the HTTP header `Accept`
@@ -5227,7 +5260,7 @@ class ColorAPI:
     @validate_call
     def opacify(
         self,
-        color_request: ColorRequest,
+        color_opacify_request: ColorOpacifyRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5240,13 +5273,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> ColorResult:
         """Increase a color's alpha channel by the given amount.
 
         Increase a color's alpha channel by the given amount.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_opacify_request: (required)
+        :type color_opacify_request: ColorOpacifyRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5270,7 +5303,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._opacify_serialize(
-            color_request=color_request,
+            color_opacify_request=color_opacify_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5278,7 +5311,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5294,7 +5327,7 @@ class ColorAPI:
     @validate_call
     def _opacify_with_http_info(
         self,
-        color_request: ColorRequest,
+        color_opacify_request: ColorOpacifyRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5307,13 +5340,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[ColorResult]:
         """Increase a color's alpha channel by the given amount.
 
         Increase a color's alpha channel by the given amount.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_opacify_request: (required)
+        :type color_opacify_request: ColorOpacifyRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5337,7 +5370,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._opacify_serialize(
-            color_request=color_request,
+            color_opacify_request=color_opacify_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5345,7 +5378,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5361,7 +5394,7 @@ class ColorAPI:
     @validate_call
     def _opacify_without_preload_content(
         self,
-        color_request: ColorRequest,
+        color_opacify_request: ColorOpacifyRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5379,8 +5412,8 @@ class ColorAPI:
 
         Increase a color's alpha channel by the given amount.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_opacify_request: (required)
+        :type color_opacify_request: ColorOpacifyRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5404,7 +5437,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._opacify_serialize(
-            color_request=color_request,
+            color_opacify_request=color_opacify_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5412,7 +5445,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5423,7 +5456,7 @@ class ColorAPI:
 
     def _opacify_serialize(
         self,
-        color_request,
+        color_opacify_request,
         _request_auth,
         _content_type,
         _headers,
@@ -5449,8 +5482,8 @@ class ColorAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if color_request is not None:
-            _body_params = color_request
+        if color_opacify_request is not None:
+            _body_params = color_opacify_request
 
 
         # set the HTTP header `Accept`
@@ -5500,7 +5533,7 @@ class ColorAPI:
     @validate_call
     def randomize(
         self,
-        color_request: ColorRequest,
+        color_randomize_request: ColorRandomizeRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5513,13 +5546,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> ColorResult:
         """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Jitter a color's components within seeded per-component ranges in the chosen space.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_randomize_request: (required)
+        :type color_randomize_request: ColorRandomizeRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5543,7 +5576,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._randomize_serialize(
-            color_request=color_request,
+            color_randomize_request=color_randomize_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5551,7 +5584,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5567,7 +5600,7 @@ class ColorAPI:
     @validate_call
     def _randomize_with_http_info(
         self,
-        color_request: ColorRequest,
+        color_randomize_request: ColorRandomizeRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5580,13 +5613,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[ColorResult]:
         """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Jitter a color's components within seeded per-component ranges in the chosen space.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_randomize_request: (required)
+        :type color_randomize_request: ColorRandomizeRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5610,7 +5643,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._randomize_serialize(
-            color_request=color_request,
+            color_randomize_request=color_randomize_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5618,7 +5651,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5634,7 +5667,7 @@ class ColorAPI:
     @validate_call
     def _randomize_without_preload_content(
         self,
-        color_request: ColorRequest,
+        color_randomize_request: ColorRandomizeRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5652,8 +5685,8 @@ class ColorAPI:
 
         Jitter a color's components within seeded per-component ranges in the chosen space.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_randomize_request: (required)
+        :type color_randomize_request: ColorRandomizeRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5677,7 +5710,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._randomize_serialize(
-            color_request=color_request,
+            color_randomize_request=color_randomize_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5685,7 +5718,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5696,7 +5729,7 @@ class ColorAPI:
 
     def _randomize_serialize(
         self,
-        color_request,
+        color_randomize_request,
         _request_auth,
         _content_type,
         _headers,
@@ -5722,8 +5755,8 @@ class ColorAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if color_request is not None:
-            _body_params = color_request
+        if color_randomize_request is not None:
+            _body_params = color_randomize_request
 
 
         # set the HTTP header `Accept`
@@ -5773,7 +5806,7 @@ class ColorAPI:
     @validate_call
     def randomize_channel(
         self,
-        color_request: ColorRequest,
+        color_randomize_channel_request: ColorRandomizeChannelRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5786,13 +5819,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> ChannelResult:
         """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Jitter every keyframe of a color channel within seeded per-component ranges.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_randomize_channel_request: (required)
+        :type color_randomize_channel_request: ColorRandomizeChannelRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5816,7 +5849,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._randomize_channel_serialize(
-            color_request=color_request,
+            color_randomize_channel_request=color_randomize_channel_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5824,7 +5857,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ChannelResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5840,7 +5873,7 @@ class ColorAPI:
     @validate_call
     def _randomize_channel_with_http_info(
         self,
-        color_request: ColorRequest,
+        color_randomize_channel_request: ColorRandomizeChannelRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5853,13 +5886,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[ChannelResult]:
         """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Jitter every keyframe of a color channel within seeded per-component ranges.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_randomize_channel_request: (required)
+        :type color_randomize_channel_request: ColorRandomizeChannelRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5883,7 +5916,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._randomize_channel_serialize(
-            color_request=color_request,
+            color_randomize_channel_request=color_randomize_channel_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5891,7 +5924,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ChannelResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5907,7 +5940,7 @@ class ColorAPI:
     @validate_call
     def _randomize_channel_without_preload_content(
         self,
-        color_request: ColorRequest,
+        color_randomize_channel_request: ColorRandomizeChannelRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -5925,8 +5958,8 @@ class ColorAPI:
 
         Jitter every keyframe of a color channel within seeded per-component ranges.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_randomize_channel_request: (required)
+        :type color_randomize_channel_request: ColorRandomizeChannelRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -5950,7 +5983,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._randomize_channel_serialize(
-            color_request=color_request,
+            color_randomize_channel_request=color_randomize_channel_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -5958,7 +5991,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ChannelResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5969,7 +6002,7 @@ class ColorAPI:
 
     def _randomize_channel_serialize(
         self,
-        color_request,
+        color_randomize_channel_request,
         _request_auth,
         _content_type,
         _headers,
@@ -5995,8 +6028,8 @@ class ColorAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if color_request is not None:
-            _body_params = color_request
+        if color_randomize_channel_request is not None:
+            _body_params = color_randomize_channel_request
 
 
         # set the HTTP header `Accept`
@@ -6046,7 +6079,7 @@ class ColorAPI:
     @validate_call
     def rotate_hue(
         self,
-        color_request: ColorRequest,
+        color_rotate_hue_request: ColorRotateHueRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -6059,13 +6092,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> ColorResult:
         """Rotate a color's HSL hue by the given angle in degrees.
 
         Rotate a color's HSL hue by the given angle in degrees.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_rotate_hue_request: (required)
+        :type color_rotate_hue_request: ColorRotateHueRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -6089,7 +6122,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._rotate_hue_serialize(
-            color_request=color_request,
+            color_rotate_hue_request=color_rotate_hue_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -6097,7 +6130,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6113,7 +6146,7 @@ class ColorAPI:
     @validate_call
     def _rotate_hue_with_http_info(
         self,
-        color_request: ColorRequest,
+        color_rotate_hue_request: ColorRotateHueRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -6126,13 +6159,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[ColorResult]:
         """Rotate a color's HSL hue by the given angle in degrees.
 
         Rotate a color's HSL hue by the given angle in degrees.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_rotate_hue_request: (required)
+        :type color_rotate_hue_request: ColorRotateHueRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -6156,7 +6189,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._rotate_hue_serialize(
-            color_request=color_request,
+            color_rotate_hue_request=color_rotate_hue_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -6164,7 +6197,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6180,7 +6213,7 @@ class ColorAPI:
     @validate_call
     def _rotate_hue_without_preload_content(
         self,
-        color_request: ColorRequest,
+        color_rotate_hue_request: ColorRotateHueRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -6198,8 +6231,8 @@ class ColorAPI:
 
         Rotate a color's HSL hue by the given angle in degrees.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_rotate_hue_request: (required)
+        :type color_rotate_hue_request: ColorRotateHueRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -6223,7 +6256,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._rotate_hue_serialize(
-            color_request=color_request,
+            color_rotate_hue_request=color_rotate_hue_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -6231,7 +6264,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6242,7 +6275,7 @@ class ColorAPI:
 
     def _rotate_hue_serialize(
         self,
-        color_request,
+        color_rotate_hue_request,
         _request_auth,
         _content_type,
         _headers,
@@ -6268,8 +6301,8 @@ class ColorAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if color_request is not None:
-            _body_params = color_request
+        if color_rotate_hue_request is not None:
+            _body_params = color_rotate_hue_request
 
 
         # set the HTTP header `Accept`
@@ -6319,7 +6352,7 @@ class ColorAPI:
     @validate_call
     def saturate(
         self,
-        color_request: ColorRequest,
+        color_saturate_request: ColorSaturateRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -6332,13 +6365,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> ColorResult:
         """Raise a color's HSL saturation by the given amount.
 
         Raise a color's HSL saturation by the given amount.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_saturate_request: (required)
+        :type color_saturate_request: ColorSaturateRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -6362,7 +6395,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._saturate_serialize(
-            color_request=color_request,
+            color_saturate_request=color_saturate_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -6370,7 +6403,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6386,7 +6419,7 @@ class ColorAPI:
     @validate_call
     def _saturate_with_http_info(
         self,
-        color_request: ColorRequest,
+        color_saturate_request: ColorSaturateRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -6399,13 +6432,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[ColorResult]:
         """Raise a color's HSL saturation by the given amount.
 
         Raise a color's HSL saturation by the given amount.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_saturate_request: (required)
+        :type color_saturate_request: ColorSaturateRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -6429,7 +6462,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._saturate_serialize(
-            color_request=color_request,
+            color_saturate_request=color_saturate_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -6437,7 +6470,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6453,7 +6486,7 @@ class ColorAPI:
     @validate_call
     def _saturate_without_preload_content(
         self,
-        color_request: ColorRequest,
+        color_saturate_request: ColorSaturateRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -6471,8 +6504,8 @@ class ColorAPI:
 
         Raise a color's HSL saturation by the given amount.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_saturate_request: (required)
+        :type color_saturate_request: ColorSaturateRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -6496,7 +6529,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._saturate_serialize(
-            color_request=color_request,
+            color_saturate_request=color_saturate_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -6504,7 +6537,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6515,7 +6548,7 @@ class ColorAPI:
 
     def _saturate_serialize(
         self,
-        color_request,
+        color_saturate_request,
         _request_auth,
         _content_type,
         _headers,
@@ -6541,8 +6574,8 @@ class ColorAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if color_request is not None:
-            _body_params = color_request
+        if color_saturate_request is not None:
+            _body_params = color_saturate_request
 
 
         # set the HTTP header `Accept`
@@ -6592,7 +6625,7 @@ class ColorAPI:
     @validate_call
     def scale(
         self,
-        color_request: ColorRequest,
+        color_scale_request: ColorScaleRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -6605,13 +6638,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> ColorResult:
         """Multiply a color's components by a per-component factor in the chosen color space.
 
         Multiply a color's components by a per-component factor in the chosen color space.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_scale_request: (required)
+        :type color_scale_request: ColorScaleRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -6635,7 +6668,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._scale_serialize(
-            color_request=color_request,
+            color_scale_request=color_scale_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -6643,7 +6676,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6659,7 +6692,7 @@ class ColorAPI:
     @validate_call
     def _scale_with_http_info(
         self,
-        color_request: ColorRequest,
+        color_scale_request: ColorScaleRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -6672,13 +6705,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[ColorResult]:
         """Multiply a color's components by a per-component factor in the chosen color space.
 
         Multiply a color's components by a per-component factor in the chosen color space.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_scale_request: (required)
+        :type color_scale_request: ColorScaleRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -6702,7 +6735,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._scale_serialize(
-            color_request=color_request,
+            color_scale_request=color_scale_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -6710,7 +6743,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6726,7 +6759,7 @@ class ColorAPI:
     @validate_call
     def _scale_without_preload_content(
         self,
-        color_request: ColorRequest,
+        color_scale_request: ColorScaleRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -6744,8 +6777,8 @@ class ColorAPI:
 
         Multiply a color's components by a per-component factor in the chosen color space.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_scale_request: (required)
+        :type color_scale_request: ColorScaleRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -6769,7 +6802,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._scale_serialize(
-            color_request=color_request,
+            color_scale_request=color_scale_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -6777,7 +6810,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6788,7 +6821,7 @@ class ColorAPI:
 
     def _scale_serialize(
         self,
-        color_request,
+        color_scale_request,
         _request_auth,
         _content_type,
         _headers,
@@ -6814,8 +6847,8 @@ class ColorAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if color_request is not None:
-            _body_params = color_request
+        if color_scale_request is not None:
+            _body_params = color_scale_request
 
 
         # set the HTTP header `Accept`
@@ -6865,7 +6898,7 @@ class ColorAPI:
     @validate_call
     def scale_channel(
         self,
-        color_request: ColorRequest,
+        color_scale_channel_request: ColorScaleChannelRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -6878,13 +6911,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> ChannelResult:
         """Multiply every keyframe of a color channel by a per-component factor.
 
         Multiply every keyframe of a color channel by a per-component factor.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_scale_channel_request: (required)
+        :type color_scale_channel_request: ColorScaleChannelRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -6908,7 +6941,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._scale_channel_serialize(
-            color_request=color_request,
+            color_scale_channel_request=color_scale_channel_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -6916,7 +6949,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ChannelResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6932,7 +6965,7 @@ class ColorAPI:
     @validate_call
     def _scale_channel_with_http_info(
         self,
-        color_request: ColorRequest,
+        color_scale_channel_request: ColorScaleChannelRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -6945,13 +6978,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[ChannelResult]:
         """Multiply every keyframe of a color channel by a per-component factor.
 
         Multiply every keyframe of a color channel by a per-component factor.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_scale_channel_request: (required)
+        :type color_scale_channel_request: ColorScaleChannelRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -6975,7 +7008,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._scale_channel_serialize(
-            color_request=color_request,
+            color_scale_channel_request=color_scale_channel_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -6983,7 +7016,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ChannelResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6999,7 +7032,7 @@ class ColorAPI:
     @validate_call
     def _scale_channel_without_preload_content(
         self,
-        color_request: ColorRequest,
+        color_scale_channel_request: ColorScaleChannelRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -7017,8 +7050,8 @@ class ColorAPI:
 
         Multiply every keyframe of a color channel by a per-component factor.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_scale_channel_request: (required)
+        :type color_scale_channel_request: ColorScaleChannelRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -7042,7 +7075,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._scale_channel_serialize(
-            color_request=color_request,
+            color_scale_channel_request=color_scale_channel_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -7050,7 +7083,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ChannelResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -7061,7 +7094,7 @@ class ColorAPI:
 
     def _scale_channel_serialize(
         self,
-        color_request,
+        color_scale_channel_request,
         _request_auth,
         _content_type,
         _headers,
@@ -7087,8 +7120,8 @@ class ColorAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if color_request is not None:
-            _body_params = color_request
+        if color_scale_channel_request is not None:
+            _body_params = color_scale_channel_request
 
 
         # set the HTTP header `Accept`
@@ -7138,7 +7171,7 @@ class ColorAPI:
     @validate_call
     def set_component(
         self,
-        color_request: ColorRequest,
+        color_set_component_request: ColorSetComponentRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -7151,13 +7184,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> ColorResult:
         """Replace one component of a color in the chosen color space.
 
         Replace one component of a color in the chosen color space.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_set_component_request: (required)
+        :type color_set_component_request: ColorSetComponentRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -7181,7 +7214,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._set_component_serialize(
-            color_request=color_request,
+            color_set_component_request=color_set_component_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -7189,7 +7222,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -7205,7 +7238,7 @@ class ColorAPI:
     @validate_call
     def _set_component_with_http_info(
         self,
-        color_request: ColorRequest,
+        color_set_component_request: ColorSetComponentRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -7218,13 +7251,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[ColorResult]:
         """Replace one component of a color in the chosen color space.
 
         Replace one component of a color in the chosen color space.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_set_component_request: (required)
+        :type color_set_component_request: ColorSetComponentRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -7248,7 +7281,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._set_component_serialize(
-            color_request=color_request,
+            color_set_component_request=color_set_component_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -7256,7 +7289,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -7272,7 +7305,7 @@ class ColorAPI:
     @validate_call
     def _set_component_without_preload_content(
         self,
-        color_request: ColorRequest,
+        color_set_component_request: ColorSetComponentRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -7290,8 +7323,8 @@ class ColorAPI:
 
         Replace one component of a color in the chosen color space.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_set_component_request: (required)
+        :type color_set_component_request: ColorSetComponentRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -7315,7 +7348,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._set_component_serialize(
-            color_request=color_request,
+            color_set_component_request=color_set_component_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -7323,7 +7356,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -7334,7 +7367,7 @@ class ColorAPI:
 
     def _set_component_serialize(
         self,
-        color_request,
+        color_set_component_request,
         _request_auth,
         _content_type,
         _headers,
@@ -7360,8 +7393,8 @@ class ColorAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if color_request is not None:
-            _body_params = color_request
+        if color_set_component_request is not None:
+            _body_params = color_set_component_request
 
 
         # set the HTTP header `Accept`
@@ -7411,7 +7444,7 @@ class ColorAPI:
     @validate_call
     def shade(
         self,
-        color_request: ColorRequest,
+        color_shade_request: ColorShadeRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -7424,13 +7457,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> ColorResult:
         """Mix a color toward black by the given weight.
 
         Mix a color toward black by the given weight.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_shade_request: (required)
+        :type color_shade_request: ColorShadeRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -7454,7 +7487,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._shade_serialize(
-            color_request=color_request,
+            color_shade_request=color_shade_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -7462,7 +7495,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -7478,7 +7511,7 @@ class ColorAPI:
     @validate_call
     def _shade_with_http_info(
         self,
-        color_request: ColorRequest,
+        color_shade_request: ColorShadeRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -7491,13 +7524,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[ColorResult]:
         """Mix a color toward black by the given weight.
 
         Mix a color toward black by the given weight.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_shade_request: (required)
+        :type color_shade_request: ColorShadeRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -7521,7 +7554,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._shade_serialize(
-            color_request=color_request,
+            color_shade_request=color_shade_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -7529,7 +7562,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -7545,7 +7578,7 @@ class ColorAPI:
     @validate_call
     def _shade_without_preload_content(
         self,
-        color_request: ColorRequest,
+        color_shade_request: ColorShadeRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -7563,8 +7596,8 @@ class ColorAPI:
 
         Mix a color toward black by the given weight.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_shade_request: (required)
+        :type color_shade_request: ColorShadeRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -7588,7 +7621,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._shade_serialize(
-            color_request=color_request,
+            color_shade_request=color_shade_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -7596,7 +7629,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -7607,7 +7640,7 @@ class ColorAPI:
 
     def _shade_serialize(
         self,
-        color_request,
+        color_shade_request,
         _request_auth,
         _content_type,
         _headers,
@@ -7633,8 +7666,8 @@ class ColorAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if color_request is not None:
-            _body_params = color_request
+        if color_shade_request is not None:
+            _body_params = color_shade_request
 
 
         # set the HTTP header `Accept`
@@ -7684,7 +7717,7 @@ class ColorAPI:
     @validate_call
     def tint(
         self,
-        color_request: ColorRequest,
+        color_tint_request: ColorTintRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -7697,13 +7730,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> ColorResult:
         """Mix a color toward white by the given weight.
 
         Mix a color toward white by the given weight.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_tint_request: (required)
+        :type color_tint_request: ColorTintRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -7727,7 +7760,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._tint_serialize(
-            color_request=color_request,
+            color_tint_request=color_tint_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -7735,7 +7768,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -7751,7 +7784,7 @@ class ColorAPI:
     @validate_call
     def _tint_with_http_info(
         self,
-        color_request: ColorRequest,
+        color_tint_request: ColorTintRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -7764,13 +7797,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[ColorResult]:
         """Mix a color toward white by the given weight.
 
         Mix a color toward white by the given weight.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_tint_request: (required)
+        :type color_tint_request: ColorTintRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -7794,7 +7827,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._tint_serialize(
-            color_request=color_request,
+            color_tint_request=color_tint_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -7802,7 +7835,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -7818,7 +7851,7 @@ class ColorAPI:
     @validate_call
     def _tint_without_preload_content(
         self,
-        color_request: ColorRequest,
+        color_tint_request: ColorTintRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -7836,8 +7869,8 @@ class ColorAPI:
 
         Mix a color toward white by the given weight.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_tint_request: (required)
+        :type color_tint_request: ColorTintRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -7861,7 +7894,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._tint_serialize(
-            color_request=color_request,
+            color_tint_request=color_tint_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -7869,7 +7902,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -7880,7 +7913,7 @@ class ColorAPI:
 
     def _tint_serialize(
         self,
-        color_request,
+        color_tint_request,
         _request_auth,
         _content_type,
         _headers,
@@ -7906,8 +7939,8 @@ class ColorAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if color_request is not None:
-            _body_params = color_request
+        if color_tint_request is not None:
+            _body_params = color_tint_request
 
 
         # set the HTTP header `Accept`
@@ -7957,7 +7990,7 @@ class ColorAPI:
     @validate_call
     def to_space(
         self,
-        color_request: ColorRequest,
+        color_to_space_request: ColorToSpaceRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -7970,13 +8003,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> NumberListResult:
         """Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
         Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_to_space_request: (required)
+        :type color_to_space_request: ColorToSpaceRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -8000,7 +8033,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._to_space_serialize(
-            color_request=color_request,
+            color_to_space_request=color_to_space_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -8008,7 +8041,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "NumberListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -8024,7 +8057,7 @@ class ColorAPI:
     @validate_call
     def _to_space_with_http_info(
         self,
-        color_request: ColorRequest,
+        color_to_space_request: ColorToSpaceRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8037,13 +8070,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[NumberListResult]:
         """Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
         Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_to_space_request: (required)
+        :type color_to_space_request: ColorToSpaceRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -8067,7 +8100,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._to_space_serialize(
-            color_request=color_request,
+            color_to_space_request=color_to_space_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -8075,7 +8108,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "NumberListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -8091,7 +8124,7 @@ class ColorAPI:
     @validate_call
     def _to_space_without_preload_content(
         self,
-        color_request: ColorRequest,
+        color_to_space_request: ColorToSpaceRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8109,8 +8142,8 @@ class ColorAPI:
 
         Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_to_space_request: (required)
+        :type color_to_space_request: ColorToSpaceRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -8134,7 +8167,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._to_space_serialize(
-            color_request=color_request,
+            color_to_space_request=color_to_space_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -8142,7 +8175,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "NumberListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -8153,7 +8186,7 @@ class ColorAPI:
 
     def _to_space_serialize(
         self,
-        color_request,
+        color_to_space_request,
         _request_auth,
         _content_type,
         _headers,
@@ -8179,8 +8212,8 @@ class ColorAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if color_request is not None:
-            _body_params = color_request
+        if color_to_space_request is not None:
+            _body_params = color_to_space_request
 
 
         # set the HTTP header `Accept`
@@ -8230,7 +8263,7 @@ class ColorAPI:
     @validate_call
     def transparentize(
         self,
-        color_request: ColorRequest,
+        color_transparentize_request: ColorTransparentizeRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8243,13 +8276,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> ColorResult:
         """Decrease a color's alpha channel by the given amount.
 
         Decrease a color's alpha channel by the given amount.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_transparentize_request: (required)
+        :type color_transparentize_request: ColorTransparentizeRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -8273,7 +8306,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._transparentize_serialize(
-            color_request=color_request,
+            color_transparentize_request=color_transparentize_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -8281,7 +8314,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -8297,7 +8330,7 @@ class ColorAPI:
     @validate_call
     def _transparentize_with_http_info(
         self,
-        color_request: ColorRequest,
+        color_transparentize_request: ColorTransparentizeRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8310,13 +8343,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[ColorResult]:
         """Decrease a color's alpha channel by the given amount.
 
         Decrease a color's alpha channel by the given amount.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_transparentize_request: (required)
+        :type color_transparentize_request: ColorTransparentizeRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -8340,7 +8373,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._transparentize_serialize(
-            color_request=color_request,
+            color_transparentize_request=color_transparentize_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -8348,7 +8381,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -8364,7 +8397,7 @@ class ColorAPI:
     @validate_call
     def _transparentize_without_preload_content(
         self,
-        color_request: ColorRequest,
+        color_transparentize_request: ColorTransparentizeRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8382,8 +8415,8 @@ class ColorAPI:
 
         Decrease a color's alpha channel by the given amount.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_transparentize_request: (required)
+        :type color_transparentize_request: ColorTransparentizeRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -8407,7 +8440,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._transparentize_serialize(
-            color_request=color_request,
+            color_transparentize_request=color_transparentize_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -8415,7 +8448,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -8426,7 +8459,7 @@ class ColorAPI:
 
     def _transparentize_serialize(
         self,
-        color_request,
+        color_transparentize_request,
         _request_auth,
         _content_type,
         _headers,
@@ -8452,8 +8485,8 @@ class ColorAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if color_request is not None:
-            _body_params = color_request
+        if color_transparentize_request is not None:
+            _body_params = color_transparentize_request
 
 
         # set the HTTP header `Accept`
@@ -8503,7 +8536,7 @@ class ColorAPI:
     @validate_call
     def with_alpha(
         self,
-        color_request: ColorRequest,
+        color_with_alpha_request: ColorWithAlphaRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8516,13 +8549,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> ColorResult:
         """Return a color with its alpha channel set to the given value.
 
         Return a color with its alpha channel set to the given value.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_with_alpha_request: (required)
+        :type color_with_alpha_request: ColorWithAlphaRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -8546,7 +8579,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._with_alpha_serialize(
-            color_request=color_request,
+            color_with_alpha_request=color_with_alpha_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -8554,7 +8587,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -8570,7 +8603,7 @@ class ColorAPI:
     @validate_call
     def _with_alpha_with_http_info(
         self,
-        color_request: ColorRequest,
+        color_with_alpha_request: ColorWithAlphaRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8583,13 +8616,13 @@ class ColorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[ColorResult]:
         """Return a color with its alpha channel set to the given value.
 
         Return a color with its alpha channel set to the given value.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_with_alpha_request: (required)
+        :type color_with_alpha_request: ColorWithAlphaRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -8613,7 +8646,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._with_alpha_serialize(
-            color_request=color_request,
+            color_with_alpha_request=color_with_alpha_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -8621,7 +8654,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -8637,7 +8670,7 @@ class ColorAPI:
     @validate_call
     def _with_alpha_without_preload_content(
         self,
-        color_request: ColorRequest,
+        color_with_alpha_request: ColorWithAlphaRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -8655,8 +8688,8 @@ class ColorAPI:
 
         Return a color with its alpha channel set to the given value.
 
-        :param color_request: (required)
-        :type color_request: ColorRequest
+        :param color_with_alpha_request: (required)
+        :type color_with_alpha_request: ColorWithAlphaRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -8680,7 +8713,7 @@ class ColorAPI:
         """ # noqa: E501
 
         _param = self._with_alpha_serialize(
-            color_request=color_request,
+            color_with_alpha_request=color_with_alpha_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -8688,7 +8721,7 @@ class ColorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ColorResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -8699,7 +8732,7 @@ class ColorAPI:
 
     def _with_alpha_serialize(
         self,
-        color_request,
+        color_with_alpha_request,
         _request_auth,
         _content_type,
         _headers,
@@ -8725,8 +8758,8 @@ class ColorAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if color_request is not None:
-            _body_params = color_request
+        if color_with_alpha_request is not None:
+            _body_params = color_with_alpha_request
 
 
         # set the HTTP header `Accept`

@@ -15,9 +15,28 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
+from typing import Any, Dict
 from osbtk.models.helper_request import HelperRequest
 from osbtk.models.helper_result import HelperResult
-from osbtk.models.timeline_request import TimelineRequest
+from osbtk.models.optional_time_range_result import OptionalTimeRangeResult
+from osbtk.models.scalar_result import ScalarResult
+from osbtk.models.timeline_add_request import TimelineAddRequest
+from osbtk.models.timeline_all_clips_request import TimelineAllClipsRequest
+from osbtk.models.timeline_child_count_request import TimelineChildCountRequest
+from osbtk.models.timeline_clip_count_request import TimelineClipCountRequest
+from osbtk.models.timeline_clip_list_result import TimelineClipListResult
+from osbtk.models.timeline_duration_request import TimelineDurationRequest
+from osbtk.models.timeline_flush_request import TimelineFlushRequest
+from osbtk.models.timeline_group_request import TimelineGroupRequest
+from osbtk.models.timeline_merge_request import TimelineMergeRequest
+from osbtk.models.timeline_repeat_request import TimelineRepeatRequest
+from osbtk.models.timeline_result import TimelineResult
+from osbtk.models.timeline_reverse_request import TimelineReverseRequest
+from osbtk.models.timeline_scale_request import TimelineScaleRequest
+from osbtk.models.timeline_shift_request import TimelineShiftRequest
+from osbtk.models.timeline_slice_request import TimelineSliceRequest
+from osbtk.models.timeline_stagger_request import TimelineStaggerRequest
+from osbtk.models.timeline_time_range_request import TimelineTimeRangeRequest
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse
@@ -40,7 +59,7 @@ class TimelineAPI:
     @validate_call
     def add(
         self,
-        timeline_request: TimelineRequest,
+        timeline_add_request: TimelineAddRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -53,13 +72,13 @@ class TimelineAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> TimelineResult:
         """Add a keyframe channel clip to a timeline at a start time.
 
         Add a keyframe channel clip to a timeline at a start time.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_add_request: (required)
+        :type timeline_add_request: TimelineAddRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -83,7 +102,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._add_serialize(
-            timeline_request=timeline_request,
+            timeline_add_request=timeline_add_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -91,7 +110,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "TimelineResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -107,7 +126,7 @@ class TimelineAPI:
     @validate_call
     def _add_with_http_info(
         self,
-        timeline_request: TimelineRequest,
+        timeline_add_request: TimelineAddRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -120,13 +139,13 @@ class TimelineAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[TimelineResult]:
         """Add a keyframe channel clip to a timeline at a start time.
 
         Add a keyframe channel clip to a timeline at a start time.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_add_request: (required)
+        :type timeline_add_request: TimelineAddRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -150,7 +169,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._add_serialize(
-            timeline_request=timeline_request,
+            timeline_add_request=timeline_add_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -158,7 +177,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "TimelineResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -174,7 +193,7 @@ class TimelineAPI:
     @validate_call
     def _add_without_preload_content(
         self,
-        timeline_request: TimelineRequest,
+        timeline_add_request: TimelineAddRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -192,8 +211,8 @@ class TimelineAPI:
 
         Add a keyframe channel clip to a timeline at a start time.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_add_request: (required)
+        :type timeline_add_request: TimelineAddRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -217,7 +236,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._add_serialize(
-            timeline_request=timeline_request,
+            timeline_add_request=timeline_add_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -225,7 +244,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "TimelineResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -236,7 +255,7 @@ class TimelineAPI:
 
     def _add_serialize(
         self,
-        timeline_request,
+        timeline_add_request,
         _request_auth,
         _content_type,
         _headers,
@@ -262,8 +281,8 @@ class TimelineAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if timeline_request is not None:
-            _body_params = timeline_request
+        if timeline_add_request is not None:
+            _body_params = timeline_add_request
 
 
         # set the HTTP header `Accept`
@@ -313,7 +332,7 @@ class TimelineAPI:
     @validate_call
     def all_clips(
         self,
-        timeline_request: TimelineRequest,
+        timeline_all_clips_request: TimelineAllClipsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -326,13 +345,13 @@ class TimelineAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> TimelineClipListResult:
         """Return every clip in a timeline tree in shared time coordinates.
 
         Return every clip in a timeline tree in shared time coordinates.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_all_clips_request: (required)
+        :type timeline_all_clips_request: TimelineAllClipsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -356,7 +375,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._all_clips_serialize(
-            timeline_request=timeline_request,
+            timeline_all_clips_request=timeline_all_clips_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -364,7 +383,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "TimelineClipListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -380,7 +399,7 @@ class TimelineAPI:
     @validate_call
     def _all_clips_with_http_info(
         self,
-        timeline_request: TimelineRequest,
+        timeline_all_clips_request: TimelineAllClipsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -393,13 +412,13 @@ class TimelineAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[TimelineClipListResult]:
         """Return every clip in a timeline tree in shared time coordinates.
 
         Return every clip in a timeline tree in shared time coordinates.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_all_clips_request: (required)
+        :type timeline_all_clips_request: TimelineAllClipsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -423,7 +442,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._all_clips_serialize(
-            timeline_request=timeline_request,
+            timeline_all_clips_request=timeline_all_clips_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -431,7 +450,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "TimelineClipListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -447,7 +466,7 @@ class TimelineAPI:
     @validate_call
     def _all_clips_without_preload_content(
         self,
-        timeline_request: TimelineRequest,
+        timeline_all_clips_request: TimelineAllClipsRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -465,8 +484,8 @@ class TimelineAPI:
 
         Return every clip in a timeline tree in shared time coordinates.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_all_clips_request: (required)
+        :type timeline_all_clips_request: TimelineAllClipsRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -490,7 +509,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._all_clips_serialize(
-            timeline_request=timeline_request,
+            timeline_all_clips_request=timeline_all_clips_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -498,7 +517,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "TimelineClipListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -509,7 +528,7 @@ class TimelineAPI:
 
     def _all_clips_serialize(
         self,
-        timeline_request,
+        timeline_all_clips_request,
         _request_auth,
         _content_type,
         _headers,
@@ -535,8 +554,8 @@ class TimelineAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if timeline_request is not None:
-            _body_params = timeline_request
+        if timeline_all_clips_request is not None:
+            _body_params = timeline_all_clips_request
 
 
         # set the HTTP header `Accept`
@@ -859,7 +878,7 @@ class TimelineAPI:
     @validate_call
     def child_count(
         self,
-        timeline_request: TimelineRequest,
+        timeline_child_count_request: TimelineChildCountRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -872,13 +891,13 @@ class TimelineAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> ScalarResult:
         """Return the number of direct child timelines.
 
         Return the number of direct child timelines.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_child_count_request: (required)
+        :type timeline_child_count_request: TimelineChildCountRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -902,7 +921,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._child_count_serialize(
-            timeline_request=timeline_request,
+            timeline_child_count_request=timeline_child_count_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -910,7 +929,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ScalarResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -926,7 +945,7 @@ class TimelineAPI:
     @validate_call
     def _child_count_with_http_info(
         self,
-        timeline_request: TimelineRequest,
+        timeline_child_count_request: TimelineChildCountRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -939,13 +958,13 @@ class TimelineAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[ScalarResult]:
         """Return the number of direct child timelines.
 
         Return the number of direct child timelines.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_child_count_request: (required)
+        :type timeline_child_count_request: TimelineChildCountRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -969,7 +988,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._child_count_serialize(
-            timeline_request=timeline_request,
+            timeline_child_count_request=timeline_child_count_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -977,7 +996,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ScalarResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -993,7 +1012,7 @@ class TimelineAPI:
     @validate_call
     def _child_count_without_preload_content(
         self,
-        timeline_request: TimelineRequest,
+        timeline_child_count_request: TimelineChildCountRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1011,8 +1030,8 @@ class TimelineAPI:
 
         Return the number of direct child timelines.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_child_count_request: (required)
+        :type timeline_child_count_request: TimelineChildCountRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1036,7 +1055,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._child_count_serialize(
-            timeline_request=timeline_request,
+            timeline_child_count_request=timeline_child_count_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1044,7 +1063,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ScalarResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1055,7 +1074,7 @@ class TimelineAPI:
 
     def _child_count_serialize(
         self,
-        timeline_request,
+        timeline_child_count_request,
         _request_auth,
         _content_type,
         _headers,
@@ -1081,8 +1100,8 @@ class TimelineAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if timeline_request is not None:
-            _body_params = timeline_request
+        if timeline_child_count_request is not None:
+            _body_params = timeline_child_count_request
 
 
         # set the HTTP header `Accept`
@@ -1132,7 +1151,7 @@ class TimelineAPI:
     @validate_call
     def clip_count(
         self,
-        timeline_request: TimelineRequest,
+        timeline_clip_count_request: TimelineClipCountRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1145,13 +1164,13 @@ class TimelineAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> ScalarResult:
         """Return the total number of clips across a timeline tree.
 
         Return the total number of clips across a timeline tree.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_clip_count_request: (required)
+        :type timeline_clip_count_request: TimelineClipCountRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1175,7 +1194,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._clip_count_serialize(
-            timeline_request=timeline_request,
+            timeline_clip_count_request=timeline_clip_count_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1183,7 +1202,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ScalarResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1199,7 +1218,7 @@ class TimelineAPI:
     @validate_call
     def _clip_count_with_http_info(
         self,
-        timeline_request: TimelineRequest,
+        timeline_clip_count_request: TimelineClipCountRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1212,13 +1231,13 @@ class TimelineAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[ScalarResult]:
         """Return the total number of clips across a timeline tree.
 
         Return the total number of clips across a timeline tree.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_clip_count_request: (required)
+        :type timeline_clip_count_request: TimelineClipCountRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1242,7 +1261,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._clip_count_serialize(
-            timeline_request=timeline_request,
+            timeline_clip_count_request=timeline_clip_count_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1250,7 +1269,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ScalarResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1266,7 +1285,7 @@ class TimelineAPI:
     @validate_call
     def _clip_count_without_preload_content(
         self,
-        timeline_request: TimelineRequest,
+        timeline_clip_count_request: TimelineClipCountRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1284,8 +1303,8 @@ class TimelineAPI:
 
         Return the total number of clips across a timeline tree.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_clip_count_request: (required)
+        :type timeline_clip_count_request: TimelineClipCountRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1309,7 +1328,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._clip_count_serialize(
-            timeline_request=timeline_request,
+            timeline_clip_count_request=timeline_clip_count_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1317,7 +1336,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ScalarResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1328,7 +1347,7 @@ class TimelineAPI:
 
     def _clip_count_serialize(
         self,
-        timeline_request,
+        timeline_clip_count_request,
         _request_auth,
         _content_type,
         _headers,
@@ -1354,8 +1373,8 @@ class TimelineAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if timeline_request is not None:
-            _body_params = timeline_request
+        if timeline_clip_count_request is not None:
+            _body_params = timeline_clip_count_request
 
 
         # set the HTTP header `Accept`
@@ -1405,7 +1424,7 @@ class TimelineAPI:
     @validate_call
     def duration(
         self,
-        timeline_request: TimelineRequest,
+        timeline_duration_request: TimelineDurationRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1418,13 +1437,13 @@ class TimelineAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> ScalarResult:
         """Return a timeline tree's latest clip end time.
 
         Return a timeline tree's latest clip end time.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_duration_request: (required)
+        :type timeline_duration_request: TimelineDurationRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1448,7 +1467,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._duration_serialize(
-            timeline_request=timeline_request,
+            timeline_duration_request=timeline_duration_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1456,7 +1475,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ScalarResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1472,7 +1491,7 @@ class TimelineAPI:
     @validate_call
     def _duration_with_http_info(
         self,
-        timeline_request: TimelineRequest,
+        timeline_duration_request: TimelineDurationRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1485,13 +1504,13 @@ class TimelineAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[ScalarResult]:
         """Return a timeline tree's latest clip end time.
 
         Return a timeline tree's latest clip end time.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_duration_request: (required)
+        :type timeline_duration_request: TimelineDurationRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1515,7 +1534,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._duration_serialize(
-            timeline_request=timeline_request,
+            timeline_duration_request=timeline_duration_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1523,7 +1542,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ScalarResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1539,7 +1558,7 @@ class TimelineAPI:
     @validate_call
     def _duration_without_preload_content(
         self,
-        timeline_request: TimelineRequest,
+        timeline_duration_request: TimelineDurationRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1557,8 +1576,8 @@ class TimelineAPI:
 
         Return a timeline tree's latest clip end time.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_duration_request: (required)
+        :type timeline_duration_request: TimelineDurationRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1582,7 +1601,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._duration_serialize(
-            timeline_request=timeline_request,
+            timeline_duration_request=timeline_duration_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1590,7 +1609,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ScalarResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1601,7 +1620,7 @@ class TimelineAPI:
 
     def _duration_serialize(
         self,
-        timeline_request,
+        timeline_duration_request,
         _request_auth,
         _content_type,
         _headers,
@@ -1627,8 +1646,8 @@ class TimelineAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if timeline_request is not None:
-            _body_params = timeline_request
+        if timeline_duration_request is not None:
+            _body_params = timeline_duration_request
 
 
         # set the HTTP header `Accept`
@@ -1678,7 +1697,7 @@ class TimelineAPI:
     @validate_call
     def flush(
         self,
-        timeline_request: TimelineRequest,
+        timeline_flush_request: TimelineFlushRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1691,13 +1710,13 @@ class TimelineAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> TimelineResult:
         """Flatten a timeline tree and resolve every clip to absolute time.
 
         Flatten a timeline tree and resolve every clip to absolute time.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_flush_request: (required)
+        :type timeline_flush_request: TimelineFlushRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1721,7 +1740,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._flush_serialize(
-            timeline_request=timeline_request,
+            timeline_flush_request=timeline_flush_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1729,7 +1748,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "TimelineResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1745,7 +1764,7 @@ class TimelineAPI:
     @validate_call
     def _flush_with_http_info(
         self,
-        timeline_request: TimelineRequest,
+        timeline_flush_request: TimelineFlushRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1758,13 +1777,13 @@ class TimelineAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[TimelineResult]:
         """Flatten a timeline tree and resolve every clip to absolute time.
 
         Flatten a timeline tree and resolve every clip to absolute time.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_flush_request: (required)
+        :type timeline_flush_request: TimelineFlushRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1788,7 +1807,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._flush_serialize(
-            timeline_request=timeline_request,
+            timeline_flush_request=timeline_flush_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1796,7 +1815,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "TimelineResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1812,7 +1831,7 @@ class TimelineAPI:
     @validate_call
     def _flush_without_preload_content(
         self,
-        timeline_request: TimelineRequest,
+        timeline_flush_request: TimelineFlushRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1830,8 +1849,8 @@ class TimelineAPI:
 
         Flatten a timeline tree and resolve every clip to absolute time.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_flush_request: (required)
+        :type timeline_flush_request: TimelineFlushRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1855,7 +1874,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._flush_serialize(
-            timeline_request=timeline_request,
+            timeline_flush_request=timeline_flush_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1863,7 +1882,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "TimelineResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1874,7 +1893,7 @@ class TimelineAPI:
 
     def _flush_serialize(
         self,
-        timeline_request,
+        timeline_flush_request,
         _request_auth,
         _content_type,
         _headers,
@@ -1900,8 +1919,8 @@ class TimelineAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if timeline_request is not None:
-            _body_params = timeline_request
+        if timeline_flush_request is not None:
+            _body_params = timeline_flush_request
 
 
         # set the HTTP header `Accept`
@@ -1951,7 +1970,7 @@ class TimelineAPI:
     @validate_call
     def group(
         self,
-        timeline_request: TimelineRequest,
+        timeline_group_request: TimelineGroupRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1964,13 +1983,13 @@ class TimelineAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> TimelineResult:
         """Add a child timeline group and return the updated timeline.
 
         Add a child timeline group and return the updated timeline.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_group_request: (required)
+        :type timeline_group_request: TimelineGroupRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1994,7 +2013,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._group_serialize(
-            timeline_request=timeline_request,
+            timeline_group_request=timeline_group_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2002,7 +2021,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "TimelineResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2018,7 +2037,7 @@ class TimelineAPI:
     @validate_call
     def _group_with_http_info(
         self,
-        timeline_request: TimelineRequest,
+        timeline_group_request: TimelineGroupRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2031,13 +2050,13 @@ class TimelineAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[TimelineResult]:
         """Add a child timeline group and return the updated timeline.
 
         Add a child timeline group and return the updated timeline.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_group_request: (required)
+        :type timeline_group_request: TimelineGroupRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2061,7 +2080,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._group_serialize(
-            timeline_request=timeline_request,
+            timeline_group_request=timeline_group_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2069,7 +2088,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "TimelineResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2085,7 +2104,7 @@ class TimelineAPI:
     @validate_call
     def _group_without_preload_content(
         self,
-        timeline_request: TimelineRequest,
+        timeline_group_request: TimelineGroupRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2103,8 +2122,8 @@ class TimelineAPI:
 
         Add a child timeline group and return the updated timeline.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_group_request: (required)
+        :type timeline_group_request: TimelineGroupRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2128,7 +2147,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._group_serialize(
-            timeline_request=timeline_request,
+            timeline_group_request=timeline_group_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2136,7 +2155,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "TimelineResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2147,7 +2166,7 @@ class TimelineAPI:
 
     def _group_serialize(
         self,
-        timeline_request,
+        timeline_group_request,
         _request_auth,
         _content_type,
         _headers,
@@ -2173,8 +2192,8 @@ class TimelineAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if timeline_request is not None:
-            _body_params = timeline_request
+        if timeline_group_request is not None:
+            _body_params = timeline_group_request
 
 
         # set the HTTP header `Accept`
@@ -2224,7 +2243,7 @@ class TimelineAPI:
     @validate_call
     def merge(
         self,
-        timeline_request: TimelineRequest,
+        timeline_merge_request: TimelineMergeRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2237,13 +2256,13 @@ class TimelineAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> TimelineResult:
         """Overlay another timeline's clips and children onto a timeline.
 
         Overlay another timeline's clips and children onto a timeline.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_merge_request: (required)
+        :type timeline_merge_request: TimelineMergeRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2267,7 +2286,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._merge_serialize(
-            timeline_request=timeline_request,
+            timeline_merge_request=timeline_merge_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2275,7 +2294,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "TimelineResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2291,7 +2310,7 @@ class TimelineAPI:
     @validate_call
     def _merge_with_http_info(
         self,
-        timeline_request: TimelineRequest,
+        timeline_merge_request: TimelineMergeRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2304,13 +2323,13 @@ class TimelineAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[TimelineResult]:
         """Overlay another timeline's clips and children onto a timeline.
 
         Overlay another timeline's clips and children onto a timeline.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_merge_request: (required)
+        :type timeline_merge_request: TimelineMergeRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2334,7 +2353,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._merge_serialize(
-            timeline_request=timeline_request,
+            timeline_merge_request=timeline_merge_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2342,7 +2361,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "TimelineResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2358,7 +2377,7 @@ class TimelineAPI:
     @validate_call
     def _merge_without_preload_content(
         self,
-        timeline_request: TimelineRequest,
+        timeline_merge_request: TimelineMergeRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2376,8 +2395,8 @@ class TimelineAPI:
 
         Overlay another timeline's clips and children onto a timeline.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_merge_request: (required)
+        :type timeline_merge_request: TimelineMergeRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2401,7 +2420,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._merge_serialize(
-            timeline_request=timeline_request,
+            timeline_merge_request=timeline_merge_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2409,7 +2428,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "TimelineResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2420,7 +2439,7 @@ class TimelineAPI:
 
     def _merge_serialize(
         self,
-        timeline_request,
+        timeline_merge_request,
         _request_auth,
         _content_type,
         _headers,
@@ -2446,8 +2465,8 @@ class TimelineAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if timeline_request is not None:
-            _body_params = timeline_request
+        if timeline_merge_request is not None:
+            _body_params = timeline_merge_request
 
 
         # set the HTTP header `Accept`
@@ -2497,7 +2516,7 @@ class TimelineAPI:
     @validate_call
     def new(
         self,
-        timeline_request: TimelineRequest,
+        body: Dict[str, Any],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2510,13 +2529,13 @@ class TimelineAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> TimelineResult:
         """Create an empty timeline model.
 
         Create an empty timeline model.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param body: (required)
+        :type body: object
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2540,7 +2559,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._new_serialize(
-            timeline_request=timeline_request,
+            body=body,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2548,7 +2567,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "TimelineResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2564,7 +2583,7 @@ class TimelineAPI:
     @validate_call
     def _new_with_http_info(
         self,
-        timeline_request: TimelineRequest,
+        body: Dict[str, Any],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2577,13 +2596,13 @@ class TimelineAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[TimelineResult]:
         """Create an empty timeline model.
 
         Create an empty timeline model.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param body: (required)
+        :type body: object
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2607,7 +2626,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._new_serialize(
-            timeline_request=timeline_request,
+            body=body,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2615,7 +2634,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "TimelineResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2631,7 +2650,7 @@ class TimelineAPI:
     @validate_call
     def _new_without_preload_content(
         self,
-        timeline_request: TimelineRequest,
+        body: Dict[str, Any],
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2649,8 +2668,8 @@ class TimelineAPI:
 
         Create an empty timeline model.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param body: (required)
+        :type body: object
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2674,7 +2693,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._new_serialize(
-            timeline_request=timeline_request,
+            body=body,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2682,7 +2701,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "TimelineResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2693,7 +2712,7 @@ class TimelineAPI:
 
     def _new_serialize(
         self,
-        timeline_request,
+        body,
         _request_auth,
         _content_type,
         _headers,
@@ -2719,8 +2738,8 @@ class TimelineAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if timeline_request is not None:
-            _body_params = timeline_request
+        if body is not None:
+            _body_params = body
 
 
         # set the HTTP header `Accept`
@@ -2770,7 +2789,7 @@ class TimelineAPI:
     @validate_call
     def repeat(
         self,
-        timeline_request: TimelineRequest,
+        timeline_repeat_request: TimelineRepeatRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2783,13 +2802,13 @@ class TimelineAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> TimelineResult:
         """Tile a timeline several times, optionally ping-ponging alternate copies.
 
         Tile a timeline several times, optionally ping-ponging alternate copies.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_repeat_request: (required)
+        :type timeline_repeat_request: TimelineRepeatRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2813,7 +2832,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._repeat_serialize(
-            timeline_request=timeline_request,
+            timeline_repeat_request=timeline_repeat_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2821,7 +2840,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "TimelineResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2837,7 +2856,7 @@ class TimelineAPI:
     @validate_call
     def _repeat_with_http_info(
         self,
-        timeline_request: TimelineRequest,
+        timeline_repeat_request: TimelineRepeatRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2850,13 +2869,13 @@ class TimelineAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[TimelineResult]:
         """Tile a timeline several times, optionally ping-ponging alternate copies.
 
         Tile a timeline several times, optionally ping-ponging alternate copies.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_repeat_request: (required)
+        :type timeline_repeat_request: TimelineRepeatRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2880,7 +2899,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._repeat_serialize(
-            timeline_request=timeline_request,
+            timeline_repeat_request=timeline_repeat_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2888,7 +2907,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "TimelineResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2904,7 +2923,7 @@ class TimelineAPI:
     @validate_call
     def _repeat_without_preload_content(
         self,
-        timeline_request: TimelineRequest,
+        timeline_repeat_request: TimelineRepeatRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2922,8 +2941,8 @@ class TimelineAPI:
 
         Tile a timeline several times, optionally ping-ponging alternate copies.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_repeat_request: (required)
+        :type timeline_repeat_request: TimelineRepeatRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2947,7 +2966,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._repeat_serialize(
-            timeline_request=timeline_request,
+            timeline_repeat_request=timeline_repeat_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2955,7 +2974,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "TimelineResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2966,7 +2985,7 @@ class TimelineAPI:
 
     def _repeat_serialize(
         self,
-        timeline_request,
+        timeline_repeat_request,
         _request_auth,
         _content_type,
         _headers,
@@ -2992,8 +3011,8 @@ class TimelineAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if timeline_request is not None:
-            _body_params = timeline_request
+        if timeline_repeat_request is not None:
+            _body_params = timeline_repeat_request
 
 
         # set the HTTP header `Accept`
@@ -3043,7 +3062,7 @@ class TimelineAPI:
     @validate_call
     def reverse(
         self,
-        timeline_request: TimelineRequest,
+        timeline_reverse_request: TimelineReverseRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3056,13 +3075,13 @@ class TimelineAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> TimelineResult:
         """Reverse a timeline in time about a start and end time.
 
         Reverse a timeline in time about a start and end time.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_reverse_request: (required)
+        :type timeline_reverse_request: TimelineReverseRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3086,7 +3105,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._reverse_serialize(
-            timeline_request=timeline_request,
+            timeline_reverse_request=timeline_reverse_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3094,7 +3113,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "TimelineResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3110,7 +3129,7 @@ class TimelineAPI:
     @validate_call
     def _reverse_with_http_info(
         self,
-        timeline_request: TimelineRequest,
+        timeline_reverse_request: TimelineReverseRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3123,13 +3142,13 @@ class TimelineAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[TimelineResult]:
         """Reverse a timeline in time about a start and end time.
 
         Reverse a timeline in time about a start and end time.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_reverse_request: (required)
+        :type timeline_reverse_request: TimelineReverseRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3153,7 +3172,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._reverse_serialize(
-            timeline_request=timeline_request,
+            timeline_reverse_request=timeline_reverse_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3161,7 +3180,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "TimelineResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3177,7 +3196,7 @@ class TimelineAPI:
     @validate_call
     def _reverse_without_preload_content(
         self,
-        timeline_request: TimelineRequest,
+        timeline_reverse_request: TimelineReverseRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3195,8 +3214,8 @@ class TimelineAPI:
 
         Reverse a timeline in time about a start and end time.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_reverse_request: (required)
+        :type timeline_reverse_request: TimelineReverseRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3220,7 +3239,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._reverse_serialize(
-            timeline_request=timeline_request,
+            timeline_reverse_request=timeline_reverse_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3228,7 +3247,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "TimelineResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3239,7 +3258,7 @@ class TimelineAPI:
 
     def _reverse_serialize(
         self,
-        timeline_request,
+        timeline_reverse_request,
         _request_auth,
         _content_type,
         _headers,
@@ -3265,8 +3284,8 @@ class TimelineAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if timeline_request is not None:
-            _body_params = timeline_request
+        if timeline_reverse_request is not None:
+            _body_params = timeline_reverse_request
 
 
         # set the HTTP header `Accept`
@@ -3316,7 +3335,7 @@ class TimelineAPI:
     @validate_call
     def scale(
         self,
-        timeline_request: TimelineRequest,
+        timeline_scale_request: TimelineScaleRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3329,13 +3348,13 @@ class TimelineAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> TimelineResult:
         """Scale a timeline in time about an anchor by a factor.
 
         Scale a timeline in time about an anchor by a factor.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_scale_request: (required)
+        :type timeline_scale_request: TimelineScaleRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3359,7 +3378,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._scale_serialize(
-            timeline_request=timeline_request,
+            timeline_scale_request=timeline_scale_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3367,7 +3386,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "TimelineResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3383,7 +3402,7 @@ class TimelineAPI:
     @validate_call
     def _scale_with_http_info(
         self,
-        timeline_request: TimelineRequest,
+        timeline_scale_request: TimelineScaleRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3396,13 +3415,13 @@ class TimelineAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[TimelineResult]:
         """Scale a timeline in time about an anchor by a factor.
 
         Scale a timeline in time about an anchor by a factor.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_scale_request: (required)
+        :type timeline_scale_request: TimelineScaleRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3426,7 +3445,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._scale_serialize(
-            timeline_request=timeline_request,
+            timeline_scale_request=timeline_scale_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3434,7 +3453,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "TimelineResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3450,7 +3469,7 @@ class TimelineAPI:
     @validate_call
     def _scale_without_preload_content(
         self,
-        timeline_request: TimelineRequest,
+        timeline_scale_request: TimelineScaleRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3468,8 +3487,8 @@ class TimelineAPI:
 
         Scale a timeline in time about an anchor by a factor.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_scale_request: (required)
+        :type timeline_scale_request: TimelineScaleRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3493,7 +3512,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._scale_serialize(
-            timeline_request=timeline_request,
+            timeline_scale_request=timeline_scale_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3501,7 +3520,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "TimelineResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3512,7 +3531,7 @@ class TimelineAPI:
 
     def _scale_serialize(
         self,
-        timeline_request,
+        timeline_scale_request,
         _request_auth,
         _content_type,
         _headers,
@@ -3538,8 +3557,8 @@ class TimelineAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if timeline_request is not None:
-            _body_params = timeline_request
+        if timeline_scale_request is not None:
+            _body_params = timeline_scale_request
 
 
         # set the HTTP header `Accept`
@@ -3589,7 +3608,7 @@ class TimelineAPI:
     @validate_call
     def shift(
         self,
-        timeline_request: TimelineRequest,
+        timeline_shift_request: TimelineShiftRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3602,13 +3621,13 @@ class TimelineAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> TimelineResult:
         """Shift a timeline and its children by a delta in milliseconds.
 
         Shift a timeline and its children by a delta in milliseconds.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_shift_request: (required)
+        :type timeline_shift_request: TimelineShiftRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3632,7 +3651,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._shift_serialize(
-            timeline_request=timeline_request,
+            timeline_shift_request=timeline_shift_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3640,7 +3659,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "TimelineResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3656,7 +3675,7 @@ class TimelineAPI:
     @validate_call
     def _shift_with_http_info(
         self,
-        timeline_request: TimelineRequest,
+        timeline_shift_request: TimelineShiftRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3669,13 +3688,13 @@ class TimelineAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[TimelineResult]:
         """Shift a timeline and its children by a delta in milliseconds.
 
         Shift a timeline and its children by a delta in milliseconds.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_shift_request: (required)
+        :type timeline_shift_request: TimelineShiftRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3699,7 +3718,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._shift_serialize(
-            timeline_request=timeline_request,
+            timeline_shift_request=timeline_shift_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3707,7 +3726,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "TimelineResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3723,7 +3742,7 @@ class TimelineAPI:
     @validate_call
     def _shift_without_preload_content(
         self,
-        timeline_request: TimelineRequest,
+        timeline_shift_request: TimelineShiftRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3741,8 +3760,8 @@ class TimelineAPI:
 
         Shift a timeline and its children by a delta in milliseconds.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_shift_request: (required)
+        :type timeline_shift_request: TimelineShiftRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3766,7 +3785,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._shift_serialize(
-            timeline_request=timeline_request,
+            timeline_shift_request=timeline_shift_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3774,7 +3793,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "TimelineResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3785,7 +3804,7 @@ class TimelineAPI:
 
     def _shift_serialize(
         self,
-        timeline_request,
+        timeline_shift_request,
         _request_auth,
         _content_type,
         _headers,
@@ -3811,8 +3830,8 @@ class TimelineAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if timeline_request is not None:
-            _body_params = timeline_request
+        if timeline_shift_request is not None:
+            _body_params = timeline_shift_request
 
 
         # set the HTTP header `Accept`
@@ -3862,7 +3881,7 @@ class TimelineAPI:
     @validate_call
     def slice(
         self,
-        timeline_request: TimelineRequest,
+        timeline_slice_request: TimelineSliceRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3875,13 +3894,13 @@ class TimelineAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> TimelineResult:
         """Extract a sub-timeline over a time range and rebase it to zero.
 
         Extract a sub-timeline over a time range and rebase it to zero.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_slice_request: (required)
+        :type timeline_slice_request: TimelineSliceRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3905,7 +3924,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._slice_serialize(
-            timeline_request=timeline_request,
+            timeline_slice_request=timeline_slice_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3913,7 +3932,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "TimelineResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3929,7 +3948,7 @@ class TimelineAPI:
     @validate_call
     def _slice_with_http_info(
         self,
-        timeline_request: TimelineRequest,
+        timeline_slice_request: TimelineSliceRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3942,13 +3961,13 @@ class TimelineAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[TimelineResult]:
         """Extract a sub-timeline over a time range and rebase it to zero.
 
         Extract a sub-timeline over a time range and rebase it to zero.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_slice_request: (required)
+        :type timeline_slice_request: TimelineSliceRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3972,7 +3991,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._slice_serialize(
-            timeline_request=timeline_request,
+            timeline_slice_request=timeline_slice_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3980,7 +3999,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "TimelineResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3996,7 +4015,7 @@ class TimelineAPI:
     @validate_call
     def _slice_without_preload_content(
         self,
-        timeline_request: TimelineRequest,
+        timeline_slice_request: TimelineSliceRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4014,8 +4033,8 @@ class TimelineAPI:
 
         Extract a sub-timeline over a time range and rebase it to zero.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_slice_request: (required)
+        :type timeline_slice_request: TimelineSliceRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4039,7 +4058,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._slice_serialize(
-            timeline_request=timeline_request,
+            timeline_slice_request=timeline_slice_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4047,7 +4066,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "TimelineResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4058,7 +4077,7 @@ class TimelineAPI:
 
     def _slice_serialize(
         self,
-        timeline_request,
+        timeline_slice_request,
         _request_auth,
         _content_type,
         _headers,
@@ -4084,8 +4103,8 @@ class TimelineAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if timeline_request is not None:
-            _body_params = timeline_request
+        if timeline_slice_request is not None:
+            _body_params = timeline_slice_request
 
 
         # set the HTTP header `Accept`
@@ -4135,7 +4154,7 @@ class TimelineAPI:
     @validate_call
     def stagger(
         self,
-        timeline_request: TimelineRequest,
+        timeline_stagger_request: TimelineStaggerRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4148,13 +4167,13 @@ class TimelineAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> TimelineResult:
         """Offset each clip in a timeline by an index times a step.
 
         Offset each clip in a timeline by an index times a step.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_stagger_request: (required)
+        :type timeline_stagger_request: TimelineStaggerRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4178,7 +4197,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._stagger_serialize(
-            timeline_request=timeline_request,
+            timeline_stagger_request=timeline_stagger_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4186,7 +4205,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "TimelineResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4202,7 +4221,7 @@ class TimelineAPI:
     @validate_call
     def _stagger_with_http_info(
         self,
-        timeline_request: TimelineRequest,
+        timeline_stagger_request: TimelineStaggerRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4215,13 +4234,13 @@ class TimelineAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[TimelineResult]:
         """Offset each clip in a timeline by an index times a step.
 
         Offset each clip in a timeline by an index times a step.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_stagger_request: (required)
+        :type timeline_stagger_request: TimelineStaggerRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4245,7 +4264,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._stagger_serialize(
-            timeline_request=timeline_request,
+            timeline_stagger_request=timeline_stagger_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4253,7 +4272,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "TimelineResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4269,7 +4288,7 @@ class TimelineAPI:
     @validate_call
     def _stagger_without_preload_content(
         self,
-        timeline_request: TimelineRequest,
+        timeline_stagger_request: TimelineStaggerRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4287,8 +4306,8 @@ class TimelineAPI:
 
         Offset each clip in a timeline by an index times a step.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_stagger_request: (required)
+        :type timeline_stagger_request: TimelineStaggerRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4312,7 +4331,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._stagger_serialize(
-            timeline_request=timeline_request,
+            timeline_stagger_request=timeline_stagger_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4320,7 +4339,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "TimelineResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4331,7 +4350,7 @@ class TimelineAPI:
 
     def _stagger_serialize(
         self,
-        timeline_request,
+        timeline_stagger_request,
         _request_auth,
         _content_type,
         _headers,
@@ -4357,8 +4376,8 @@ class TimelineAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if timeline_request is not None:
-            _body_params = timeline_request
+        if timeline_stagger_request is not None:
+            _body_params = timeline_stagger_request
 
 
         # set the HTTP header `Accept`
@@ -4408,7 +4427,7 @@ class TimelineAPI:
     @validate_call
     def time_range(
         self,
-        timeline_request: TimelineRequest,
+        timeline_time_range_request: TimelineTimeRangeRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4421,13 +4440,13 @@ class TimelineAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> OptionalTimeRangeResult:
         """Return a timeline's occupied start and end time, or null when empty.
 
         Return a timeline's occupied start and end time, or null when empty.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_time_range_request: (required)
+        :type timeline_time_range_request: TimelineTimeRangeRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4451,7 +4470,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._time_range_serialize(
-            timeline_request=timeline_request,
+            timeline_time_range_request=timeline_time_range_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4459,7 +4478,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "OptionalTimeRangeResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4475,7 +4494,7 @@ class TimelineAPI:
     @validate_call
     def _time_range_with_http_info(
         self,
-        timeline_request: TimelineRequest,
+        timeline_time_range_request: TimelineTimeRangeRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4488,13 +4507,13 @@ class TimelineAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[OptionalTimeRangeResult]:
         """Return a timeline's occupied start and end time, or null when empty.
 
         Return a timeline's occupied start and end time, or null when empty.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_time_range_request: (required)
+        :type timeline_time_range_request: TimelineTimeRangeRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4518,7 +4537,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._time_range_serialize(
-            timeline_request=timeline_request,
+            timeline_time_range_request=timeline_time_range_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4526,7 +4545,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "OptionalTimeRangeResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4542,7 +4561,7 @@ class TimelineAPI:
     @validate_call
     def _time_range_without_preload_content(
         self,
-        timeline_request: TimelineRequest,
+        timeline_time_range_request: TimelineTimeRangeRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4560,8 +4579,8 @@ class TimelineAPI:
 
         Return a timeline's occupied start and end time, or null when empty.
 
-        :param timeline_request: (required)
-        :type timeline_request: TimelineRequest
+        :param timeline_time_range_request: (required)
+        :type timeline_time_range_request: TimelineTimeRangeRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4585,7 +4604,7 @@ class TimelineAPI:
         """ # noqa: E501
 
         _param = self._time_range_serialize(
-            timeline_request=timeline_request,
+            timeline_time_range_request=timeline_time_range_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4593,7 +4612,7 @@ class TimelineAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "OptionalTimeRangeResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4604,7 +4623,7 @@ class TimelineAPI:
 
     def _time_range_serialize(
         self,
-        timeline_request,
+        timeline_time_range_request,
         _request_auth,
         _content_type,
         _headers,
@@ -4630,8 +4649,8 @@ class TimelineAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if timeline_request is not None:
-            _body_params = timeline_request
+        if timeline_time_range_request is not None:
+            _body_params = timeline_time_range_request
 
 
         # set the HTTP header `Accept`

@@ -4,8 +4,21 @@ import java.util.List;
 import java.util.Map;
 
 import moe.tochi.osbtk.api.EasingAPI;
-import moe.tochi.osbtk.client.EasingHelperOptions;
 import moe.tochi.osbtk.model.EasingSegmentInput;
+import moe.tochi.osbtk.client.EasingAmplifyBezierOptions;
+import moe.tochi.osbtk.client.EasingAmplifyEasingOptions;
+import moe.tochi.osbtk.client.EasingBezierValueOptions;
+import moe.tochi.osbtk.client.EasingBlendEasingOptions;
+import moe.tochi.osbtk.client.EasingComposeEasingOptions;
+import moe.tochi.osbtk.client.EasingMirrorEasingOptions;
+import moe.tochi.osbtk.client.EasingPingPongEasingOptions;
+import moe.tochi.osbtk.client.EasingRemapEasingOptions;
+import moe.tochi.osbtk.client.EasingRepeatEasingOptions;
+import moe.tochi.osbtk.client.EasingReverseEasingOptions;
+import moe.tochi.osbtk.client.EasingSampleBezierOptions;
+import moe.tochi.osbtk.client.EasingSampleEasingOptions;
+import moe.tochi.osbtk.client.EasingStaggerEasingOptions;
+import moe.tochi.osbtk.client.EasingStretchEasingOptions;
 import shared.Examples;
 
 /** Easing helper client: amplification, blending, remapping, sampling and generic call. */
@@ -23,14 +36,14 @@ public final class Easing {
                 Examples.map(
                         "amplify",
                                 easing.amplifyEasing(
-                                        EasingHelperOptions.builder()
+                                        EasingAmplifyEasingOptions.builder()
                                                 .easing(inQuad)
                                                 .t(0.5)
                                                 .amount(2.0)
                                                 .build()),
                         "amplifyBezier",
                                 easing.amplifyBezier(
-                                        EasingHelperOptions.builder()
+                                        EasingAmplifyBezierOptions.builder()
                                                 .x1(0.42)
                                                 .y1(0.0)
                                                 .x2(0.58)
@@ -40,7 +53,7 @@ public final class Easing {
                                                 .build()),
                         "bezier",
                                 easing.bezierValue(
-                                        EasingHelperOptions.builder()
+                                        EasingBezierValueOptions.builder()
                                                 .x1(0.42)
                                                 .y1(0.0)
                                                 .x2(0.58)
@@ -49,7 +62,7 @@ public final class Easing {
                                                 .build()),
                         "blend",
                                 easing.blendEasing(
-                                        EasingHelperOptions.builder()
+                                        EasingBlendEasingOptions.builder()
                                                 .a(inQuad)
                                                 .b(outQuad)
                                                 .t(0.5)
@@ -61,26 +74,26 @@ public final class Easing {
                                         Map.of("easing", "InQuad", "t", 0.5)),
                         "compose",
                                 easing.composeEasing(
-                                        EasingHelperOptions.builder()
+                                        EasingComposeEasingOptions.builder()
                                                 .outer(outQuad)
                                                 .inner(inQuad)
                                                 .t(0.5)
                                                 .build()),
                         "mirror",
                                 easing.mirrorEasing(
-                                        EasingHelperOptions.builder()
+                                        EasingMirrorEasingOptions.builder()
                                                 .easing(inQuad)
                                                 .t(0.25)
                                                 .build()),
                         "pingPong",
                                 easing.pingPongEasing(
-                                        EasingHelperOptions.builder()
+                                        EasingPingPongEasingOptions.builder()
                                                 .easing(inQuad)
                                                 .t(0.75)
                                                 .build()),
                         "remap",
                                 easing.remapEasing(
-                                        EasingHelperOptions.builder()
+                                        EasingRemapEasingOptions.builder()
                                                 .segments(
                                                         List.of(
                                                                 new EasingSegmentInput()
@@ -99,26 +112,26 @@ public final class Easing {
                                                 .build()),
                         "repeat",
                                 easing.repeatEasing(
-                                        EasingHelperOptions.builder()
+                                        EasingRepeatEasingOptions.builder()
                                                 .easing(inQuad)
                                                 .t(1.25)
                                                 .count(2)
                                                 .build()),
                         "reverse",
                                 easing.reverseEasing(
-                                        EasingHelperOptions.builder()
+                                        EasingReverseEasingOptions.builder()
                                                 .easing(inQuad)
                                                 .t(0.25)
                                                 .build()),
                         "sample",
                                 easing.sampleEasing(
-                                        EasingHelperOptions.builder()
+                                        EasingSampleEasingOptions.builder()
                                                 .easing(inQuad)
                                                 .count(5)
                                                 .build()),
                         "sampleBezier",
                                 easing.sampleBezier(
-                                        EasingHelperOptions.builder()
+                                        EasingSampleBezierOptions.builder()
                                                 .x1(0.42)
                                                 .y1(0.0)
                                                 .x2(0.58)
@@ -127,13 +140,13 @@ public final class Easing {
                                                 .build()),
                         "stagger",
                                 easing.staggerEasing(
-                                        EasingHelperOptions.builder()
+                                        EasingStaggerEasingOptions.builder()
                                                 .index(3)
                                                 .step(100.0)
                                                 .build()),
                         "stretch",
                                 easing.stretchEasing(
-                                        EasingHelperOptions.builder()
+                                        EasingStretchEasingOptions.builder()
                                                 .easing(inQuad)
                                                 .t(50.0)
                                                 .from(0.0)

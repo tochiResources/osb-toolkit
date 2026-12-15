@@ -23,7 +23,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let custom_eased = client.core.easing_value(EasingValueOptions {
         t: 0.5,
         easing: None,
-        cubic_bezier: Some(vec![0.42, 0.0, 0.58, 1.0]),
+        cubic_bezier: Some(osb_sdk::models::CubicBezierEasing::new(0.42, 0.0, 0.58, 1.0)),
     })?;
     let origin_vector = client.core.get_origin_vector(GetOriginVectorOptions {
         origin: OsbOrigin::Centre,

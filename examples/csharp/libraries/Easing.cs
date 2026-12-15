@@ -19,10 +19,10 @@ public static class Easing
         var results = new
         {
             amplify = osb.EasingHelpers.AmplifyEasing(
-                new EasingHelperOptions { Easing = EasingValue.InQuad, T = 0.5, Amount = 2 }
+                new EasingAmplifyEasingOptions { Easing = EasingValue.InQuad, T = 0.5, Amount = 2 }
             ),
             amplifyBezier = osb.EasingHelpers.AmplifyBezier(
-                new EasingHelperOptions
+                new EasingAmplifyBezierOptions
                 {
                     X1 = 0.42,
                     Y1 = 0,
@@ -33,7 +33,7 @@ public static class Easing
                 }
             ),
             bezier = osb.EasingHelpers.BezierValue(
-                new EasingHelperOptions
+                new EasingBezierValueOptions
                 {
                     X1 = 0.42,
                     Y1 = 0,
@@ -43,7 +43,7 @@ public static class Easing
                 }
             ),
             blend = osb.EasingHelpers.BlendEasing(
-                new EasingHelperOptions
+                new EasingBlendEasingOptions
                 {
                     A = EasingValue.InQuad,
                     B = EasingValue.OutQuad,
@@ -60,7 +60,7 @@ public static class Easing
                 }
             ),
             compose = osb.EasingHelpers.ComposeEasing(
-                new EasingHelperOptions
+                new EasingComposeEasingOptions
                 {
                     Outer = EasingValue.OutQuad,
                     Inner = EasingValue.InQuad,
@@ -68,13 +68,13 @@ public static class Easing
                 }
             ),
             mirror = osb.EasingHelpers.MirrorEasing(
-                new EasingHelperOptions { Easing = EasingValue.InQuad, T = 0.25 }
+                new EasingMirrorEasingOptions { Easing = EasingValue.InQuad, T = 0.25 }
             ),
             pingPong = osb.EasingHelpers.PingPongEasing(
-                new EasingHelperOptions { Easing = EasingValue.InQuad, T = 0.75 }
+                new EasingPingPongEasingOptions { Easing = EasingValue.InQuad, T = 0.75 }
             ),
             remap = osb.EasingHelpers.RemapEasing(
-                new EasingHelperOptions
+                new EasingRemapEasingOptions
                 {
                     Segments =
                     [
@@ -97,7 +97,7 @@ public static class Easing
                 }
             ),
             repeat = osb.EasingHelpers.RepeatEasing(
-                new EasingHelperOptions
+                new EasingRepeatEasingOptions
                 {
                     Easing = EasingValue.InQuad,
                     T = 1.25,
@@ -105,13 +105,13 @@ public static class Easing
                 }
             ),
             reverse = osb.EasingHelpers.ReverseEasing(
-                new EasingHelperOptions { Easing = EasingValue.InQuad, T = 0.25 }
+                new EasingReverseEasingOptions { Easing = EasingValue.InQuad, T = 0.25 }
             ),
             sample = osb.EasingHelpers.SampleEasing(
-                new EasingHelperOptions { Easing = EasingValue.InQuad, Count = 5 }
+                new EasingSampleEasingOptions { Easing = EasingValue.InQuad, Count = 5 }
             ),
             sampleBezier = osb.EasingHelpers.SampleBezier(
-                new EasingHelperOptions
+                new EasingSampleBezierOptions
                 {
                     X1 = 0.42,
                     Y1 = 0,
@@ -121,10 +121,10 @@ public static class Easing
                 }
             ),
             stagger = osb.EasingHelpers.StaggerEasing(
-                new EasingHelperOptions { Index = 3, Step = 100 }
+                new EasingStaggerEasingOptions { Index = 3, Step = 100 }
             ),
             stretch = osb.EasingHelpers.StretchEasing(
-                new EasingHelperOptions
+                new EasingStretchEasingOptions
                 {
                     Easing = EasingValue.InQuad,
                     T = 50,

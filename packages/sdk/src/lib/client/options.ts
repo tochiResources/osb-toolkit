@@ -5,10 +5,12 @@ import type { Camera2dInput } from '../models/Camera2dInput';
 import type { Camera3dInput } from '../models/Camera3dInput';
 import type { Camera3dKind } from '../models/Camera3dKind';
 import type { Camera3dState } from '../models/Camera3dState';
+import type { Channel2d } from '../models/Channel2d';
 import type { Color4 } from '../models/Color4';
 import type { ColorStopInput } from '../models/ColorStopInput';
 import type { CommandValue } from '../models/CommandValue';
 import type { ControlPoint } from '../models/ControlPoint';
+import type { CubicBezierEasing } from '../models/CubicBezierEasing';
 import type { CurveSpec } from '../models/CurveSpec';
 import type { Easing } from '../models/Easing';
 import type { EasingSegmentInput } from '../models/EasingSegmentInput';
@@ -40,6 +42,7 @@ import type { Storyboard } from '../models/Storyboard';
 import type { StoryboardCommand } from '../models/StoryboardCommand';
 import type { StoryboardCommandKind } from '../models/StoryboardCommandKind';
 import type { TextOptionsInput } from '../models/TextOptionsInput';
+import type { TimelineTree } from '../models/TimelineTree';
 import type { Vector2 } from '../models/Vector2';
 import type { Vector3 } from '../models/Vector3';
 
@@ -307,120 +310,835 @@ export function isCamera3dToScreenSpaceOptions(value: unknown): value is Camera3
 }
 
 /**
- * A color helper's typed input.
+ * A `Color.adjustHue` request.
  */
-export interface ColorOptions {
+export interface ColorAdjustHueOptions {
+    /**
+     * The input color.
+     */
+    color: Color4;
+    /**
+     * The hue rotation in degrees.
+     */
+    degrees: number;
+}
+
+/** Type guard for {@link ColorAdjustHueOptions}. */
+export function isColorAdjustHueOptions(value: unknown): value is ColorAdjustHueOptions {
+    return typeof value === 'object' && value !== null && ('color' in value && 'degrees' in value);
+}
+
+/**
+ * A `Color.applyChannel` request.
+ */
+export interface ColorApplyChannelOptions {
     /**
      * The target alpha.
      */
     alpha?: number | null;
     /**
-     * The operation amount/weight.
+     * The operation amount.
      */
     amount?: number | null;
     /**
-     * A color keyframe channel.
+     * The color keyframe channel.
      */
-    channel?: unknown;
+    channel: Channel2d;
     /**
-     * The `color` value.
-     */
-    color?: Color4 | null;
-    /**
-     * The component index for setComponent.
+     * The component index.
      */
     component?: number | null;
-    /**
-     * The gradient channel sample count.
-     */
-    count?: number | null;
     /**
      * The hue rotation in degrees.
      */
     degrees?: number | null;
     /**
-     * A vec4 delta for offset/offsetChannel/randomize.
+     * The named color operation.
      */
-    delta?: unknown;
-    /**
-     * The gradient channel range end.
-     */
-    end?: number | null;
-    /**
-     * A vec4 factor for scale/scaleChannel.
-     */
-    factor?: unknown;
-    /**
-     * The maximum vec4 for randomize.
-     */
-    max?: unknown;
-    /**
-     * The minimum vec4 for randomize.
-     */
-    min?: unknown;
-    /**
-     * The named color operation for `apply`/`applyChannel`.
-     */
-    op?: string | null;
+    op: string;
     /**
      * The `other` value.
      */
     other?: Color4 | null;
     /**
-     * Whether gradients repeat.
-     */
-    repeat?: boolean | null;
-    /**
-     * The randomization seed.
-     */
-    seed?: number | null;
-    /**
-     * The color space (`rgb`, `hsl`, `hsv`, `oklab`).
+     * The color space.
      */
     space?: string | null;
     /**
-     * The gradient channel range start.
+     * The component value.
      */
-    start?: number | null;
+    value?: number | null;
     /**
-     * Gradient stops.
-     */
-    stops?: ColorStopInput[] | null;
-    /**
-     * The gradient sample time.
-     */
-    t?: number | null;
-    /**
-     * A numeric value (setComponent/fromSpace vector).
-     */
-    value?: unknown;
-    /**
-     * The mixing/tint weight.
+     * The mixing weight.
      */
     weight?: number | null;
 }
 
-/** Type guard for {@link ColorOptions}. */
-export function isColorOptions(value: unknown): value is ColorOptions {
-    return typeof value === 'object' && value !== null && ('alpha' in value || 'amount' in value || 'channel' in value || 'color' in value || 'component' in value || 'count' in value || 'degrees' in value || 'delta' in value || 'end' in value || 'factor' in value || 'max' in value || 'min' in value || 'op' in value || 'other' in value || 'repeat' in value || 'seed' in value || 'space' in value || 'start' in value || 'stops' in value || 't' in value || 'value' in value || 'weight' in value);
+/** Type guard for {@link ColorApplyChannelOptions}. */
+export function isColorApplyChannelOptions(value: unknown): value is ColorApplyChannelOptions {
+    return typeof value === 'object' && value !== null && ('channel' in value && 'op' in value);
 }
 
 /**
- * A 2D command helper's typed input.
+ * A `Color.apply` request.
  */
-export interface CommandHelperOptions {
+export interface ColorApplyOptions {
     /**
-     * The scaling anchor time.
+     * The target alpha.
      */
-    anchor?: number | null;
+    alpha?: number | null;
     /**
-     * The split time.
+     * The operation amount.
      */
-    at?: number | null;
+    amount?: number | null;
     /**
-     * The alignment beat duration.
+     * The input color.
+     */
+    color: Color4;
+    /**
+     * The component index.
+     */
+    component?: number | null;
+    /**
+     * The hue rotation in degrees.
+     */
+    degrees?: number | null;
+    /**
+     * The named color operation.
+     */
+    op: string;
+    /**
+     * The `other` value.
+     */
+    other?: Color4 | null;
+    /**
+     * The color space.
+     */
+    space?: string | null;
+    /**
+     * The component value.
+     */
+    value?: number | null;
+    /**
+     * The mixing weight.
+     */
+    weight?: number | null;
+}
+
+/** Type guard for {@link ColorApplyOptions}. */
+export function isColorApplyOptions(value: unknown): value is ColorApplyOptions {
+    return typeof value === 'object' && value !== null && ('color' in value && 'op' in value);
+}
+
+/**
+ * A `Color.complement` request.
+ */
+export interface ColorComplementOptions {
+    /**
+     * The input color.
+     */
+    color: Color4;
+}
+
+/** Type guard for {@link ColorComplementOptions}. */
+export function isColorComplementOptions(value: unknown): value is ColorComplementOptions {
+    return typeof value === 'object' && value !== null && ('color' in value);
+}
+
+/**
+ * A `Color.darken` request.
+ */
+export interface ColorDarkenOptions {
+    /**
+     * The operation amount.
+     */
+    amount: number;
+    /**
+     * The input color.
+     */
+    color: Color4;
+}
+
+/** Type guard for {@link ColorDarkenOptions}. */
+export function isColorDarkenOptions(value: unknown): value is ColorDarkenOptions {
+    return typeof value === 'object' && value !== null && ('amount' in value && 'color' in value);
+}
+
+/**
+ * A `Color.desaturate` request.
+ */
+export interface ColorDesaturateOptions {
+    /**
+     * The operation amount.
+     */
+    amount: number;
+    /**
+     * The input color.
+     */
+    color: Color4;
+}
+
+/** Type guard for {@link ColorDesaturateOptions}. */
+export function isColorDesaturateOptions(value: unknown): value is ColorDesaturateOptions {
+    return typeof value === 'object' && value !== null && ('amount' in value && 'color' in value);
+}
+
+/**
+ * A `Color.fadeIn` request.
+ */
+export interface ColorFadeInOptions {
+    /**
+     * The operation amount.
+     */
+    amount: number;
+    /**
+     * The input color.
+     */
+    color: Color4;
+}
+
+/** Type guard for {@link ColorFadeInOptions}. */
+export function isColorFadeInOptions(value: unknown): value is ColorFadeInOptions {
+    return typeof value === 'object' && value !== null && ('amount' in value && 'color' in value);
+}
+
+/**
+ * A `Color.fadeOut` request.
+ */
+export interface ColorFadeOutOptions {
+    /**
+     * The operation amount.
+     */
+    amount: number;
+    /**
+     * The input color.
+     */
+    color: Color4;
+}
+
+/** Type guard for {@link ColorFadeOutOptions}. */
+export function isColorFadeOutOptions(value: unknown): value is ColorFadeOutOptions {
+    return typeof value === 'object' && value !== null && ('amount' in value && 'color' in value);
+}
+
+/**
+ * A `Color.fade` request.
+ */
+export interface ColorFadeOptions {
+    /**
+     * The target alpha.
+     */
+    alpha: number;
+    /**
+     * The input color.
+     */
+    color: Color4;
+}
+
+/** Type guard for {@link ColorFadeOptions}. */
+export function isColorFadeOptions(value: unknown): value is ColorFadeOptions {
+    return typeof value === 'object' && value !== null && ('alpha' in value && 'color' in value);
+}
+
+/**
+ * A `Color.fromSpace` request.
+ */
+export interface ColorFromSpaceOptions {
+    /**
+     * The color space (default `rgb`).
+     */
+    space?: string | null;
+    /**
+     * The color components in the source space.
+     */
+    value: number[];
+}
+
+/** Type guard for {@link ColorFromSpaceOptions}. */
+export function isColorFromSpaceOptions(value: unknown): value is ColorFromSpaceOptions {
+    return typeof value === 'object' && value !== null && ('value' in value);
+}
+
+/**
+ * A `Color.gradientChannel` request.
+ */
+export interface ColorGradientChannelOptions {
+    /**
+     * The sample count (default `16`).
+     */
+    count?: number | null;
+    /**
+     * The range end.
+     */
+    end?: number | null;
+    /**
+     * Whether the gradient repeats.
+     */
+    repeat?: boolean | null;
+    /**
+     * The color space (default `rgb`).
+     */
+    space?: string | null;
+    /**
+     * The range start.
+     */
+    start?: number | null;
+    /**
+     * The gradient stops.
+     */
+    stops: ColorStopInput[];
+}
+
+/** Type guard for {@link ColorGradientChannelOptions}. */
+export function isColorGradientChannelOptions(value: unknown): value is ColorGradientChannelOptions {
+    return typeof value === 'object' && value !== null && ('stops' in value);
+}
+
+/**
+ * A `Color.gradient` request.
+ */
+export interface ColorGradientOptions {
+    /**
+     * Whether the gradient repeats.
+     */
+    repeat?: boolean | null;
+    /**
+     * The color space (default `rgb`).
+     */
+    space?: string | null;
+    /**
+     * The gradient stops.
+     */
+    stops: ColorStopInput[];
+    /**
+     * The sample time.
+     */
+    t: number;
+}
+
+/** Type guard for {@link ColorGradientOptions}. */
+export function isColorGradientOptions(value: unknown): value is ColorGradientOptions {
+    return typeof value === 'object' && value !== null && ('stops' in value && 't' in value);
+}
+
+/**
+ * A `Color.grayscale` request.
+ */
+export interface ColorGrayscaleOptions {
+    /**
+     * The input color.
+     */
+    color: Color4;
+}
+
+/** Type guard for {@link ColorGrayscaleOptions}. */
+export function isColorGrayscaleOptions(value: unknown): value is ColorGrayscaleOptions {
+    return typeof value === 'object' && value !== null && ('color' in value);
+}
+
+/**
+ * A `Color.invert` request.
+ */
+export interface ColorInvertOptions {
+    /**
+     * The input color.
+     */
+    color: Color4;
+}
+
+/** Type guard for {@link ColorInvertOptions}. */
+export function isColorInvertOptions(value: unknown): value is ColorInvertOptions {
+    return typeof value === 'object' && value !== null && ('color' in value);
+}
+
+/**
+ * A `Color.lighten` request.
+ */
+export interface ColorLightenOptions {
+    /**
+     * The operation amount.
+     */
+    amount: number;
+    /**
+     * The input color.
+     */
+    color: Color4;
+}
+
+/** Type guard for {@link ColorLightenOptions}. */
+export function isColorLightenOptions(value: unknown): value is ColorLightenOptions {
+    return typeof value === 'object' && value !== null && ('amount' in value && 'color' in value);
+}
+
+/**
+ * A `Color.mix` request.
+ */
+export interface ColorMixOptions {
+    /**
+     * The input color.
+     */
+    color: Color4;
+    /**
+     * The second color.
+     */
+    other: Color4;
+    /**
+     * The color space (default `rgb`).
+     */
+    space?: string | null;
+    /**
+     * The mixing weight (default `0.5`).
+     */
+    weight?: number | null;
+}
+
+/** Type guard for {@link ColorMixOptions}. */
+export function isColorMixOptions(value: unknown): value is ColorMixOptions {
+    return typeof value === 'object' && value !== null && ('color' in value && 'other' in value);
+}
+
+/**
+ * A `Color.offsetChannel` request.
+ */
+export interface ColorOffsetChannelOptions {
+    /**
+     * The color keyframe channel.
+     */
+    channel: Channel2d;
+    /**
+     * The per-component delta.
+     */
+    delta: number[];
+    /**
+     * The color space (default `rgb`).
+     */
+    space?: string | null;
+}
+
+/** Type guard for {@link ColorOffsetChannelOptions}. */
+export function isColorOffsetChannelOptions(value: unknown): value is ColorOffsetChannelOptions {
+    return typeof value === 'object' && value !== null && ('channel' in value && 'delta' in value);
+}
+
+/**
+ * A `Color.offset` request.
+ */
+export interface ColorOffsetOptions {
+    /**
+     * The input color.
+     */
+    color: Color4;
+    /**
+     * The per-component delta.
+     */
+    delta: number[];
+    /**
+     * The color space (default `rgb`).
+     */
+    space?: string | null;
+}
+
+/** Type guard for {@link ColorOffsetOptions}. */
+export function isColorOffsetOptions(value: unknown): value is ColorOffsetOptions {
+    return typeof value === 'object' && value !== null && ('color' in value && 'delta' in value);
+}
+
+/**
+ * A `Color.opacify` request.
+ */
+export interface ColorOpacifyOptions {
+    /**
+     * The operation amount.
+     */
+    amount: number;
+    /**
+     * The input color.
+     */
+    color: Color4;
+}
+
+/** Type guard for {@link ColorOpacifyOptions}. */
+export function isColorOpacifyOptions(value: unknown): value is ColorOpacifyOptions {
+    return typeof value === 'object' && value !== null && ('amount' in value && 'color' in value);
+}
+
+/**
+ * A `Color.randomizeChannel` request.
+ */
+export interface ColorRandomizeChannelOptions {
+    /**
+     * The color keyframe channel.
+     */
+    channel: Channel2d;
+    /**
+     * The maximum component offset.
+     */
+    max?: number[] | null;
+    /**
+     * The minimum component offset.
+     */
+    min?: number[] | null;
+    /**
+     * The deterministic randomization seed.
+     */
+    seed?: number | null;
+    /**
+     * The color space (default `rgb`).
+     */
+    space?: string | null;
+}
+
+/** Type guard for {@link ColorRandomizeChannelOptions}. */
+export function isColorRandomizeChannelOptions(value: unknown): value is ColorRandomizeChannelOptions {
+    return typeof value === 'object' && value !== null && ('channel' in value);
+}
+
+/**
+ * A `Color.randomize` request.
+ */
+export interface ColorRandomizeOptions {
+    /**
+     * The input color.
+     */
+    color: Color4;
+    /**
+     * The maximum component offset.
+     */
+    max?: number[] | null;
+    /**
+     * The minimum component offset.
+     */
+    min?: number[] | null;
+    /**
+     * The deterministic randomization seed.
+     */
+    seed?: number | null;
+    /**
+     * The color space (default `rgb`).
+     */
+    space?: string | null;
+}
+
+/** Type guard for {@link ColorRandomizeOptions}. */
+export function isColorRandomizeOptions(value: unknown): value is ColorRandomizeOptions {
+    return typeof value === 'object' && value !== null && ('color' in value);
+}
+
+/**
+ * A `Color.rotateHue` request.
+ */
+export interface ColorRotateHueOptions {
+    /**
+     * The input color.
+     */
+    color: Color4;
+    /**
+     * The hue rotation in degrees.
+     */
+    degrees: number;
+}
+
+/** Type guard for {@link ColorRotateHueOptions}. */
+export function isColorRotateHueOptions(value: unknown): value is ColorRotateHueOptions {
+    return typeof value === 'object' && value !== null && ('color' in value && 'degrees' in value);
+}
+
+/**
+ * A `Color.saturate` request.
+ */
+export interface ColorSaturateOptions {
+    /**
+     * The operation amount.
+     */
+    amount: number;
+    /**
+     * The input color.
+     */
+    color: Color4;
+}
+
+/** Type guard for {@link ColorSaturateOptions}. */
+export function isColorSaturateOptions(value: unknown): value is ColorSaturateOptions {
+    return typeof value === 'object' && value !== null && ('amount' in value && 'color' in value);
+}
+
+/**
+ * A `Color.scaleChannel` request.
+ */
+export interface ColorScaleChannelOptions {
+    /**
+     * The color keyframe channel.
+     */
+    channel: Channel2d;
+    /**
+     * The per-component factor.
+     */
+    factor: number[];
+    /**
+     * The color space (default `rgb`).
+     */
+    space?: string | null;
+}
+
+/** Type guard for {@link ColorScaleChannelOptions}. */
+export function isColorScaleChannelOptions(value: unknown): value is ColorScaleChannelOptions {
+    return typeof value === 'object' && value !== null && ('channel' in value && 'factor' in value);
+}
+
+/**
+ * A `Color.scale` request.
+ */
+export interface ColorScaleOptions {
+    /**
+     * The input color.
+     */
+    color: Color4;
+    /**
+     * The per-component factor.
+     */
+    factor: number[];
+    /**
+     * The color space (default `rgb`).
+     */
+    space?: string | null;
+}
+
+/** Type guard for {@link ColorScaleOptions}. */
+export function isColorScaleOptions(value: unknown): value is ColorScaleOptions {
+    return typeof value === 'object' && value !== null && ('color' in value && 'factor' in value);
+}
+
+/**
+ * A `Color.setComponent` request.
+ */
+export interface ColorSetComponentOptions {
+    /**
+     * The input color.
+     */
+    color: Color4;
+    /**
+     * The component index.
+     */
+    component: number;
+    /**
+     * The color space (default `rgb`).
+     */
+    space?: string | null;
+    /**
+     * The new component value.
+     */
+    value: number;
+}
+
+/** Type guard for {@link ColorSetComponentOptions}. */
+export function isColorSetComponentOptions(value: unknown): value is ColorSetComponentOptions {
+    return typeof value === 'object' && value !== null && ('color' in value && 'component' in value && 'value' in value);
+}
+
+/**
+ * A `Color.shade` request.
+ */
+export interface ColorShadeOptions {
+    /**
+     * The input color.
+     */
+    color: Color4;
+    /**
+     * The color space (default `rgb`).
+     */
+    space?: string | null;
+    /**
+     * The shade weight (default `0.5`).
+     */
+    weight?: number | null;
+}
+
+/** Type guard for {@link ColorShadeOptions}. */
+export function isColorShadeOptions(value: unknown): value is ColorShadeOptions {
+    return typeof value === 'object' && value !== null && ('color' in value);
+}
+
+/**
+ * A `Color.tint` request.
+ */
+export interface ColorTintOptions {
+    /**
+     * The input color.
+     */
+    color: Color4;
+    /**
+     * The color space (default `rgb`).
+     */
+    space?: string | null;
+    /**
+     * The tint weight (default `0.5`).
+     */
+    weight?: number | null;
+}
+
+/** Type guard for {@link ColorTintOptions}. */
+export function isColorTintOptions(value: unknown): value is ColorTintOptions {
+    return typeof value === 'object' && value !== null && ('color' in value);
+}
+
+/**
+ * A `Color.toSpace` request.
+ */
+export interface ColorToSpaceOptions {
+    /**
+     * The input color.
+     */
+    color: Color4;
+    /**
+     * The color space (default `rgb`).
+     */
+    space?: string | null;
+}
+
+/** Type guard for {@link ColorToSpaceOptions}. */
+export function isColorToSpaceOptions(value: unknown): value is ColorToSpaceOptions {
+    return typeof value === 'object' && value !== null && ('color' in value);
+}
+
+/**
+ * A `Color.transparentize` request.
+ */
+export interface ColorTransparentizeOptions {
+    /**
+     * The operation amount.
+     */
+    amount: number;
+    /**
+     * The input color.
+     */
+    color: Color4;
+}
+
+/** Type guard for {@link ColorTransparentizeOptions}. */
+export function isColorTransparentizeOptions(value: unknown): value is ColorTransparentizeOptions {
+    return typeof value === 'object' && value !== null && ('amount' in value && 'color' in value);
+}
+
+/**
+ * A `Color.withAlpha` request.
+ */
+export interface ColorWithAlphaOptions {
+    /**
+     * The target alpha.
+     */
+    alpha: number;
+    /**
+     * The input color.
+     */
+    color: Color4;
+}
+
+/** Type guard for {@link ColorWithAlphaOptions}. */
+export function isColorWithAlphaOptions(value: unknown): value is ColorWithAlphaOptions {
+    return typeof value === 'object' && value !== null && ('alpha' in value && 'color' in value);
+}
+
+/**
+ * A `Command.alignCommands` request.
+ */
+export interface CommandAlignCommandsOptions {
+    /**
+     * The beat duration.
      */
     beat?: number | null;
+    /**
+     * The input commands.
+     */
+    commands: StoryboardCommand[];
+    /**
+     * The alignment offset.
+     */
+    offset?: number | null;
+    /**
+     * The alignment subdivision.
+     */
+    subdivision?: number | null;
+    /**
+     * The value quantization step.
+     */
+    valueStep?: number | null;
+}
+
+/** Type guard for {@link CommandAlignCommandsOptions}. */
+export function isCommandAlignCommandsOptions(value: unknown): value is CommandAlignCommandsOptions {
+    return typeof value === 'object' && value !== null && ('commands' in value);
+}
+
+/**
+ * A `Command.applyBezier` request.
+ */
+export interface CommandApplyBezierOptions {
+    /**
+     * The input commands.
+     */
+    commands: StoryboardCommand[];
+    /**
+     * The command kind.
+     */
+    kind: StoryboardCommandKind;
+    /**
+     * The sample count.
+     */
+    samples?: number | null;
+    /**
+     * The cubic-bezier x1 control point.
+     */
+    x1: number;
+    /**
+     * The cubic-bezier x2 control point.
+     */
+    x2: number;
+    /**
+     * The cubic-bezier y1 control point.
+     */
+    y1: number;
+    /**
+     * The cubic-bezier y2 control point.
+     */
+    y2: number;
+}
+
+/** Type guard for {@link CommandApplyBezierOptions}. */
+export function isCommandApplyBezierOptions(value: unknown): value is CommandApplyBezierOptions {
+    return typeof value === 'object' && value !== null && ('commands' in value && 'kind' in value && 'x1' in value && 'x2' in value && 'y1' in value && 'y2' in value);
+}
+
+/**
+ * A `Command.applyEasing` request.
+ */
+export interface CommandApplyEasingOptions {
+    /**
+     * The input commands.
+     */
+    commands: StoryboardCommand[];
+    /**
+     * The easing function.
+     */
+    easing: Easing;
+    /**
+     * The command kind.
+     */
+    kind: StoryboardCommandKind;
+    /**
+     * The sample count.
+     */
+    samples?: number | null;
+}
+
+/** Type guard for {@link CommandApplyEasingOptions}. */
+export function isCommandApplyEasingOptions(value: unknown): value is CommandApplyEasingOptions {
+    return typeof value === 'object' && value !== null && ('commands' in value && 'easing' in value && 'kind' in value);
+}
+
+/**
+ * A `Command.duplicateCommands` request.
+ */
+export interface CommandDuplicateCommandsOptions {
     /**
      * The input commands.
      */
@@ -430,25 +1148,143 @@ export interface CommandHelperOptions {
      */
     count?: number | null;
     /**
-     * The shift delta.
+     * The duplication time offset.
      */
-    delta?: number | null;
+    offset?: number | null;
+}
+
+/** Type guard for {@link CommandDuplicateCommandsOptions}. */
+export function isCommandDuplicateCommandsOptions(value: unknown): value is CommandDuplicateCommandsOptions {
+    return typeof value === 'object' && value !== null && ('commands' in value);
+}
+
+/**
+ * A `Command.filterCommands` request.
+ */
+export interface CommandFilterCommandsOptions {
     /**
-     * The `easing` value.
+     * The input commands.
      */
-    easing?: Easing | null;
+    commands: StoryboardCommand[];
     /**
-     * The range end time.
+     * The range end.
      */
     end?: number | null;
-    /**
-     * The scaling factor.
-     */
-    factor?: number | null;
     /**
      * The `kind` value.
      */
     kind?: StoryboardCommandKind | null;
+    /**
+     * The range start.
+     */
+    start?: number | null;
+}
+
+/** Type guard for {@link CommandFilterCommandsOptions}. */
+export function isCommandFilterCommandsOptions(value: unknown): value is CommandFilterCommandsOptions {
+    return typeof value === 'object' && value !== null && ('commands' in value);
+}
+
+/**
+ * A `Command.flattenCommands` request.
+ */
+export interface CommandFlattenCommandsOptions {
+    /**
+     * The input commands.
+     */
+    commands: StoryboardCommand[];
+    /**
+     * The `kind` value.
+     */
+    kind?: StoryboardCommandKind | null;
+    /**
+     * The flatten mode.
+     */
+    mode?: string | null;
+    /**
+     * The constant value when `mode` is `value`.
+     */
+    value?: number | null;
+}
+
+/** Type guard for {@link CommandFlattenCommandsOptions}. */
+export function isCommandFlattenCommandsOptions(value: unknown): value is CommandFlattenCommandsOptions {
+    return typeof value === 'object' && value !== null && ('commands' in value);
+}
+
+/**
+ * A `Command.mapCommands` request.
+ */
+export interface CommandMapCommandsOptions {
+    /**
+     * The input commands.
+     */
+    commands: StoryboardCommand[];
+    /**
+     * The value offset.
+     */
+    valueOffset?: number | null;
+    /**
+     * The value scale.
+     */
+    valueScale?: number | null;
+}
+
+/** Type guard for {@link CommandMapCommandsOptions}. */
+export function isCommandMapCommandsOptions(value: unknown): value is CommandMapCommandsOptions {
+    return typeof value === 'object' && value !== null && ('commands' in value);
+}
+
+/**
+ * A `Command.mergeCommands` request.
+ */
+export interface CommandMergeCommandsOptions {
+    /**
+     * The input commands.
+     */
+    commands: StoryboardCommand[];
+    /**
+     * The merge tolerance.
+     */
+    tolerance?: number | null;
+}
+
+/** Type guard for {@link CommandMergeCommandsOptions}. */
+export function isCommandMergeCommandsOptions(value: unknown): value is CommandMergeCommandsOptions {
+    return typeof value === 'object' && value !== null && ('commands' in value);
+}
+
+/**
+ * A `Command.quantizeCommands` request.
+ */
+export interface CommandQuantizeCommandsOptions {
+    /**
+     * The input commands.
+     */
+    commands: StoryboardCommand[];
+    /**
+     * The time quantization step.
+     */
+    timeStep?: number | null;
+    /**
+     * The value quantization step.
+     */
+    valueStep?: number | null;
+}
+
+/** Type guard for {@link CommandQuantizeCommandsOptions}. */
+export function isCommandQuantizeCommandsOptions(value: unknown): value is CommandQuantizeCommandsOptions {
+    return typeof value === 'object' && value !== null && ('commands' in value);
+}
+
+/**
+ * A `Command.randomizeCommands` request.
+ */
+export interface CommandRandomizeCommandsOptions {
+    /**
+     * The input commands.
+     */
+    commands: StoryboardCommand[];
     /**
      * The randomization maximum.
      */
@@ -458,69 +1294,40 @@ export interface CommandHelperOptions {
      */
     min?: number | null;
     /**
-     * The flatten mode.
-     */
-    mode?: string | null;
-    /**
-     * The duplication time offset.
-     */
-    offset?: number | null;
-    /**
-     * The easing sample count.
-     */
-    samples?: number | null;
-    /**
-     * The randomization seed.
+     * The deterministic randomization seed.
      */
     seed?: number | null;
-    /**
-     * The range start time.
-     */
-    start?: number | null;
-    /**
-     * The alignment subdivision.
-     */
-    subdivision?: number | null;
-    /**
-     * The quantize time step.
-     */
-    timeStep?: number | null;
-    /**
-     * The merge tolerance.
-     */
-    tolerance?: number | null;
-    /**
-     * The value offset for mapCommands.
-     */
-    valueOffset?: number | null;
-    /**
-     * The value scale for mapCommands.
-     */
-    valueScale?: number | null;
-    /**
-     * The alignment/quantize value step.
-     */
-    valueStep?: number | null;
-    /**
-     * The cubic-bezier x1 control point.
-     */
-    x1?: number | null;
-    /**
-     * The cubic-bezier x2 control point.
-     */
-    x2?: number | null;
-    /**
-     * The cubic-bezier y1 control point.
-     */
-    y1?: number | null;
-    /**
-     * The cubic-bezier y2 control point.
-     */
-    y2?: number | null;
 }
 
-/** Type guard for {@link CommandHelperOptions}. */
-export function isCommandHelperOptions(value: unknown): value is CommandHelperOptions {
+/** Type guard for {@link CommandRandomizeCommandsOptions}. */
+export function isCommandRandomizeCommandsOptions(value: unknown): value is CommandRandomizeCommandsOptions {
+    return typeof value === 'object' && value !== null && ('commands' in value);
+}
+
+/**
+ * A `Command.removeCommands` request.
+ */
+export interface CommandRemoveCommandsOptions {
+    /**
+     * The input commands.
+     */
+    commands: StoryboardCommand[];
+    /**
+     * The range end.
+     */
+    end?: number | null;
+    /**
+     * The `kind` value.
+     */
+    kind?: StoryboardCommandKind | null;
+    /**
+     * The range start.
+     */
+    start?: number | null;
+}
+
+/** Type guard for {@link CommandRemoveCommandsOptions}. */
+export function isCommandRemoveCommandsOptions(value: unknown): value is CommandRemoveCommandsOptions {
     return typeof value === 'object' && value !== null && ('commands' in value);
 }
 
@@ -530,13 +1337,13 @@ export function isCommandHelperOptions(value: unknown): value is CommandHelperOp
  */
 export interface CommandOptions {
     /**
-     * An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+     * The `cubicBezier` value.
      */
-    cubicBezier?: number[] | null;
+    cubicBezier?: CubicBezierEasingInput | null;
     /**
      * The easing function.
      */
-    easing: Easing;
+    easing: CommandEasing;
     /**
      * The end value (scalar, point or color).
      */
@@ -576,6 +1383,136 @@ export interface CommandOptions {
 /** Type guard for {@link CommandOptions}. */
 export function isCommandOptions(value: unknown): value is CommandOptions {
     return typeof value === 'object' && value !== null && ('easing' in value && 'endTime' in value && 'kind' in value && 'startTime' in value);
+}
+
+/**
+ * A `Command.reverseCommands` request.
+ */
+export interface CommandReverseCommandsOptions {
+    /**
+     * The input commands.
+     */
+    commands: StoryboardCommand[];
+    /**
+     * The range end.
+     */
+    end: number;
+    /**
+     * The range start.
+     */
+    start: number;
+}
+
+/** Type guard for {@link CommandReverseCommandsOptions}. */
+export function isCommandReverseCommandsOptions(value: unknown): value is CommandReverseCommandsOptions {
+    return typeof value === 'object' && value !== null && ('commands' in value && 'end' in value && 'start' in value);
+}
+
+/**
+ * A `Command.scaleCommands` request.
+ */
+export interface CommandScaleCommandsOptions {
+    /**
+     * The scaling anchor time.
+     */
+    anchor?: number | null;
+    /**
+     * The input commands.
+     */
+    commands: StoryboardCommand[];
+    /**
+     * The scaling factor.
+     */
+    factor: number;
+}
+
+/** Type guard for {@link CommandScaleCommandsOptions}. */
+export function isCommandScaleCommandsOptions(value: unknown): value is CommandScaleCommandsOptions {
+    return typeof value === 'object' && value !== null && ('commands' in value && 'factor' in value);
+}
+
+/**
+ * A `Command.selectCommands` request.
+ */
+export interface CommandSelectCommandsOptions {
+    /**
+     * The input commands.
+     */
+    commands: StoryboardCommand[];
+    /**
+     * The range end.
+     */
+    end?: number | null;
+    /**
+     * The `kind` value.
+     */
+    kind?: StoryboardCommandKind | null;
+    /**
+     * The range start.
+     */
+    start?: number | null;
+}
+
+/** Type guard for {@link CommandSelectCommandsOptions}. */
+export function isCommandSelectCommandsOptions(value: unknown): value is CommandSelectCommandsOptions {
+    return typeof value === 'object' && value !== null && ('commands' in value);
+}
+
+/**
+ * A `Command.setEasing` request.
+ */
+export interface CommandSetEasingOptions {
+    /**
+     * The input commands.
+     */
+    commands: StoryboardCommand[];
+    /**
+     * The easing function.
+     */
+    easing: Easing;
+}
+
+/** Type guard for {@link CommandSetEasingOptions}. */
+export function isCommandSetEasingOptions(value: unknown): value is CommandSetEasingOptions {
+    return typeof value === 'object' && value !== null && ('commands' in value && 'easing' in value);
+}
+
+/**
+ * A `Command.shiftCommands` request.
+ */
+export interface CommandShiftCommandsOptions {
+    /**
+     * The input commands.
+     */
+    commands: StoryboardCommand[];
+    /**
+     * The shift delta.
+     */
+    delta: number;
+}
+
+/** Type guard for {@link CommandShiftCommandsOptions}. */
+export function isCommandShiftCommandsOptions(value: unknown): value is CommandShiftCommandsOptions {
+    return typeof value === 'object' && value !== null && ('commands' in value && 'delta' in value);
+}
+
+/**
+ * A `Command.splitCommands` request.
+ */
+export interface CommandSplitCommandsOptions {
+    /**
+     * The split time.
+     */
+    at: number;
+    /**
+     * The input commands.
+     */
+    commands: StoryboardCommand[];
+}
+
+/** Type guard for {@link CommandSplitCommandsOptions}. */
+export function isCommandSplitCommandsOptions(value: unknown): value is CommandSplitCommandsOptions {
+    return typeof value === 'object' && value !== null && ('at' in value && 'commands' in value);
 }
 
 /**
@@ -843,82 +1780,337 @@ export function isDifficultyRangeOptions(value: unknown): value is DifficultyRan
 }
 
 /**
- * An easing helper's typed input.
+ * A `Easing.amplifyBezier` request.
  */
-export interface EasingHelperOptions {
+export interface EasingAmplifyBezierOptions {
     /**
-     * The `a` value.
-     */
-    a?: Easing | null;
-    /**
-     * The amplification amount.
+     * The amplification amount (default `2`).
      */
     amount?: number | null;
     /**
-     * The `b` value.
-     */
-    b?: Easing | null;
-    /**
-     * The repeat/sample count.
-     */
-    count?: number | null;
-    /**
-     * The `easing` value.
-     */
-    easing?: Easing | null;
-    /**
-     * The remap range start.
-     */
-    from?: number | null;
-    /**
-     * The stagger index.
-     */
-    index?: number | null;
-    /**
-     * The `inner` value.
-     */
-    inner?: Easing | null;
-    /**
-     * The `outer` value.
-     */
-    outer?: Easing | null;
-    /**
-     * The piecewise remap segments.
-     */
-    segments?: EasingSegmentInput[] | null;
-    /**
-     * The stagger step.
-     */
-    step?: number | null;
-    /**
      * The normalized time.
      */
-    t?: number | null;
-    /**
-     * The remap range end.
-     */
-    to?: number | null;
+    t: number;
     /**
      * The cubic-bezier x1 control point.
      */
-    x1?: number | null;
+    x1: number;
     /**
      * The cubic-bezier x2 control point.
      */
-    x2?: number | null;
+    x2: number;
     /**
      * The cubic-bezier y1 control point.
      */
-    y1?: number | null;
+    y1: number;
     /**
      * The cubic-bezier y2 control point.
      */
-    y2?: number | null;
+    y2: number;
 }
 
-/** Type guard for {@link EasingHelperOptions}. */
-export function isEasingHelperOptions(value: unknown): value is EasingHelperOptions {
-    return typeof value === 'object' && value !== null && ('a' in value || 'amount' in value || 'b' in value || 'count' in value || 'easing' in value || 'from' in value || 'index' in value || 'inner' in value || 'outer' in value || 'segments' in value || 'step' in value || 't' in value || 'to' in value || 'x1' in value || 'x2' in value || 'y1' in value || 'y2' in value);
+/** Type guard for {@link EasingAmplifyBezierOptions}. */
+export function isEasingAmplifyBezierOptions(value: unknown): value is EasingAmplifyBezierOptions {
+    return typeof value === 'object' && value !== null && ('t' in value && 'x1' in value && 'x2' in value && 'y1' in value && 'y2' in value);
+}
+
+/**
+ * A `Easing.amplifyEasing` request.
+ */
+export interface EasingAmplifyEasingOptions {
+    /**
+     * The amplification amount.
+     */
+    amount: number;
+    /**
+     * The easing function.
+     */
+    easing: Easing;
+    /**
+     * The normalized time.
+     */
+    t: number;
+}
+
+/** Type guard for {@link EasingAmplifyEasingOptions}. */
+export function isEasingAmplifyEasingOptions(value: unknown): value is EasingAmplifyEasingOptions {
+    return typeof value === 'object' && value !== null && ('amount' in value && 'easing' in value && 't' in value);
+}
+
+/**
+ * A `Easing.bezierValue` request.
+ */
+export interface EasingBezierValueOptions {
+    /**
+     * The normalized time.
+     */
+    t: number;
+    /**
+     * The cubic-bezier x1 control point.
+     */
+    x1: number;
+    /**
+     * The cubic-bezier x2 control point.
+     */
+    x2: number;
+    /**
+     * The cubic-bezier y1 control point.
+     */
+    y1: number;
+    /**
+     * The cubic-bezier y2 control point.
+     */
+    y2: number;
+}
+
+/** Type guard for {@link EasingBezierValueOptions}. */
+export function isEasingBezierValueOptions(value: unknown): value is EasingBezierValueOptions {
+    return typeof value === 'object' && value !== null && ('t' in value && 'x1' in value && 'x2' in value && 'y1' in value && 'y2' in value);
+}
+
+/**
+ * A `Easing.blendEasing` request.
+ */
+export interface EasingBlendEasingOptions {
+    /**
+     * The first easing.
+     */
+    a: Easing;
+    /**
+     * The blend amount (default `0.5`).
+     */
+    amount?: number | null;
+    /**
+     * The second easing.
+     */
+    b: Easing;
+    /**
+     * The normalized time.
+     */
+    t: number;
+}
+
+/** Type guard for {@link EasingBlendEasingOptions}. */
+export function isEasingBlendEasingOptions(value: unknown): value is EasingBlendEasingOptions {
+    return typeof value === 'object' && value !== null && ('a' in value && 'b' in value && 't' in value);
+}
+
+/**
+ * A `Easing.composeEasing` request.
+ */
+export interface EasingComposeEasingOptions {
+    /**
+     * The inner easing.
+     */
+    inner: Easing;
+    /**
+     * The outer easing.
+     */
+    outer: Easing;
+    /**
+     * The normalized time.
+     */
+    t: number;
+}
+
+/** Type guard for {@link EasingComposeEasingOptions}. */
+export function isEasingComposeEasingOptions(value: unknown): value is EasingComposeEasingOptions {
+    return typeof value === 'object' && value !== null && ('inner' in value && 'outer' in value && 't' in value);
+}
+
+/**
+ * A `Easing.mirrorEasing` request.
+ */
+export interface EasingMirrorEasingOptions {
+    /**
+     * The easing function.
+     */
+    easing: Easing;
+    /**
+     * The normalized time.
+     */
+    t: number;
+}
+
+/** Type guard for {@link EasingMirrorEasingOptions}. */
+export function isEasingMirrorEasingOptions(value: unknown): value is EasingMirrorEasingOptions {
+    return typeof value === 'object' && value !== null && ('easing' in value && 't' in value);
+}
+
+/**
+ * A `Easing.pingPongEasing` request.
+ */
+export interface EasingPingPongEasingOptions {
+    /**
+     * The easing function.
+     */
+    easing: Easing;
+    /**
+     * The normalized time.
+     */
+    t: number;
+}
+
+/** Type guard for {@link EasingPingPongEasingOptions}. */
+export function isEasingPingPongEasingOptions(value: unknown): value is EasingPingPongEasingOptions {
+    return typeof value === 'object' && value !== null && ('easing' in value && 't' in value);
+}
+
+/**
+ * A `Easing.remapEasing` request.
+ */
+export interface EasingRemapEasingOptions {
+    /**
+     * The piecewise remap segments.
+     */
+    segments: EasingSegmentInput[];
+    /**
+     * The normalized time.
+     */
+    t: number;
+}
+
+/** Type guard for {@link EasingRemapEasingOptions}. */
+export function isEasingRemapEasingOptions(value: unknown): value is EasingRemapEasingOptions {
+    return typeof value === 'object' && value !== null && ('segments' in value && 't' in value);
+}
+
+/**
+ * A `Easing.repeatEasing` request.
+ */
+export interface EasingRepeatEasingOptions {
+    /**
+     * The repeat count (default `2`).
+     */
+    count?: number | null;
+    /**
+     * The easing function.
+     */
+    easing: Easing;
+    /**
+     * The normalized time.
+     */
+    t: number;
+}
+
+/** Type guard for {@link EasingRepeatEasingOptions}. */
+export function isEasingRepeatEasingOptions(value: unknown): value is EasingRepeatEasingOptions {
+    return typeof value === 'object' && value !== null && ('easing' in value && 't' in value);
+}
+
+/**
+ * A `Easing.reverseEasing` request.
+ */
+export interface EasingReverseEasingOptions {
+    /**
+     * The easing function.
+     */
+    easing: Easing;
+    /**
+     * The normalized time.
+     */
+    t: number;
+}
+
+/** Type guard for {@link EasingReverseEasingOptions}. */
+export function isEasingReverseEasingOptions(value: unknown): value is EasingReverseEasingOptions {
+    return typeof value === 'object' && value !== null && ('easing' in value && 't' in value);
+}
+
+/**
+ * A `Easing.sampleBezier` request.
+ */
+export interface EasingSampleBezierOptions {
+    /**
+     * The sample count (default `8`).
+     */
+    count?: number | null;
+    /**
+     * The cubic-bezier x1 control point.
+     */
+    x1: number;
+    /**
+     * The cubic-bezier x2 control point.
+     */
+    x2: number;
+    /**
+     * The cubic-bezier y1 control point.
+     */
+    y1: number;
+    /**
+     * The cubic-bezier y2 control point.
+     */
+    y2: number;
+}
+
+/** Type guard for {@link EasingSampleBezierOptions}. */
+export function isEasingSampleBezierOptions(value: unknown): value is EasingSampleBezierOptions {
+    return typeof value === 'object' && value !== null && ('x1' in value && 'x2' in value && 'y1' in value && 'y2' in value);
+}
+
+/**
+ * A `Easing.sampleEasing` request.
+ */
+export interface EasingSampleEasingOptions {
+    /**
+     * The sample count (default `8`).
+     */
+    count?: number | null;
+    /**
+     * The easing function.
+     */
+    easing: Easing;
+}
+
+/** Type guard for {@link EasingSampleEasingOptions}. */
+export function isEasingSampleEasingOptions(value: unknown): value is EasingSampleEasingOptions {
+    return typeof value === 'object' && value !== null && ('easing' in value);
+}
+
+/**
+ * A `Easing.staggerEasing` request.
+ */
+export interface EasingStaggerEasingOptions {
+    /**
+     * The stagger index.
+     */
+    index: number;
+    /**
+     * The stagger step.
+     */
+    step: number;
+}
+
+/** Type guard for {@link EasingStaggerEasingOptions}. */
+export function isEasingStaggerEasingOptions(value: unknown): value is EasingStaggerEasingOptions {
+    return typeof value === 'object' && value !== null && ('index' in value && 'step' in value);
+}
+
+/**
+ * A `Easing.stretchEasing` request.
+ */
+export interface EasingStretchEasingOptions {
+    /**
+     * The easing function.
+     */
+    easing: Easing;
+    /**
+     * The remap range start.
+     */
+    from: number;
+    /**
+     * The normalized time.
+     */
+    t: number;
+    /**
+     * The remap range end.
+     */
+    to: number;
+}
+
+/** Type guard for {@link EasingStretchEasingOptions}. */
+export function isEasingStretchEasingOptions(value: unknown): value is EasingStretchEasingOptions {
+    return typeof value === 'object' && value !== null && ('easing' in value && 'from' in value && 't' in value && 'to' in value);
 }
 
 /**
@@ -926,9 +2118,9 @@ export function isEasingHelperOptions(value: unknown): value is EasingHelperOpti
  */
 export interface EasingValueOptions {
     /**
-     * A CSS-style cubic-bezier's control points `[x1, y1, x2, y2]`.
+     * The `cubicBezier` value.
      */
-    cubicBezier?: number[] | null;
+    cubicBezier?: CubicBezierEasing | null;
     /**
      * The `easing` value.
      */
@@ -1528,13 +2720,13 @@ export function isGroupClearOptions(value: unknown): value is GroupClearOptions 
  */
 export interface GroupCommandOptions {
     /**
-     * An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+     * The `cubicBezier` value.
      */
-    cubicBezier?: number[] | null;
+    cubicBezier?: CubicBezierEasingInput | null;
     /**
      * The easing function.
      */
-    easing: Easing;
+    easing: CommandEasing;
     /**
      * The end value (scalar, point or color).
      */
@@ -1724,117 +2916,460 @@ export function isInScreenBoundsOptions(value: unknown): value is InScreenBounds
 }
 
 /**
- * A keyframe helper's typed input (channel/command transforms and constructors).
+ * A `Keyframe.alignKeyframes` request.
  */
-export interface KeyframeOptions {
-    /**
-     * The merge/blend amount.
-     */
-    amount?: number | null;
-    /**
-     * The pulse amplitude.
-     */
-    amplitude?: number | null;
-    /**
-     * The channel axis (`x`, `y` or `z`).
-     */
-    axis?: string | null;
-    /**
-     * The pulse base value.
-     */
-    base?: number | null;
+export interface KeyframeAlignKeyframesOptions {
     /**
      * The alignment beat duration.
      */
     beat?: number | null;
     /**
-     * A keyframe channel (`{ keys: [{ time, value: [...] }] }`).
+     * The `channel` value.
      */
-    channel?: unknown;
+    channel?: Channel2d | null;
     /**
      * A command list to transform through its keyframe channel.
      */
     commands?: StoryboardCommand[] | null;
     /**
-     * The repeat/resample/scatter count.
-     */
-    count?: number | null;
-    /**
-     * The simplification decimal precision.
-     */
-    decimals?: number | null;
-    /**
-     * The offset delta.
-     */
-    delta?: number | null;
-    /**
-     * A delta channel for offsetKeyframes.
-     */
-    deltaChannel?: unknown;
-    /**
-     * The pulse duration.
-     */
-    duration?: number | null;
-    /**
-     * The `easing` value.
-     */
-    easing?: Easing | null;
-    /**
-     * The range end time.
-     */
-    end?: number | null;
-    /**
-     * The scaling factor.
-     */
-    factor?: number | null;
-    /**
-     * The pulse frequency.
-     */
-    frequency?: number | null;
-    /**
-     * The stagger index.
-     */
-    index?: number | null;
-    /**
      * The `kind` value.
      */
     kind?: StoryboardCommandKind | null;
-    /**
-     * The maximum randomization value (number or vec3 array depending on op).
-     */
-    max?: unknown;
-    /**
-     * The minimum randomization value (number or vec3 array depending on op).
-     */
-    min?: unknown;
-    /**
-     * The flatten mode (`mean`, `first`, `last` or `value`).
-     */
-    mode?: string | null;
     /**
      * The alignment offset.
      */
     offset?: number | null;
     /**
-     * A second channel for mergeKeyframes.
+     * The alignment subdivision.
      */
-    other?: unknown;
+    subdivision?: number | null;
+}
+
+/** Type guard for {@link KeyframeAlignKeyframesOptions}. */
+export function isKeyframeAlignKeyframesOptions(value: unknown): value is KeyframeAlignKeyframesOptions {
+    return typeof value === 'object' && value !== null && ('beat' in value || 'channel' in value || 'commands' in value || 'kind' in value || 'offset' in value || 'subdivision' in value);
+}
+
+/**
+ * A `Keyframe.easeKeyframes` request.
+ */
+export interface KeyframeEaseKeyframesOptions {
     /**
-     * The pulse phase.
+     * The `channel` value.
      */
-    phase?: number | null;
+    channel?: Channel2d | null;
+    /**
+     * A command list to transform through its keyframe channel.
+     */
+    commands?: StoryboardCommand[] | null;
+    /**
+     * The easing function.
+     */
+    easing: Easing;
+    /**
+     * The `kind` value.
+     */
+    kind?: StoryboardCommandKind | null;
+    /**
+     * The sample count.
+     */
+    samples?: number | null;
+}
+
+/** Type guard for {@link KeyframeEaseKeyframesOptions}. */
+export function isKeyframeEaseKeyframesOptions(value: unknown): value is KeyframeEaseKeyframesOptions {
+    return typeof value === 'object' && value !== null && ('easing' in value);
+}
+
+/**
+ * A `Keyframe.flatten` request.
+ */
+export interface KeyframeFlattenOptions {
+    /**
+     * The channel axis.
+     */
+    axis?: string | null;
+    /**
+     * The `channel` value.
+     */
+    channel?: Channel2d | null;
+    /**
+     * A command list to transform through its keyframe channel.
+     */
+    commands?: StoryboardCommand[] | null;
+    /**
+     * The `kind` value.
+     */
+    kind?: StoryboardCommandKind | null;
+    /**
+     * The flatten mode.
+     */
+    mode?: string | null;
+    /**
+     * The constant value when `mode` is `value`.
+     */
+    value?: number | null;
+}
+
+/** Type guard for {@link KeyframeFlattenOptions}. */
+export function isKeyframeFlattenOptions(value: unknown): value is KeyframeFlattenOptions {
+    return typeof value === 'object' && value !== null && ('axis' in value || 'channel' in value || 'commands' in value || 'kind' in value || 'mode' in value || 'value' in value);
+}
+
+/**
+ * A `Keyframe.loopKeyframes` request.
+ */
+export interface KeyframeLoopKeyframesOptions {
+    /**
+     * The `channel` value.
+     */
+    channel?: Channel2d | null;
+    /**
+     * A command list to transform through its keyframe channel.
+     */
+    commands?: StoryboardCommand[] | null;
+    /**
+     * The repeat count.
+     */
+    count?: number | null;
+    /**
+     * The range end time.
+     */
+    end?: number | null;
+    /**
+     * The `kind` value.
+     */
+    kind?: StoryboardCommandKind | null;
     /**
      * Whether repeats ping-pong.
      */
     pingPong?: boolean | null;
     /**
+     * The range start time.
+     */
+    start?: number | null;
+}
+
+/** Type guard for {@link KeyframeLoopKeyframesOptions}. */
+export function isKeyframeLoopKeyframesOptions(value: unknown): value is KeyframeLoopKeyframesOptions {
+    return typeof value === 'object' && value !== null && ('channel' in value || 'commands' in value || 'count' in value || 'end' in value || 'kind' in value || 'pingPong' in value || 'start' in value);
+}
+
+/**
+ * A `Keyframe.mergeKeyframes` request.
+ */
+export interface KeyframeMergeKeyframesOptions {
+    /**
+     * The merge amount.
+     */
+    amount?: number | null;
+    /**
+     * The `channel` value.
+     */
+    channel?: Channel2d | null;
+    /**
+     * A command list to transform through its keyframe channel.
+     */
+    commands?: StoryboardCommand[] | null;
+    /**
+     * The `kind` value.
+     */
+    kind?: StoryboardCommandKind | null;
+    /**
+     * The second keyframe channel.
+     */
+    other: Channel2d;
+}
+
+/** Type guard for {@link KeyframeMergeKeyframesOptions}. */
+export function isKeyframeMergeKeyframesOptions(value: unknown): value is KeyframeMergeKeyframesOptions {
+    return typeof value === 'object' && value !== null && ('other' in value);
+}
+
+/**
+ * A `Keyframe.mirror` request.
+ */
+export interface KeyframeMirrorOptions {
+    /**
+     * The channel axis.
+     */
+    axis?: string | null;
+    /**
+     * The `channel` value.
+     */
+    channel?: Channel2d | null;
+    /**
+     * A command list to transform through its keyframe channel.
+     */
+    commands?: StoryboardCommand[] | null;
+    /**
+     * The `kind` value.
+     */
+    kind?: StoryboardCommandKind | null;
+    /**
      * The mirror pivot value.
      */
     pivot?: number | null;
+}
+
+/** Type guard for {@link KeyframeMirrorOptions}. */
+export function isKeyframeMirrorOptions(value: unknown): value is KeyframeMirrorOptions {
+    return typeof value === 'object' && value !== null && ('axis' in value || 'channel' in value || 'commands' in value || 'kind' in value || 'pivot' in value);
+}
+
+/**
+ * A `Keyframe.offsetKeyframes` request.
+ */
+export interface KeyframeOffsetKeyframesOptions {
     /**
-     * The easing sample count.
+     * The `channel` value.
      */
-    samples?: number | null;
+    channel?: Channel2d | null;
+    /**
+     * A command list to transform through its keyframe channel.
+     */
+    commands?: StoryboardCommand[] | null;
+    /**
+     * The offset delta.
+     */
+    delta?: number | null;
+    /**
+     * The `deltaChannel` value.
+     */
+    deltaChannel?: Channel2d | null;
+    /**
+     * The `kind` value.
+     */
+    kind?: StoryboardCommandKind | null;
+}
+
+/** Type guard for {@link KeyframeOffsetKeyframesOptions}. */
+export function isKeyframeOffsetKeyframesOptions(value: unknown): value is KeyframeOffsetKeyframesOptions {
+    return typeof value === 'object' && value !== null && ('channel' in value || 'commands' in value || 'delta' in value || 'deltaChannel' in value || 'kind' in value);
+}
+
+/**
+ * A `Keyframe.pulse` request.
+ */
+export interface KeyframePulseOptions {
+    /**
+     * The pulse amplitude.
+     */
+    amplitude?: number | null;
+    /**
+     * The pulse base value.
+     */
+    base?: number | null;
+    /**
+     * The pulse duration.
+     */
+    duration?: number | null;
+    /**
+     * The pulse frequency.
+     */
+    frequency?: number | null;
+    /**
+     * The pulse phase.
+     */
+    phase?: number | null;
+    /**
+     * The sample step.
+     */
+    step?: number | null;
+}
+
+/** Type guard for {@link KeyframePulseOptions}. */
+export function isKeyframePulseOptions(value: unknown): value is KeyframePulseOptions {
+    return typeof value === 'object' && value !== null && ('amplitude' in value || 'base' in value || 'duration' in value || 'frequency' in value || 'phase' in value || 'step' in value);
+}
+
+/**
+ * A `Keyframe.randomize` request.
+ */
+export interface KeyframeRandomizeOptions {
+    /**
+     * The channel axis.
+     */
+    axis?: string | null;
+    /**
+     * The `channel` value.
+     */
+    channel?: Channel2d | null;
+    /**
+     * A command list to transform through its keyframe channel.
+     */
+    commands?: StoryboardCommand[] | null;
+    /**
+     * The `kind` value.
+     */
+    kind?: StoryboardCommandKind | null;
+    /**
+     * The randomization maximum.
+     */
+    max?: number | null;
+    /**
+     * The randomization minimum.
+     */
+    min?: number | null;
+    /**
+     * The deterministic randomization seed.
+     */
+    seed?: number | null;
+    /**
+     * The sample step.
+     */
+    step?: number | null;
+}
+
+/** Type guard for {@link KeyframeRandomizeOptions}. */
+export function isKeyframeRandomizeOptions(value: unknown): value is KeyframeRandomizeOptions {
+    return typeof value === 'object' && value !== null && ('axis' in value || 'channel' in value || 'commands' in value || 'kind' in value || 'max' in value || 'min' in value || 'seed' in value || 'step' in value);
+}
+
+/**
+ * A `Keyframe.repeatKeyframes` request.
+ */
+export interface KeyframeRepeatKeyframesOptions {
+    /**
+     * The `channel` value.
+     */
+    channel?: Channel2d | null;
+    /**
+     * A command list to transform through its keyframe channel.
+     */
+    commands?: StoryboardCommand[] | null;
+    /**
+     * The repeat count.
+     */
+    count?: number | null;
+    /**
+     * The range end time.
+     */
+    end?: number | null;
+    /**
+     * The `kind` value.
+     */
+    kind?: StoryboardCommandKind | null;
+    /**
+     * Whether repeats ping-pong.
+     */
+    pingPong?: boolean | null;
+    /**
+     * The range start time.
+     */
+    start?: number | null;
+}
+
+/** Type guard for {@link KeyframeRepeatKeyframesOptions}. */
+export function isKeyframeRepeatKeyframesOptions(value: unknown): value is KeyframeRepeatKeyframesOptions {
+    return typeof value === 'object' && value !== null && ('channel' in value || 'commands' in value || 'count' in value || 'end' in value || 'kind' in value || 'pingPong' in value || 'start' in value);
+}
+
+/**
+ * A `Keyframe.resampleKeyframes` request.
+ */
+export interface KeyframeResampleKeyframesOptions {
+    /**
+     * The `channel` value.
+     */
+    channel?: Channel2d | null;
+    /**
+     * A command list to transform through its keyframe channel.
+     */
+    commands?: StoryboardCommand[] | null;
+    /**
+     * The sample count.
+     */
+    count?: number | null;
+    /**
+     * The `kind` value.
+     */
+    kind?: StoryboardCommandKind | null;
+    /**
+     * The sample step.
+     */
+    step?: number | null;
+}
+
+/** Type guard for {@link KeyframeResampleKeyframesOptions}. */
+export function isKeyframeResampleKeyframesOptions(value: unknown): value is KeyframeResampleKeyframesOptions {
+    return typeof value === 'object' && value !== null && ('channel' in value || 'commands' in value || 'count' in value || 'kind' in value || 'step' in value);
+}
+
+/**
+ * A `Keyframe.reverseKeyframes` request.
+ */
+export interface KeyframeReverseKeyframesOptions {
+    /**
+     * The `channel` value.
+     */
+    channel?: Channel2d | null;
+    /**
+     * A command list to transform through its keyframe channel.
+     */
+    commands?: StoryboardCommand[] | null;
+    /**
+     * The range end time.
+     */
+    end?: number | null;
+    /**
+     * The `kind` value.
+     */
+    kind?: StoryboardCommandKind | null;
+    /**
+     * The range start time.
+     */
+    start?: number | null;
+}
+
+/** Type guard for {@link KeyframeReverseKeyframesOptions}. */
+export function isKeyframeReverseKeyframesOptions(value: unknown): value is KeyframeReverseKeyframesOptions {
+    return typeof value === 'object' && value !== null && ('channel' in value || 'commands' in value || 'end' in value || 'kind' in value || 'start' in value);
+}
+
+/**
+ * A `Keyframe.scaleKeyframes` request.
+ */
+export interface KeyframeScaleKeyframesOptions {
+    /**
+     * The `channel` value.
+     */
+    channel?: Channel2d | null;
+    /**
+     * A command list to transform through its keyframe channel.
+     */
+    commands?: StoryboardCommand[] | null;
+    /**
+     * The scaling factor.
+     */
+    factor: number;
+    /**
+     * The `kind` value.
+     */
+    kind?: StoryboardCommandKind | null;
+}
+
+/** Type guard for {@link KeyframeScaleKeyframesOptions}. */
+export function isKeyframeScaleKeyframesOptions(value: unknown): value is KeyframeScaleKeyframesOptions {
+    return typeof value === 'object' && value !== null && ('factor' in value);
+}
+
+/**
+ * A `Keyframe.scatter` request.
+ */
+export interface KeyframeScatterOptions {
+    /**
+     * The point count.
+     */
+    count?: number | null;
+    /**
+     * The maximum corner.
+     */
+    max?: number[] | null;
+    /**
+     * The minimum corner.
+     */
+    min?: number[] | null;
     /**
      * The deterministic randomization seed.
      */
@@ -1843,35 +3378,88 @@ export interface KeyframeOptions {
      * The scatter spread.
      */
     spread?: number | null;
+}
+
+/** Type guard for {@link KeyframeScatterOptions}. */
+export function isKeyframeScatterOptions(value: unknown): value is KeyframeScatterOptions {
+    return typeof value === 'object' && value !== null && ('count' in value || 'max' in value || 'min' in value || 'seed' in value || 'spread' in value);
+}
+
+/**
+ * A `Keyframe.simplifyKeyframes` request.
+ */
+export interface KeyframeSimplifyKeyframesOptions {
     /**
-     * The range start time.
+     * The `channel` value.
      */
-    start?: number | null;
+    channel?: Channel2d | null;
     /**
-     * The time/randomization step.
+     * A command list to transform through its keyframe channel.
      */
-    step?: number | null;
+    commands?: StoryboardCommand[] | null;
     /**
-     * The alignment subdivision.
+     * The decimal precision.
      */
-    subdivision?: number | null;
+    decimals?: number | null;
+    /**
+     * The `kind` value.
+     */
+    kind?: StoryboardCommandKind | null;
     /**
      * The simplification tolerance.
      */
     tolerance?: number | null;
+}
+
+/** Type guard for {@link KeyframeSimplifyKeyframesOptions}. */
+export function isKeyframeSimplifyKeyframesOptions(value: unknown): value is KeyframeSimplifyKeyframesOptions {
+    return typeof value === 'object' && value !== null && ('channel' in value || 'commands' in value || 'decimals' in value || 'kind' in value || 'tolerance' in value);
+}
+
+/**
+ * A `Keyframe.smoothKeyframes` request.
+ */
+export interface KeyframeSmoothKeyframesOptions {
     /**
-     * The flatten value when `mode` is `value`.
+     * The `channel` value.
      */
-    value?: number | null;
+    channel?: Channel2d | null;
+    /**
+     * A command list to transform through its keyframe channel.
+     */
+    commands?: StoryboardCommand[] | null;
+    /**
+     * The `kind` value.
+     */
+    kind?: StoryboardCommandKind | null;
     /**
      * The smoothing window size.
      */
     window?: number | null;
 }
 
-/** Type guard for {@link KeyframeOptions}. */
-export function isKeyframeOptions(value: unknown): value is KeyframeOptions {
-    return typeof value === 'object' && value !== null && ('amount' in value || 'amplitude' in value || 'axis' in value || 'base' in value || 'beat' in value || 'channel' in value || 'commands' in value || 'count' in value || 'decimals' in value || 'delta' in value || 'deltaChannel' in value || 'duration' in value || 'easing' in value || 'end' in value || 'factor' in value || 'frequency' in value || 'index' in value || 'kind' in value || 'max' in value || 'min' in value || 'mode' in value || 'offset' in value || 'other' in value || 'phase' in value || 'pingPong' in value || 'pivot' in value || 'samples' in value || 'seed' in value || 'spread' in value || 'start' in value || 'step' in value || 'subdivision' in value || 'tolerance' in value || 'value' in value || 'window' in value);
+/** Type guard for {@link KeyframeSmoothKeyframesOptions}. */
+export function isKeyframeSmoothKeyframesOptions(value: unknown): value is KeyframeSmoothKeyframesOptions {
+    return typeof value === 'object' && value !== null && ('channel' in value || 'commands' in value || 'kind' in value || 'window' in value);
+}
+
+/**
+ * A `Keyframe.stagger` request.
+ */
+export interface KeyframeStaggerOptions {
+    /**
+     * The stagger index.
+     */
+    index: number;
+    /**
+     * The stagger step.
+     */
+    step: number;
+}
+
+/** Type guard for {@link KeyframeStaggerOptions}. */
+export function isKeyframeStaggerOptions(value: unknown): value is KeyframeStaggerOptions {
+    return typeof value === 'object' && value !== null && ('index' in value && 'step' in value);
 }
 
 /**
@@ -2357,46 +3945,107 @@ export function isOrientationResolveOptions(value: unknown): value is Orientatio
 }
 
 /**
- * An origin helper's typed input.
+ * An `Origin.getOriginVector` request.
  */
-export interface OriginHelperOptions {
-    /**
-     * The `anchor` value.
-     */
-    anchor?: Vector3 | null;
+export interface OriginGetOriginVectorOptions {
     /**
      * The image height.
      */
-    height?: number | null;
+    height: number;
     /**
-     * The `origin` value.
+     * The anchor origin.
      */
-    origin?: OsbOrigin | null;
-    /**
-     * The `originOffset` value.
-     */
-    originOffset?: Vector2 | null;
-    /**
-     * The `position` value.
-     */
-    position?: Vector2 | null;
-    /**
-     * The rotation in radians for inScreenBounds.
-     */
-    rotation?: number | null;
-    /**
-     * The `size` value.
-     */
-    size?: Vector2 | null;
+    origin: OsbOrigin;
     /**
      * The image width.
      */
-    width?: number | null;
+    width: number;
 }
 
-/** Type guard for {@link OriginHelperOptions}. */
-export function isOriginHelperOptions(value: unknown): value is OriginHelperOptions {
-    return typeof value === 'object' && value !== null && ('anchor' in value || 'height' in value || 'origin' in value || 'originOffset' in value || 'position' in value || 'rotation' in value || 'size' in value || 'width' in value);
+/** Type guard for {@link OriginGetOriginVectorOptions}. */
+export function isOriginGetOriginVectorOptions(value: unknown): value is OriginGetOriginVectorOptions {
+    return typeof value === 'object' && value !== null && ('height' in value && 'origin' in value && 'width' in value);
+}
+
+/**
+ * An `Origin.inScreenBounds` request.
+ */
+export interface OriginInScreenBoundsOptions {
+    /**
+     * The resolved origin offset.
+     */
+    origin: Vector2;
+    /**
+     * The sprite centre.
+     */
+    position: Vector2;
+    /**
+     * The rotation in radians.
+     */
+    rotation: number;
+    /**
+     * The sprite size.
+     */
+    size: Vector2;
+}
+
+/** Type guard for {@link OriginInScreenBoundsOptions}. */
+export function isOriginInScreenBoundsOptions(value: unknown): value is OriginInScreenBoundsOptions {
+    return typeof value === 'object' && value !== null && ('origin' in value && 'position' in value && 'rotation' in value && 'size' in value);
+}
+
+/**
+ * An `Origin.resolveAnchor3d` request.
+ */
+export interface OriginResolveAnchor3dOptions {
+    /**
+     * The anchor offset in texture pixels.
+     */
+    anchor: Vector3;
+    /**
+     * The image height.
+     */
+    height: number;
+    /**
+     * The anchor origin.
+     */
+    origin: OsbOrigin;
+    /**
+     * The image width.
+     */
+    width: number;
+}
+
+/** Type guard for {@link OriginResolveAnchor3dOptions}. */
+export function isOriginResolveAnchor3dOptions(value: unknown): value is OriginResolveAnchor3dOptions {
+    return typeof value === 'object' && value !== null && ('anchor' in value && 'height' in value && 'origin' in value && 'width' in value);
+}
+
+/**
+ * An `Origin.resolveAnchor` request.
+ */
+export interface OriginResolveAnchorOptions {
+    /**
+     * The anchor offset in texture pixels.
+     */
+    anchor: Vector2;
+    /**
+     * The image height.
+     */
+    height: number;
+    /**
+     * The anchor origin.
+     */
+    origin: OsbOrigin;
+    /**
+     * The image width.
+     */
+    width: number;
+}
+
+/** Type guard for {@link OriginResolveAnchorOptions}. */
+export function isOriginResolveAnchorOptions(value: unknown): value is OriginResolveAnchorOptions {
+    return typeof value === 'object' && value !== null && ('anchor' in value && 'height' in value && 'origin' in value && 'width' in value);
 }
 
 /**
@@ -3291,62 +4940,284 @@ export function isTimeOptions(value: unknown): value is TimeOptions {
 }
 
 /**
- * A timeline helper's typed input.
+ * A `Timeline.add` request.
  */
-export interface TimelineOptions {
+export interface TimelineAddOptions {
     /**
-     * The scaling anchor time.
+     * The channel to add as a clip.
      */
-    anchor?: number | null;
+    channel: Channel2d;
     /**
-     * A channel to add as a clip.
+     * The clip start time.
      */
-    channel?: unknown;
+    start?: number | null;
     /**
-     * A child timeline to group.
+     * The timeline tree.
      */
-    child?: unknown;
+    timeline: TimelineTree;
+}
+
+/** Type guard for {@link TimelineAddOptions}. */
+export function isTimelineAddOptions(value: unknown): value is TimelineAddOptions {
+    return typeof value === 'object' && value !== null && ('channel' in value && 'timeline' in value);
+}
+
+/**
+ * A `Timeline.allClips` request.
+ */
+export interface TimelineAllClipsOptions {
+    /**
+     * The timeline tree.
+     */
+    timeline: TimelineTree;
+}
+
+/** Type guard for {@link TimelineAllClipsOptions}. */
+export function isTimelineAllClipsOptions(value: unknown): value is TimelineAllClipsOptions {
+    return typeof value === 'object' && value !== null && ('timeline' in value);
+}
+
+/**
+ * A `Timeline.childCount` request.
+ */
+export interface TimelineChildCountOptions {
+    /**
+     * The timeline tree.
+     */
+    timeline: TimelineTree;
+}
+
+/** Type guard for {@link TimelineChildCountOptions}. */
+export function isTimelineChildCountOptions(value: unknown): value is TimelineChildCountOptions {
+    return typeof value === 'object' && value !== null && ('timeline' in value);
+}
+
+/**
+ * A `Timeline.clipCount` request.
+ */
+export interface TimelineClipCountOptions {
+    /**
+     * The timeline tree.
+     */
+    timeline: TimelineTree;
+}
+
+/** Type guard for {@link TimelineClipCountOptions}. */
+export function isTimelineClipCountOptions(value: unknown): value is TimelineClipCountOptions {
+    return typeof value === 'object' && value !== null && ('timeline' in value);
+}
+
+/**
+ * A `Timeline.duration` request.
+ */
+export interface TimelineDurationOptions {
+    /**
+     * The timeline tree.
+     */
+    timeline: TimelineTree;
+}
+
+/** Type guard for {@link TimelineDurationOptions}. */
+export function isTimelineDurationOptions(value: unknown): value is TimelineDurationOptions {
+    return typeof value === 'object' && value !== null && ('timeline' in value);
+}
+
+/**
+ * A `Timeline.flush` request.
+ */
+export interface TimelineFlushOptions {
+    /**
+     * The timeline tree.
+     */
+    timeline: TimelineTree;
+}
+
+/** Type guard for {@link TimelineFlushOptions}. */
+export function isTimelineFlushOptions(value: unknown): value is TimelineFlushOptions {
+    return typeof value === 'object' && value !== null && ('timeline' in value);
+}
+
+/**
+ * A `Timeline.group` request.
+ */
+export interface TimelineGroupOptions {
+    /**
+     * The `child` value.
+     */
+    child?: TimelineTree | null;
+    /**
+     * The timeline tree.
+     */
+    timeline: TimelineTree;
+}
+
+/** Type guard for {@link TimelineGroupOptions}. */
+export function isTimelineGroupOptions(value: unknown): value is TimelineGroupOptions {
+    return typeof value === 'object' && value !== null && ('timeline' in value);
+}
+
+/**
+ * A `Timeline.merge` request.
+ */
+export interface TimelineMergeOptions {
+    /**
+     * The other timeline.
+     */
+    other: TimelineTree;
+    /**
+     * The timeline tree.
+     */
+    timeline: TimelineTree;
+}
+
+/** Type guard for {@link TimelineMergeOptions}. */
+export function isTimelineMergeOptions(value: unknown): value is TimelineMergeOptions {
+    return typeof value === 'object' && value !== null && ('other' in value && 'timeline' in value);
+}
+
+/**
+ * A `Timeline.repeat` request.
+ */
+export interface TimelineRepeatOptions {
     /**
      * The repeat count.
      */
     count?: number | null;
     /**
-     * The shift delta.
-     */
-    delta?: number | null;
-    /**
-     * The range end time.
-     */
-    end?: number | null;
-    /**
-     * The scaling factor.
-     */
-    factor?: number | null;
-    /**
-     * Another timeline for merge.
-     */
-    other?: unknown;
-    /**
-     * Whether repeats ping-pong.
+     * Whether alternating copies ping-pong.
      */
     pingPong?: boolean | null;
     /**
-     * The range start time.
+     * The timeline tree.
+     */
+    timeline: TimelineTree;
+}
+
+/** Type guard for {@link TimelineRepeatOptions}. */
+export function isTimelineRepeatOptions(value: unknown): value is TimelineRepeatOptions {
+    return typeof value === 'object' && value !== null && ('timeline' in value);
+}
+
+/**
+ * A `Timeline.reverse` request.
+ */
+export interface TimelineReverseOptions {
+    /**
+     * The range end.
+     */
+    end?: number | null;
+    /**
+     * The range start.
      */
     start?: number | null;
     /**
-     * The stagger step.
+     * The timeline tree.
      */
-    step?: number | null;
-    /**
-     * The timeline model (`{ clips, children }`).
-     */
-    timeline?: unknown;
+    timeline: TimelineTree;
 }
 
-/** Type guard for {@link TimelineOptions}. */
-export function isTimelineOptions(value: unknown): value is TimelineOptions {
-    return typeof value === 'object' && value !== null && ('anchor' in value || 'channel' in value || 'child' in value || 'count' in value || 'delta' in value || 'end' in value || 'factor' in value || 'other' in value || 'pingPong' in value || 'start' in value || 'step' in value || 'timeline' in value);
+/** Type guard for {@link TimelineReverseOptions}. */
+export function isTimelineReverseOptions(value: unknown): value is TimelineReverseOptions {
+    return typeof value === 'object' && value !== null && ('timeline' in value);
+}
+
+/**
+ * A `Timeline.scale` request.
+ */
+export interface TimelineScaleOptions {
+    /**
+     * The scaling anchor time.
+     */
+    anchor?: number | null;
+    /**
+     * The scaling factor.
+     */
+    factor: number;
+    /**
+     * The timeline tree.
+     */
+    timeline: TimelineTree;
+}
+
+/** Type guard for {@link TimelineScaleOptions}. */
+export function isTimelineScaleOptions(value: unknown): value is TimelineScaleOptions {
+    return typeof value === 'object' && value !== null && ('factor' in value && 'timeline' in value);
+}
+
+/**
+ * A `Timeline.shift` request.
+ */
+export interface TimelineShiftOptions {
+    /**
+     * The shift delta.
+     */
+    delta: number;
+    /**
+     * The timeline tree.
+     */
+    timeline: TimelineTree;
+}
+
+/** Type guard for {@link TimelineShiftOptions}. */
+export function isTimelineShiftOptions(value: unknown): value is TimelineShiftOptions {
+    return typeof value === 'object' && value !== null && ('delta' in value && 'timeline' in value);
+}
+
+/**
+ * A `Timeline.slice` request.
+ */
+export interface TimelineSliceOptions {
+    /**
+     * The slice end.
+     */
+    end?: number | null;
+    /**
+     * The slice start.
+     */
+    start: number;
+    /**
+     * The timeline tree.
+     */
+    timeline: TimelineTree;
+}
+
+/** Type guard for {@link TimelineSliceOptions}. */
+export function isTimelineSliceOptions(value: unknown): value is TimelineSliceOptions {
+    return typeof value === 'object' && value !== null && ('start' in value && 'timeline' in value);
+}
+
+/**
+ * A `Timeline.stagger` request.
+ */
+export interface TimelineStaggerOptions {
+    /**
+     * The stagger step.
+     */
+    step: number;
+    /**
+     * The timeline tree.
+     */
+    timeline: TimelineTree;
+}
+
+/** Type guard for {@link TimelineStaggerOptions}. */
+export function isTimelineStaggerOptions(value: unknown): value is TimelineStaggerOptions {
+    return typeof value === 'object' && value !== null && ('step' in value && 'timeline' in value);
+}
+
+/**
+ * A `Timeline.timeRange` request.
+ */
+export interface TimelineTimeRangeOptions {
+    /**
+     * The timeline tree.
+     */
+    timeline: TimelineTree;
+}
+
+/** Type guard for {@link TimelineTimeRangeOptions}. */
+export function isTimelineTimeRangeOptions(value: unknown): value is TimelineTimeRangeOptions {
+    return typeof value === 'object' && value !== null && ('timeline' in value);
 }
 
 /**
@@ -3443,4 +5314,40 @@ export interface Triangle3dCreateOptions {
 /** Type guard for {@link Triangle3dCreateOptions}. */
 export function isTriangle3dCreateOptions(value: unknown): value is Triangle3dCreateOptions {
     return typeof value === 'object' && value !== null && ('texturePath' in value);
+}
+
+/** A cubic-bezier easing input: the `CubicBezierEasing` model or `[x1, y1, x2, y2]`. */
+export type CubicBezierEasingInput = CubicBezierEasing | readonly [number, number, number, number];
+
+/** An easing accepted by sprite/group command helpers: a named easing, a cubic-bezier model, or its control points. */
+export type CommandEasing = Easing | CubicBezierEasingInput;
+
+/** Whether `value` is an inline cubic-bezier easing input. */
+export function isCubicBezierEasingInput(value: unknown): value is CubicBezierEasingInput {
+    return Array.isArray(value) || (typeof value === 'object' && value !== null && 'x1' in value);
+}
+
+/** Whether `value` is an accepted command easing input. */
+export function isCommandEasing(value: unknown): value is CommandEasing {
+    return typeof value === 'string' || isCubicBezierEasingInput(value);
+}
+
+function toCubicBezier(value: CubicBezierEasingInput): CubicBezierEasing {
+    return Array.isArray(value)
+        ? { x1: value[0], y1: value[1], x2: value[2], y2: value[3], amplify: null }
+        : (value as CubicBezierEasing);
+}
+
+/** Normalizes a command easing into wire easing + cubic-bezier fields. */
+export function normalizeCommandEasing(
+    easing: CommandEasing | null | undefined,
+    cubicBezier?: CubicBezierEasingInput | null
+): { easing: Easing; cubicBezier: CubicBezierEasing | null } {
+    if (isCubicBezierEasingInput(easing)) {
+        return { easing: 'None' as Easing, cubicBezier: toCubicBezier(easing) };
+    }
+    return {
+        easing: (easing ?? ('None' as Easing)) as Easing,
+        cubicBezier: cubicBezier === null || cubicBezier === undefined ? null : toCubicBezier(cubicBezier),
+    };
 }

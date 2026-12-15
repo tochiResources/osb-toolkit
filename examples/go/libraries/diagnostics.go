@@ -34,15 +34,11 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	beatmapReport, _, err := client.Diagnostics.DiagnoseBeatmap(ctx, options.DiagnoseBeatmapOptions{
-		Beatmap: *beatmap,
-	})
+	beatmapReport, _, err := client.Diagnostics.DiagnoseBeatmap(ctx, options.DiagnoseBeatmapOptions{Beatmap: *beatmap})
 	if err != nil {
 		panic(err)
 	}
-	storyboardReport, _, err := client.Diagnostics.DiagnoseStoryboard(ctx, options.DiagnoseStoryboardOptions{
-		Storyboard: osbtk.Storyboard{Layers: []osbtk.StoryboardLayer{}},
-	})
+	storyboardReport, _, err := client.Diagnostics.DiagnoseStoryboard(ctx, options.DiagnoseStoryboardOptions{Storyboard: osbtk.Storyboard{Layers: []osbtk.StoryboardLayer{}}})
 	if err != nil {
 		panic(err)
 	}

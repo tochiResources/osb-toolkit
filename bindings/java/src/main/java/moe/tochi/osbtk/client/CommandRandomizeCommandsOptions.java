@@ -1,0 +1,94 @@
+package moe.tochi.osbtk.client;
+
+import moe.tochi.osbtk.model.StoryboardCommand;
+import java.util.List;
+
+/**
+ * A `Command.randomizeCommands` request.
+ */
+public final class CommandRandomizeCommandsOptions {
+    /**
+     * The input commands.
+     */
+    public final List<StoryboardCommand> commands;
+    /**
+     * The randomization maximum.
+     */
+    public final Double max;
+    /**
+     * The randomization minimum.
+     */
+    public final Double min;
+    /**
+     * The deterministic randomization seed.
+     */
+    public final Long seed;
+
+    private CommandRandomizeCommandsOptions(Builder builder) {
+        this.commands = builder.commands;
+        this.max = builder.max;
+        this.min = builder.min;
+        this.seed = builder.seed;
+    }
+
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    /**
+     * Builder for {@link CommandRandomizeCommandsOptions}.
+     */
+    public static final class Builder {
+        private List<StoryboardCommand> commands;
+        private Double max;
+        private Double min;
+        private Long seed;
+
+        /**
+         * The input commands.
+         */
+        public Builder commands(List<StoryboardCommand> value) {
+            this.commands = value;
+            return this;
+        }
+
+        /**
+         * The randomization maximum.
+         */
+        public Builder max(Double value) {
+            this.max = value;
+            return this;
+        }
+
+        /**
+         * The randomization minimum.
+         */
+        public Builder min(Double value) {
+            this.min = value;
+            return this;
+        }
+
+        /**
+         * The deterministic randomization seed.
+         */
+        public Builder seed(Long value) {
+            this.seed = value;
+            return this;
+        }
+
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
+        public CommandRandomizeCommandsOptions build() {
+            java.util.Objects.requireNonNull(commands, "commands");
+            return new CommandRandomizeCommandsOptions(this);
+        }
+    }
+}

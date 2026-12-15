@@ -22,17 +22,17 @@ import (
 type EasingService service
 
 type EasingAPIAmplifyBezierRequest struct {
-	ctx                 context.Context
-	ApiService          *EasingService
-	easingHelperRequest *EasingHelperRequest
+	ctx                        context.Context
+	ApiService                 *EasingService
+	easingAmplifyBezierRequest *EasingAmplifyBezierRequest
 }
 
-func (r EasingAPIAmplifyBezierRequest) EasingHelperRequest(easingHelperRequest EasingHelperRequest) EasingAPIAmplifyBezierRequest {
-	r.easingHelperRequest = &easingHelperRequest
+func (r EasingAPIAmplifyBezierRequest) EasingAmplifyBezierRequest(easingAmplifyBezierRequest EasingAmplifyBezierRequest) EasingAPIAmplifyBezierRequest {
+	r.easingAmplifyBezierRequest = &easingAmplifyBezierRequest
 	return r
 }
 
-func (r EasingAPIAmplifyBezierRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r EasingAPIAmplifyBezierRequest) Execute() (*EasingResult, *http.Response, error) {
 	return r.ApiService.amplifyBezierExecute(r)
 }
 
@@ -53,13 +53,13 @@ func (a *EasingService) AmplifyBezier(ctx context.Context) EasingAPIAmplifyBezie
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *EasingService) amplifyBezierExecute(r EasingAPIAmplifyBezierRequest) (*HelperResult, *http.Response, error) {
+//	@return EasingResult
+func (a *EasingService) amplifyBezierExecute(r EasingAPIAmplifyBezierRequest) (*EasingResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *EasingResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EasingService.AmplifyBezier")
@@ -72,8 +72,8 @@ func (a *EasingService) amplifyBezierExecute(r EasingAPIAmplifyBezierRequest) (*
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.easingHelperRequest == nil {
-		return localVarReturnValue, nil, reportError("easingHelperRequest is required and must be specified")
+	if r.easingAmplifyBezierRequest == nil {
+		return localVarReturnValue, nil, reportError("easingAmplifyBezierRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -94,7 +94,7 @@ func (a *EasingService) amplifyBezierExecute(r EasingAPIAmplifyBezierRequest) (*
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.easingHelperRequest
+	localVarPostBody = r.easingAmplifyBezierRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -133,17 +133,17 @@ func (a *EasingService) amplifyBezierExecute(r EasingAPIAmplifyBezierRequest) (*
 }
 
 type EasingAPIAmplifyEasingRequest struct {
-	ctx                 context.Context
-	ApiService          *EasingService
-	easingHelperRequest *EasingHelperRequest
+	ctx                        context.Context
+	ApiService                 *EasingService
+	easingAmplifyEasingRequest *EasingAmplifyEasingRequest
 }
 
-func (r EasingAPIAmplifyEasingRequest) EasingHelperRequest(easingHelperRequest EasingHelperRequest) EasingAPIAmplifyEasingRequest {
-	r.easingHelperRequest = &easingHelperRequest
+func (r EasingAPIAmplifyEasingRequest) EasingAmplifyEasingRequest(easingAmplifyEasingRequest EasingAmplifyEasingRequest) EasingAPIAmplifyEasingRequest {
+	r.easingAmplifyEasingRequest = &easingAmplifyEasingRequest
 	return r
 }
 
-func (r EasingAPIAmplifyEasingRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r EasingAPIAmplifyEasingRequest) Execute() (*EasingResult, *http.Response, error) {
 	return r.ApiService.amplifyEasingExecute(r)
 }
 
@@ -164,13 +164,13 @@ func (a *EasingService) AmplifyEasing(ctx context.Context) EasingAPIAmplifyEasin
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *EasingService) amplifyEasingExecute(r EasingAPIAmplifyEasingRequest) (*HelperResult, *http.Response, error) {
+//	@return EasingResult
+func (a *EasingService) amplifyEasingExecute(r EasingAPIAmplifyEasingRequest) (*EasingResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *EasingResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EasingService.AmplifyEasing")
@@ -183,8 +183,8 @@ func (a *EasingService) amplifyEasingExecute(r EasingAPIAmplifyEasingRequest) (*
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.easingHelperRequest == nil {
-		return localVarReturnValue, nil, reportError("easingHelperRequest is required and must be specified")
+	if r.easingAmplifyEasingRequest == nil {
+		return localVarReturnValue, nil, reportError("easingAmplifyEasingRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -205,7 +205,7 @@ func (a *EasingService) amplifyEasingExecute(r EasingAPIAmplifyEasingRequest) (*
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.easingHelperRequest
+	localVarPostBody = r.easingAmplifyEasingRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -244,17 +244,17 @@ func (a *EasingService) amplifyEasingExecute(r EasingAPIAmplifyEasingRequest) (*
 }
 
 type EasingAPIBezierValueRequest struct {
-	ctx                 context.Context
-	ApiService          *EasingService
-	easingHelperRequest *EasingHelperRequest
+	ctx                      context.Context
+	ApiService               *EasingService
+	easingBezierValueRequest *EasingBezierValueRequest
 }
 
-func (r EasingAPIBezierValueRequest) EasingHelperRequest(easingHelperRequest EasingHelperRequest) EasingAPIBezierValueRequest {
-	r.easingHelperRequest = &easingHelperRequest
+func (r EasingAPIBezierValueRequest) EasingBezierValueRequest(easingBezierValueRequest EasingBezierValueRequest) EasingAPIBezierValueRequest {
+	r.easingBezierValueRequest = &easingBezierValueRequest
 	return r
 }
 
-func (r EasingAPIBezierValueRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r EasingAPIBezierValueRequest) Execute() (*EasingResult, *http.Response, error) {
 	return r.ApiService.bezierValueExecute(r)
 }
 
@@ -275,13 +275,13 @@ func (a *EasingService) BezierValue(ctx context.Context) EasingAPIBezierValueReq
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *EasingService) bezierValueExecute(r EasingAPIBezierValueRequest) (*HelperResult, *http.Response, error) {
+//	@return EasingResult
+func (a *EasingService) bezierValueExecute(r EasingAPIBezierValueRequest) (*EasingResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *EasingResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EasingService.BezierValue")
@@ -294,8 +294,8 @@ func (a *EasingService) bezierValueExecute(r EasingAPIBezierValueRequest) (*Help
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.easingHelperRequest == nil {
-		return localVarReturnValue, nil, reportError("easingHelperRequest is required and must be specified")
+	if r.easingBezierValueRequest == nil {
+		return localVarReturnValue, nil, reportError("easingBezierValueRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -316,7 +316,7 @@ func (a *EasingService) bezierValueExecute(r EasingAPIBezierValueRequest) (*Help
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.easingHelperRequest
+	localVarPostBody = r.easingBezierValueRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -355,17 +355,17 @@ func (a *EasingService) bezierValueExecute(r EasingAPIBezierValueRequest) (*Help
 }
 
 type EasingAPIBlendEasingRequest struct {
-	ctx                 context.Context
-	ApiService          *EasingService
-	easingHelperRequest *EasingHelperRequest
+	ctx                      context.Context
+	ApiService               *EasingService
+	easingBlendEasingRequest *EasingBlendEasingRequest
 }
 
-func (r EasingAPIBlendEasingRequest) EasingHelperRequest(easingHelperRequest EasingHelperRequest) EasingAPIBlendEasingRequest {
-	r.easingHelperRequest = &easingHelperRequest
+func (r EasingAPIBlendEasingRequest) EasingBlendEasingRequest(easingBlendEasingRequest EasingBlendEasingRequest) EasingAPIBlendEasingRequest {
+	r.easingBlendEasingRequest = &easingBlendEasingRequest
 	return r
 }
 
-func (r EasingAPIBlendEasingRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r EasingAPIBlendEasingRequest) Execute() (*EasingResult, *http.Response, error) {
 	return r.ApiService.blendEasingExecute(r)
 }
 
@@ -386,13 +386,13 @@ func (a *EasingService) BlendEasing(ctx context.Context) EasingAPIBlendEasingReq
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *EasingService) blendEasingExecute(r EasingAPIBlendEasingRequest) (*HelperResult, *http.Response, error) {
+//	@return EasingResult
+func (a *EasingService) blendEasingExecute(r EasingAPIBlendEasingRequest) (*EasingResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *EasingResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EasingService.BlendEasing")
@@ -405,8 +405,8 @@ func (a *EasingService) blendEasingExecute(r EasingAPIBlendEasingRequest) (*Help
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.easingHelperRequest == nil {
-		return localVarReturnValue, nil, reportError("easingHelperRequest is required and must be specified")
+	if r.easingBlendEasingRequest == nil {
+		return localVarReturnValue, nil, reportError("easingBlendEasingRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -427,7 +427,7 @@ func (a *EasingService) blendEasingExecute(r EasingAPIBlendEasingRequest) (*Help
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.easingHelperRequest
+	localVarPostBody = r.easingBlendEasingRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -577,17 +577,17 @@ func (a *EasingService) callExecute(r EasingAPICallRequest) (*HelperResult, *htt
 }
 
 type EasingAPIComposeEasingRequest struct {
-	ctx                 context.Context
-	ApiService          *EasingService
-	easingHelperRequest *EasingHelperRequest
+	ctx                        context.Context
+	ApiService                 *EasingService
+	easingComposeEasingRequest *EasingComposeEasingRequest
 }
 
-func (r EasingAPIComposeEasingRequest) EasingHelperRequest(easingHelperRequest EasingHelperRequest) EasingAPIComposeEasingRequest {
-	r.easingHelperRequest = &easingHelperRequest
+func (r EasingAPIComposeEasingRequest) EasingComposeEasingRequest(easingComposeEasingRequest EasingComposeEasingRequest) EasingAPIComposeEasingRequest {
+	r.easingComposeEasingRequest = &easingComposeEasingRequest
 	return r
 }
 
-func (r EasingAPIComposeEasingRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r EasingAPIComposeEasingRequest) Execute() (*EasingResult, *http.Response, error) {
 	return r.ApiService.composeEasingExecute(r)
 }
 
@@ -608,13 +608,13 @@ func (a *EasingService) ComposeEasing(ctx context.Context) EasingAPIComposeEasin
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *EasingService) composeEasingExecute(r EasingAPIComposeEasingRequest) (*HelperResult, *http.Response, error) {
+//	@return EasingResult
+func (a *EasingService) composeEasingExecute(r EasingAPIComposeEasingRequest) (*EasingResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *EasingResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EasingService.ComposeEasing")
@@ -627,8 +627,8 @@ func (a *EasingService) composeEasingExecute(r EasingAPIComposeEasingRequest) (*
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.easingHelperRequest == nil {
-		return localVarReturnValue, nil, reportError("easingHelperRequest is required and must be specified")
+	if r.easingComposeEasingRequest == nil {
+		return localVarReturnValue, nil, reportError("easingComposeEasingRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -649,7 +649,7 @@ func (a *EasingService) composeEasingExecute(r EasingAPIComposeEasingRequest) (*
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.easingHelperRequest
+	localVarPostBody = r.easingComposeEasingRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -688,17 +688,17 @@ func (a *EasingService) composeEasingExecute(r EasingAPIComposeEasingRequest) (*
 }
 
 type EasingAPIMirrorEasingRequest struct {
-	ctx                 context.Context
-	ApiService          *EasingService
-	easingHelperRequest *EasingHelperRequest
+	ctx                       context.Context
+	ApiService                *EasingService
+	easingMirrorEasingRequest *EasingMirrorEasingRequest
 }
 
-func (r EasingAPIMirrorEasingRequest) EasingHelperRequest(easingHelperRequest EasingHelperRequest) EasingAPIMirrorEasingRequest {
-	r.easingHelperRequest = &easingHelperRequest
+func (r EasingAPIMirrorEasingRequest) EasingMirrorEasingRequest(easingMirrorEasingRequest EasingMirrorEasingRequest) EasingAPIMirrorEasingRequest {
+	r.easingMirrorEasingRequest = &easingMirrorEasingRequest
 	return r
 }
 
-func (r EasingAPIMirrorEasingRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r EasingAPIMirrorEasingRequest) Execute() (*EasingResult, *http.Response, error) {
 	return r.ApiService.mirrorEasingExecute(r)
 }
 
@@ -719,13 +719,13 @@ func (a *EasingService) MirrorEasing(ctx context.Context) EasingAPIMirrorEasingR
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *EasingService) mirrorEasingExecute(r EasingAPIMirrorEasingRequest) (*HelperResult, *http.Response, error) {
+//	@return EasingResult
+func (a *EasingService) mirrorEasingExecute(r EasingAPIMirrorEasingRequest) (*EasingResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *EasingResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EasingService.MirrorEasing")
@@ -738,8 +738,8 @@ func (a *EasingService) mirrorEasingExecute(r EasingAPIMirrorEasingRequest) (*He
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.easingHelperRequest == nil {
-		return localVarReturnValue, nil, reportError("easingHelperRequest is required and must be specified")
+	if r.easingMirrorEasingRequest == nil {
+		return localVarReturnValue, nil, reportError("easingMirrorEasingRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -760,7 +760,7 @@ func (a *EasingService) mirrorEasingExecute(r EasingAPIMirrorEasingRequest) (*He
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.easingHelperRequest
+	localVarPostBody = r.easingMirrorEasingRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -799,17 +799,17 @@ func (a *EasingService) mirrorEasingExecute(r EasingAPIMirrorEasingRequest) (*He
 }
 
 type EasingAPIPingPongEasingRequest struct {
-	ctx                 context.Context
-	ApiService          *EasingService
-	easingHelperRequest *EasingHelperRequest
+	ctx                         context.Context
+	ApiService                  *EasingService
+	easingPingPongEasingRequest *EasingPingPongEasingRequest
 }
 
-func (r EasingAPIPingPongEasingRequest) EasingHelperRequest(easingHelperRequest EasingHelperRequest) EasingAPIPingPongEasingRequest {
-	r.easingHelperRequest = &easingHelperRequest
+func (r EasingAPIPingPongEasingRequest) EasingPingPongEasingRequest(easingPingPongEasingRequest EasingPingPongEasingRequest) EasingAPIPingPongEasingRequest {
+	r.easingPingPongEasingRequest = &easingPingPongEasingRequest
 	return r
 }
 
-func (r EasingAPIPingPongEasingRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r EasingAPIPingPongEasingRequest) Execute() (*EasingResult, *http.Response, error) {
 	return r.ApiService.pingPongEasingExecute(r)
 }
 
@@ -830,13 +830,13 @@ func (a *EasingService) PingPongEasing(ctx context.Context) EasingAPIPingPongEas
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *EasingService) pingPongEasingExecute(r EasingAPIPingPongEasingRequest) (*HelperResult, *http.Response, error) {
+//	@return EasingResult
+func (a *EasingService) pingPongEasingExecute(r EasingAPIPingPongEasingRequest) (*EasingResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *EasingResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EasingService.PingPongEasing")
@@ -849,8 +849,8 @@ func (a *EasingService) pingPongEasingExecute(r EasingAPIPingPongEasingRequest) 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.easingHelperRequest == nil {
-		return localVarReturnValue, nil, reportError("easingHelperRequest is required and must be specified")
+	if r.easingPingPongEasingRequest == nil {
+		return localVarReturnValue, nil, reportError("easingPingPongEasingRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -871,7 +871,7 @@ func (a *EasingService) pingPongEasingExecute(r EasingAPIPingPongEasingRequest) 
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.easingHelperRequest
+	localVarPostBody = r.easingPingPongEasingRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -910,17 +910,17 @@ func (a *EasingService) pingPongEasingExecute(r EasingAPIPingPongEasingRequest) 
 }
 
 type EasingAPIRemapEasingRequest struct {
-	ctx                 context.Context
-	ApiService          *EasingService
-	easingHelperRequest *EasingHelperRequest
+	ctx                      context.Context
+	ApiService               *EasingService
+	easingRemapEasingRequest *EasingRemapEasingRequest
 }
 
-func (r EasingAPIRemapEasingRequest) EasingHelperRequest(easingHelperRequest EasingHelperRequest) EasingAPIRemapEasingRequest {
-	r.easingHelperRequest = &easingHelperRequest
+func (r EasingAPIRemapEasingRequest) EasingRemapEasingRequest(easingRemapEasingRequest EasingRemapEasingRequest) EasingAPIRemapEasingRequest {
+	r.easingRemapEasingRequest = &easingRemapEasingRequest
 	return r
 }
 
-func (r EasingAPIRemapEasingRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r EasingAPIRemapEasingRequest) Execute() (*EasingResult, *http.Response, error) {
 	return r.ApiService.remapEasingExecute(r)
 }
 
@@ -941,13 +941,13 @@ func (a *EasingService) RemapEasing(ctx context.Context) EasingAPIRemapEasingReq
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *EasingService) remapEasingExecute(r EasingAPIRemapEasingRequest) (*HelperResult, *http.Response, error) {
+//	@return EasingResult
+func (a *EasingService) remapEasingExecute(r EasingAPIRemapEasingRequest) (*EasingResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *EasingResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EasingService.RemapEasing")
@@ -960,8 +960,8 @@ func (a *EasingService) remapEasingExecute(r EasingAPIRemapEasingRequest) (*Help
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.easingHelperRequest == nil {
-		return localVarReturnValue, nil, reportError("easingHelperRequest is required and must be specified")
+	if r.easingRemapEasingRequest == nil {
+		return localVarReturnValue, nil, reportError("easingRemapEasingRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -982,7 +982,7 @@ func (a *EasingService) remapEasingExecute(r EasingAPIRemapEasingRequest) (*Help
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.easingHelperRequest
+	localVarPostBody = r.easingRemapEasingRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1021,17 +1021,17 @@ func (a *EasingService) remapEasingExecute(r EasingAPIRemapEasingRequest) (*Help
 }
 
 type EasingAPIRepeatEasingRequest struct {
-	ctx                 context.Context
-	ApiService          *EasingService
-	easingHelperRequest *EasingHelperRequest
+	ctx                       context.Context
+	ApiService                *EasingService
+	easingRepeatEasingRequest *EasingRepeatEasingRequest
 }
 
-func (r EasingAPIRepeatEasingRequest) EasingHelperRequest(easingHelperRequest EasingHelperRequest) EasingAPIRepeatEasingRequest {
-	r.easingHelperRequest = &easingHelperRequest
+func (r EasingAPIRepeatEasingRequest) EasingRepeatEasingRequest(easingRepeatEasingRequest EasingRepeatEasingRequest) EasingAPIRepeatEasingRequest {
+	r.easingRepeatEasingRequest = &easingRepeatEasingRequest
 	return r
 }
 
-func (r EasingAPIRepeatEasingRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r EasingAPIRepeatEasingRequest) Execute() (*EasingResult, *http.Response, error) {
 	return r.ApiService.repeatEasingExecute(r)
 }
 
@@ -1052,13 +1052,13 @@ func (a *EasingService) RepeatEasing(ctx context.Context) EasingAPIRepeatEasingR
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *EasingService) repeatEasingExecute(r EasingAPIRepeatEasingRequest) (*HelperResult, *http.Response, error) {
+//	@return EasingResult
+func (a *EasingService) repeatEasingExecute(r EasingAPIRepeatEasingRequest) (*EasingResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *EasingResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EasingService.RepeatEasing")
@@ -1071,8 +1071,8 @@ func (a *EasingService) repeatEasingExecute(r EasingAPIRepeatEasingRequest) (*He
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.easingHelperRequest == nil {
-		return localVarReturnValue, nil, reportError("easingHelperRequest is required and must be specified")
+	if r.easingRepeatEasingRequest == nil {
+		return localVarReturnValue, nil, reportError("easingRepeatEasingRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1093,7 +1093,7 @@ func (a *EasingService) repeatEasingExecute(r EasingAPIRepeatEasingRequest) (*He
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.easingHelperRequest
+	localVarPostBody = r.easingRepeatEasingRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1132,17 +1132,17 @@ func (a *EasingService) repeatEasingExecute(r EasingAPIRepeatEasingRequest) (*He
 }
 
 type EasingAPIReverseEasingRequest struct {
-	ctx                 context.Context
-	ApiService          *EasingService
-	easingHelperRequest *EasingHelperRequest
+	ctx                        context.Context
+	ApiService                 *EasingService
+	easingReverseEasingRequest *EasingReverseEasingRequest
 }
 
-func (r EasingAPIReverseEasingRequest) EasingHelperRequest(easingHelperRequest EasingHelperRequest) EasingAPIReverseEasingRequest {
-	r.easingHelperRequest = &easingHelperRequest
+func (r EasingAPIReverseEasingRequest) EasingReverseEasingRequest(easingReverseEasingRequest EasingReverseEasingRequest) EasingAPIReverseEasingRequest {
+	r.easingReverseEasingRequest = &easingReverseEasingRequest
 	return r
 }
 
-func (r EasingAPIReverseEasingRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r EasingAPIReverseEasingRequest) Execute() (*EasingResult, *http.Response, error) {
 	return r.ApiService.reverseEasingExecute(r)
 }
 
@@ -1163,13 +1163,13 @@ func (a *EasingService) ReverseEasing(ctx context.Context) EasingAPIReverseEasin
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *EasingService) reverseEasingExecute(r EasingAPIReverseEasingRequest) (*HelperResult, *http.Response, error) {
+//	@return EasingResult
+func (a *EasingService) reverseEasingExecute(r EasingAPIReverseEasingRequest) (*EasingResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *EasingResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EasingService.ReverseEasing")
@@ -1182,8 +1182,8 @@ func (a *EasingService) reverseEasingExecute(r EasingAPIReverseEasingRequest) (*
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.easingHelperRequest == nil {
-		return localVarReturnValue, nil, reportError("easingHelperRequest is required and must be specified")
+	if r.easingReverseEasingRequest == nil {
+		return localVarReturnValue, nil, reportError("easingReverseEasingRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1204,7 +1204,7 @@ func (a *EasingService) reverseEasingExecute(r EasingAPIReverseEasingRequest) (*
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.easingHelperRequest
+	localVarPostBody = r.easingReverseEasingRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1243,17 +1243,17 @@ func (a *EasingService) reverseEasingExecute(r EasingAPIReverseEasingRequest) (*
 }
 
 type EasingAPISampleBezierRequest struct {
-	ctx                 context.Context
-	ApiService          *EasingService
-	easingHelperRequest *EasingHelperRequest
+	ctx                       context.Context
+	ApiService                *EasingService
+	easingSampleBezierRequest *EasingSampleBezierRequest
 }
 
-func (r EasingAPISampleBezierRequest) EasingHelperRequest(easingHelperRequest EasingHelperRequest) EasingAPISampleBezierRequest {
-	r.easingHelperRequest = &easingHelperRequest
+func (r EasingAPISampleBezierRequest) EasingSampleBezierRequest(easingSampleBezierRequest EasingSampleBezierRequest) EasingAPISampleBezierRequest {
+	r.easingSampleBezierRequest = &easingSampleBezierRequest
 	return r
 }
 
-func (r EasingAPISampleBezierRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r EasingAPISampleBezierRequest) Execute() (*NumberListResult, *http.Response, error) {
 	return r.ApiService.sampleBezierExecute(r)
 }
 
@@ -1274,13 +1274,13 @@ func (a *EasingService) SampleBezier(ctx context.Context) EasingAPISampleBezierR
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *EasingService) sampleBezierExecute(r EasingAPISampleBezierRequest) (*HelperResult, *http.Response, error) {
+//	@return NumberListResult
+func (a *EasingService) sampleBezierExecute(r EasingAPISampleBezierRequest) (*NumberListResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *NumberListResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EasingService.SampleBezier")
@@ -1293,8 +1293,8 @@ func (a *EasingService) sampleBezierExecute(r EasingAPISampleBezierRequest) (*He
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.easingHelperRequest == nil {
-		return localVarReturnValue, nil, reportError("easingHelperRequest is required and must be specified")
+	if r.easingSampleBezierRequest == nil {
+		return localVarReturnValue, nil, reportError("easingSampleBezierRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1315,7 +1315,7 @@ func (a *EasingService) sampleBezierExecute(r EasingAPISampleBezierRequest) (*He
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.easingHelperRequest
+	localVarPostBody = r.easingSampleBezierRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1354,17 +1354,17 @@ func (a *EasingService) sampleBezierExecute(r EasingAPISampleBezierRequest) (*He
 }
 
 type EasingAPISampleEasingRequest struct {
-	ctx                 context.Context
-	ApiService          *EasingService
-	easingHelperRequest *EasingHelperRequest
+	ctx                       context.Context
+	ApiService                *EasingService
+	easingSampleEasingRequest *EasingSampleEasingRequest
 }
 
-func (r EasingAPISampleEasingRequest) EasingHelperRequest(easingHelperRequest EasingHelperRequest) EasingAPISampleEasingRequest {
-	r.easingHelperRequest = &easingHelperRequest
+func (r EasingAPISampleEasingRequest) EasingSampleEasingRequest(easingSampleEasingRequest EasingSampleEasingRequest) EasingAPISampleEasingRequest {
+	r.easingSampleEasingRequest = &easingSampleEasingRequest
 	return r
 }
 
-func (r EasingAPISampleEasingRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r EasingAPISampleEasingRequest) Execute() (*NumberListResult, *http.Response, error) {
 	return r.ApiService.sampleEasingExecute(r)
 }
 
@@ -1385,13 +1385,13 @@ func (a *EasingService) SampleEasing(ctx context.Context) EasingAPISampleEasingR
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *EasingService) sampleEasingExecute(r EasingAPISampleEasingRequest) (*HelperResult, *http.Response, error) {
+//	@return NumberListResult
+func (a *EasingService) sampleEasingExecute(r EasingAPISampleEasingRequest) (*NumberListResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *NumberListResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EasingService.SampleEasing")
@@ -1404,8 +1404,8 @@ func (a *EasingService) sampleEasingExecute(r EasingAPISampleEasingRequest) (*He
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.easingHelperRequest == nil {
-		return localVarReturnValue, nil, reportError("easingHelperRequest is required and must be specified")
+	if r.easingSampleEasingRequest == nil {
+		return localVarReturnValue, nil, reportError("easingSampleEasingRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1426,7 +1426,7 @@ func (a *EasingService) sampleEasingExecute(r EasingAPISampleEasingRequest) (*He
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.easingHelperRequest
+	localVarPostBody = r.easingSampleEasingRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1465,17 +1465,17 @@ func (a *EasingService) sampleEasingExecute(r EasingAPISampleEasingRequest) (*He
 }
 
 type EasingAPIStaggerEasingRequest struct {
-	ctx                 context.Context
-	ApiService          *EasingService
-	easingHelperRequest *EasingHelperRequest
+	ctx                        context.Context
+	ApiService                 *EasingService
+	easingStaggerEasingRequest *EasingStaggerEasingRequest
 }
 
-func (r EasingAPIStaggerEasingRequest) EasingHelperRequest(easingHelperRequest EasingHelperRequest) EasingAPIStaggerEasingRequest {
-	r.easingHelperRequest = &easingHelperRequest
+func (r EasingAPIStaggerEasingRequest) EasingStaggerEasingRequest(easingStaggerEasingRequest EasingStaggerEasingRequest) EasingAPIStaggerEasingRequest {
+	r.easingStaggerEasingRequest = &easingStaggerEasingRequest
 	return r
 }
 
-func (r EasingAPIStaggerEasingRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r EasingAPIStaggerEasingRequest) Execute() (*EasingResult, *http.Response, error) {
 	return r.ApiService.staggerEasingExecute(r)
 }
 
@@ -1496,13 +1496,13 @@ func (a *EasingService) StaggerEasing(ctx context.Context) EasingAPIStaggerEasin
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *EasingService) staggerEasingExecute(r EasingAPIStaggerEasingRequest) (*HelperResult, *http.Response, error) {
+//	@return EasingResult
+func (a *EasingService) staggerEasingExecute(r EasingAPIStaggerEasingRequest) (*EasingResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *EasingResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EasingService.StaggerEasing")
@@ -1515,8 +1515,8 @@ func (a *EasingService) staggerEasingExecute(r EasingAPIStaggerEasingRequest) (*
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.easingHelperRequest == nil {
-		return localVarReturnValue, nil, reportError("easingHelperRequest is required and must be specified")
+	if r.easingStaggerEasingRequest == nil {
+		return localVarReturnValue, nil, reportError("easingStaggerEasingRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1537,7 +1537,7 @@ func (a *EasingService) staggerEasingExecute(r EasingAPIStaggerEasingRequest) (*
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.easingHelperRequest
+	localVarPostBody = r.easingStaggerEasingRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1576,17 +1576,17 @@ func (a *EasingService) staggerEasingExecute(r EasingAPIStaggerEasingRequest) (*
 }
 
 type EasingAPIStretchEasingRequest struct {
-	ctx                 context.Context
-	ApiService          *EasingService
-	easingHelperRequest *EasingHelperRequest
+	ctx                        context.Context
+	ApiService                 *EasingService
+	easingStretchEasingRequest *EasingStretchEasingRequest
 }
 
-func (r EasingAPIStretchEasingRequest) EasingHelperRequest(easingHelperRequest EasingHelperRequest) EasingAPIStretchEasingRequest {
-	r.easingHelperRequest = &easingHelperRequest
+func (r EasingAPIStretchEasingRequest) EasingStretchEasingRequest(easingStretchEasingRequest EasingStretchEasingRequest) EasingAPIStretchEasingRequest {
+	r.easingStretchEasingRequest = &easingStretchEasingRequest
 	return r
 }
 
-func (r EasingAPIStretchEasingRequest) Execute() (*HelperResult, *http.Response, error) {
+func (r EasingAPIStretchEasingRequest) Execute() (*EasingResult, *http.Response, error) {
 	return r.ApiService.stretchEasingExecute(r)
 }
 
@@ -1607,13 +1607,13 @@ func (a *EasingService) StretchEasing(ctx context.Context) EasingAPIStretchEasin
 
 // Execute executes the request
 //
-//	@return HelperResult
-func (a *EasingService) stretchEasingExecute(r EasingAPIStretchEasingRequest) (*HelperResult, *http.Response, error) {
+//	@return EasingResult
+func (a *EasingService) stretchEasingExecute(r EasingAPIStretchEasingRequest) (*EasingResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *HelperResult
+		localVarReturnValue *EasingResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "EasingService.StretchEasing")
@@ -1626,8 +1626,8 @@ func (a *EasingService) stretchEasingExecute(r EasingAPIStretchEasingRequest) (*
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.easingHelperRequest == nil {
-		return localVarReturnValue, nil, reportError("easingHelperRequest is required and must be specified")
+	if r.easingStretchEasingRequest == nil {
+		return localVarReturnValue, nil, reportError("easingStretchEasingRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1648,7 +1648,7 @@ func (a *EasingService) stretchEasingExecute(r EasingAPIStretchEasingRequest) (*
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.easingHelperRequest
+	localVarPostBody = r.easingStretchEasingRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

@@ -33,7 +33,7 @@ public static class Sprites
                 Easing = Easing.None,
                 Start = 0.0,
                 End = 1.0,
-                CubicBezier = [0.42, 0, 0.58, 1],
+                CubicBezier = new CubicBezierEasing { X1 = 0.42, Y1 = 0, X2 = 0.58, Y2 = 1 },
             }
         );
         sprite.Move(Easing.OutQuad, 0, 1000, new Vector2(0, 0), new Vector2(200, 0));

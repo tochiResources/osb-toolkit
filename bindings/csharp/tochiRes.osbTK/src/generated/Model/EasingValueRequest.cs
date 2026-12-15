@@ -49,10 +49,10 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="EasingValueRequest" /> class.
         /// </summary>
-        /// <param name="cubicBezier">A CSS-style cubic-bezier&#39;s control points &#x60;[x1, y1, x2, y2]&#x60;..</param>
+        /// <param name="cubicBezier">A CSS-style cubic-bezier easing..</param>
         /// <param name="easing">A named easing (used when &#x60;cubicBezier&#x60; is absent)..</param>
         /// <param name="t">The normalized time in &#x60;0.0..&#x3D;1.0&#x60;. (required).</param>
-        public EasingValueRequest(List<double> cubicBezier = default, Easing? easing = default, double t = default)
+        public EasingValueRequest(CubicBezierEasing cubicBezier = default, Easing? easing = default, double t = default)
         {
             this.T = t;
             this.CubicBezier = cubicBezier;
@@ -60,11 +60,11 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
-        /// A CSS-style cubic-bezier&#39;s control points &#x60;[x1, y1, x2, y2]&#x60;.
+        /// A CSS-style cubic-bezier easing.
         /// </summary>
-        /// <value>A CSS-style cubic-bezier&#39;s control points &#x60;[x1, y1, x2, y2]&#x60;.</value>
+        /// <value>A CSS-style cubic-bezier easing.</value>
         [DataMember(Name = "cubicBezier", EmitDefaultValue = true)]
-        public List<double> CubicBezier { get; set; }
+        public CubicBezierEasing CubicBezier { get; set; }
 
         /// <summary>
         /// The normalized time in &#x60;0.0..&#x3D;1.0&#x60;.

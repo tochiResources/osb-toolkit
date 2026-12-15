@@ -75,8 +75,8 @@ pub struct CommandOptions {
     pub end: Option<serde_json::Value>,
     /// The `parameter` value.
     pub parameter: Option<models::ParameterType>,
-    /// An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
-    pub cubic_bezier: Option<Vec<f64>>,
+    /// The `cubicBezier` value.
+    pub cubic_bezier: Option<models::CubicBezierEasing>,
     /// The `endValue` value.
     pub end_value: Option<models::CommandValue>,
     /// The `startValue` value.
@@ -182,8 +182,8 @@ pub struct EasingValueOptions {
     pub t: f64,
     /// The `easing` value.
     pub easing: Option<models::Easing>,
-    /// A CSS-style cubic-bezier's control points `[x1, y1, x2, y2]`.
-    pub cubic_bezier: Option<Vec<f64>>,
+    /// The `cubicBezier` value.
+    pub cubic_bezier: Option<models::CubicBezierEasing>,
 }
 
 /// An ellipse sampling request.
@@ -402,8 +402,8 @@ pub struct GroupCommandOptions {
     pub end: Option<serde_json::Value>,
     /// The `parameter` value.
     pub parameter: Option<models::ParameterType>,
-    /// An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
-    pub cubic_bezier: Option<Vec<f64>>,
+    /// The `cubicBezier` value.
+    pub cubic_bezier: Option<models::CubicBezierEasing>,
     /// The `endValue` value.
     pub end_value: Option<models::CommandValue>,
     /// The `startValue` value.

@@ -179,10 +179,10 @@ func main() {
 		panic(err)
 	}
 	if _, err := child.Command(ctx, options.GroupCommandOptions{
-		Kind:      "rotate",
-		StartTime: 0,
-		EndTime:   1500,
-		Easing:    osbtk.EASING_NONE,
+		Kind:       "rotate",
+		StartTime:  0,
+		EndTime:    1500,
+		Easing:     osbtk.EASING_NONE,
 		StartValue: shared.Ptr(shared.ScalarCommandValue(0)),
 		EndValue:   shared.Ptr(shared.ScalarCommandValue(0.35)),
 	}); err != nil {
@@ -209,7 +209,7 @@ func main() {
 		Kind: "move", StartTime: 0, EndTime: 1500, Easing: osbtk.EASING_NONE,
 		StartValue:  shared.Ptr(shared.VectorCommandValue(320, 360)),
 		EndValue:    shared.Ptr(shared.VectorCommandValue(320, 300)),
-		CubicBezier: []float64{0.42, 0, 0.58, 1},
+		CubicBezier: osbtk.NewCubicBezierEasing(0.42, 0, 0.58, 1),
 	})
 
 	storyboard, _, err := rt.Generator.Storyboard(ctx)

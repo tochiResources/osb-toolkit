@@ -545,12 +545,12 @@ func TestTypedInt64RandomAndReservedOperations(t *testing.T) {
 	}
 
 	client := newClient(t)
-	timeline, _, err := client.Timeline.New(ctx, osbClient.TimelineOptions{})
+	timeline, _, err := client.Timeline.New(ctx)
 	if err != nil {
 		t.Fatal(err)
 	}
-	if _, ok := timeline.(map[string]any); !ok {
-		t.Fatalf("timeline: %T", timeline)
+	if timeline == nil {
+		t.Fatalf("timeline: %#v", timeline)
 	}
 	result, _, err := client.Curve.Boolean(ctx, osbClient.BooleanOptions{
 		Clip:      []osbtk.Vector2{{X: 0, Y: 0}, {X: 10, Y: 0}, {X: 10, Y: 10}},

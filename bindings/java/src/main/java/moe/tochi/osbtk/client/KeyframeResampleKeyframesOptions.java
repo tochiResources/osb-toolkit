@@ -1,0 +1,109 @@
+package moe.tochi.osbtk.client;
+
+import moe.tochi.osbtk.model.Channel2d;
+import moe.tochi.osbtk.model.StoryboardCommand;
+import moe.tochi.osbtk.model.StoryboardCommandKind;
+import java.util.List;
+
+/**
+ * A `Keyframe.resampleKeyframes` request.
+ */
+public final class KeyframeResampleKeyframesOptions {
+    /**
+     * The `channel` value.
+     */
+    public final Channel2d channel;
+    /**
+     * A command list to transform through its keyframe channel.
+     */
+    public final List<StoryboardCommand> commands;
+    /**
+     * The sample count.
+     */
+    public final Integer count;
+    /**
+     * The `kind` value.
+     */
+    public final StoryboardCommandKind kind;
+    /**
+     * The sample step.
+     */
+    public final Double step;
+
+    private KeyframeResampleKeyframesOptions(Builder builder) {
+        this.channel = builder.channel;
+        this.commands = builder.commands;
+        this.count = builder.count;
+        this.kind = builder.kind;
+        this.step = builder.step;
+    }
+
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    /**
+     * Builder for {@link KeyframeResampleKeyframesOptions}.
+     */
+    public static final class Builder {
+        private Channel2d channel;
+        private List<StoryboardCommand> commands;
+        private Integer count;
+        private StoryboardCommandKind kind;
+        private Double step;
+
+        /**
+         * The `channel` value.
+         */
+        public Builder channel(Channel2d value) {
+            this.channel = value;
+            return this;
+        }
+
+        /**
+         * A command list to transform through its keyframe channel.
+         */
+        public Builder commands(List<StoryboardCommand> value) {
+            this.commands = value;
+            return this;
+        }
+
+        /**
+         * The sample count.
+         */
+        public Builder count(Integer value) {
+            this.count = value;
+            return this;
+        }
+
+        /**
+         * The `kind` value.
+         */
+        public Builder kind(StoryboardCommandKind value) {
+            this.kind = value;
+            return this;
+        }
+
+        /**
+         * The sample step.
+         */
+        public Builder step(Double value) {
+            this.step = value;
+            return this;
+        }
+
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
+        public KeyframeResampleKeyframesOptions build() {
+            return new KeyframeResampleKeyframesOptions(this);
+        }
+    }
+}

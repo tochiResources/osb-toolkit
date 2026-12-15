@@ -241,13 +241,13 @@ fn export_osz_op(value: &Value) -> String {
 
 fn easing_value(value: &Value) -> String {
     let t = value.get("t").and_then(Value::as_f64).unwrap_or(0.0);
-    if let Some(points) = value.get("cubicBezier").and_then(Value::as_array) {
-        if points.len() == 4 {
-            let p: Vec<f64> = points.iter().map(|v| v.as_f64().unwrap_or(0.0)).collect();
-            return to_json(&EasingResult {
-                value: osb_runtime::animations::cubic_bezier(p[0], p[1], p[2], p[3], t),
-            });
-        }
+    if let Some(curve) = value
+        .get("cubicBezier")
+        .and_then(|value| serde_json::from_value::<osb_api::CubicBezierEasing>(value.clone()).ok())
+    {
+        return to_json(&EasingResult {
+            value: curve.apply(t),
+        });
     }
     to_json(&EasingResult {
         value: crate::json::easing(value).apply(t as f32) as f64,

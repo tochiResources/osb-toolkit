@@ -1,0 +1,95 @@
+package moe.tochi.osbtk.client;
+
+import moe.tochi.osbtk.model.StoryboardCommand;
+import moe.tochi.osbtk.model.StoryboardCommandKind;
+import java.util.List;
+
+/**
+ * A `Command.selectCommands` request.
+ */
+public final class CommandSelectCommandsOptions {
+    /**
+     * The input commands.
+     */
+    public final List<StoryboardCommand> commands;
+    /**
+     * The range end.
+     */
+    public final Double end;
+    /**
+     * The `kind` value.
+     */
+    public final StoryboardCommandKind kind;
+    /**
+     * The range start.
+     */
+    public final Double start;
+
+    private CommandSelectCommandsOptions(Builder builder) {
+        this.commands = builder.commands;
+        this.end = builder.end;
+        this.kind = builder.kind;
+        this.start = builder.start;
+    }
+
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    /**
+     * Builder for {@link CommandSelectCommandsOptions}.
+     */
+    public static final class Builder {
+        private List<StoryboardCommand> commands;
+        private Double end;
+        private StoryboardCommandKind kind;
+        private Double start;
+
+        /**
+         * The input commands.
+         */
+        public Builder commands(List<StoryboardCommand> value) {
+            this.commands = value;
+            return this;
+        }
+
+        /**
+         * The range end.
+         */
+        public Builder end(Double value) {
+            this.end = value;
+            return this;
+        }
+
+        /**
+         * The `kind` value.
+         */
+        public Builder kind(StoryboardCommandKind value) {
+            this.kind = value;
+            return this;
+        }
+
+        /**
+         * The range start.
+         */
+        public Builder start(Double value) {
+            this.start = value;
+            return this;
+        }
+
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
+        public CommandSelectCommandsOptions build() {
+            java.util.Objects.requireNonNull(commands, "commands");
+            return new CommandSelectCommandsOptions(this);
+        }
+    }
+}

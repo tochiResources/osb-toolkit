@@ -71,14 +71,14 @@ impl Client {
     pub fn easing_value(
         t: f64,
         easing: Option<Easing>,
-        cubic_bezier: Option<Vec<f64>>,
+        cubic_bezier: Option<crate::models::CubicBezierEasing>,
     ) -> Result<f64, Error> {
         let mut request = json!({ "op": "Core.easingValue", "t": t });
         if let Some(easing) = easing {
             request["easing"] = json!(easing);
         }
-        if let Some(points) = cubic_bezier {
-            request["cubicBezier"] = json!(points);
+        if let Some(curve) = cubic_bezier {
+            request["cubicBezier"] = json!(curve);
         }
         Ok(call::<EasingResult>(request)?.value)
     }

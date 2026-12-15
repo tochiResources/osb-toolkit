@@ -27,65 +27,17 @@ func IsEasing(value any) bool {
 // AmplifyBezier: Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 //
 // ctx: The request context.
-// options: An easing helper's typed input.
+// options: A `Easing.amplifyBezier` request.
 //
 // returns: The Easing.amplifyBezier helper result
-func (c *Easing) AmplifyBezier(ctx context.Context, options osbClient.EasingHelperOptions) (any, *http.Response, error) {
-	body := osbtk.NewEasingHelperRequest()
-	if options.A != nil {
-		body.SetA(*options.A)
-	}
+func (c *Easing) AmplifyBezier(ctx context.Context, options osbClient.EasingAmplifyBezierOptions) (float64, *http.Response, error) {
+	body := osbtk.NewEasingAmplifyBezierRequest(options.T, options.X1, options.X2, options.Y1, options.Y2)
 	if options.Amount != nil {
 		body.SetAmount(*options.Amount)
 	}
-	if options.B != nil {
-		body.SetB(*options.B)
-	}
-	if options.Count != nil {
-		body.SetCount(*options.Count)
-	}
-	if options.Easing != nil {
-		body.SetEasing(*options.Easing)
-	}
-	if options.From != nil {
-		body.SetFrom(*options.From)
-	}
-	if options.Index != nil {
-		body.SetIndex(*options.Index)
-	}
-	if options.Inner != nil {
-		body.SetInner(*options.Inner)
-	}
-	if options.Outer != nil {
-		body.SetOuter(*options.Outer)
-	}
-	if options.Segments != nil {
-		body.SetSegments(options.Segments)
-	}
-	if options.Step != nil {
-		body.SetStep(*options.Step)
-	}
-	if options.T != nil {
-		body.SetT(*options.T)
-	}
-	if options.To != nil {
-		body.SetTo(*options.To)
-	}
-	if options.X1 != nil {
-		body.SetX1(*options.X1)
-	}
-	if options.X2 != nil {
-		body.SetX2(*options.X2)
-	}
-	if options.Y1 != nil {
-		body.SetY1(*options.Y1)
-	}
-	if options.Y2 != nil {
-		body.SetY2(*options.Y2)
-	}
-	value, resp, err := c.api.AmplifyBezier(ctx).EasingHelperRequest(*body).Execute()
+	value, resp, err := c.api.AmplifyBezier(ctx).EasingAmplifyBezierRequest(*body).Execute()
 	if err != nil {
-		return nil, resp, err
+		return 0, resp, err
 	}
 	return value.Value, resp, nil
 }
@@ -93,65 +45,14 @@ func (c *Easing) AmplifyBezier(ctx context.Context, options osbClient.EasingHelp
 // AmplifyEasing: Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 //
 // ctx: The request context.
-// options: An easing helper's typed input.
+// options: A `Easing.amplifyEasing` request.
 //
 // returns: The Easing.amplifyEasing helper result
-func (c *Easing) AmplifyEasing(ctx context.Context, options osbClient.EasingHelperOptions) (any, *http.Response, error) {
-	body := osbtk.NewEasingHelperRequest()
-	if options.A != nil {
-		body.SetA(*options.A)
-	}
-	if options.Amount != nil {
-		body.SetAmount(*options.Amount)
-	}
-	if options.B != nil {
-		body.SetB(*options.B)
-	}
-	if options.Count != nil {
-		body.SetCount(*options.Count)
-	}
-	if options.Easing != nil {
-		body.SetEasing(*options.Easing)
-	}
-	if options.From != nil {
-		body.SetFrom(*options.From)
-	}
-	if options.Index != nil {
-		body.SetIndex(*options.Index)
-	}
-	if options.Inner != nil {
-		body.SetInner(*options.Inner)
-	}
-	if options.Outer != nil {
-		body.SetOuter(*options.Outer)
-	}
-	if options.Segments != nil {
-		body.SetSegments(options.Segments)
-	}
-	if options.Step != nil {
-		body.SetStep(*options.Step)
-	}
-	if options.T != nil {
-		body.SetT(*options.T)
-	}
-	if options.To != nil {
-		body.SetTo(*options.To)
-	}
-	if options.X1 != nil {
-		body.SetX1(*options.X1)
-	}
-	if options.X2 != nil {
-		body.SetX2(*options.X2)
-	}
-	if options.Y1 != nil {
-		body.SetY1(*options.Y1)
-	}
-	if options.Y2 != nil {
-		body.SetY2(*options.Y2)
-	}
-	value, resp, err := c.api.AmplifyEasing(ctx).EasingHelperRequest(*body).Execute()
+func (c *Easing) AmplifyEasing(ctx context.Context, options osbClient.EasingAmplifyEasingOptions) (float64, *http.Response, error) {
+	body := osbtk.NewEasingAmplifyEasingRequest(options.Amount, options.Easing, options.T)
+	value, resp, err := c.api.AmplifyEasing(ctx).EasingAmplifyEasingRequest(*body).Execute()
 	if err != nil {
-		return nil, resp, err
+		return 0, resp, err
 	}
 	return value.Value, resp, nil
 }
@@ -159,65 +60,14 @@ func (c *Easing) AmplifyEasing(ctx context.Context, options osbClient.EasingHelp
 // BezierValue: Evaluate a cubic-bezier easing curve at normalized time t.
 //
 // ctx: The request context.
-// options: An easing helper's typed input.
+// options: A `Easing.bezierValue` request.
 //
 // returns: The Easing.bezierValue helper result
-func (c *Easing) BezierValue(ctx context.Context, options osbClient.EasingHelperOptions) (any, *http.Response, error) {
-	body := osbtk.NewEasingHelperRequest()
-	if options.A != nil {
-		body.SetA(*options.A)
-	}
-	if options.Amount != nil {
-		body.SetAmount(*options.Amount)
-	}
-	if options.B != nil {
-		body.SetB(*options.B)
-	}
-	if options.Count != nil {
-		body.SetCount(*options.Count)
-	}
-	if options.Easing != nil {
-		body.SetEasing(*options.Easing)
-	}
-	if options.From != nil {
-		body.SetFrom(*options.From)
-	}
-	if options.Index != nil {
-		body.SetIndex(*options.Index)
-	}
-	if options.Inner != nil {
-		body.SetInner(*options.Inner)
-	}
-	if options.Outer != nil {
-		body.SetOuter(*options.Outer)
-	}
-	if options.Segments != nil {
-		body.SetSegments(options.Segments)
-	}
-	if options.Step != nil {
-		body.SetStep(*options.Step)
-	}
-	if options.T != nil {
-		body.SetT(*options.T)
-	}
-	if options.To != nil {
-		body.SetTo(*options.To)
-	}
-	if options.X1 != nil {
-		body.SetX1(*options.X1)
-	}
-	if options.X2 != nil {
-		body.SetX2(*options.X2)
-	}
-	if options.Y1 != nil {
-		body.SetY1(*options.Y1)
-	}
-	if options.Y2 != nil {
-		body.SetY2(*options.Y2)
-	}
-	value, resp, err := c.api.BezierValue(ctx).EasingHelperRequest(*body).Execute()
+func (c *Easing) BezierValue(ctx context.Context, options osbClient.EasingBezierValueOptions) (float64, *http.Response, error) {
+	body := osbtk.NewEasingBezierValueRequest(options.T, options.X1, options.X2, options.Y1, options.Y2)
+	value, resp, err := c.api.BezierValue(ctx).EasingBezierValueRequest(*body).Execute()
 	if err != nil {
-		return nil, resp, err
+		return 0, resp, err
 	}
 	return value.Value, resp, nil
 }
@@ -225,65 +75,17 @@ func (c *Easing) BezierValue(ctx context.Context, options osbClient.EasingHelper
 // BlendEasing: Blend the outputs of two easing functions by an amount in 0..1.
 //
 // ctx: The request context.
-// options: An easing helper's typed input.
+// options: A `Easing.blendEasing` request.
 //
 // returns: The Easing.blendEasing helper result
-func (c *Easing) BlendEasing(ctx context.Context, options osbClient.EasingHelperOptions) (any, *http.Response, error) {
-	body := osbtk.NewEasingHelperRequest()
-	if options.A != nil {
-		body.SetA(*options.A)
-	}
+func (c *Easing) BlendEasing(ctx context.Context, options osbClient.EasingBlendEasingOptions) (float64, *http.Response, error) {
+	body := osbtk.NewEasingBlendEasingRequest(options.A, options.B, options.T)
 	if options.Amount != nil {
 		body.SetAmount(*options.Amount)
 	}
-	if options.B != nil {
-		body.SetB(*options.B)
-	}
-	if options.Count != nil {
-		body.SetCount(*options.Count)
-	}
-	if options.Easing != nil {
-		body.SetEasing(*options.Easing)
-	}
-	if options.From != nil {
-		body.SetFrom(*options.From)
-	}
-	if options.Index != nil {
-		body.SetIndex(*options.Index)
-	}
-	if options.Inner != nil {
-		body.SetInner(*options.Inner)
-	}
-	if options.Outer != nil {
-		body.SetOuter(*options.Outer)
-	}
-	if options.Segments != nil {
-		body.SetSegments(options.Segments)
-	}
-	if options.Step != nil {
-		body.SetStep(*options.Step)
-	}
-	if options.T != nil {
-		body.SetT(*options.T)
-	}
-	if options.To != nil {
-		body.SetTo(*options.To)
-	}
-	if options.X1 != nil {
-		body.SetX1(*options.X1)
-	}
-	if options.X2 != nil {
-		body.SetX2(*options.X2)
-	}
-	if options.Y1 != nil {
-		body.SetY1(*options.Y1)
-	}
-	if options.Y2 != nil {
-		body.SetY2(*options.Y2)
-	}
-	value, resp, err := c.api.BlendEasing(ctx).EasingHelperRequest(*body).Execute()
+	value, resp, err := c.api.BlendEasing(ctx).EasingBlendEasingRequest(*body).Execute()
 	if err != nil {
-		return nil, resp, err
+		return 0, resp, err
 	}
 	return value.Value, resp, nil
 }
@@ -309,65 +111,14 @@ func (c *Easing) Call(ctx context.Context, options osbClient.HelperOptions) (any
 // ComposeEasing: Compose two easing functions as outer(inner(t)).
 //
 // ctx: The request context.
-// options: An easing helper's typed input.
+// options: A `Easing.composeEasing` request.
 //
 // returns: The Easing.composeEasing helper result
-func (c *Easing) ComposeEasing(ctx context.Context, options osbClient.EasingHelperOptions) (any, *http.Response, error) {
-	body := osbtk.NewEasingHelperRequest()
-	if options.A != nil {
-		body.SetA(*options.A)
-	}
-	if options.Amount != nil {
-		body.SetAmount(*options.Amount)
-	}
-	if options.B != nil {
-		body.SetB(*options.B)
-	}
-	if options.Count != nil {
-		body.SetCount(*options.Count)
-	}
-	if options.Easing != nil {
-		body.SetEasing(*options.Easing)
-	}
-	if options.From != nil {
-		body.SetFrom(*options.From)
-	}
-	if options.Index != nil {
-		body.SetIndex(*options.Index)
-	}
-	if options.Inner != nil {
-		body.SetInner(*options.Inner)
-	}
-	if options.Outer != nil {
-		body.SetOuter(*options.Outer)
-	}
-	if options.Segments != nil {
-		body.SetSegments(options.Segments)
-	}
-	if options.Step != nil {
-		body.SetStep(*options.Step)
-	}
-	if options.T != nil {
-		body.SetT(*options.T)
-	}
-	if options.To != nil {
-		body.SetTo(*options.To)
-	}
-	if options.X1 != nil {
-		body.SetX1(*options.X1)
-	}
-	if options.X2 != nil {
-		body.SetX2(*options.X2)
-	}
-	if options.Y1 != nil {
-		body.SetY1(*options.Y1)
-	}
-	if options.Y2 != nil {
-		body.SetY2(*options.Y2)
-	}
-	value, resp, err := c.api.ComposeEasing(ctx).EasingHelperRequest(*body).Execute()
+func (c *Easing) ComposeEasing(ctx context.Context, options osbClient.EasingComposeEasingOptions) (float64, *http.Response, error) {
+	body := osbtk.NewEasingComposeEasingRequest(options.Inner, options.Outer, options.T)
+	value, resp, err := c.api.ComposeEasing(ctx).EasingComposeEasingRequest(*body).Execute()
 	if err != nil {
-		return nil, resp, err
+		return 0, resp, err
 	}
 	return value.Value, resp, nil
 }
@@ -375,65 +126,14 @@ func (c *Easing) ComposeEasing(ctx context.Context, options osbClient.EasingHelp
 // MirrorEasing: Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 //
 // ctx: The request context.
-// options: An easing helper's typed input.
+// options: A `Easing.mirrorEasing` request.
 //
 // returns: The Easing.mirrorEasing helper result
-func (c *Easing) MirrorEasing(ctx context.Context, options osbClient.EasingHelperOptions) (any, *http.Response, error) {
-	body := osbtk.NewEasingHelperRequest()
-	if options.A != nil {
-		body.SetA(*options.A)
-	}
-	if options.Amount != nil {
-		body.SetAmount(*options.Amount)
-	}
-	if options.B != nil {
-		body.SetB(*options.B)
-	}
-	if options.Count != nil {
-		body.SetCount(*options.Count)
-	}
-	if options.Easing != nil {
-		body.SetEasing(*options.Easing)
-	}
-	if options.From != nil {
-		body.SetFrom(*options.From)
-	}
-	if options.Index != nil {
-		body.SetIndex(*options.Index)
-	}
-	if options.Inner != nil {
-		body.SetInner(*options.Inner)
-	}
-	if options.Outer != nil {
-		body.SetOuter(*options.Outer)
-	}
-	if options.Segments != nil {
-		body.SetSegments(options.Segments)
-	}
-	if options.Step != nil {
-		body.SetStep(*options.Step)
-	}
-	if options.T != nil {
-		body.SetT(*options.T)
-	}
-	if options.To != nil {
-		body.SetTo(*options.To)
-	}
-	if options.X1 != nil {
-		body.SetX1(*options.X1)
-	}
-	if options.X2 != nil {
-		body.SetX2(*options.X2)
-	}
-	if options.Y1 != nil {
-		body.SetY1(*options.Y1)
-	}
-	if options.Y2 != nil {
-		body.SetY2(*options.Y2)
-	}
-	value, resp, err := c.api.MirrorEasing(ctx).EasingHelperRequest(*body).Execute()
+func (c *Easing) MirrorEasing(ctx context.Context, options osbClient.EasingMirrorEasingOptions) (float64, *http.Response, error) {
+	body := osbtk.NewEasingMirrorEasingRequest(options.Easing, options.T)
+	value, resp, err := c.api.MirrorEasing(ctx).EasingMirrorEasingRequest(*body).Execute()
 	if err != nil {
-		return nil, resp, err
+		return 0, resp, err
 	}
 	return value.Value, resp, nil
 }
@@ -441,65 +141,14 @@ func (c *Easing) MirrorEasing(ctx context.Context, options osbClient.EasingHelpe
 // PingPongEasing: Run an easing forward over the first half and backward over the second.
 //
 // ctx: The request context.
-// options: An easing helper's typed input.
+// options: A `Easing.pingPongEasing` request.
 //
 // returns: The Easing.pingPongEasing helper result
-func (c *Easing) PingPongEasing(ctx context.Context, options osbClient.EasingHelperOptions) (any, *http.Response, error) {
-	body := osbtk.NewEasingHelperRequest()
-	if options.A != nil {
-		body.SetA(*options.A)
-	}
-	if options.Amount != nil {
-		body.SetAmount(*options.Amount)
-	}
-	if options.B != nil {
-		body.SetB(*options.B)
-	}
-	if options.Count != nil {
-		body.SetCount(*options.Count)
-	}
-	if options.Easing != nil {
-		body.SetEasing(*options.Easing)
-	}
-	if options.From != nil {
-		body.SetFrom(*options.From)
-	}
-	if options.Index != nil {
-		body.SetIndex(*options.Index)
-	}
-	if options.Inner != nil {
-		body.SetInner(*options.Inner)
-	}
-	if options.Outer != nil {
-		body.SetOuter(*options.Outer)
-	}
-	if options.Segments != nil {
-		body.SetSegments(options.Segments)
-	}
-	if options.Step != nil {
-		body.SetStep(*options.Step)
-	}
-	if options.T != nil {
-		body.SetT(*options.T)
-	}
-	if options.To != nil {
-		body.SetTo(*options.To)
-	}
-	if options.X1 != nil {
-		body.SetX1(*options.X1)
-	}
-	if options.X2 != nil {
-		body.SetX2(*options.X2)
-	}
-	if options.Y1 != nil {
-		body.SetY1(*options.Y1)
-	}
-	if options.Y2 != nil {
-		body.SetY2(*options.Y2)
-	}
-	value, resp, err := c.api.PingPongEasing(ctx).EasingHelperRequest(*body).Execute()
+func (c *Easing) PingPongEasing(ctx context.Context, options osbClient.EasingPingPongEasingOptions) (float64, *http.Response, error) {
+	body := osbtk.NewEasingPingPongEasingRequest(options.Easing, options.T)
+	value, resp, err := c.api.PingPongEasing(ctx).EasingPingPongEasingRequest(*body).Execute()
 	if err != nil {
-		return nil, resp, err
+		return 0, resp, err
 	}
 	return value.Value, resp, nil
 }
@@ -507,65 +156,14 @@ func (c *Easing) PingPongEasing(ctx context.Context, options osbClient.EasingHel
 // RemapEasing: Evaluate a piecewise easing remap defined by segments.
 //
 // ctx: The request context.
-// options: An easing helper's typed input.
+// options: A `Easing.remapEasing` request.
 //
 // returns: The Easing.remapEasing helper result
-func (c *Easing) RemapEasing(ctx context.Context, options osbClient.EasingHelperOptions) (any, *http.Response, error) {
-	body := osbtk.NewEasingHelperRequest()
-	if options.A != nil {
-		body.SetA(*options.A)
-	}
-	if options.Amount != nil {
-		body.SetAmount(*options.Amount)
-	}
-	if options.B != nil {
-		body.SetB(*options.B)
-	}
-	if options.Count != nil {
-		body.SetCount(*options.Count)
-	}
-	if options.Easing != nil {
-		body.SetEasing(*options.Easing)
-	}
-	if options.From != nil {
-		body.SetFrom(*options.From)
-	}
-	if options.Index != nil {
-		body.SetIndex(*options.Index)
-	}
-	if options.Inner != nil {
-		body.SetInner(*options.Inner)
-	}
-	if options.Outer != nil {
-		body.SetOuter(*options.Outer)
-	}
-	if options.Segments != nil {
-		body.SetSegments(options.Segments)
-	}
-	if options.Step != nil {
-		body.SetStep(*options.Step)
-	}
-	if options.T != nil {
-		body.SetT(*options.T)
-	}
-	if options.To != nil {
-		body.SetTo(*options.To)
-	}
-	if options.X1 != nil {
-		body.SetX1(*options.X1)
-	}
-	if options.X2 != nil {
-		body.SetX2(*options.X2)
-	}
-	if options.Y1 != nil {
-		body.SetY1(*options.Y1)
-	}
-	if options.Y2 != nil {
-		body.SetY2(*options.Y2)
-	}
-	value, resp, err := c.api.RemapEasing(ctx).EasingHelperRequest(*body).Execute()
+func (c *Easing) RemapEasing(ctx context.Context, options osbClient.EasingRemapEasingOptions) (float64, *http.Response, error) {
+	body := osbtk.NewEasingRemapEasingRequest(options.Segments, options.T)
+	value, resp, err := c.api.RemapEasing(ctx).EasingRemapEasingRequest(*body).Execute()
 	if err != nil {
-		return nil, resp, err
+		return 0, resp, err
 	}
 	return value.Value, resp, nil
 }
@@ -573,65 +171,17 @@ func (c *Easing) RemapEasing(ctx context.Context, options osbClient.EasingHelper
 // RepeatEasing: Tile an easing function a number of times across normalized time.
 //
 // ctx: The request context.
-// options: An easing helper's typed input.
+// options: A `Easing.repeatEasing` request.
 //
 // returns: The Easing.repeatEasing helper result
-func (c *Easing) RepeatEasing(ctx context.Context, options osbClient.EasingHelperOptions) (any, *http.Response, error) {
-	body := osbtk.NewEasingHelperRequest()
-	if options.A != nil {
-		body.SetA(*options.A)
-	}
-	if options.Amount != nil {
-		body.SetAmount(*options.Amount)
-	}
-	if options.B != nil {
-		body.SetB(*options.B)
-	}
+func (c *Easing) RepeatEasing(ctx context.Context, options osbClient.EasingRepeatEasingOptions) (float64, *http.Response, error) {
+	body := osbtk.NewEasingRepeatEasingRequest(options.Easing, options.T)
 	if options.Count != nil {
 		body.SetCount(*options.Count)
 	}
-	if options.Easing != nil {
-		body.SetEasing(*options.Easing)
-	}
-	if options.From != nil {
-		body.SetFrom(*options.From)
-	}
-	if options.Index != nil {
-		body.SetIndex(*options.Index)
-	}
-	if options.Inner != nil {
-		body.SetInner(*options.Inner)
-	}
-	if options.Outer != nil {
-		body.SetOuter(*options.Outer)
-	}
-	if options.Segments != nil {
-		body.SetSegments(options.Segments)
-	}
-	if options.Step != nil {
-		body.SetStep(*options.Step)
-	}
-	if options.T != nil {
-		body.SetT(*options.T)
-	}
-	if options.To != nil {
-		body.SetTo(*options.To)
-	}
-	if options.X1 != nil {
-		body.SetX1(*options.X1)
-	}
-	if options.X2 != nil {
-		body.SetX2(*options.X2)
-	}
-	if options.Y1 != nil {
-		body.SetY1(*options.Y1)
-	}
-	if options.Y2 != nil {
-		body.SetY2(*options.Y2)
-	}
-	value, resp, err := c.api.RepeatEasing(ctx).EasingHelperRequest(*body).Execute()
+	value, resp, err := c.api.RepeatEasing(ctx).EasingRepeatEasingRequest(*body).Execute()
 	if err != nil {
-		return nil, resp, err
+		return 0, resp, err
 	}
 	return value.Value, resp, nil
 }
@@ -639,65 +189,14 @@ func (c *Easing) RepeatEasing(ctx context.Context, options osbClient.EasingHelpe
 // ReverseEasing: Time-reverse an easing function while keeping the endpoints fixed.
 //
 // ctx: The request context.
-// options: An easing helper's typed input.
+// options: A `Easing.reverseEasing` request.
 //
 // returns: The Easing.reverseEasing helper result
-func (c *Easing) ReverseEasing(ctx context.Context, options osbClient.EasingHelperOptions) (any, *http.Response, error) {
-	body := osbtk.NewEasingHelperRequest()
-	if options.A != nil {
-		body.SetA(*options.A)
-	}
-	if options.Amount != nil {
-		body.SetAmount(*options.Amount)
-	}
-	if options.B != nil {
-		body.SetB(*options.B)
-	}
-	if options.Count != nil {
-		body.SetCount(*options.Count)
-	}
-	if options.Easing != nil {
-		body.SetEasing(*options.Easing)
-	}
-	if options.From != nil {
-		body.SetFrom(*options.From)
-	}
-	if options.Index != nil {
-		body.SetIndex(*options.Index)
-	}
-	if options.Inner != nil {
-		body.SetInner(*options.Inner)
-	}
-	if options.Outer != nil {
-		body.SetOuter(*options.Outer)
-	}
-	if options.Segments != nil {
-		body.SetSegments(options.Segments)
-	}
-	if options.Step != nil {
-		body.SetStep(*options.Step)
-	}
-	if options.T != nil {
-		body.SetT(*options.T)
-	}
-	if options.To != nil {
-		body.SetTo(*options.To)
-	}
-	if options.X1 != nil {
-		body.SetX1(*options.X1)
-	}
-	if options.X2 != nil {
-		body.SetX2(*options.X2)
-	}
-	if options.Y1 != nil {
-		body.SetY1(*options.Y1)
-	}
-	if options.Y2 != nil {
-		body.SetY2(*options.Y2)
-	}
-	value, resp, err := c.api.ReverseEasing(ctx).EasingHelperRequest(*body).Execute()
+func (c *Easing) ReverseEasing(ctx context.Context, options osbClient.EasingReverseEasingOptions) (float64, *http.Response, error) {
+	body := osbtk.NewEasingReverseEasingRequest(options.Easing, options.T)
+	value, resp, err := c.api.ReverseEasing(ctx).EasingReverseEasingRequest(*body).Execute()
 	if err != nil {
-		return nil, resp, err
+		return 0, resp, err
 	}
 	return value.Value, resp, nil
 }
@@ -705,197 +204,50 @@ func (c *Easing) ReverseEasing(ctx context.Context, options osbClient.EasingHelp
 // SampleBezier: Sample a cubic-bezier easing curve into a list of values.
 //
 // ctx: The request context.
-// options: An easing helper's typed input.
+// options: A `Easing.sampleBezier` request.
 //
 // returns: The Easing.sampleBezier helper result
-func (c *Easing) SampleBezier(ctx context.Context, options osbClient.EasingHelperOptions) (any, *http.Response, error) {
-	body := osbtk.NewEasingHelperRequest()
-	if options.A != nil {
-		body.SetA(*options.A)
-	}
-	if options.Amount != nil {
-		body.SetAmount(*options.Amount)
-	}
-	if options.B != nil {
-		body.SetB(*options.B)
-	}
+func (c *Easing) SampleBezier(ctx context.Context, options osbClient.EasingSampleBezierOptions) ([]float64, *http.Response, error) {
+	body := osbtk.NewEasingSampleBezierRequest(options.X1, options.X2, options.Y1, options.Y2)
 	if options.Count != nil {
 		body.SetCount(*options.Count)
 	}
-	if options.Easing != nil {
-		body.SetEasing(*options.Easing)
-	}
-	if options.From != nil {
-		body.SetFrom(*options.From)
-	}
-	if options.Index != nil {
-		body.SetIndex(*options.Index)
-	}
-	if options.Inner != nil {
-		body.SetInner(*options.Inner)
-	}
-	if options.Outer != nil {
-		body.SetOuter(*options.Outer)
-	}
-	if options.Segments != nil {
-		body.SetSegments(options.Segments)
-	}
-	if options.Step != nil {
-		body.SetStep(*options.Step)
-	}
-	if options.T != nil {
-		body.SetT(*options.T)
-	}
-	if options.To != nil {
-		body.SetTo(*options.To)
-	}
-	if options.X1 != nil {
-		body.SetX1(*options.X1)
-	}
-	if options.X2 != nil {
-		body.SetX2(*options.X2)
-	}
-	if options.Y1 != nil {
-		body.SetY1(*options.Y1)
-	}
-	if options.Y2 != nil {
-		body.SetY2(*options.Y2)
-	}
-	value, resp, err := c.api.SampleBezier(ctx).EasingHelperRequest(*body).Execute()
+	value, resp, err := c.api.SampleBezier(ctx).EasingSampleBezierRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
-	return value.Value, resp, nil
+	return value.GetValue(), resp, nil
 }
 
 // SampleEasing: Sample a named easing function into a list of evenly spaced values.
 //
 // ctx: The request context.
-// options: An easing helper's typed input.
+// options: A `Easing.sampleEasing` request.
 //
 // returns: The Easing.sampleEasing helper result
-func (c *Easing) SampleEasing(ctx context.Context, options osbClient.EasingHelperOptions) (any, *http.Response, error) {
-	body := osbtk.NewEasingHelperRequest()
-	if options.A != nil {
-		body.SetA(*options.A)
-	}
-	if options.Amount != nil {
-		body.SetAmount(*options.Amount)
-	}
-	if options.B != nil {
-		body.SetB(*options.B)
-	}
+func (c *Easing) SampleEasing(ctx context.Context, options osbClient.EasingSampleEasingOptions) ([]float64, *http.Response, error) {
+	body := osbtk.NewEasingSampleEasingRequest(options.Easing)
 	if options.Count != nil {
 		body.SetCount(*options.Count)
 	}
-	if options.Easing != nil {
-		body.SetEasing(*options.Easing)
-	}
-	if options.From != nil {
-		body.SetFrom(*options.From)
-	}
-	if options.Index != nil {
-		body.SetIndex(*options.Index)
-	}
-	if options.Inner != nil {
-		body.SetInner(*options.Inner)
-	}
-	if options.Outer != nil {
-		body.SetOuter(*options.Outer)
-	}
-	if options.Segments != nil {
-		body.SetSegments(options.Segments)
-	}
-	if options.Step != nil {
-		body.SetStep(*options.Step)
-	}
-	if options.T != nil {
-		body.SetT(*options.T)
-	}
-	if options.To != nil {
-		body.SetTo(*options.To)
-	}
-	if options.X1 != nil {
-		body.SetX1(*options.X1)
-	}
-	if options.X2 != nil {
-		body.SetX2(*options.X2)
-	}
-	if options.Y1 != nil {
-		body.SetY1(*options.Y1)
-	}
-	if options.Y2 != nil {
-		body.SetY2(*options.Y2)
-	}
-	value, resp, err := c.api.SampleEasing(ctx).EasingHelperRequest(*body).Execute()
+	value, resp, err := c.api.SampleEasing(ctx).EasingSampleEasingRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
-	return value.Value, resp, nil
+	return value.GetValue(), resp, nil
 }
 
 // StaggerEasing: Return the stagger offset for an element index and step.
 //
 // ctx: The request context.
-// options: An easing helper's typed input.
+// options: A `Easing.staggerEasing` request.
 //
 // returns: The Easing.staggerEasing helper result
-func (c *Easing) StaggerEasing(ctx context.Context, options osbClient.EasingHelperOptions) (any, *http.Response, error) {
-	body := osbtk.NewEasingHelperRequest()
-	if options.A != nil {
-		body.SetA(*options.A)
-	}
-	if options.Amount != nil {
-		body.SetAmount(*options.Amount)
-	}
-	if options.B != nil {
-		body.SetB(*options.B)
-	}
-	if options.Count != nil {
-		body.SetCount(*options.Count)
-	}
-	if options.Easing != nil {
-		body.SetEasing(*options.Easing)
-	}
-	if options.From != nil {
-		body.SetFrom(*options.From)
-	}
-	if options.Index != nil {
-		body.SetIndex(*options.Index)
-	}
-	if options.Inner != nil {
-		body.SetInner(*options.Inner)
-	}
-	if options.Outer != nil {
-		body.SetOuter(*options.Outer)
-	}
-	if options.Segments != nil {
-		body.SetSegments(options.Segments)
-	}
-	if options.Step != nil {
-		body.SetStep(*options.Step)
-	}
-	if options.T != nil {
-		body.SetT(*options.T)
-	}
-	if options.To != nil {
-		body.SetTo(*options.To)
-	}
-	if options.X1 != nil {
-		body.SetX1(*options.X1)
-	}
-	if options.X2 != nil {
-		body.SetX2(*options.X2)
-	}
-	if options.Y1 != nil {
-		body.SetY1(*options.Y1)
-	}
-	if options.Y2 != nil {
-		body.SetY2(*options.Y2)
-	}
-	value, resp, err := c.api.StaggerEasing(ctx).EasingHelperRequest(*body).Execute()
+func (c *Easing) StaggerEasing(ctx context.Context, options osbClient.EasingStaggerEasingOptions) (float64, *http.Response, error) {
+	body := osbtk.NewEasingStaggerEasingRequest(options.Index, options.Step)
+	value, resp, err := c.api.StaggerEasing(ctx).EasingStaggerEasingRequest(*body).Execute()
 	if err != nil {
-		return nil, resp, err
+		return 0, resp, err
 	}
 	return value.Value, resp, nil
 }
@@ -903,65 +255,14 @@ func (c *Easing) StaggerEasing(ctx context.Context, options osbClient.EasingHelp
 // StretchEasing: Evaluate an easing over a subrange by remapping normalized time before applying it.
 //
 // ctx: The request context.
-// options: An easing helper's typed input.
+// options: A `Easing.stretchEasing` request.
 //
 // returns: The Easing.stretchEasing helper result
-func (c *Easing) StretchEasing(ctx context.Context, options osbClient.EasingHelperOptions) (any, *http.Response, error) {
-	body := osbtk.NewEasingHelperRequest()
-	if options.A != nil {
-		body.SetA(*options.A)
-	}
-	if options.Amount != nil {
-		body.SetAmount(*options.Amount)
-	}
-	if options.B != nil {
-		body.SetB(*options.B)
-	}
-	if options.Count != nil {
-		body.SetCount(*options.Count)
-	}
-	if options.Easing != nil {
-		body.SetEasing(*options.Easing)
-	}
-	if options.From != nil {
-		body.SetFrom(*options.From)
-	}
-	if options.Index != nil {
-		body.SetIndex(*options.Index)
-	}
-	if options.Inner != nil {
-		body.SetInner(*options.Inner)
-	}
-	if options.Outer != nil {
-		body.SetOuter(*options.Outer)
-	}
-	if options.Segments != nil {
-		body.SetSegments(options.Segments)
-	}
-	if options.Step != nil {
-		body.SetStep(*options.Step)
-	}
-	if options.T != nil {
-		body.SetT(*options.T)
-	}
-	if options.To != nil {
-		body.SetTo(*options.To)
-	}
-	if options.X1 != nil {
-		body.SetX1(*options.X1)
-	}
-	if options.X2 != nil {
-		body.SetX2(*options.X2)
-	}
-	if options.Y1 != nil {
-		body.SetY1(*options.Y1)
-	}
-	if options.Y2 != nil {
-		body.SetY2(*options.Y2)
-	}
-	value, resp, err := c.api.StretchEasing(ctx).EasingHelperRequest(*body).Execute()
+func (c *Easing) StretchEasing(ctx context.Context, options osbClient.EasingStretchEasingOptions) (float64, *http.Response, error) {
+	body := osbtk.NewEasingStretchEasingRequest(options.Easing, options.From, options.T, options.To)
+	value, resp, err := c.api.StretchEasing(ctx).EasingStretchEasingRequest(*body).Execute()
 	if err != nil {
-		return nil, resp, err
+		return 0, resp, err
 	}
 	return value.Value, resp, nil
 }

@@ -56,7 +56,7 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="GroupCommandRequest" /> class.
         /// </summary>
-        /// <param name="cubicBezier">An optional CSS-style cubic-bezier custom easing &#x60;[x1, y1, x2, y2]&#x60;..</param>
+        /// <param name="cubicBezier">An optional CSS-style cubic-bezier custom easing..</param>
         /// <param name="easing">The easing function. (required).</param>
         /// <param name="end">The end value (scalar, point or color)..</param>
         /// <param name="endTime">The command end time in milliseconds. (required).</param>
@@ -67,7 +67,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="start">The start value (scalar, point or color)..</param>
         /// <param name="startTime">The command start time in milliseconds. (required).</param>
         /// <param name="startValue">A typed start value (preferred over the legacy raw &#x60;start&#x60; field)..</param>
-        public GroupCommandRequest(List<double> cubicBezier = default, Easing easing = default, Object end = default, double endTime = default, CommandValue endValue = default, string kind = default, int layer = default, ParameterType? varParameter = default, Object start = default, double startTime = default, CommandValue startValue = default)
+        public GroupCommandRequest(CubicBezierEasing cubicBezier = default, Easing easing = default, Object end = default, double endTime = default, CommandValue endValue = default, string kind = default, int layer = default, ParameterType? varParameter = default, Object start = default, double startTime = default, CommandValue startValue = default)
         {
             this.Easing = easing;
             this.EndTime = endTime;
@@ -88,11 +88,11 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
-        /// An optional CSS-style cubic-bezier custom easing &#x60;[x1, y1, x2, y2]&#x60;.
+        /// An optional CSS-style cubic-bezier custom easing.
         /// </summary>
-        /// <value>An optional CSS-style cubic-bezier custom easing &#x60;[x1, y1, x2, y2]&#x60;.</value>
+        /// <value>An optional CSS-style cubic-bezier custom easing.</value>
         [DataMember(Name = "cubicBezier", EmitDefaultValue = true)]
-        public List<double> CubicBezier { get; set; }
+        public CubicBezierEasing CubicBezier { get; set; }
 
         /// <summary>
         /// The end value (scalar, point or color).

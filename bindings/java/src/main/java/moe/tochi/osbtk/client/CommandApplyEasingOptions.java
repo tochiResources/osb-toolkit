@@ -1,0 +1,98 @@
+package moe.tochi.osbtk.client;
+
+import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.StoryboardCommand;
+import moe.tochi.osbtk.model.StoryboardCommandKind;
+import java.util.List;
+
+/**
+ * A `Command.applyEasing` request.
+ */
+public final class CommandApplyEasingOptions {
+    /**
+     * The input commands.
+     */
+    public final List<StoryboardCommand> commands;
+    /**
+     * The easing function.
+     */
+    public final Easing easing;
+    /**
+     * The command kind.
+     */
+    public final StoryboardCommandKind kind;
+    /**
+     * The sample count.
+     */
+    public final Integer samples;
+
+    private CommandApplyEasingOptions(Builder builder) {
+        this.commands = builder.commands;
+        this.easing = builder.easing;
+        this.kind = builder.kind;
+        this.samples = builder.samples;
+    }
+
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    /**
+     * Builder for {@link CommandApplyEasingOptions}.
+     */
+    public static final class Builder {
+        private List<StoryboardCommand> commands;
+        private Easing easing;
+        private StoryboardCommandKind kind;
+        private Integer samples;
+
+        /**
+         * The input commands.
+         */
+        public Builder commands(List<StoryboardCommand> value) {
+            this.commands = value;
+            return this;
+        }
+
+        /**
+         * The easing function.
+         */
+        public Builder easing(Easing value) {
+            this.easing = value;
+            return this;
+        }
+
+        /**
+         * The command kind.
+         */
+        public Builder kind(StoryboardCommandKind value) {
+            this.kind = value;
+            return this;
+        }
+
+        /**
+         * The sample count.
+         */
+        public Builder samples(Integer value) {
+            this.samples = value;
+            return this;
+        }
+
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
+        public CommandApplyEasingOptions build() {
+            java.util.Objects.requireNonNull(commands, "commands");
+            java.util.Objects.requireNonNull(easing, "easing");
+            java.util.Objects.requireNonNull(kind, "kind");
+            return new CommandApplyEasingOptions(this);
+        }
+    }
+}

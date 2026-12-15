@@ -39,115 +39,80 @@ func main() {
 	}
 	kind := osbtk.STORYBOARDCOMMANDKIND_FADE
 	easing := osbtk.EASING_OUT_QUAD
-	call := func(fn func(options.CommandHelperOptions) (any, error), opts options.CommandHelperOptions) any {
-		value, err := fn(opts)
-		if err != nil {
-			return map[string]any{"error": err.Error()}
-		}
-		return value
-	}
 
 	results := map[string]any{
-		"align": call(func(o options.CommandHelperOptions) (any, error) {
+		"align": shared.Call(func(o options.CommandAlignCommandsOptions) (any, error) {
 			v, _, e := client.Command.AlignCommands(ctx, o)
 			return v, e
-		}, options.CommandHelperOptions{
-			Commands: commands, Beat: shared.Ptr(500.0), Offset: shared.Ptr(0.0),
-			Subdivision: shared.Ptr(int32(4)), ValueStep: shared.Ptr(0.0),
-		}),
-		"applyBezier": call(func(o options.CommandHelperOptions) (any, error) {
+		}, options.CommandAlignCommandsOptions{Commands: commands, Beat: shared.Ptr(500.0), Offset: shared.Ptr(0.0), Subdivision: shared.Ptr(int32(4)), ValueStep: shared.Ptr(0.0)}),
+		"applyBezier": shared.Call(func(o options.CommandApplyBezierOptions) (any, error) {
 			v, _, e := client.Command.ApplyBezier(ctx, o)
 			return v, e
-		}, options.CommandHelperOptions{
-			Commands: commands, Kind: &kind,
-			X1: shared.Ptr(0.42), Y1: shared.Ptr(0.0), X2: shared.Ptr(0.58), Y2: shared.Ptr(1.0),
-			Samples: shared.Ptr(int32(4)),
-		}),
-		"applyEasing": call(func(o options.CommandHelperOptions) (any, error) {
+		}, options.CommandApplyBezierOptions{Commands: commands, Kind: kind, X1: 0.42, Y1: 0.0, X2: 0.58, Y2: 1.0, Samples: shared.Ptr(int32(4))}),
+		"applyEasing": shared.Call(func(o options.CommandApplyEasingOptions) (any, error) {
 			v, _, e := client.Command.ApplyEasing(ctx, o)
 			return v, e
-		}, options.CommandHelperOptions{
-			Commands: commands, Kind: &kind, Easing: &easing, Samples: shared.Ptr(int32(4)),
-		}),
-		"call": call(func(o options.CommandHelperOptions) (any, error) {
-			v, _, e := client.Command.Call(ctx, options.HelperOptions{
-				Name:  "command.shiftCommands",
-				Input: map[string]any{"commands": commands, "delta": 50.0},
-			})
+		}, options.CommandApplyEasingOptions{Commands: commands, Kind: kind, Easing: easing, Samples: shared.Ptr(int32(4))}),
+		"call": shared.Call(func(o options.HelperOptions) (any, error) {
+			v, _, e := client.Command.Call(ctx, options.HelperOptions{Name: "command.shiftCommands", Input: map[string]any{"commands": commands, "delta": 50.0}})
 			return v, e
-		}, options.CommandHelperOptions{}),
-		"duplicate": call(func(o options.CommandHelperOptions) (any, error) {
+		}, options.HelperOptions{}),
+		"duplicate": shared.Call(func(o options.CommandDuplicateCommandsOptions) (any, error) {
 			v, _, e := client.Command.DuplicateCommands(ctx, o)
 			return v, e
-		}, options.CommandHelperOptions{
-			Commands: commands, Offset: shared.Ptr(1000.0), Count: shared.Ptr(int32(2)),
-		}),
-		"filter": call(func(o options.CommandHelperOptions) (any, error) {
+		}, options.CommandDuplicateCommandsOptions{Commands: commands, Offset: shared.Ptr(1000.0), Count: shared.Ptr(int32(2))}),
+		"filter": shared.Call(func(o options.CommandFilterCommandsOptions) (any, error) {
 			v, _, e := client.Command.FilterCommands(ctx, o)
 			return v, e
-		}, options.CommandHelperOptions{
-			Commands: commands, Kind: &kind, Start: shared.Ptr(0.0), End: shared.Ptr(150.0),
-		}),
-		"flatten": call(func(o options.CommandHelperOptions) (any, error) {
+		}, options.CommandFilterCommandsOptions{Commands: commands, Kind: &kind, Start: shared.Ptr(0.0), End: shared.Ptr(150.0)}),
+		"flatten": shared.Call(func(o options.CommandFlattenCommandsOptions) (any, error) {
 			v, _, e := client.Command.FlattenCommands(ctx, o)
 			return v, e
-		}, options.CommandHelperOptions{Commands: commands, Mode: shared.Ptr("mean")}),
-		"map": call(func(o options.CommandHelperOptions) (any, error) {
+		}, options.CommandFlattenCommandsOptions{Commands: commands, Mode: shared.Ptr("mean")}),
+		"map": shared.Call(func(o options.CommandMapCommandsOptions) (any, error) {
 			v, _, e := client.Command.MapCommands(ctx, o)
 			return v, e
-		}, options.CommandHelperOptions{
-			Commands: commands, Kind: &kind,
-			ValueScale: shared.Ptr(2.0), ValueOffset: shared.Ptr(0.0),
-		}),
-		"merge": call(func(o options.CommandHelperOptions) (any, error) {
+		}, options.CommandMapCommandsOptions{Commands: commands, ValueScale: shared.Ptr(2.0), ValueOffset: shared.Ptr(0.0)}),
+		"merge": shared.Call(func(o options.CommandMergeCommandsOptions) (any, error) {
 			v, _, e := client.Command.MergeCommands(ctx, o)
 			return v, e
-		}, options.CommandHelperOptions{Commands: commands, Tolerance: shared.Ptr(0.0)}),
-		"quantize": call(func(o options.CommandHelperOptions) (any, error) {
+		}, options.CommandMergeCommandsOptions{Commands: commands, Tolerance: shared.Ptr(0.0)}),
+		"quantize": shared.Call(func(o options.CommandQuantizeCommandsOptions) (any, error) {
 			v, _, e := client.Command.QuantizeCommands(ctx, o)
 			return v, e
-		}, options.CommandHelperOptions{
-			Commands: commands, TimeStep: shared.Ptr(50.0), ValueStep: shared.Ptr(0.1),
-		}),
-		"randomize": call(func(o options.CommandHelperOptions) (any, error) {
+		}, options.CommandQuantizeCommandsOptions{Commands: commands, TimeStep: shared.Ptr(50.0), ValueStep: shared.Ptr(0.1)}),
+		"randomize": shared.Call(func(o options.CommandRandomizeCommandsOptions) (any, error) {
 			v, _, e := client.Command.RandomizeCommands(ctx, o)
 			return v, e
-		}, options.CommandHelperOptions{
-			Commands: commands, Seed: shared.Ptr(int64(1)),
-			Min: shared.Ptr(0.0), Max: shared.Ptr(1.0),
-		}),
-		"remove": call(func(o options.CommandHelperOptions) (any, error) {
+		}, options.CommandRandomizeCommandsOptions{Commands: commands, Seed: shared.Ptr(int64(1)), Min: shared.Ptr(0.0), Max: shared.Ptr(1.0)}),
+		"remove": shared.Call(func(o options.CommandRemoveCommandsOptions) (any, error) {
 			v, _, e := client.Command.RemoveCommands(ctx, o)
 			return v, e
-		}, options.CommandHelperOptions{
-			Commands: commands, Kind: &kind, Start: shared.Ptr(0.0), End: shared.Ptr(100.0),
-		}),
-		"reverse": call(func(o options.CommandHelperOptions) (any, error) {
+		}, options.CommandRemoveCommandsOptions{Commands: commands, Kind: &kind, Start: shared.Ptr(0.0), End: shared.Ptr(100.0)}),
+		"reverse": shared.Call(func(o options.CommandReverseCommandsOptions) (any, error) {
 			v, _, e := client.Command.ReverseCommands(ctx, o)
 			return v, e
-		}, options.CommandHelperOptions{Commands: commands}),
-		"scale": call(func(o options.CommandHelperOptions) (any, error) {
+		}, options.CommandReverseCommandsOptions{Commands: commands}),
+		"scale": shared.Call(func(o options.CommandScaleCommandsOptions) (any, error) {
 			v, _, e := client.Command.ScaleCommands(ctx, o)
 			return v, e
-		}, options.CommandHelperOptions{
-			Commands: commands, Factor: shared.Ptr(2.0), Anchor: shared.Ptr(0.0),
-		}),
-		"select": call(func(o options.CommandHelperOptions) (any, error) {
+		}, options.CommandScaleCommandsOptions{Commands: commands, Factor: 2.0, Anchor: shared.Ptr(0.0)}),
+		"select": shared.Call(func(o options.CommandSelectCommandsOptions) (any, error) {
 			v, _, e := client.Command.SelectCommands(ctx, o)
 			return v, e
-		}, options.CommandHelperOptions{Commands: commands, Start: shared.Ptr(150.0)}),
-		"setEasing": call(func(o options.CommandHelperOptions) (any, error) {
+		}, options.CommandSelectCommandsOptions{Commands: commands, Start: shared.Ptr(150.0)}),
+		"setEasing": shared.Call(func(o options.CommandSetEasingOptions) (any, error) {
 			v, _, e := client.Command.SetEasing(ctx, o)
 			return v, e
-		}, options.CommandHelperOptions{Commands: commands, Easing: &easing}),
-		"shift": call(func(o options.CommandHelperOptions) (any, error) {
+		}, options.CommandSetEasingOptions{Commands: commands, Easing: easing}),
+		"shift": shared.Call(func(o options.CommandShiftCommandsOptions) (any, error) {
 			v, _, e := client.Command.ShiftCommands(ctx, o)
 			return v, e
-		}, options.CommandHelperOptions{Commands: commands, Delta: shared.Ptr(100.0)}),
-		"split": call(func(o options.CommandHelperOptions) (any, error) {
+		}, options.CommandShiftCommandsOptions{Commands: commands, Delta: 100.0}),
+		"split": shared.Call(func(o options.CommandSplitCommandsOptions) (any, error) {
 			v, _, e := client.Command.SplitCommands(ctx, o)
 			return v, e
-		}, options.CommandHelperOptions{Commands: commands, At: shared.Ptr(150.0)}),
+		}, options.CommandSplitCommandsOptions{Commands: commands, At: 150.0}),
 	}
 
 	shared.Print(results)

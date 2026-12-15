@@ -1,4 +1,4 @@
-use crate::animations::Easing;
+use crate::animations::{CubicBezierEasing, Easing};
 use crate::math::{Color4, Vec2};
 
 /// The kinds of command a sprite timeline can hold.
@@ -107,9 +107,9 @@ pub struct Command {
     pub start_time: f64,
     pub end_time: f64,
     pub easing: Easing,
-    /// An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+    /// An optional CSS-style cubic-bezier custom easing.
     /// When set it takes precedence over `easing` during sampling.
-    pub cubic_bezier: Option<[f64; 4]>,
+    pub cubic_bezier: Option<CubicBezierEasing>,
     pub start_value: CommandValue,
     pub end_value: CommandValue,
 }
@@ -146,9 +146,7 @@ impl Command {
             ((time - self.start_time) / span) as f32
         };
         let eased = match self.cubic_bezier {
-            Some([x1, y1, x2, y2]) => {
-                crate::common::animations::cubic_bezier(x1, y1, x2, y2, t as f64)
-            }
+            Some(curve) => curve.apply(t as f64),
             None => self.easing.apply(t) as f64,
         };
         self.start_value.lerp(&self.end_value, eased)

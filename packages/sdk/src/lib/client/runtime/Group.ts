@@ -24,6 +24,8 @@ import { Sample } from './Sample';
 import { Sprite } from './Sprite';
 import type { CreateAnimationOptions, CreateSampleOptions, CreateSpriteOptions, GroupAddIndexOptions, GroupBoundsOptions, GroupChangePositionOptions, GroupClearCommandsOptions, GroupClearOptions, GroupCommandOptions, GroupInitialStateOptions, GroupReverseDepthOptions, GroupTimeOptions } from '../options';
 import { isCreateAnimationOptions, isCreateSampleOptions, isCreateSpriteOptions, isGroupAddIndexOptions, isGroupBoundsOptions, isGroupChangePositionOptions, isGroupClearCommandsOptions, isGroupClearOptions, isGroupCommandOptions, isGroupInitialStateOptions, isGroupReverseDepthOptions, isGroupTimeOptions } from '../options';
+import type { CommandEasing, CubicBezierEasingInput } from '../options';
+import { isCommandEasing, normalizeCommandEasing } from '../options';
 
 /**
  * The osbClient `Group` client.
@@ -232,7 +234,7 @@ export class Group {
      *
      * @returns Acknowledged
      */
-    async command(kind: string, startTime: number, endTime: number, easing: Easing): Promise<void>;
+    async command(kind: string, startTime: number, endTime: number, easing: CommandEasing): Promise<void>;
     /**
      * Append a transform command to the group that applies vector math to all descendant sprites.
      *
@@ -244,20 +246,7 @@ export class Group {
      *
      * @returns Acknowledged
      */
-    async command(kind: string, startTime: number, endTime: number, easing: Easing, start: unknown): Promise<void>;
-    /**
-     * Append a transform command to the group that applies vector math to all descendant sprites.
-     *
-     * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
-     * @param startTime The command start time in milliseconds.
-     * @param endTime The command end time in milliseconds.
-     * @param easing The easing function.
-     * @param start The start value (scalar, point or color).
-     * @param end The end value (scalar, point or color).
-     *
-     * @returns Acknowledged
-     */
-    async command(kind: string, startTime: number, endTime: number, easing: Easing, start: unknown, end: unknown): Promise<void>;
+    async command(kind: string, startTime: number, endTime: number, easing: CommandEasing, start: unknown): Promise<void>;
     /**
      * Append a transform command to the group that applies vector math to all descendant sprites.
      *
@@ -267,11 +256,10 @@ export class Group {
      * @param easing The easing function.
      * @param start The start value (scalar, point or color).
      * @param end The end value (scalar, point or color).
-     * @param parameter The `parameter` value.
      *
      * @returns Acknowledged
      */
-    async command(kind: string, startTime: number, endTime: number, easing: Easing, start: unknown, end: unknown, parameter: ParameterType | null): Promise<void>;
+    async command(kind: string, startTime: number, endTime: number, easing: CommandEasing, start: unknown, end: unknown): Promise<void>;
     /**
      * Append a transform command to the group that applies vector math to all descendant sprites.
      *
@@ -282,11 +270,10 @@ export class Group {
      * @param start The start value (scalar, point or color).
      * @param end The end value (scalar, point or color).
      * @param parameter The `parameter` value.
-     * @param cubicBezier An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
      *
      * @returns Acknowledged
      */
-    async command(kind: string, startTime: number, endTime: number, easing: Easing, start: unknown, end: unknown, parameter: ParameterType | null, cubicBezier: number[] | null): Promise<void>;
+    async command(kind: string, startTime: number, endTime: number, easing: CommandEasing, start: unknown, end: unknown, parameter: ParameterType | null): Promise<void>;
     /**
      * Append a transform command to the group that applies vector math to all descendant sprites.
      *
@@ -297,12 +284,27 @@ export class Group {
      * @param start The start value (scalar, point or color).
      * @param end The end value (scalar, point or color).
      * @param parameter The `parameter` value.
-     * @param cubicBezier An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+     * @param cubicBezier The `cubicBezier` value.
+     *
+     * @returns Acknowledged
+     */
+    async command(kind: string, startTime: number, endTime: number, easing: CommandEasing, start: unknown, end: unknown, parameter: ParameterType | null, cubicBezier: CubicBezierEasingInput | null): Promise<void>;
+    /**
+     * Append a transform command to the group that applies vector math to all descendant sprites.
+     *
+     * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param easing The easing function.
+     * @param start The start value (scalar, point or color).
+     * @param end The end value (scalar, point or color).
+     * @param parameter The `parameter` value.
+     * @param cubicBezier The `cubicBezier` value.
      * @param endValue The `endValue` value.
      *
      * @returns Acknowledged
      */
-    async command(kind: string, startTime: number, endTime: number, easing: Easing, start: unknown, end: unknown, parameter: ParameterType | null, cubicBezier: number[] | null, endValue: CommandValue | null): Promise<void>;
+    async command(kind: string, startTime: number, endTime: number, easing: CommandEasing, start: unknown, end: unknown, parameter: ParameterType | null, cubicBezier: CubicBezierEasingInput | null, endValue: CommandValue | null): Promise<void>;
     /**
      * Append a transform command to the group that applies vector math to all descendant sprites.
      *
@@ -313,13 +315,13 @@ export class Group {
      * @param start The start value (scalar, point or color).
      * @param end The end value (scalar, point or color).
      * @param parameter The `parameter` value.
-     * @param cubicBezier An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+     * @param cubicBezier The `cubicBezier` value.
      * @param endValue The `endValue` value.
      * @param startValue The `startValue` value.
      *
      * @returns Acknowledged
      */
-    async command(kind: string, startTime: number, endTime: number, easing: Easing, start: unknown, end: unknown, parameter: ParameterType | null, cubicBezier: number[] | null, endValue: CommandValue | null, startValue: CommandValue | null): Promise<void>;
+    async command(kind: string, startTime: number, endTime: number, easing: CommandEasing, start: unknown, end: unknown, parameter: ParameterType | null, cubicBezier: CubicBezierEasingInput | null, endValue: CommandValue | null, startValue: CommandValue | null): Promise<void>;
     /**
      * Append a transform command to the group that applies vector math to all descendant sprites.
      *
@@ -335,11 +337,11 @@ export class Group {
      *
      * @returns Acknowledged
      */
-    async command(optionsOrKind?: GroupCommandOptions | string, startTime?: number, endTime?: number, easing?: Easing, start?: unknown, end?: unknown, parameter?: ParameterType | null, cubicBezier?: number[] | null, endValue?: CommandValue | null, startValue?: CommandValue | null): Promise<void> {
+    async command(optionsOrKind?: GroupCommandOptions | string, startTime?: number, endTime?: number, easing?: CommandEasing, start?: unknown, end?: unknown, parameter?: ParameterType | null, cubicBezier?: CubicBezierEasingInput | null, endValue?: CommandValue | null, startValue?: CommandValue | null): Promise<void> {
         const options: GroupCommandOptions = isGroupCommandOptions(optionsOrKind)
             ? optionsOrKind
             : ({ kind: optionsOrKind, startTime: startTime, endTime: endTime, easing: easing, start: start, end: end, parameter: parameter, cubicBezier: cubicBezier, endValue: endValue, startValue: startValue } as GroupCommandOptions);
-        await this.api.command({ layer: this.handle, ...options } as Parameters<GroupAPI['command']>[0]);
+        await this.api.command(({ layer: this.handle, ...options, ...normalizeCommandEasing(options.easing, options.cubicBezier) }) as Parameters<GroupAPI['command']>[0]);
     }
 
     /**
@@ -890,7 +892,7 @@ export class Group {
     /**
      * Adds a `moveX` command with scalar start/end values.
      */
-    async moveX(easing: Easing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async moveX(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
     /**
      * Adds a `moveX` command with scalar start/end values.
      */
@@ -902,8 +904,8 @@ export class Group {
     /**
      * Adds a `moveX` command with scalar start/end values.
      */
-    async moveX(a: Easing | number, b: number, c?: number, d?: number, e?: number): Promise<void> {
-        if (typeof a === 'string') {
+    async moveX(a: CommandEasing | number, b: number, c?: number, d?: number, e?: number): Promise<void> {
+        if (isCommandEasing(a)) {
             await this.command({ kind: 'moveX', easing: a, startTime: b, endTime: c ?? b, start: d, end: e });
         } else if (e !== undefined) {
             await this.command({ kind: 'moveX', easing: 'None' as Easing, startTime: a, endTime: b, start: c, end: d });
@@ -915,7 +917,7 @@ export class Group {
     /**
      * Adds a `moveY` command with scalar start/end values.
      */
-    async moveY(easing: Easing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async moveY(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
     /**
      * Adds a `moveY` command with scalar start/end values.
      */
@@ -927,8 +929,8 @@ export class Group {
     /**
      * Adds a `moveY` command with scalar start/end values.
      */
-    async moveY(a: Easing | number, b: number, c?: number, d?: number, e?: number): Promise<void> {
-        if (typeof a === 'string') {
+    async moveY(a: CommandEasing | number, b: number, c?: number, d?: number, e?: number): Promise<void> {
+        if (isCommandEasing(a)) {
             await this.command({ kind: 'moveY', easing: a, startTime: b, endTime: c ?? b, start: d, end: e });
         } else if (e !== undefined) {
             await this.command({ kind: 'moveY', easing: 'None' as Easing, startTime: a, endTime: b, start: c, end: d });
@@ -940,7 +942,7 @@ export class Group {
     /**
      * Adds a `scale` command with scalar start/end values.
      */
-    async scale(easing: Easing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async scale(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
     /**
      * Adds a `scale` command with scalar start/end values.
      */
@@ -952,8 +954,8 @@ export class Group {
     /**
      * Adds a `scale` command with scalar start/end values.
      */
-    async scale(a: Easing | number, b: number, c?: number, d?: number, e?: number): Promise<void> {
-        if (typeof a === 'string') {
+    async scale(a: CommandEasing | number, b: number, c?: number, d?: number, e?: number): Promise<void> {
+        if (isCommandEasing(a)) {
             await this.command({ kind: 'scale', easing: a, startTime: b, endTime: c ?? b, start: d, end: e });
         } else if (e !== undefined) {
             await this.command({ kind: 'scale', easing: 'None' as Easing, startTime: a, endTime: b, start: c, end: d });
@@ -965,7 +967,7 @@ export class Group {
     /**
      * Adds a `rotate` command with scalar start/end values.
      */
-    async rotate(easing: Easing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async rotate(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
     /**
      * Adds a `rotate` command with scalar start/end values.
      */
@@ -977,8 +979,8 @@ export class Group {
     /**
      * Adds a `rotate` command with scalar start/end values.
      */
-    async rotate(a: Easing | number, b: number, c?: number, d?: number, e?: number): Promise<void> {
-        if (typeof a === 'string') {
+    async rotate(a: CommandEasing | number, b: number, c?: number, d?: number, e?: number): Promise<void> {
+        if (isCommandEasing(a)) {
             await this.command({ kind: 'rotate', easing: a, startTime: b, endTime: c ?? b, start: d, end: e });
         } else if (e !== undefined) {
             await this.command({ kind: 'rotate', easing: 'None' as Easing, startTime: a, endTime: b, start: c, end: d });
@@ -990,7 +992,7 @@ export class Group {
     /**
      * Adds a `fade` command with scalar start/end values.
      */
-    async fade(easing: Easing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    async fade(easing: CommandEasing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
     /**
      * Adds a `fade` command with scalar start/end values.
      */
@@ -1002,8 +1004,8 @@ export class Group {
     /**
      * Adds a `fade` command with scalar start/end values.
      */
-    async fade(a: Easing | number, b: number, c?: number, d?: number, e?: number): Promise<void> {
-        if (typeof a === 'string') {
+    async fade(a: CommandEasing | number, b: number, c?: number, d?: number, e?: number): Promise<void> {
+        if (isCommandEasing(a)) {
             await this.command({ kind: 'fade', easing: a, startTime: b, endTime: c ?? b, start: d, end: e });
         } else if (e !== undefined) {
             await this.command({ kind: 'fade', easing: 'None' as Easing, startTime: a, endTime: b, start: c, end: d });
@@ -1015,7 +1017,7 @@ export class Group {
     /**
      * Adds a `move` command with vector start/end values.
      */
-    async move(easing: Easing, startTime: number, endTime: number, start: { x: number; y: number }, end: { x: number; y: number }): Promise<void>;
+    async move(easing: CommandEasing, startTime: number, endTime: number, start: { x: number; y: number }, end: { x: number; y: number }): Promise<void>;
     /**
      * Adds a `move` command with vector start/end values.
      */
@@ -1027,8 +1029,8 @@ export class Group {
     /**
      * Adds a `move` command with vector start/end values.
      */
-    async move(a: Easing | number, b: number | { x: number; y: number }, c?: number | { x: number; y: number }, d?: { x: number; y: number }, e?: { x: number; y: number }): Promise<void> {
-        if (typeof a === 'string') {
+    async move(a: CommandEasing | number, b: number | { x: number; y: number }, c?: number | { x: number; y: number }, d?: { x: number; y: number }, e?: { x: number; y: number }): Promise<void> {
+        if (isCommandEasing(a)) {
             await this.command({ kind: 'move', easing: a, startTime: b as number, endTime: c as number, start: d, end: e });
         } else if (e !== undefined) {
             await this.command({ kind: 'move', easing: 'None' as Easing, startTime: a, endTime: b as number, start: c as { x: number; y: number }, end: d });
@@ -1040,7 +1042,7 @@ export class Group {
     /**
      * Adds a `scaleVec` command with vector start/end values.
      */
-    async scaleVec(easing: Easing, startTime: number, endTime: number, start: { x: number; y: number }, end: { x: number; y: number }): Promise<void>;
+    async scaleVec(easing: CommandEasing, startTime: number, endTime: number, start: { x: number; y: number }, end: { x: number; y: number }): Promise<void>;
     /**
      * Adds a `scaleVec` command with vector start/end values.
      */
@@ -1052,8 +1054,8 @@ export class Group {
     /**
      * Adds a `scaleVec` command with vector start/end values.
      */
-    async scaleVec(a: Easing | number, b: number | { x: number; y: number }, c?: number | { x: number; y: number }, d?: { x: number; y: number }, e?: { x: number; y: number }): Promise<void> {
-        if (typeof a === 'string') {
+    async scaleVec(a: CommandEasing | number, b: number | { x: number; y: number }, c?: number | { x: number; y: number }, d?: { x: number; y: number }, e?: { x: number; y: number }): Promise<void> {
+        if (isCommandEasing(a)) {
             await this.command({ kind: 'scaleVec', easing: a, startTime: b as number, endTime: c as number, start: d, end: e });
         } else if (e !== undefined) {
             await this.command({ kind: 'scaleVec', easing: 'None' as Easing, startTime: a, endTime: b as number, start: c as { x: number; y: number }, end: d });
@@ -1065,7 +1067,7 @@ export class Group {
     /**
      * Adds a `anchor` command with vector start/end values.
      */
-    async anchor(easing: Easing, startTime: number, endTime: number, start: { x: number; y: number }, end: { x: number; y: number }): Promise<void>;
+    async anchor(easing: CommandEasing, startTime: number, endTime: number, start: { x: number; y: number }, end: { x: number; y: number }): Promise<void>;
     /**
      * Adds a `anchor` command with vector start/end values.
      */
@@ -1077,8 +1079,8 @@ export class Group {
     /**
      * Adds a `anchor` command with vector start/end values.
      */
-    async anchor(a: Easing | number, b: number | { x: number; y: number }, c?: number | { x: number; y: number }, d?: { x: number; y: number }, e?: { x: number; y: number }): Promise<void> {
-        if (typeof a === 'string') {
+    async anchor(a: CommandEasing | number, b: number | { x: number; y: number }, c?: number | { x: number; y: number }, d?: { x: number; y: number }, e?: { x: number; y: number }): Promise<void> {
+        if (isCommandEasing(a)) {
             await this.command({ kind: 'anchor', easing: a, startTime: b as number, endTime: c as number, start: d, end: e });
         } else if (e !== undefined) {
             await this.command({ kind: 'anchor', easing: 'None' as Easing, startTime: a, endTime: b as number, start: c as { x: number; y: number }, end: d });
@@ -1090,7 +1092,7 @@ export class Group {
     /**
      * Adds a `color` command with color start/end values.
      */
-    async color(easing: Easing, startTime: number, endTime: number, start: { r: number; g: number; b: number; a: number }, end: { r: number; g: number; b: number; a: number }): Promise<void>;
+    async color(easing: CommandEasing, startTime: number, endTime: number, start: { r: number; g: number; b: number; a: number }, end: { r: number; g: number; b: number; a: number }): Promise<void>;
     /**
      * Adds a `color` command with color start/end values.
      */
@@ -1102,8 +1104,8 @@ export class Group {
     /**
      * Adds a `color` command with color start/end values.
      */
-    async color(a: Easing | number, b: number | { r: number; g: number; b: number; a: number }, c?: number | { r: number; g: number; b: number; a: number }, d?: { r: number; g: number; b: number; a: number }, e?: { r: number; g: number; b: number; a: number }): Promise<void> {
-        if (typeof a === 'string') {
+    async color(a: CommandEasing | number, b: number | { r: number; g: number; b: number; a: number }, c?: number | { r: number; g: number; b: number; a: number }, d?: { r: number; g: number; b: number; a: number }, e?: { r: number; g: number; b: number; a: number }): Promise<void> {
+        if (isCommandEasing(a)) {
             await this.command({ kind: 'color', easing: a, startTime: b as number, endTime: c as number, start: d, end: e });
         } else if (e !== undefined) {
             await this.command({ kind: 'color', easing: 'None' as Easing, startTime: a, endTime: b as number, start: c as { r: number; g: number; b: number; a: number }, end: d });
@@ -1115,7 +1117,7 @@ export class Group {
     /**
      * Adds a `colorHsb` command with color start/end values.
      */
-    async colorHsb(easing: Easing, startTime: number, endTime: number, start: { r: number; g: number; b: number; a: number }, end: { r: number; g: number; b: number; a: number }): Promise<void>;
+    async colorHsb(easing: CommandEasing, startTime: number, endTime: number, start: { r: number; g: number; b: number; a: number }, end: { r: number; g: number; b: number; a: number }): Promise<void>;
     /**
      * Adds a `colorHsb` command with color start/end values.
      */
@@ -1127,8 +1129,8 @@ export class Group {
     /**
      * Adds a `colorHsb` command with color start/end values.
      */
-    async colorHsb(a: Easing | number, b: number | { r: number; g: number; b: number; a: number }, c?: number | { r: number; g: number; b: number; a: number }, d?: { r: number; g: number; b: number; a: number }, e?: { r: number; g: number; b: number; a: number }): Promise<void> {
-        if (typeof a === 'string') {
+    async colorHsb(a: CommandEasing | number, b: number | { r: number; g: number; b: number; a: number }, c?: number | { r: number; g: number; b: number; a: number }, d?: { r: number; g: number; b: number; a: number }, e?: { r: number; g: number; b: number; a: number }): Promise<void> {
+        if (isCommandEasing(a)) {
             await this.command({ kind: 'colorHsb', easing: a, startTime: b as number, endTime: c as number, start: d, end: e });
         } else if (e !== undefined) {
             await this.command({ kind: 'colorHsb', easing: 'None' as Easing, startTime: a, endTime: b as number, start: c as { r: number; g: number; b: number; a: number }, end: d });
@@ -1209,7 +1211,7 @@ export class Group {
     /**
      * Adds a parameter command with an explicit parameter kind.
      */
-    async parameter(easing: Easing, startTime: number, endTime: number, parameter: ParameterType): Promise<void> {
+    async parameter(easing: CommandEasing, startTime: number, endTime: number, parameter: ParameterType): Promise<void> {
         await this.command({ kind: 'parameter', parameter, startTime, endTime, easing, start: 1, end: 1 });
     }
 

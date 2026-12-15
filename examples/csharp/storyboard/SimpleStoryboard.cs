@@ -175,7 +175,7 @@ public static class SimpleStoryboard
                     Easing = Easing.None,
                     Start = new Vector2(320, 360),
                     End = new Vector2(320, 300),
-                    CubicBezier = new List<double> { 0.42, 0, 0.58, 1 },
+                    CubicBezier = new CubicBezierEasing { X1 = 0.42, Y1 = 0, X2 = 0.58, Y2 = 1 },
                 }
             );
         }

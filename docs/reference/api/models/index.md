@@ -41,13 +41,62 @@
 - [Camera3dState](./Camera3dState.md)
 - [Camera3dToScreenSpaceRequest](./Camera3dToScreenSpaceRequest.md)
 - [Channel2d](./Channel2d.md)
+- [ChannelResult](./ChannelResult.md)
 - [Color4](./Color4.md)
-- [ColorRequest](./ColorRequest.md)
+- [ColorAdjustHueRequest](./ColorAdjustHueRequest.md)
+- [ColorApplyChannelRequest](./ColorApplyChannelRequest.md)
+- [ColorApplyRequest](./ColorApplyRequest.md)
+- [ColorComplementRequest](./ColorComplementRequest.md)
+- [ColorDarkenRequest](./ColorDarkenRequest.md)
+- [ColorDesaturateRequest](./ColorDesaturateRequest.md)
+- [ColorFadeInRequest](./ColorFadeInRequest.md)
+- [ColorFadeOutRequest](./ColorFadeOutRequest.md)
+- [ColorFadeRequest](./ColorFadeRequest.md)
+- [ColorFromSpaceRequest](./ColorFromSpaceRequest.md)
+- [ColorGradientChannelRequest](./ColorGradientChannelRequest.md)
+- [ColorGradientRequest](./ColorGradientRequest.md)
+- [ColorGrayscaleRequest](./ColorGrayscaleRequest.md)
+- [ColorInvertRequest](./ColorInvertRequest.md)
+- [ColorLightenRequest](./ColorLightenRequest.md)
+- [ColorMixRequest](./ColorMixRequest.md)
+- [ColorOffsetChannelRequest](./ColorOffsetChannelRequest.md)
+- [ColorOffsetRequest](./ColorOffsetRequest.md)
+- [ColorOpacifyRequest](./ColorOpacifyRequest.md)
+- [ColorRandomizeChannelRequest](./ColorRandomizeChannelRequest.md)
+- [ColorRandomizeRequest](./ColorRandomizeRequest.md)
+- [ColorResult](./ColorResult.md)
+- [ColorRotateHueRequest](./ColorRotateHueRequest.md)
+- [ColorSaturateRequest](./ColorSaturateRequest.md)
+- [ColorScaleChannelRequest](./ColorScaleChannelRequest.md)
+- [ColorScaleRequest](./ColorScaleRequest.md)
+- [ColorSetComponentRequest](./ColorSetComponentRequest.md)
+- [ColorShadeRequest](./ColorShadeRequest.md)
 - [ColorStopInput](./ColorStopInput.md)
-- [CommandHelperRequest](./CommandHelperRequest.md)
+- [ColorTintRequest](./ColorTintRequest.md)
+- [ColorToSpaceRequest](./ColorToSpaceRequest.md)
+- [ColorTransparentizeRequest](./ColorTransparentizeRequest.md)
+- [ColorWithAlphaRequest](./ColorWithAlphaRequest.md)
+- [CommandAlignCommandsRequest](./CommandAlignCommandsRequest.md)
+- [CommandApplyBezierRequest](./CommandApplyBezierRequest.md)
+- [CommandApplyEasingRequest](./CommandApplyEasingRequest.md)
+- [CommandDuplicateCommandsRequest](./CommandDuplicateCommandsRequest.md)
+- [CommandFilterCommandsRequest](./CommandFilterCommandsRequest.md)
+- [CommandFlattenCommandsRequest](./CommandFlattenCommandsRequest.md)
 - [CommandKindStats](./CommandKindStats.md)
 - [CommandKind](./CommandKind.md)
+- [CommandListResult](./CommandListResult.md)
+- [CommandMapCommandsRequest](./CommandMapCommandsRequest.md)
+- [CommandMergeCommandsRequest](./CommandMergeCommandsRequest.md)
+- [CommandQuantizeCommandsRequest](./CommandQuantizeCommandsRequest.md)
+- [CommandRandomizeCommandsRequest](./CommandRandomizeCommandsRequest.md)
+- [CommandRemoveCommandsRequest](./CommandRemoveCommandsRequest.md)
 - [CommandRequest](./CommandRequest.md)
+- [CommandReverseCommandsRequest](./CommandReverseCommandsRequest.md)
+- [CommandScaleCommandsRequest](./CommandScaleCommandsRequest.md)
+- [CommandSelectCommandsRequest](./CommandSelectCommandsRequest.md)
+- [CommandSetEasingRequest](./CommandSetEasingRequest.md)
+- [CommandShiftCommandsRequest](./CommandShiftCommandsRequest.md)
+- [CommandSplitCommandsRequest](./CommandSplitCommandsRequest.md)
 - [CommandValue](./CommandValue.md)
 - [CommandValue_oneOf](./CommandValue_oneOf.md)
 - [CommandValue_oneOf_1](./CommandValue_oneOf_1.md)
@@ -59,6 +108,7 @@
 - [CreateAnimationRequest](./CreateAnimationRequest.md)
 - [CreateSampleRequest](./CreateSampleRequest.md)
 - [CreateSpriteRequest](./CreateSpriteRequest.md)
+- [CubicBezierEasing](./CubicBezierEasing.md)
 - [CurveDistanceRequest](./CurveDistanceRequest.md)
 - [CurveKind](./CurveKind.md)
 - [CurveOffsetRequest](./CurveOffsetRequest.md)
@@ -73,9 +123,22 @@
 - [DiagnosticSeverity](./DiagnosticSeverity.md)
 - [Diagnostic](./Diagnostic.md)
 - [DifficultyRangeRequest](./DifficultyRangeRequest.md)
-- [EasingHelperRequest](./EasingHelperRequest.md)
+- [EasingAmplifyBezierRequest](./EasingAmplifyBezierRequest.md)
+- [EasingAmplifyEasingRequest](./EasingAmplifyEasingRequest.md)
+- [EasingBezierValueRequest](./EasingBezierValueRequest.md)
+- [EasingBlendEasingRequest](./EasingBlendEasingRequest.md)
+- [EasingComposeEasingRequest](./EasingComposeEasingRequest.md)
+- [EasingMirrorEasingRequest](./EasingMirrorEasingRequest.md)
+- [EasingPingPongEasingRequest](./EasingPingPongEasingRequest.md)
+- [EasingRemapEasingRequest](./EasingRemapEasingRequest.md)
+- [EasingRepeatEasingRequest](./EasingRepeatEasingRequest.md)
 - [EasingResult](./EasingResult.md)
+- [EasingReverseEasingRequest](./EasingReverseEasingRequest.md)
+- [EasingSampleBezierRequest](./EasingSampleBezierRequest.md)
+- [EasingSampleEasingRequest](./EasingSampleEasingRequest.md)
 - [EasingSegmentInput](./EasingSegmentInput.md)
+- [EasingStaggerEasingRequest](./EasingStaggerEasingRequest.md)
+- [EasingStretchEasingRequest](./EasingStretchEasingRequest.md)
 - [EasingValueRequest](./EasingValueRequest.md)
 - [Easing](./Easing.md)
 - [EllipseRequest](./EllipseRequest.md)
@@ -146,7 +209,25 @@
 - [Keyframe2d](./Keyframe2d.md)
 - [Keyframe3](./Keyframe3.md)
 - [Keyframe4](./Keyframe4.md)
-- [KeyframeRequest](./KeyframeRequest.md)
+- [KeyframeAlignKeyframesRequest](./KeyframeAlignKeyframesRequest.md)
+- [KeyframeEaseKeyframesRequest](./KeyframeEaseKeyframesRequest.md)
+- [KeyframeFlattenRequest](./KeyframeFlattenRequest.md)
+- [KeyframeLoopKeyframesRequest](./KeyframeLoopKeyframesRequest.md)
+- [KeyframeMergeKeyframesRequest](./KeyframeMergeKeyframesRequest.md)
+- [KeyframeMirrorRequest](./KeyframeMirrorRequest.md)
+- [KeyframeOffsetKeyframesRequest](./KeyframeOffsetKeyframesRequest.md)
+- [KeyframePulseRequest](./KeyframePulseRequest.md)
+- [KeyframeRandomizeRequest](./KeyframeRandomizeRequest.md)
+- [KeyframeRepeatKeyframesRequest](./KeyframeRepeatKeyframesRequest.md)
+- [KeyframeResampleKeyframesRequest](./KeyframeResampleKeyframesRequest.md)
+- [KeyframeReverseKeyframesRequest](./KeyframeReverseKeyframesRequest.md)
+- [KeyframeScaleKeyframesRequest](./KeyframeScaleKeyframesRequest.md)
+- [KeyframeScatterRequest](./KeyframeScatterRequest.md)
+- [KeyframeSimplifyKeyframesRequest](./KeyframeSimplifyKeyframesRequest.md)
+- [KeyframeSmoothKeyframesRequest](./KeyframeSmoothKeyframesRequest.md)
+- [KeyframeStaggerRequest](./KeyframeStaggerRequest.md)
+- [KeyframeTransformResult](./KeyframeTransformResult.md)
+- [KeyframeTransformValue](./KeyframeTransformValue.md)
 - [LayerHandleRequest](./LayerHandleRequest.md)
 - [LayerHandle](./LayerHandle.md)
 - [LegacyAxisInput](./LegacyAxisInput.md)
@@ -180,6 +261,7 @@
 - [Node3dInput](./Node3dInput.md)
 - [Node3dKind](./Node3dKind.md)
 - [Node3dTimeRangeRequest](./Node3dTimeRangeRequest.md)
+- [NumberListResult](./NumberListResult.md)
 - [ObjParseOptionsInput](./ObjParseOptionsInput.md)
 - [Object2dStateRequest](./Object2dStateRequest.md)
 - [Object2dState](./Object2dState.md)
@@ -197,8 +279,12 @@
 - [OptimizeStoryboardRequest](./OptimizeStoryboardRequest.md)
 - [OptionalControlPointResult](./OptionalControlPointResult.md)
 - [OptionalPointResult](./OptionalPointResult.md)
+- [OptionalTimeRangeResult](./OptionalTimeRangeResult.md)
 - [OrientationResolveRequest](./OrientationResolveRequest.md)
-- [OriginHelperRequest](./OriginHelperRequest.md)
+- [OriginGetOriginVectorRequest](./OriginGetOriginVectorRequest.md)
+- [OriginInScreenBoundsRequest](./OriginInScreenBoundsRequest.md)
+- [OriginResolveAnchor3dRequest](./OriginResolveAnchor3dRequest.md)
+- [OriginResolveAnchorRequest](./OriginResolveAnchorRequest.md)
 - [OsbLayer](./OsbLayer.md)
 - [OsbLoopType](./OsbLoopType.md)
 - [OsbOrigin](./OsbOrigin.md)
@@ -311,10 +397,28 @@
 - [TextRequest](./TextRequest.md)
 - [TimeRangeResult](./TimeRangeResult.md)
 - [TimeRequest](./TimeRequest.md)
+- [TimelineAddRequest](./TimelineAddRequest.md)
+- [TimelineAllClipsRequest](./TimelineAllClipsRequest.md)
+- [TimelineChildCountRequest](./TimelineChildCountRequest.md)
+- [TimelineClipCountRequest](./TimelineClipCountRequest.md)
 - [TimelineClipInput](./TimelineClipInput.md)
+- [TimelineClipItem](./TimelineClipItem.md)
+- [TimelineClipListResult](./TimelineClipListResult.md)
+- [TimelineDurationRequest](./TimelineDurationRequest.md)
+- [TimelineFlushRequest](./TimelineFlushRequest.md)
+- [TimelineGroupRequest](./TimelineGroupRequest.md)
 - [TimelineInput](./TimelineInput.md)
 - [TimelineKeyInput](./TimelineKeyInput.md)
-- [TimelineRequest](./TimelineRequest.md)
+- [TimelineMergeRequest](./TimelineMergeRequest.md)
+- [TimelineRepeatRequest](./TimelineRepeatRequest.md)
+- [TimelineResult](./TimelineResult.md)
+- [TimelineReverseRequest](./TimelineReverseRequest.md)
+- [TimelineScaleRequest](./TimelineScaleRequest.md)
+- [TimelineShiftRequest](./TimelineShiftRequest.md)
+- [TimelineSliceRequest](./TimelineSliceRequest.md)
+- [TimelineStaggerRequest](./TimelineStaggerRequest.md)
+- [TimelineTimeRangeRequest](./TimelineTimeRangeRequest.md)
+- [TimelineTree](./TimelineTree.md)
 - [TimingPointsResult](./TimingPointsResult.md)
 - [TimingTickRequest](./TimingTickRequest.md)
 - [TimingTickSpanRequest](./TimingTickSpanRequest.md)
@@ -327,7 +431,10 @@
 - [Triangle2dInput](./Triangle2dInput.md)
 - [Triangle3dCreateRequest](./Triangle3dCreateRequest.md)
 - [UpAxis](./UpAxis.md)
+- [Vector2Result](./Vector2Result.md)
 - [Vector2](./Vector2.md)
+- [Vector3ListResult](./Vector3ListResult.md)
+- [Vector3Result](./Vector3Result.md)
 - [Vector3](./Vector3.md)
 - [Vector4](./Vector4.md)
 - [VersionResult](./VersionResult.md)
@@ -355,9 +462,55 @@ directly (shown as `—`).
 | [`Camera3dOpacityAtRequest`](./Camera3dOpacityAtRequest.md) | `Camera3dOpacityAtOptions` | [`Camera3d`](../runtime/Camera3d.md) |
 | [`Camera3dStateRequest`](./Camera3dStateRequest.md) | `Camera3dStateOptions` | [`Camera3d`](../runtime/Camera3d.md) |
 | [`Camera3dToScreenSpaceRequest`](./Camera3dToScreenSpaceRequest.md) | `Camera3dToScreenSpaceOptions` | [`Camera3d`](../runtime/Camera3d.md) |
-| [`ColorRequest`](./ColorRequest.md) | `ColorOptions` | [`Color`](../core/Color.md) |
-| [`CommandHelperRequest`](./CommandHelperRequest.md) | `CommandHelperOptions` | [`Command`](../core/Command.md) |
+| [`ColorAdjustHueRequest`](./ColorAdjustHueRequest.md) | `ColorAdjustHueOptions` | [`Color`](../core/Color.md) |
+| [`ColorApplyChannelRequest`](./ColorApplyChannelRequest.md) | `ColorApplyChannelOptions` | [`Color`](../core/Color.md) |
+| [`ColorApplyRequest`](./ColorApplyRequest.md) | `ColorApplyOptions` | [`Color`](../core/Color.md) |
+| [`ColorComplementRequest`](./ColorComplementRequest.md) | `ColorComplementOptions` | [`Color`](../core/Color.md) |
+| [`ColorDarkenRequest`](./ColorDarkenRequest.md) | `ColorDarkenOptions` | [`Color`](../core/Color.md) |
+| [`ColorDesaturateRequest`](./ColorDesaturateRequest.md) | `ColorDesaturateOptions` | [`Color`](../core/Color.md) |
+| [`ColorFadeInRequest`](./ColorFadeInRequest.md) | `ColorFadeInOptions` | [`Color`](../core/Color.md) |
+| [`ColorFadeOutRequest`](./ColorFadeOutRequest.md) | `ColorFadeOutOptions` | [`Color`](../core/Color.md) |
+| [`ColorFadeRequest`](./ColorFadeRequest.md) | `ColorFadeOptions` | [`Color`](../core/Color.md) |
+| [`ColorFromSpaceRequest`](./ColorFromSpaceRequest.md) | `ColorFromSpaceOptions` | [`Color`](../core/Color.md) |
+| [`ColorGradientChannelRequest`](./ColorGradientChannelRequest.md) | `ColorGradientChannelOptions` | [`Color`](../core/Color.md) |
+| [`ColorGradientRequest`](./ColorGradientRequest.md) | `ColorGradientOptions` | [`Color`](../core/Color.md) |
+| [`ColorGrayscaleRequest`](./ColorGrayscaleRequest.md) | `ColorGrayscaleOptions` | [`Color`](../core/Color.md) |
+| [`ColorInvertRequest`](./ColorInvertRequest.md) | `ColorInvertOptions` | [`Color`](../core/Color.md) |
+| [`ColorLightenRequest`](./ColorLightenRequest.md) | `ColorLightenOptions` | [`Color`](../core/Color.md) |
+| [`ColorMixRequest`](./ColorMixRequest.md) | `ColorMixOptions` | [`Color`](../core/Color.md) |
+| [`ColorOffsetChannelRequest`](./ColorOffsetChannelRequest.md) | `ColorOffsetChannelOptions` | [`Color`](../core/Color.md) |
+| [`ColorOffsetRequest`](./ColorOffsetRequest.md) | `ColorOffsetOptions` | [`Color`](../core/Color.md) |
+| [`ColorOpacifyRequest`](./ColorOpacifyRequest.md) | `ColorOpacifyOptions` | [`Color`](../core/Color.md) |
+| [`ColorRandomizeChannelRequest`](./ColorRandomizeChannelRequest.md) | `ColorRandomizeChannelOptions` | [`Color`](../core/Color.md) |
+| [`ColorRandomizeRequest`](./ColorRandomizeRequest.md) | `ColorRandomizeOptions` | [`Color`](../core/Color.md) |
+| [`ColorRotateHueRequest`](./ColorRotateHueRequest.md) | `ColorRotateHueOptions` | [`Color`](../core/Color.md) |
+| [`ColorSaturateRequest`](./ColorSaturateRequest.md) | `ColorSaturateOptions` | [`Color`](../core/Color.md) |
+| [`ColorScaleChannelRequest`](./ColorScaleChannelRequest.md) | `ColorScaleChannelOptions` | [`Color`](../core/Color.md) |
+| [`ColorScaleRequest`](./ColorScaleRequest.md) | `ColorScaleOptions` | [`Color`](../core/Color.md) |
+| [`ColorSetComponentRequest`](./ColorSetComponentRequest.md) | `ColorSetComponentOptions` | [`Color`](../core/Color.md) |
+| [`ColorShadeRequest`](./ColorShadeRequest.md) | `ColorShadeOptions` | [`Color`](../core/Color.md) |
+| [`ColorTintRequest`](./ColorTintRequest.md) | `ColorTintOptions` | [`Color`](../core/Color.md) |
+| [`ColorToSpaceRequest`](./ColorToSpaceRequest.md) | `ColorToSpaceOptions` | [`Color`](../core/Color.md) |
+| [`ColorTransparentizeRequest`](./ColorTransparentizeRequest.md) | `ColorTransparentizeOptions` | [`Color`](../core/Color.md) |
+| [`ColorWithAlphaRequest`](./ColorWithAlphaRequest.md) | `ColorWithAlphaOptions` | [`Color`](../core/Color.md) |
+| [`CommandAlignCommandsRequest`](./CommandAlignCommandsRequest.md) | `CommandAlignCommandsOptions` | [`Command`](../core/Command.md) |
+| [`CommandApplyBezierRequest`](./CommandApplyBezierRequest.md) | `CommandApplyBezierOptions` | [`Command`](../core/Command.md) |
+| [`CommandApplyEasingRequest`](./CommandApplyEasingRequest.md) | `CommandApplyEasingOptions` | [`Command`](../core/Command.md) |
+| [`CommandDuplicateCommandsRequest`](./CommandDuplicateCommandsRequest.md) | `CommandDuplicateCommandsOptions` | [`Command`](../core/Command.md) |
+| [`CommandFilterCommandsRequest`](./CommandFilterCommandsRequest.md) | `CommandFilterCommandsOptions` | [`Command`](../core/Command.md) |
+| [`CommandFlattenCommandsRequest`](./CommandFlattenCommandsRequest.md) | `CommandFlattenCommandsOptions` | [`Command`](../core/Command.md) |
+| [`CommandMapCommandsRequest`](./CommandMapCommandsRequest.md) | `CommandMapCommandsOptions` | [`Command`](../core/Command.md) |
+| [`CommandMergeCommandsRequest`](./CommandMergeCommandsRequest.md) | `CommandMergeCommandsOptions` | [`Command`](../core/Command.md) |
+| [`CommandQuantizeCommandsRequest`](./CommandQuantizeCommandsRequest.md) | `CommandQuantizeCommandsOptions` | [`Command`](../core/Command.md) |
+| [`CommandRandomizeCommandsRequest`](./CommandRandomizeCommandsRequest.md) | `CommandRandomizeCommandsOptions` | [`Command`](../core/Command.md) |
+| [`CommandRemoveCommandsRequest`](./CommandRemoveCommandsRequest.md) | `CommandRemoveCommandsOptions` | [`Command`](../core/Command.md) |
 | [`CommandRequest`](./CommandRequest.md) | `CommandOptions` | [`Sprite`](../runtime/Sprite.md) |
+| [`CommandReverseCommandsRequest`](./CommandReverseCommandsRequest.md) | `CommandReverseCommandsOptions` | [`Command`](../core/Command.md) |
+| [`CommandScaleCommandsRequest`](./CommandScaleCommandsRequest.md) | `CommandScaleCommandsOptions` | [`Command`](../core/Command.md) |
+| [`CommandSelectCommandsRequest`](./CommandSelectCommandsRequest.md) | `CommandSelectCommandsOptions` | [`Command`](../core/Command.md) |
+| [`CommandSetEasingRequest`](./CommandSetEasingRequest.md) | `CommandSetEasingOptions` | [`Command`](../core/Command.md) |
+| [`CommandShiftCommandsRequest`](./CommandShiftCommandsRequest.md) | `CommandShiftCommandsOptions` | [`Command`](../core/Command.md) |
+| [`CommandSplitCommandsRequest`](./CommandSplitCommandsRequest.md) | `CommandSplitCommandsOptions` | [`Command`](../core/Command.md) |
 | [`ControlPointValueRequest`](./ControlPointValueRequest.md) | `ControlPointValueOptions` | [`ControlPoint`](../runtime/ControlPoint.md) |
 | [`CreateAnimationRequest`](./CreateAnimationRequest.md) | `CreateAnimationOptions` | [`Group`](../runtime/Group.md), [`Layer`](../runtime/Layer.md) |
 | [`CreateSampleRequest`](./CreateSampleRequest.md) | `CreateSampleOptions` | [`Group`](../runtime/Group.md), [`Layer`](../runtime/Layer.md), [`Sample`](../runtime/Sample.md) |
@@ -370,7 +523,20 @@ directly (shown as `—`).
 | [`DiagnoseBeatmapRequest`](./DiagnoseBeatmapRequest.md) | `DiagnoseBeatmapOptions` | [`Diagnostics`](../libraries/Diagnostics.md) |
 | [`DiagnoseStoryboardRequest`](./DiagnoseStoryboardRequest.md) | `DiagnoseStoryboardOptions` | [`Diagnostics`](../libraries/Diagnostics.md) |
 | [`DifficultyRangeRequest`](./DifficultyRangeRequest.md) | `DifficultyRangeOptions` | [`Beatmap`](../runtime/Beatmap.md) |
-| [`EasingHelperRequest`](./EasingHelperRequest.md) | `EasingHelperOptions` | [`Easing`](../core/Easing.md) |
+| [`EasingAmplifyBezierRequest`](./EasingAmplifyBezierRequest.md) | `EasingAmplifyBezierOptions` | [`Easing`](../core/Easing.md) |
+| [`EasingAmplifyEasingRequest`](./EasingAmplifyEasingRequest.md) | `EasingAmplifyEasingOptions` | [`Easing`](../core/Easing.md) |
+| [`EasingBezierValueRequest`](./EasingBezierValueRequest.md) | `EasingBezierValueOptions` | [`Easing`](../core/Easing.md) |
+| [`EasingBlendEasingRequest`](./EasingBlendEasingRequest.md) | `EasingBlendEasingOptions` | [`Easing`](../core/Easing.md) |
+| [`EasingComposeEasingRequest`](./EasingComposeEasingRequest.md) | `EasingComposeEasingOptions` | [`Easing`](../core/Easing.md) |
+| [`EasingMirrorEasingRequest`](./EasingMirrorEasingRequest.md) | `EasingMirrorEasingOptions` | [`Easing`](../core/Easing.md) |
+| [`EasingPingPongEasingRequest`](./EasingPingPongEasingRequest.md) | `EasingPingPongEasingOptions` | [`Easing`](../core/Easing.md) |
+| [`EasingRemapEasingRequest`](./EasingRemapEasingRequest.md) | `EasingRemapEasingOptions` | [`Easing`](../core/Easing.md) |
+| [`EasingRepeatEasingRequest`](./EasingRepeatEasingRequest.md) | `EasingRepeatEasingOptions` | [`Easing`](../core/Easing.md) |
+| [`EasingReverseEasingRequest`](./EasingReverseEasingRequest.md) | `EasingReverseEasingOptions` | [`Easing`](../core/Easing.md) |
+| [`EasingSampleBezierRequest`](./EasingSampleBezierRequest.md) | `EasingSampleBezierOptions` | [`Easing`](../core/Easing.md) |
+| [`EasingSampleEasingRequest`](./EasingSampleEasingRequest.md) | `EasingSampleEasingOptions` | [`Easing`](../core/Easing.md) |
+| [`EasingStaggerEasingRequest`](./EasingStaggerEasingRequest.md) | `EasingStaggerEasingOptions` | [`Easing`](../core/Easing.md) |
+| [`EasingStretchEasingRequest`](./EasingStretchEasingRequest.md) | `EasingStretchEasingOptions` | [`Easing`](../core/Easing.md) |
 | [`EasingValueRequest`](./EasingValueRequest.md) | `EasingValueOptions` | [`Core`](../core/Core.md) |
 | [`EllipseRequest`](./EllipseRequest.md) | `EllipseOptions` | [`Curve`](../core/Curve.md) |
 | [`EncodeVideoRequest`](./EncodeVideoRequest.md) | `EncodeVideoOptions` | [`Media`](../libraries/Media.md) |
@@ -403,7 +569,23 @@ directly (shown as `—`).
 | [`HelperRequest`](./HelperRequest.md) | `HelperOptions` | [`Color`](../core/Color.md), [`Command`](../core/Command.md), [`Easing`](../core/Easing.md), [`Helpers`](../runtime/Helpers.md), [`Keyframe`](../core/Keyframe.md), [`Origin`](../core/Origin.md), [`Timeline`](../core/Timeline.md) |
 | [`ImageProcessRequest`](./ImageProcessRequest.md) | `ImageProcessOptions` | [`Image`](../libraries/Image.md) |
 | [`InScreenBoundsRequest`](./InScreenBoundsRequest.md) | `InScreenBoundsOptions` | [`Core`](../core/Core.md) |
-| [`KeyframeRequest`](./KeyframeRequest.md) | `KeyframeOptions` | [`Keyframe`](../core/Keyframe.md) |
+| [`KeyframeAlignKeyframesRequest`](./KeyframeAlignKeyframesRequest.md) | `KeyframeAlignKeyframesOptions` | [`Keyframe`](../core/Keyframe.md) |
+| [`KeyframeEaseKeyframesRequest`](./KeyframeEaseKeyframesRequest.md) | `KeyframeEaseKeyframesOptions` | [`Keyframe`](../core/Keyframe.md) |
+| [`KeyframeFlattenRequest`](./KeyframeFlattenRequest.md) | `KeyframeFlattenOptions` | [`Keyframe`](../core/Keyframe.md) |
+| [`KeyframeLoopKeyframesRequest`](./KeyframeLoopKeyframesRequest.md) | `KeyframeLoopKeyframesOptions` | [`Keyframe`](../core/Keyframe.md) |
+| [`KeyframeMergeKeyframesRequest`](./KeyframeMergeKeyframesRequest.md) | `KeyframeMergeKeyframesOptions` | [`Keyframe`](../core/Keyframe.md) |
+| [`KeyframeMirrorRequest`](./KeyframeMirrorRequest.md) | `KeyframeMirrorOptions` | [`Keyframe`](../core/Keyframe.md) |
+| [`KeyframeOffsetKeyframesRequest`](./KeyframeOffsetKeyframesRequest.md) | `KeyframeOffsetKeyframesOptions` | [`Keyframe`](../core/Keyframe.md) |
+| [`KeyframePulseRequest`](./KeyframePulseRequest.md) | `KeyframePulseOptions` | [`Keyframe`](../core/Keyframe.md) |
+| [`KeyframeRandomizeRequest`](./KeyframeRandomizeRequest.md) | `KeyframeRandomizeOptions` | [`Keyframe`](../core/Keyframe.md) |
+| [`KeyframeRepeatKeyframesRequest`](./KeyframeRepeatKeyframesRequest.md) | `KeyframeRepeatKeyframesOptions` | [`Keyframe`](../core/Keyframe.md) |
+| [`KeyframeResampleKeyframesRequest`](./KeyframeResampleKeyframesRequest.md) | `KeyframeResampleKeyframesOptions` | [`Keyframe`](../core/Keyframe.md) |
+| [`KeyframeReverseKeyframesRequest`](./KeyframeReverseKeyframesRequest.md) | `KeyframeReverseKeyframesOptions` | [`Keyframe`](../core/Keyframe.md) |
+| [`KeyframeScaleKeyframesRequest`](./KeyframeScaleKeyframesRequest.md) | `KeyframeScaleKeyframesOptions` | [`Keyframe`](../core/Keyframe.md) |
+| [`KeyframeScatterRequest`](./KeyframeScatterRequest.md) | `KeyframeScatterOptions` | [`Keyframe`](../core/Keyframe.md) |
+| [`KeyframeSimplifyKeyframesRequest`](./KeyframeSimplifyKeyframesRequest.md) | `KeyframeSimplifyKeyframesOptions` | [`Keyframe`](../core/Keyframe.md) |
+| [`KeyframeSmoothKeyframesRequest`](./KeyframeSmoothKeyframesRequest.md) | `KeyframeSmoothKeyframesOptions` | [`Keyframe`](../core/Keyframe.md) |
+| [`KeyframeStaggerRequest`](./KeyframeStaggerRequest.md) | `KeyframeStaggerOptions` | [`Keyframe`](../core/Keyframe.md) |
 | [`LayerHandleRequest`](./LayerHandleRequest.md) | `LayerHandleOptions` | [`Generator`](../runtime/Generator.md) |
 | [`Line2dCreateRequest`](./Line2dCreateRequest.md) | `Line2dCreateOptions` | [`Line2d`](../runtime/Line2d.md) |
 | [`Line3dCreateRequest`](./Line3dCreateRequest.md) | `Line3dCreateOptions` | [`Line3d`](../runtime/Line3d.md), [`Scene3d`](../runtime/Scene3d.md), [`Generator`](../runtime/Generator.md) |
@@ -426,7 +608,10 @@ directly (shown as `—`).
 | [`OptimizeRequest`](./OptimizeRequest.md) | `OptimizeOptions` | [`Optimize`](../libraries/Optimize.md) |
 | [`OptimizeStoryboardRequest`](./OptimizeStoryboardRequest.md) | `OptimizeStoryboardOptions` | [`Optimize`](../libraries/Optimize.md) |
 | [`OrientationResolveRequest`](./OrientationResolveRequest.md) | `OrientationResolveOptions` | [`Orientation`](../libraries/Orientation.md) |
-| [`OriginHelperRequest`](./OriginHelperRequest.md) | `OriginHelperOptions` | [`Origin`](../core/Origin.md) |
+| [`OriginGetOriginVectorRequest`](./OriginGetOriginVectorRequest.md) | `OriginGetOriginVectorOptions` | [`Origin`](../core/Origin.md) |
+| [`OriginInScreenBoundsRequest`](./OriginInScreenBoundsRequest.md) | `OriginInScreenBoundsOptions` | [`Origin`](../core/Origin.md) |
+| [`OriginResolveAnchor3dRequest`](./OriginResolveAnchor3dRequest.md) | `OriginResolveAnchor3dOptions` | [`Origin`](../core/Origin.md) |
+| [`OriginResolveAnchorRequest`](./OriginResolveAnchorRequest.md) | `OriginResolveAnchorOptions` | [`Origin`](../core/Origin.md) |
 | [`OszExportRequest`](./OszExportRequest.md) | `OszExportOptions` | [`Parsing`](../core/Parsing.md) |
 | [`OszImportRequest`](./OszImportRequest.md) | `OszImportOptions` | [`Parsing`](../core/Parsing.md) |
 | [`ParseBytesRequest`](./ParseBytesRequest.md) | `ParseBytesOptions` | [`Object3d`](../runtime/Object3d.md) |
@@ -468,7 +653,22 @@ directly (shown as `—`).
 | [`SubdivisionRequest`](./SubdivisionRequest.md) | `SubdivisionOptions` | [`Subdivision`](../libraries/Subdivision.md) |
 | [`TextLayoutRequest`](./TextLayoutRequest.md) | `TextLayoutOptions` | [`Text`](../libraries/Text.md) |
 | [`TextRequest`](./TextRequest.md) | `TextOptions` | [`Diagnostics`](../libraries/Diagnostics.md), [`Parsing`](../core/Parsing.md), [`Generator`](../runtime/Generator.md) |
-| [`TimelineRequest`](./TimelineRequest.md) | `TimelineOptions` | [`Timeline`](../core/Timeline.md) |
+| [`TimelineAddRequest`](./TimelineAddRequest.md) | `TimelineAddOptions` | [`Timeline`](../core/Timeline.md) |
+| [`TimelineAllClipsRequest`](./TimelineAllClipsRequest.md) | `TimelineAllClipsOptions` | [`Timeline`](../core/Timeline.md) |
+| [`TimelineChildCountRequest`](./TimelineChildCountRequest.md) | `TimelineChildCountOptions` | [`Timeline`](../core/Timeline.md) |
+| [`TimelineClipCountRequest`](./TimelineClipCountRequest.md) | `TimelineClipCountOptions` | [`Timeline`](../core/Timeline.md) |
+| [`TimelineDurationRequest`](./TimelineDurationRequest.md) | `TimelineDurationOptions` | [`Timeline`](../core/Timeline.md) |
+| [`TimelineFlushRequest`](./TimelineFlushRequest.md) | `TimelineFlushOptions` | [`Timeline`](../core/Timeline.md) |
+| [`TimelineGroupRequest`](./TimelineGroupRequest.md) | `TimelineGroupOptions` | [`Timeline`](../core/Timeline.md) |
+| [`TimelineMergeRequest`](./TimelineMergeRequest.md) | `TimelineMergeOptions` | [`Timeline`](../core/Timeline.md) |
+| [`TimelineNewRequest`](./TimelineNewRequest.md) | — | [`Timeline`](../core/Timeline.md) |
+| [`TimelineRepeatRequest`](./TimelineRepeatRequest.md) | `TimelineRepeatOptions` | [`Timeline`](../core/Timeline.md) |
+| [`TimelineReverseRequest`](./TimelineReverseRequest.md) | `TimelineReverseOptions` | [`Timeline`](../core/Timeline.md) |
+| [`TimelineScaleRequest`](./TimelineScaleRequest.md) | `TimelineScaleOptions` | [`Timeline`](../core/Timeline.md) |
+| [`TimelineShiftRequest`](./TimelineShiftRequest.md) | `TimelineShiftOptions` | [`Timeline`](../core/Timeline.md) |
+| [`TimelineSliceRequest`](./TimelineSliceRequest.md) | `TimelineSliceOptions` | [`Timeline`](../core/Timeline.md) |
+| [`TimelineStaggerRequest`](./TimelineStaggerRequest.md) | `TimelineStaggerOptions` | [`Timeline`](../core/Timeline.md) |
+| [`TimelineTimeRangeRequest`](./TimelineTimeRangeRequest.md) | `TimelineTimeRangeOptions` | [`Timeline`](../core/Timeline.md) |
 | [`TimeRequest`](./TimeRequest.md) | `TimeOptions` | [`Generator`](../runtime/Generator.md) |
 | [`TimingTickRequest`](./TimingTickRequest.md) | `TimingTickOptions` | [`Beatmap`](../runtime/Beatmap.md) |
 | [`TimingTickSpanRequest`](./TimingTickSpanRequest.md) | `TimingTickSpanOptions` | [`Generator`](../runtime/Generator.md) |
@@ -486,6 +686,17 @@ the raw models stay available on the generated API clients.
 | [`BoolResult`](./BoolResult.md) | `boolean` |
 | [`ScalarResult`](./ScalarResult.md) | `number` |
 | [`EasingResult`](./EasingResult.md) | `number` |
+| [`NumberListResult`](./NumberListResult.md) | `number[]` |
+| [`Vector2Result`](./Vector2Result.md) | `Vector2` |
+| [`Vector3Result`](./Vector3Result.md) | `Vector3` |
+| [`Vector3ListResult`](./Vector3ListResult.md) | `Vector3[]` |
+| [`ColorResult`](./ColorResult.md) | `Color4` |
+| [`ChannelResult`](./ChannelResult.md) | `Channel2d` |
+| [`CommandListResult`](./CommandListResult.md) | `StoryboardCommand[]` |
+| [`TimelineResult`](./TimelineResult.md) | `TimelineTree` |
+| [`TimelineClipListResult`](./TimelineClipListResult.md) | `TimelineClipItem[]` |
+| [`KeyframeTransformResult`](./KeyframeTransformResult.md) | `Channel2d | StoryboardCommand[]` |
+| [`OptionalTimeRangeResult`](./OptionalTimeRangeResult.md) | `TimeRangeResult | null` |
 | [`RandomResult`](./RandomResult.md) | `number` |
 | [`AudioDurationResult`](./AudioDurationResult.md) | `number` |
 | [`SpriteCountResult`](./SpriteCountResult.md) | `number` |

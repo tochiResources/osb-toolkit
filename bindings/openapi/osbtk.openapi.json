@@ -676,7 +676,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ColorRequest"
+                "$ref": "#/components/schemas/ColorAdjustHueRequest"
               }
             }
           },
@@ -688,7 +688,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/ColorResult"
                 }
               }
             }
@@ -708,7 +708,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ColorRequest"
+                "$ref": "#/components/schemas/ColorApplyRequest"
               }
             }
           },
@@ -720,7 +720,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/ColorResult"
                 }
               }
             }
@@ -740,7 +740,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ColorRequest"
+                "$ref": "#/components/schemas/ColorApplyChannelRequest"
               }
             }
           },
@@ -752,7 +752,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/ChannelResult"
                 }
               }
             }
@@ -804,7 +804,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ColorRequest"
+                "$ref": "#/components/schemas/ColorComplementRequest"
               }
             }
           },
@@ -816,7 +816,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/ColorResult"
                 }
               }
             }
@@ -836,7 +836,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ColorRequest"
+                "$ref": "#/components/schemas/ColorDarkenRequest"
               }
             }
           },
@@ -848,7 +848,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/ColorResult"
                 }
               }
             }
@@ -868,7 +868,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ColorRequest"
+                "$ref": "#/components/schemas/ColorDesaturateRequest"
               }
             }
           },
@@ -880,7 +880,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/ColorResult"
                 }
               }
             }
@@ -900,7 +900,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ColorRequest"
+                "$ref": "#/components/schemas/ColorFadeRequest"
               }
             }
           },
@@ -912,7 +912,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/ColorResult"
                 }
               }
             }
@@ -932,7 +932,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ColorRequest"
+                "$ref": "#/components/schemas/ColorFadeInRequest"
               }
             }
           },
@@ -944,7 +944,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/ColorResult"
                 }
               }
             }
@@ -964,7 +964,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ColorRequest"
+                "$ref": "#/components/schemas/ColorFadeOutRequest"
               }
             }
           },
@@ -976,7 +976,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/ColorResult"
                 }
               }
             }
@@ -996,7 +996,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ColorRequest"
+                "$ref": "#/components/schemas/ColorFromSpaceRequest"
               }
             }
           },
@@ -1008,7 +1008,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/ColorResult"
                 }
               }
             }
@@ -1028,7 +1028,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ColorRequest"
+                "$ref": "#/components/schemas/ColorGradientRequest"
               }
             }
           },
@@ -1040,7 +1040,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/ColorResult"
                 }
               }
             }
@@ -1060,7 +1060,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ColorRequest"
+                "$ref": "#/components/schemas/ColorGradientChannelRequest"
               }
             }
           },
@@ -1072,7 +1072,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/ChannelResult"
                 }
               }
             }
@@ -1092,7 +1092,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ColorRequest"
+                "$ref": "#/components/schemas/ColorGrayscaleRequest"
               }
             }
           },
@@ -1104,7 +1104,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/ColorResult"
                 }
               }
             }
@@ -1124,7 +1124,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ColorRequest"
+                "$ref": "#/components/schemas/ColorInvertRequest"
               }
             }
           },
@@ -1136,7 +1136,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/ColorResult"
                 }
               }
             }
@@ -1156,7 +1156,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ColorRequest"
+                "$ref": "#/components/schemas/ColorLightenRequest"
               }
             }
           },
@@ -1168,7 +1168,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/ColorResult"
                 }
               }
             }
@@ -1188,7 +1188,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ColorRequest"
+                "$ref": "#/components/schemas/ColorMixRequest"
               }
             }
           },
@@ -1200,7 +1200,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/ColorResult"
                 }
               }
             }
@@ -1220,7 +1220,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ColorRequest"
+                "$ref": "#/components/schemas/ColorOffsetRequest"
               }
             }
           },
@@ -1232,7 +1232,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/ColorResult"
                 }
               }
             }
@@ -1252,7 +1252,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ColorRequest"
+                "$ref": "#/components/schemas/ColorOffsetChannelRequest"
               }
             }
           },
@@ -1264,7 +1264,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/ChannelResult"
                 }
               }
             }
@@ -1284,7 +1284,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ColorRequest"
+                "$ref": "#/components/schemas/ColorOpacifyRequest"
               }
             }
           },
@@ -1296,7 +1296,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/ColorResult"
                 }
               }
             }
@@ -1316,7 +1316,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ColorRequest"
+                "$ref": "#/components/schemas/ColorRandomizeRequest"
               }
             }
           },
@@ -1328,7 +1328,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/ColorResult"
                 }
               }
             }
@@ -1348,7 +1348,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ColorRequest"
+                "$ref": "#/components/schemas/ColorRandomizeChannelRequest"
               }
             }
           },
@@ -1360,7 +1360,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/ChannelResult"
                 }
               }
             }
@@ -1380,7 +1380,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ColorRequest"
+                "$ref": "#/components/schemas/ColorRotateHueRequest"
               }
             }
           },
@@ -1392,7 +1392,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/ColorResult"
                 }
               }
             }
@@ -1412,7 +1412,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ColorRequest"
+                "$ref": "#/components/schemas/ColorSaturateRequest"
               }
             }
           },
@@ -1424,7 +1424,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/ColorResult"
                 }
               }
             }
@@ -1444,7 +1444,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ColorRequest"
+                "$ref": "#/components/schemas/ColorScaleRequest"
               }
             }
           },
@@ -1456,7 +1456,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/ColorResult"
                 }
               }
             }
@@ -1476,7 +1476,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ColorRequest"
+                "$ref": "#/components/schemas/ColorScaleChannelRequest"
               }
             }
           },
@@ -1488,7 +1488,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/ChannelResult"
                 }
               }
             }
@@ -1508,7 +1508,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ColorRequest"
+                "$ref": "#/components/schemas/ColorSetComponentRequest"
               }
             }
           },
@@ -1520,7 +1520,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/ColorResult"
                 }
               }
             }
@@ -1540,7 +1540,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ColorRequest"
+                "$ref": "#/components/schemas/ColorShadeRequest"
               }
             }
           },
@@ -1552,7 +1552,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/ColorResult"
                 }
               }
             }
@@ -1572,7 +1572,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ColorRequest"
+                "$ref": "#/components/schemas/ColorTintRequest"
               }
             }
           },
@@ -1584,7 +1584,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/ColorResult"
                 }
               }
             }
@@ -1604,7 +1604,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ColorRequest"
+                "$ref": "#/components/schemas/ColorToSpaceRequest"
               }
             }
           },
@@ -1616,7 +1616,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/NumberListResult"
                 }
               }
             }
@@ -1636,7 +1636,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ColorRequest"
+                "$ref": "#/components/schemas/ColorTransparentizeRequest"
               }
             }
           },
@@ -1648,7 +1648,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/ColorResult"
                 }
               }
             }
@@ -1668,7 +1668,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/ColorRequest"
+                "$ref": "#/components/schemas/ColorWithAlphaRequest"
               }
             }
           },
@@ -1680,7 +1680,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/ColorResult"
                 }
               }
             }
@@ -1700,7 +1700,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CommandHelperRequest"
+                "$ref": "#/components/schemas/CommandAlignCommandsRequest"
               }
             }
           },
@@ -1712,7 +1712,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/CommandListResult"
                 }
               }
             }
@@ -1732,7 +1732,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CommandHelperRequest"
+                "$ref": "#/components/schemas/CommandApplyBezierRequest"
               }
             }
           },
@@ -1744,7 +1744,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/CommandListResult"
                 }
               }
             }
@@ -1764,7 +1764,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CommandHelperRequest"
+                "$ref": "#/components/schemas/CommandApplyEasingRequest"
               }
             }
           },
@@ -1776,7 +1776,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/CommandListResult"
                 }
               }
             }
@@ -1828,7 +1828,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CommandHelperRequest"
+                "$ref": "#/components/schemas/CommandDuplicateCommandsRequest"
               }
             }
           },
@@ -1840,7 +1840,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/CommandListResult"
                 }
               }
             }
@@ -1860,7 +1860,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CommandHelperRequest"
+                "$ref": "#/components/schemas/CommandFilterCommandsRequest"
               }
             }
           },
@@ -1872,7 +1872,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/CommandListResult"
                 }
               }
             }
@@ -1892,7 +1892,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CommandHelperRequest"
+                "$ref": "#/components/schemas/CommandFlattenCommandsRequest"
               }
             }
           },
@@ -1904,7 +1904,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/CommandListResult"
                 }
               }
             }
@@ -1924,7 +1924,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CommandHelperRequest"
+                "$ref": "#/components/schemas/CommandMapCommandsRequest"
               }
             }
           },
@@ -1936,7 +1936,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/CommandListResult"
                 }
               }
             }
@@ -1956,7 +1956,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CommandHelperRequest"
+                "$ref": "#/components/schemas/CommandMergeCommandsRequest"
               }
             }
           },
@@ -1968,7 +1968,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/CommandListResult"
                 }
               }
             }
@@ -1988,7 +1988,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CommandHelperRequest"
+                "$ref": "#/components/schemas/CommandQuantizeCommandsRequest"
               }
             }
           },
@@ -2000,7 +2000,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/CommandListResult"
                 }
               }
             }
@@ -2020,7 +2020,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CommandHelperRequest"
+                "$ref": "#/components/schemas/CommandRandomizeCommandsRequest"
               }
             }
           },
@@ -2032,7 +2032,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/CommandListResult"
                 }
               }
             }
@@ -2052,7 +2052,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CommandHelperRequest"
+                "$ref": "#/components/schemas/CommandRemoveCommandsRequest"
               }
             }
           },
@@ -2064,7 +2064,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/CommandListResult"
                 }
               }
             }
@@ -2084,7 +2084,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CommandHelperRequest"
+                "$ref": "#/components/schemas/CommandReverseCommandsRequest"
               }
             }
           },
@@ -2096,7 +2096,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/CommandListResult"
                 }
               }
             }
@@ -2116,7 +2116,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CommandHelperRequest"
+                "$ref": "#/components/schemas/CommandScaleCommandsRequest"
               }
             }
           },
@@ -2128,7 +2128,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/CommandListResult"
                 }
               }
             }
@@ -2148,7 +2148,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CommandHelperRequest"
+                "$ref": "#/components/schemas/CommandSelectCommandsRequest"
               }
             }
           },
@@ -2160,7 +2160,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/CommandListResult"
                 }
               }
             }
@@ -2180,7 +2180,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CommandHelperRequest"
+                "$ref": "#/components/schemas/CommandSetEasingRequest"
               }
             }
           },
@@ -2192,7 +2192,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/CommandListResult"
                 }
               }
             }
@@ -2212,7 +2212,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CommandHelperRequest"
+                "$ref": "#/components/schemas/CommandShiftCommandsRequest"
               }
             }
           },
@@ -2224,7 +2224,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/CommandListResult"
                 }
               }
             }
@@ -2244,7 +2244,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/CommandHelperRequest"
+                "$ref": "#/components/schemas/CommandSplitCommandsRequest"
               }
             }
           },
@@ -2256,7 +2256,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/CommandListResult"
                 }
               }
             }
@@ -3162,7 +3162,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/EasingHelperRequest"
+                "$ref": "#/components/schemas/EasingAmplifyBezierRequest"
               }
             }
           },
@@ -3174,7 +3174,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/EasingResult"
                 }
               }
             }
@@ -3194,7 +3194,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/EasingHelperRequest"
+                "$ref": "#/components/schemas/EasingAmplifyEasingRequest"
               }
             }
           },
@@ -3206,7 +3206,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/EasingResult"
                 }
               }
             }
@@ -3226,7 +3226,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/EasingHelperRequest"
+                "$ref": "#/components/schemas/EasingBezierValueRequest"
               }
             }
           },
@@ -3238,7 +3238,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/EasingResult"
                 }
               }
             }
@@ -3258,7 +3258,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/EasingHelperRequest"
+                "$ref": "#/components/schemas/EasingBlendEasingRequest"
               }
             }
           },
@@ -3270,7 +3270,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/EasingResult"
                 }
               }
             }
@@ -3322,7 +3322,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/EasingHelperRequest"
+                "$ref": "#/components/schemas/EasingComposeEasingRequest"
               }
             }
           },
@@ -3334,7 +3334,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/EasingResult"
                 }
               }
             }
@@ -3354,7 +3354,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/EasingHelperRequest"
+                "$ref": "#/components/schemas/EasingMirrorEasingRequest"
               }
             }
           },
@@ -3366,7 +3366,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/EasingResult"
                 }
               }
             }
@@ -3386,7 +3386,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/EasingHelperRequest"
+                "$ref": "#/components/schemas/EasingPingPongEasingRequest"
               }
             }
           },
@@ -3398,7 +3398,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/EasingResult"
                 }
               }
             }
@@ -3418,7 +3418,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/EasingHelperRequest"
+                "$ref": "#/components/schemas/EasingRemapEasingRequest"
               }
             }
           },
@@ -3430,7 +3430,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/EasingResult"
                 }
               }
             }
@@ -3450,7 +3450,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/EasingHelperRequest"
+                "$ref": "#/components/schemas/EasingRepeatEasingRequest"
               }
             }
           },
@@ -3462,7 +3462,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/EasingResult"
                 }
               }
             }
@@ -3482,7 +3482,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/EasingHelperRequest"
+                "$ref": "#/components/schemas/EasingReverseEasingRequest"
               }
             }
           },
@@ -3494,7 +3494,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/EasingResult"
                 }
               }
             }
@@ -3514,7 +3514,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/EasingHelperRequest"
+                "$ref": "#/components/schemas/EasingSampleBezierRequest"
               }
             }
           },
@@ -3526,7 +3526,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/NumberListResult"
                 }
               }
             }
@@ -3546,7 +3546,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/EasingHelperRequest"
+                "$ref": "#/components/schemas/EasingSampleEasingRequest"
               }
             }
           },
@@ -3558,7 +3558,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/NumberListResult"
                 }
               }
             }
@@ -3578,7 +3578,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/EasingHelperRequest"
+                "$ref": "#/components/schemas/EasingStaggerEasingRequest"
               }
             }
           },
@@ -3590,7 +3590,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/EasingResult"
                 }
               }
             }
@@ -3610,7 +3610,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/EasingHelperRequest"
+                "$ref": "#/components/schemas/EasingStretchEasingRequest"
               }
             }
           },
@@ -3622,7 +3622,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/EasingResult"
                 }
               }
             }
@@ -3866,7 +3866,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/KeyframeRequest"
+                "$ref": "#/components/schemas/KeyframeAlignKeyframesRequest"
               }
             }
           },
@@ -3878,7 +3878,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/KeyframeTransformResult"
                 }
               }
             }
@@ -3930,7 +3930,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/KeyframeRequest"
+                "$ref": "#/components/schemas/KeyframeEaseKeyframesRequest"
               }
             }
           },
@@ -3942,7 +3942,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/KeyframeTransformResult"
                 }
               }
             }
@@ -3962,7 +3962,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/KeyframeRequest"
+                "$ref": "#/components/schemas/KeyframeFlattenRequest"
               }
             }
           },
@@ -3974,7 +3974,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/KeyframeTransformResult"
                 }
               }
             }
@@ -3994,7 +3994,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/KeyframeRequest"
+                "$ref": "#/components/schemas/KeyframeLoopKeyframesRequest"
               }
             }
           },
@@ -4006,7 +4006,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/KeyframeTransformResult"
                 }
               }
             }
@@ -4026,7 +4026,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/KeyframeRequest"
+                "$ref": "#/components/schemas/KeyframeMergeKeyframesRequest"
               }
             }
           },
@@ -4038,7 +4038,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/KeyframeTransformResult"
                 }
               }
             }
@@ -4058,7 +4058,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/KeyframeRequest"
+                "$ref": "#/components/schemas/KeyframeMirrorRequest"
               }
             }
           },
@@ -4070,7 +4070,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/KeyframeTransformResult"
                 }
               }
             }
@@ -4090,7 +4090,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/KeyframeRequest"
+                "$ref": "#/components/schemas/KeyframeOffsetKeyframesRequest"
               }
             }
           },
@@ -4102,7 +4102,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/KeyframeTransformResult"
                 }
               }
             }
@@ -4122,7 +4122,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/KeyframeRequest"
+                "$ref": "#/components/schemas/KeyframePulseRequest"
               }
             }
           },
@@ -4134,7 +4134,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/ChannelResult"
                 }
               }
             }
@@ -4154,7 +4154,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/KeyframeRequest"
+                "$ref": "#/components/schemas/KeyframeRandomizeRequest"
               }
             }
           },
@@ -4166,7 +4166,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/KeyframeTransformResult"
                 }
               }
             }
@@ -4186,7 +4186,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/KeyframeRequest"
+                "$ref": "#/components/schemas/KeyframeRepeatKeyframesRequest"
               }
             }
           },
@@ -4198,7 +4198,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/KeyframeTransformResult"
                 }
               }
             }
@@ -4218,7 +4218,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/KeyframeRequest"
+                "$ref": "#/components/schemas/KeyframeResampleKeyframesRequest"
               }
             }
           },
@@ -4230,7 +4230,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/KeyframeTransformResult"
                 }
               }
             }
@@ -4250,7 +4250,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/KeyframeRequest"
+                "$ref": "#/components/schemas/KeyframeReverseKeyframesRequest"
               }
             }
           },
@@ -4262,7 +4262,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/KeyframeTransformResult"
                 }
               }
             }
@@ -4282,7 +4282,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/KeyframeRequest"
+                "$ref": "#/components/schemas/KeyframeScaleKeyframesRequest"
               }
             }
           },
@@ -4294,7 +4294,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/KeyframeTransformResult"
                 }
               }
             }
@@ -4314,7 +4314,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/KeyframeRequest"
+                "$ref": "#/components/schemas/KeyframeScatterRequest"
               }
             }
           },
@@ -4326,7 +4326,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/Vector3ListResult"
                 }
               }
             }
@@ -4346,7 +4346,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/KeyframeRequest"
+                "$ref": "#/components/schemas/KeyframeSimplifyKeyframesRequest"
               }
             }
           },
@@ -4358,7 +4358,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/KeyframeTransformResult"
                 }
               }
             }
@@ -4378,7 +4378,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/KeyframeRequest"
+                "$ref": "#/components/schemas/KeyframeSmoothKeyframesRequest"
               }
             }
           },
@@ -4390,7 +4390,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/KeyframeTransformResult"
                 }
               }
             }
@@ -4410,7 +4410,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/KeyframeRequest"
+                "$ref": "#/components/schemas/KeyframeStaggerRequest"
               }
             }
           },
@@ -4422,7 +4422,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/ScalarResult"
                 }
               }
             }
@@ -5466,7 +5466,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/OriginHelperRequest"
+                "$ref": "#/components/schemas/OriginGetOriginVectorRequest"
               }
             }
           },
@@ -5478,7 +5478,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/Vector2Result"
                 }
               }
             }
@@ -5498,7 +5498,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/OriginHelperRequest"
+                "$ref": "#/components/schemas/OriginInScreenBoundsRequest"
               }
             }
           },
@@ -5510,7 +5510,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/BoolResult"
                 }
               }
             }
@@ -5530,7 +5530,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/OriginHelperRequest"
+                "$ref": "#/components/schemas/OriginResolveAnchorRequest"
               }
             }
           },
@@ -5542,7 +5542,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/Vector2Result"
                 }
               }
             }
@@ -5562,7 +5562,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/OriginHelperRequest"
+                "$ref": "#/components/schemas/OriginResolveAnchor3dRequest"
               }
             }
           },
@@ -5574,7 +5574,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/Vector3Result"
                 }
               }
             }
@@ -6480,7 +6480,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/TimelineRequest"
+                "$ref": "#/components/schemas/TimelineAddRequest"
               }
             }
           },
@@ -6492,7 +6492,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/TimelineResult"
                 }
               }
             }
@@ -6512,7 +6512,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/TimelineRequest"
+                "$ref": "#/components/schemas/TimelineAllClipsRequest"
               }
             }
           },
@@ -6524,7 +6524,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/TimelineClipListResult"
                 }
               }
             }
@@ -6576,7 +6576,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/TimelineRequest"
+                "$ref": "#/components/schemas/TimelineChildCountRequest"
               }
             }
           },
@@ -6588,7 +6588,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/ScalarResult"
                 }
               }
             }
@@ -6608,7 +6608,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/TimelineRequest"
+                "$ref": "#/components/schemas/TimelineClipCountRequest"
               }
             }
           },
@@ -6620,7 +6620,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/ScalarResult"
                 }
               }
             }
@@ -6640,7 +6640,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/TimelineRequest"
+                "$ref": "#/components/schemas/TimelineDurationRequest"
               }
             }
           },
@@ -6652,7 +6652,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/ScalarResult"
                 }
               }
             }
@@ -6672,7 +6672,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/TimelineRequest"
+                "$ref": "#/components/schemas/TimelineFlushRequest"
               }
             }
           },
@@ -6684,7 +6684,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/TimelineResult"
                 }
               }
             }
@@ -6704,7 +6704,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/TimelineRequest"
+                "$ref": "#/components/schemas/TimelineGroupRequest"
               }
             }
           },
@@ -6716,7 +6716,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/TimelineResult"
                 }
               }
             }
@@ -6736,7 +6736,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/TimelineRequest"
+                "$ref": "#/components/schemas/TimelineMergeRequest"
               }
             }
           },
@@ -6748,7 +6748,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/TimelineResult"
                 }
               }
             }
@@ -6768,7 +6768,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/TimelineRequest"
+                "$ref": "#/components/schemas/TimelineNewRequest"
               }
             }
           },
@@ -6780,7 +6780,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/TimelineResult"
                 }
               }
             }
@@ -6800,7 +6800,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/TimelineRequest"
+                "$ref": "#/components/schemas/TimelineRepeatRequest"
               }
             }
           },
@@ -6812,7 +6812,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/TimelineResult"
                 }
               }
             }
@@ -6832,7 +6832,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/TimelineRequest"
+                "$ref": "#/components/schemas/TimelineReverseRequest"
               }
             }
           },
@@ -6844,7 +6844,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/TimelineResult"
                 }
               }
             }
@@ -6864,7 +6864,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/TimelineRequest"
+                "$ref": "#/components/schemas/TimelineScaleRequest"
               }
             }
           },
@@ -6876,7 +6876,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/TimelineResult"
                 }
               }
             }
@@ -6896,7 +6896,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/TimelineRequest"
+                "$ref": "#/components/schemas/TimelineShiftRequest"
               }
             }
           },
@@ -6908,7 +6908,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/TimelineResult"
                 }
               }
             }
@@ -6928,7 +6928,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/TimelineRequest"
+                "$ref": "#/components/schemas/TimelineSliceRequest"
               }
             }
           },
@@ -6940,7 +6940,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/TimelineResult"
                 }
               }
             }
@@ -6960,7 +6960,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/TimelineRequest"
+                "$ref": "#/components/schemas/TimelineStaggerRequest"
               }
             }
           },
@@ -6972,7 +6972,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/TimelineResult"
                 }
               }
             }
@@ -6992,7 +6992,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/TimelineRequest"
+                "$ref": "#/components/schemas/TimelineTimeRangeRequest"
               }
             }
           },
@@ -7004,7 +7004,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/HelperResult"
+                  "$ref": "#/components/schemas/OptionalTimeRangeResult"
                 }
               }
             }
@@ -12043,6 +12043,19 @@
           }
         }
       },
+      "ChannelResult": {
+        "type": "object",
+        "description": "A keyframe channel value.",
+        "required": [
+          "value"
+        ],
+        "properties": {
+          "value": {
+            "$ref": "#/components/schemas/Channel2d",
+            "description": "The keyframe channel."
+          }
+        }
+      },
       "Color4": {
         "type": "object",
         "description": "A linear RGBA color with channels in `0.0..=1.0`.",
@@ -12075,9 +12088,32 @@
           }
         }
       },
-      "ColorRequest": {
+      "ColorAdjustHueRequest": {
         "type": "object",
-        "description": "A color helper's typed input.",
+        "description": "A `Color.adjustHue` request.",
+        "required": [
+          "color",
+          "degrees"
+        ],
+        "properties": {
+          "color": {
+            "$ref": "#/components/schemas/Color4",
+            "description": "The input color."
+          },
+          "degrees": {
+            "type": "number",
+            "format": "double",
+            "description": "The hue rotation in degrees."
+          }
+        }
+      },
+      "ColorApplyChannelRequest": {
+        "type": "object",
+        "description": "A `Color.applyChannel` request.",
+        "required": [
+          "channel",
+          "op"
+        ],
         "properties": {
           "alpha": {
             "type": [
@@ -12093,37 +12129,18 @@
               "null"
             ],
             "format": "double",
-            "description": "The operation amount/weight."
+            "description": "The operation amount."
           },
           "channel": {
-            "description": "A color keyframe channel."
-          },
-          "color": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Color4",
-                "description": "The input color."
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The `color` value."
+            "$ref": "#/components/schemas/Channel2d",
+            "description": "The color keyframe channel."
           },
           "component": {
             "type": [
               "integer",
               "null"
             ],
-            "description": "The component index for setComponent.",
-            "minimum": 0
-          },
-          "count": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "description": "The gradient channel sample count.",
+            "description": "The component index.",
             "minimum": 0
           },
           "degrees": {
@@ -12134,38 +12151,15 @@
             "format": "double",
             "description": "The hue rotation in degrees."
           },
-          "delta": {
-            "description": "A vec4 delta for offset/offsetChannel/randomize."
-          },
-          "end": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "format": "double",
-            "description": "The gradient channel range end."
-          },
-          "factor": {
-            "description": "A vec4 factor for scale/scaleChannel."
-          },
-          "max": {
-            "description": "The maximum vec4 for randomize."
-          },
-          "min": {
-            "description": "The minimum vec4 for randomize."
-          },
           "op": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "The named color operation for `apply`/`applyChannel`."
+            "type": "string",
+            "description": "The named color operation."
           },
           "other": {
             "oneOf": [
               {
                 "$ref": "#/components/schemas/Color4",
-                "description": "The second color for mixing."
+                "description": "The second color for `mix`."
               },
               {
                 "type": "null"
@@ -12173,57 +12167,20 @@
             ],
             "description": "The `other` value."
           },
-          "repeat": {
-            "type": [
-              "boolean",
-              "null"
-            ],
-            "description": "Whether gradients repeat."
-          },
-          "seed": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "format": "int64",
-            "description": "The randomization seed.",
-            "minimum": 0
-          },
           "space": {
             "type": [
               "string",
               "null"
             ],
-            "description": "The color space (`rgb`, `hsl`, `hsv`, `oklab`)."
-          },
-          "start": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "format": "double",
-            "description": "The gradient channel range start."
-          },
-          "stops": {
-            "type": [
-              "array",
-              "null"
-            ],
-            "items": {
-              "$ref": "#/components/schemas/ColorStopInput"
-            },
-            "description": "Gradient stops."
-          },
-          "t": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "format": "double",
-            "description": "The gradient sample time."
+            "description": "The color space."
           },
           "value": {
-            "description": "A numeric value (setComponent/fromSpace vector)."
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The component value."
           },
           "weight": {
             "type": [
@@ -12231,7 +12188,740 @@
               "null"
             ],
             "format": "double",
-            "description": "The mixing/tint weight."
+            "description": "The mixing weight."
+          }
+        }
+      },
+      "ColorApplyRequest": {
+        "type": "object",
+        "description": "A `Color.apply` request.",
+        "required": [
+          "color",
+          "op"
+        ],
+        "properties": {
+          "alpha": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The target alpha."
+          },
+          "amount": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The operation amount."
+          },
+          "color": {
+            "$ref": "#/components/schemas/Color4",
+            "description": "The input color."
+          },
+          "component": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The component index.",
+            "minimum": 0
+          },
+          "degrees": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The hue rotation in degrees."
+          },
+          "op": {
+            "type": "string",
+            "description": "The named color operation."
+          },
+          "other": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Color4",
+                "description": "The second color for `mix`."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The `other` value."
+          },
+          "space": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The color space."
+          },
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The component value."
+          },
+          "weight": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The mixing weight."
+          }
+        }
+      },
+      "ColorComplementRequest": {
+        "type": "object",
+        "description": "A `Color.complement` request.",
+        "required": [
+          "color"
+        ],
+        "properties": {
+          "color": {
+            "$ref": "#/components/schemas/Color4",
+            "description": "The input color."
+          }
+        }
+      },
+      "ColorDarkenRequest": {
+        "type": "object",
+        "description": "A `Color.darken` request.",
+        "required": [
+          "color",
+          "amount"
+        ],
+        "properties": {
+          "amount": {
+            "type": "number",
+            "format": "double",
+            "description": "The operation amount."
+          },
+          "color": {
+            "$ref": "#/components/schemas/Color4",
+            "description": "The input color."
+          }
+        }
+      },
+      "ColorDesaturateRequest": {
+        "type": "object",
+        "description": "A `Color.desaturate` request.",
+        "required": [
+          "color",
+          "amount"
+        ],
+        "properties": {
+          "amount": {
+            "type": "number",
+            "format": "double",
+            "description": "The operation amount."
+          },
+          "color": {
+            "$ref": "#/components/schemas/Color4",
+            "description": "The input color."
+          }
+        }
+      },
+      "ColorFadeInRequest": {
+        "type": "object",
+        "description": "A `Color.fadeIn` request.",
+        "required": [
+          "color",
+          "amount"
+        ],
+        "properties": {
+          "amount": {
+            "type": "number",
+            "format": "double",
+            "description": "The operation amount."
+          },
+          "color": {
+            "$ref": "#/components/schemas/Color4",
+            "description": "The input color."
+          }
+        }
+      },
+      "ColorFadeOutRequest": {
+        "type": "object",
+        "description": "A `Color.fadeOut` request.",
+        "required": [
+          "color",
+          "amount"
+        ],
+        "properties": {
+          "amount": {
+            "type": "number",
+            "format": "double",
+            "description": "The operation amount."
+          },
+          "color": {
+            "$ref": "#/components/schemas/Color4",
+            "description": "The input color."
+          }
+        }
+      },
+      "ColorFadeRequest": {
+        "type": "object",
+        "description": "A `Color.fade` request.",
+        "required": [
+          "color",
+          "alpha"
+        ],
+        "properties": {
+          "alpha": {
+            "type": "number",
+            "format": "double",
+            "description": "The target alpha."
+          },
+          "color": {
+            "$ref": "#/components/schemas/Color4",
+            "description": "The input color."
+          }
+        }
+      },
+      "ColorFromSpaceRequest": {
+        "type": "object",
+        "description": "A `Color.fromSpace` request.",
+        "required": [
+          "value"
+        ],
+        "properties": {
+          "space": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The color space (default `rgb`)."
+          },
+          "value": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "The color components in the source space."
+          }
+        }
+      },
+      "ColorGradientChannelRequest": {
+        "type": "object",
+        "description": "A `Color.gradientChannel` request.",
+        "required": [
+          "stops"
+        ],
+        "properties": {
+          "count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The sample count (default `16`).",
+            "minimum": 0
+          },
+          "end": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The range end."
+          },
+          "repeat": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether the gradient repeats."
+          },
+          "space": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The color space (default `rgb`)."
+          },
+          "start": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The range start."
+          },
+          "stops": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ColorStopInput"
+            },
+            "description": "The gradient stops."
+          }
+        }
+      },
+      "ColorGradientRequest": {
+        "type": "object",
+        "description": "A `Color.gradient` request.",
+        "required": [
+          "stops",
+          "t"
+        ],
+        "properties": {
+          "repeat": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether the gradient repeats."
+          },
+          "space": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The color space (default `rgb`)."
+          },
+          "stops": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/ColorStopInput"
+            },
+            "description": "The gradient stops."
+          },
+          "t": {
+            "type": "number",
+            "format": "double",
+            "description": "The sample time."
+          }
+        }
+      },
+      "ColorGrayscaleRequest": {
+        "type": "object",
+        "description": "A `Color.grayscale` request.",
+        "required": [
+          "color"
+        ],
+        "properties": {
+          "color": {
+            "$ref": "#/components/schemas/Color4",
+            "description": "The input color."
+          }
+        }
+      },
+      "ColorInvertRequest": {
+        "type": "object",
+        "description": "A `Color.invert` request.",
+        "required": [
+          "color"
+        ],
+        "properties": {
+          "color": {
+            "$ref": "#/components/schemas/Color4",
+            "description": "The input color."
+          }
+        }
+      },
+      "ColorLightenRequest": {
+        "type": "object",
+        "description": "A `Color.lighten` request.",
+        "required": [
+          "color",
+          "amount"
+        ],
+        "properties": {
+          "amount": {
+            "type": "number",
+            "format": "double",
+            "description": "The operation amount."
+          },
+          "color": {
+            "$ref": "#/components/schemas/Color4",
+            "description": "The input color."
+          }
+        }
+      },
+      "ColorMixRequest": {
+        "type": "object",
+        "description": "A `Color.mix` request.",
+        "required": [
+          "color",
+          "other"
+        ],
+        "properties": {
+          "color": {
+            "$ref": "#/components/schemas/Color4",
+            "description": "The input color."
+          },
+          "other": {
+            "$ref": "#/components/schemas/Color4",
+            "description": "The second color."
+          },
+          "space": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The color space (default `rgb`)."
+          },
+          "weight": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The mixing weight (default `0.5`)."
+          }
+        }
+      },
+      "ColorOffsetChannelRequest": {
+        "type": "object",
+        "description": "A `Color.offsetChannel` request.",
+        "required": [
+          "channel",
+          "delta"
+        ],
+        "properties": {
+          "channel": {
+            "$ref": "#/components/schemas/Channel2d",
+            "description": "The color keyframe channel."
+          },
+          "delta": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "The per-component delta."
+          },
+          "space": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The color space (default `rgb`)."
+          }
+        }
+      },
+      "ColorOffsetRequest": {
+        "type": "object",
+        "description": "A `Color.offset` request.",
+        "required": [
+          "color",
+          "delta"
+        ],
+        "properties": {
+          "color": {
+            "$ref": "#/components/schemas/Color4",
+            "description": "The input color."
+          },
+          "delta": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "The per-component delta."
+          },
+          "space": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The color space (default `rgb`)."
+          }
+        }
+      },
+      "ColorOpacifyRequest": {
+        "type": "object",
+        "description": "A `Color.opacify` request.",
+        "required": [
+          "color",
+          "amount"
+        ],
+        "properties": {
+          "amount": {
+            "type": "number",
+            "format": "double",
+            "description": "The operation amount."
+          },
+          "color": {
+            "$ref": "#/components/schemas/Color4",
+            "description": "The input color."
+          }
+        }
+      },
+      "ColorRandomizeChannelRequest": {
+        "type": "object",
+        "description": "A `Color.randomizeChannel` request.",
+        "required": [
+          "channel"
+        ],
+        "properties": {
+          "channel": {
+            "$ref": "#/components/schemas/Channel2d",
+            "description": "The color keyframe channel."
+          },
+          "max": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "The maximum component offset."
+          },
+          "min": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "The minimum component offset."
+          },
+          "seed": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "The deterministic randomization seed.",
+            "minimum": 0
+          },
+          "space": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The color space (default `rgb`)."
+          }
+        }
+      },
+      "ColorRandomizeRequest": {
+        "type": "object",
+        "description": "A `Color.randomize` request.",
+        "required": [
+          "color"
+        ],
+        "properties": {
+          "color": {
+            "$ref": "#/components/schemas/Color4",
+            "description": "The input color."
+          },
+          "max": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "The maximum component offset."
+          },
+          "min": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "The minimum component offset."
+          },
+          "seed": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "The deterministic randomization seed.",
+            "minimum": 0
+          },
+          "space": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The color space (default `rgb`)."
+          }
+        }
+      },
+      "ColorResult": {
+        "type": "object",
+        "description": "A single color value.",
+        "required": [
+          "value"
+        ],
+        "properties": {
+          "value": {
+            "$ref": "#/components/schemas/Color4",
+            "description": "The color value."
+          }
+        }
+      },
+      "ColorRotateHueRequest": {
+        "type": "object",
+        "description": "A `Color.rotateHue` request.",
+        "required": [
+          "color",
+          "degrees"
+        ],
+        "properties": {
+          "color": {
+            "$ref": "#/components/schemas/Color4",
+            "description": "The input color."
+          },
+          "degrees": {
+            "type": "number",
+            "format": "double",
+            "description": "The hue rotation in degrees."
+          }
+        }
+      },
+      "ColorSaturateRequest": {
+        "type": "object",
+        "description": "A `Color.saturate` request.",
+        "required": [
+          "color",
+          "amount"
+        ],
+        "properties": {
+          "amount": {
+            "type": "number",
+            "format": "double",
+            "description": "The operation amount."
+          },
+          "color": {
+            "$ref": "#/components/schemas/Color4",
+            "description": "The input color."
+          }
+        }
+      },
+      "ColorScaleChannelRequest": {
+        "type": "object",
+        "description": "A `Color.scaleChannel` request.",
+        "required": [
+          "channel",
+          "factor"
+        ],
+        "properties": {
+          "channel": {
+            "$ref": "#/components/schemas/Channel2d",
+            "description": "The color keyframe channel."
+          },
+          "factor": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "The per-component factor."
+          },
+          "space": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The color space (default `rgb`)."
+          }
+        }
+      },
+      "ColorScaleRequest": {
+        "type": "object",
+        "description": "A `Color.scale` request.",
+        "required": [
+          "color",
+          "factor"
+        ],
+        "properties": {
+          "color": {
+            "$ref": "#/components/schemas/Color4",
+            "description": "The input color."
+          },
+          "factor": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "The per-component factor."
+          },
+          "space": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The color space (default `rgb`)."
+          }
+        }
+      },
+      "ColorSetComponentRequest": {
+        "type": "object",
+        "description": "A `Color.setComponent` request.",
+        "required": [
+          "color",
+          "component",
+          "value"
+        ],
+        "properties": {
+          "color": {
+            "$ref": "#/components/schemas/Color4",
+            "description": "The input color."
+          },
+          "component": {
+            "type": "integer",
+            "description": "The component index.",
+            "minimum": 0
+          },
+          "space": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The color space (default `rgb`)."
+          },
+          "value": {
+            "type": "number",
+            "format": "double",
+            "description": "The new component value."
+          }
+        }
+      },
+      "ColorShadeRequest": {
+        "type": "object",
+        "description": "A `Color.shade` request.",
+        "required": [
+          "color"
+        ],
+        "properties": {
+          "color": {
+            "$ref": "#/components/schemas/Color4",
+            "description": "The input color."
+          },
+          "space": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The color space (default `rgb`)."
+          },
+          "weight": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The shade weight (default `0.5`)."
           }
         }
       },
@@ -12254,37 +12944,235 @@
           }
         }
       },
-      "CommandHelperRequest": {
+      "ColorTintRequest": {
         "type": "object",
-        "description": "A 2D command helper's typed input.",
+        "description": "A `Color.tint` request.",
+        "required": [
+          "color"
+        ],
+        "properties": {
+          "color": {
+            "$ref": "#/components/schemas/Color4",
+            "description": "The input color."
+          },
+          "space": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The color space (default `rgb`)."
+          },
+          "weight": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The tint weight (default `0.5`)."
+          }
+        }
+      },
+      "ColorToSpaceRequest": {
+        "type": "object",
+        "description": "A `Color.toSpace` request.",
+        "required": [
+          "color"
+        ],
+        "properties": {
+          "color": {
+            "$ref": "#/components/schemas/Color4",
+            "description": "The input color."
+          },
+          "space": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The color space (default `rgb`)."
+          }
+        }
+      },
+      "ColorTransparentizeRequest": {
+        "type": "object",
+        "description": "A `Color.transparentize` request.",
+        "required": [
+          "color",
+          "amount"
+        ],
+        "properties": {
+          "amount": {
+            "type": "number",
+            "format": "double",
+            "description": "The operation amount."
+          },
+          "color": {
+            "$ref": "#/components/schemas/Color4",
+            "description": "The input color."
+          }
+        }
+      },
+      "ColorWithAlphaRequest": {
+        "type": "object",
+        "description": "A `Color.withAlpha` request.",
+        "required": [
+          "color",
+          "alpha"
+        ],
+        "properties": {
+          "alpha": {
+            "type": "number",
+            "format": "double",
+            "description": "The target alpha."
+          },
+          "color": {
+            "$ref": "#/components/schemas/Color4",
+            "description": "The input color."
+          }
+        }
+      },
+      "CommandAlignCommandsRequest": {
+        "type": "object",
+        "description": "A `Command.alignCommands` request.",
         "required": [
           "commands"
         ],
         "properties": {
-          "anchor": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "format": "double",
-            "description": "The scaling anchor time."
-          },
-          "at": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "format": "double",
-            "description": "The split time."
-          },
           "beat": {
             "type": [
               "number",
               "null"
             ],
             "format": "double",
-            "description": "The alignment beat duration."
+            "description": "The beat duration."
           },
+          "commands": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommand"
+            },
+            "description": "The input commands."
+          },
+          "offset": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The alignment offset."
+          },
+          "subdivision": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "The alignment subdivision.",
+            "minimum": 0
+          },
+          "valueStep": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The value quantization step."
+          }
+        }
+      },
+      "CommandApplyBezierRequest": {
+        "type": "object",
+        "description": "A `Command.applyBezier` request.",
+        "required": [
+          "commands",
+          "kind",
+          "x1",
+          "y1",
+          "x2",
+          "y2"
+        ],
+        "properties": {
+          "commands": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommand"
+            },
+            "description": "The input commands."
+          },
+          "kind": {
+            "$ref": "#/components/schemas/StoryboardCommandKind",
+            "description": "The command kind."
+          },
+          "samples": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The sample count.",
+            "minimum": 0
+          },
+          "x1": {
+            "type": "number",
+            "format": "double",
+            "description": "The cubic-bezier x1 control point."
+          },
+          "x2": {
+            "type": "number",
+            "format": "double",
+            "description": "The cubic-bezier x2 control point."
+          },
+          "y1": {
+            "type": "number",
+            "format": "double",
+            "description": "The cubic-bezier y1 control point."
+          },
+          "y2": {
+            "type": "number",
+            "format": "double",
+            "description": "The cubic-bezier y2 control point."
+          }
+        }
+      },
+      "CommandApplyEasingRequest": {
+        "type": "object",
+        "description": "A `Command.applyEasing` request.",
+        "required": [
+          "commands",
+          "kind",
+          "easing"
+        ],
+        "properties": {
+          "commands": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommand"
+            },
+            "description": "The input commands."
+          },
+          "easing": {
+            "$ref": "#/components/schemas/Easing",
+            "description": "The easing function."
+          },
+          "kind": {
+            "$ref": "#/components/schemas/StoryboardCommandKind",
+            "description": "The command kind."
+          },
+          "samples": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The sample count.",
+            "minimum": 0
+          }
+        }
+      },
+      "CommandDuplicateCommandsRequest": {
+        "type": "object",
+        "description": "A `Command.duplicateCommands` request.",
+        "required": [
+          "commands"
+        ],
+        "properties": {
           "commands": {
             "type": "array",
             "items": {
@@ -12300,25 +13188,29 @@
             "description": "The duplication count.",
             "minimum": 0
           },
-          "delta": {
+          "offset": {
             "type": [
               "number",
               "null"
             ],
             "format": "double",
-            "description": "The shift delta."
-          },
-          "easing": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Easing",
-                "description": "The easing function."
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The `easing` value."
+            "description": "The duplication time offset."
+          }
+        }
+      },
+      "CommandFilterCommandsRequest": {
+        "type": "object",
+        "description": "A `Command.filterCommands` request.",
+        "required": [
+          "commands"
+        ],
+        "properties": {
+          "commands": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommand"
+            },
+            "description": "The input commands."
           },
           "end": {
             "type": [
@@ -12326,21 +13218,13 @@
               "null"
             ],
             "format": "double",
-            "description": "The range end time."
-          },
-          "factor": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "format": "double",
-            "description": "The scaling factor."
+            "description": "The range end."
           },
           "kind": {
             "oneOf": [
               {
                 "$ref": "#/components/schemas/StoryboardCommandKind",
-                "description": "A command kind filter or target."
+                "description": "A command kind filter."
               },
               {
                 "type": "null"
@@ -12348,21 +13232,41 @@
             ],
             "description": "The `kind` value."
           },
-          "max": {
+          "start": {
             "type": [
               "number",
               "null"
             ],
             "format": "double",
-            "description": "The randomization maximum."
+            "description": "The range start."
+          }
+        }
+      },
+      "CommandFlattenCommandsRequest": {
+        "type": "object",
+        "description": "A `Command.flattenCommands` request.",
+        "required": [
+          "commands"
+        ],
+        "properties": {
+          "commands": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommand"
+            },
+            "description": "The input commands."
           },
-          "min": {
-            "type": [
-              "number",
-              "null"
+          "kind": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StoryboardCommandKind",
+                "description": "A command kind filter."
+              },
+              {
+                "type": "null"
+              }
             ],
-            "format": "double",
-            "description": "The randomization minimum."
+            "description": "The `kind` value."
           },
           "mode": {
             "type": [
@@ -12371,119 +13275,13 @@
             ],
             "description": "The flatten mode."
           },
-          "offset": {
+          "value": {
             "type": [
               "number",
               "null"
             ],
             "format": "double",
-            "description": "The duplication time offset."
-          },
-          "samples": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "description": "The easing sample count.",
-            "minimum": 0
-          },
-          "seed": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "format": "int64",
-            "description": "The randomization seed.",
-            "minimum": 0
-          },
-          "start": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "format": "double",
-            "description": "The range start time."
-          },
-          "subdivision": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "format": "int32",
-            "description": "The alignment subdivision.",
-            "minimum": 0
-          },
-          "timeStep": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "format": "double",
-            "description": "The quantize time step."
-          },
-          "tolerance": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "format": "double",
-            "description": "The merge tolerance."
-          },
-          "valueOffset": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "format": "double",
-            "description": "The value offset for mapCommands."
-          },
-          "valueScale": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "format": "double",
-            "description": "The value scale for mapCommands."
-          },
-          "valueStep": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "format": "double",
-            "description": "The alignment/quantize value step."
-          },
-          "x1": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "format": "double",
-            "description": "The cubic-bezier x1 control point."
-          },
-          "x2": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "format": "double",
-            "description": "The cubic-bezier x2 control point."
-          },
-          "y1": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "format": "double",
-            "description": "The cubic-bezier y1 control point."
-          },
-          "y2": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "format": "double",
-            "description": "The cubic-bezier y2 control point."
+            "description": "The constant value when `mode` is `value`."
           }
         }
       },
@@ -12525,6 +13323,195 @@
           }
         }
       },
+      "CommandListResult": {
+        "type": "object",
+        "description": "A list of storyboard commands.",
+        "required": [
+          "value"
+        ],
+        "properties": {
+          "value": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommand"
+            },
+            "description": "The transformed commands."
+          }
+        }
+      },
+      "CommandMapCommandsRequest": {
+        "type": "object",
+        "description": "A `Command.mapCommands` request.",
+        "required": [
+          "commands"
+        ],
+        "properties": {
+          "commands": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommand"
+            },
+            "description": "The input commands."
+          },
+          "valueOffset": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The value offset."
+          },
+          "valueScale": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The value scale."
+          }
+        }
+      },
+      "CommandMergeCommandsRequest": {
+        "type": "object",
+        "description": "A `Command.mergeCommands` request.",
+        "required": [
+          "commands"
+        ],
+        "properties": {
+          "commands": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommand"
+            },
+            "description": "The input commands."
+          },
+          "tolerance": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The merge tolerance."
+          }
+        }
+      },
+      "CommandQuantizeCommandsRequest": {
+        "type": "object",
+        "description": "A `Command.quantizeCommands` request.",
+        "required": [
+          "commands"
+        ],
+        "properties": {
+          "commands": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommand"
+            },
+            "description": "The input commands."
+          },
+          "timeStep": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The time quantization step."
+          },
+          "valueStep": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The value quantization step."
+          }
+        }
+      },
+      "CommandRandomizeCommandsRequest": {
+        "type": "object",
+        "description": "A `Command.randomizeCommands` request.",
+        "required": [
+          "commands"
+        ],
+        "properties": {
+          "commands": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommand"
+            },
+            "description": "The input commands."
+          },
+          "max": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The randomization maximum."
+          },
+          "min": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The randomization minimum."
+          },
+          "seed": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "The deterministic randomization seed.",
+            "minimum": 0
+          }
+        }
+      },
+      "CommandRemoveCommandsRequest": {
+        "type": "object",
+        "description": "A `Command.removeCommands` request.",
+        "required": [
+          "commands"
+        ],
+        "properties": {
+          "commands": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommand"
+            },
+            "description": "The input commands."
+          },
+          "end": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The range end."
+          },
+          "kind": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StoryboardCommandKind",
+                "description": "A command kind filter."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The `kind` value."
+          },
+          "start": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The range start."
+          }
+        }
+      },
       "CommandRequest": {
         "type": "object",
         "description": "A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4`\ndepending on `kind`.",
@@ -12538,15 +13525,16 @@
         ],
         "properties": {
           "cubicBezier": {
-            "type": [
-              "array",
-              "null"
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CubicBezierEasing",
+                "description": "An optional CSS-style cubic-bezier custom easing."
+              },
+              {
+                "type": "null"
+              }
             ],
-            "items": {
-              "type": "number",
-              "format": "double"
-            },
-            "description": "An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`."
+            "description": "The `cubicBezier` value."
           },
           "easing": {
             "$ref": "#/components/schemas/Easing",
@@ -12619,6 +13607,173 @@
               }
             ],
             "description": "The `startValue` value."
+          }
+        }
+      },
+      "CommandReverseCommandsRequest": {
+        "type": "object",
+        "description": "A `Command.reverseCommands` request.",
+        "required": [
+          "commands",
+          "start",
+          "end"
+        ],
+        "properties": {
+          "commands": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommand"
+            },
+            "description": "The input commands."
+          },
+          "end": {
+            "type": "number",
+            "format": "double",
+            "description": "The range end."
+          },
+          "start": {
+            "type": "number",
+            "format": "double",
+            "description": "The range start."
+          }
+        }
+      },
+      "CommandScaleCommandsRequest": {
+        "type": "object",
+        "description": "A `Command.scaleCommands` request.",
+        "required": [
+          "commands",
+          "factor"
+        ],
+        "properties": {
+          "anchor": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The scaling anchor time."
+          },
+          "commands": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommand"
+            },
+            "description": "The input commands."
+          },
+          "factor": {
+            "type": "number",
+            "format": "double",
+            "description": "The scaling factor."
+          }
+        }
+      },
+      "CommandSelectCommandsRequest": {
+        "type": "object",
+        "description": "A `Command.selectCommands` request.",
+        "required": [
+          "commands"
+        ],
+        "properties": {
+          "commands": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommand"
+            },
+            "description": "The input commands."
+          },
+          "end": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The range end."
+          },
+          "kind": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StoryboardCommandKind",
+                "description": "A command kind filter."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The `kind` value."
+          },
+          "start": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The range start."
+          }
+        }
+      },
+      "CommandSetEasingRequest": {
+        "type": "object",
+        "description": "A `Command.setEasing` request.",
+        "required": [
+          "commands",
+          "easing"
+        ],
+        "properties": {
+          "commands": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommand"
+            },
+            "description": "The input commands."
+          },
+          "easing": {
+            "$ref": "#/components/schemas/Easing",
+            "description": "The easing function."
+          }
+        }
+      },
+      "CommandShiftCommandsRequest": {
+        "type": "object",
+        "description": "A `Command.shiftCommands` request.",
+        "required": [
+          "commands",
+          "delta"
+        ],
+        "properties": {
+          "commands": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommand"
+            },
+            "description": "The input commands."
+          },
+          "delta": {
+            "type": "number",
+            "format": "double",
+            "description": "The shift delta."
+          }
+        }
+      },
+      "CommandSplitCommandsRequest": {
+        "type": "object",
+        "description": "A `Command.splitCommands` request.",
+        "required": [
+          "commands",
+          "at"
+        ],
+        "properties": {
+          "at": {
+            "type": "number",
+            "format": "double",
+            "description": "The split time."
+          },
+          "commands": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommand"
+            },
+            "description": "The input commands."
           }
         }
       },
@@ -12986,6 +14141,46 @@
               }
             ],
             "description": "The `position` value."
+          }
+        }
+      },
+      "CubicBezierEasing": {
+        "type": "object",
+        "description": "A CSS-style cubic-bezier easing with optional amplification about linear.\n\nThe curve runs from `(0, 0)` to `(1, 1)` through control points `(x1, y1)`\nand `(x2, y2)`. When `amplify` is present the curve's deviation from linear\nis scaled by that amount, keeping both endpoints fixed.",
+        "required": [
+          "x1",
+          "y1",
+          "x2",
+          "y2"
+        ],
+        "properties": {
+          "amplify": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "An optional amplification amount (`>1` strengthens the curve, `<1`\nrelaxes it toward linear)."
+          },
+          "x1": {
+            "type": "number",
+            "format": "double",
+            "description": "The first control point's x coordinate."
+          },
+          "x2": {
+            "type": "number",
+            "format": "double",
+            "description": "The second control point's x coordinate."
+          },
+          "y1": {
+            "type": "number",
+            "format": "double",
+            "description": "The first control point's y coordinate."
+          },
+          "y2": {
+            "type": "number",
+            "format": "double",
+            "description": "The second control point's y coordinate."
           }
         }
       },
@@ -13360,21 +14555,127 @@
           "InOutBounce"
         ]
       },
-      "EasingHelperRequest": {
+      "EasingAmplifyBezierRequest": {
         "type": "object",
-        "description": "An easing helper's typed input.",
+        "description": "A `Easing.amplifyBezier` request.",
+        "required": [
+          "x1",
+          "y1",
+          "x2",
+          "y2",
+          "t"
+        ],
+        "properties": {
+          "amount": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The amplification amount (default `2`)."
+          },
+          "t": {
+            "type": "number",
+            "format": "double",
+            "description": "The normalized time."
+          },
+          "x1": {
+            "type": "number",
+            "format": "double",
+            "description": "The cubic-bezier x1 control point."
+          },
+          "x2": {
+            "type": "number",
+            "format": "double",
+            "description": "The cubic-bezier x2 control point."
+          },
+          "y1": {
+            "type": "number",
+            "format": "double",
+            "description": "The cubic-bezier y1 control point."
+          },
+          "y2": {
+            "type": "number",
+            "format": "double",
+            "description": "The cubic-bezier y2 control point."
+          }
+        }
+      },
+      "EasingAmplifyEasingRequest": {
+        "type": "object",
+        "description": "A `Easing.amplifyEasing` request.",
+        "required": [
+          "easing",
+          "t",
+          "amount"
+        ],
+        "properties": {
+          "amount": {
+            "type": "number",
+            "format": "double",
+            "description": "The amplification amount."
+          },
+          "easing": {
+            "$ref": "#/components/schemas/Easing",
+            "description": "The easing function."
+          },
+          "t": {
+            "type": "number",
+            "format": "double",
+            "description": "The normalized time."
+          }
+        }
+      },
+      "EasingBezierValueRequest": {
+        "type": "object",
+        "description": "A `Easing.bezierValue` request.",
+        "required": [
+          "x1",
+          "y1",
+          "x2",
+          "y2",
+          "t"
+        ],
+        "properties": {
+          "t": {
+            "type": "number",
+            "format": "double",
+            "description": "The normalized time."
+          },
+          "x1": {
+            "type": "number",
+            "format": "double",
+            "description": "The cubic-bezier x1 control point."
+          },
+          "x2": {
+            "type": "number",
+            "format": "double",
+            "description": "The cubic-bezier x2 control point."
+          },
+          "y1": {
+            "type": "number",
+            "format": "double",
+            "description": "The cubic-bezier y1 control point."
+          },
+          "y2": {
+            "type": "number",
+            "format": "double",
+            "description": "The cubic-bezier y2 control point."
+          }
+        }
+      },
+      "EasingBlendEasingRequest": {
+        "type": "object",
+        "description": "A `Easing.blendEasing` request.",
+        "required": [
+          "a",
+          "b",
+          "t"
+        ],
         "properties": {
           "a": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Easing",
-                "description": "The first easing for blendEasing."
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The `a` value."
+            "$ref": "#/components/schemas/Easing",
+            "description": "The first easing."
           },
           "amount": {
             "type": [
@@ -13382,145 +14683,127 @@
               "null"
             ],
             "format": "double",
-            "description": "The amplification amount."
+            "description": "The blend amount (default `0.5`)."
           },
           "b": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Easing",
-                "description": "The second easing for blendEasing."
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The `b` value."
+            "$ref": "#/components/schemas/Easing",
+            "description": "The second easing."
           },
-          "count": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "description": "The repeat/sample count.",
-            "minimum": 0
-          },
-          "easing": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Easing",
-                "description": "The primary easing function."
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The `easing` value."
-          },
-          "from": {
-            "type": [
-              "number",
-              "null"
-            ],
+          "t": {
+            "type": "number",
             "format": "double",
-            "description": "The remap range start."
-          },
-          "index": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "description": "The stagger index.",
-            "minimum": 0
-          },
+            "description": "The normalized time."
+          }
+        }
+      },
+      "EasingComposeEasingRequest": {
+        "type": "object",
+        "description": "A `Easing.composeEasing` request.",
+        "required": [
+          "outer",
+          "inner",
+          "t"
+        ],
+        "properties": {
           "inner": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Easing",
-                "description": "The inner easing for composeEasing."
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The `inner` value."
+            "$ref": "#/components/schemas/Easing",
+            "description": "The inner easing."
           },
           "outer": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Easing",
-                "description": "The outer easing for composeEasing."
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The `outer` value."
+            "$ref": "#/components/schemas/Easing",
+            "description": "The outer easing."
           },
+          "t": {
+            "type": "number",
+            "format": "double",
+            "description": "The normalized time."
+          }
+        }
+      },
+      "EasingMirrorEasingRequest": {
+        "type": "object",
+        "description": "A `Easing.mirrorEasing` request.",
+        "required": [
+          "easing",
+          "t"
+        ],
+        "properties": {
+          "easing": {
+            "$ref": "#/components/schemas/Easing",
+            "description": "The easing function."
+          },
+          "t": {
+            "type": "number",
+            "format": "double",
+            "description": "The normalized time."
+          }
+        }
+      },
+      "EasingPingPongEasingRequest": {
+        "type": "object",
+        "description": "A `Easing.pingPongEasing` request.",
+        "required": [
+          "easing",
+          "t"
+        ],
+        "properties": {
+          "easing": {
+            "$ref": "#/components/schemas/Easing",
+            "description": "The easing function."
+          },
+          "t": {
+            "type": "number",
+            "format": "double",
+            "description": "The normalized time."
+          }
+        }
+      },
+      "EasingRemapEasingRequest": {
+        "type": "object",
+        "description": "A `Easing.remapEasing` request.",
+        "required": [
+          "segments",
+          "t"
+        ],
+        "properties": {
           "segments": {
-            "type": [
-              "array",
-              "null"
-            ],
+            "type": "array",
             "items": {
               "$ref": "#/components/schemas/EasingSegmentInput"
             },
             "description": "The piecewise remap segments."
           },
-          "step": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "format": "double",
-            "description": "The stagger step."
-          },
           "t": {
-            "type": [
-              "number",
-              "null"
-            ],
+            "type": "number",
             "format": "double",
             "description": "The normalized time."
-          },
-          "to": {
+          }
+        }
+      },
+      "EasingRepeatEasingRequest": {
+        "type": "object",
+        "description": "A `Easing.repeatEasing` request.",
+        "required": [
+          "easing",
+          "t"
+        ],
+        "properties": {
+          "count": {
             "type": [
-              "number",
+              "integer",
               "null"
             ],
-            "format": "double",
-            "description": "The remap range end."
+            "description": "The repeat count (default `2`).",
+            "minimum": 0
           },
-          "x1": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "format": "double",
-            "description": "The cubic-bezier x1 control point."
+          "easing": {
+            "$ref": "#/components/schemas/Easing",
+            "description": "The easing function."
           },
-          "x2": {
-            "type": [
-              "number",
-              "null"
-            ],
+          "t": {
+            "type": "number",
             "format": "double",
-            "description": "The cubic-bezier x2 control point."
-          },
-          "y1": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "format": "double",
-            "description": "The cubic-bezier y1 control point."
-          },
-          "y2": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "format": "double",
-            "description": "The cubic-bezier y2 control point."
+            "description": "The normalized time."
           }
         }
       },
@@ -13535,6 +14818,86 @@
             "type": "number",
             "format": "double",
             "description": "The eased value."
+          }
+        }
+      },
+      "EasingReverseEasingRequest": {
+        "type": "object",
+        "description": "A `Easing.reverseEasing` request.",
+        "required": [
+          "easing",
+          "t"
+        ],
+        "properties": {
+          "easing": {
+            "$ref": "#/components/schemas/Easing",
+            "description": "The easing function."
+          },
+          "t": {
+            "type": "number",
+            "format": "double",
+            "description": "The normalized time."
+          }
+        }
+      },
+      "EasingSampleBezierRequest": {
+        "type": "object",
+        "description": "A `Easing.sampleBezier` request.",
+        "required": [
+          "x1",
+          "y1",
+          "x2",
+          "y2"
+        ],
+        "properties": {
+          "count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The sample count (default `8`).",
+            "minimum": 0
+          },
+          "x1": {
+            "type": "number",
+            "format": "double",
+            "description": "The cubic-bezier x1 control point."
+          },
+          "x2": {
+            "type": "number",
+            "format": "double",
+            "description": "The cubic-bezier x2 control point."
+          },
+          "y1": {
+            "type": "number",
+            "format": "double",
+            "description": "The cubic-bezier y1 control point."
+          },
+          "y2": {
+            "type": "number",
+            "format": "double",
+            "description": "The cubic-bezier y2 control point."
+          }
+        }
+      },
+      "EasingSampleEasingRequest": {
+        "type": "object",
+        "description": "A `Easing.sampleEasing` request.",
+        "required": [
+          "easing"
+        ],
+        "properties": {
+          "count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The sample count (default `8`).",
+            "minimum": 0
+          },
+          "easing": {
+            "$ref": "#/components/schemas/Easing",
+            "description": "The easing function."
           }
         }
       },
@@ -13582,6 +14945,57 @@
           }
         }
       },
+      "EasingStaggerEasingRequest": {
+        "type": "object",
+        "description": "A `Easing.staggerEasing` request.",
+        "required": [
+          "index",
+          "step"
+        ],
+        "properties": {
+          "index": {
+            "type": "integer",
+            "description": "The stagger index.",
+            "minimum": 0
+          },
+          "step": {
+            "type": "number",
+            "format": "double",
+            "description": "The stagger step."
+          }
+        }
+      },
+      "EasingStretchEasingRequest": {
+        "type": "object",
+        "description": "A `Easing.stretchEasing` request.",
+        "required": [
+          "easing",
+          "t",
+          "from",
+          "to"
+        ],
+        "properties": {
+          "easing": {
+            "$ref": "#/components/schemas/Easing",
+            "description": "The easing function."
+          },
+          "from": {
+            "type": "number",
+            "format": "double",
+            "description": "The remap range start."
+          },
+          "t": {
+            "type": "number",
+            "format": "double",
+            "description": "The normalized time."
+          },
+          "to": {
+            "type": "number",
+            "format": "double",
+            "description": "The remap range end."
+          }
+        }
+      },
       "EasingValueRequest": {
         "type": "object",
         "description": "A named-or-custom easing evaluation request.",
@@ -13590,15 +15004,16 @@
         ],
         "properties": {
           "cubicBezier": {
-            "type": [
-              "array",
-              "null"
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CubicBezierEasing",
+                "description": "A CSS-style cubic-bezier easing."
+              },
+              {
+                "type": "null"
+              }
             ],
-            "items": {
-              "type": "number",
-              "format": "double"
-            },
-            "description": "A CSS-style cubic-bezier's control points `[x1, y1, x2, y2]`."
+            "description": "The `cubicBezier` value."
           },
           "easing": {
             "oneOf": [
@@ -14783,15 +16198,16 @@
         ],
         "properties": {
           "cubicBezier": {
-            "type": [
-              "array",
-              "null"
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CubicBezierEasing",
+                "description": "An optional CSS-style cubic-bezier custom easing."
+              },
+              {
+                "type": "null"
+              }
             ],
-            "items": {
-              "type": "number",
-              "format": "double"
-            },
-            "description": "An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`."
+            "description": "The `cubicBezier` value."
           },
           "easing": {
             "$ref": "#/components/schemas/Easing",
@@ -15129,7 +16545,7 @@
       },
       "HelperResult": {
         "type": "object",
-        "description": "The result of a motion-graphics helper (a keyframe channel, a command list,\na list of vectors, or a scalar).",
+        "description": "The result of a generic motion-graphics helper call.",
         "required": [
           "value"
         ],
@@ -16027,41 +17443,10 @@
           }
         }
       },
-      "KeyframeRequest": {
+      "KeyframeAlignKeyframesRequest": {
         "type": "object",
-        "description": "A keyframe helper's typed input (channel/command transforms and constructors).",
+        "description": "A `Keyframe.alignKeyframes` request.",
         "properties": {
-          "amount": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "format": "double",
-            "description": "The merge/blend amount."
-          },
-          "amplitude": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "format": "double",
-            "description": "The pulse amplitude."
-          },
-          "axis": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "The channel axis (`x`, `y` or `z`)."
-          },
-          "base": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "format": "double",
-            "description": "The pulse base value."
-          },
           "beat": {
             "type": [
               "number",
@@ -16071,7 +17456,190 @@
             "description": "The alignment beat duration."
           },
           "channel": {
-            "description": "A keyframe channel (`{ keys: [{ time, value: [...] }] }`)."
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Channel2d",
+                "description": "The keyframe channel to transform."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The `channel` value."
+          },
+          "commands": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommand"
+            },
+            "description": "A command list to transform through its keyframe channel."
+          },
+          "kind": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StoryboardCommandKind",
+                "description": "The command kind for command-based transforms."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The `kind` value."
+          },
+          "offset": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The alignment offset."
+          },
+          "subdivision": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "The alignment subdivision.",
+            "minimum": 0
+          }
+        }
+      },
+      "KeyframeEaseKeyframesRequest": {
+        "type": "object",
+        "description": "A `Keyframe.easeKeyframes` request.",
+        "required": [
+          "easing"
+        ],
+        "properties": {
+          "channel": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Channel2d",
+                "description": "The keyframe channel to transform."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The `channel` value."
+          },
+          "commands": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommand"
+            },
+            "description": "A command list to transform through its keyframe channel."
+          },
+          "easing": {
+            "$ref": "#/components/schemas/Easing",
+            "description": "The easing function."
+          },
+          "kind": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StoryboardCommandKind",
+                "description": "The command kind for command-based transforms."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The `kind` value."
+          },
+          "samples": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The sample count.",
+            "minimum": 0
+          }
+        }
+      },
+      "KeyframeFlattenRequest": {
+        "type": "object",
+        "description": "A `Keyframe.flatten` request.",
+        "properties": {
+          "axis": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The channel axis."
+          },
+          "channel": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Channel2d",
+                "description": "The keyframe channel to transform."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The `channel` value."
+          },
+          "commands": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommand"
+            },
+            "description": "A command list to transform through its keyframe channel."
+          },
+          "kind": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StoryboardCommandKind",
+                "description": "The command kind for command-based transforms."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The `kind` value."
+          },
+          "mode": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The flatten mode."
+          },
+          "value": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The constant value when `mode` is `value`."
+          }
+        }
+      },
+      "KeyframeLoopKeyframesRequest": {
+        "type": "object",
+        "description": "A `Keyframe.loopKeyframes` request.",
+        "properties": {
+          "channel": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Channel2d",
+                "description": "The keyframe channel to transform."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The `channel` value."
           },
           "commands": {
             "type": [
@@ -16088,17 +17656,181 @@
               "integer",
               "null"
             ],
-            "description": "The repeat/resample/scatter count.",
+            "description": "The repeat count.",
             "minimum": 0
           },
-          "decimals": {
+          "end": {
             "type": [
-              "integer",
+              "number",
               "null"
             ],
-            "format": "int32",
-            "description": "The simplification decimal precision.",
-            "minimum": 0
+            "format": "double",
+            "description": "The range end time."
+          },
+          "kind": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StoryboardCommandKind",
+                "description": "The command kind for command-based transforms."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The `kind` value."
+          },
+          "pingPong": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether repeats ping-pong."
+          },
+          "start": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The range start time."
+          }
+        }
+      },
+      "KeyframeMergeKeyframesRequest": {
+        "type": "object",
+        "description": "A `Keyframe.mergeKeyframes` request.",
+        "required": [
+          "other"
+        ],
+        "properties": {
+          "amount": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The merge amount."
+          },
+          "channel": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Channel2d",
+                "description": "The keyframe channel to transform."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The `channel` value."
+          },
+          "commands": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommand"
+            },
+            "description": "A command list to transform through its keyframe channel."
+          },
+          "kind": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StoryboardCommandKind",
+                "description": "The command kind for command-based transforms."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The `kind` value."
+          },
+          "other": {
+            "$ref": "#/components/schemas/Channel2d",
+            "description": "The second keyframe channel."
+          }
+        }
+      },
+      "KeyframeMirrorRequest": {
+        "type": "object",
+        "description": "A `Keyframe.mirror` request.",
+        "properties": {
+          "axis": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The channel axis."
+          },
+          "channel": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Channel2d",
+                "description": "The keyframe channel to transform."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The `channel` value."
+          },
+          "commands": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommand"
+            },
+            "description": "A command list to transform through its keyframe channel."
+          },
+          "kind": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StoryboardCommandKind",
+                "description": "The command kind for command-based transforms."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The `kind` value."
+          },
+          "pivot": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The mirror pivot value."
+          }
+        }
+      },
+      "KeyframeOffsetKeyframesRequest": {
+        "type": "object",
+        "description": "A `Keyframe.offsetKeyframes` request.",
+        "properties": {
+          "channel": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Channel2d",
+                "description": "The keyframe channel to transform."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The `channel` value."
+          },
+          "commands": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommand"
+            },
+            "description": "A command list to transform through its keyframe channel."
           },
           "delta": {
             "type": [
@@ -16109,7 +17841,50 @@
             "description": "The offset delta."
           },
           "deltaChannel": {
-            "description": "A delta channel for offsetKeyframes."
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Channel2d",
+                "description": "A delta channel for offsetting."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The `deltaChannel` value."
+          },
+          "kind": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StoryboardCommandKind",
+                "description": "The command kind for command-based transforms."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The `kind` value."
+          }
+        }
+      },
+      "KeyframePulseRequest": {
+        "type": "object",
+        "description": "A `Keyframe.pulse` request.",
+        "properties": {
+          "amplitude": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The pulse amplitude."
+          },
+          "base": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The pulse base value."
           },
           "duration": {
             "type": [
@@ -16119,34 +17894,6 @@
             "format": "double",
             "description": "The pulse duration."
           },
-          "easing": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Easing",
-                "description": "The easing function."
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The `easing` value."
-          },
-          "end": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "format": "double",
-            "description": "The range end time."
-          },
-          "factor": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "format": "double",
-            "description": "The scaling factor."
-          },
           "frequency": {
             "type": [
               "number",
@@ -16155,13 +17902,56 @@
             "format": "double",
             "description": "The pulse frequency."
           },
-          "index": {
+          "phase": {
             "type": [
-              "integer",
+              "number",
               "null"
             ],
-            "description": "The stagger index.",
-            "minimum": 0
+            "format": "double",
+            "description": "The pulse phase."
+          },
+          "step": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The sample step."
+          }
+        }
+      },
+      "KeyframeRandomizeRequest": {
+        "type": "object",
+        "description": "A `Keyframe.randomize` request.",
+        "properties": {
+          "axis": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The channel axis."
+          },
+          "channel": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Channel2d",
+                "description": "The keyframe channel to transform."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The `channel` value."
+          },
+          "commands": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommand"
+            },
+            "description": "A command list to transform through its keyframe channel."
           },
           "kind": {
             "oneOf": [
@@ -16176,36 +17966,93 @@
             "description": "The `kind` value."
           },
           "max": {
-            "description": "The maximum randomization value (number or vec3 array depending on op)."
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The randomization maximum."
           },
           "min": {
-            "description": "The minimum randomization value (number or vec3 array depending on op)."
-          },
-          "mode": {
-            "type": [
-              "string",
-              "null"
-            ],
-            "description": "The flatten mode (`mean`, `first`, `last` or `value`)."
-          },
-          "offset": {
             "type": [
               "number",
               "null"
             ],
             "format": "double",
-            "description": "The alignment offset."
+            "description": "The randomization minimum."
           },
-          "other": {
-            "description": "A second channel for mergeKeyframes."
+          "seed": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "The deterministic randomization seed.",
+            "minimum": 0
           },
-          "phase": {
+          "step": {
             "type": [
               "number",
               "null"
             ],
             "format": "double",
-            "description": "The pulse phase."
+            "description": "The sample step."
+          }
+        }
+      },
+      "KeyframeRepeatKeyframesRequest": {
+        "type": "object",
+        "description": "A `Keyframe.repeatKeyframes` request.",
+        "properties": {
+          "channel": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Channel2d",
+                "description": "The keyframe channel to transform."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The `channel` value."
+          },
+          "commands": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommand"
+            },
+            "description": "A command list to transform through its keyframe channel."
+          },
+          "count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The repeat count.",
+            "minimum": 0
+          },
+          "end": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The range end time."
+          },
+          "kind": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StoryboardCommandKind",
+                "description": "The command kind for command-based transforms."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The `kind` value."
           },
           "pingPong": {
             "type": [
@@ -16214,21 +18061,209 @@
             ],
             "description": "Whether repeats ping-pong."
           },
-          "pivot": {
+          "start": {
             "type": [
               "number",
               "null"
             ],
             "format": "double",
-            "description": "The mirror pivot value."
+            "description": "The range start time."
+          }
+        }
+      },
+      "KeyframeResampleKeyframesRequest": {
+        "type": "object",
+        "description": "A `Keyframe.resampleKeyframes` request.",
+        "properties": {
+          "channel": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Channel2d",
+                "description": "The keyframe channel to transform."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The `channel` value."
           },
-          "samples": {
+          "commands": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommand"
+            },
+            "description": "A command list to transform through its keyframe channel."
+          },
+          "count": {
             "type": [
               "integer",
               "null"
             ],
-            "description": "The easing sample count.",
+            "description": "The sample count.",
             "minimum": 0
+          },
+          "kind": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StoryboardCommandKind",
+                "description": "The command kind for command-based transforms."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The `kind` value."
+          },
+          "step": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The sample step."
+          }
+        }
+      },
+      "KeyframeReverseKeyframesRequest": {
+        "type": "object",
+        "description": "A `Keyframe.reverseKeyframes` request.",
+        "properties": {
+          "channel": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Channel2d",
+                "description": "The keyframe channel to transform."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The `channel` value."
+          },
+          "commands": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommand"
+            },
+            "description": "A command list to transform through its keyframe channel."
+          },
+          "end": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The range end time."
+          },
+          "kind": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StoryboardCommandKind",
+                "description": "The command kind for command-based transforms."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The `kind` value."
+          },
+          "start": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The range start time."
+          }
+        }
+      },
+      "KeyframeScaleKeyframesRequest": {
+        "type": "object",
+        "description": "A `Keyframe.scaleKeyframes` request.",
+        "required": [
+          "factor"
+        ],
+        "properties": {
+          "channel": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Channel2d",
+                "description": "The keyframe channel to transform."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The `channel` value."
+          },
+          "commands": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommand"
+            },
+            "description": "A command list to transform through its keyframe channel."
+          },
+          "factor": {
+            "type": "number",
+            "format": "double",
+            "description": "The scaling factor."
+          },
+          "kind": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StoryboardCommandKind",
+                "description": "The command kind for command-based transforms."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The `kind` value."
+          }
+        }
+      },
+      "KeyframeScatterRequest": {
+        "type": "object",
+        "description": "A `Keyframe.scatter` request.",
+        "properties": {
+          "count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The point count.",
+            "minimum": 0
+          },
+          "max": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "The maximum corner."
+          },
+          "min": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "The minimum corner."
           },
           "seed": {
             "type": [
@@ -16246,31 +18281,55 @@
             ],
             "format": "double",
             "description": "The scatter spread."
+          }
+        }
+      },
+      "KeyframeSimplifyKeyframesRequest": {
+        "type": "object",
+        "description": "A `Keyframe.simplifyKeyframes` request.",
+        "properties": {
+          "channel": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Channel2d",
+                "description": "The keyframe channel to transform."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The `channel` value."
           },
-          "start": {
+          "commands": {
             "type": [
-              "number",
+              "array",
               "null"
             ],
-            "format": "double",
-            "description": "The range start time."
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommand"
+            },
+            "description": "A command list to transform through its keyframe channel."
           },
-          "step": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "format": "double",
-            "description": "The time/randomization step."
-          },
-          "subdivision": {
+          "decimals": {
             "type": [
               "integer",
               "null"
             ],
             "format": "int32",
-            "description": "The alignment subdivision.",
+            "description": "The decimal precision.",
             "minimum": 0
+          },
+          "kind": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StoryboardCommandKind",
+                "description": "The command kind for command-based transforms."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The `kind` value."
           },
           "tolerance": {
             "type": [
@@ -16279,14 +18338,46 @@
             ],
             "format": "double",
             "description": "The simplification tolerance."
+          }
+        }
+      },
+      "KeyframeSmoothKeyframesRequest": {
+        "type": "object",
+        "description": "A `Keyframe.smoothKeyframes` request.",
+        "properties": {
+          "channel": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Channel2d",
+                "description": "The keyframe channel to transform."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The `channel` value."
           },
-          "value": {
+          "commands": {
             "type": [
-              "number",
+              "array",
               "null"
             ],
-            "format": "double",
-            "description": "The flatten value when `mode` is `value`."
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommand"
+            },
+            "description": "A command list to transform through its keyframe channel."
+          },
+          "kind": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/StoryboardCommandKind",
+                "description": "The command kind for command-based transforms."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The `kind` value."
           },
           "window": {
             "type": [
@@ -16297,6 +18388,55 @@
             "minimum": 0
           }
         }
+      },
+      "KeyframeStaggerRequest": {
+        "type": "object",
+        "description": "A `Keyframe.stagger` request.",
+        "required": [
+          "index",
+          "step"
+        ],
+        "properties": {
+          "index": {
+            "type": "integer",
+            "description": "The stagger index.",
+            "minimum": 0
+          },
+          "step": {
+            "type": "number",
+            "format": "double",
+            "description": "The stagger step."
+          }
+        }
+      },
+      "KeyframeTransformResult": {
+        "type": "object",
+        "description": "The result of a keyframe transform.",
+        "required": [
+          "value"
+        ],
+        "properties": {
+          "value": {
+            "$ref": "#/components/schemas/KeyframeTransformValue",
+            "description": "The transformed channel or command list."
+          }
+        }
+      },
+      "KeyframeTransformValue": {
+        "oneOf": [
+          {
+            "$ref": "#/components/schemas/Channel2d",
+            "description": "A transformed keyframe channel."
+          },
+          {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/StoryboardCommand"
+            },
+            "description": "A transformed command list."
+          }
+        ],
+        "description": "A transformed keyframe channel or command list."
       },
       "LayerHandle": {
         "type": "object",
@@ -17677,6 +19817,23 @@
           }
         }
       },
+      "NumberListResult": {
+        "type": "object",
+        "description": "A list of scalar numbers.",
+        "required": [
+          "value"
+        ],
+        "properties": {
+          "value": {
+            "type": "array",
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "The numeric values."
+          }
+        }
+      },
       "ObjParseOptionsInput": {
         "type": "object",
         "description": "Fine-grained mesh parsing/material options.",
@@ -18196,6 +20353,24 @@
           }
         }
       },
+      "OptionalTimeRangeResult": {
+        "type": "object",
+        "description": "An optional occupied time range.",
+        "properties": {
+          "value": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TimeRangeResult",
+                "description": "The occupied time range, or null when empty."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The `value` value."
+          }
+        }
+      },
       "OrientationResolveRequest": {
         "type": "object",
         "description": "An `Orientation.resolve` request.",
@@ -18214,91 +20389,115 @@
           }
         }
       },
-      "OriginHelperRequest": {
+      "OriginGetOriginVectorRequest": {
         "type": "object",
-        "description": "An origin helper's typed input.",
+        "description": "An `Origin.getOriginVector` request.",
+        "required": [
+          "origin",
+          "width",
+          "height"
+        ],
         "properties": {
-          "anchor": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Vector3",
-                "description": "The anchor offset (2D or 3D) in texture pixels."
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The `anchor` value."
-          },
           "height": {
-            "type": [
-              "number",
-              "null"
-            ],
+            "type": "number",
             "format": "double",
             "description": "The image height."
           },
           "origin": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OsbOrigin",
-                "description": "The anchor origin enum."
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The `origin` value."
-          },
-          "originOffset": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Vector2",
-                "description": "The resolved origin vector for inScreenBounds."
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The `originOffset` value."
-          },
-          "position": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Vector2",
-                "description": "The sprite centre for inScreenBounds."
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The `position` value."
-          },
-          "rotation": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "format": "double",
-            "description": "The rotation in radians for inScreenBounds."
-          },
-          "size": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Vector2",
-                "description": "The sprite size for inScreenBounds."
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The `size` value."
+            "$ref": "#/components/schemas/OsbOrigin",
+            "description": "The anchor origin."
           },
           "width": {
-            "type": [
-              "number",
-              "null"
-            ],
+            "type": "number",
+            "format": "double",
+            "description": "The image width."
+          }
+        }
+      },
+      "OriginInScreenBoundsRequest": {
+        "type": "object",
+        "description": "An `Origin.inScreenBounds` request.",
+        "required": [
+          "position",
+          "size",
+          "rotation",
+          "origin"
+        ],
+        "properties": {
+          "origin": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The resolved origin offset."
+          },
+          "position": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The sprite centre."
+          },
+          "rotation": {
+            "type": "number",
+            "format": "double",
+            "description": "The rotation in radians."
+          },
+          "size": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The sprite size."
+          }
+        }
+      },
+      "OriginResolveAnchor3dRequest": {
+        "type": "object",
+        "description": "An `Origin.resolveAnchor3d` request.",
+        "required": [
+          "origin",
+          "anchor",
+          "width",
+          "height"
+        ],
+        "properties": {
+          "anchor": {
+            "$ref": "#/components/schemas/Vector3",
+            "description": "The anchor offset in texture pixels."
+          },
+          "height": {
+            "type": "number",
+            "format": "double",
+            "description": "The image height."
+          },
+          "origin": {
+            "$ref": "#/components/schemas/OsbOrigin",
+            "description": "The anchor origin."
+          },
+          "width": {
+            "type": "number",
+            "format": "double",
+            "description": "The image width."
+          }
+        }
+      },
+      "OriginResolveAnchorRequest": {
+        "type": "object",
+        "description": "An `Origin.resolveAnchor` request.",
+        "required": [
+          "origin",
+          "anchor",
+          "width",
+          "height"
+        ],
+        "properties": {
+          "anchor": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The anchor offset in texture pixels."
+          },
+          "height": {
+            "type": "number",
+            "format": "double",
+            "description": "The image height."
+          },
+          "origin": {
+            "$ref": "#/components/schemas/OsbOrigin",
+            "description": "The anchor origin."
+          },
+          "width": {
+            "type": "number",
             "format": "double",
             "description": "The image width."
           }
@@ -20926,15 +23125,16 @@
         ],
         "properties": {
           "cubicBezier": {
-            "type": [
-              "array",
-              "null"
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/CubicBezierEasing",
+                "description": "An optional CSS-style cubic-bezier custom easing."
+              },
+              {
+                "type": "null"
+              }
             ],
-            "items": {
-              "type": "number",
-              "format": "double"
-            },
-            "description": "An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`."
+            "description": "The `cubicBezier` value."
           },
           "easing": {
             "$ref": "#/components/schemas/Easing",
@@ -21650,6 +23850,71 @@
           }
         }
       },
+      "TimelineAddRequest": {
+        "type": "object",
+        "description": "A `Timeline.add` request.",
+        "required": [
+          "timeline",
+          "channel"
+        ],
+        "properties": {
+          "channel": {
+            "$ref": "#/components/schemas/Channel2d",
+            "description": "The channel to add as a clip."
+          },
+          "start": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The clip start time."
+          },
+          "timeline": {
+            "$ref": "#/components/schemas/TimelineTree",
+            "description": "The timeline tree."
+          }
+        }
+      },
+      "TimelineAllClipsRequest": {
+        "type": "object",
+        "description": "A `Timeline.allClips` request.",
+        "required": [
+          "timeline"
+        ],
+        "properties": {
+          "timeline": {
+            "$ref": "#/components/schemas/TimelineTree",
+            "description": "The timeline tree."
+          }
+        }
+      },
+      "TimelineChildCountRequest": {
+        "type": "object",
+        "description": "A `Timeline.childCount` request.",
+        "required": [
+          "timeline"
+        ],
+        "properties": {
+          "timeline": {
+            "$ref": "#/components/schemas/TimelineTree",
+            "description": "The timeline tree."
+          }
+        }
+      },
+      "TimelineClipCountRequest": {
+        "type": "object",
+        "description": "A `Timeline.clipCount` request.",
+        "required": [
+          "timeline"
+        ],
+        "properties": {
+          "timeline": {
+            "$ref": "#/components/schemas/TimelineTree",
+            "description": "The timeline tree."
+          }
+        }
+      },
       "TimelineClipInput": {
         "type": "object",
         "description": "A timeline clip: a channel placed at `start` (key times are clip-relative).",
@@ -21665,6 +23930,92 @@
             "type": "number",
             "format": "double",
             "description": "The clip start time in milliseconds."
+          }
+        }
+      },
+      "TimelineClipItem": {
+        "type": "object",
+        "description": "A keyframe channel clip placed at a start time.",
+        "required": [
+          "start",
+          "channel"
+        ],
+        "properties": {
+          "channel": {
+            "$ref": "#/components/schemas/Channel2d",
+            "description": "The clip's keyframe channel."
+          },
+          "start": {
+            "type": "number",
+            "format": "double",
+            "description": "The clip start time in milliseconds."
+          }
+        }
+      },
+      "TimelineClipListResult": {
+        "type": "object",
+        "description": "A list of timeline clips.",
+        "required": [
+          "value"
+        ],
+        "properties": {
+          "value": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TimelineClipItem"
+            },
+            "description": "The flattened clips."
+          }
+        }
+      },
+      "TimelineDurationRequest": {
+        "type": "object",
+        "description": "A `Timeline.duration` request.",
+        "required": [
+          "timeline"
+        ],
+        "properties": {
+          "timeline": {
+            "$ref": "#/components/schemas/TimelineTree",
+            "description": "The timeline tree."
+          }
+        }
+      },
+      "TimelineFlushRequest": {
+        "type": "object",
+        "description": "A `Timeline.flush` request.",
+        "required": [
+          "timeline"
+        ],
+        "properties": {
+          "timeline": {
+            "$ref": "#/components/schemas/TimelineTree",
+            "description": "The timeline tree."
+          }
+        }
+      },
+      "TimelineGroupRequest": {
+        "type": "object",
+        "description": "A `Timeline.group` request.",
+        "required": [
+          "timeline"
+        ],
+        "properties": {
+          "child": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TimelineTree",
+                "description": "The child timeline to group."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The `child` value."
+          },
+          "timeline": {
+            "$ref": "#/components/schemas/TimelineTree",
+            "description": "The timeline tree."
           }
         }
       },
@@ -21719,9 +24070,105 @@
           }
         }
       },
-      "TimelineRequest": {
+      "TimelineMergeRequest": {
         "type": "object",
-        "description": "A timeline helper's typed input.",
+        "description": "A `Timeline.merge` request.",
+        "required": [
+          "timeline",
+          "other"
+        ],
+        "properties": {
+          "other": {
+            "$ref": "#/components/schemas/TimelineTree",
+            "description": "The other timeline."
+          },
+          "timeline": {
+            "$ref": "#/components/schemas/TimelineTree",
+            "description": "The timeline tree."
+          }
+        }
+      },
+      "TimelineNewRequest": {
+        "type": "object",
+        "description": "A `Timeline.new` request."
+      },
+      "TimelineRepeatRequest": {
+        "type": "object",
+        "description": "A `Timeline.repeat` request.",
+        "required": [
+          "timeline"
+        ],
+        "properties": {
+          "count": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The repeat count.",
+            "minimum": 0
+          },
+          "pingPong": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether alternating copies ping-pong."
+          },
+          "timeline": {
+            "$ref": "#/components/schemas/TimelineTree",
+            "description": "The timeline tree."
+          }
+        }
+      },
+      "TimelineResult": {
+        "type": "object",
+        "description": "A timeline tree value.",
+        "required": [
+          "value"
+        ],
+        "properties": {
+          "value": {
+            "$ref": "#/components/schemas/TimelineTree",
+            "description": "The timeline tree."
+          }
+        }
+      },
+      "TimelineReverseRequest": {
+        "type": "object",
+        "description": "A `Timeline.reverse` request.",
+        "required": [
+          "timeline"
+        ],
+        "properties": {
+          "end": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The range end."
+          },
+          "start": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The range start."
+          },
+          "timeline": {
+            "$ref": "#/components/schemas/TimelineTree",
+            "description": "The timeline tree."
+          }
+        }
+      },
+      "TimelineScaleRequest": {
+        "type": "object",
+        "description": "A `Timeline.scale` request.",
+        "required": [
+          "timeline",
+          "factor"
+        ],
         "properties": {
           "anchor": {
             "type": [
@@ -21731,72 +24178,112 @@
             "format": "double",
             "description": "The scaling anchor time."
           },
-          "channel": {
-            "description": "A channel to add as a clip."
+          "factor": {
+            "type": "number",
+            "format": "double",
+            "description": "The scaling factor."
           },
-          "child": {
-            "description": "A child timeline to group."
-          },
-          "count": {
-            "type": [
-              "integer",
-              "null"
-            ],
-            "description": "The repeat count.",
-            "minimum": 0
-          },
+          "timeline": {
+            "$ref": "#/components/schemas/TimelineTree",
+            "description": "The timeline tree."
+          }
+        }
+      },
+      "TimelineShiftRequest": {
+        "type": "object",
+        "description": "A `Timeline.shift` request.",
+        "required": [
+          "timeline",
+          "delta"
+        ],
+        "properties": {
           "delta": {
-            "type": [
-              "number",
-              "null"
-            ],
+            "type": "number",
             "format": "double",
             "description": "The shift delta."
           },
+          "timeline": {
+            "$ref": "#/components/schemas/TimelineTree",
+            "description": "The timeline tree."
+          }
+        }
+      },
+      "TimelineSliceRequest": {
+        "type": "object",
+        "description": "A `Timeline.slice` request.",
+        "required": [
+          "timeline",
+          "start"
+        ],
+        "properties": {
           "end": {
             "type": [
               "number",
               "null"
             ],
             "format": "double",
-            "description": "The range end time."
-          },
-          "factor": {
-            "type": [
-              "number",
-              "null"
-            ],
-            "format": "double",
-            "description": "The scaling factor."
-          },
-          "other": {
-            "description": "Another timeline for merge."
-          },
-          "pingPong": {
-            "type": [
-              "boolean",
-              "null"
-            ],
-            "description": "Whether repeats ping-pong."
+            "description": "The slice end."
           },
           "start": {
-            "type": [
-              "number",
-              "null"
-            ],
+            "type": "number",
             "format": "double",
-            "description": "The range start time."
+            "description": "The slice start."
           },
+          "timeline": {
+            "$ref": "#/components/schemas/TimelineTree",
+            "description": "The timeline tree."
+          }
+        }
+      },
+      "TimelineStaggerRequest": {
+        "type": "object",
+        "description": "A `Timeline.stagger` request.",
+        "required": [
+          "timeline",
+          "step"
+        ],
+        "properties": {
           "step": {
-            "type": [
-              "number",
-              "null"
-            ],
+            "type": "number",
             "format": "double",
             "description": "The stagger step."
           },
           "timeline": {
-            "description": "The timeline model (`{ clips, children }`)."
+            "$ref": "#/components/schemas/TimelineTree",
+            "description": "The timeline tree."
+          }
+        }
+      },
+      "TimelineTimeRangeRequest": {
+        "type": "object",
+        "description": "A `Timeline.timeRange` request.",
+        "required": [
+          "timeline"
+        ],
+        "properties": {
+          "timeline": {
+            "$ref": "#/components/schemas/TimelineTree",
+            "description": "The timeline tree."
+          }
+        }
+      },
+      "TimelineTree": {
+        "type": "object",
+        "description": "A timeline tree of clips and nested child timelines.",
+        "properties": {
+          "children": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TimelineTree"
+            },
+            "description": "The nested child timelines."
+          },
+          "clips": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/TimelineClipItem"
+            },
+            "description": "The timeline clips."
           }
         }
       },
@@ -22211,6 +24698,19 @@
           }
         }
       },
+      "Vector2Result": {
+        "type": "object",
+        "description": "A single 2D vector value.",
+        "required": [
+          "value"
+        ],
+        "properties": {
+          "value": {
+            "$ref": "#/components/schemas/Vector2",
+            "description": "The vector value."
+          }
+        }
+      },
       "Vector3": {
         "type": "object",
         "description": "A 3D point or vector.",
@@ -22234,6 +24734,35 @@
             "type": "number",
             "format": "double",
             "description": "Z coordinate."
+          }
+        }
+      },
+      "Vector3ListResult": {
+        "type": "object",
+        "description": "A list of 3D vectors.",
+        "required": [
+          "value"
+        ],
+        "properties": {
+          "value": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Vector3"
+            },
+            "description": "The vector values."
+          }
+        }
+      },
+      "Vector3Result": {
+        "type": "object",
+        "description": "A single 3D vector value.",
+        "required": [
+          "value"
+        ],
+        "properties": {
+          "value": {
+            "$ref": "#/components/schemas/Vector3",
+            "description": "The vector value."
           }
         }
       },

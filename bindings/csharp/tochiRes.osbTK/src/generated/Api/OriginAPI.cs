@@ -56,9 +56,9 @@ namespace tochiRes.osbTK.Api
         /// Return an anchor origin&#39;s offset vector for an image size.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="originHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult GetOriginVector(OriginHelperRequest originHelperRequest);
+        /// <param name="originGetOriginVectorRequest"></param>
+        /// <returns>Vector2Result</returns>
+        Vector2Result GetOriginVector(OriginGetOriginVectorRequest originGetOriginVectorRequest);
 
         /// <summary>
         /// Return an anchor origin&#39;s offset vector for an image size.
@@ -67,8 +67,8 @@ namespace tochiRes.osbTK.Api
         /// Return an anchor origin&#39;s offset vector for an image size.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="originHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="originGetOriginVectorRequest"></param>
+        /// <returns>ApiResponse of Vector2Result</returns>
         /// <summary>
         /// Check whether a rotated sprite&#39;s bounds intersect the screen.
         /// </summary>
@@ -76,9 +76,9 @@ namespace tochiRes.osbTK.Api
         /// Check whether a rotated sprite&#39;s bounds intersect the screen.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="originHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult InScreenBounds(OriginHelperRequest originHelperRequest);
+        /// <param name="originInScreenBoundsRequest"></param>
+        /// <returns>BoolResult</returns>
+        BoolResult InScreenBounds(OriginInScreenBoundsRequest originInScreenBoundsRequest);
 
         /// <summary>
         /// Check whether a rotated sprite&#39;s bounds intersect the screen.
@@ -87,8 +87,8 @@ namespace tochiRes.osbTK.Api
         /// Check whether a rotated sprite&#39;s bounds intersect the screen.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="originHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="originInScreenBoundsRequest"></param>
+        /// <returns>ApiResponse of BoolResult</returns>
         /// <summary>
         /// Resolve a 2D anchor point relative to an image size and origin.
         /// </summary>
@@ -96,9 +96,9 @@ namespace tochiRes.osbTK.Api
         /// Resolve a 2D anchor point relative to an image size and origin.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="originHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult ResolveAnchor(OriginHelperRequest originHelperRequest);
+        /// <param name="originResolveAnchorRequest"></param>
+        /// <returns>Vector2Result</returns>
+        Vector2Result ResolveAnchor(OriginResolveAnchorRequest originResolveAnchorRequest);
 
         /// <summary>
         /// Resolve a 2D anchor point relative to an image size and origin.
@@ -107,8 +107,8 @@ namespace tochiRes.osbTK.Api
         /// Resolve a 2D anchor point relative to an image size and origin.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="originHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="originResolveAnchorRequest"></param>
+        /// <returns>ApiResponse of Vector2Result</returns>
         /// <summary>
         /// Resolve a 3D anchor point relative to an image size and origin.
         /// </summary>
@@ -116,9 +116,9 @@ namespace tochiRes.osbTK.Api
         /// Resolve a 3D anchor point relative to an image size and origin.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="originHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        HelperResult ResolveAnchor3d(OriginHelperRequest originHelperRequest);
+        /// <param name="originResolveAnchor3dRequest"></param>
+        /// <returns>Vector3Result</returns>
+        Vector3Result ResolveAnchor3d(OriginResolveAnchor3dRequest originResolveAnchor3dRequest);
 
         /// <summary>
         /// Resolve a 3D anchor point relative to an image size and origin.
@@ -127,8 +127,8 @@ namespace tochiRes.osbTK.Api
         /// Resolve a 3D anchor point relative to an image size and origin.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="originHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
+        /// <param name="originResolveAnchor3dRequest"></param>
+        /// <returns>ApiResponse of Vector3Result</returns>
         #endregion Synchronous Operations
     }
 
@@ -167,10 +167,10 @@ namespace tochiRes.osbTK.Api
         /// Return an anchor origin&#39;s offset vector for an image size.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="originHelperRequest"></param>
+        /// <param name="originGetOriginVectorRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> GetOriginVectorAsync(OriginHelperRequest originHelperRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of Vector2Result</returns>
+        System.Threading.Tasks.Task<Vector2Result> GetOriginVectorAsync(OriginGetOriginVectorRequest originGetOriginVectorRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Return an anchor origin&#39;s offset vector for an image size.
@@ -179,9 +179,9 @@ namespace tochiRes.osbTK.Api
         /// Return an anchor origin&#39;s offset vector for an image size.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="originHelperRequest"></param>
+        /// <param name="originGetOriginVectorRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (Vector2Result)</returns>
         /// <summary>
         /// Check whether a rotated sprite&#39;s bounds intersect the screen.
         /// </summary>
@@ -189,10 +189,10 @@ namespace tochiRes.osbTK.Api
         /// Check whether a rotated sprite&#39;s bounds intersect the screen.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="originHelperRequest"></param>
+        /// <param name="originInScreenBoundsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> InScreenBoundsAsync(OriginHelperRequest originHelperRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of BoolResult</returns>
+        System.Threading.Tasks.Task<BoolResult> InScreenBoundsAsync(OriginInScreenBoundsRequest originInScreenBoundsRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Check whether a rotated sprite&#39;s bounds intersect the screen.
@@ -201,9 +201,9 @@ namespace tochiRes.osbTK.Api
         /// Check whether a rotated sprite&#39;s bounds intersect the screen.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="originHelperRequest"></param>
+        /// <param name="originInScreenBoundsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (BoolResult)</returns>
         /// <summary>
         /// Resolve a 2D anchor point relative to an image size and origin.
         /// </summary>
@@ -211,10 +211,10 @@ namespace tochiRes.osbTK.Api
         /// Resolve a 2D anchor point relative to an image size and origin.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="originHelperRequest"></param>
+        /// <param name="originResolveAnchorRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> ResolveAnchorAsync(OriginHelperRequest originHelperRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of Vector2Result</returns>
+        System.Threading.Tasks.Task<Vector2Result> ResolveAnchorAsync(OriginResolveAnchorRequest originResolveAnchorRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Resolve a 2D anchor point relative to an image size and origin.
@@ -223,9 +223,9 @@ namespace tochiRes.osbTK.Api
         /// Resolve a 2D anchor point relative to an image size and origin.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="originHelperRequest"></param>
+        /// <param name="originResolveAnchorRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (Vector2Result)</returns>
         /// <summary>
         /// Resolve a 3D anchor point relative to an image size and origin.
         /// </summary>
@@ -233,10 +233,10 @@ namespace tochiRes.osbTK.Api
         /// Resolve a 3D anchor point relative to an image size and origin.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="originHelperRequest"></param>
+        /// <param name="originResolveAnchor3dRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        System.Threading.Tasks.Task<HelperResult> ResolveAnchor3dAsync(OriginHelperRequest originHelperRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of Vector3Result</returns>
+        System.Threading.Tasks.Task<Vector3Result> ResolveAnchor3dAsync(OriginResolveAnchor3dRequest originResolveAnchor3dRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Resolve a 3D anchor point relative to an image size and origin.
@@ -245,9 +245,9 @@ namespace tochiRes.osbTK.Api
         /// Resolve a 3D anchor point relative to an image size and origin.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="originHelperRequest"></param>
+        /// <param name="originResolveAnchor3dRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
+        /// <returns>Task of ApiResponse (Vector3Result)</returns>
         #endregion Asynchronous Operations
     }
 
@@ -582,11 +582,11 @@ namespace tochiRes.osbTK.Api
         /// Return an anchor origin&#39;s offset vector for an image size. Return an anchor origin&#39;s offset vector for an image size.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="originHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult GetOriginVector(OriginHelperRequest originHelperRequest)
+        /// <param name="originGetOriginVectorRequest"></param>
+        /// <returns>Vector2Result</returns>
+        public Vector2Result GetOriginVector(OriginGetOriginVectorRequest originGetOriginVectorRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _GetOriginVectorWithHttpInfo(originHelperRequest);
+            tochiRes.osbTK.Client.ApiResponse<Vector2Result> localVarResponse = _GetOriginVectorWithHttpInfo(originGetOriginVectorRequest);
             return localVarResponse.Data;
         }
 
@@ -594,13 +594,13 @@ namespace tochiRes.osbTK.Api
         /// Return an anchor origin&#39;s offset vector for an image size. Return an anchor origin&#39;s offset vector for an image size.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="originHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _GetOriginVectorWithHttpInfo(OriginHelperRequest originHelperRequest)
+        /// <param name="originGetOriginVectorRequest"></param>
+        /// <returns>ApiResponse of Vector2Result</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Vector2Result> _GetOriginVectorWithHttpInfo(OriginGetOriginVectorRequest originGetOriginVectorRequest)
         {
-            // verify the required parameter 'originHelperRequest' is set
-            if (originHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'originHelperRequest' when calling OriginAPI->GetOriginVector");
+            // verify the required parameter 'originGetOriginVectorRequest' is set
+            if (originGetOriginVectorRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'originGetOriginVectorRequest' when calling OriginAPI->GetOriginVector");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -619,11 +619,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = originHelperRequest;
+            localVarRequestOptions.Data = originGetOriginVectorRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Origin.getOriginVector", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<Vector2Result>("/bridge/Origin.getOriginVector", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -638,12 +638,12 @@ namespace tochiRes.osbTK.Api
         /// Return an anchor origin&#39;s offset vector for an image size. Return an anchor origin&#39;s offset vector for an image size.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="originHelperRequest"></param>
+        /// <param name="originGetOriginVectorRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> GetOriginVectorAsync(OriginHelperRequest originHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of Vector2Result</returns>
+        public async System.Threading.Tasks.Task<Vector2Result> GetOriginVectorAsync(OriginGetOriginVectorRequest originGetOriginVectorRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _GetOriginVectorWithHttpInfoAsync(originHelperRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Vector2Result> localVarResponse = await _GetOriginVectorWithHttpInfoAsync(originGetOriginVectorRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -651,14 +651,14 @@ namespace tochiRes.osbTK.Api
         /// Return an anchor origin&#39;s offset vector for an image size. Return an anchor origin&#39;s offset vector for an image size.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="originHelperRequest"></param>
+        /// <param name="originGetOriginVectorRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _GetOriginVectorWithHttpInfoAsync(OriginHelperRequest originHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (Vector2Result)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Vector2Result>> _GetOriginVectorWithHttpInfoAsync(OriginGetOriginVectorRequest originGetOriginVectorRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'originHelperRequest' is set
-            if (originHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'originHelperRequest' when calling OriginAPI->GetOriginVector");
+            // verify the required parameter 'originGetOriginVectorRequest' is set
+            if (originGetOriginVectorRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'originGetOriginVectorRequest' when calling OriginAPI->GetOriginVector");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -679,12 +679,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = originHelperRequest;
+            localVarRequestOptions.Data = originGetOriginVectorRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Origin.getOriginVector", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Vector2Result>("/bridge/Origin.getOriginVector", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -699,11 +699,11 @@ namespace tochiRes.osbTK.Api
         /// Check whether a rotated sprite&#39;s bounds intersect the screen. Check whether a rotated sprite&#39;s bounds intersect the screen.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="originHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult InScreenBounds(OriginHelperRequest originHelperRequest)
+        /// <param name="originInScreenBoundsRequest"></param>
+        /// <returns>BoolResult</returns>
+        public BoolResult InScreenBounds(OriginInScreenBoundsRequest originInScreenBoundsRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _InScreenBoundsWithHttpInfo(originHelperRequest);
+            tochiRes.osbTK.Client.ApiResponse<BoolResult> localVarResponse = _InScreenBoundsWithHttpInfo(originInScreenBoundsRequest);
             return localVarResponse.Data;
         }
 
@@ -711,13 +711,13 @@ namespace tochiRes.osbTK.Api
         /// Check whether a rotated sprite&#39;s bounds intersect the screen. Check whether a rotated sprite&#39;s bounds intersect the screen.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="originHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _InScreenBoundsWithHttpInfo(OriginHelperRequest originHelperRequest)
+        /// <param name="originInScreenBoundsRequest"></param>
+        /// <returns>ApiResponse of BoolResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<BoolResult> _InScreenBoundsWithHttpInfo(OriginInScreenBoundsRequest originInScreenBoundsRequest)
         {
-            // verify the required parameter 'originHelperRequest' is set
-            if (originHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'originHelperRequest' when calling OriginAPI->InScreenBounds");
+            // verify the required parameter 'originInScreenBoundsRequest' is set
+            if (originInScreenBoundsRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'originInScreenBoundsRequest' when calling OriginAPI->InScreenBounds");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -736,11 +736,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = originHelperRequest;
+            localVarRequestOptions.Data = originInScreenBoundsRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Origin.inScreenBounds", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<BoolResult>("/bridge/Origin.inScreenBounds", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -755,12 +755,12 @@ namespace tochiRes.osbTK.Api
         /// Check whether a rotated sprite&#39;s bounds intersect the screen. Check whether a rotated sprite&#39;s bounds intersect the screen.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="originHelperRequest"></param>
+        /// <param name="originInScreenBoundsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> InScreenBoundsAsync(OriginHelperRequest originHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of BoolResult</returns>
+        public async System.Threading.Tasks.Task<BoolResult> InScreenBoundsAsync(OriginInScreenBoundsRequest originInScreenBoundsRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _InScreenBoundsWithHttpInfoAsync(originHelperRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<BoolResult> localVarResponse = await _InScreenBoundsWithHttpInfoAsync(originInScreenBoundsRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -768,14 +768,14 @@ namespace tochiRes.osbTK.Api
         /// Check whether a rotated sprite&#39;s bounds intersect the screen. Check whether a rotated sprite&#39;s bounds intersect the screen.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="originHelperRequest"></param>
+        /// <param name="originInScreenBoundsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _InScreenBoundsWithHttpInfoAsync(OriginHelperRequest originHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (BoolResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<BoolResult>> _InScreenBoundsWithHttpInfoAsync(OriginInScreenBoundsRequest originInScreenBoundsRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'originHelperRequest' is set
-            if (originHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'originHelperRequest' when calling OriginAPI->InScreenBounds");
+            // verify the required parameter 'originInScreenBoundsRequest' is set
+            if (originInScreenBoundsRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'originInScreenBoundsRequest' when calling OriginAPI->InScreenBounds");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -796,12 +796,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = originHelperRequest;
+            localVarRequestOptions.Data = originInScreenBoundsRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Origin.inScreenBounds", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<BoolResult>("/bridge/Origin.inScreenBounds", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -816,11 +816,11 @@ namespace tochiRes.osbTK.Api
         /// Resolve a 2D anchor point relative to an image size and origin. Resolve a 2D anchor point relative to an image size and origin.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="originHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult ResolveAnchor(OriginHelperRequest originHelperRequest)
+        /// <param name="originResolveAnchorRequest"></param>
+        /// <returns>Vector2Result</returns>
+        public Vector2Result ResolveAnchor(OriginResolveAnchorRequest originResolveAnchorRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _ResolveAnchorWithHttpInfo(originHelperRequest);
+            tochiRes.osbTK.Client.ApiResponse<Vector2Result> localVarResponse = _ResolveAnchorWithHttpInfo(originResolveAnchorRequest);
             return localVarResponse.Data;
         }
 
@@ -828,13 +828,13 @@ namespace tochiRes.osbTK.Api
         /// Resolve a 2D anchor point relative to an image size and origin. Resolve a 2D anchor point relative to an image size and origin.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="originHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _ResolveAnchorWithHttpInfo(OriginHelperRequest originHelperRequest)
+        /// <param name="originResolveAnchorRequest"></param>
+        /// <returns>ApiResponse of Vector2Result</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Vector2Result> _ResolveAnchorWithHttpInfo(OriginResolveAnchorRequest originResolveAnchorRequest)
         {
-            // verify the required parameter 'originHelperRequest' is set
-            if (originHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'originHelperRequest' when calling OriginAPI->ResolveAnchor");
+            // verify the required parameter 'originResolveAnchorRequest' is set
+            if (originResolveAnchorRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'originResolveAnchorRequest' when calling OriginAPI->ResolveAnchor");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -853,11 +853,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = originHelperRequest;
+            localVarRequestOptions.Data = originResolveAnchorRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Origin.resolveAnchor", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<Vector2Result>("/bridge/Origin.resolveAnchor", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -872,12 +872,12 @@ namespace tochiRes.osbTK.Api
         /// Resolve a 2D anchor point relative to an image size and origin. Resolve a 2D anchor point relative to an image size and origin.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="originHelperRequest"></param>
+        /// <param name="originResolveAnchorRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> ResolveAnchorAsync(OriginHelperRequest originHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of Vector2Result</returns>
+        public async System.Threading.Tasks.Task<Vector2Result> ResolveAnchorAsync(OriginResolveAnchorRequest originResolveAnchorRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _ResolveAnchorWithHttpInfoAsync(originHelperRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Vector2Result> localVarResponse = await _ResolveAnchorWithHttpInfoAsync(originResolveAnchorRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -885,14 +885,14 @@ namespace tochiRes.osbTK.Api
         /// Resolve a 2D anchor point relative to an image size and origin. Resolve a 2D anchor point relative to an image size and origin.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="originHelperRequest"></param>
+        /// <param name="originResolveAnchorRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _ResolveAnchorWithHttpInfoAsync(OriginHelperRequest originHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (Vector2Result)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Vector2Result>> _ResolveAnchorWithHttpInfoAsync(OriginResolveAnchorRequest originResolveAnchorRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'originHelperRequest' is set
-            if (originHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'originHelperRequest' when calling OriginAPI->ResolveAnchor");
+            // verify the required parameter 'originResolveAnchorRequest' is set
+            if (originResolveAnchorRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'originResolveAnchorRequest' when calling OriginAPI->ResolveAnchor");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -913,12 +913,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = originHelperRequest;
+            localVarRequestOptions.Data = originResolveAnchorRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Origin.resolveAnchor", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Vector2Result>("/bridge/Origin.resolveAnchor", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -933,11 +933,11 @@ namespace tochiRes.osbTK.Api
         /// Resolve a 3D anchor point relative to an image size and origin. Resolve a 3D anchor point relative to an image size and origin.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="originHelperRequest"></param>
-        /// <returns>HelperResult</returns>
-        public HelperResult ResolveAnchor3d(OriginHelperRequest originHelperRequest)
+        /// <param name="originResolveAnchor3dRequest"></param>
+        /// <returns>Vector3Result</returns>
+        public Vector3Result ResolveAnchor3d(OriginResolveAnchor3dRequest originResolveAnchor3dRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = _ResolveAnchor3dWithHttpInfo(originHelperRequest);
+            tochiRes.osbTK.Client.ApiResponse<Vector3Result> localVarResponse = _ResolveAnchor3dWithHttpInfo(originResolveAnchor3dRequest);
             return localVarResponse.Data;
         }
 
@@ -945,13 +945,13 @@ namespace tochiRes.osbTK.Api
         /// Resolve a 3D anchor point relative to an image size and origin. Resolve a 3D anchor point relative to an image size and origin.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="originHelperRequest"></param>
-        /// <returns>ApiResponse of HelperResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<HelperResult> _ResolveAnchor3dWithHttpInfo(OriginHelperRequest originHelperRequest)
+        /// <param name="originResolveAnchor3dRequest"></param>
+        /// <returns>ApiResponse of Vector3Result</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Vector3Result> _ResolveAnchor3dWithHttpInfo(OriginResolveAnchor3dRequest originResolveAnchor3dRequest)
         {
-            // verify the required parameter 'originHelperRequest' is set
-            if (originHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'originHelperRequest' when calling OriginAPI->ResolveAnchor3d");
+            // verify the required parameter 'originResolveAnchor3dRequest' is set
+            if (originResolveAnchor3dRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'originResolveAnchor3dRequest' when calling OriginAPI->ResolveAnchor3d");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -970,11 +970,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = originHelperRequest;
+            localVarRequestOptions.Data = originResolveAnchor3dRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<HelperResult>("/bridge/Origin.resolveAnchor3d", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<Vector3Result>("/bridge/Origin.resolveAnchor3d", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -989,12 +989,12 @@ namespace tochiRes.osbTK.Api
         /// Resolve a 3D anchor point relative to an image size and origin. Resolve a 3D anchor point relative to an image size and origin.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="originHelperRequest"></param>
+        /// <param name="originResolveAnchor3dRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of HelperResult</returns>
-        public async System.Threading.Tasks.Task<HelperResult> ResolveAnchor3dAsync(OriginHelperRequest originHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of Vector3Result</returns>
+        public async System.Threading.Tasks.Task<Vector3Result> ResolveAnchor3dAsync(OriginResolveAnchor3dRequest originResolveAnchor3dRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<HelperResult> localVarResponse = await _ResolveAnchor3dWithHttpInfoAsync(originHelperRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Vector3Result> localVarResponse = await _ResolveAnchor3dWithHttpInfoAsync(originResolveAnchor3dRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1002,14 +1002,14 @@ namespace tochiRes.osbTK.Api
         /// Resolve a 3D anchor point relative to an image size and origin. Resolve a 3D anchor point relative to an image size and origin.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="originHelperRequest"></param>
+        /// <param name="originResolveAnchor3dRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (HelperResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<HelperResult>> _ResolveAnchor3dWithHttpInfoAsync(OriginHelperRequest originHelperRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (Vector3Result)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Vector3Result>> _ResolveAnchor3dWithHttpInfoAsync(OriginResolveAnchor3dRequest originResolveAnchor3dRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'originHelperRequest' is set
-            if (originHelperRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'originHelperRequest' when calling OriginAPI->ResolveAnchor3d");
+            // verify the required parameter 'originResolveAnchor3dRequest' is set
+            if (originResolveAnchor3dRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'originResolveAnchor3dRequest' when calling OriginAPI->ResolveAnchor3d");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -1030,12 +1030,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = originHelperRequest;
+            localVarRequestOptions.Data = originResolveAnchor3dRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<HelperResult>("/bridge/Origin.resolveAnchor3d", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Vector3Result>("/bridge/Origin.resolveAnchor3d", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {

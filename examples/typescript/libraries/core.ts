@@ -3,14 +3,14 @@
 // Run from the repository root:
 //   yarn tsx examples/typescript/libraries/core.ts
 
-import { Core, Easing, OsbOrigin, osb } from '@tochii/osb-sdk-js';
+import { Core, CubicBezierEasing, Easing, OsbOrigin, osb } from '@tochii/osb-sdk-js';
 
 async function main(): Promise<void> {
   const version = osb.version();
   const eased = await Core.applyEasing({ easing: Easing.InQuad, t: 0.5 });
   const customEased = await Core.easingValue({
     t: 0.5,
-    cubicBezier: [0.42, 0, 0.58, 1],
+    cubicBezier: CubicBezierEasing(0.42, 0, 0.58, 1),
   });
   const originVector = await Core.getOriginVector({
     origin: OsbOrigin.Centre,

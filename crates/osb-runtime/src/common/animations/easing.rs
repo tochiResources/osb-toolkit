@@ -1,4 +1,6 @@
-use serde::{Deserialize, Serialize};
+use serde::de::{self, MapAccess, SeqAccess, Visitor};
+use serde::{Deserialize, Deserializer, Serialize};
+use std::fmt;
 use utoipa::ToSchema;
 
 // Discriminants match osu!'s `.osb` easing ids so command records round-trip
@@ -43,6 +45,141 @@ pub enum Easing {
     InBounce = 32,
     OutBounce = 33,
     InOutBounce = 34,
+}
+
+/// A CSS-style cubic-bezier easing with optional amplification about linear.
+///
+/// The curve runs from `(0, 0)` to `(1, 1)` through control points `(x1, y1)`
+/// and `(x2, y2)`. When `amplify` is present the curve's deviation from linear
+/// is scaled by that amount, keeping both endpoints fixed.
+#[derive(Debug, Clone, Copy, PartialEq, Serialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct CubicBezierEasing {
+    /// The first control point's x coordinate.
+    pub x1: f64,
+    /// The first control point's y coordinate.
+    pub y1: f64,
+    /// The second control point's x coordinate.
+    pub x2: f64,
+    /// The second control point's y coordinate.
+    pub y2: f64,
+    /// An optional amplification amount (`>1` strengthens the curve, `<1`
+    /// relaxes it toward linear).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub amplify: Option<f64>,
+}
+
+impl CubicBezierEasing {
+    /// Creates a cubic-bezier easing from its four control-point coordinates.
+    pub fn new(x1: f64, y1: f64, x2: f64, y2: f64) -> Self {
+        CubicBezierEasing {
+            x1,
+            y1,
+            x2,
+            y2,
+            amplify: None,
+        }
+    }
+
+    /// Creates a cubic-bezier easing with an amplification scalar.
+    pub fn with_amplify(x1: f64, y1: f64, x2: f64, y2: f64, amplify: f64) -> Self {
+        CubicBezierEasing {
+            x1,
+            y1,
+            x2,
+            y2,
+            amplify: Some(amplify),
+        }
+    }
+
+    /// The four control-point coordinates as `[x1, y1, x2, y2]`.
+    pub fn points(self) -> [f64; 4] {
+        [self.x1, self.y1, self.x2, self.y2]
+    }
+
+    /// Applies this cubic-bezier easing to a normalized time in `0..=1`.
+    pub fn apply(self, t: f64) -> f64 {
+        let t = t.clamp(0.0, 1.0);
+        let eased = cubic_bezier(self.x1, self.y1, self.x2, self.y2, t);
+        match self.amplify {
+            Some(amount) => t + (eased - t) * amount,
+            None => eased,
+        }
+    }
+}
+
+impl From<[f64; 4]> for CubicBezierEasing {
+    fn from(points: [f64; 4]) -> Self {
+        CubicBezierEasing::new(points[0], points[1], points[2], points[3])
+    }
+}
+
+impl<'de> Deserialize<'de> for CubicBezierEasing {
+    fn deserialize<D>(deserializer: D) -> Result<Self, D::Error>
+    where
+        D: Deserializer<'de>,
+    {
+        struct CubicBezierVisitor;
+
+        impl<'de> Visitor<'de> for CubicBezierVisitor {
+            type Value = CubicBezierEasing;
+
+            fn expecting(&self, formatter: &mut fmt::Formatter) -> fmt::Result {
+                formatter.write_str("a [x1, y1, x2, y2] array or cubic-bezier object")
+            }
+
+            fn visit_seq<A>(self, mut seq: A) -> Result<Self::Value, A::Error>
+            where
+                A: SeqAccess<'de>,
+            {
+                let x1 = seq
+                    .next_element()?
+                    .ok_or_else(|| de::Error::invalid_length(0, &self))?;
+                let y1 = seq
+                    .next_element()?
+                    .ok_or_else(|| de::Error::invalid_length(1, &self))?;
+                let x2 = seq
+                    .next_element()?
+                    .ok_or_else(|| de::Error::invalid_length(2, &self))?;
+                let y2 = seq
+                    .next_element()?
+                    .ok_or_else(|| de::Error::invalid_length(3, &self))?;
+                Ok(CubicBezierEasing::new(x1, y1, x2, y2))
+            }
+
+            fn visit_map<A>(self, mut map: A) -> Result<Self::Value, A::Error>
+            where
+                A: MapAccess<'de>,
+            {
+                let mut x1 = None;
+                let mut y1 = None;
+                let mut x2 = None;
+                let mut y2 = None;
+                let mut amplify = None;
+                while let Some(key) = map.next_key::<String>()? {
+                    match key.as_str() {
+                        "x1" => x1 = Some(map.next_value()?),
+                        "y1" => y1 = Some(map.next_value()?),
+                        "x2" => x2 = Some(map.next_value()?),
+                        "y2" => y2 = Some(map.next_value()?),
+                        "amplify" | "amplification" => amplify = map.next_value()?,
+                        _ => {
+                            let _: serde::de::IgnoredAny = map.next_value()?;
+                        }
+                    }
+                }
+                Ok(CubicBezierEasing {
+                    x1: x1.ok_or_else(|| de::Error::missing_field("x1"))?,
+                    y1: y1.ok_or_else(|| de::Error::missing_field("y1"))?,
+                    x2: x2.ok_or_else(|| de::Error::missing_field("x2"))?,
+                    y2: y2.ok_or_else(|| de::Error::missing_field("y2"))?,
+                    amplify,
+                })
+            }
+        }
+
+        deserializer.deserialize_any(CubicBezierVisitor)
+    }
 }
 
 const PI: f32 = std::f32::consts::PI;
@@ -266,5 +403,26 @@ mod tests {
         assert_eq!(Easing::None.apply(0.25), 0.25);
         assert!((Easing::InQuad.apply(0.5) - 0.25).abs() < 1e-6);
         assert!((Easing::OutQuad.apply(0.5) - 0.75).abs() < 1e-6);
+    }
+
+    #[test]
+    fn cubic_bezier_models_deserialize_and_amplify() {
+        let array: CubicBezierEasing =
+            serde_json::from_value(serde_json::json!([0.42, 0.0, 0.58, 1.0])).unwrap();
+        assert_eq!(array, CubicBezierEasing::new(0.42, 0.0, 0.58, 1.0));
+        assert_eq!(array.apply(0.0), 0.0);
+        assert_eq!(array.apply(1.0), 1.0);
+        assert_eq!(array.apply(-1.0), 0.0);
+        assert_eq!(array.apply(2.0), 1.0);
+
+        let amplified: CubicBezierEasing = serde_json::from_value(serde_json::json!({
+            "x1": 0.42, "y1": 0.0, "x2": 0.58, "y2": 1.0, "amplify": 2.0
+        }))
+        .unwrap();
+        assert_eq!(amplified.amplify, Some(2.0));
+        let base = cubic_bezier(0.42, 0.0, 0.58, 1.0, 0.25);
+        let expected = 0.25 + (base - 0.25) * 2.0;
+        assert!((amplified.apply(0.25) - expected).abs() < 1e-9);
+        assert!((array.apply(0.25) - base).abs() < 1e-9);
     }
 }

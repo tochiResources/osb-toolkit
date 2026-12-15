@@ -1,0 +1,110 @@
+package moe.tochi.osbtk.client;
+
+import moe.tochi.osbtk.model.Channel2d;
+import moe.tochi.osbtk.model.StoryboardCommand;
+import moe.tochi.osbtk.model.StoryboardCommandKind;
+import java.util.List;
+
+/**
+ * A `Keyframe.mergeKeyframes` request.
+ */
+public final class KeyframeMergeKeyframesOptions {
+    /**
+     * The merge amount.
+     */
+    public final Double amount;
+    /**
+     * The `channel` value.
+     */
+    public final Channel2d channel;
+    /**
+     * A command list to transform through its keyframe channel.
+     */
+    public final List<StoryboardCommand> commands;
+    /**
+     * The `kind` value.
+     */
+    public final StoryboardCommandKind kind;
+    /**
+     * The second keyframe channel.
+     */
+    public final Channel2d other;
+
+    private KeyframeMergeKeyframesOptions(Builder builder) {
+        this.amount = builder.amount;
+        this.channel = builder.channel;
+        this.commands = builder.commands;
+        this.kind = builder.kind;
+        this.other = builder.other;
+    }
+
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    /**
+     * Builder for {@link KeyframeMergeKeyframesOptions}.
+     */
+    public static final class Builder {
+        private Double amount;
+        private Channel2d channel;
+        private List<StoryboardCommand> commands;
+        private StoryboardCommandKind kind;
+        private Channel2d other;
+
+        /**
+         * The merge amount.
+         */
+        public Builder amount(Double value) {
+            this.amount = value;
+            return this;
+        }
+
+        /**
+         * The `channel` value.
+         */
+        public Builder channel(Channel2d value) {
+            this.channel = value;
+            return this;
+        }
+
+        /**
+         * A command list to transform through its keyframe channel.
+         */
+        public Builder commands(List<StoryboardCommand> value) {
+            this.commands = value;
+            return this;
+        }
+
+        /**
+         * The `kind` value.
+         */
+        public Builder kind(StoryboardCommandKind value) {
+            this.kind = value;
+            return this;
+        }
+
+        /**
+         * The second keyframe channel.
+         */
+        public Builder other(Channel2d value) {
+            this.other = value;
+            return this;
+        }
+
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
+        public KeyframeMergeKeyframesOptions build() {
+            java.util.Objects.requireNonNull(other, "other");
+            return new KeyframeMergeKeyframesOptions(this);
+        }
+    }
+}

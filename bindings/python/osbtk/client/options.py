@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from dataclasses import asdict, dataclass
-from typing import Any, Dict, List, Optional
+from typing import Any, Dict, List, Optional, Union
 
 from ..models.beatmap import Beatmap
 from ..models.boolean_operation import BooleanOperation
@@ -10,10 +10,12 @@ from ..models.camera2d_input import Camera2dInput
 from ..models.camera3d_input import Camera3dInput
 from ..models.camera3d_kind import Camera3dKind
 from ..models.camera3d_state import Camera3dState
+from ..models.channel2d import Channel2d
 from ..models.color4 import Color4
 from ..models.color_stop_input import ColorStopInput
 from ..models.command_value import CommandValue
 from ..models.control_point import ControlPoint
+from ..models.cubic_bezier_easing import CubicBezierEasing
 from ..models.curve_spec import CurveSpec
 from ..models.easing import Easing
 from ..models.easing_segment_input import EasingSegmentInput
@@ -45,6 +47,7 @@ from ..models.storyboard import Storyboard
 from ..models.storyboard_command import StoryboardCommand
 from ..models.storyboard_command_kind import StoryboardCommandKind
 from ..models.text_options_input import TextOptionsInput
+from ..models.timeline_tree import TimelineTree
 from ..models.vector2 import Vector2
 from ..models.vector3 import Vector3
 
@@ -161,110 +164,452 @@ class Camera3dToScreenSpaceOptions:
     transform: Matrix4
 
 @dataclass
-class ColorOptions:
-    """A color helper's typed input."""
+class ColorAdjustHueOptions:
+    """A `Color.adjustHue` request."""
+    # The input color.
+    color: Color4
+    # The hue rotation in degrees.
+    degrees: float
+
+@dataclass
+class ColorApplyChannelOptions:
+    """A `Color.applyChannel` request."""
+    # The color keyframe channel.
+    channel: Channel2d
+    # The named color operation.
+    op: str
     # The target alpha.
     alpha: Optional[float] = None
-    # The operation amount/weight.
+    # The operation amount.
     amount: Optional[float] = None
-    # A color keyframe channel.
-    channel: Optional[Any] = None
-    # The `color` value.
-    color: Optional[Color4] = None
-    # The component index for setComponent.
+    # The component index.
     component: Optional[int] = None
-    # The gradient channel sample count.
-    count: Optional[int] = None
     # The hue rotation in degrees.
     degrees: Optional[float] = None
-    # A vec4 delta for offset/offsetChannel/randomize.
-    delta: Optional[Any] = None
-    # The gradient channel range end.
-    end: Optional[float] = None
-    # A vec4 factor for scale/scaleChannel.
-    factor: Optional[Any] = None
-    # The maximum vec4 for randomize.
-    max: Optional[Any] = None
-    # The minimum vec4 for randomize.
-    min: Optional[Any] = None
-    # The named color operation for `apply`/`applyChannel`.
-    op: Optional[str] = None
     # The `other` value.
     other: Optional[Color4] = None
-    # Whether gradients repeat.
-    repeat: Optional[bool] = None
-    # The randomization seed.
-    seed: Optional[int] = None
-    # The color space (`rgb`, `hsl`, `hsv`, `oklab`).
+    # The color space.
     space: Optional[str] = None
-    # The gradient channel range start.
-    start: Optional[float] = None
-    # Gradient stops.
-    stops: Optional[List[ColorStopInput]] = None
-    # The gradient sample time.
-    t: Optional[float] = None
-    # A numeric value (setComponent/fromSpace vector).
-    value: Optional[Any] = None
-    # The mixing/tint weight.
+    # The component value.
+    value: Optional[float] = None
+    # The mixing weight.
     weight: Optional[float] = None
 
 @dataclass
-class CommandHelperOptions:
-    """A 2D command helper's typed input."""
+class ColorApplyOptions:
+    """A `Color.apply` request."""
+    # The input color.
+    color: Color4
+    # The named color operation.
+    op: str
+    # The target alpha.
+    alpha: Optional[float] = None
+    # The operation amount.
+    amount: Optional[float] = None
+    # The component index.
+    component: Optional[int] = None
+    # The hue rotation in degrees.
+    degrees: Optional[float] = None
+    # The `other` value.
+    other: Optional[Color4] = None
+    # The color space.
+    space: Optional[str] = None
+    # The component value.
+    value: Optional[float] = None
+    # The mixing weight.
+    weight: Optional[float] = None
+
+@dataclass
+class ColorComplementOptions:
+    """A `Color.complement` request."""
+    # The input color.
+    color: Color4
+
+@dataclass
+class ColorDarkenOptions:
+    """A `Color.darken` request."""
+    # The operation amount.
+    amount: float
+    # The input color.
+    color: Color4
+
+@dataclass
+class ColorDesaturateOptions:
+    """A `Color.desaturate` request."""
+    # The operation amount.
+    amount: float
+    # The input color.
+    color: Color4
+
+@dataclass
+class ColorFadeInOptions:
+    """A `Color.fadeIn` request."""
+    # The operation amount.
+    amount: float
+    # The input color.
+    color: Color4
+
+@dataclass
+class ColorFadeOutOptions:
+    """A `Color.fadeOut` request."""
+    # The operation amount.
+    amount: float
+    # The input color.
+    color: Color4
+
+@dataclass
+class ColorFadeOptions:
+    """A `Color.fade` request."""
+    # The target alpha.
+    alpha: float
+    # The input color.
+    color: Color4
+
+@dataclass
+class ColorFromSpaceOptions:
+    """A `Color.fromSpace` request."""
+    # The color components in the source space.
+    value: List[float]
+    # The color space (default `rgb`).
+    space: Optional[str] = None
+
+@dataclass
+class ColorGradientChannelOptions:
+    """A `Color.gradientChannel` request."""
+    # The gradient stops.
+    stops: List[ColorStopInput]
+    # The sample count (default `16`).
+    count: Optional[int] = None
+    # The range end.
+    end: Optional[float] = None
+    # Whether the gradient repeats.
+    repeat: Optional[bool] = None
+    # The color space (default `rgb`).
+    space: Optional[str] = None
+    # The range start.
+    start: Optional[float] = None
+
+@dataclass
+class ColorGradientOptions:
+    """A `Color.gradient` request."""
+    # The gradient stops.
+    stops: List[ColorStopInput]
+    # The sample time.
+    t: float
+    # Whether the gradient repeats.
+    repeat: Optional[bool] = None
+    # The color space (default `rgb`).
+    space: Optional[str] = None
+
+@dataclass
+class ColorGrayscaleOptions:
+    """A `Color.grayscale` request."""
+    # The input color.
+    color: Color4
+
+@dataclass
+class ColorInvertOptions:
+    """A `Color.invert` request."""
+    # The input color.
+    color: Color4
+
+@dataclass
+class ColorLightenOptions:
+    """A `Color.lighten` request."""
+    # The operation amount.
+    amount: float
+    # The input color.
+    color: Color4
+
+@dataclass
+class ColorMixOptions:
+    """A `Color.mix` request."""
+    # The input color.
+    color: Color4
+    # The second color.
+    other: Color4
+    # The color space (default `rgb`).
+    space: Optional[str] = None
+    # The mixing weight (default `0.5`).
+    weight: Optional[float] = None
+
+@dataclass
+class ColorOffsetChannelOptions:
+    """A `Color.offsetChannel` request."""
+    # The color keyframe channel.
+    channel: Channel2d
+    # The per-component delta.
+    delta: List[float]
+    # The color space (default `rgb`).
+    space: Optional[str] = None
+
+@dataclass
+class ColorOffsetOptions:
+    """A `Color.offset` request."""
+    # The input color.
+    color: Color4
+    # The per-component delta.
+    delta: List[float]
+    # The color space (default `rgb`).
+    space: Optional[str] = None
+
+@dataclass
+class ColorOpacifyOptions:
+    """A `Color.opacify` request."""
+    # The operation amount.
+    amount: float
+    # The input color.
+    color: Color4
+
+@dataclass
+class ColorRandomizeChannelOptions:
+    """A `Color.randomizeChannel` request."""
+    # The color keyframe channel.
+    channel: Channel2d
+    # The maximum component offset.
+    max: Optional[List[float]] = None
+    # The minimum component offset.
+    min: Optional[List[float]] = None
+    # The deterministic randomization seed.
+    seed: Optional[int] = None
+    # The color space (default `rgb`).
+    space: Optional[str] = None
+
+@dataclass
+class ColorRandomizeOptions:
+    """A `Color.randomize` request."""
+    # The input color.
+    color: Color4
+    # The maximum component offset.
+    max: Optional[List[float]] = None
+    # The minimum component offset.
+    min: Optional[List[float]] = None
+    # The deterministic randomization seed.
+    seed: Optional[int] = None
+    # The color space (default `rgb`).
+    space: Optional[str] = None
+
+@dataclass
+class ColorRotateHueOptions:
+    """A `Color.rotateHue` request."""
+    # The input color.
+    color: Color4
+    # The hue rotation in degrees.
+    degrees: float
+
+@dataclass
+class ColorSaturateOptions:
+    """A `Color.saturate` request."""
+    # The operation amount.
+    amount: float
+    # The input color.
+    color: Color4
+
+@dataclass
+class ColorScaleChannelOptions:
+    """A `Color.scaleChannel` request."""
+    # The color keyframe channel.
+    channel: Channel2d
+    # The per-component factor.
+    factor: List[float]
+    # The color space (default `rgb`).
+    space: Optional[str] = None
+
+@dataclass
+class ColorScaleOptions:
+    """A `Color.scale` request."""
+    # The input color.
+    color: Color4
+    # The per-component factor.
+    factor: List[float]
+    # The color space (default `rgb`).
+    space: Optional[str] = None
+
+@dataclass
+class ColorSetComponentOptions:
+    """A `Color.setComponent` request."""
+    # The input color.
+    color: Color4
+    # The component index.
+    component: int
+    # The new component value.
+    value: float
+    # The color space (default `rgb`).
+    space: Optional[str] = None
+
+@dataclass
+class ColorShadeOptions:
+    """A `Color.shade` request."""
+    # The input color.
+    color: Color4
+    # The color space (default `rgb`).
+    space: Optional[str] = None
+    # The shade weight (default `0.5`).
+    weight: Optional[float] = None
+
+@dataclass
+class ColorTintOptions:
+    """A `Color.tint` request."""
+    # The input color.
+    color: Color4
+    # The color space (default `rgb`).
+    space: Optional[str] = None
+    # The tint weight (default `0.5`).
+    weight: Optional[float] = None
+
+@dataclass
+class ColorToSpaceOptions:
+    """A `Color.toSpace` request."""
+    # The input color.
+    color: Color4
+    # The color space (default `rgb`).
+    space: Optional[str] = None
+
+@dataclass
+class ColorTransparentizeOptions:
+    """A `Color.transparentize` request."""
+    # The operation amount.
+    amount: float
+    # The input color.
+    color: Color4
+
+@dataclass
+class ColorWithAlphaOptions:
+    """A `Color.withAlpha` request."""
+    # The target alpha.
+    alpha: float
+    # The input color.
+    color: Color4
+
+@dataclass
+class CommandAlignCommandsOptions:
+    """A `Command.alignCommands` request."""
     # The input commands.
     commands: List[StoryboardCommand]
-    # The scaling anchor time.
-    anchor: Optional[float] = None
-    # The split time.
-    at: Optional[float] = None
-    # The alignment beat duration.
+    # The beat duration.
     beat: Optional[float] = None
+    # The alignment offset.
+    offset: Optional[float] = None
+    # The alignment subdivision.
+    subdivision: Optional[int] = None
+    # The value quantization step.
+    valueStep: Optional[float] = None
+
+@dataclass
+class CommandApplyBezierOptions:
+    """A `Command.applyBezier` request."""
+    # The input commands.
+    commands: List[StoryboardCommand]
+    # The command kind.
+    kind: StoryboardCommandKind
+    # The cubic-bezier x1 control point.
+    x1: float
+    # The cubic-bezier x2 control point.
+    x2: float
+    # The cubic-bezier y1 control point.
+    y1: float
+    # The cubic-bezier y2 control point.
+    y2: float
+    # The sample count.
+    samples: Optional[int] = None
+
+@dataclass
+class CommandApplyEasingOptions:
+    """A `Command.applyEasing` request."""
+    # The input commands.
+    commands: List[StoryboardCommand]
+    # The easing function.
+    easing: Easing
+    # The command kind.
+    kind: StoryboardCommandKind
+    # The sample count.
+    samples: Optional[int] = None
+
+@dataclass
+class CommandDuplicateCommandsOptions:
+    """A `Command.duplicateCommands` request."""
+    # The input commands.
+    commands: List[StoryboardCommand]
     # The duplication count.
     count: Optional[int] = None
-    # The shift delta.
-    delta: Optional[float] = None
-    # The `easing` value.
-    easing: Optional[Easing] = None
-    # The range end time.
+    # The duplication time offset.
+    offset: Optional[float] = None
+
+@dataclass
+class CommandFilterCommandsOptions:
+    """A `Command.filterCommands` request."""
+    # The input commands.
+    commands: List[StoryboardCommand]
+    # The range end.
     end: Optional[float] = None
-    # The scaling factor.
-    factor: Optional[float] = None
     # The `kind` value.
     kind: Optional[StoryboardCommandKind] = None
+    # The range start.
+    start: Optional[float] = None
+
+@dataclass
+class CommandFlattenCommandsOptions:
+    """A `Command.flattenCommands` request."""
+    # The input commands.
+    commands: List[StoryboardCommand]
+    # The `kind` value.
+    kind: Optional[StoryboardCommandKind] = None
+    # The flatten mode.
+    mode: Optional[str] = None
+    # The constant value when `mode` is `value`.
+    value: Optional[float] = None
+
+@dataclass
+class CommandMapCommandsOptions:
+    """A `Command.mapCommands` request."""
+    # The input commands.
+    commands: List[StoryboardCommand]
+    # The value offset.
+    valueOffset: Optional[float] = None
+    # The value scale.
+    valueScale: Optional[float] = None
+
+@dataclass
+class CommandMergeCommandsOptions:
+    """A `Command.mergeCommands` request."""
+    # The input commands.
+    commands: List[StoryboardCommand]
+    # The merge tolerance.
+    tolerance: Optional[float] = None
+
+@dataclass
+class CommandQuantizeCommandsOptions:
+    """A `Command.quantizeCommands` request."""
+    # The input commands.
+    commands: List[StoryboardCommand]
+    # The time quantization step.
+    timeStep: Optional[float] = None
+    # The value quantization step.
+    valueStep: Optional[float] = None
+
+@dataclass
+class CommandRandomizeCommandsOptions:
+    """A `Command.randomizeCommands` request."""
+    # The input commands.
+    commands: List[StoryboardCommand]
     # The randomization maximum.
     max: Optional[float] = None
     # The randomization minimum.
     min: Optional[float] = None
-    # The flatten mode.
-    mode: Optional[str] = None
-    # The duplication time offset.
-    offset: Optional[float] = None
-    # The easing sample count.
-    samples: Optional[int] = None
-    # The randomization seed.
+    # The deterministic randomization seed.
     seed: Optional[int] = None
-    # The range start time.
+
+@dataclass
+class CommandRemoveCommandsOptions:
+    """A `Command.removeCommands` request."""
+    # The input commands.
+    commands: List[StoryboardCommand]
+    # The range end.
+    end: Optional[float] = None
+    # The `kind` value.
+    kind: Optional[StoryboardCommandKind] = None
+    # The range start.
     start: Optional[float] = None
-    # The alignment subdivision.
-    subdivision: Optional[int] = None
-    # The quantize time step.
-    timeStep: Optional[float] = None
-    # The merge tolerance.
-    tolerance: Optional[float] = None
-    # The value offset for mapCommands.
-    valueOffset: Optional[float] = None
-    # The value scale for mapCommands.
-    valueScale: Optional[float] = None
-    # The alignment/quantize value step.
-    valueStep: Optional[float] = None
-    # The cubic-bezier x1 control point.
-    x1: Optional[float] = None
-    # The cubic-bezier x2 control point.
-    x2: Optional[float] = None
-    # The cubic-bezier y1 control point.
-    y1: Optional[float] = None
-    # The cubic-bezier y2 control point.
-    y2: Optional[float] = None
 
 @dataclass
 class CommandOptions:
@@ -279,19 +624,75 @@ depending on `kind`."""
     # The command end time in milliseconds.
     endTime: float
     # The easing function.
-    easing: Easing
+    easing: Union[Easing, CubicBezierEasing, List[float]]
     # The start value (scalar, point or color).
     start: Optional[Any] = None
     # The end value (scalar, point or color).
     end: Optional[Any] = None
     # The `parameter` value.
     parameter: Optional[ParameterType] = None
-    # An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
-    cubicBezier: Optional[List[float]] = None
+    # The `cubicBezier` value.
+    cubicBezier: Optional[Union[CubicBezierEasing, List[float]]] = None
     # The `endValue` value.
     endValue: Optional[CommandValue] = None
     # The `startValue` value.
     startValue: Optional[CommandValue] = None
+
+@dataclass
+class CommandReverseCommandsOptions:
+    """A `Command.reverseCommands` request."""
+    # The input commands.
+    commands: List[StoryboardCommand]
+    # The range end.
+    end: float
+    # The range start.
+    start: float
+
+@dataclass
+class CommandScaleCommandsOptions:
+    """A `Command.scaleCommands` request."""
+    # The input commands.
+    commands: List[StoryboardCommand]
+    # The scaling factor.
+    factor: float
+    # The scaling anchor time.
+    anchor: Optional[float] = None
+
+@dataclass
+class CommandSelectCommandsOptions:
+    """A `Command.selectCommands` request."""
+    # The input commands.
+    commands: List[StoryboardCommand]
+    # The range end.
+    end: Optional[float] = None
+    # The `kind` value.
+    kind: Optional[StoryboardCommandKind] = None
+    # The range start.
+    start: Optional[float] = None
+
+@dataclass
+class CommandSetEasingOptions:
+    """A `Command.setEasing` request."""
+    # The input commands.
+    commands: List[StoryboardCommand]
+    # The easing function.
+    easing: Easing
+
+@dataclass
+class CommandShiftCommandsOptions:
+    """A `Command.shiftCommands` request."""
+    # The input commands.
+    commands: List[StoryboardCommand]
+    # The shift delta.
+    delta: float
+
+@dataclass
+class CommandSplitCommandsOptions:
+    """A `Command.splitCommands` request."""
+    # The split time.
+    at: float
+    # The input commands.
+    commands: List[StoryboardCommand]
 
 @dataclass
 class ControlPointValueOptions:
@@ -408,42 +809,150 @@ class DifficultyRangeOptions:
     min: float
 
 @dataclass
-class EasingHelperOptions:
-    """An easing helper's typed input."""
-    # The `a` value.
-    a: Optional[Easing] = None
-    # The amplification amount.
-    amount: Optional[float] = None
-    # The `b` value.
-    b: Optional[Easing] = None
-    # The repeat/sample count.
-    count: Optional[int] = None
-    # The `easing` value.
-    easing: Optional[Easing] = None
-    # The remap range start.
-    from_: Optional[float] = None
-    # The stagger index.
-    index: Optional[int] = None
-    # The `inner` value.
-    inner: Optional[Easing] = None
-    # The `outer` value.
-    outer: Optional[Easing] = None
-    # The piecewise remap segments.
-    segments: Optional[List[EasingSegmentInput]] = None
-    # The stagger step.
-    step: Optional[float] = None
+class EasingAmplifyBezierOptions:
+    """A `Easing.amplifyBezier` request."""
     # The normalized time.
-    t: Optional[float] = None
-    # The remap range end.
-    to: Optional[float] = None
+    t: float
     # The cubic-bezier x1 control point.
-    x1: Optional[float] = None
+    x1: float
     # The cubic-bezier x2 control point.
-    x2: Optional[float] = None
+    x2: float
     # The cubic-bezier y1 control point.
-    y1: Optional[float] = None
+    y1: float
     # The cubic-bezier y2 control point.
-    y2: Optional[float] = None
+    y2: float
+    # The amplification amount (default `2`).
+    amount: Optional[float] = None
+
+@dataclass
+class EasingAmplifyEasingOptions:
+    """A `Easing.amplifyEasing` request."""
+    # The amplification amount.
+    amount: float
+    # The easing function.
+    easing: Easing
+    # The normalized time.
+    t: float
+
+@dataclass
+class EasingBezierValueOptions:
+    """A `Easing.bezierValue` request."""
+    # The normalized time.
+    t: float
+    # The cubic-bezier x1 control point.
+    x1: float
+    # The cubic-bezier x2 control point.
+    x2: float
+    # The cubic-bezier y1 control point.
+    y1: float
+    # The cubic-bezier y2 control point.
+    y2: float
+
+@dataclass
+class EasingBlendEasingOptions:
+    """A `Easing.blendEasing` request."""
+    # The first easing.
+    a: Easing
+    # The second easing.
+    b: Easing
+    # The normalized time.
+    t: float
+    # The blend amount (default `0.5`).
+    amount: Optional[float] = None
+
+@dataclass
+class EasingComposeEasingOptions:
+    """A `Easing.composeEasing` request."""
+    # The inner easing.
+    inner: Easing
+    # The outer easing.
+    outer: Easing
+    # The normalized time.
+    t: float
+
+@dataclass
+class EasingMirrorEasingOptions:
+    """A `Easing.mirrorEasing` request."""
+    # The easing function.
+    easing: Easing
+    # The normalized time.
+    t: float
+
+@dataclass
+class EasingPingPongEasingOptions:
+    """A `Easing.pingPongEasing` request."""
+    # The easing function.
+    easing: Easing
+    # The normalized time.
+    t: float
+
+@dataclass
+class EasingRemapEasingOptions:
+    """A `Easing.remapEasing` request."""
+    # The piecewise remap segments.
+    segments: List[EasingSegmentInput]
+    # The normalized time.
+    t: float
+
+@dataclass
+class EasingRepeatEasingOptions:
+    """A `Easing.repeatEasing` request."""
+    # The easing function.
+    easing: Easing
+    # The normalized time.
+    t: float
+    # The repeat count (default `2`).
+    count: Optional[int] = None
+
+@dataclass
+class EasingReverseEasingOptions:
+    """A `Easing.reverseEasing` request."""
+    # The easing function.
+    easing: Easing
+    # The normalized time.
+    t: float
+
+@dataclass
+class EasingSampleBezierOptions:
+    """A `Easing.sampleBezier` request."""
+    # The cubic-bezier x1 control point.
+    x1: float
+    # The cubic-bezier x2 control point.
+    x2: float
+    # The cubic-bezier y1 control point.
+    y1: float
+    # The cubic-bezier y2 control point.
+    y2: float
+    # The sample count (default `8`).
+    count: Optional[int] = None
+
+@dataclass
+class EasingSampleEasingOptions:
+    """A `Easing.sampleEasing` request."""
+    # The easing function.
+    easing: Easing
+    # The sample count (default `8`).
+    count: Optional[int] = None
+
+@dataclass
+class EasingStaggerEasingOptions:
+    """A `Easing.staggerEasing` request."""
+    # The stagger index.
+    index: int
+    # The stagger step.
+    step: float
+
+@dataclass
+class EasingStretchEasingOptions:
+    """A `Easing.stretchEasing` request."""
+    # The easing function.
+    easing: Easing
+    # The remap range start.
+    from_: float
+    # The normalized time.
+    t: float
+    # The remap range end.
+    to: float
 
 @dataclass
 class EasingValueOptions:
@@ -452,8 +961,8 @@ class EasingValueOptions:
     t: float
     # The `easing` value.
     easing: Optional[Easing] = None
-    # A CSS-style cubic-bezier's control points `[x1, y1, x2, y2]`.
-    cubicBezier: Optional[List[float]] = None
+    # The `cubicBezier` value.
+    cubicBezier: Optional[CubicBezierEasing] = None
 
 @dataclass
 class EllipseOptions:
@@ -724,15 +1233,15 @@ class GroupCommandOptions:
     # The command end time in milliseconds.
     endTime: float
     # The easing function.
-    easing: Easing
+    easing: Union[Easing, CubicBezierEasing, List[float]]
     # The start value (scalar, point or color).
     start: Optional[Any] = None
     # The end value (scalar, point or color).
     end: Optional[Any] = None
     # The `parameter` value.
     parameter: Optional[ParameterType] = None
-    # An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
-    cubicBezier: Optional[List[float]] = None
+    # The `cubicBezier` value.
+    cubicBezier: Optional[Union[CubicBezierEasing, List[float]]] = None
     # The `endValue` value.
     endValue: Optional[CommandValue] = None
     # The `startValue` value.
@@ -804,78 +1313,252 @@ storyboard area."""
     origin: Vector2
 
 @dataclass
-class KeyframeOptions:
-    """A keyframe helper's typed input (channel/command transforms and constructors)."""
-    # The merge/blend amount.
-    amount: Optional[float] = None
-    # The pulse amplitude.
-    amplitude: Optional[float] = None
-    # The channel axis (`x`, `y` or `z`).
-    axis: Optional[str] = None
-    # The pulse base value.
-    base: Optional[float] = None
+class KeyframeAlignKeyframesOptions:
+    """A `Keyframe.alignKeyframes` request."""
     # The alignment beat duration.
     beat: Optional[float] = None
-    # A keyframe channel (`{ keys: [{ time, value: [...] }] }`).
-    channel: Optional[Any] = None
+    # The `channel` value.
+    channel: Optional[Channel2d] = None
     # A command list to transform through its keyframe channel.
     commands: Optional[List[StoryboardCommand]] = None
-    # The repeat/resample/scatter count.
-    count: Optional[int] = None
-    # The simplification decimal precision.
-    decimals: Optional[int] = None
-    # The offset delta.
-    delta: Optional[float] = None
-    # A delta channel for offsetKeyframes.
-    deltaChannel: Optional[Any] = None
-    # The pulse duration.
-    duration: Optional[float] = None
-    # The `easing` value.
-    easing: Optional[Easing] = None
-    # The range end time.
-    end: Optional[float] = None
-    # The scaling factor.
-    factor: Optional[float] = None
-    # The pulse frequency.
-    frequency: Optional[float] = None
-    # The stagger index.
-    index: Optional[int] = None
     # The `kind` value.
     kind: Optional[StoryboardCommandKind] = None
-    # The maximum randomization value (number or vec3 array depending on op).
-    max: Optional[Any] = None
-    # The minimum randomization value (number or vec3 array depending on op).
-    min: Optional[Any] = None
-    # The flatten mode (`mean`, `first`, `last` or `value`).
-    mode: Optional[str] = None
     # The alignment offset.
     offset: Optional[float] = None
-    # A second channel for mergeKeyframes.
-    other: Optional[Any] = None
-    # The pulse phase.
-    phase: Optional[float] = None
+    # The alignment subdivision.
+    subdivision: Optional[int] = None
+
+@dataclass
+class KeyframeEaseKeyframesOptions:
+    """A `Keyframe.easeKeyframes` request."""
+    # The easing function.
+    easing: Easing
+    # The `channel` value.
+    channel: Optional[Channel2d] = None
+    # A command list to transform through its keyframe channel.
+    commands: Optional[List[StoryboardCommand]] = None
+    # The `kind` value.
+    kind: Optional[StoryboardCommandKind] = None
+    # The sample count.
+    samples: Optional[int] = None
+
+@dataclass
+class KeyframeFlattenOptions:
+    """A `Keyframe.flatten` request."""
+    # The channel axis.
+    axis: Optional[str] = None
+    # The `channel` value.
+    channel: Optional[Channel2d] = None
+    # A command list to transform through its keyframe channel.
+    commands: Optional[List[StoryboardCommand]] = None
+    # The `kind` value.
+    kind: Optional[StoryboardCommandKind] = None
+    # The flatten mode.
+    mode: Optional[str] = None
+    # The constant value when `mode` is `value`.
+    value: Optional[float] = None
+
+@dataclass
+class KeyframeLoopKeyframesOptions:
+    """A `Keyframe.loopKeyframes` request."""
+    # The `channel` value.
+    channel: Optional[Channel2d] = None
+    # A command list to transform through its keyframe channel.
+    commands: Optional[List[StoryboardCommand]] = None
+    # The repeat count.
+    count: Optional[int] = None
+    # The range end time.
+    end: Optional[float] = None
+    # The `kind` value.
+    kind: Optional[StoryboardCommandKind] = None
     # Whether repeats ping-pong.
     pingPong: Optional[bool] = None
+    # The range start time.
+    start: Optional[float] = None
+
+@dataclass
+class KeyframeMergeKeyframesOptions:
+    """A `Keyframe.mergeKeyframes` request."""
+    # The second keyframe channel.
+    other: Channel2d
+    # The merge amount.
+    amount: Optional[float] = None
+    # The `channel` value.
+    channel: Optional[Channel2d] = None
+    # A command list to transform through its keyframe channel.
+    commands: Optional[List[StoryboardCommand]] = None
+    # The `kind` value.
+    kind: Optional[StoryboardCommandKind] = None
+
+@dataclass
+class KeyframeMirrorOptions:
+    """A `Keyframe.mirror` request."""
+    # The channel axis.
+    axis: Optional[str] = None
+    # The `channel` value.
+    channel: Optional[Channel2d] = None
+    # A command list to transform through its keyframe channel.
+    commands: Optional[List[StoryboardCommand]] = None
+    # The `kind` value.
+    kind: Optional[StoryboardCommandKind] = None
     # The mirror pivot value.
     pivot: Optional[float] = None
-    # The easing sample count.
-    samples: Optional[int] = None
+
+@dataclass
+class KeyframeOffsetKeyframesOptions:
+    """A `Keyframe.offsetKeyframes` request."""
+    # The `channel` value.
+    channel: Optional[Channel2d] = None
+    # A command list to transform through its keyframe channel.
+    commands: Optional[List[StoryboardCommand]] = None
+    # The offset delta.
+    delta: Optional[float] = None
+    # The `deltaChannel` value.
+    deltaChannel: Optional[Channel2d] = None
+    # The `kind` value.
+    kind: Optional[StoryboardCommandKind] = None
+
+@dataclass
+class KeyframePulseOptions:
+    """A `Keyframe.pulse` request."""
+    # The pulse amplitude.
+    amplitude: Optional[float] = None
+    # The pulse base value.
+    base: Optional[float] = None
+    # The pulse duration.
+    duration: Optional[float] = None
+    # The pulse frequency.
+    frequency: Optional[float] = None
+    # The pulse phase.
+    phase: Optional[float] = None
+    # The sample step.
+    step: Optional[float] = None
+
+@dataclass
+class KeyframeRandomizeOptions:
+    """A `Keyframe.randomize` request."""
+    # The channel axis.
+    axis: Optional[str] = None
+    # The `channel` value.
+    channel: Optional[Channel2d] = None
+    # A command list to transform through its keyframe channel.
+    commands: Optional[List[StoryboardCommand]] = None
+    # The `kind` value.
+    kind: Optional[StoryboardCommandKind] = None
+    # The randomization maximum.
+    max: Optional[float] = None
+    # The randomization minimum.
+    min: Optional[float] = None
+    # The deterministic randomization seed.
+    seed: Optional[int] = None
+    # The sample step.
+    step: Optional[float] = None
+
+@dataclass
+class KeyframeRepeatKeyframesOptions:
+    """A `Keyframe.repeatKeyframes` request."""
+    # The `channel` value.
+    channel: Optional[Channel2d] = None
+    # A command list to transform through its keyframe channel.
+    commands: Optional[List[StoryboardCommand]] = None
+    # The repeat count.
+    count: Optional[int] = None
+    # The range end time.
+    end: Optional[float] = None
+    # The `kind` value.
+    kind: Optional[StoryboardCommandKind] = None
+    # Whether repeats ping-pong.
+    pingPong: Optional[bool] = None
+    # The range start time.
+    start: Optional[float] = None
+
+@dataclass
+class KeyframeResampleKeyframesOptions:
+    """A `Keyframe.resampleKeyframes` request."""
+    # The `channel` value.
+    channel: Optional[Channel2d] = None
+    # A command list to transform through its keyframe channel.
+    commands: Optional[List[StoryboardCommand]] = None
+    # The sample count.
+    count: Optional[int] = None
+    # The `kind` value.
+    kind: Optional[StoryboardCommandKind] = None
+    # The sample step.
+    step: Optional[float] = None
+
+@dataclass
+class KeyframeReverseKeyframesOptions:
+    """A `Keyframe.reverseKeyframes` request."""
+    # The `channel` value.
+    channel: Optional[Channel2d] = None
+    # A command list to transform through its keyframe channel.
+    commands: Optional[List[StoryboardCommand]] = None
+    # The range end time.
+    end: Optional[float] = None
+    # The `kind` value.
+    kind: Optional[StoryboardCommandKind] = None
+    # The range start time.
+    start: Optional[float] = None
+
+@dataclass
+class KeyframeScaleKeyframesOptions:
+    """A `Keyframe.scaleKeyframes` request."""
+    # The scaling factor.
+    factor: float
+    # The `channel` value.
+    channel: Optional[Channel2d] = None
+    # A command list to transform through its keyframe channel.
+    commands: Optional[List[StoryboardCommand]] = None
+    # The `kind` value.
+    kind: Optional[StoryboardCommandKind] = None
+
+@dataclass
+class KeyframeScatterOptions:
+    """A `Keyframe.scatter` request."""
+    # The point count.
+    count: Optional[int] = None
+    # The maximum corner.
+    max: Optional[List[float]] = None
+    # The minimum corner.
+    min: Optional[List[float]] = None
     # The deterministic randomization seed.
     seed: Optional[int] = None
     # The scatter spread.
     spread: Optional[float] = None
-    # The range start time.
-    start: Optional[float] = None
-    # The time/randomization step.
-    step: Optional[float] = None
-    # The alignment subdivision.
-    subdivision: Optional[int] = None
+
+@dataclass
+class KeyframeSimplifyKeyframesOptions:
+    """A `Keyframe.simplifyKeyframes` request."""
+    # The `channel` value.
+    channel: Optional[Channel2d] = None
+    # A command list to transform through its keyframe channel.
+    commands: Optional[List[StoryboardCommand]] = None
+    # The decimal precision.
+    decimals: Optional[int] = None
+    # The `kind` value.
+    kind: Optional[StoryboardCommandKind] = None
     # The simplification tolerance.
     tolerance: Optional[float] = None
-    # The flatten value when `mode` is `value`.
-    value: Optional[float] = None
+
+@dataclass
+class KeyframeSmoothKeyframesOptions:
+    """A `Keyframe.smoothKeyframes` request."""
+    # The `channel` value.
+    channel: Optional[Channel2d] = None
+    # A command list to transform through its keyframe channel.
+    commands: Optional[List[StoryboardCommand]] = None
+    # The `kind` value.
+    kind: Optional[StoryboardCommandKind] = None
     # The smoothing window size.
     window: Optional[int] = None
+
+@dataclass
+class KeyframeStaggerOptions:
+    """A `Keyframe.stagger` request."""
+    # The stagger index.
+    index: int
+    # The stagger step.
+    step: float
 
 @dataclass
 class LayerHandleOptions:
@@ -1086,24 +1769,50 @@ class OrientationResolveOptions:
     orientation: SpriteOrientationInput
 
 @dataclass
-class OriginHelperOptions:
-    """An origin helper's typed input."""
-    # The `anchor` value.
-    anchor: Optional[Vector3] = None
+class OriginGetOriginVectorOptions:
+    """An `Origin.getOriginVector` request."""
     # The image height.
-    height: Optional[float] = None
-    # The `origin` value.
-    origin: Optional[OsbOrigin] = None
-    # The `originOffset` value.
-    originOffset: Optional[Vector2] = None
-    # The `position` value.
-    position: Optional[Vector2] = None
-    # The rotation in radians for inScreenBounds.
-    rotation: Optional[float] = None
-    # The `size` value.
-    size: Optional[Vector2] = None
+    height: float
+    # The anchor origin.
+    origin: OsbOrigin
     # The image width.
-    width: Optional[float] = None
+    width: float
+
+@dataclass
+class OriginInScreenBoundsOptions:
+    """An `Origin.inScreenBounds` request."""
+    # The resolved origin offset.
+    origin: Vector2
+    # The sprite centre.
+    position: Vector2
+    # The rotation in radians.
+    rotation: float
+    # The sprite size.
+    size: Vector2
+
+@dataclass
+class OriginResolveAnchor3dOptions:
+    """An `Origin.resolveAnchor3d` request."""
+    # The anchor offset in texture pixels.
+    anchor: Vector3
+    # The image height.
+    height: float
+    # The anchor origin.
+    origin: OsbOrigin
+    # The image width.
+    width: float
+
+@dataclass
+class OriginResolveAnchorOptions:
+    """An `Origin.resolveAnchor` request."""
+    # The anchor offset in texture pixels.
+    anchor: Vector2
+    # The image height.
+    height: float
+    # The anchor origin.
+    origin: OsbOrigin
+    # The image width.
+    width: float
 
 @dataclass
 class OszExportOptions:
@@ -1490,32 +2199,122 @@ class TimeOptions:
     time: float
 
 @dataclass
-class TimelineOptions:
-    """A timeline helper's typed input."""
-    # The scaling anchor time.
-    anchor: Optional[float] = None
-    # A channel to add as a clip.
-    channel: Optional[Any] = None
-    # A child timeline to group.
-    child: Optional[Any] = None
+class TimelineAddOptions:
+    """A `Timeline.add` request."""
+    # The channel to add as a clip.
+    channel: Channel2d
+    # The timeline tree.
+    timeline: TimelineTree
+    # The clip start time.
+    start: Optional[float] = None
+
+@dataclass
+class TimelineAllClipsOptions:
+    """A `Timeline.allClips` request."""
+    # The timeline tree.
+    timeline: TimelineTree
+
+@dataclass
+class TimelineChildCountOptions:
+    """A `Timeline.childCount` request."""
+    # The timeline tree.
+    timeline: TimelineTree
+
+@dataclass
+class TimelineClipCountOptions:
+    """A `Timeline.clipCount` request."""
+    # The timeline tree.
+    timeline: TimelineTree
+
+@dataclass
+class TimelineDurationOptions:
+    """A `Timeline.duration` request."""
+    # The timeline tree.
+    timeline: TimelineTree
+
+@dataclass
+class TimelineFlushOptions:
+    """A `Timeline.flush` request."""
+    # The timeline tree.
+    timeline: TimelineTree
+
+@dataclass
+class TimelineGroupOptions:
+    """A `Timeline.group` request."""
+    # The timeline tree.
+    timeline: TimelineTree
+    # The `child` value.
+    child: Optional[TimelineTree] = None
+
+@dataclass
+class TimelineMergeOptions:
+    """A `Timeline.merge` request."""
+    # The other timeline.
+    other: TimelineTree
+    # The timeline tree.
+    timeline: TimelineTree
+
+@dataclass
+class TimelineRepeatOptions:
+    """A `Timeline.repeat` request."""
+    # The timeline tree.
+    timeline: TimelineTree
     # The repeat count.
     count: Optional[int] = None
-    # The shift delta.
-    delta: Optional[float] = None
-    # The range end time.
-    end: Optional[float] = None
-    # The scaling factor.
-    factor: Optional[float] = None
-    # Another timeline for merge.
-    other: Optional[Any] = None
-    # Whether repeats ping-pong.
+    # Whether alternating copies ping-pong.
     pingPong: Optional[bool] = None
-    # The range start time.
+
+@dataclass
+class TimelineReverseOptions:
+    """A `Timeline.reverse` request."""
+    # The timeline tree.
+    timeline: TimelineTree
+    # The range end.
+    end: Optional[float] = None
+    # The range start.
     start: Optional[float] = None
+
+@dataclass
+class TimelineScaleOptions:
+    """A `Timeline.scale` request."""
+    # The scaling factor.
+    factor: float
+    # The timeline tree.
+    timeline: TimelineTree
+    # The scaling anchor time.
+    anchor: Optional[float] = None
+
+@dataclass
+class TimelineShiftOptions:
+    """A `Timeline.shift` request."""
+    # The shift delta.
+    delta: float
+    # The timeline tree.
+    timeline: TimelineTree
+
+@dataclass
+class TimelineSliceOptions:
+    """A `Timeline.slice` request."""
+    # The slice start.
+    start: float
+    # The timeline tree.
+    timeline: TimelineTree
+    # The slice end.
+    end: Optional[float] = None
+
+@dataclass
+class TimelineStaggerOptions:
+    """A `Timeline.stagger` request."""
     # The stagger step.
-    step: Optional[float] = None
-    # The timeline model (`{ clips, children }`).
-    timeline: Optional[Any] = None
+    step: float
+    # The timeline tree.
+    timeline: TimelineTree
+
+@dataclass
+class TimelineTimeRangeOptions:
+    """A `Timeline.timeRange` request."""
+    # The timeline tree.
+    timeline: TimelineTree
 
 @dataclass
 class TimingTickOptions:
@@ -1567,3 +2366,27 @@ _FIELD_NAMES: Dict[str, str] = {
 def to_kwargs(options: object) -> Dict[str, Any]:
     """Convert an osb_client options dataclass to request model keyword arguments."""
     return {_FIELD_NAMES.get(key, key): value for key, value in asdict(options).items() if value is not None}
+
+def normalize_command_easing(easing: Any, cubic_bezier: Any = None) -> tuple[Any, Any]:
+    """Normalize a named, cubic-bezier model, or control-point array command easing."""
+    def as_cubic(value: Any) -> CubicBezierEasing:
+        """Coerce a cubic-bezier model, mapping, or point sequence."""
+        if isinstance(value, CubicBezierEasing):
+            return value
+        if isinstance(value, dict):
+            return CubicBezierEasing.from_dict(value)
+        if isinstance(value, (list, tuple)):
+            if len(value) != 4:
+                raise ValueError("Cubic-bezier easing needs four control points [x1, y1, x2, y2]")
+            return CubicBezierEasing(x1=value[0], y1=value[1], x2=value[2], y2=value[3])
+        raise TypeError("Unsupported cubic-bezier easing value")
+
+    if isinstance(easing, (CubicBezierEasing, list, tuple)) or (
+        isinstance(easing, dict) and "x1" in easing
+    ):
+        return Easing.NONE, as_cubic(easing)
+    if cubic_bezier is not None and not isinstance(cubic_bezier, CubicBezierEasing):
+        cubic_bezier = as_cubic(cubic_bezier)
+    if easing is None:
+        easing = Easing.NONE
+    return easing, cubic_bezier

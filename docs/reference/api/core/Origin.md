@@ -30,125 +30,76 @@ A motion-graphics helper call: a helper `name` plus its input.
 Return an anchor origin's offset vector for an image size.
 
 ```ts
-getOriginVector(): unknown
-getOriginVector(anchor: Vector3 | null): unknown
-getOriginVector(anchor: Vector3 | null, height: number | null): unknown
-getOriginVector(anchor: Vector3 | null, height: number | null, origin: OsbOrigin | null): unknown
-getOriginVector(anchor: Vector3 | null, height: number | null, origin: OsbOrigin | null, originOffset: Vector2 | null): unknown
-getOriginVector(anchor: Vector3 | null, height: number | null, origin: OsbOrigin | null, originOffset: Vector2 | null, position: Vector2 | null): unknown
-getOriginVector(anchor: Vector3 | null, height: number | null, origin: OsbOrigin | null, originOffset: Vector2 | null, position: Vector2 | null, rotation: number | null): unknown
-getOriginVector(anchor: Vector3 | null, height: number | null, origin: OsbOrigin | null, originOffset: Vector2 | null, position: Vector2 | null, rotation: number | null, size: Vector2 | null): unknown
-getOriginVector(anchor: Vector3 | null, height: number | null, origin: OsbOrigin | null, originOffset: Vector2 | null, position: Vector2 | null, rotation: number | null, size: Vector2 | null, width: number | null): unknown
-getOriginVector(options: OriginHelperOptions): unknown
+getOriginVector(height: number, origin: OsbOrigin, width: number): Vector2
+getOriginVector(options: OriginGetOriginVectorOptions): Vector2
 ```
 
-**Options — `OriginHelperOptions`**
+**Options — `OriginGetOriginVectorOptions`**
 
-An origin helper's typed input.
+An `Origin.getOriginVector` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `anchor` | `Vector3 | null` | no | The `anchor` value. |
-| `height` | `number | null` | no | The image height. |
-| `origin` | `OsbOrigin | null` | no | The `origin` value. |
-| `originOffset` | `Vector2 | null` | no | The `originOffset` value. |
-| `position` | `Vector2 | null` | no | The `position` value. |
-| `rotation` | `number | null` | no | The rotation in radians for inScreenBounds. |
-| `size` | `Vector2 | null` | no | The `size` value. |
-| `width` | `number | null` | no | The image width. |
+| `height` | `number` | yes | The image height. |
+| `origin` | `OsbOrigin` | yes | The anchor origin. |
+| `width` | `number` | yes | The image width. |
 
 ### `inScreenBounds`
 
 Check whether a rotated sprite's bounds intersect the screen.
 
 ```ts
-inScreenBounds(): unknown
-inScreenBounds(anchor: Vector3 | null): unknown
-inScreenBounds(anchor: Vector3 | null, height: number | null): unknown
-inScreenBounds(anchor: Vector3 | null, height: number | null, origin: OsbOrigin | null): unknown
-inScreenBounds(anchor: Vector3 | null, height: number | null, origin: OsbOrigin | null, originOffset: Vector2 | null): unknown
-inScreenBounds(anchor: Vector3 | null, height: number | null, origin: OsbOrigin | null, originOffset: Vector2 | null, position: Vector2 | null): unknown
-inScreenBounds(anchor: Vector3 | null, height: number | null, origin: OsbOrigin | null, originOffset: Vector2 | null, position: Vector2 | null, rotation: number | null): unknown
-inScreenBounds(anchor: Vector3 | null, height: number | null, origin: OsbOrigin | null, originOffset: Vector2 | null, position: Vector2 | null, rotation: number | null, size: Vector2 | null): unknown
-inScreenBounds(anchor: Vector3 | null, height: number | null, origin: OsbOrigin | null, originOffset: Vector2 | null, position: Vector2 | null, rotation: number | null, size: Vector2 | null, width: number | null): unknown
-inScreenBounds(options: OriginHelperOptions): unknown
+inScreenBounds(origin: Vector2, position: Vector2, rotation: number, size: Vector2): boolean
+inScreenBounds(options: OriginInScreenBoundsOptions): boolean
 ```
 
-**Options — `OriginHelperOptions`**
+**Options — `OriginInScreenBoundsOptions`**
 
-An origin helper's typed input.
+An `Origin.inScreenBounds` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `anchor` | `Vector3 | null` | no | The `anchor` value. |
-| `height` | `number | null` | no | The image height. |
-| `origin` | `OsbOrigin | null` | no | The `origin` value. |
-| `originOffset` | `Vector2 | null` | no | The `originOffset` value. |
-| `position` | `Vector2 | null` | no | The `position` value. |
-| `rotation` | `number | null` | no | The rotation in radians for inScreenBounds. |
-| `size` | `Vector2 | null` | no | The `size` value. |
-| `width` | `number | null` | no | The image width. |
+| `origin` | `Vector2` | yes | The resolved origin offset. |
+| `position` | `Vector2` | yes | The sprite centre. |
+| `rotation` | `number` | yes | The rotation in radians. |
+| `size` | `Vector2` | yes | The sprite size. |
 
 ### `resolveAnchor`
 
 Resolve a 2D anchor point relative to an image size and origin.
 
 ```ts
-resolveAnchor(): unknown
-resolveAnchor(anchor: Vector3 | null): unknown
-resolveAnchor(anchor: Vector3 | null, height: number | null): unknown
-resolveAnchor(anchor: Vector3 | null, height: number | null, origin: OsbOrigin | null): unknown
-resolveAnchor(anchor: Vector3 | null, height: number | null, origin: OsbOrigin | null, originOffset: Vector2 | null): unknown
-resolveAnchor(anchor: Vector3 | null, height: number | null, origin: OsbOrigin | null, originOffset: Vector2 | null, position: Vector2 | null): unknown
-resolveAnchor(anchor: Vector3 | null, height: number | null, origin: OsbOrigin | null, originOffset: Vector2 | null, position: Vector2 | null, rotation: number | null): unknown
-resolveAnchor(anchor: Vector3 | null, height: number | null, origin: OsbOrigin | null, originOffset: Vector2 | null, position: Vector2 | null, rotation: number | null, size: Vector2 | null): unknown
-resolveAnchor(anchor: Vector3 | null, height: number | null, origin: OsbOrigin | null, originOffset: Vector2 | null, position: Vector2 | null, rotation: number | null, size: Vector2 | null, width: number | null): unknown
-resolveAnchor(options: OriginHelperOptions): unknown
+resolveAnchor(anchor: Vector2, height: number, origin: OsbOrigin, width: number): Vector2
+resolveAnchor(options: OriginResolveAnchorOptions): Vector2
 ```
 
-**Options — `OriginHelperOptions`**
+**Options — `OriginResolveAnchorOptions`**
 
-An origin helper's typed input.
+An `Origin.resolveAnchor` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `anchor` | `Vector3 | null` | no | The `anchor` value. |
-| `height` | `number | null` | no | The image height. |
-| `origin` | `OsbOrigin | null` | no | The `origin` value. |
-| `originOffset` | `Vector2 | null` | no | The `originOffset` value. |
-| `position` | `Vector2 | null` | no | The `position` value. |
-| `rotation` | `number | null` | no | The rotation in radians for inScreenBounds. |
-| `size` | `Vector2 | null` | no | The `size` value. |
-| `width` | `number | null` | no | The image width. |
+| `anchor` | `Vector2` | yes | The anchor offset in texture pixels. |
+| `height` | `number` | yes | The image height. |
+| `origin` | `OsbOrigin` | yes | The anchor origin. |
+| `width` | `number` | yes | The image width. |
 
 ### `resolveAnchor3d`
 
 Resolve a 3D anchor point relative to an image size and origin.
 
 ```ts
-resolveAnchor3d(): unknown
-resolveAnchor3d(anchor: Vector3 | null): unknown
-resolveAnchor3d(anchor: Vector3 | null, height: number | null): unknown
-resolveAnchor3d(anchor: Vector3 | null, height: number | null, origin: OsbOrigin | null): unknown
-resolveAnchor3d(anchor: Vector3 | null, height: number | null, origin: OsbOrigin | null, originOffset: Vector2 | null): unknown
-resolveAnchor3d(anchor: Vector3 | null, height: number | null, origin: OsbOrigin | null, originOffset: Vector2 | null, position: Vector2 | null): unknown
-resolveAnchor3d(anchor: Vector3 | null, height: number | null, origin: OsbOrigin | null, originOffset: Vector2 | null, position: Vector2 | null, rotation: number | null): unknown
-resolveAnchor3d(anchor: Vector3 | null, height: number | null, origin: OsbOrigin | null, originOffset: Vector2 | null, position: Vector2 | null, rotation: number | null, size: Vector2 | null): unknown
-resolveAnchor3d(anchor: Vector3 | null, height: number | null, origin: OsbOrigin | null, originOffset: Vector2 | null, position: Vector2 | null, rotation: number | null, size: Vector2 | null, width: number | null): unknown
-resolveAnchor3d(options: OriginHelperOptions): unknown
+resolveAnchor3d(anchor: Vector3, height: number, origin: OsbOrigin, width: number): Vector3
+resolveAnchor3d(options: OriginResolveAnchor3dOptions): Vector3
 ```
 
-**Options — `OriginHelperOptions`**
+**Options — `OriginResolveAnchor3dOptions`**
 
-An origin helper's typed input.
+An `Origin.resolveAnchor3d` request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `anchor` | `Vector3 | null` | no | The `anchor` value. |
-| `height` | `number | null` | no | The image height. |
-| `origin` | `OsbOrigin | null` | no | The `origin` value. |
-| `originOffset` | `Vector2 | null` | no | The `originOffset` value. |
-| `position` | `Vector2 | null` | no | The `position` value. |
-| `rotation` | `number | null` | no | The rotation in radians for inScreenBounds. |
-| `size` | `Vector2 | null` | no | The `size` value. |
-| `width` | `number | null` | no | The image width. |
+| `anchor` | `Vector3` | yes | The anchor offset in texture pixels. |
+| `height` | `number` | yes | The image height. |
+| `origin` | `OsbOrigin` | yes | The anchor origin. |
+| `width` | `number` | yes | The image width. |

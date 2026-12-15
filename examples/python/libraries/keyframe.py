@@ -15,7 +15,7 @@ from shared.helpers import STATELESS
 
 from osbtk.api.keyframe_api import KeyframeAPI
 from osbtk.client import Keyframe
-from osbtk.client.options import HelperOptions, KeyframeOptions
+from osbtk.client.options import HelperOptions, KeyframeAlignKeyframesOptions, KeyframeEaseKeyframesOptions, KeyframeFlattenOptions, KeyframeLoopKeyframesOptions, KeyframeMergeKeyframesOptions, KeyframeMirrorOptions, KeyframeOffsetKeyframesOptions, KeyframePulseOptions, KeyframeRandomizeOptions, KeyframeRepeatKeyframesOptions, KeyframeResampleKeyframesOptions, KeyframeReverseKeyframesOptions, KeyframeScaleKeyframesOptions, KeyframeScatterOptions, KeyframeSimplifyKeyframesOptions, KeyframeSmoothKeyframesOptions, KeyframeStaggerOptions
 from osbtk.models import Easing
 
 
@@ -28,43 +28,43 @@ def main() -> None:
         ]
     }
     results = {
-        "align": keyframe.align_keyframes(KeyframeOptions(channel=channel, beat=250)),
+        "align": keyframe.align_keyframes(KeyframeAlignKeyframesOptions(channel=channel, beat=250)),
         "ease": keyframe.ease_keyframes(
-            KeyframeOptions(channel=channel, easing=Easing.OUTQUAD)
+            KeyframeEaseKeyframesOptions(channel=channel, easing=Easing.OUTQUAD)
         ),
-        "flatten": keyframe.flatten(KeyframeOptions(channel=channel, mode="mean")),
-        "loop": keyframe.loop_keyframes(KeyframeOptions(channel=channel, count=2)),
+        "flatten": keyframe.flatten(KeyframeFlattenOptions(channel=channel, mode="mean")),
+        "loop": keyframe.loop_keyframes(KeyframeLoopKeyframesOptions(channel=channel, count=2)),
         "merge": keyframe.merge_keyframes(
-            KeyframeOptions(channel=channel, other=channel)
+            KeyframeMergeKeyframesOptions(channel=channel, other=channel)
         ),
-        "mirror": keyframe.mirror(KeyframeOptions(channel=channel, pivot=100)),
+        "mirror": keyframe.mirror(KeyframeMirrorOptions(channel=channel, pivot=100)),
         "offset": keyframe.offset_keyframes(
-            KeyframeOptions(channel=channel, delta=10)
+            KeyframeOffsetKeyframesOptions(channel=channel, delta=10)
         ),
         "pulse": keyframe.pulse(
-            KeyframeOptions(channel=channel, amplitude=10, frequency=2)
+            KeyframePulseOptions(amplitude=10, frequency=2)
         ),
         "randomize": keyframe.randomize(
-            KeyframeOptions(channel=channel, seed=1, min=[0], max=[10])
+            KeyframeRandomizeOptions(channel=channel, seed=1, min=0, max=10)
         ),
         "repeat": keyframe.repeat_keyframes(
-            KeyframeOptions(channel=channel, count=2)
+            KeyframeRepeatKeyframesOptions(channel=channel, count=2)
         ),
         "resample": keyframe.resample_keyframes(
-            KeyframeOptions(channel=channel, count=5)
+            KeyframeResampleKeyframesOptions(channel=channel, count=5)
         ),
-        "reverse": keyframe.reverse_keyframes(KeyframeOptions(channel=channel)),
+        "reverse": keyframe.reverse_keyframes(KeyframeReverseKeyframesOptions(channel=channel)),
         "scale": keyframe.scale_keyframes(
-            KeyframeOptions(channel=channel, factor=2)
+            KeyframeScaleKeyframesOptions(channel=channel, factor=2)
         ),
-        "scatter": keyframe.scatter(KeyframeOptions(seed=1, count=5)),
+        "scatter": keyframe.scatter(KeyframeScatterOptions(seed=1, count=5)),
         "simplify": keyframe.simplify_keyframes(
-            KeyframeOptions(channel=channel, tolerance=0.5)
+            KeyframeSimplifyKeyframesOptions(channel=channel, tolerance=0.5)
         ),
         "smooth": keyframe.smooth_keyframes(
-            KeyframeOptions(channel=channel, window=3)
+            KeyframeSmoothKeyframesOptions(channel=channel, window=3)
         ),
-        "stagger": keyframe.stagger(KeyframeOptions(index=3, step=100)),
+        "stagger": keyframe.stagger(KeyframeStaggerOptions(index=3, step=100)),
         "call": keyframe.call(
             HelperOptions(
                 name="keyframe.scaleKeyframes",

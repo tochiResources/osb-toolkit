@@ -6,7 +6,7 @@ use osb_runtime::mapset::HitObjectKind as RuntimeHitObjectKind;
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
-pub use osb_runtime::animations::Easing;
+pub use osb_runtime::animations::{CubicBezierEasing, Easing};
 pub use osb_runtime::storyboarding::{OsbLayer, OsbLoopType, OsbOrigin, ParameterType};
 
 /// A beatmap hit object kind.

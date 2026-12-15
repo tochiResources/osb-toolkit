@@ -20,7 +20,7 @@ public static class Core
             new EasingValueOptions
             {
                 T = 0.5,
-                CubicBezier = [0.42, 0, 0.58, 1],
+                CubicBezier = new CubicBezierEasing { X1 = 0.42, Y1 = 0, X2 = 0.58, Y2 = 1 },
             }
         );
         Vector2 originVector = osb.Core.GetOriginVector(

@@ -29,7 +29,25 @@ import java.io.IOException;
 
 import moe.tochi.osbtk.model.HelperRequest;
 import moe.tochi.osbtk.model.HelperResult;
-import moe.tochi.osbtk.model.TimelineRequest;
+import moe.tochi.osbtk.model.OptionalTimeRangeResult;
+import moe.tochi.osbtk.model.ScalarResult;
+import moe.tochi.osbtk.model.TimelineAddRequest;
+import moe.tochi.osbtk.model.TimelineAllClipsRequest;
+import moe.tochi.osbtk.model.TimelineChildCountRequest;
+import moe.tochi.osbtk.model.TimelineClipCountRequest;
+import moe.tochi.osbtk.model.TimelineClipListResult;
+import moe.tochi.osbtk.model.TimelineDurationRequest;
+import moe.tochi.osbtk.model.TimelineFlushRequest;
+import moe.tochi.osbtk.model.TimelineGroupRequest;
+import moe.tochi.osbtk.model.TimelineMergeRequest;
+import moe.tochi.osbtk.model.TimelineRepeatRequest;
+import moe.tochi.osbtk.model.TimelineResult;
+import moe.tochi.osbtk.model.TimelineReverseRequest;
+import moe.tochi.osbtk.model.TimelineScaleRequest;
+import moe.tochi.osbtk.model.TimelineShiftRequest;
+import moe.tochi.osbtk.model.TimelineSliceRequest;
+import moe.tochi.osbtk.model.TimelineStaggerRequest;
+import moe.tochi.osbtk.model.TimelineTimeRangeRequest;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -76,7 +94,7 @@ public class TimelineAPI {
 
     /**
      * Build call for add
-     * @param timelineRequest  (required)
+     * @param timelineAddRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -87,7 +105,7 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.add helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call addCall(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call addCall(@javax.annotation.Nonnull TimelineAddRequest timelineAddRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -101,7 +119,7 @@ public class TimelineAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = timelineRequest;
+        Object localVarPostBody = timelineAddRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Timeline.add";
@@ -133,21 +151,21 @@ public class TimelineAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call addValidateBeforeCall(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'timelineRequest' is set
-        if (timelineRequest == null) {
-            throw new ApiException("Missing the required parameter 'timelineRequest' when calling add(Async)");
+    private okhttp3.Call addValidateBeforeCall(@javax.annotation.Nonnull TimelineAddRequest timelineAddRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'timelineAddRequest' is set
+        if (timelineAddRequest == null) {
+            throw new ApiException("Missing the required parameter 'timelineAddRequest' when calling add(Async)");
         }
 
-        return addCall(timelineRequest, _callback);
+        return addCall(timelineAddRequest, _callback);
 
     }
 
     /**
      * Add a keyframe channel clip to a timeline at a start time.
      * Add a keyframe channel clip to a timeline at a start time.
-     * @param timelineRequest  (required)
-     * @return HelperResult
+     * @param timelineAddRequest  (required)
+     * @return TimelineResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -156,16 +174,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.add helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult add(@javax.annotation.Nonnull TimelineRequest timelineRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _addWithHttpInfo(timelineRequest);
+    public TimelineResult add(@javax.annotation.Nonnull TimelineAddRequest timelineAddRequest) throws ApiException {
+        ApiResponse<TimelineResult> localVarResp = _addWithHttpInfo(timelineAddRequest);
         return localVarResp.getData();
     }
 
     /**
      * Add a keyframe channel clip to a timeline at a start time.
      * Add a keyframe channel clip to a timeline at a start time.
-     * @param timelineRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param timelineAddRequest  (required)
+     * @return ApiResponse&lt;TimelineResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -174,16 +192,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.add helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _addWithHttpInfo(@javax.annotation.Nonnull TimelineRequest timelineRequest) throws ApiException {
-        okhttp3.Call localVarCall = addValidateBeforeCall(timelineRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<TimelineResult> _addWithHttpInfo(@javax.annotation.Nonnull TimelineAddRequest timelineAddRequest) throws ApiException {
+        okhttp3.Call localVarCall = addValidateBeforeCall(timelineAddRequest, null);
+        Type localVarReturnType = new TypeToken<TimelineResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Add a keyframe channel clip to a timeline at a start time. (asynchronously)
      * Add a keyframe channel clip to a timeline at a start time.
-     * @param timelineRequest  (required)
+     * @param timelineAddRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -194,16 +212,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.add helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call addAsync(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call addAsync(@javax.annotation.Nonnull TimelineAddRequest timelineAddRequest, final ApiCallback<TimelineResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = addValidateBeforeCall(timelineRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = addValidateBeforeCall(timelineAddRequest, _callback);
+        Type localVarReturnType = new TypeToken<TimelineResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for allClips
-     * @param timelineRequest  (required)
+     * @param timelineAllClipsRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -214,7 +232,7 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.allClips helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call allClipsCall(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call allClipsCall(@javax.annotation.Nonnull TimelineAllClipsRequest timelineAllClipsRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -228,7 +246,7 @@ public class TimelineAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = timelineRequest;
+        Object localVarPostBody = timelineAllClipsRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Timeline.allClips";
@@ -260,21 +278,21 @@ public class TimelineAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call allClipsValidateBeforeCall(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'timelineRequest' is set
-        if (timelineRequest == null) {
-            throw new ApiException("Missing the required parameter 'timelineRequest' when calling allClips(Async)");
+    private okhttp3.Call allClipsValidateBeforeCall(@javax.annotation.Nonnull TimelineAllClipsRequest timelineAllClipsRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'timelineAllClipsRequest' is set
+        if (timelineAllClipsRequest == null) {
+            throw new ApiException("Missing the required parameter 'timelineAllClipsRequest' when calling allClips(Async)");
         }
 
-        return allClipsCall(timelineRequest, _callback);
+        return allClipsCall(timelineAllClipsRequest, _callback);
 
     }
 
     /**
      * Return every clip in a timeline tree in shared time coordinates.
      * Return every clip in a timeline tree in shared time coordinates.
-     * @param timelineRequest  (required)
-     * @return HelperResult
+     * @param timelineAllClipsRequest  (required)
+     * @return TimelineClipListResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -283,16 +301,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.allClips helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult allClips(@javax.annotation.Nonnull TimelineRequest timelineRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _allClipsWithHttpInfo(timelineRequest);
+    public TimelineClipListResult allClips(@javax.annotation.Nonnull TimelineAllClipsRequest timelineAllClipsRequest) throws ApiException {
+        ApiResponse<TimelineClipListResult> localVarResp = _allClipsWithHttpInfo(timelineAllClipsRequest);
         return localVarResp.getData();
     }
 
     /**
      * Return every clip in a timeline tree in shared time coordinates.
      * Return every clip in a timeline tree in shared time coordinates.
-     * @param timelineRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param timelineAllClipsRequest  (required)
+     * @return ApiResponse&lt;TimelineClipListResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -301,16 +319,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.allClips helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _allClipsWithHttpInfo(@javax.annotation.Nonnull TimelineRequest timelineRequest) throws ApiException {
-        okhttp3.Call localVarCall = allClipsValidateBeforeCall(timelineRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<TimelineClipListResult> _allClipsWithHttpInfo(@javax.annotation.Nonnull TimelineAllClipsRequest timelineAllClipsRequest) throws ApiException {
+        okhttp3.Call localVarCall = allClipsValidateBeforeCall(timelineAllClipsRequest, null);
+        Type localVarReturnType = new TypeToken<TimelineClipListResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Return every clip in a timeline tree in shared time coordinates. (asynchronously)
      * Return every clip in a timeline tree in shared time coordinates.
-     * @param timelineRequest  (required)
+     * @param timelineAllClipsRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -321,10 +339,10 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.allClips helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call allClipsAsync(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call allClipsAsync(@javax.annotation.Nonnull TimelineAllClipsRequest timelineAllClipsRequest, final ApiCallback<TimelineClipListResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = allClipsValidateBeforeCall(timelineRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = allClipsValidateBeforeCall(timelineAllClipsRequest, _callback);
+        Type localVarReturnType = new TypeToken<TimelineClipListResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -457,7 +475,7 @@ public class TimelineAPI {
     }
     /**
      * Build call for callNew
-     * @param timelineRequest  (required)
+     * @param body  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -468,7 +486,7 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.new helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call callNewCall(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call callNewCall(@javax.annotation.Nonnull Object body, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -482,7 +500,7 @@ public class TimelineAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = timelineRequest;
+        Object localVarPostBody = body;
 
         // create path and map variables
         String localVarPath = "/bridge/Timeline.new";
@@ -514,21 +532,21 @@ public class TimelineAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call callNewValidateBeforeCall(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'timelineRequest' is set
-        if (timelineRequest == null) {
-            throw new ApiException("Missing the required parameter 'timelineRequest' when calling callNew(Async)");
+    private okhttp3.Call callNewValidateBeforeCall(@javax.annotation.Nonnull Object body, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'body' is set
+        if (body == null) {
+            throw new ApiException("Missing the required parameter 'body' when calling callNew(Async)");
         }
 
-        return callNewCall(timelineRequest, _callback);
+        return callNewCall(body, _callback);
 
     }
 
     /**
      * Create an empty timeline model.
      * Create an empty timeline model.
-     * @param timelineRequest  (required)
-     * @return HelperResult
+     * @param body  (required)
+     * @return TimelineResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -537,16 +555,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.new helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult callNew(@javax.annotation.Nonnull TimelineRequest timelineRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _callNewWithHttpInfo(timelineRequest);
+    public TimelineResult callNew(@javax.annotation.Nonnull Object body) throws ApiException {
+        ApiResponse<TimelineResult> localVarResp = _callNewWithHttpInfo(body);
         return localVarResp.getData();
     }
 
     /**
      * Create an empty timeline model.
      * Create an empty timeline model.
-     * @param timelineRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param body  (required)
+     * @return ApiResponse&lt;TimelineResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -555,16 +573,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.new helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _callNewWithHttpInfo(@javax.annotation.Nonnull TimelineRequest timelineRequest) throws ApiException {
-        okhttp3.Call localVarCall = callNewValidateBeforeCall(timelineRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<TimelineResult> _callNewWithHttpInfo(@javax.annotation.Nonnull Object body) throws ApiException {
+        okhttp3.Call localVarCall = callNewValidateBeforeCall(body, null);
+        Type localVarReturnType = new TypeToken<TimelineResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Create an empty timeline model. (asynchronously)
      * Create an empty timeline model.
-     * @param timelineRequest  (required)
+     * @param body  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -575,16 +593,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.new helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call callNewAsync(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call callNewAsync(@javax.annotation.Nonnull Object body, final ApiCallback<TimelineResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = callNewValidateBeforeCall(timelineRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = callNewValidateBeforeCall(body, _callback);
+        Type localVarReturnType = new TypeToken<TimelineResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for childCount
-     * @param timelineRequest  (required)
+     * @param timelineChildCountRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -595,7 +613,7 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.childCount helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call childCountCall(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call childCountCall(@javax.annotation.Nonnull TimelineChildCountRequest timelineChildCountRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -609,7 +627,7 @@ public class TimelineAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = timelineRequest;
+        Object localVarPostBody = timelineChildCountRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Timeline.childCount";
@@ -641,21 +659,21 @@ public class TimelineAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call childCountValidateBeforeCall(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'timelineRequest' is set
-        if (timelineRequest == null) {
-            throw new ApiException("Missing the required parameter 'timelineRequest' when calling childCount(Async)");
+    private okhttp3.Call childCountValidateBeforeCall(@javax.annotation.Nonnull TimelineChildCountRequest timelineChildCountRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'timelineChildCountRequest' is set
+        if (timelineChildCountRequest == null) {
+            throw new ApiException("Missing the required parameter 'timelineChildCountRequest' when calling childCount(Async)");
         }
 
-        return childCountCall(timelineRequest, _callback);
+        return childCountCall(timelineChildCountRequest, _callback);
 
     }
 
     /**
      * Return the number of direct child timelines.
      * Return the number of direct child timelines.
-     * @param timelineRequest  (required)
-     * @return HelperResult
+     * @param timelineChildCountRequest  (required)
+     * @return ScalarResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -664,16 +682,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.childCount helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult childCount(@javax.annotation.Nonnull TimelineRequest timelineRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _childCountWithHttpInfo(timelineRequest);
+    public ScalarResult childCount(@javax.annotation.Nonnull TimelineChildCountRequest timelineChildCountRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _childCountWithHttpInfo(timelineChildCountRequest);
         return localVarResp.getData();
     }
 
     /**
      * Return the number of direct child timelines.
      * Return the number of direct child timelines.
-     * @param timelineRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param timelineChildCountRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -682,16 +700,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.childCount helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _childCountWithHttpInfo(@javax.annotation.Nonnull TimelineRequest timelineRequest) throws ApiException {
-        okhttp3.Call localVarCall = childCountValidateBeforeCall(timelineRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<ScalarResult> _childCountWithHttpInfo(@javax.annotation.Nonnull TimelineChildCountRequest timelineChildCountRequest) throws ApiException {
+        okhttp3.Call localVarCall = childCountValidateBeforeCall(timelineChildCountRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Return the number of direct child timelines. (asynchronously)
      * Return the number of direct child timelines.
-     * @param timelineRequest  (required)
+     * @param timelineChildCountRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -702,16 +720,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.childCount helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call childCountAsync(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call childCountAsync(@javax.annotation.Nonnull TimelineChildCountRequest timelineChildCountRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = childCountValidateBeforeCall(timelineRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = childCountValidateBeforeCall(timelineChildCountRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for clipCount
-     * @param timelineRequest  (required)
+     * @param timelineClipCountRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -722,7 +740,7 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.clipCount helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call clipCountCall(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call clipCountCall(@javax.annotation.Nonnull TimelineClipCountRequest timelineClipCountRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -736,7 +754,7 @@ public class TimelineAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = timelineRequest;
+        Object localVarPostBody = timelineClipCountRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Timeline.clipCount";
@@ -768,21 +786,21 @@ public class TimelineAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call clipCountValidateBeforeCall(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'timelineRequest' is set
-        if (timelineRequest == null) {
-            throw new ApiException("Missing the required parameter 'timelineRequest' when calling clipCount(Async)");
+    private okhttp3.Call clipCountValidateBeforeCall(@javax.annotation.Nonnull TimelineClipCountRequest timelineClipCountRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'timelineClipCountRequest' is set
+        if (timelineClipCountRequest == null) {
+            throw new ApiException("Missing the required parameter 'timelineClipCountRequest' when calling clipCount(Async)");
         }
 
-        return clipCountCall(timelineRequest, _callback);
+        return clipCountCall(timelineClipCountRequest, _callback);
 
     }
 
     /**
      * Return the total number of clips across a timeline tree.
      * Return the total number of clips across a timeline tree.
-     * @param timelineRequest  (required)
-     * @return HelperResult
+     * @param timelineClipCountRequest  (required)
+     * @return ScalarResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -791,16 +809,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.clipCount helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult clipCount(@javax.annotation.Nonnull TimelineRequest timelineRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _clipCountWithHttpInfo(timelineRequest);
+    public ScalarResult clipCount(@javax.annotation.Nonnull TimelineClipCountRequest timelineClipCountRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _clipCountWithHttpInfo(timelineClipCountRequest);
         return localVarResp.getData();
     }
 
     /**
      * Return the total number of clips across a timeline tree.
      * Return the total number of clips across a timeline tree.
-     * @param timelineRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param timelineClipCountRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -809,16 +827,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.clipCount helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _clipCountWithHttpInfo(@javax.annotation.Nonnull TimelineRequest timelineRequest) throws ApiException {
-        okhttp3.Call localVarCall = clipCountValidateBeforeCall(timelineRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<ScalarResult> _clipCountWithHttpInfo(@javax.annotation.Nonnull TimelineClipCountRequest timelineClipCountRequest) throws ApiException {
+        okhttp3.Call localVarCall = clipCountValidateBeforeCall(timelineClipCountRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Return the total number of clips across a timeline tree. (asynchronously)
      * Return the total number of clips across a timeline tree.
-     * @param timelineRequest  (required)
+     * @param timelineClipCountRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -829,16 +847,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.clipCount helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call clipCountAsync(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call clipCountAsync(@javax.annotation.Nonnull TimelineClipCountRequest timelineClipCountRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = clipCountValidateBeforeCall(timelineRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = clipCountValidateBeforeCall(timelineClipCountRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for duration
-     * @param timelineRequest  (required)
+     * @param timelineDurationRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -849,7 +867,7 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.duration helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call durationCall(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call durationCall(@javax.annotation.Nonnull TimelineDurationRequest timelineDurationRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -863,7 +881,7 @@ public class TimelineAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = timelineRequest;
+        Object localVarPostBody = timelineDurationRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Timeline.duration";
@@ -895,21 +913,21 @@ public class TimelineAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call durationValidateBeforeCall(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'timelineRequest' is set
-        if (timelineRequest == null) {
-            throw new ApiException("Missing the required parameter 'timelineRequest' when calling duration(Async)");
+    private okhttp3.Call durationValidateBeforeCall(@javax.annotation.Nonnull TimelineDurationRequest timelineDurationRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'timelineDurationRequest' is set
+        if (timelineDurationRequest == null) {
+            throw new ApiException("Missing the required parameter 'timelineDurationRequest' when calling duration(Async)");
         }
 
-        return durationCall(timelineRequest, _callback);
+        return durationCall(timelineDurationRequest, _callback);
 
     }
 
     /**
      * Return a timeline tree&#39;s latest clip end time.
      * Return a timeline tree&#39;s latest clip end time.
-     * @param timelineRequest  (required)
-     * @return HelperResult
+     * @param timelineDurationRequest  (required)
+     * @return ScalarResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -918,16 +936,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.duration helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult duration(@javax.annotation.Nonnull TimelineRequest timelineRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _durationWithHttpInfo(timelineRequest);
+    public ScalarResult duration(@javax.annotation.Nonnull TimelineDurationRequest timelineDurationRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _durationWithHttpInfo(timelineDurationRequest);
         return localVarResp.getData();
     }
 
     /**
      * Return a timeline tree&#39;s latest clip end time.
      * Return a timeline tree&#39;s latest clip end time.
-     * @param timelineRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param timelineDurationRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -936,16 +954,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.duration helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _durationWithHttpInfo(@javax.annotation.Nonnull TimelineRequest timelineRequest) throws ApiException {
-        okhttp3.Call localVarCall = durationValidateBeforeCall(timelineRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<ScalarResult> _durationWithHttpInfo(@javax.annotation.Nonnull TimelineDurationRequest timelineDurationRequest) throws ApiException {
+        okhttp3.Call localVarCall = durationValidateBeforeCall(timelineDurationRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Return a timeline tree&#39;s latest clip end time. (asynchronously)
      * Return a timeline tree&#39;s latest clip end time.
-     * @param timelineRequest  (required)
+     * @param timelineDurationRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -956,16 +974,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.duration helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call durationAsync(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call durationAsync(@javax.annotation.Nonnull TimelineDurationRequest timelineDurationRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = durationValidateBeforeCall(timelineRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = durationValidateBeforeCall(timelineDurationRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for flush
-     * @param timelineRequest  (required)
+     * @param timelineFlushRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -976,7 +994,7 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.flush helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call flushCall(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call flushCall(@javax.annotation.Nonnull TimelineFlushRequest timelineFlushRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -990,7 +1008,7 @@ public class TimelineAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = timelineRequest;
+        Object localVarPostBody = timelineFlushRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Timeline.flush";
@@ -1022,21 +1040,21 @@ public class TimelineAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call flushValidateBeforeCall(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'timelineRequest' is set
-        if (timelineRequest == null) {
-            throw new ApiException("Missing the required parameter 'timelineRequest' when calling flush(Async)");
+    private okhttp3.Call flushValidateBeforeCall(@javax.annotation.Nonnull TimelineFlushRequest timelineFlushRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'timelineFlushRequest' is set
+        if (timelineFlushRequest == null) {
+            throw new ApiException("Missing the required parameter 'timelineFlushRequest' when calling flush(Async)");
         }
 
-        return flushCall(timelineRequest, _callback);
+        return flushCall(timelineFlushRequest, _callback);
 
     }
 
     /**
      * Flatten a timeline tree and resolve every clip to absolute time.
      * Flatten a timeline tree and resolve every clip to absolute time.
-     * @param timelineRequest  (required)
-     * @return HelperResult
+     * @param timelineFlushRequest  (required)
+     * @return TimelineResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1045,16 +1063,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.flush helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult flush(@javax.annotation.Nonnull TimelineRequest timelineRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _flushWithHttpInfo(timelineRequest);
+    public TimelineResult flush(@javax.annotation.Nonnull TimelineFlushRequest timelineFlushRequest) throws ApiException {
+        ApiResponse<TimelineResult> localVarResp = _flushWithHttpInfo(timelineFlushRequest);
         return localVarResp.getData();
     }
 
     /**
      * Flatten a timeline tree and resolve every clip to absolute time.
      * Flatten a timeline tree and resolve every clip to absolute time.
-     * @param timelineRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param timelineFlushRequest  (required)
+     * @return ApiResponse&lt;TimelineResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1063,16 +1081,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.flush helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _flushWithHttpInfo(@javax.annotation.Nonnull TimelineRequest timelineRequest) throws ApiException {
-        okhttp3.Call localVarCall = flushValidateBeforeCall(timelineRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<TimelineResult> _flushWithHttpInfo(@javax.annotation.Nonnull TimelineFlushRequest timelineFlushRequest) throws ApiException {
+        okhttp3.Call localVarCall = flushValidateBeforeCall(timelineFlushRequest, null);
+        Type localVarReturnType = new TypeToken<TimelineResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Flatten a timeline tree and resolve every clip to absolute time. (asynchronously)
      * Flatten a timeline tree and resolve every clip to absolute time.
-     * @param timelineRequest  (required)
+     * @param timelineFlushRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1083,16 +1101,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.flush helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call flushAsync(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call flushAsync(@javax.annotation.Nonnull TimelineFlushRequest timelineFlushRequest, final ApiCallback<TimelineResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = flushValidateBeforeCall(timelineRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = flushValidateBeforeCall(timelineFlushRequest, _callback);
+        Type localVarReturnType = new TypeToken<TimelineResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for group
-     * @param timelineRequest  (required)
+     * @param timelineGroupRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1103,7 +1121,7 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.group helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call groupCall(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call groupCall(@javax.annotation.Nonnull TimelineGroupRequest timelineGroupRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1117,7 +1135,7 @@ public class TimelineAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = timelineRequest;
+        Object localVarPostBody = timelineGroupRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Timeline.group";
@@ -1149,21 +1167,21 @@ public class TimelineAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call groupValidateBeforeCall(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'timelineRequest' is set
-        if (timelineRequest == null) {
-            throw new ApiException("Missing the required parameter 'timelineRequest' when calling group(Async)");
+    private okhttp3.Call groupValidateBeforeCall(@javax.annotation.Nonnull TimelineGroupRequest timelineGroupRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'timelineGroupRequest' is set
+        if (timelineGroupRequest == null) {
+            throw new ApiException("Missing the required parameter 'timelineGroupRequest' when calling group(Async)");
         }
 
-        return groupCall(timelineRequest, _callback);
+        return groupCall(timelineGroupRequest, _callback);
 
     }
 
     /**
      * Add a child timeline group and return the updated timeline.
      * Add a child timeline group and return the updated timeline.
-     * @param timelineRequest  (required)
-     * @return HelperResult
+     * @param timelineGroupRequest  (required)
+     * @return TimelineResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1172,16 +1190,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.group helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult group(@javax.annotation.Nonnull TimelineRequest timelineRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _groupWithHttpInfo(timelineRequest);
+    public TimelineResult group(@javax.annotation.Nonnull TimelineGroupRequest timelineGroupRequest) throws ApiException {
+        ApiResponse<TimelineResult> localVarResp = _groupWithHttpInfo(timelineGroupRequest);
         return localVarResp.getData();
     }
 
     /**
      * Add a child timeline group and return the updated timeline.
      * Add a child timeline group and return the updated timeline.
-     * @param timelineRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param timelineGroupRequest  (required)
+     * @return ApiResponse&lt;TimelineResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1190,16 +1208,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.group helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _groupWithHttpInfo(@javax.annotation.Nonnull TimelineRequest timelineRequest) throws ApiException {
-        okhttp3.Call localVarCall = groupValidateBeforeCall(timelineRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<TimelineResult> _groupWithHttpInfo(@javax.annotation.Nonnull TimelineGroupRequest timelineGroupRequest) throws ApiException {
+        okhttp3.Call localVarCall = groupValidateBeforeCall(timelineGroupRequest, null);
+        Type localVarReturnType = new TypeToken<TimelineResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Add a child timeline group and return the updated timeline. (asynchronously)
      * Add a child timeline group and return the updated timeline.
-     * @param timelineRequest  (required)
+     * @param timelineGroupRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1210,16 +1228,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.group helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call groupAsync(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call groupAsync(@javax.annotation.Nonnull TimelineGroupRequest timelineGroupRequest, final ApiCallback<TimelineResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = groupValidateBeforeCall(timelineRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = groupValidateBeforeCall(timelineGroupRequest, _callback);
+        Type localVarReturnType = new TypeToken<TimelineResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for merge
-     * @param timelineRequest  (required)
+     * @param timelineMergeRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1230,7 +1248,7 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.merge helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call mergeCall(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call mergeCall(@javax.annotation.Nonnull TimelineMergeRequest timelineMergeRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1244,7 +1262,7 @@ public class TimelineAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = timelineRequest;
+        Object localVarPostBody = timelineMergeRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Timeline.merge";
@@ -1276,21 +1294,21 @@ public class TimelineAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call mergeValidateBeforeCall(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'timelineRequest' is set
-        if (timelineRequest == null) {
-            throw new ApiException("Missing the required parameter 'timelineRequest' when calling merge(Async)");
+    private okhttp3.Call mergeValidateBeforeCall(@javax.annotation.Nonnull TimelineMergeRequest timelineMergeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'timelineMergeRequest' is set
+        if (timelineMergeRequest == null) {
+            throw new ApiException("Missing the required parameter 'timelineMergeRequest' when calling merge(Async)");
         }
 
-        return mergeCall(timelineRequest, _callback);
+        return mergeCall(timelineMergeRequest, _callback);
 
     }
 
     /**
      * Overlay another timeline&#39;s clips and children onto a timeline.
      * Overlay another timeline&#39;s clips and children onto a timeline.
-     * @param timelineRequest  (required)
-     * @return HelperResult
+     * @param timelineMergeRequest  (required)
+     * @return TimelineResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1299,16 +1317,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.merge helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult merge(@javax.annotation.Nonnull TimelineRequest timelineRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _mergeWithHttpInfo(timelineRequest);
+    public TimelineResult merge(@javax.annotation.Nonnull TimelineMergeRequest timelineMergeRequest) throws ApiException {
+        ApiResponse<TimelineResult> localVarResp = _mergeWithHttpInfo(timelineMergeRequest);
         return localVarResp.getData();
     }
 
     /**
      * Overlay another timeline&#39;s clips and children onto a timeline.
      * Overlay another timeline&#39;s clips and children onto a timeline.
-     * @param timelineRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param timelineMergeRequest  (required)
+     * @return ApiResponse&lt;TimelineResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1317,16 +1335,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.merge helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _mergeWithHttpInfo(@javax.annotation.Nonnull TimelineRequest timelineRequest) throws ApiException {
-        okhttp3.Call localVarCall = mergeValidateBeforeCall(timelineRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<TimelineResult> _mergeWithHttpInfo(@javax.annotation.Nonnull TimelineMergeRequest timelineMergeRequest) throws ApiException {
+        okhttp3.Call localVarCall = mergeValidateBeforeCall(timelineMergeRequest, null);
+        Type localVarReturnType = new TypeToken<TimelineResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Overlay another timeline&#39;s clips and children onto a timeline. (asynchronously)
      * Overlay another timeline&#39;s clips and children onto a timeline.
-     * @param timelineRequest  (required)
+     * @param timelineMergeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1337,16 +1355,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.merge helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call mergeAsync(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call mergeAsync(@javax.annotation.Nonnull TimelineMergeRequest timelineMergeRequest, final ApiCallback<TimelineResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = mergeValidateBeforeCall(timelineRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = mergeValidateBeforeCall(timelineMergeRequest, _callback);
+        Type localVarReturnType = new TypeToken<TimelineResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for repeat
-     * @param timelineRequest  (required)
+     * @param timelineRepeatRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1357,7 +1375,7 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.repeat helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call repeatCall(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call repeatCall(@javax.annotation.Nonnull TimelineRepeatRequest timelineRepeatRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1371,7 +1389,7 @@ public class TimelineAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = timelineRequest;
+        Object localVarPostBody = timelineRepeatRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Timeline.repeat";
@@ -1403,21 +1421,21 @@ public class TimelineAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call repeatValidateBeforeCall(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'timelineRequest' is set
-        if (timelineRequest == null) {
-            throw new ApiException("Missing the required parameter 'timelineRequest' when calling repeat(Async)");
+    private okhttp3.Call repeatValidateBeforeCall(@javax.annotation.Nonnull TimelineRepeatRequest timelineRepeatRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'timelineRepeatRequest' is set
+        if (timelineRepeatRequest == null) {
+            throw new ApiException("Missing the required parameter 'timelineRepeatRequest' when calling repeat(Async)");
         }
 
-        return repeatCall(timelineRequest, _callback);
+        return repeatCall(timelineRepeatRequest, _callback);
 
     }
 
     /**
      * Tile a timeline several times, optionally ping-ponging alternate copies.
      * Tile a timeline several times, optionally ping-ponging alternate copies.
-     * @param timelineRequest  (required)
-     * @return HelperResult
+     * @param timelineRepeatRequest  (required)
+     * @return TimelineResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1426,16 +1444,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.repeat helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult repeat(@javax.annotation.Nonnull TimelineRequest timelineRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _repeatWithHttpInfo(timelineRequest);
+    public TimelineResult repeat(@javax.annotation.Nonnull TimelineRepeatRequest timelineRepeatRequest) throws ApiException {
+        ApiResponse<TimelineResult> localVarResp = _repeatWithHttpInfo(timelineRepeatRequest);
         return localVarResp.getData();
     }
 
     /**
      * Tile a timeline several times, optionally ping-ponging alternate copies.
      * Tile a timeline several times, optionally ping-ponging alternate copies.
-     * @param timelineRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param timelineRepeatRequest  (required)
+     * @return ApiResponse&lt;TimelineResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1444,16 +1462,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.repeat helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _repeatWithHttpInfo(@javax.annotation.Nonnull TimelineRequest timelineRequest) throws ApiException {
-        okhttp3.Call localVarCall = repeatValidateBeforeCall(timelineRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<TimelineResult> _repeatWithHttpInfo(@javax.annotation.Nonnull TimelineRepeatRequest timelineRepeatRequest) throws ApiException {
+        okhttp3.Call localVarCall = repeatValidateBeforeCall(timelineRepeatRequest, null);
+        Type localVarReturnType = new TypeToken<TimelineResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Tile a timeline several times, optionally ping-ponging alternate copies. (asynchronously)
      * Tile a timeline several times, optionally ping-ponging alternate copies.
-     * @param timelineRequest  (required)
+     * @param timelineRepeatRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1464,16 +1482,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.repeat helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call repeatAsync(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call repeatAsync(@javax.annotation.Nonnull TimelineRepeatRequest timelineRepeatRequest, final ApiCallback<TimelineResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = repeatValidateBeforeCall(timelineRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = repeatValidateBeforeCall(timelineRepeatRequest, _callback);
+        Type localVarReturnType = new TypeToken<TimelineResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for reverse
-     * @param timelineRequest  (required)
+     * @param timelineReverseRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1484,7 +1502,7 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.reverse helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call reverseCall(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call reverseCall(@javax.annotation.Nonnull TimelineReverseRequest timelineReverseRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1498,7 +1516,7 @@ public class TimelineAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = timelineRequest;
+        Object localVarPostBody = timelineReverseRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Timeline.reverse";
@@ -1530,21 +1548,21 @@ public class TimelineAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call reverseValidateBeforeCall(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'timelineRequest' is set
-        if (timelineRequest == null) {
-            throw new ApiException("Missing the required parameter 'timelineRequest' when calling reverse(Async)");
+    private okhttp3.Call reverseValidateBeforeCall(@javax.annotation.Nonnull TimelineReverseRequest timelineReverseRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'timelineReverseRequest' is set
+        if (timelineReverseRequest == null) {
+            throw new ApiException("Missing the required parameter 'timelineReverseRequest' when calling reverse(Async)");
         }
 
-        return reverseCall(timelineRequest, _callback);
+        return reverseCall(timelineReverseRequest, _callback);
 
     }
 
     /**
      * Reverse a timeline in time about a start and end time.
      * Reverse a timeline in time about a start and end time.
-     * @param timelineRequest  (required)
-     * @return HelperResult
+     * @param timelineReverseRequest  (required)
+     * @return TimelineResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1553,16 +1571,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.reverse helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult reverse(@javax.annotation.Nonnull TimelineRequest timelineRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _reverseWithHttpInfo(timelineRequest);
+    public TimelineResult reverse(@javax.annotation.Nonnull TimelineReverseRequest timelineReverseRequest) throws ApiException {
+        ApiResponse<TimelineResult> localVarResp = _reverseWithHttpInfo(timelineReverseRequest);
         return localVarResp.getData();
     }
 
     /**
      * Reverse a timeline in time about a start and end time.
      * Reverse a timeline in time about a start and end time.
-     * @param timelineRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param timelineReverseRequest  (required)
+     * @return ApiResponse&lt;TimelineResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1571,16 +1589,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.reverse helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _reverseWithHttpInfo(@javax.annotation.Nonnull TimelineRequest timelineRequest) throws ApiException {
-        okhttp3.Call localVarCall = reverseValidateBeforeCall(timelineRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<TimelineResult> _reverseWithHttpInfo(@javax.annotation.Nonnull TimelineReverseRequest timelineReverseRequest) throws ApiException {
+        okhttp3.Call localVarCall = reverseValidateBeforeCall(timelineReverseRequest, null);
+        Type localVarReturnType = new TypeToken<TimelineResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Reverse a timeline in time about a start and end time. (asynchronously)
      * Reverse a timeline in time about a start and end time.
-     * @param timelineRequest  (required)
+     * @param timelineReverseRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1591,16 +1609,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.reverse helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call reverseAsync(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call reverseAsync(@javax.annotation.Nonnull TimelineReverseRequest timelineReverseRequest, final ApiCallback<TimelineResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = reverseValidateBeforeCall(timelineRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = reverseValidateBeforeCall(timelineReverseRequest, _callback);
+        Type localVarReturnType = new TypeToken<TimelineResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for scale
-     * @param timelineRequest  (required)
+     * @param timelineScaleRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1611,7 +1629,7 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.scale helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call scaleCall(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call scaleCall(@javax.annotation.Nonnull TimelineScaleRequest timelineScaleRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1625,7 +1643,7 @@ public class TimelineAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = timelineRequest;
+        Object localVarPostBody = timelineScaleRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Timeline.scale";
@@ -1657,21 +1675,21 @@ public class TimelineAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call scaleValidateBeforeCall(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'timelineRequest' is set
-        if (timelineRequest == null) {
-            throw new ApiException("Missing the required parameter 'timelineRequest' when calling scale(Async)");
+    private okhttp3.Call scaleValidateBeforeCall(@javax.annotation.Nonnull TimelineScaleRequest timelineScaleRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'timelineScaleRequest' is set
+        if (timelineScaleRequest == null) {
+            throw new ApiException("Missing the required parameter 'timelineScaleRequest' when calling scale(Async)");
         }
 
-        return scaleCall(timelineRequest, _callback);
+        return scaleCall(timelineScaleRequest, _callback);
 
     }
 
     /**
      * Scale a timeline in time about an anchor by a factor.
      * Scale a timeline in time about an anchor by a factor.
-     * @param timelineRequest  (required)
-     * @return HelperResult
+     * @param timelineScaleRequest  (required)
+     * @return TimelineResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1680,16 +1698,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.scale helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult scale(@javax.annotation.Nonnull TimelineRequest timelineRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _scaleWithHttpInfo(timelineRequest);
+    public TimelineResult scale(@javax.annotation.Nonnull TimelineScaleRequest timelineScaleRequest) throws ApiException {
+        ApiResponse<TimelineResult> localVarResp = _scaleWithHttpInfo(timelineScaleRequest);
         return localVarResp.getData();
     }
 
     /**
      * Scale a timeline in time about an anchor by a factor.
      * Scale a timeline in time about an anchor by a factor.
-     * @param timelineRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param timelineScaleRequest  (required)
+     * @return ApiResponse&lt;TimelineResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1698,16 +1716,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.scale helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _scaleWithHttpInfo(@javax.annotation.Nonnull TimelineRequest timelineRequest) throws ApiException {
-        okhttp3.Call localVarCall = scaleValidateBeforeCall(timelineRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<TimelineResult> _scaleWithHttpInfo(@javax.annotation.Nonnull TimelineScaleRequest timelineScaleRequest) throws ApiException {
+        okhttp3.Call localVarCall = scaleValidateBeforeCall(timelineScaleRequest, null);
+        Type localVarReturnType = new TypeToken<TimelineResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Scale a timeline in time about an anchor by a factor. (asynchronously)
      * Scale a timeline in time about an anchor by a factor.
-     * @param timelineRequest  (required)
+     * @param timelineScaleRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1718,16 +1736,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.scale helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call scaleAsync(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call scaleAsync(@javax.annotation.Nonnull TimelineScaleRequest timelineScaleRequest, final ApiCallback<TimelineResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = scaleValidateBeforeCall(timelineRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = scaleValidateBeforeCall(timelineScaleRequest, _callback);
+        Type localVarReturnType = new TypeToken<TimelineResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for shift
-     * @param timelineRequest  (required)
+     * @param timelineShiftRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1738,7 +1756,7 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.shift helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call shiftCall(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call shiftCall(@javax.annotation.Nonnull TimelineShiftRequest timelineShiftRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1752,7 +1770,7 @@ public class TimelineAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = timelineRequest;
+        Object localVarPostBody = timelineShiftRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Timeline.shift";
@@ -1784,21 +1802,21 @@ public class TimelineAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call shiftValidateBeforeCall(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'timelineRequest' is set
-        if (timelineRequest == null) {
-            throw new ApiException("Missing the required parameter 'timelineRequest' when calling shift(Async)");
+    private okhttp3.Call shiftValidateBeforeCall(@javax.annotation.Nonnull TimelineShiftRequest timelineShiftRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'timelineShiftRequest' is set
+        if (timelineShiftRequest == null) {
+            throw new ApiException("Missing the required parameter 'timelineShiftRequest' when calling shift(Async)");
         }
 
-        return shiftCall(timelineRequest, _callback);
+        return shiftCall(timelineShiftRequest, _callback);
 
     }
 
     /**
      * Shift a timeline and its children by a delta in milliseconds.
      * Shift a timeline and its children by a delta in milliseconds.
-     * @param timelineRequest  (required)
-     * @return HelperResult
+     * @param timelineShiftRequest  (required)
+     * @return TimelineResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1807,16 +1825,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.shift helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult shift(@javax.annotation.Nonnull TimelineRequest timelineRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _shiftWithHttpInfo(timelineRequest);
+    public TimelineResult shift(@javax.annotation.Nonnull TimelineShiftRequest timelineShiftRequest) throws ApiException {
+        ApiResponse<TimelineResult> localVarResp = _shiftWithHttpInfo(timelineShiftRequest);
         return localVarResp.getData();
     }
 
     /**
      * Shift a timeline and its children by a delta in milliseconds.
      * Shift a timeline and its children by a delta in milliseconds.
-     * @param timelineRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param timelineShiftRequest  (required)
+     * @return ApiResponse&lt;TimelineResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1825,16 +1843,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.shift helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _shiftWithHttpInfo(@javax.annotation.Nonnull TimelineRequest timelineRequest) throws ApiException {
-        okhttp3.Call localVarCall = shiftValidateBeforeCall(timelineRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<TimelineResult> _shiftWithHttpInfo(@javax.annotation.Nonnull TimelineShiftRequest timelineShiftRequest) throws ApiException {
+        okhttp3.Call localVarCall = shiftValidateBeforeCall(timelineShiftRequest, null);
+        Type localVarReturnType = new TypeToken<TimelineResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Shift a timeline and its children by a delta in milliseconds. (asynchronously)
      * Shift a timeline and its children by a delta in milliseconds.
-     * @param timelineRequest  (required)
+     * @param timelineShiftRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1845,16 +1863,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.shift helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call shiftAsync(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call shiftAsync(@javax.annotation.Nonnull TimelineShiftRequest timelineShiftRequest, final ApiCallback<TimelineResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = shiftValidateBeforeCall(timelineRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = shiftValidateBeforeCall(timelineShiftRequest, _callback);
+        Type localVarReturnType = new TypeToken<TimelineResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for slice
-     * @param timelineRequest  (required)
+     * @param timelineSliceRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1865,7 +1883,7 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.slice helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call sliceCall(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call sliceCall(@javax.annotation.Nonnull TimelineSliceRequest timelineSliceRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1879,7 +1897,7 @@ public class TimelineAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = timelineRequest;
+        Object localVarPostBody = timelineSliceRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Timeline.slice";
@@ -1911,21 +1929,21 @@ public class TimelineAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call sliceValidateBeforeCall(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'timelineRequest' is set
-        if (timelineRequest == null) {
-            throw new ApiException("Missing the required parameter 'timelineRequest' when calling slice(Async)");
+    private okhttp3.Call sliceValidateBeforeCall(@javax.annotation.Nonnull TimelineSliceRequest timelineSliceRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'timelineSliceRequest' is set
+        if (timelineSliceRequest == null) {
+            throw new ApiException("Missing the required parameter 'timelineSliceRequest' when calling slice(Async)");
         }
 
-        return sliceCall(timelineRequest, _callback);
+        return sliceCall(timelineSliceRequest, _callback);
 
     }
 
     /**
      * Extract a sub-timeline over a time range and rebase it to zero.
      * Extract a sub-timeline over a time range and rebase it to zero.
-     * @param timelineRequest  (required)
-     * @return HelperResult
+     * @param timelineSliceRequest  (required)
+     * @return TimelineResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1934,16 +1952,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.slice helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult slice(@javax.annotation.Nonnull TimelineRequest timelineRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _sliceWithHttpInfo(timelineRequest);
+    public TimelineResult slice(@javax.annotation.Nonnull TimelineSliceRequest timelineSliceRequest) throws ApiException {
+        ApiResponse<TimelineResult> localVarResp = _sliceWithHttpInfo(timelineSliceRequest);
         return localVarResp.getData();
     }
 
     /**
      * Extract a sub-timeline over a time range and rebase it to zero.
      * Extract a sub-timeline over a time range and rebase it to zero.
-     * @param timelineRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param timelineSliceRequest  (required)
+     * @return ApiResponse&lt;TimelineResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1952,16 +1970,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.slice helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _sliceWithHttpInfo(@javax.annotation.Nonnull TimelineRequest timelineRequest) throws ApiException {
-        okhttp3.Call localVarCall = sliceValidateBeforeCall(timelineRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<TimelineResult> _sliceWithHttpInfo(@javax.annotation.Nonnull TimelineSliceRequest timelineSliceRequest) throws ApiException {
+        okhttp3.Call localVarCall = sliceValidateBeforeCall(timelineSliceRequest, null);
+        Type localVarReturnType = new TypeToken<TimelineResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Extract a sub-timeline over a time range and rebase it to zero. (asynchronously)
      * Extract a sub-timeline over a time range and rebase it to zero.
-     * @param timelineRequest  (required)
+     * @param timelineSliceRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1972,16 +1990,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.slice helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call sliceAsync(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call sliceAsync(@javax.annotation.Nonnull TimelineSliceRequest timelineSliceRequest, final ApiCallback<TimelineResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = sliceValidateBeforeCall(timelineRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = sliceValidateBeforeCall(timelineSliceRequest, _callback);
+        Type localVarReturnType = new TypeToken<TimelineResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for stagger
-     * @param timelineRequest  (required)
+     * @param timelineStaggerRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1992,7 +2010,7 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.stagger helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call staggerCall(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call staggerCall(@javax.annotation.Nonnull TimelineStaggerRequest timelineStaggerRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -2006,7 +2024,7 @@ public class TimelineAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = timelineRequest;
+        Object localVarPostBody = timelineStaggerRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Timeline.stagger";
@@ -2038,21 +2056,21 @@ public class TimelineAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call staggerValidateBeforeCall(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'timelineRequest' is set
-        if (timelineRequest == null) {
-            throw new ApiException("Missing the required parameter 'timelineRequest' when calling stagger(Async)");
+    private okhttp3.Call staggerValidateBeforeCall(@javax.annotation.Nonnull TimelineStaggerRequest timelineStaggerRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'timelineStaggerRequest' is set
+        if (timelineStaggerRequest == null) {
+            throw new ApiException("Missing the required parameter 'timelineStaggerRequest' when calling stagger(Async)");
         }
 
-        return staggerCall(timelineRequest, _callback);
+        return staggerCall(timelineStaggerRequest, _callback);
 
     }
 
     /**
      * Offset each clip in a timeline by an index times a step.
      * Offset each clip in a timeline by an index times a step.
-     * @param timelineRequest  (required)
-     * @return HelperResult
+     * @param timelineStaggerRequest  (required)
+     * @return TimelineResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2061,16 +2079,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.stagger helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult stagger(@javax.annotation.Nonnull TimelineRequest timelineRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _staggerWithHttpInfo(timelineRequest);
+    public TimelineResult stagger(@javax.annotation.Nonnull TimelineStaggerRequest timelineStaggerRequest) throws ApiException {
+        ApiResponse<TimelineResult> localVarResp = _staggerWithHttpInfo(timelineStaggerRequest);
         return localVarResp.getData();
     }
 
     /**
      * Offset each clip in a timeline by an index times a step.
      * Offset each clip in a timeline by an index times a step.
-     * @param timelineRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param timelineStaggerRequest  (required)
+     * @return ApiResponse&lt;TimelineResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2079,16 +2097,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.stagger helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _staggerWithHttpInfo(@javax.annotation.Nonnull TimelineRequest timelineRequest) throws ApiException {
-        okhttp3.Call localVarCall = staggerValidateBeforeCall(timelineRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<TimelineResult> _staggerWithHttpInfo(@javax.annotation.Nonnull TimelineStaggerRequest timelineStaggerRequest) throws ApiException {
+        okhttp3.Call localVarCall = staggerValidateBeforeCall(timelineStaggerRequest, null);
+        Type localVarReturnType = new TypeToken<TimelineResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Offset each clip in a timeline by an index times a step. (asynchronously)
      * Offset each clip in a timeline by an index times a step.
-     * @param timelineRequest  (required)
+     * @param timelineStaggerRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -2099,16 +2117,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.stagger helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call staggerAsync(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call staggerAsync(@javax.annotation.Nonnull TimelineStaggerRequest timelineStaggerRequest, final ApiCallback<TimelineResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = staggerValidateBeforeCall(timelineRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = staggerValidateBeforeCall(timelineStaggerRequest, _callback);
+        Type localVarReturnType = new TypeToken<TimelineResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for timeRange
-     * @param timelineRequest  (required)
+     * @param timelineTimeRangeRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -2119,7 +2137,7 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.timeRange helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call timeRangeCall(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call timeRangeCall(@javax.annotation.Nonnull TimelineTimeRangeRequest timelineTimeRangeRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -2133,7 +2151,7 @@ public class TimelineAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = timelineRequest;
+        Object localVarPostBody = timelineTimeRangeRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Timeline.timeRange";
@@ -2165,21 +2183,21 @@ public class TimelineAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call timeRangeValidateBeforeCall(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'timelineRequest' is set
-        if (timelineRequest == null) {
-            throw new ApiException("Missing the required parameter 'timelineRequest' when calling timeRange(Async)");
+    private okhttp3.Call timeRangeValidateBeforeCall(@javax.annotation.Nonnull TimelineTimeRangeRequest timelineTimeRangeRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'timelineTimeRangeRequest' is set
+        if (timelineTimeRangeRequest == null) {
+            throw new ApiException("Missing the required parameter 'timelineTimeRangeRequest' when calling timeRange(Async)");
         }
 
-        return timeRangeCall(timelineRequest, _callback);
+        return timeRangeCall(timelineTimeRangeRequest, _callback);
 
     }
 
     /**
      * Return a timeline&#39;s occupied start and end time, or null when empty.
      * Return a timeline&#39;s occupied start and end time, or null when empty.
-     * @param timelineRequest  (required)
-     * @return HelperResult
+     * @param timelineTimeRangeRequest  (required)
+     * @return OptionalTimeRangeResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2188,16 +2206,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.timeRange helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult timeRange(@javax.annotation.Nonnull TimelineRequest timelineRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _timeRangeWithHttpInfo(timelineRequest);
+    public OptionalTimeRangeResult timeRange(@javax.annotation.Nonnull TimelineTimeRangeRequest timelineTimeRangeRequest) throws ApiException {
+        ApiResponse<OptionalTimeRangeResult> localVarResp = _timeRangeWithHttpInfo(timelineTimeRangeRequest);
         return localVarResp.getData();
     }
 
     /**
      * Return a timeline&#39;s occupied start and end time, or null when empty.
      * Return a timeline&#39;s occupied start and end time, or null when empty.
-     * @param timelineRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param timelineTimeRangeRequest  (required)
+     * @return ApiResponse&lt;OptionalTimeRangeResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2206,16 +2224,16 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.timeRange helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _timeRangeWithHttpInfo(@javax.annotation.Nonnull TimelineRequest timelineRequest) throws ApiException {
-        okhttp3.Call localVarCall = timeRangeValidateBeforeCall(timelineRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<OptionalTimeRangeResult> _timeRangeWithHttpInfo(@javax.annotation.Nonnull TimelineTimeRangeRequest timelineTimeRangeRequest) throws ApiException {
+        okhttp3.Call localVarCall = timeRangeValidateBeforeCall(timelineTimeRangeRequest, null);
+        Type localVarReturnType = new TypeToken<OptionalTimeRangeResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Return a timeline&#39;s occupied start and end time, or null when empty. (asynchronously)
      * Return a timeline&#39;s occupied start and end time, or null when empty.
-     * @param timelineRequest  (required)
+     * @param timelineTimeRangeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -2226,10 +2244,10 @@ public class TimelineAPI {
         <tr><td> 200 </td><td> The Timeline.timeRange helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call timeRangeAsync(@javax.annotation.Nonnull TimelineRequest timelineRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call timeRangeAsync(@javax.annotation.Nonnull TimelineTimeRangeRequest timelineTimeRangeRequest, final ApiCallback<OptionalTimeRangeResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = timeRangeValidateBeforeCall(timelineRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = timeRangeValidateBeforeCall(timelineTimeRangeRequest, _callback);
+        Type localVarReturnType = new TypeToken<OptionalTimeRangeResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

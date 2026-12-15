@@ -27,7 +27,24 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
-import moe.tochi.osbtk.model.CommandHelperRequest;
+import moe.tochi.osbtk.model.CommandAlignCommandsRequest;
+import moe.tochi.osbtk.model.CommandApplyBezierRequest;
+import moe.tochi.osbtk.model.CommandApplyEasingRequest;
+import moe.tochi.osbtk.model.CommandDuplicateCommandsRequest;
+import moe.tochi.osbtk.model.CommandFilterCommandsRequest;
+import moe.tochi.osbtk.model.CommandFlattenCommandsRequest;
+import moe.tochi.osbtk.model.CommandListResult;
+import moe.tochi.osbtk.model.CommandMapCommandsRequest;
+import moe.tochi.osbtk.model.CommandMergeCommandsRequest;
+import moe.tochi.osbtk.model.CommandQuantizeCommandsRequest;
+import moe.tochi.osbtk.model.CommandRandomizeCommandsRequest;
+import moe.tochi.osbtk.model.CommandRemoveCommandsRequest;
+import moe.tochi.osbtk.model.CommandReverseCommandsRequest;
+import moe.tochi.osbtk.model.CommandScaleCommandsRequest;
+import moe.tochi.osbtk.model.CommandSelectCommandsRequest;
+import moe.tochi.osbtk.model.CommandSetEasingRequest;
+import moe.tochi.osbtk.model.CommandShiftCommandsRequest;
+import moe.tochi.osbtk.model.CommandSplitCommandsRequest;
 import moe.tochi.osbtk.model.HelperRequest;
 import moe.tochi.osbtk.model.HelperResult;
 
@@ -76,7 +93,7 @@ public class CommandAPI {
 
     /**
      * Build call for alignCommands
-     * @param commandHelperRequest  (required)
+     * @param commandAlignCommandsRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -87,7 +104,7 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.alignCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call alignCommandsCall(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call alignCommandsCall(@javax.annotation.Nonnull CommandAlignCommandsRequest commandAlignCommandsRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -101,7 +118,7 @@ public class CommandAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = commandHelperRequest;
+        Object localVarPostBody = commandAlignCommandsRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Command.alignCommands";
@@ -133,21 +150,21 @@ public class CommandAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call alignCommandsValidateBeforeCall(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'commandHelperRequest' is set
-        if (commandHelperRequest == null) {
-            throw new ApiException("Missing the required parameter 'commandHelperRequest' when calling alignCommands(Async)");
+    private okhttp3.Call alignCommandsValidateBeforeCall(@javax.annotation.Nonnull CommandAlignCommandsRequest commandAlignCommandsRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'commandAlignCommandsRequest' is set
+        if (commandAlignCommandsRequest == null) {
+            throw new ApiException("Missing the required parameter 'commandAlignCommandsRequest' when calling alignCommands(Async)");
         }
 
-        return alignCommandsCall(commandHelperRequest, _callback);
+        return alignCommandsCall(commandAlignCommandsRequest, _callback);
 
     }
 
     /**
      * Snap command times to a beat grid and quantize scalar values to a step.
      * Snap command times to a beat grid and quantize scalar values to a step.
-     * @param commandHelperRequest  (required)
-     * @return HelperResult
+     * @param commandAlignCommandsRequest  (required)
+     * @return CommandListResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -156,16 +173,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.alignCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult alignCommands(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _alignCommandsWithHttpInfo(commandHelperRequest);
+    public CommandListResult alignCommands(@javax.annotation.Nonnull CommandAlignCommandsRequest commandAlignCommandsRequest) throws ApiException {
+        ApiResponse<CommandListResult> localVarResp = _alignCommandsWithHttpInfo(commandAlignCommandsRequest);
         return localVarResp.getData();
     }
 
     /**
      * Snap command times to a beat grid and quantize scalar values to a step.
      * Snap command times to a beat grid and quantize scalar values to a step.
-     * @param commandHelperRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param commandAlignCommandsRequest  (required)
+     * @return ApiResponse&lt;CommandListResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -174,16 +191,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.alignCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _alignCommandsWithHttpInfo(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest) throws ApiException {
-        okhttp3.Call localVarCall = alignCommandsValidateBeforeCall(commandHelperRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<CommandListResult> _alignCommandsWithHttpInfo(@javax.annotation.Nonnull CommandAlignCommandsRequest commandAlignCommandsRequest) throws ApiException {
+        okhttp3.Call localVarCall = alignCommandsValidateBeforeCall(commandAlignCommandsRequest, null);
+        Type localVarReturnType = new TypeToken<CommandListResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Snap command times to a beat grid and quantize scalar values to a step. (asynchronously)
      * Snap command times to a beat grid and quantize scalar values to a step.
-     * @param commandHelperRequest  (required)
+     * @param commandAlignCommandsRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -194,16 +211,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.alignCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call alignCommandsAsync(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call alignCommandsAsync(@javax.annotation.Nonnull CommandAlignCommandsRequest commandAlignCommandsRequest, final ApiCallback<CommandListResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = alignCommandsValidateBeforeCall(commandHelperRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = alignCommandsValidateBeforeCall(commandAlignCommandsRequest, _callback);
+        Type localVarReturnType = new TypeToken<CommandListResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for applyBezier
-     * @param commandHelperRequest  (required)
+     * @param commandApplyBezierRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -214,7 +231,7 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.applyBezier helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call applyBezierCall(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call applyBezierCall(@javax.annotation.Nonnull CommandApplyBezierRequest commandApplyBezierRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -228,7 +245,7 @@ public class CommandAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = commandHelperRequest;
+        Object localVarPostBody = commandApplyBezierRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Command.applyBezier";
@@ -260,21 +277,21 @@ public class CommandAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call applyBezierValidateBeforeCall(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'commandHelperRequest' is set
-        if (commandHelperRequest == null) {
-            throw new ApiException("Missing the required parameter 'commandHelperRequest' when calling applyBezier(Async)");
+    private okhttp3.Call applyBezierValidateBeforeCall(@javax.annotation.Nonnull CommandApplyBezierRequest commandApplyBezierRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'commandApplyBezierRequest' is set
+        if (commandApplyBezierRequest == null) {
+            throw new ApiException("Missing the required parameter 'commandApplyBezierRequest' when calling applyBezier(Async)");
         }
 
-        return applyBezierCall(commandHelperRequest, _callback);
+        return applyBezierCall(commandApplyBezierRequest, _callback);
 
     }
 
     /**
      * Re-ease command spans using a cubic-bezier control curve.
      * Re-ease command spans using a cubic-bezier control curve.
-     * @param commandHelperRequest  (required)
-     * @return HelperResult
+     * @param commandApplyBezierRequest  (required)
+     * @return CommandListResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -283,16 +300,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.applyBezier helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult applyBezier(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _applyBezierWithHttpInfo(commandHelperRequest);
+    public CommandListResult applyBezier(@javax.annotation.Nonnull CommandApplyBezierRequest commandApplyBezierRequest) throws ApiException {
+        ApiResponse<CommandListResult> localVarResp = _applyBezierWithHttpInfo(commandApplyBezierRequest);
         return localVarResp.getData();
     }
 
     /**
      * Re-ease command spans using a cubic-bezier control curve.
      * Re-ease command spans using a cubic-bezier control curve.
-     * @param commandHelperRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param commandApplyBezierRequest  (required)
+     * @return ApiResponse&lt;CommandListResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -301,16 +318,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.applyBezier helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _applyBezierWithHttpInfo(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest) throws ApiException {
-        okhttp3.Call localVarCall = applyBezierValidateBeforeCall(commandHelperRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<CommandListResult> _applyBezierWithHttpInfo(@javax.annotation.Nonnull CommandApplyBezierRequest commandApplyBezierRequest) throws ApiException {
+        okhttp3.Call localVarCall = applyBezierValidateBeforeCall(commandApplyBezierRequest, null);
+        Type localVarReturnType = new TypeToken<CommandListResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Re-ease command spans using a cubic-bezier control curve. (asynchronously)
      * Re-ease command spans using a cubic-bezier control curve.
-     * @param commandHelperRequest  (required)
+     * @param commandApplyBezierRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -321,16 +338,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.applyBezier helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call applyBezierAsync(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call applyBezierAsync(@javax.annotation.Nonnull CommandApplyBezierRequest commandApplyBezierRequest, final ApiCallback<CommandListResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = applyBezierValidateBeforeCall(commandHelperRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = applyBezierValidateBeforeCall(commandApplyBezierRequest, _callback);
+        Type localVarReturnType = new TypeToken<CommandListResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for applyEasing
-     * @param commandHelperRequest  (required)
+     * @param commandApplyEasingRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -341,7 +358,7 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.applyEasing helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call applyEasingCall(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call applyEasingCall(@javax.annotation.Nonnull CommandApplyEasingRequest commandApplyEasingRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -355,7 +372,7 @@ public class CommandAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = commandHelperRequest;
+        Object localVarPostBody = commandApplyEasingRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Command.applyEasing";
@@ -387,21 +404,21 @@ public class CommandAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call applyEasingValidateBeforeCall(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'commandHelperRequest' is set
-        if (commandHelperRequest == null) {
-            throw new ApiException("Missing the required parameter 'commandHelperRequest' when calling applyEasing(Async)");
+    private okhttp3.Call applyEasingValidateBeforeCall(@javax.annotation.Nonnull CommandApplyEasingRequest commandApplyEasingRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'commandApplyEasingRequest' is set
+        if (commandApplyEasingRequest == null) {
+            throw new ApiException("Missing the required parameter 'commandApplyEasingRequest' when calling applyEasing(Async)");
         }
 
-        return applyEasingCall(commandHelperRequest, _callback);
+        return applyEasingCall(commandApplyEasingRequest, _callback);
 
     }
 
     /**
      * Re-ease command spans using the requested easing function.
      * Re-ease command spans using the requested easing function.
-     * @param commandHelperRequest  (required)
-     * @return HelperResult
+     * @param commandApplyEasingRequest  (required)
+     * @return CommandListResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -410,16 +427,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.applyEasing helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult applyEasing(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _applyEasingWithHttpInfo(commandHelperRequest);
+    public CommandListResult applyEasing(@javax.annotation.Nonnull CommandApplyEasingRequest commandApplyEasingRequest) throws ApiException {
+        ApiResponse<CommandListResult> localVarResp = _applyEasingWithHttpInfo(commandApplyEasingRequest);
         return localVarResp.getData();
     }
 
     /**
      * Re-ease command spans using the requested easing function.
      * Re-ease command spans using the requested easing function.
-     * @param commandHelperRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param commandApplyEasingRequest  (required)
+     * @return ApiResponse&lt;CommandListResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -428,16 +445,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.applyEasing helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _applyEasingWithHttpInfo(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest) throws ApiException {
-        okhttp3.Call localVarCall = applyEasingValidateBeforeCall(commandHelperRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<CommandListResult> _applyEasingWithHttpInfo(@javax.annotation.Nonnull CommandApplyEasingRequest commandApplyEasingRequest) throws ApiException {
+        okhttp3.Call localVarCall = applyEasingValidateBeforeCall(commandApplyEasingRequest, null);
+        Type localVarReturnType = new TypeToken<CommandListResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Re-ease command spans using the requested easing function. (asynchronously)
      * Re-ease command spans using the requested easing function.
-     * @param commandHelperRequest  (required)
+     * @param commandApplyEasingRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -448,10 +465,10 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.applyEasing helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call applyEasingAsync(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call applyEasingAsync(@javax.annotation.Nonnull CommandApplyEasingRequest commandApplyEasingRequest, final ApiCallback<CommandListResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = applyEasingValidateBeforeCall(commandHelperRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = applyEasingValidateBeforeCall(commandApplyEasingRequest, _callback);
+        Type localVarReturnType = new TypeToken<CommandListResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -584,7 +601,7 @@ public class CommandAPI {
     }
     /**
      * Build call for duplicateCommands
-     * @param commandHelperRequest  (required)
+     * @param commandDuplicateCommandsRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -595,7 +612,7 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.duplicateCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call duplicateCommandsCall(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call duplicateCommandsCall(@javax.annotation.Nonnull CommandDuplicateCommandsRequest commandDuplicateCommandsRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -609,7 +626,7 @@ public class CommandAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = commandHelperRequest;
+        Object localVarPostBody = commandDuplicateCommandsRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Command.duplicateCommands";
@@ -641,21 +658,21 @@ public class CommandAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call duplicateCommandsValidateBeforeCall(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'commandHelperRequest' is set
-        if (commandHelperRequest == null) {
-            throw new ApiException("Missing the required parameter 'commandHelperRequest' when calling duplicateCommands(Async)");
+    private okhttp3.Call duplicateCommandsValidateBeforeCall(@javax.annotation.Nonnull CommandDuplicateCommandsRequest commandDuplicateCommandsRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'commandDuplicateCommandsRequest' is set
+        if (commandDuplicateCommandsRequest == null) {
+            throw new ApiException("Missing the required parameter 'commandDuplicateCommandsRequest' when calling duplicateCommands(Async)");
         }
 
-        return duplicateCommandsCall(commandHelperRequest, _callback);
+        return duplicateCommandsCall(commandDuplicateCommandsRequest, _callback);
 
     }
 
     /**
      * Clone a command set several times, shifting each copy by an offset in milliseconds.
      * Clone a command set several times, shifting each copy by an offset in milliseconds.
-     * @param commandHelperRequest  (required)
-     * @return HelperResult
+     * @param commandDuplicateCommandsRequest  (required)
+     * @return CommandListResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -664,16 +681,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.duplicateCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult duplicateCommands(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _duplicateCommandsWithHttpInfo(commandHelperRequest);
+    public CommandListResult duplicateCommands(@javax.annotation.Nonnull CommandDuplicateCommandsRequest commandDuplicateCommandsRequest) throws ApiException {
+        ApiResponse<CommandListResult> localVarResp = _duplicateCommandsWithHttpInfo(commandDuplicateCommandsRequest);
         return localVarResp.getData();
     }
 
     /**
      * Clone a command set several times, shifting each copy by an offset in milliseconds.
      * Clone a command set several times, shifting each copy by an offset in milliseconds.
-     * @param commandHelperRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param commandDuplicateCommandsRequest  (required)
+     * @return ApiResponse&lt;CommandListResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -682,16 +699,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.duplicateCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _duplicateCommandsWithHttpInfo(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest) throws ApiException {
-        okhttp3.Call localVarCall = duplicateCommandsValidateBeforeCall(commandHelperRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<CommandListResult> _duplicateCommandsWithHttpInfo(@javax.annotation.Nonnull CommandDuplicateCommandsRequest commandDuplicateCommandsRequest) throws ApiException {
+        okhttp3.Call localVarCall = duplicateCommandsValidateBeforeCall(commandDuplicateCommandsRequest, null);
+        Type localVarReturnType = new TypeToken<CommandListResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Clone a command set several times, shifting each copy by an offset in milliseconds. (asynchronously)
      * Clone a command set several times, shifting each copy by an offset in milliseconds.
-     * @param commandHelperRequest  (required)
+     * @param commandDuplicateCommandsRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -702,16 +719,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.duplicateCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call duplicateCommandsAsync(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call duplicateCommandsAsync(@javax.annotation.Nonnull CommandDuplicateCommandsRequest commandDuplicateCommandsRequest, final ApiCallback<CommandListResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = duplicateCommandsValidateBeforeCall(commandHelperRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = duplicateCommandsValidateBeforeCall(commandDuplicateCommandsRequest, _callback);
+        Type localVarReturnType = new TypeToken<CommandListResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for filterCommands
-     * @param commandHelperRequest  (required)
+     * @param commandFilterCommandsRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -722,7 +739,7 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.filterCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call filterCommandsCall(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call filterCommandsCall(@javax.annotation.Nonnull CommandFilterCommandsRequest commandFilterCommandsRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -736,7 +753,7 @@ public class CommandAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = commandHelperRequest;
+        Object localVarPostBody = commandFilterCommandsRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Command.filterCommands";
@@ -768,21 +785,21 @@ public class CommandAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call filterCommandsValidateBeforeCall(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'commandHelperRequest' is set
-        if (commandHelperRequest == null) {
-            throw new ApiException("Missing the required parameter 'commandHelperRequest' when calling filterCommands(Async)");
+    private okhttp3.Call filterCommandsValidateBeforeCall(@javax.annotation.Nonnull CommandFilterCommandsRequest commandFilterCommandsRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'commandFilterCommandsRequest' is set
+        if (commandFilterCommandsRequest == null) {
+            throw new ApiException("Missing the required parameter 'commandFilterCommandsRequest' when calling filterCommands(Async)");
         }
 
-        return filterCommandsCall(commandHelperRequest, _callback);
+        return filterCommandsCall(commandFilterCommandsRequest, _callback);
 
     }
 
     /**
      * Keep only commands matching the kind or time range.
      * Keep only commands matching the kind or time range.
-     * @param commandHelperRequest  (required)
-     * @return HelperResult
+     * @param commandFilterCommandsRequest  (required)
+     * @return CommandListResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -791,16 +808,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.filterCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult filterCommands(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _filterCommandsWithHttpInfo(commandHelperRequest);
+    public CommandListResult filterCommands(@javax.annotation.Nonnull CommandFilterCommandsRequest commandFilterCommandsRequest) throws ApiException {
+        ApiResponse<CommandListResult> localVarResp = _filterCommandsWithHttpInfo(commandFilterCommandsRequest);
         return localVarResp.getData();
     }
 
     /**
      * Keep only commands matching the kind or time range.
      * Keep only commands matching the kind or time range.
-     * @param commandHelperRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param commandFilterCommandsRequest  (required)
+     * @return ApiResponse&lt;CommandListResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -809,16 +826,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.filterCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _filterCommandsWithHttpInfo(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest) throws ApiException {
-        okhttp3.Call localVarCall = filterCommandsValidateBeforeCall(commandHelperRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<CommandListResult> _filterCommandsWithHttpInfo(@javax.annotation.Nonnull CommandFilterCommandsRequest commandFilterCommandsRequest) throws ApiException {
+        okhttp3.Call localVarCall = filterCommandsValidateBeforeCall(commandFilterCommandsRequest, null);
+        Type localVarReturnType = new TypeToken<CommandListResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Keep only commands matching the kind or time range. (asynchronously)
      * Keep only commands matching the kind or time range.
-     * @param commandHelperRequest  (required)
+     * @param commandFilterCommandsRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -829,16 +846,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.filterCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call filterCommandsAsync(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call filterCommandsAsync(@javax.annotation.Nonnull CommandFilterCommandsRequest commandFilterCommandsRequest, final ApiCallback<CommandListResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = filterCommandsValidateBeforeCall(commandHelperRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = filterCommandsValidateBeforeCall(commandFilterCommandsRequest, _callback);
+        Type localVarReturnType = new TypeToken<CommandListResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for flattenCommands
-     * @param commandHelperRequest  (required)
+     * @param commandFlattenCommandsRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -849,7 +866,7 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.flattenCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call flattenCommandsCall(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call flattenCommandsCall(@javax.annotation.Nonnull CommandFlattenCommandsRequest commandFlattenCommandsRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -863,7 +880,7 @@ public class CommandAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = commandHelperRequest;
+        Object localVarPostBody = commandFlattenCommandsRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Command.flattenCommands";
@@ -895,21 +912,21 @@ public class CommandAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call flattenCommandsValidateBeforeCall(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'commandHelperRequest' is set
-        if (commandHelperRequest == null) {
-            throw new ApiException("Missing the required parameter 'commandHelperRequest' when calling flattenCommands(Async)");
+    private okhttp3.Call flattenCommandsValidateBeforeCall(@javax.annotation.Nonnull CommandFlattenCommandsRequest commandFlattenCommandsRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'commandFlattenCommandsRequest' is set
+        if (commandFlattenCommandsRequest == null) {
+            throw new ApiException("Missing the required parameter 'commandFlattenCommandsRequest' when calling flattenCommands(Async)");
         }
 
-        return flattenCommandsCall(commandHelperRequest, _callback);
+        return flattenCommandsCall(commandFlattenCommandsRequest, _callback);
 
     }
 
     /**
      * Collapse commands to a single constant span using the chosen flatten mode.
      * Collapse commands to a single constant span using the chosen flatten mode.
-     * @param commandHelperRequest  (required)
-     * @return HelperResult
+     * @param commandFlattenCommandsRequest  (required)
+     * @return CommandListResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -918,16 +935,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.flattenCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult flattenCommands(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _flattenCommandsWithHttpInfo(commandHelperRequest);
+    public CommandListResult flattenCommands(@javax.annotation.Nonnull CommandFlattenCommandsRequest commandFlattenCommandsRequest) throws ApiException {
+        ApiResponse<CommandListResult> localVarResp = _flattenCommandsWithHttpInfo(commandFlattenCommandsRequest);
         return localVarResp.getData();
     }
 
     /**
      * Collapse commands to a single constant span using the chosen flatten mode.
      * Collapse commands to a single constant span using the chosen flatten mode.
-     * @param commandHelperRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param commandFlattenCommandsRequest  (required)
+     * @return ApiResponse&lt;CommandListResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -936,16 +953,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.flattenCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _flattenCommandsWithHttpInfo(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest) throws ApiException {
-        okhttp3.Call localVarCall = flattenCommandsValidateBeforeCall(commandHelperRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<CommandListResult> _flattenCommandsWithHttpInfo(@javax.annotation.Nonnull CommandFlattenCommandsRequest commandFlattenCommandsRequest) throws ApiException {
+        okhttp3.Call localVarCall = flattenCommandsValidateBeforeCall(commandFlattenCommandsRequest, null);
+        Type localVarReturnType = new TypeToken<CommandListResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Collapse commands to a single constant span using the chosen flatten mode. (asynchronously)
      * Collapse commands to a single constant span using the chosen flatten mode.
-     * @param commandHelperRequest  (required)
+     * @param commandFlattenCommandsRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -956,16 +973,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.flattenCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call flattenCommandsAsync(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call flattenCommandsAsync(@javax.annotation.Nonnull CommandFlattenCommandsRequest commandFlattenCommandsRequest, final ApiCallback<CommandListResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = flattenCommandsValidateBeforeCall(commandHelperRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = flattenCommandsValidateBeforeCall(commandFlattenCommandsRequest, _callback);
+        Type localVarReturnType = new TypeToken<CommandListResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for mapCommands
-     * @param commandHelperRequest  (required)
+     * @param commandMapCommandsRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -976,7 +993,7 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.mapCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call mapCommandsCall(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call mapCommandsCall(@javax.annotation.Nonnull CommandMapCommandsRequest commandMapCommandsRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -990,7 +1007,7 @@ public class CommandAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = commandHelperRequest;
+        Object localVarPostBody = commandMapCommandsRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Command.mapCommands";
@@ -1022,21 +1039,21 @@ public class CommandAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call mapCommandsValidateBeforeCall(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'commandHelperRequest' is set
-        if (commandHelperRequest == null) {
-            throw new ApiException("Missing the required parameter 'commandHelperRequest' when calling mapCommands(Async)");
+    private okhttp3.Call mapCommandsValidateBeforeCall(@javax.annotation.Nonnull CommandMapCommandsRequest commandMapCommandsRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'commandMapCommandsRequest' is set
+        if (commandMapCommandsRequest == null) {
+            throw new ApiException("Missing the required parameter 'commandMapCommandsRequest' when calling mapCommands(Async)");
         }
 
-        return mapCommandsCall(commandHelperRequest, _callback);
+        return mapCommandsCall(commandMapCommandsRequest, _callback);
 
     }
 
     /**
      * Map scalar command values through a scale and offset transform.
      * Map scalar command values through a scale and offset transform.
-     * @param commandHelperRequest  (required)
-     * @return HelperResult
+     * @param commandMapCommandsRequest  (required)
+     * @return CommandListResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1045,16 +1062,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.mapCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult mapCommands(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _mapCommandsWithHttpInfo(commandHelperRequest);
+    public CommandListResult mapCommands(@javax.annotation.Nonnull CommandMapCommandsRequest commandMapCommandsRequest) throws ApiException {
+        ApiResponse<CommandListResult> localVarResp = _mapCommandsWithHttpInfo(commandMapCommandsRequest);
         return localVarResp.getData();
     }
 
     /**
      * Map scalar command values through a scale and offset transform.
      * Map scalar command values through a scale and offset transform.
-     * @param commandHelperRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param commandMapCommandsRequest  (required)
+     * @return ApiResponse&lt;CommandListResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1063,16 +1080,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.mapCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _mapCommandsWithHttpInfo(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest) throws ApiException {
-        okhttp3.Call localVarCall = mapCommandsValidateBeforeCall(commandHelperRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<CommandListResult> _mapCommandsWithHttpInfo(@javax.annotation.Nonnull CommandMapCommandsRequest commandMapCommandsRequest) throws ApiException {
+        okhttp3.Call localVarCall = mapCommandsValidateBeforeCall(commandMapCommandsRequest, null);
+        Type localVarReturnType = new TypeToken<CommandListResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Map scalar command values through a scale and offset transform. (asynchronously)
      * Map scalar command values through a scale and offset transform.
-     * @param commandHelperRequest  (required)
+     * @param commandMapCommandsRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1083,16 +1100,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.mapCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call mapCommandsAsync(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call mapCommandsAsync(@javax.annotation.Nonnull CommandMapCommandsRequest commandMapCommandsRequest, final ApiCallback<CommandListResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = mapCommandsValidateBeforeCall(commandHelperRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = mapCommandsValidateBeforeCall(commandMapCommandsRequest, _callback);
+        Type localVarReturnType = new TypeToken<CommandListResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for mergeCommands
-     * @param commandHelperRequest  (required)
+     * @param commandMergeCommandsRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1103,7 +1120,7 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.mergeCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call mergeCommandsCall(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call mergeCommandsCall(@javax.annotation.Nonnull CommandMergeCommandsRequest commandMergeCommandsRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1117,7 +1134,7 @@ public class CommandAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = commandHelperRequest;
+        Object localVarPostBody = commandMergeCommandsRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Command.mergeCommands";
@@ -1149,21 +1166,21 @@ public class CommandAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call mergeCommandsValidateBeforeCall(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'commandHelperRequest' is set
-        if (commandHelperRequest == null) {
-            throw new ApiException("Missing the required parameter 'commandHelperRequest' when calling mergeCommands(Async)");
+    private okhttp3.Call mergeCommandsValidateBeforeCall(@javax.annotation.Nonnull CommandMergeCommandsRequest commandMergeCommandsRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'commandMergeCommandsRequest' is set
+        if (commandMergeCommandsRequest == null) {
+            throw new ApiException("Missing the required parameter 'commandMergeCommandsRequest' when calling mergeCommands(Async)");
         }
 
-        return mergeCommandsCall(commandHelperRequest, _callback);
+        return mergeCommandsCall(commandMergeCommandsRequest, _callback);
 
     }
 
     /**
      * Merge adjacent continuous commands of the same kind within a tolerance.
      * Merge adjacent continuous commands of the same kind within a tolerance.
-     * @param commandHelperRequest  (required)
-     * @return HelperResult
+     * @param commandMergeCommandsRequest  (required)
+     * @return CommandListResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1172,16 +1189,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.mergeCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult mergeCommands(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _mergeCommandsWithHttpInfo(commandHelperRequest);
+    public CommandListResult mergeCommands(@javax.annotation.Nonnull CommandMergeCommandsRequest commandMergeCommandsRequest) throws ApiException {
+        ApiResponse<CommandListResult> localVarResp = _mergeCommandsWithHttpInfo(commandMergeCommandsRequest);
         return localVarResp.getData();
     }
 
     /**
      * Merge adjacent continuous commands of the same kind within a tolerance.
      * Merge adjacent continuous commands of the same kind within a tolerance.
-     * @param commandHelperRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param commandMergeCommandsRequest  (required)
+     * @return ApiResponse&lt;CommandListResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1190,16 +1207,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.mergeCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _mergeCommandsWithHttpInfo(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest) throws ApiException {
-        okhttp3.Call localVarCall = mergeCommandsValidateBeforeCall(commandHelperRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<CommandListResult> _mergeCommandsWithHttpInfo(@javax.annotation.Nonnull CommandMergeCommandsRequest commandMergeCommandsRequest) throws ApiException {
+        okhttp3.Call localVarCall = mergeCommandsValidateBeforeCall(commandMergeCommandsRequest, null);
+        Type localVarReturnType = new TypeToken<CommandListResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Merge adjacent continuous commands of the same kind within a tolerance. (asynchronously)
      * Merge adjacent continuous commands of the same kind within a tolerance.
-     * @param commandHelperRequest  (required)
+     * @param commandMergeCommandsRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1210,16 +1227,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.mergeCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call mergeCommandsAsync(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call mergeCommandsAsync(@javax.annotation.Nonnull CommandMergeCommandsRequest commandMergeCommandsRequest, final ApiCallback<CommandListResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = mergeCommandsValidateBeforeCall(commandHelperRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = mergeCommandsValidateBeforeCall(commandMergeCommandsRequest, _callback);
+        Type localVarReturnType = new TypeToken<CommandListResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for quantizeCommands
-     * @param commandHelperRequest  (required)
+     * @param commandQuantizeCommandsRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1230,7 +1247,7 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.quantizeCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call quantizeCommandsCall(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call quantizeCommandsCall(@javax.annotation.Nonnull CommandQuantizeCommandsRequest commandQuantizeCommandsRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1244,7 +1261,7 @@ public class CommandAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = commandHelperRequest;
+        Object localVarPostBody = commandQuantizeCommandsRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Command.quantizeCommands";
@@ -1276,21 +1293,21 @@ public class CommandAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call quantizeCommandsValidateBeforeCall(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'commandHelperRequest' is set
-        if (commandHelperRequest == null) {
-            throw new ApiException("Missing the required parameter 'commandHelperRequest' when calling quantizeCommands(Async)");
+    private okhttp3.Call quantizeCommandsValidateBeforeCall(@javax.annotation.Nonnull CommandQuantizeCommandsRequest commandQuantizeCommandsRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'commandQuantizeCommandsRequest' is set
+        if (commandQuantizeCommandsRequest == null) {
+            throw new ApiException("Missing the required parameter 'commandQuantizeCommandsRequest' when calling quantizeCommands(Async)");
         }
 
-        return quantizeCommandsCall(commandHelperRequest, _callback);
+        return quantizeCommandsCall(commandQuantizeCommandsRequest, _callback);
 
     }
 
     /**
      * Round command times and scalar values to the requested steps.
      * Round command times and scalar values to the requested steps.
-     * @param commandHelperRequest  (required)
-     * @return HelperResult
+     * @param commandQuantizeCommandsRequest  (required)
+     * @return CommandListResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1299,16 +1316,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.quantizeCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult quantizeCommands(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _quantizeCommandsWithHttpInfo(commandHelperRequest);
+    public CommandListResult quantizeCommands(@javax.annotation.Nonnull CommandQuantizeCommandsRequest commandQuantizeCommandsRequest) throws ApiException {
+        ApiResponse<CommandListResult> localVarResp = _quantizeCommandsWithHttpInfo(commandQuantizeCommandsRequest);
         return localVarResp.getData();
     }
 
     /**
      * Round command times and scalar values to the requested steps.
      * Round command times and scalar values to the requested steps.
-     * @param commandHelperRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param commandQuantizeCommandsRequest  (required)
+     * @return ApiResponse&lt;CommandListResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1317,16 +1334,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.quantizeCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _quantizeCommandsWithHttpInfo(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest) throws ApiException {
-        okhttp3.Call localVarCall = quantizeCommandsValidateBeforeCall(commandHelperRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<CommandListResult> _quantizeCommandsWithHttpInfo(@javax.annotation.Nonnull CommandQuantizeCommandsRequest commandQuantizeCommandsRequest) throws ApiException {
+        okhttp3.Call localVarCall = quantizeCommandsValidateBeforeCall(commandQuantizeCommandsRequest, null);
+        Type localVarReturnType = new TypeToken<CommandListResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Round command times and scalar values to the requested steps. (asynchronously)
      * Round command times and scalar values to the requested steps.
-     * @param commandHelperRequest  (required)
+     * @param commandQuantizeCommandsRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1337,16 +1354,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.quantizeCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call quantizeCommandsAsync(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call quantizeCommandsAsync(@javax.annotation.Nonnull CommandQuantizeCommandsRequest commandQuantizeCommandsRequest, final ApiCallback<CommandListResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = quantizeCommandsValidateBeforeCall(commandHelperRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = quantizeCommandsValidateBeforeCall(commandQuantizeCommandsRequest, _callback);
+        Type localVarReturnType = new TypeToken<CommandListResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for randomizeCommands
-     * @param commandHelperRequest  (required)
+     * @param commandRandomizeCommandsRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1357,7 +1374,7 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.randomizeCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call randomizeCommandsCall(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call randomizeCommandsCall(@javax.annotation.Nonnull CommandRandomizeCommandsRequest commandRandomizeCommandsRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1371,7 +1388,7 @@ public class CommandAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = commandHelperRequest;
+        Object localVarPostBody = commandRandomizeCommandsRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Command.randomizeCommands";
@@ -1403,21 +1420,21 @@ public class CommandAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call randomizeCommandsValidateBeforeCall(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'commandHelperRequest' is set
-        if (commandHelperRequest == null) {
-            throw new ApiException("Missing the required parameter 'commandHelperRequest' when calling randomizeCommands(Async)");
+    private okhttp3.Call randomizeCommandsValidateBeforeCall(@javax.annotation.Nonnull CommandRandomizeCommandsRequest commandRandomizeCommandsRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'commandRandomizeCommandsRequest' is set
+        if (commandRandomizeCommandsRequest == null) {
+            throw new ApiException("Missing the required parameter 'commandRandomizeCommandsRequest' when calling randomizeCommands(Async)");
         }
 
-        return randomizeCommandsCall(commandHelperRequest, _callback);
+        return randomizeCommandsCall(commandRandomizeCommandsRequest, _callback);
 
     }
 
     /**
      * Add seeded jitter to command endpoint values within a range.
      * Add seeded jitter to command endpoint values within a range.
-     * @param commandHelperRequest  (required)
-     * @return HelperResult
+     * @param commandRandomizeCommandsRequest  (required)
+     * @return CommandListResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1426,16 +1443,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.randomizeCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult randomizeCommands(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _randomizeCommandsWithHttpInfo(commandHelperRequest);
+    public CommandListResult randomizeCommands(@javax.annotation.Nonnull CommandRandomizeCommandsRequest commandRandomizeCommandsRequest) throws ApiException {
+        ApiResponse<CommandListResult> localVarResp = _randomizeCommandsWithHttpInfo(commandRandomizeCommandsRequest);
         return localVarResp.getData();
     }
 
     /**
      * Add seeded jitter to command endpoint values within a range.
      * Add seeded jitter to command endpoint values within a range.
-     * @param commandHelperRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param commandRandomizeCommandsRequest  (required)
+     * @return ApiResponse&lt;CommandListResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1444,16 +1461,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.randomizeCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _randomizeCommandsWithHttpInfo(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest) throws ApiException {
-        okhttp3.Call localVarCall = randomizeCommandsValidateBeforeCall(commandHelperRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<CommandListResult> _randomizeCommandsWithHttpInfo(@javax.annotation.Nonnull CommandRandomizeCommandsRequest commandRandomizeCommandsRequest) throws ApiException {
+        okhttp3.Call localVarCall = randomizeCommandsValidateBeforeCall(commandRandomizeCommandsRequest, null);
+        Type localVarReturnType = new TypeToken<CommandListResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Add seeded jitter to command endpoint values within a range. (asynchronously)
      * Add seeded jitter to command endpoint values within a range.
-     * @param commandHelperRequest  (required)
+     * @param commandRandomizeCommandsRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1464,16 +1481,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.randomizeCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call randomizeCommandsAsync(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call randomizeCommandsAsync(@javax.annotation.Nonnull CommandRandomizeCommandsRequest commandRandomizeCommandsRequest, final ApiCallback<CommandListResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = randomizeCommandsValidateBeforeCall(commandHelperRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = randomizeCommandsValidateBeforeCall(commandRandomizeCommandsRequest, _callback);
+        Type localVarReturnType = new TypeToken<CommandListResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for removeCommands
-     * @param commandHelperRequest  (required)
+     * @param commandRemoveCommandsRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1484,7 +1501,7 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.removeCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call removeCommandsCall(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call removeCommandsCall(@javax.annotation.Nonnull CommandRemoveCommandsRequest commandRemoveCommandsRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1498,7 +1515,7 @@ public class CommandAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = commandHelperRequest;
+        Object localVarPostBody = commandRemoveCommandsRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Command.removeCommands";
@@ -1530,21 +1547,21 @@ public class CommandAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call removeCommandsValidateBeforeCall(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'commandHelperRequest' is set
-        if (commandHelperRequest == null) {
-            throw new ApiException("Missing the required parameter 'commandHelperRequest' when calling removeCommands(Async)");
+    private okhttp3.Call removeCommandsValidateBeforeCall(@javax.annotation.Nonnull CommandRemoveCommandsRequest commandRemoveCommandsRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'commandRemoveCommandsRequest' is set
+        if (commandRemoveCommandsRequest == null) {
+            throw new ApiException("Missing the required parameter 'commandRemoveCommandsRequest' when calling removeCommands(Async)");
         }
 
-        return removeCommandsCall(commandHelperRequest, _callback);
+        return removeCommandsCall(commandRemoveCommandsRequest, _callback);
 
     }
 
     /**
      * Remove commands matching the kind or time range.
      * Remove commands matching the kind or time range.
-     * @param commandHelperRequest  (required)
-     * @return HelperResult
+     * @param commandRemoveCommandsRequest  (required)
+     * @return CommandListResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1553,16 +1570,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.removeCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult removeCommands(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _removeCommandsWithHttpInfo(commandHelperRequest);
+    public CommandListResult removeCommands(@javax.annotation.Nonnull CommandRemoveCommandsRequest commandRemoveCommandsRequest) throws ApiException {
+        ApiResponse<CommandListResult> localVarResp = _removeCommandsWithHttpInfo(commandRemoveCommandsRequest);
         return localVarResp.getData();
     }
 
     /**
      * Remove commands matching the kind or time range.
      * Remove commands matching the kind or time range.
-     * @param commandHelperRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param commandRemoveCommandsRequest  (required)
+     * @return ApiResponse&lt;CommandListResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1571,16 +1588,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.removeCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _removeCommandsWithHttpInfo(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest) throws ApiException {
-        okhttp3.Call localVarCall = removeCommandsValidateBeforeCall(commandHelperRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<CommandListResult> _removeCommandsWithHttpInfo(@javax.annotation.Nonnull CommandRemoveCommandsRequest commandRemoveCommandsRequest) throws ApiException {
+        okhttp3.Call localVarCall = removeCommandsValidateBeforeCall(commandRemoveCommandsRequest, null);
+        Type localVarReturnType = new TypeToken<CommandListResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Remove commands matching the kind or time range. (asynchronously)
      * Remove commands matching the kind or time range.
-     * @param commandHelperRequest  (required)
+     * @param commandRemoveCommandsRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1591,16 +1608,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.removeCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call removeCommandsAsync(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call removeCommandsAsync(@javax.annotation.Nonnull CommandRemoveCommandsRequest commandRemoveCommandsRequest, final ApiCallback<CommandListResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = removeCommandsValidateBeforeCall(commandHelperRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = removeCommandsValidateBeforeCall(commandRemoveCommandsRequest, _callback);
+        Type localVarReturnType = new TypeToken<CommandListResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for reverseCommands
-     * @param commandHelperRequest  (required)
+     * @param commandReverseCommandsRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1611,7 +1628,7 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.reverseCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call reverseCommandsCall(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call reverseCommandsCall(@javax.annotation.Nonnull CommandReverseCommandsRequest commandReverseCommandsRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1625,7 +1642,7 @@ public class CommandAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = commandHelperRequest;
+        Object localVarPostBody = commandReverseCommandsRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Command.reverseCommands";
@@ -1657,21 +1674,21 @@ public class CommandAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call reverseCommandsValidateBeforeCall(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'commandHelperRequest' is set
-        if (commandHelperRequest == null) {
-            throw new ApiException("Missing the required parameter 'commandHelperRequest' when calling reverseCommands(Async)");
+    private okhttp3.Call reverseCommandsValidateBeforeCall(@javax.annotation.Nonnull CommandReverseCommandsRequest commandReverseCommandsRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'commandReverseCommandsRequest' is set
+        if (commandReverseCommandsRequest == null) {
+            throw new ApiException("Missing the required parameter 'commandReverseCommandsRequest' when calling reverseCommands(Async)");
         }
 
-        return reverseCommandsCall(commandHelperRequest, _callback);
+        return reverseCommandsCall(commandReverseCommandsRequest, _callback);
 
     }
 
     /**
      * Reverse command order and values in time about a span.
      * Reverse command order and values in time about a span.
-     * @param commandHelperRequest  (required)
-     * @return HelperResult
+     * @param commandReverseCommandsRequest  (required)
+     * @return CommandListResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1680,16 +1697,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.reverseCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult reverseCommands(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _reverseCommandsWithHttpInfo(commandHelperRequest);
+    public CommandListResult reverseCommands(@javax.annotation.Nonnull CommandReverseCommandsRequest commandReverseCommandsRequest) throws ApiException {
+        ApiResponse<CommandListResult> localVarResp = _reverseCommandsWithHttpInfo(commandReverseCommandsRequest);
         return localVarResp.getData();
     }
 
     /**
      * Reverse command order and values in time about a span.
      * Reverse command order and values in time about a span.
-     * @param commandHelperRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param commandReverseCommandsRequest  (required)
+     * @return ApiResponse&lt;CommandListResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1698,16 +1715,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.reverseCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _reverseCommandsWithHttpInfo(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest) throws ApiException {
-        okhttp3.Call localVarCall = reverseCommandsValidateBeforeCall(commandHelperRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<CommandListResult> _reverseCommandsWithHttpInfo(@javax.annotation.Nonnull CommandReverseCommandsRequest commandReverseCommandsRequest) throws ApiException {
+        okhttp3.Call localVarCall = reverseCommandsValidateBeforeCall(commandReverseCommandsRequest, null);
+        Type localVarReturnType = new TypeToken<CommandListResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Reverse command order and values in time about a span. (asynchronously)
      * Reverse command order and values in time about a span.
-     * @param commandHelperRequest  (required)
+     * @param commandReverseCommandsRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1718,16 +1735,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.reverseCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call reverseCommandsAsync(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call reverseCommandsAsync(@javax.annotation.Nonnull CommandReverseCommandsRequest commandReverseCommandsRequest, final ApiCallback<CommandListResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = reverseCommandsValidateBeforeCall(commandHelperRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = reverseCommandsValidateBeforeCall(commandReverseCommandsRequest, _callback);
+        Type localVarReturnType = new TypeToken<CommandListResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for scaleCommands
-     * @param commandHelperRequest  (required)
+     * @param commandScaleCommandsRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1738,7 +1755,7 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.scaleCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call scaleCommandsCall(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call scaleCommandsCall(@javax.annotation.Nonnull CommandScaleCommandsRequest commandScaleCommandsRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1752,7 +1769,7 @@ public class CommandAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = commandHelperRequest;
+        Object localVarPostBody = commandScaleCommandsRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Command.scaleCommands";
@@ -1784,21 +1801,21 @@ public class CommandAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call scaleCommandsValidateBeforeCall(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'commandHelperRequest' is set
-        if (commandHelperRequest == null) {
-            throw new ApiException("Missing the required parameter 'commandHelperRequest' when calling scaleCommands(Async)");
+    private okhttp3.Call scaleCommandsValidateBeforeCall(@javax.annotation.Nonnull CommandScaleCommandsRequest commandScaleCommandsRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'commandScaleCommandsRequest' is set
+        if (commandScaleCommandsRequest == null) {
+            throw new ApiException("Missing the required parameter 'commandScaleCommandsRequest' when calling scaleCommands(Async)");
         }
 
-        return scaleCommandsCall(commandHelperRequest, _callback);
+        return scaleCommandsCall(commandScaleCommandsRequest, _callback);
 
     }
 
     /**
      * Scale command times about an anchor by a factor.
      * Scale command times about an anchor by a factor.
-     * @param commandHelperRequest  (required)
-     * @return HelperResult
+     * @param commandScaleCommandsRequest  (required)
+     * @return CommandListResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1807,16 +1824,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.scaleCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult scaleCommands(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _scaleCommandsWithHttpInfo(commandHelperRequest);
+    public CommandListResult scaleCommands(@javax.annotation.Nonnull CommandScaleCommandsRequest commandScaleCommandsRequest) throws ApiException {
+        ApiResponse<CommandListResult> localVarResp = _scaleCommandsWithHttpInfo(commandScaleCommandsRequest);
         return localVarResp.getData();
     }
 
     /**
      * Scale command times about an anchor by a factor.
      * Scale command times about an anchor by a factor.
-     * @param commandHelperRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param commandScaleCommandsRequest  (required)
+     * @return ApiResponse&lt;CommandListResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1825,16 +1842,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.scaleCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _scaleCommandsWithHttpInfo(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest) throws ApiException {
-        okhttp3.Call localVarCall = scaleCommandsValidateBeforeCall(commandHelperRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<CommandListResult> _scaleCommandsWithHttpInfo(@javax.annotation.Nonnull CommandScaleCommandsRequest commandScaleCommandsRequest) throws ApiException {
+        okhttp3.Call localVarCall = scaleCommandsValidateBeforeCall(commandScaleCommandsRequest, null);
+        Type localVarReturnType = new TypeToken<CommandListResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Scale command times about an anchor by a factor. (asynchronously)
      * Scale command times about an anchor by a factor.
-     * @param commandHelperRequest  (required)
+     * @param commandScaleCommandsRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1845,16 +1862,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.scaleCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call scaleCommandsAsync(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call scaleCommandsAsync(@javax.annotation.Nonnull CommandScaleCommandsRequest commandScaleCommandsRequest, final ApiCallback<CommandListResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = scaleCommandsValidateBeforeCall(commandHelperRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = scaleCommandsValidateBeforeCall(commandScaleCommandsRequest, _callback);
+        Type localVarReturnType = new TypeToken<CommandListResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for selectCommands
-     * @param commandHelperRequest  (required)
+     * @param commandSelectCommandsRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1865,7 +1882,7 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.selectCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call selectCommandsCall(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call selectCommandsCall(@javax.annotation.Nonnull CommandSelectCommandsRequest commandSelectCommandsRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1879,7 +1896,7 @@ public class CommandAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = commandHelperRequest;
+        Object localVarPostBody = commandSelectCommandsRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Command.selectCommands";
@@ -1911,21 +1928,21 @@ public class CommandAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call selectCommandsValidateBeforeCall(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'commandHelperRequest' is set
-        if (commandHelperRequest == null) {
-            throw new ApiException("Missing the required parameter 'commandHelperRequest' when calling selectCommands(Async)");
+    private okhttp3.Call selectCommandsValidateBeforeCall(@javax.annotation.Nonnull CommandSelectCommandsRequest commandSelectCommandsRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'commandSelectCommandsRequest' is set
+        if (commandSelectCommandsRequest == null) {
+            throw new ApiException("Missing the required parameter 'commandSelectCommandsRequest' when calling selectCommands(Async)");
         }
 
-        return selectCommandsCall(commandHelperRequest, _callback);
+        return selectCommandsCall(commandSelectCommandsRequest, _callback);
 
     }
 
     /**
      * Select commands matching a kind and/or time range without mutating the input.
      * Select commands matching a kind and/or time range without mutating the input.
-     * @param commandHelperRequest  (required)
-     * @return HelperResult
+     * @param commandSelectCommandsRequest  (required)
+     * @return CommandListResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1934,16 +1951,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.selectCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult selectCommands(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _selectCommandsWithHttpInfo(commandHelperRequest);
+    public CommandListResult selectCommands(@javax.annotation.Nonnull CommandSelectCommandsRequest commandSelectCommandsRequest) throws ApiException {
+        ApiResponse<CommandListResult> localVarResp = _selectCommandsWithHttpInfo(commandSelectCommandsRequest);
         return localVarResp.getData();
     }
 
     /**
      * Select commands matching a kind and/or time range without mutating the input.
      * Select commands matching a kind and/or time range without mutating the input.
-     * @param commandHelperRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param commandSelectCommandsRequest  (required)
+     * @return ApiResponse&lt;CommandListResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1952,16 +1969,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.selectCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _selectCommandsWithHttpInfo(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest) throws ApiException {
-        okhttp3.Call localVarCall = selectCommandsValidateBeforeCall(commandHelperRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<CommandListResult> _selectCommandsWithHttpInfo(@javax.annotation.Nonnull CommandSelectCommandsRequest commandSelectCommandsRequest) throws ApiException {
+        okhttp3.Call localVarCall = selectCommandsValidateBeforeCall(commandSelectCommandsRequest, null);
+        Type localVarReturnType = new TypeToken<CommandListResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Select commands matching a kind and/or time range without mutating the input. (asynchronously)
      * Select commands matching a kind and/or time range without mutating the input.
-     * @param commandHelperRequest  (required)
+     * @param commandSelectCommandsRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1972,16 +1989,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.selectCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call selectCommandsAsync(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call selectCommandsAsync(@javax.annotation.Nonnull CommandSelectCommandsRequest commandSelectCommandsRequest, final ApiCallback<CommandListResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = selectCommandsValidateBeforeCall(commandHelperRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = selectCommandsValidateBeforeCall(commandSelectCommandsRequest, _callback);
+        Type localVarReturnType = new TypeToken<CommandListResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for setEasing
-     * @param commandHelperRequest  (required)
+     * @param commandSetEasingRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1992,7 +2009,7 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.setEasing helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call setEasingCall(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call setEasingCall(@javax.annotation.Nonnull CommandSetEasingRequest commandSetEasingRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -2006,7 +2023,7 @@ public class CommandAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = commandHelperRequest;
+        Object localVarPostBody = commandSetEasingRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Command.setEasing";
@@ -2038,21 +2055,21 @@ public class CommandAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call setEasingValidateBeforeCall(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'commandHelperRequest' is set
-        if (commandHelperRequest == null) {
-            throw new ApiException("Missing the required parameter 'commandHelperRequest' when calling setEasing(Async)");
+    private okhttp3.Call setEasingValidateBeforeCall(@javax.annotation.Nonnull CommandSetEasingRequest commandSetEasingRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'commandSetEasingRequest' is set
+        if (commandSetEasingRequest == null) {
+            throw new ApiException("Missing the required parameter 'commandSetEasingRequest' when calling setEasing(Async)");
         }
 
-        return setEasingCall(commandHelperRequest, _callback);
+        return setEasingCall(commandSetEasingRequest, _callback);
 
     }
 
     /**
      * Set the easing function on every command in the set.
      * Set the easing function on every command in the set.
-     * @param commandHelperRequest  (required)
-     * @return HelperResult
+     * @param commandSetEasingRequest  (required)
+     * @return CommandListResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2061,16 +2078,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.setEasing helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult setEasing(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _setEasingWithHttpInfo(commandHelperRequest);
+    public CommandListResult setEasing(@javax.annotation.Nonnull CommandSetEasingRequest commandSetEasingRequest) throws ApiException {
+        ApiResponse<CommandListResult> localVarResp = _setEasingWithHttpInfo(commandSetEasingRequest);
         return localVarResp.getData();
     }
 
     /**
      * Set the easing function on every command in the set.
      * Set the easing function on every command in the set.
-     * @param commandHelperRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param commandSetEasingRequest  (required)
+     * @return ApiResponse&lt;CommandListResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2079,16 +2096,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.setEasing helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _setEasingWithHttpInfo(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest) throws ApiException {
-        okhttp3.Call localVarCall = setEasingValidateBeforeCall(commandHelperRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<CommandListResult> _setEasingWithHttpInfo(@javax.annotation.Nonnull CommandSetEasingRequest commandSetEasingRequest) throws ApiException {
+        okhttp3.Call localVarCall = setEasingValidateBeforeCall(commandSetEasingRequest, null);
+        Type localVarReturnType = new TypeToken<CommandListResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Set the easing function on every command in the set. (asynchronously)
      * Set the easing function on every command in the set.
-     * @param commandHelperRequest  (required)
+     * @param commandSetEasingRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -2099,16 +2116,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.setEasing helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call setEasingAsync(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call setEasingAsync(@javax.annotation.Nonnull CommandSetEasingRequest commandSetEasingRequest, final ApiCallback<CommandListResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = setEasingValidateBeforeCall(commandHelperRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = setEasingValidateBeforeCall(commandSetEasingRequest, _callback);
+        Type localVarReturnType = new TypeToken<CommandListResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for shiftCommands
-     * @param commandHelperRequest  (required)
+     * @param commandShiftCommandsRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -2119,7 +2136,7 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.shiftCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call shiftCommandsCall(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call shiftCommandsCall(@javax.annotation.Nonnull CommandShiftCommandsRequest commandShiftCommandsRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -2133,7 +2150,7 @@ public class CommandAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = commandHelperRequest;
+        Object localVarPostBody = commandShiftCommandsRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Command.shiftCommands";
@@ -2165,21 +2182,21 @@ public class CommandAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call shiftCommandsValidateBeforeCall(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'commandHelperRequest' is set
-        if (commandHelperRequest == null) {
-            throw new ApiException("Missing the required parameter 'commandHelperRequest' when calling shiftCommands(Async)");
+    private okhttp3.Call shiftCommandsValidateBeforeCall(@javax.annotation.Nonnull CommandShiftCommandsRequest commandShiftCommandsRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'commandShiftCommandsRequest' is set
+        if (commandShiftCommandsRequest == null) {
+            throw new ApiException("Missing the required parameter 'commandShiftCommandsRequest' when calling shiftCommands(Async)");
         }
 
-        return shiftCommandsCall(commandHelperRequest, _callback);
+        return shiftCommandsCall(commandShiftCommandsRequest, _callback);
 
     }
 
     /**
      * Shift every command&#39;s start and end time by a delta in milliseconds.
      * Shift every command&#39;s start and end time by a delta in milliseconds.
-     * @param commandHelperRequest  (required)
-     * @return HelperResult
+     * @param commandShiftCommandsRequest  (required)
+     * @return CommandListResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2188,16 +2205,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.shiftCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult shiftCommands(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _shiftCommandsWithHttpInfo(commandHelperRequest);
+    public CommandListResult shiftCommands(@javax.annotation.Nonnull CommandShiftCommandsRequest commandShiftCommandsRequest) throws ApiException {
+        ApiResponse<CommandListResult> localVarResp = _shiftCommandsWithHttpInfo(commandShiftCommandsRequest);
         return localVarResp.getData();
     }
 
     /**
      * Shift every command&#39;s start and end time by a delta in milliseconds.
      * Shift every command&#39;s start and end time by a delta in milliseconds.
-     * @param commandHelperRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param commandShiftCommandsRequest  (required)
+     * @return ApiResponse&lt;CommandListResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2206,16 +2223,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.shiftCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _shiftCommandsWithHttpInfo(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest) throws ApiException {
-        okhttp3.Call localVarCall = shiftCommandsValidateBeforeCall(commandHelperRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<CommandListResult> _shiftCommandsWithHttpInfo(@javax.annotation.Nonnull CommandShiftCommandsRequest commandShiftCommandsRequest) throws ApiException {
+        okhttp3.Call localVarCall = shiftCommandsValidateBeforeCall(commandShiftCommandsRequest, null);
+        Type localVarReturnType = new TypeToken<CommandListResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Shift every command&#39;s start and end time by a delta in milliseconds. (asynchronously)
      * Shift every command&#39;s start and end time by a delta in milliseconds.
-     * @param commandHelperRequest  (required)
+     * @param commandShiftCommandsRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -2226,16 +2243,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.shiftCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call shiftCommandsAsync(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call shiftCommandsAsync(@javax.annotation.Nonnull CommandShiftCommandsRequest commandShiftCommandsRequest, final ApiCallback<CommandListResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = shiftCommandsValidateBeforeCall(commandHelperRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = shiftCommandsValidateBeforeCall(commandShiftCommandsRequest, _callback);
+        Type localVarReturnType = new TypeToken<CommandListResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for splitCommands
-     * @param commandHelperRequest  (required)
+     * @param commandSplitCommandsRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -2246,7 +2263,7 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.splitCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call splitCommandsCall(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call splitCommandsCall(@javax.annotation.Nonnull CommandSplitCommandsRequest commandSplitCommandsRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -2260,7 +2277,7 @@ public class CommandAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = commandHelperRequest;
+        Object localVarPostBody = commandSplitCommandsRequest;
 
         // create path and map variables
         String localVarPath = "/bridge/Command.splitCommands";
@@ -2292,21 +2309,21 @@ public class CommandAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call splitCommandsValidateBeforeCall(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'commandHelperRequest' is set
-        if (commandHelperRequest == null) {
-            throw new ApiException("Missing the required parameter 'commandHelperRequest' when calling splitCommands(Async)");
+    private okhttp3.Call splitCommandsValidateBeforeCall(@javax.annotation.Nonnull CommandSplitCommandsRequest commandSplitCommandsRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'commandSplitCommandsRequest' is set
+        if (commandSplitCommandsRequest == null) {
+            throw new ApiException("Missing the required parameter 'commandSplitCommandsRequest' when calling splitCommands(Async)");
         }
 
-        return splitCommandsCall(commandHelperRequest, _callback);
+        return splitCommandsCall(commandSplitCommandsRequest, _callback);
 
     }
 
     /**
      * Split commands spanning a time into two linear pieces.
      * Split commands spanning a time into two linear pieces.
-     * @param commandHelperRequest  (required)
-     * @return HelperResult
+     * @param commandSplitCommandsRequest  (required)
+     * @return CommandListResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2315,16 +2332,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.splitCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public HelperResult splitCommands(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest) throws ApiException {
-        ApiResponse<HelperResult> localVarResp = _splitCommandsWithHttpInfo(commandHelperRequest);
+    public CommandListResult splitCommands(@javax.annotation.Nonnull CommandSplitCommandsRequest commandSplitCommandsRequest) throws ApiException {
+        ApiResponse<CommandListResult> localVarResp = _splitCommandsWithHttpInfo(commandSplitCommandsRequest);
         return localVarResp.getData();
     }
 
     /**
      * Split commands spanning a time into two linear pieces.
      * Split commands spanning a time into two linear pieces.
-     * @param commandHelperRequest  (required)
-     * @return ApiResponse&lt;HelperResult&gt;
+     * @param commandSplitCommandsRequest  (required)
+     * @return ApiResponse&lt;CommandListResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2333,16 +2350,16 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.splitCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<HelperResult> _splitCommandsWithHttpInfo(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest) throws ApiException {
-        okhttp3.Call localVarCall = splitCommandsValidateBeforeCall(commandHelperRequest, null);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+    protected ApiResponse<CommandListResult> _splitCommandsWithHttpInfo(@javax.annotation.Nonnull CommandSplitCommandsRequest commandSplitCommandsRequest) throws ApiException {
+        okhttp3.Call localVarCall = splitCommandsValidateBeforeCall(commandSplitCommandsRequest, null);
+        Type localVarReturnType = new TypeToken<CommandListResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
      * Split commands spanning a time into two linear pieces. (asynchronously)
      * Split commands spanning a time into two linear pieces.
-     * @param commandHelperRequest  (required)
+     * @param commandSplitCommandsRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -2353,10 +2370,10 @@ public class CommandAPI {
         <tr><td> 200 </td><td> The Command.splitCommands helper result </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call splitCommandsAsync(@javax.annotation.Nonnull CommandHelperRequest commandHelperRequest, final ApiCallback<HelperResult> _callback) throws ApiException {
+    public okhttp3.Call splitCommandsAsync(@javax.annotation.Nonnull CommandSplitCommandsRequest commandSplitCommandsRequest, final ApiCallback<CommandListResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = splitCommandsValidateBeforeCall(commandHelperRequest, _callback);
-        Type localVarReturnType = new TypeToken<HelperResult>(){}.getType();
+        okhttp3.Call localVarCall = splitCommandsValidateBeforeCall(commandSplitCommandsRequest, _callback);
+        Type localVarReturnType = new TypeToken<CommandListResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

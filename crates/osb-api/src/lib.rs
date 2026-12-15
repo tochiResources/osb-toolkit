@@ -36,11 +36,10 @@ pub use curve::{
 };
 pub use diagnostics::{Diagnostic, DiagnosticCode, DiagnosticReport, DiagnosticSeverity};
 pub use doc::{openapi, openapi_json, OsbTKApi};
-pub use enums::{Easing, HitObjectKind, OsbLayer, OsbLoopType, OsbOrigin, ParameterType};
-pub use helper::{
-    ColorRequest, ColorStopInput, CommandHelperRequest, EasingHelperRequest, EasingSegmentInput,
-    HelperRequest, HelperResult, KeyframeRequest, OriginHelperRequest, TimelineRequest,
+pub use enums::{
+    CubicBezierEasing, Easing, HitObjectKind, OsbLayer, OsbLoopType, OsbOrigin, ParameterType,
 };
+pub use helper::*;
 pub use image::{
     ImageBevel, ImageColor, ImageCrop, ImageDropShadow, ImageGlow, ImageGradientMap, ImageInfo,
     ImageOptions, ImageOutline, ImagePattern, ImagePatternKind, ImageProcessRequest, PathRequest,

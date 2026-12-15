@@ -15,9 +15,29 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
+from osbtk.models.channel_result import ChannelResult
 from osbtk.models.helper_request import HelperRequest
 from osbtk.models.helper_result import HelperResult
-from osbtk.models.keyframe_request import KeyframeRequest
+from osbtk.models.keyframe_align_keyframes_request import KeyframeAlignKeyframesRequest
+from osbtk.models.keyframe_ease_keyframes_request import KeyframeEaseKeyframesRequest
+from osbtk.models.keyframe_flatten_request import KeyframeFlattenRequest
+from osbtk.models.keyframe_loop_keyframes_request import KeyframeLoopKeyframesRequest
+from osbtk.models.keyframe_merge_keyframes_request import KeyframeMergeKeyframesRequest
+from osbtk.models.keyframe_mirror_request import KeyframeMirrorRequest
+from osbtk.models.keyframe_offset_keyframes_request import KeyframeOffsetKeyframesRequest
+from osbtk.models.keyframe_pulse_request import KeyframePulseRequest
+from osbtk.models.keyframe_randomize_request import KeyframeRandomizeRequest
+from osbtk.models.keyframe_repeat_keyframes_request import KeyframeRepeatKeyframesRequest
+from osbtk.models.keyframe_resample_keyframes_request import KeyframeResampleKeyframesRequest
+from osbtk.models.keyframe_reverse_keyframes_request import KeyframeReverseKeyframesRequest
+from osbtk.models.keyframe_scale_keyframes_request import KeyframeScaleKeyframesRequest
+from osbtk.models.keyframe_scatter_request import KeyframeScatterRequest
+from osbtk.models.keyframe_simplify_keyframes_request import KeyframeSimplifyKeyframesRequest
+from osbtk.models.keyframe_smooth_keyframes_request import KeyframeSmoothKeyframesRequest
+from osbtk.models.keyframe_stagger_request import KeyframeStaggerRequest
+from osbtk.models.keyframe_transform_result import KeyframeTransformResult
+from osbtk.models.scalar_result import ScalarResult
+from osbtk.models.vector3_list_result import Vector3ListResult
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse
@@ -40,7 +60,7 @@ class KeyframeAPI:
     @validate_call
     def align_keyframes(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_align_keyframes_request: KeyframeAlignKeyframesRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -53,13 +73,13 @@ class KeyframeAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> KeyframeTransformResult:
         """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Snap keyframe times to a beat grid with optional offset and subdivision.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_align_keyframes_request: (required)
+        :type keyframe_align_keyframes_request: KeyframeAlignKeyframesRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -83,7 +103,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._align_keyframes_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_align_keyframes_request=keyframe_align_keyframes_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -91,7 +111,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -107,7 +127,7 @@ class KeyframeAPI:
     @validate_call
     def _align_keyframes_with_http_info(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_align_keyframes_request: KeyframeAlignKeyframesRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -120,13 +140,13 @@ class KeyframeAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[KeyframeTransformResult]:
         """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Snap keyframe times to a beat grid with optional offset and subdivision.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_align_keyframes_request: (required)
+        :type keyframe_align_keyframes_request: KeyframeAlignKeyframesRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -150,7 +170,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._align_keyframes_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_align_keyframes_request=keyframe_align_keyframes_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -158,7 +178,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -174,7 +194,7 @@ class KeyframeAPI:
     @validate_call
     def _align_keyframes_without_preload_content(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_align_keyframes_request: KeyframeAlignKeyframesRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -192,8 +212,8 @@ class KeyframeAPI:
 
         Snap keyframe times to a beat grid with optional offset and subdivision.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_align_keyframes_request: (required)
+        :type keyframe_align_keyframes_request: KeyframeAlignKeyframesRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -217,7 +237,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._align_keyframes_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_align_keyframes_request=keyframe_align_keyframes_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -225,7 +245,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -236,7 +256,7 @@ class KeyframeAPI:
 
     def _align_keyframes_serialize(
         self,
-        keyframe_request,
+        keyframe_align_keyframes_request,
         _request_auth,
         _content_type,
         _headers,
@@ -262,8 +282,8 @@ class KeyframeAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if keyframe_request is not None:
-            _body_params = keyframe_request
+        if keyframe_align_keyframes_request is not None:
+            _body_params = keyframe_align_keyframes_request
 
 
         # set the HTTP header `Accept`
@@ -586,7 +606,7 @@ class KeyframeAPI:
     @validate_call
     def ease_keyframes(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_ease_keyframes_request: KeyframeEaseKeyframesRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -599,13 +619,13 @@ class KeyframeAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> KeyframeTransformResult:
         """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_ease_keyframes_request: (required)
+        :type keyframe_ease_keyframes_request: KeyframeEaseKeyframesRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -629,7 +649,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._ease_keyframes_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_ease_keyframes_request=keyframe_ease_keyframes_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -637,7 +657,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -653,7 +673,7 @@ class KeyframeAPI:
     @validate_call
     def _ease_keyframes_with_http_info(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_ease_keyframes_request: KeyframeEaseKeyframesRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -666,13 +686,13 @@ class KeyframeAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[KeyframeTransformResult]:
         """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_ease_keyframes_request: (required)
+        :type keyframe_ease_keyframes_request: KeyframeEaseKeyframesRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -696,7 +716,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._ease_keyframes_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_ease_keyframes_request=keyframe_ease_keyframes_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -704,7 +724,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -720,7 +740,7 @@ class KeyframeAPI:
     @validate_call
     def _ease_keyframes_without_preload_content(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_ease_keyframes_request: KeyframeEaseKeyframesRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -738,8 +758,8 @@ class KeyframeAPI:
 
         Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_ease_keyframes_request: (required)
+        :type keyframe_ease_keyframes_request: KeyframeEaseKeyframesRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -763,7 +783,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._ease_keyframes_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_ease_keyframes_request=keyframe_ease_keyframes_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -771,7 +791,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -782,7 +802,7 @@ class KeyframeAPI:
 
     def _ease_keyframes_serialize(
         self,
-        keyframe_request,
+        keyframe_ease_keyframes_request,
         _request_auth,
         _content_type,
         _headers,
@@ -808,8 +828,8 @@ class KeyframeAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if keyframe_request is not None:
-            _body_params = keyframe_request
+        if keyframe_ease_keyframes_request is not None:
+            _body_params = keyframe_ease_keyframes_request
 
 
         # set the HTTP header `Accept`
@@ -859,7 +879,7 @@ class KeyframeAPI:
     @validate_call
     def flatten(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_flatten_request: KeyframeFlattenRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -872,13 +892,13 @@ class KeyframeAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> KeyframeTransformResult:
         """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Collapse a keyframe channel to a constant value using the chosen mode.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_flatten_request: (required)
+        :type keyframe_flatten_request: KeyframeFlattenRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -902,7 +922,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._flatten_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_flatten_request=keyframe_flatten_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -910,7 +930,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -926,7 +946,7 @@ class KeyframeAPI:
     @validate_call
     def _flatten_with_http_info(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_flatten_request: KeyframeFlattenRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -939,13 +959,13 @@ class KeyframeAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[KeyframeTransformResult]:
         """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Collapse a keyframe channel to a constant value using the chosen mode.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_flatten_request: (required)
+        :type keyframe_flatten_request: KeyframeFlattenRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -969,7 +989,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._flatten_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_flatten_request=keyframe_flatten_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -977,7 +997,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -993,7 +1013,7 @@ class KeyframeAPI:
     @validate_call
     def _flatten_without_preload_content(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_flatten_request: KeyframeFlattenRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1011,8 +1031,8 @@ class KeyframeAPI:
 
         Collapse a keyframe channel to a constant value using the chosen mode.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_flatten_request: (required)
+        :type keyframe_flatten_request: KeyframeFlattenRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1036,7 +1056,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._flatten_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_flatten_request=keyframe_flatten_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1044,7 +1064,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1055,7 +1075,7 @@ class KeyframeAPI:
 
     def _flatten_serialize(
         self,
-        keyframe_request,
+        keyframe_flatten_request,
         _request_auth,
         _content_type,
         _headers,
@@ -1081,8 +1101,8 @@ class KeyframeAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if keyframe_request is not None:
-            _body_params = keyframe_request
+        if keyframe_flatten_request is not None:
+            _body_params = keyframe_flatten_request
 
 
         # set the HTTP header `Accept`
@@ -1132,7 +1152,7 @@ class KeyframeAPI:
     @validate_call
     def loop_keyframes(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_loop_keyframes_request: KeyframeLoopKeyframesRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1145,13 +1165,13 @@ class KeyframeAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> KeyframeTransformResult:
         """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Repeat a keyframe channel several times, optionally ping-ponging copies.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_loop_keyframes_request: (required)
+        :type keyframe_loop_keyframes_request: KeyframeLoopKeyframesRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1175,7 +1195,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._loop_keyframes_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_loop_keyframes_request=keyframe_loop_keyframes_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1183,7 +1203,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1199,7 +1219,7 @@ class KeyframeAPI:
     @validate_call
     def _loop_keyframes_with_http_info(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_loop_keyframes_request: KeyframeLoopKeyframesRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1212,13 +1232,13 @@ class KeyframeAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[KeyframeTransformResult]:
         """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Repeat a keyframe channel several times, optionally ping-ponging copies.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_loop_keyframes_request: (required)
+        :type keyframe_loop_keyframes_request: KeyframeLoopKeyframesRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1242,7 +1262,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._loop_keyframes_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_loop_keyframes_request=keyframe_loop_keyframes_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1250,7 +1270,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1266,7 +1286,7 @@ class KeyframeAPI:
     @validate_call
     def _loop_keyframes_without_preload_content(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_loop_keyframes_request: KeyframeLoopKeyframesRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1284,8 +1304,8 @@ class KeyframeAPI:
 
         Repeat a keyframe channel several times, optionally ping-ponging copies.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_loop_keyframes_request: (required)
+        :type keyframe_loop_keyframes_request: KeyframeLoopKeyframesRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1309,7 +1329,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._loop_keyframes_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_loop_keyframes_request=keyframe_loop_keyframes_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1317,7 +1337,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1328,7 +1348,7 @@ class KeyframeAPI:
 
     def _loop_keyframes_serialize(
         self,
-        keyframe_request,
+        keyframe_loop_keyframes_request,
         _request_auth,
         _content_type,
         _headers,
@@ -1354,8 +1374,8 @@ class KeyframeAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if keyframe_request is not None:
-            _body_params = keyframe_request
+        if keyframe_loop_keyframes_request is not None:
+            _body_params = keyframe_loop_keyframes_request
 
 
         # set the HTTP header `Accept`
@@ -1405,7 +1425,7 @@ class KeyframeAPI:
     @validate_call
     def merge_keyframes(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_merge_keyframes_request: KeyframeMergeKeyframesRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1418,13 +1438,13 @@ class KeyframeAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> KeyframeTransformResult:
         """Blend a second keyframe channel into the first by the requested amount.
 
         Blend a second keyframe channel into the first by the requested amount.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_merge_keyframes_request: (required)
+        :type keyframe_merge_keyframes_request: KeyframeMergeKeyframesRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1448,7 +1468,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._merge_keyframes_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_merge_keyframes_request=keyframe_merge_keyframes_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1456,7 +1476,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1472,7 +1492,7 @@ class KeyframeAPI:
     @validate_call
     def _merge_keyframes_with_http_info(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_merge_keyframes_request: KeyframeMergeKeyframesRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1485,13 +1505,13 @@ class KeyframeAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[KeyframeTransformResult]:
         """Blend a second keyframe channel into the first by the requested amount.
 
         Blend a second keyframe channel into the first by the requested amount.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_merge_keyframes_request: (required)
+        :type keyframe_merge_keyframes_request: KeyframeMergeKeyframesRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1515,7 +1535,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._merge_keyframes_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_merge_keyframes_request=keyframe_merge_keyframes_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1523,7 +1543,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1539,7 +1559,7 @@ class KeyframeAPI:
     @validate_call
     def _merge_keyframes_without_preload_content(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_merge_keyframes_request: KeyframeMergeKeyframesRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1557,8 +1577,8 @@ class KeyframeAPI:
 
         Blend a second keyframe channel into the first by the requested amount.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_merge_keyframes_request: (required)
+        :type keyframe_merge_keyframes_request: KeyframeMergeKeyframesRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1582,7 +1602,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._merge_keyframes_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_merge_keyframes_request=keyframe_merge_keyframes_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1590,7 +1610,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1601,7 +1621,7 @@ class KeyframeAPI:
 
     def _merge_keyframes_serialize(
         self,
-        keyframe_request,
+        keyframe_merge_keyframes_request,
         _request_auth,
         _content_type,
         _headers,
@@ -1627,8 +1647,8 @@ class KeyframeAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if keyframe_request is not None:
-            _body_params = keyframe_request
+        if keyframe_merge_keyframes_request is not None:
+            _body_params = keyframe_merge_keyframes_request
 
 
         # set the HTTP header `Accept`
@@ -1678,7 +1698,7 @@ class KeyframeAPI:
     @validate_call
     def mirror(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_mirror_request: KeyframeMirrorRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1691,13 +1711,13 @@ class KeyframeAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> KeyframeTransformResult:
         """Reflect keyframe values about a pivot value.
 
         Reflect keyframe values about a pivot value.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_mirror_request: (required)
+        :type keyframe_mirror_request: KeyframeMirrorRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1721,7 +1741,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._mirror_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_mirror_request=keyframe_mirror_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1729,7 +1749,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1745,7 +1765,7 @@ class KeyframeAPI:
     @validate_call
     def _mirror_with_http_info(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_mirror_request: KeyframeMirrorRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1758,13 +1778,13 @@ class KeyframeAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[KeyframeTransformResult]:
         """Reflect keyframe values about a pivot value.
 
         Reflect keyframe values about a pivot value.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_mirror_request: (required)
+        :type keyframe_mirror_request: KeyframeMirrorRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1788,7 +1808,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._mirror_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_mirror_request=keyframe_mirror_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1796,7 +1816,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1812,7 +1832,7 @@ class KeyframeAPI:
     @validate_call
     def _mirror_without_preload_content(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_mirror_request: KeyframeMirrorRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1830,8 +1850,8 @@ class KeyframeAPI:
 
         Reflect keyframe values about a pivot value.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_mirror_request: (required)
+        :type keyframe_mirror_request: KeyframeMirrorRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1855,7 +1875,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._mirror_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_mirror_request=keyframe_mirror_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1863,7 +1883,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1874,7 +1894,7 @@ class KeyframeAPI:
 
     def _mirror_serialize(
         self,
-        keyframe_request,
+        keyframe_mirror_request,
         _request_auth,
         _content_type,
         _headers,
@@ -1900,8 +1920,8 @@ class KeyframeAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if keyframe_request is not None:
-            _body_params = keyframe_request
+        if keyframe_mirror_request is not None:
+            _body_params = keyframe_mirror_request
 
 
         # set the HTTP header `Accept`
@@ -1951,7 +1971,7 @@ class KeyframeAPI:
     @validate_call
     def offset_keyframes(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_offset_keyframes_request: KeyframeOffsetKeyframesRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1964,13 +1984,13 @@ class KeyframeAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> KeyframeTransformResult:
         """Offset keyframe values by a scalar delta or a delta channel.
 
         Offset keyframe values by a scalar delta or a delta channel.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_offset_keyframes_request: (required)
+        :type keyframe_offset_keyframes_request: KeyframeOffsetKeyframesRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1994,7 +2014,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._offset_keyframes_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_offset_keyframes_request=keyframe_offset_keyframes_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2002,7 +2022,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2018,7 +2038,7 @@ class KeyframeAPI:
     @validate_call
     def _offset_keyframes_with_http_info(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_offset_keyframes_request: KeyframeOffsetKeyframesRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2031,13 +2051,13 @@ class KeyframeAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[KeyframeTransformResult]:
         """Offset keyframe values by a scalar delta or a delta channel.
 
         Offset keyframe values by a scalar delta or a delta channel.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_offset_keyframes_request: (required)
+        :type keyframe_offset_keyframes_request: KeyframeOffsetKeyframesRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2061,7 +2081,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._offset_keyframes_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_offset_keyframes_request=keyframe_offset_keyframes_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2069,7 +2089,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2085,7 +2105,7 @@ class KeyframeAPI:
     @validate_call
     def _offset_keyframes_without_preload_content(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_offset_keyframes_request: KeyframeOffsetKeyframesRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2103,8 +2123,8 @@ class KeyframeAPI:
 
         Offset keyframe values by a scalar delta or a delta channel.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_offset_keyframes_request: (required)
+        :type keyframe_offset_keyframes_request: KeyframeOffsetKeyframesRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2128,7 +2148,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._offset_keyframes_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_offset_keyframes_request=keyframe_offset_keyframes_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2136,7 +2156,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2147,7 +2167,7 @@ class KeyframeAPI:
 
     def _offset_keyframes_serialize(
         self,
-        keyframe_request,
+        keyframe_offset_keyframes_request,
         _request_auth,
         _content_type,
         _headers,
@@ -2173,8 +2193,8 @@ class KeyframeAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if keyframe_request is not None:
-            _body_params = keyframe_request
+        if keyframe_offset_keyframes_request is not None:
+            _body_params = keyframe_offset_keyframes_request
 
 
         # set the HTTP header `Accept`
@@ -2224,7 +2244,7 @@ class KeyframeAPI:
     @validate_call
     def pulse(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_pulse_request: KeyframePulseRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2237,13 +2257,13 @@ class KeyframeAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> ChannelResult:
         """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_pulse_request: (required)
+        :type keyframe_pulse_request: KeyframePulseRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2267,7 +2287,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._pulse_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_pulse_request=keyframe_pulse_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2275,7 +2295,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ChannelResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2291,7 +2311,7 @@ class KeyframeAPI:
     @validate_call
     def _pulse_with_http_info(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_pulse_request: KeyframePulseRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2304,13 +2324,13 @@ class KeyframeAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[ChannelResult]:
         """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_pulse_request: (required)
+        :type keyframe_pulse_request: KeyframePulseRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2334,7 +2354,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._pulse_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_pulse_request=keyframe_pulse_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2342,7 +2362,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ChannelResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2358,7 +2378,7 @@ class KeyframeAPI:
     @validate_call
     def _pulse_without_preload_content(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_pulse_request: KeyframePulseRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2376,8 +2396,8 @@ class KeyframeAPI:
 
         Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_pulse_request: (required)
+        :type keyframe_pulse_request: KeyframePulseRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2401,7 +2421,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._pulse_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_pulse_request=keyframe_pulse_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2409,7 +2429,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ChannelResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2420,7 +2440,7 @@ class KeyframeAPI:
 
     def _pulse_serialize(
         self,
-        keyframe_request,
+        keyframe_pulse_request,
         _request_auth,
         _content_type,
         _headers,
@@ -2446,8 +2466,8 @@ class KeyframeAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if keyframe_request is not None:
-            _body_params = keyframe_request
+        if keyframe_pulse_request is not None:
+            _body_params = keyframe_pulse_request
 
 
         # set the HTTP header `Accept`
@@ -2497,7 +2517,7 @@ class KeyframeAPI:
     @validate_call
     def randomize(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_randomize_request: KeyframeRandomizeRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2510,13 +2530,13 @@ class KeyframeAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> KeyframeTransformResult:
         """Add seeded jitter to keyframe values within the requested range and step.
 
         Add seeded jitter to keyframe values within the requested range and step.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_randomize_request: (required)
+        :type keyframe_randomize_request: KeyframeRandomizeRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2540,7 +2560,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._randomize_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_randomize_request=keyframe_randomize_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2548,7 +2568,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2564,7 +2584,7 @@ class KeyframeAPI:
     @validate_call
     def _randomize_with_http_info(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_randomize_request: KeyframeRandomizeRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2577,13 +2597,13 @@ class KeyframeAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[KeyframeTransformResult]:
         """Add seeded jitter to keyframe values within the requested range and step.
 
         Add seeded jitter to keyframe values within the requested range and step.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_randomize_request: (required)
+        :type keyframe_randomize_request: KeyframeRandomizeRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2607,7 +2627,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._randomize_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_randomize_request=keyframe_randomize_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2615,7 +2635,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2631,7 +2651,7 @@ class KeyframeAPI:
     @validate_call
     def _randomize_without_preload_content(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_randomize_request: KeyframeRandomizeRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2649,8 +2669,8 @@ class KeyframeAPI:
 
         Add seeded jitter to keyframe values within the requested range and step.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_randomize_request: (required)
+        :type keyframe_randomize_request: KeyframeRandomizeRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2674,7 +2694,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._randomize_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_randomize_request=keyframe_randomize_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2682,7 +2702,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2693,7 +2713,7 @@ class KeyframeAPI:
 
     def _randomize_serialize(
         self,
-        keyframe_request,
+        keyframe_randomize_request,
         _request_auth,
         _content_type,
         _headers,
@@ -2719,8 +2739,8 @@ class KeyframeAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if keyframe_request is not None:
-            _body_params = keyframe_request
+        if keyframe_randomize_request is not None:
+            _body_params = keyframe_randomize_request
 
 
         # set the HTTP header `Accept`
@@ -2770,7 +2790,7 @@ class KeyframeAPI:
     @validate_call
     def repeat_keyframes(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_repeat_keyframes_request: KeyframeRepeatKeyframesRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2783,13 +2803,13 @@ class KeyframeAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> KeyframeTransformResult:
         """Repeat a keyframe channel several times across a time span.
 
         Repeat a keyframe channel several times across a time span.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_repeat_keyframes_request: (required)
+        :type keyframe_repeat_keyframes_request: KeyframeRepeatKeyframesRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2813,7 +2833,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._repeat_keyframes_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_repeat_keyframes_request=keyframe_repeat_keyframes_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2821,7 +2841,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2837,7 +2857,7 @@ class KeyframeAPI:
     @validate_call
     def _repeat_keyframes_with_http_info(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_repeat_keyframes_request: KeyframeRepeatKeyframesRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2850,13 +2870,13 @@ class KeyframeAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[KeyframeTransformResult]:
         """Repeat a keyframe channel several times across a time span.
 
         Repeat a keyframe channel several times across a time span.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_repeat_keyframes_request: (required)
+        :type keyframe_repeat_keyframes_request: KeyframeRepeatKeyframesRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2880,7 +2900,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._repeat_keyframes_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_repeat_keyframes_request=keyframe_repeat_keyframes_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2888,7 +2908,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2904,7 +2924,7 @@ class KeyframeAPI:
     @validate_call
     def _repeat_keyframes_without_preload_content(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_repeat_keyframes_request: KeyframeRepeatKeyframesRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2922,8 +2942,8 @@ class KeyframeAPI:
 
         Repeat a keyframe channel several times across a time span.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_repeat_keyframes_request: (required)
+        :type keyframe_repeat_keyframes_request: KeyframeRepeatKeyframesRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2947,7 +2967,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._repeat_keyframes_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_repeat_keyframes_request=keyframe_repeat_keyframes_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2955,7 +2975,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2966,7 +2986,7 @@ class KeyframeAPI:
 
     def _repeat_keyframes_serialize(
         self,
-        keyframe_request,
+        keyframe_repeat_keyframes_request,
         _request_auth,
         _content_type,
         _headers,
@@ -2992,8 +3012,8 @@ class KeyframeAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if keyframe_request is not None:
-            _body_params = keyframe_request
+        if keyframe_repeat_keyframes_request is not None:
+            _body_params = keyframe_repeat_keyframes_request
 
 
         # set the HTTP header `Accept`
@@ -3043,7 +3063,7 @@ class KeyframeAPI:
     @validate_call
     def resample_keyframes(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_resample_keyframes_request: KeyframeResampleKeyframesRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3056,13 +3076,13 @@ class KeyframeAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> KeyframeTransformResult:
         """Resample a keyframe channel to a fixed time step or sample count.
 
         Resample a keyframe channel to a fixed time step or sample count.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_resample_keyframes_request: (required)
+        :type keyframe_resample_keyframes_request: KeyframeResampleKeyframesRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3086,7 +3106,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._resample_keyframes_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_resample_keyframes_request=keyframe_resample_keyframes_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3094,7 +3114,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3110,7 +3130,7 @@ class KeyframeAPI:
     @validate_call
     def _resample_keyframes_with_http_info(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_resample_keyframes_request: KeyframeResampleKeyframesRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3123,13 +3143,13 @@ class KeyframeAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[KeyframeTransformResult]:
         """Resample a keyframe channel to a fixed time step or sample count.
 
         Resample a keyframe channel to a fixed time step or sample count.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_resample_keyframes_request: (required)
+        :type keyframe_resample_keyframes_request: KeyframeResampleKeyframesRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3153,7 +3173,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._resample_keyframes_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_resample_keyframes_request=keyframe_resample_keyframes_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3161,7 +3181,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3177,7 +3197,7 @@ class KeyframeAPI:
     @validate_call
     def _resample_keyframes_without_preload_content(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_resample_keyframes_request: KeyframeResampleKeyframesRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3195,8 +3215,8 @@ class KeyframeAPI:
 
         Resample a keyframe channel to a fixed time step or sample count.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_resample_keyframes_request: (required)
+        :type keyframe_resample_keyframes_request: KeyframeResampleKeyframesRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3220,7 +3240,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._resample_keyframes_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_resample_keyframes_request=keyframe_resample_keyframes_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3228,7 +3248,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3239,7 +3259,7 @@ class KeyframeAPI:
 
     def _resample_keyframes_serialize(
         self,
-        keyframe_request,
+        keyframe_resample_keyframes_request,
         _request_auth,
         _content_type,
         _headers,
@@ -3265,8 +3285,8 @@ class KeyframeAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if keyframe_request is not None:
-            _body_params = keyframe_request
+        if keyframe_resample_keyframes_request is not None:
+            _body_params = keyframe_resample_keyframes_request
 
 
         # set the HTTP header `Accept`
@@ -3316,7 +3336,7 @@ class KeyframeAPI:
     @validate_call
     def reverse_keyframes(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_reverse_keyframes_request: KeyframeReverseKeyframesRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3329,13 +3349,13 @@ class KeyframeAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> KeyframeTransformResult:
         """Reverse keyframe timing within a time range while preserving values.
 
         Reverse keyframe timing within a time range while preserving values.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_reverse_keyframes_request: (required)
+        :type keyframe_reverse_keyframes_request: KeyframeReverseKeyframesRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3359,7 +3379,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._reverse_keyframes_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_reverse_keyframes_request=keyframe_reverse_keyframes_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3367,7 +3387,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3383,7 +3403,7 @@ class KeyframeAPI:
     @validate_call
     def _reverse_keyframes_with_http_info(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_reverse_keyframes_request: KeyframeReverseKeyframesRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3396,13 +3416,13 @@ class KeyframeAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[KeyframeTransformResult]:
         """Reverse keyframe timing within a time range while preserving values.
 
         Reverse keyframe timing within a time range while preserving values.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_reverse_keyframes_request: (required)
+        :type keyframe_reverse_keyframes_request: KeyframeReverseKeyframesRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3426,7 +3446,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._reverse_keyframes_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_reverse_keyframes_request=keyframe_reverse_keyframes_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3434,7 +3454,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3450,7 +3470,7 @@ class KeyframeAPI:
     @validate_call
     def _reverse_keyframes_without_preload_content(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_reverse_keyframes_request: KeyframeReverseKeyframesRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3468,8 +3488,8 @@ class KeyframeAPI:
 
         Reverse keyframe timing within a time range while preserving values.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_reverse_keyframes_request: (required)
+        :type keyframe_reverse_keyframes_request: KeyframeReverseKeyframesRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3493,7 +3513,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._reverse_keyframes_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_reverse_keyframes_request=keyframe_reverse_keyframes_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3501,7 +3521,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3512,7 +3532,7 @@ class KeyframeAPI:
 
     def _reverse_keyframes_serialize(
         self,
-        keyframe_request,
+        keyframe_reverse_keyframes_request,
         _request_auth,
         _content_type,
         _headers,
@@ -3538,8 +3558,8 @@ class KeyframeAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if keyframe_request is not None:
-            _body_params = keyframe_request
+        if keyframe_reverse_keyframes_request is not None:
+            _body_params = keyframe_reverse_keyframes_request
 
 
         # set the HTTP header `Accept`
@@ -3589,7 +3609,7 @@ class KeyframeAPI:
     @validate_call
     def scale_keyframes(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_scale_keyframes_request: KeyframeScaleKeyframesRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3602,13 +3622,13 @@ class KeyframeAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> KeyframeTransformResult:
         """Multiply keyframe values by a scaling factor.
 
         Multiply keyframe values by a scaling factor.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_scale_keyframes_request: (required)
+        :type keyframe_scale_keyframes_request: KeyframeScaleKeyframesRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3632,7 +3652,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._scale_keyframes_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_scale_keyframes_request=keyframe_scale_keyframes_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3640,7 +3660,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3656,7 +3676,7 @@ class KeyframeAPI:
     @validate_call
     def _scale_keyframes_with_http_info(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_scale_keyframes_request: KeyframeScaleKeyframesRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3669,13 +3689,13 @@ class KeyframeAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[KeyframeTransformResult]:
         """Multiply keyframe values by a scaling factor.
 
         Multiply keyframe values by a scaling factor.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_scale_keyframes_request: (required)
+        :type keyframe_scale_keyframes_request: KeyframeScaleKeyframesRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3699,7 +3719,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._scale_keyframes_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_scale_keyframes_request=keyframe_scale_keyframes_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3707,7 +3727,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3723,7 +3743,7 @@ class KeyframeAPI:
     @validate_call
     def _scale_keyframes_without_preload_content(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_scale_keyframes_request: KeyframeScaleKeyframesRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3741,8 +3761,8 @@ class KeyframeAPI:
 
         Multiply keyframe values by a scaling factor.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_scale_keyframes_request: (required)
+        :type keyframe_scale_keyframes_request: KeyframeScaleKeyframesRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3766,7 +3786,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._scale_keyframes_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_scale_keyframes_request=keyframe_scale_keyframes_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3774,7 +3794,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3785,7 +3805,7 @@ class KeyframeAPI:
 
     def _scale_keyframes_serialize(
         self,
-        keyframe_request,
+        keyframe_scale_keyframes_request,
         _request_auth,
         _content_type,
         _headers,
@@ -3811,8 +3831,8 @@ class KeyframeAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if keyframe_request is not None:
-            _body_params = keyframe_request
+        if keyframe_scale_keyframes_request is not None:
+            _body_params = keyframe_scale_keyframes_request
 
 
         # set the HTTP header `Accept`
@@ -3862,7 +3882,7 @@ class KeyframeAPI:
     @validate_call
     def scatter(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_scatter_request: KeyframeScatterRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3875,13 +3895,13 @@ class KeyframeAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> Vector3ListResult:
         """Generate seeded scattered 3D points around a center with a spread.
 
         Generate seeded scattered 3D points around a center with a spread.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_scatter_request: (required)
+        :type keyframe_scatter_request: KeyframeScatterRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3905,7 +3925,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._scatter_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_scatter_request=keyframe_scatter_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3913,7 +3933,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "Vector3ListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3929,7 +3949,7 @@ class KeyframeAPI:
     @validate_call
     def _scatter_with_http_info(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_scatter_request: KeyframeScatterRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3942,13 +3962,13 @@ class KeyframeAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[Vector3ListResult]:
         """Generate seeded scattered 3D points around a center with a spread.
 
         Generate seeded scattered 3D points around a center with a spread.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_scatter_request: (required)
+        :type keyframe_scatter_request: KeyframeScatterRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3972,7 +3992,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._scatter_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_scatter_request=keyframe_scatter_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3980,7 +4000,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "Vector3ListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -3996,7 +4016,7 @@ class KeyframeAPI:
     @validate_call
     def _scatter_without_preload_content(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_scatter_request: KeyframeScatterRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4014,8 +4034,8 @@ class KeyframeAPI:
 
         Generate seeded scattered 3D points around a center with a spread.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_scatter_request: (required)
+        :type keyframe_scatter_request: KeyframeScatterRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4039,7 +4059,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._scatter_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_scatter_request=keyframe_scatter_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4047,7 +4067,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "Vector3ListResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4058,7 +4078,7 @@ class KeyframeAPI:
 
     def _scatter_serialize(
         self,
-        keyframe_request,
+        keyframe_scatter_request,
         _request_auth,
         _content_type,
         _headers,
@@ -4084,8 +4104,8 @@ class KeyframeAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if keyframe_request is not None:
-            _body_params = keyframe_request
+        if keyframe_scatter_request is not None:
+            _body_params = keyframe_scatter_request
 
 
         # set the HTTP header `Accept`
@@ -4135,7 +4155,7 @@ class KeyframeAPI:
     @validate_call
     def simplify_keyframes(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_simplify_keyframes_request: KeyframeSimplifyKeyframesRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4148,13 +4168,13 @@ class KeyframeAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> KeyframeTransformResult:
         """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_simplify_keyframes_request: (required)
+        :type keyframe_simplify_keyframes_request: KeyframeSimplifyKeyframesRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4178,7 +4198,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._simplify_keyframes_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_simplify_keyframes_request=keyframe_simplify_keyframes_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4186,7 +4206,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4202,7 +4222,7 @@ class KeyframeAPI:
     @validate_call
     def _simplify_keyframes_with_http_info(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_simplify_keyframes_request: KeyframeSimplifyKeyframesRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4215,13 +4235,13 @@ class KeyframeAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[KeyframeTransformResult]:
         """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_simplify_keyframes_request: (required)
+        :type keyframe_simplify_keyframes_request: KeyframeSimplifyKeyframesRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4245,7 +4265,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._simplify_keyframes_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_simplify_keyframes_request=keyframe_simplify_keyframes_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4253,7 +4273,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4269,7 +4289,7 @@ class KeyframeAPI:
     @validate_call
     def _simplify_keyframes_without_preload_content(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_simplify_keyframes_request: KeyframeSimplifyKeyframesRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4287,8 +4307,8 @@ class KeyframeAPI:
 
         Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_simplify_keyframes_request: (required)
+        :type keyframe_simplify_keyframes_request: KeyframeSimplifyKeyframesRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4312,7 +4332,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._simplify_keyframes_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_simplify_keyframes_request=keyframe_simplify_keyframes_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4320,7 +4340,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4331,7 +4351,7 @@ class KeyframeAPI:
 
     def _simplify_keyframes_serialize(
         self,
-        keyframe_request,
+        keyframe_simplify_keyframes_request,
         _request_auth,
         _content_type,
         _headers,
@@ -4357,8 +4377,8 @@ class KeyframeAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if keyframe_request is not None:
-            _body_params = keyframe_request
+        if keyframe_simplify_keyframes_request is not None:
+            _body_params = keyframe_simplify_keyframes_request
 
 
         # set the HTTP header `Accept`
@@ -4408,7 +4428,7 @@ class KeyframeAPI:
     @validate_call
     def smooth_keyframes(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_smooth_keyframes_request: KeyframeSmoothKeyframesRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4421,13 +4441,13 @@ class KeyframeAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> KeyframeTransformResult:
         """Smooth keyframe values with a moving-average window.
 
         Smooth keyframe values with a moving-average window.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_smooth_keyframes_request: (required)
+        :type keyframe_smooth_keyframes_request: KeyframeSmoothKeyframesRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4451,7 +4471,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._smooth_keyframes_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_smooth_keyframes_request=keyframe_smooth_keyframes_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4459,7 +4479,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4475,7 +4495,7 @@ class KeyframeAPI:
     @validate_call
     def _smooth_keyframes_with_http_info(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_smooth_keyframes_request: KeyframeSmoothKeyframesRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4488,13 +4508,13 @@ class KeyframeAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[KeyframeTransformResult]:
         """Smooth keyframe values with a moving-average window.
 
         Smooth keyframe values with a moving-average window.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_smooth_keyframes_request: (required)
+        :type keyframe_smooth_keyframes_request: KeyframeSmoothKeyframesRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4518,7 +4538,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._smooth_keyframes_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_smooth_keyframes_request=keyframe_smooth_keyframes_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4526,7 +4546,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4542,7 +4562,7 @@ class KeyframeAPI:
     @validate_call
     def _smooth_keyframes_without_preload_content(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_smooth_keyframes_request: KeyframeSmoothKeyframesRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4560,8 +4580,8 @@ class KeyframeAPI:
 
         Smooth keyframe values with a moving-average window.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_smooth_keyframes_request: (required)
+        :type keyframe_smooth_keyframes_request: KeyframeSmoothKeyframesRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4585,7 +4605,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._smooth_keyframes_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_smooth_keyframes_request=keyframe_smooth_keyframes_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4593,7 +4613,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "KeyframeTransformResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4604,7 +4624,7 @@ class KeyframeAPI:
 
     def _smooth_keyframes_serialize(
         self,
-        keyframe_request,
+        keyframe_smooth_keyframes_request,
         _request_auth,
         _content_type,
         _headers,
@@ -4630,8 +4650,8 @@ class KeyframeAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if keyframe_request is not None:
-            _body_params = keyframe_request
+        if keyframe_smooth_keyframes_request is not None:
+            _body_params = keyframe_smooth_keyframes_request
 
 
         # set the HTTP header `Accept`
@@ -4681,7 +4701,7 @@ class KeyframeAPI:
     @validate_call
     def stagger(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_stagger_request: KeyframeStaggerRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4694,13 +4714,13 @@ class KeyframeAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> HelperResult:
+    ) -> ScalarResult:
         """Return the stagger offset for an element index and step.
 
         Return the stagger offset for an element index and step.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_stagger_request: (required)
+        :type keyframe_stagger_request: KeyframeStaggerRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4724,7 +4744,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._stagger_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_stagger_request=keyframe_stagger_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4732,7 +4752,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ScalarResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4748,7 +4768,7 @@ class KeyframeAPI:
     @validate_call
     def _stagger_with_http_info(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_stagger_request: KeyframeStaggerRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4761,13 +4781,13 @@ class KeyframeAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[HelperResult]:
+    ) -> ApiResponse[ScalarResult]:
         """Return the stagger offset for an element index and step.
 
         Return the stagger offset for an element index and step.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_stagger_request: (required)
+        :type keyframe_stagger_request: KeyframeStaggerRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4791,7 +4811,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._stagger_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_stagger_request=keyframe_stagger_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4799,7 +4819,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ScalarResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4815,7 +4835,7 @@ class KeyframeAPI:
     @validate_call
     def _stagger_without_preload_content(
         self,
-        keyframe_request: KeyframeRequest,
+        keyframe_stagger_request: KeyframeStaggerRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -4833,8 +4853,8 @@ class KeyframeAPI:
 
         Return the stagger offset for an element index and step.
 
-        :param keyframe_request: (required)
-        :type keyframe_request: KeyframeRequest
+        :param keyframe_stagger_request: (required)
+        :type keyframe_stagger_request: KeyframeStaggerRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4858,7 +4878,7 @@ class KeyframeAPI:
         """ # noqa: E501
 
         _param = self._stagger_serialize(
-            keyframe_request=keyframe_request,
+            keyframe_stagger_request=keyframe_stagger_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4866,7 +4886,7 @@ class KeyframeAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "HelperResult",
+            '200': "ScalarResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -4877,7 +4897,7 @@ class KeyframeAPI:
 
     def _stagger_serialize(
         self,
-        keyframe_request,
+        keyframe_stagger_request,
         _request_auth,
         _content_type,
         _headers,
@@ -4903,8 +4923,8 @@ class KeyframeAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if keyframe_request is not None:
-            _body_params = keyframe_request
+        if keyframe_stagger_request is not None:
+            _body_params = keyframe_stagger_request
 
 
         # set the HTTP header `Accept`
