@@ -100,7 +100,7 @@ async function main(): Promise<void> {
       cpInherited,
     });
   } finally {
-    runtime.free();
+    runtime.dispose();
     osb.io.removeDirAll(root);
   }
 }

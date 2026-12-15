@@ -68,7 +68,7 @@ async function main(): Promise<void> {
       anyBitmap,
     });
   } finally {
-    runtime.free();
+    runtime.dispose();
     osb.io.removeDirAll(root);
   }
 }

@@ -95,7 +95,7 @@ async function main(): Promise<void> {
       flipVAt,
     });
   } finally {
-    runtime.free();
+    runtime.dispose();
   }
 }
 

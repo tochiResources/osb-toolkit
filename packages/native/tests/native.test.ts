@@ -76,6 +76,6 @@ describe('@tochii/osb-toolkit-native (wasm)', () => {
       time: 500,
     }) as { position: { x: number } };
     expect(state.position.x).toBe(50);
-    runtime.free();
+    runtime.dispose();
   });
 });

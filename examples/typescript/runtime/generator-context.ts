@@ -62,7 +62,7 @@ async function main(): Promise<void> {
       projectText,
     });
   } finally {
-    runtime.free();
+    runtime.dispose();
     osb.io.removeDirAll(root);
   }
 }

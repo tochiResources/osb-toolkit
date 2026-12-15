@@ -28,7 +28,7 @@ import {
 
 /**
  * A live storyboard runtime bound to a WASM handle. Its clients are driven
- * through the bridge transport; `free()` releases the native runtime (called
+ * through the bridge transport; `dispose()` releases the native runtime (called
  * automatically by the `FinalizationRegistry` if you forget).
  */
 export class Runtime {
@@ -115,15 +115,15 @@ export class Runtime {
     return value;
   }
 
-  /** Frees the underlying native runtime. */
-  free(): void {
+  /** Releases the underlying native runtime. */
+  dispose(): void {
     runtimeFinalizer.unregister(this);
-    this.handle.free();
+    this.handle.dispose();
   }
 }
 
-/** Frees a runtime's native handle if `free()` was never called. */
-const runtimeFinalizer = new FinalizationRegistry<native.Runtime>(handle => handle.free());
+/** Releases a runtime's native handle if `dispose()` was never called. */
+const runtimeFinalizer = new FinalizationRegistry<native.Runtime>(handle => handle.dispose());
 
 /**
  * A storyboard generator (the `StoryboardObjectGenerator` equivalent).
@@ -192,9 +192,9 @@ export abstract class Generator {
     return this.runtime.generator.storyboard();
   }
 
-  /** Frees the underlying runtime. */
-  free(): void {
-    this.runtime.free();
+  /** Releases the underlying runtime. */
+  dispose(): void {
+    this.runtime.dispose();
   }
 
   /** Builds the storyboard (the effect entry point). */

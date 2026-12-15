@@ -25,7 +25,7 @@ async function main(): Promise<void> {
 
     console.log({ rolledBack, committed, generatorRolledBack, generatorCommitted });
   } finally {
-    runtime.free();
+    runtime.dispose();
   }
 }
 

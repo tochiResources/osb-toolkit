@@ -205,8 +205,8 @@ export class Runtime {
     return this.exec({ op: 'Layer.createSprite', layer, path, origin }) as SpriteHandle;
   }
 
-  /** Frees the underlying native runtime. */
-  free(): void {
+  /** Releases the underlying native runtime. */
+  dispose(): void {
     this.inner.free();
   }
 }

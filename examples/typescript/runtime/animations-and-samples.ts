@@ -48,7 +48,7 @@ async function main(): Promise<void> {
       guards,
     });
   } finally {
-    runtime.free();
+    runtime.dispose();
   }
 }
 

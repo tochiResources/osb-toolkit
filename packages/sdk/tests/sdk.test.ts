@@ -122,7 +122,7 @@ describe('@tochii/osb-sdk-js', () => {
       const state = await sprite.stateAt(500);
       expect(state.position.x).toBeCloseTo(50, 4);
     } finally {
-      runtime.free();
+      runtime.dispose();
     }
   });
 
@@ -158,7 +158,7 @@ describe('@tochii/osb-sdk-js', () => {
       expect(typeof (await runtime.generator.layerHandle({ name: 'Foreground' }))).toBe('number');
       expect(typeof (await runtime.generator.layerHandle('Background'))).toBe('number');
     } finally {
-      runtime.free();
+      runtime.dispose();
     }
   });
 
@@ -176,7 +176,7 @@ describe('@tochii/osb-sdk-js', () => {
       expect(runtime.commitTransaction()).toBe(true);
       expect(await runtime.generator.spriteCount()).toBe(1);
     } finally {
-      runtime.free();
+      runtime.dispose();
     }
   });
 
@@ -216,7 +216,7 @@ describe('@tochii/osb-sdk-js', () => {
       expect(axisState.position.x).toBeCloseTo(50, 4);
       expect(axisState.position.y).toBeCloseTo(240, 4);
     } finally {
-      runtime.free();
+      runtime.dispose();
     }
   });
 
@@ -251,7 +251,7 @@ describe('@tochii/osb-sdk-js', () => {
       await sample.setExclude(true);
       expect((await layer.samples()).samples[0]?.exclude).toBe(true);
     } finally {
-      runtime.free();
+      runtime.dispose();
     }
   });
 
@@ -321,7 +321,7 @@ describe('@tochii/osb-sdk-js', () => {
       expect(await sprite.clearAllCommands()).toBe(true);
       expect((await sprite.commands()).commands).toHaveLength(0);
     } finally {
-      runtime.free();
+      runtime.dispose();
     }
   });
 
@@ -369,7 +369,7 @@ describe('@tochii/osb-sdk-js', () => {
       expect(info.dependencies).toContain('dep.txt');
       expect(info.log).toBe('reset\n');
     } finally {
-      runtime.free();
+      runtime.dispose();
     }
   });
 
@@ -466,7 +466,7 @@ describe('@tochii/osb-sdk-js', () => {
       const state = await sprite.stateAt({ time: 500 });
       expect(state.position.x).toBeCloseTo(50, 4);
     } finally {
-      runtime.free();
+      runtime.dispose();
     }
   });
 
@@ -727,10 +727,10 @@ describe('@tochii/osb-sdk-js', () => {
         const again = await osb.optimize.optimizeStoryboard({}, reimported);
         expect(again.osb).toBe(result.osb);
       } finally {
-        runtime.free();
+        runtime.dispose();
       }
     } finally {
-      effect.free();
+      effect.dispose();
     }
   });
 
@@ -879,7 +879,7 @@ describe('@tochii/osb-sdk-js', () => {
       await effect.generate();
       expect(await effect.spriteCount()).toBe(1);
     } finally {
-      effect.free();
+      effect.dispose();
     }
   });
 
@@ -899,7 +899,7 @@ describe('@tochii/osb-sdk-js', () => {
       expect(foreground?.sprites[0]?.texturePath).toBe('sb/dot.png');
       expect(foreground?.sprites[0]?.commands[0]?.kind).toBe('fade');
     } finally {
-      effect.free();
+      effect.dispose();
     }
   });
 
@@ -921,7 +921,7 @@ describe('@tochii/osb-sdk-js', () => {
     try {
       await effect.generate();
     } finally {
-      effect.free();
+      effect.dispose();
     }
   });
 
@@ -940,7 +940,7 @@ describe('@tochii/osb-sdk-js', () => {
     try {
       await effect.generate();
     } finally {
-      effect.free();
+      effect.dispose();
     }
   });
 
@@ -966,7 +966,7 @@ describe('@tochii/osb-sdk-js', () => {
     try {
       await effect.generate();
     } finally {
-      effect.free();
+      effect.dispose();
     }
   });
 
@@ -1002,7 +1002,7 @@ describe('@tochii/osb-sdk-js', () => {
     try {
       await effect.generate();
     } finally {
-      effect.free();
+      effect.dispose();
     }
   });
 
@@ -1659,7 +1659,7 @@ describe('@tochii/osb-sdk-js', () => {
       expect(await runtime.generator.selectBeatmap('Hard')).toBe(true);
       expect(await runtime.generator.selectBeatmap('Insane')).toBe(false);
     } finally {
-      runtime.free();
+      runtime.dispose();
     }
   });
 
@@ -1759,7 +1759,7 @@ describe('@tochii/osb-sdk-js', () => {
       });
       expect(exported).toContain('M,0,0,100,11,20,30,41');
     } finally {
-      runtime.free();
+      runtime.dispose();
     }
   });
 });

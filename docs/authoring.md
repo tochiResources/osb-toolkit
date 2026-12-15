@@ -23,7 +23,7 @@ await sprite.endGroup();
 
 const storyboard = await runtime.generator.storyboard();
 console.log(`layers: ${storyboard.layers.length}`);
-runtime.free();
+runtime.dispose();
 ```
 
 ## `.osb` parsing and export

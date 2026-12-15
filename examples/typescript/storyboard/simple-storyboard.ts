@@ -125,7 +125,7 @@ async function main(): Promise<void> {
       bytes: osb.io.fileSize(outputPath),
     });
   } finally {
-    effect.free();
+    effect.dispose();
   }
 }
 

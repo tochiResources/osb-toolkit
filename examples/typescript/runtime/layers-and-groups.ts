@@ -57,7 +57,7 @@ async function main(): Promise<void> {
       discardedLayerCount,
     });
   } finally {
-    runtime.free();
+    runtime.dispose();
   }
 }
 
