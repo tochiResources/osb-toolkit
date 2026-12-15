@@ -37,7 +37,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @return The Keyframe.alignKeyframes helper result
      */
@@ -46,7 +46,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param amount The merge/blend amount.
      *
@@ -57,7 +57,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -69,7 +69,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -82,7 +82,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -96,7 +96,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -111,7 +111,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -127,7 +127,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -144,7 +144,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -162,7 +162,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -181,7 +181,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -201,7 +201,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -222,7 +222,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -244,7 +244,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -267,7 +267,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -291,7 +291,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -316,7 +316,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -342,7 +342,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -369,7 +369,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -397,7 +397,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -426,7 +426,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -456,7 +456,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -487,7 +487,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -519,7 +519,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -552,7 +552,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -586,7 +586,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -621,7 +621,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -657,7 +657,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -694,7 +694,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -732,7 +732,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -771,7 +771,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -811,7 +811,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -852,7 +852,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -894,7 +894,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -937,7 +937,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -981,7 +981,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1026,7 +1026,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @param options A keyframe helper's typed input (channel/command transforms and constructors).
      *
@@ -1072,7 +1072,7 @@ public final class Keyframe {
     }
 
     /**
-     * The keyframe helper result
+     * Dispatch a raw keyframe helper by name.
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
@@ -1083,7 +1083,7 @@ public final class Keyframe {
     }
 
     /**
-     * The keyframe helper result
+     * Dispatch a raw keyframe helper by name.
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
@@ -1095,7 +1095,7 @@ public final class Keyframe {
     }
 
     /**
-     * The keyframe helper result
+     * Dispatch a raw keyframe helper by name.
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
@@ -1108,7 +1108,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @return The Keyframe.easeKeyframes helper result
      */
@@ -1117,7 +1117,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param amount The merge/blend amount.
      *
@@ -1128,7 +1128,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1140,7 +1140,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1153,7 +1153,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1167,7 +1167,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1182,7 +1182,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1198,7 +1198,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1215,7 +1215,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1233,7 +1233,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1252,7 +1252,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1272,7 +1272,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1293,7 +1293,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1315,7 +1315,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1338,7 +1338,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1362,7 +1362,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1387,7 +1387,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1413,7 +1413,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1440,7 +1440,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1468,7 +1468,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1497,7 +1497,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1527,7 +1527,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1558,7 +1558,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1590,7 +1590,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1623,7 +1623,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1657,7 +1657,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1692,7 +1692,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1728,7 +1728,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1765,7 +1765,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1803,7 +1803,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1842,7 +1842,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1882,7 +1882,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1923,7 +1923,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -1965,7 +1965,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2008,7 +2008,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2052,7 +2052,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2097,7 +2097,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @param options A keyframe helper's typed input (channel/command transforms and constructors).
      *
@@ -2143,7 +2143,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @return The Keyframe.flatten helper result
      */
@@ -2152,7 +2152,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param amount The merge/blend amount.
      *
@@ -2163,7 +2163,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2175,7 +2175,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2188,7 +2188,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2202,7 +2202,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2217,7 +2217,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2233,7 +2233,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2250,7 +2250,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2268,7 +2268,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2287,7 +2287,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2307,7 +2307,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2328,7 +2328,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2350,7 +2350,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2373,7 +2373,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2397,7 +2397,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2422,7 +2422,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2448,7 +2448,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2475,7 +2475,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2503,7 +2503,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2532,7 +2532,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2562,7 +2562,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2593,7 +2593,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2625,7 +2625,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2658,7 +2658,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2692,7 +2692,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2727,7 +2727,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2763,7 +2763,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2800,7 +2800,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2838,7 +2838,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2877,7 +2877,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2917,7 +2917,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -2958,7 +2958,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3000,7 +3000,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3043,7 +3043,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3087,7 +3087,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3132,7 +3132,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @param options A keyframe helper's typed input (channel/command transforms and constructors).
      *
@@ -3178,7 +3178,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
      * @return The Keyframe.loopKeyframes helper result
      */
@@ -3187,7 +3187,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
      * @param amount The merge/blend amount.
      *
@@ -3198,7 +3198,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3210,7 +3210,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3223,7 +3223,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3237,7 +3237,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3252,7 +3252,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3268,7 +3268,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3285,7 +3285,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3303,7 +3303,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3322,7 +3322,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3342,7 +3342,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3363,7 +3363,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3385,7 +3385,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3408,7 +3408,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3432,7 +3432,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3457,7 +3457,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3483,7 +3483,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3510,7 +3510,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3538,7 +3538,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3567,7 +3567,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3597,7 +3597,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3628,7 +3628,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3660,7 +3660,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3693,7 +3693,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3727,7 +3727,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3762,7 +3762,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3798,7 +3798,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3835,7 +3835,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3873,7 +3873,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3912,7 +3912,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3952,7 +3952,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -3993,7 +3993,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4035,7 +4035,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4078,7 +4078,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4122,7 +4122,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4167,7 +4167,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
      * @param options A keyframe helper's typed input (channel/command transforms and constructors).
      *
@@ -4213,7 +4213,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
      *
      * @return The Keyframe.mergeKeyframes helper result
      */
@@ -4222,7 +4222,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
      *
      * @param amount The merge/blend amount.
      *
@@ -4233,7 +4233,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4245,7 +4245,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4258,7 +4258,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4272,7 +4272,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4287,7 +4287,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4303,7 +4303,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4320,7 +4320,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4338,7 +4338,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4357,7 +4357,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4377,7 +4377,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4398,7 +4398,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4420,7 +4420,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4443,7 +4443,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4467,7 +4467,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4492,7 +4492,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4518,7 +4518,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4545,7 +4545,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4573,7 +4573,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4602,7 +4602,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4632,7 +4632,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4663,7 +4663,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4695,7 +4695,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4728,7 +4728,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4762,7 +4762,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4797,7 +4797,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4833,7 +4833,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4870,7 +4870,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4908,7 +4908,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4947,7 +4947,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -4987,7 +4987,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5028,7 +5028,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5070,7 +5070,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5113,7 +5113,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5157,7 +5157,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5202,7 +5202,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
      *
      * @param options A keyframe helper's typed input (channel/command transforms and constructors).
      *
@@ -5248,7 +5248,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
      *
      * @return The Keyframe.mirror helper result
      */
@@ -5257,7 +5257,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
      *
      * @param amount The merge/blend amount.
      *
@@ -5268,7 +5268,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5280,7 +5280,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5293,7 +5293,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5307,7 +5307,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5322,7 +5322,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5338,7 +5338,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5355,7 +5355,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5373,7 +5373,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5392,7 +5392,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5412,7 +5412,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5433,7 +5433,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5455,7 +5455,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5478,7 +5478,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5502,7 +5502,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5527,7 +5527,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5553,7 +5553,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5580,7 +5580,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5608,7 +5608,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5637,7 +5637,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5667,7 +5667,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5698,7 +5698,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5730,7 +5730,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5763,7 +5763,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5797,7 +5797,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5832,7 +5832,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5868,7 +5868,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5905,7 +5905,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5943,7 +5943,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -5982,7 +5982,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6022,7 +6022,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6063,7 +6063,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6105,7 +6105,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6148,7 +6148,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6192,7 +6192,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6237,7 +6237,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
      *
      * @param options A keyframe helper's typed input (channel/command transforms and constructors).
      *
@@ -6283,7 +6283,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
      *
      * @return The Keyframe.offsetKeyframes helper result
      */
@@ -6292,7 +6292,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
      *
      * @param amount The merge/blend amount.
      *
@@ -6303,7 +6303,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6315,7 +6315,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6328,7 +6328,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6342,7 +6342,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6357,7 +6357,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6373,7 +6373,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6390,7 +6390,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6408,7 +6408,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6427,7 +6427,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6447,7 +6447,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6468,7 +6468,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6490,7 +6490,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6513,7 +6513,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6537,7 +6537,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6562,7 +6562,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6588,7 +6588,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6615,7 +6615,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6643,7 +6643,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6672,7 +6672,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6702,7 +6702,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6733,7 +6733,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6765,7 +6765,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6798,7 +6798,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6832,7 +6832,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6867,7 +6867,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6903,7 +6903,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6940,7 +6940,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -6978,7 +6978,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7017,7 +7017,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7057,7 +7057,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7098,7 +7098,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7140,7 +7140,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7183,7 +7183,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7227,7 +7227,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7272,7 +7272,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
      *
      * @param options A keyframe helper's typed input (channel/command transforms and constructors).
      *
@@ -7318,7 +7318,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
      * @return The Keyframe.pulse helper result
      */
@@ -7327,7 +7327,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
      * @param amount The merge/blend amount.
      *
@@ -7338,7 +7338,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7350,7 +7350,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7363,7 +7363,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7377,7 +7377,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7392,7 +7392,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7408,7 +7408,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7425,7 +7425,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7443,7 +7443,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7462,7 +7462,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7482,7 +7482,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7503,7 +7503,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7525,7 +7525,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7548,7 +7548,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7572,7 +7572,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7597,7 +7597,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7623,7 +7623,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7650,7 +7650,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7678,7 +7678,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7707,7 +7707,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7737,7 +7737,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7768,7 +7768,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7800,7 +7800,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7833,7 +7833,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7867,7 +7867,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7902,7 +7902,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7938,7 +7938,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -7975,7 +7975,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8013,7 +8013,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8052,7 +8052,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8092,7 +8092,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8133,7 +8133,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8175,7 +8175,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8218,7 +8218,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8262,7 +8262,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8307,7 +8307,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
      * @param options A keyframe helper's typed input (channel/command transforms and constructors).
      *
@@ -8353,7 +8353,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @return The Keyframe.randomize helper result
      */
@@ -8362,7 +8362,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param amount The merge/blend amount.
      *
@@ -8373,7 +8373,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8385,7 +8385,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8398,7 +8398,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8412,7 +8412,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8427,7 +8427,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8443,7 +8443,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8460,7 +8460,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8478,7 +8478,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8497,7 +8497,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8517,7 +8517,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8538,7 +8538,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8560,7 +8560,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8583,7 +8583,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8607,7 +8607,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8632,7 +8632,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8658,7 +8658,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8685,7 +8685,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8713,7 +8713,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8742,7 +8742,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8772,7 +8772,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8803,7 +8803,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8835,7 +8835,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8868,7 +8868,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8902,7 +8902,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8937,7 +8937,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -8973,7 +8973,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9010,7 +9010,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9048,7 +9048,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9087,7 +9087,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9127,7 +9127,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9168,7 +9168,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9210,7 +9210,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9253,7 +9253,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9297,7 +9297,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9342,7 +9342,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @param options A keyframe helper's typed input (channel/command transforms and constructors).
      *
@@ -9388,7 +9388,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
      *
      * @return The Keyframe.repeatKeyframes helper result
      */
@@ -9397,7 +9397,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
      *
      * @param amount The merge/blend amount.
      *
@@ -9408,7 +9408,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9420,7 +9420,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9433,7 +9433,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9447,7 +9447,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9462,7 +9462,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9478,7 +9478,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9495,7 +9495,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9513,7 +9513,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9532,7 +9532,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9552,7 +9552,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9573,7 +9573,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9595,7 +9595,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9618,7 +9618,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9642,7 +9642,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9667,7 +9667,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9693,7 +9693,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9720,7 +9720,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9748,7 +9748,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9777,7 +9777,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9807,7 +9807,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9838,7 +9838,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9870,7 +9870,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9903,7 +9903,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9937,7 +9937,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -9972,7 +9972,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10008,7 +10008,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10045,7 +10045,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10083,7 +10083,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10122,7 +10122,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10162,7 +10162,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10203,7 +10203,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10245,7 +10245,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10288,7 +10288,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10332,7 +10332,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10377,7 +10377,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
      *
      * @param options A keyframe helper's typed input (channel/command transforms and constructors).
      *
@@ -10423,7 +10423,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
      *
      * @return The Keyframe.resampleKeyframes helper result
      */
@@ -10432,7 +10432,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
      *
      * @param amount The merge/blend amount.
      *
@@ -10443,7 +10443,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10455,7 +10455,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10468,7 +10468,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10482,7 +10482,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10497,7 +10497,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10513,7 +10513,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10530,7 +10530,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10548,7 +10548,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10567,7 +10567,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10587,7 +10587,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10608,7 +10608,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10630,7 +10630,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10653,7 +10653,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10677,7 +10677,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10702,7 +10702,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10728,7 +10728,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10755,7 +10755,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10783,7 +10783,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10812,7 +10812,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10842,7 +10842,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10873,7 +10873,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10905,7 +10905,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10938,7 +10938,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -10972,7 +10972,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11007,7 +11007,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11043,7 +11043,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11080,7 +11080,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11118,7 +11118,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11157,7 +11157,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11197,7 +11197,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11238,7 +11238,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11280,7 +11280,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11323,7 +11323,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11367,7 +11367,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11412,7 +11412,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
      *
      * @param options A keyframe helper's typed input (channel/command transforms and constructors).
      *
@@ -11458,7 +11458,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
      *
      * @return The Keyframe.reverseKeyframes helper result
      */
@@ -11467,7 +11467,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
      *
      * @param amount The merge/blend amount.
      *
@@ -11478,7 +11478,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11490,7 +11490,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11503,7 +11503,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11517,7 +11517,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11532,7 +11532,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11548,7 +11548,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11565,7 +11565,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11583,7 +11583,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11602,7 +11602,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11622,7 +11622,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11643,7 +11643,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11665,7 +11665,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11688,7 +11688,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11712,7 +11712,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11737,7 +11737,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11763,7 +11763,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11790,7 +11790,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11818,7 +11818,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11847,7 +11847,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11877,7 +11877,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11908,7 +11908,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11940,7 +11940,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -11973,7 +11973,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12007,7 +12007,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12042,7 +12042,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12078,7 +12078,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12115,7 +12115,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12153,7 +12153,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12192,7 +12192,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12232,7 +12232,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12273,7 +12273,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12315,7 +12315,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12358,7 +12358,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12402,7 +12402,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12447,7 +12447,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
      *
      * @param options A keyframe helper's typed input (channel/command transforms and constructors).
      *
@@ -12493,7 +12493,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
      *
      * @return The Keyframe.scaleKeyframes helper result
      */
@@ -12502,7 +12502,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
      *
      * @param amount The merge/blend amount.
      *
@@ -12513,7 +12513,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12525,7 +12525,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12538,7 +12538,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12552,7 +12552,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12567,7 +12567,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12583,7 +12583,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12600,7 +12600,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12618,7 +12618,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12637,7 +12637,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12657,7 +12657,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12678,7 +12678,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12700,7 +12700,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12723,7 +12723,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12747,7 +12747,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12772,7 +12772,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12798,7 +12798,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12825,7 +12825,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12853,7 +12853,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12882,7 +12882,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12912,7 +12912,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12943,7 +12943,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -12975,7 +12975,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13008,7 +13008,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13042,7 +13042,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13077,7 +13077,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13113,7 +13113,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13150,7 +13150,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13188,7 +13188,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13227,7 +13227,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13267,7 +13267,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13308,7 +13308,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13350,7 +13350,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13393,7 +13393,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13437,7 +13437,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13482,7 +13482,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
      *
      * @param options A keyframe helper's typed input (channel/command transforms and constructors).
      *
@@ -13528,7 +13528,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
      *
      * @return The Keyframe.scatter helper result
      */
@@ -13537,7 +13537,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
      *
      * @param amount The merge/blend amount.
      *
@@ -13548,7 +13548,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13560,7 +13560,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13573,7 +13573,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13587,7 +13587,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13602,7 +13602,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13618,7 +13618,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13635,7 +13635,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13653,7 +13653,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13672,7 +13672,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13692,7 +13692,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13713,7 +13713,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13735,7 +13735,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13758,7 +13758,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13782,7 +13782,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13807,7 +13807,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13833,7 +13833,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13860,7 +13860,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13888,7 +13888,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13917,7 +13917,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13947,7 +13947,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -13978,7 +13978,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14010,7 +14010,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14043,7 +14043,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14077,7 +14077,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14112,7 +14112,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14148,7 +14148,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14185,7 +14185,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14223,7 +14223,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14262,7 +14262,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14302,7 +14302,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14343,7 +14343,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14385,7 +14385,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14428,7 +14428,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14472,7 +14472,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14517,7 +14517,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
      *
      * @param options A keyframe helper's typed input (channel/command transforms and constructors).
      *
@@ -14563,7 +14563,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
      * @return The Keyframe.simplifyKeyframes helper result
      */
@@ -14572,7 +14572,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
      * @param amount The merge/blend amount.
      *
@@ -14583,7 +14583,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14595,7 +14595,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14608,7 +14608,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14622,7 +14622,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14637,7 +14637,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14653,7 +14653,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14670,7 +14670,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14688,7 +14688,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14707,7 +14707,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14727,7 +14727,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14748,7 +14748,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14770,7 +14770,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14793,7 +14793,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14817,7 +14817,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14842,7 +14842,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14868,7 +14868,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14895,7 +14895,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14923,7 +14923,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14952,7 +14952,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -14982,7 +14982,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15013,7 +15013,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15045,7 +15045,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15078,7 +15078,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15112,7 +15112,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15147,7 +15147,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15183,7 +15183,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15220,7 +15220,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15258,7 +15258,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15297,7 +15297,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15337,7 +15337,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15378,7 +15378,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15420,7 +15420,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15463,7 +15463,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15507,7 +15507,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15552,7 +15552,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
      * @param options A keyframe helper's typed input (channel/command transforms and constructors).
      *
@@ -15598,7 +15598,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
      *
      * @return The Keyframe.smoothKeyframes helper result
      */
@@ -15607,7 +15607,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
      *
      * @param amount The merge/blend amount.
      *
@@ -15618,7 +15618,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15630,7 +15630,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15643,7 +15643,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15657,7 +15657,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15672,7 +15672,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15688,7 +15688,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15705,7 +15705,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15723,7 +15723,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15742,7 +15742,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15762,7 +15762,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15783,7 +15783,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15805,7 +15805,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15828,7 +15828,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15852,7 +15852,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15877,7 +15877,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15903,7 +15903,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15930,7 +15930,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15958,7 +15958,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -15987,7 +15987,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16017,7 +16017,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16048,7 +16048,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16080,7 +16080,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16113,7 +16113,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16147,7 +16147,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16182,7 +16182,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16218,7 +16218,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16255,7 +16255,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16293,7 +16293,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16332,7 +16332,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16372,7 +16372,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16413,7 +16413,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16455,7 +16455,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16498,7 +16498,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16542,7 +16542,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16587,7 +16587,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
      *
      * @param options A keyframe helper's typed input (channel/command transforms and constructors).
      *
@@ -16633,7 +16633,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
      *
      * @return The Keyframe.stagger helper result
      */
@@ -16642,7 +16642,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
      *
      * @param amount The merge/blend amount.
      *
@@ -16653,7 +16653,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16665,7 +16665,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16678,7 +16678,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16692,7 +16692,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16707,7 +16707,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16723,7 +16723,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16740,7 +16740,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16758,7 +16758,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16777,7 +16777,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16797,7 +16797,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16818,7 +16818,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16840,7 +16840,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16863,7 +16863,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16887,7 +16887,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16912,7 +16912,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16938,7 +16938,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16965,7 +16965,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -16993,7 +16993,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -17022,7 +17022,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -17052,7 +17052,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -17083,7 +17083,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -17115,7 +17115,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -17148,7 +17148,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -17182,7 +17182,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -17217,7 +17217,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -17253,7 +17253,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -17290,7 +17290,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -17328,7 +17328,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -17367,7 +17367,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -17407,7 +17407,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -17448,7 +17448,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -17490,7 +17490,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -17533,7 +17533,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -17577,7 +17577,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
      *
      * @param amount The merge/blend amount.
      * @param amplitude The pulse amplitude.
@@ -17622,7 +17622,7 @@ public final class Keyframe {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
      *
      * @param options A keyframe helper's typed input (channel/command transforms and constructors).
      *

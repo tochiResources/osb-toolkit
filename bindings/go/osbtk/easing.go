@@ -37,7 +37,9 @@ func (r EasingAPIAmplifyBezierRequest) Execute() (*HelperResult, *http.Response,
 }
 
 /*
-AmplifyBezier The Easing.amplifyBezier helper result
+AmplifyBezier Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
+
+Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return EasingAPIAmplifyBezierRequest
@@ -146,7 +148,9 @@ func (r EasingAPIAmplifyEasingRequest) Execute() (*HelperResult, *http.Response,
 }
 
 /*
-AmplifyEasing The Easing.amplifyEasing helper result
+AmplifyEasing Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
+
+Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return EasingAPIAmplifyEasingRequest
@@ -255,7 +259,9 @@ func (r EasingAPIBezierValueRequest) Execute() (*HelperResult, *http.Response, e
 }
 
 /*
-BezierValue The Easing.bezierValue helper result
+BezierValue Evaluate a cubic-bezier easing curve at normalized time t.
+
+Evaluate a cubic-bezier easing curve at normalized time t.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return EasingAPIBezierValueRequest
@@ -364,7 +370,9 @@ func (r EasingAPIBlendEasingRequest) Execute() (*HelperResult, *http.Response, e
 }
 
 /*
-BlendEasing The Easing.blendEasing helper result
+BlendEasing Blend the outputs of two easing functions by an amount in 0..1.
+
+Blend the outputs of two easing functions by an amount in 0..1.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return EasingAPIBlendEasingRequest
@@ -473,7 +481,9 @@ func (r EasingAPICallRequest) Execute() (*HelperResult, *http.Response, error) {
 }
 
 /*
-Call The easing helper result
+Call Dispatch a raw easing helper by name.
+
+Dispatch a raw easing helper by name.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return EasingAPICallRequest
@@ -582,7 +592,9 @@ func (r EasingAPIComposeEasingRequest) Execute() (*HelperResult, *http.Response,
 }
 
 /*
-ComposeEasing The Easing.composeEasing helper result
+ComposeEasing Compose two easing functions as outer(inner(t)).
+
+Compose two easing functions as outer(inner(t)).
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return EasingAPIComposeEasingRequest
@@ -691,7 +703,9 @@ func (r EasingAPIMirrorEasingRequest) Execute() (*HelperResult, *http.Response, 
 }
 
 /*
-MirrorEasing The Easing.mirrorEasing helper result
+MirrorEasing Mirror an easing about t = 0.5 while keeping the endpoints fixed.
+
+Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return EasingAPIMirrorEasingRequest
@@ -800,7 +814,9 @@ func (r EasingAPIPingPongEasingRequest) Execute() (*HelperResult, *http.Response
 }
 
 /*
-PingPongEasing The Easing.pingPongEasing helper result
+PingPongEasing Run an easing forward over the first half and backward over the second.
+
+Run an easing forward over the first half and backward over the second.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return EasingAPIPingPongEasingRequest
@@ -909,7 +925,9 @@ func (r EasingAPIRemapEasingRequest) Execute() (*HelperResult, *http.Response, e
 }
 
 /*
-RemapEasing The Easing.remapEasing helper result
+RemapEasing Evaluate a piecewise easing remap defined by segments.
+
+Evaluate a piecewise easing remap defined by segments.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return EasingAPIRemapEasingRequest
@@ -1018,7 +1036,9 @@ func (r EasingAPIRepeatEasingRequest) Execute() (*HelperResult, *http.Response, 
 }
 
 /*
-RepeatEasing The Easing.repeatEasing helper result
+RepeatEasing Tile an easing function a number of times across normalized time.
+
+Tile an easing function a number of times across normalized time.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return EasingAPIRepeatEasingRequest
@@ -1127,7 +1147,9 @@ func (r EasingAPIReverseEasingRequest) Execute() (*HelperResult, *http.Response,
 }
 
 /*
-ReverseEasing The Easing.reverseEasing helper result
+ReverseEasing Time-reverse an easing function while keeping the endpoints fixed.
+
+Time-reverse an easing function while keeping the endpoints fixed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return EasingAPIReverseEasingRequest
@@ -1236,7 +1258,9 @@ func (r EasingAPISampleBezierRequest) Execute() (*HelperResult, *http.Response, 
 }
 
 /*
-SampleBezier The Easing.sampleBezier helper result
+SampleBezier Sample a cubic-bezier easing curve into a list of values.
+
+Sample a cubic-bezier easing curve into a list of values.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return EasingAPISampleBezierRequest
@@ -1345,7 +1369,9 @@ func (r EasingAPISampleEasingRequest) Execute() (*HelperResult, *http.Response, 
 }
 
 /*
-SampleEasing The Easing.sampleEasing helper result
+SampleEasing Sample a named easing function into a list of evenly spaced values.
+
+Sample a named easing function into a list of evenly spaced values.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return EasingAPISampleEasingRequest
@@ -1454,7 +1480,9 @@ func (r EasingAPIStaggerEasingRequest) Execute() (*HelperResult, *http.Response,
 }
 
 /*
-StaggerEasing The Easing.staggerEasing helper result
+StaggerEasing Return the stagger offset for an element index and step.
+
+Return the stagger offset for an element index and step.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return EasingAPIStaggerEasingRequest
@@ -1563,7 +1591,9 @@ func (r EasingAPIStretchEasingRequest) Execute() (*HelperResult, *http.Response,
 }
 
 /*
-StretchEasing The Easing.stretchEasing helper result
+StretchEasing Evaluate an easing over a subrange by remapping normalized time before applying it.
+
+Evaluate an easing over a subrange by remapping normalized time before applying it.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return EasingAPIStretchEasingRequest

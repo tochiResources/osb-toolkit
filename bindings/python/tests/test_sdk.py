@@ -4,6 +4,7 @@ bridge transport, with the shared golden corpus for parity."""
 from __future__ import annotations
 
 import json
+import math
 import unittest
 from pathlib import Path
 
@@ -165,6 +166,44 @@ class SdkTests(unittest.TestCase):
             zero = axis.state_at(SpriteTimeOptions(time=0))
             self.assertAlmostEqual(zero.position.x, 50.0, places=4)
             self.assertAlmostEqual(zero.position.y, 240.0, places=4)
+        finally:
+            runtime.close()
+
+    def test_creates_layers_with_osb_layer_and_rejects_duplicates(self) -> None:
+        from osbtk.client.options import LayerHandleOptions
+        from osbtk.models import OsbLayer
+
+        runtime = Runtime()
+        try:
+            created = runtime.generator.create_layer(
+                LayerHandleOptions(name="Lyrics", osbLayer=OsbLayer.OVERLAY)
+            )
+            self.assertGreaterEqual(created, 0)
+            storyboard = runtime.generator.storyboard()
+            lyrics = next(
+                layer for layer in storyboard.layers if layer.identifier == "Lyrics"
+            )
+            self.assertEqual(lyrics.osb_layer, OsbLayer.OVERLAY)
+
+            with self.assertRaises(ApiException):
+                runtime.generator.create_layer(
+                    LayerHandleOptions(name="Lyrics", osbLayer=OsbLayer.PASS)
+                )
+            with self.assertRaises(ApiException):
+                runtime.generator.create_layer(LayerHandleOptions(name="Foreground"))
+
+            hud = runtime.generator.layer_handle(
+                LayerHandleOptions(name="Hud", osbLayer=OsbLayer.PASS)
+            )
+            hud_again = runtime.generator.get_layer(
+                LayerHandleOptions(name="Hud", osbLayer=OsbLayer.FAIL)
+            )
+            self.assertEqual(hud, hud_again)
+            storyboard = runtime.generator.storyboard()
+            hud_layer = next(
+                layer for layer in storyboard.layers if layer.identifier == "Hud"
+            )
+            self.assertEqual(hud_layer.osb_layer, OsbLayer.PASS)
         finally:
             runtime.close()
 
@@ -441,14 +480,14 @@ class SdkTests(unittest.TestCase):
         self.assertEqual(captured[0][0], "sb/dot.png")
         self.assertEqual(captured[0][1], "fade")
 
-    def test_nests_segments_through_the_facade(self) -> None:
+    def test_nests_groups_through_the_facade(self) -> None:
         captured = []
 
         class Effect(Generator):
             def generate(self) -> None:
                 group = self.get_layer("Group")
                 group.create_sprite("sb/group.png", "Centre")
-                child = group.create_segment()
+                child = group.create_group()
                 child.create_sprite("sb/child.png", "Centre")
                 child.set_reverse_depth(True)
                 child.add_index(3)
@@ -465,6 +504,32 @@ class SdkTests(unittest.TestCase):
             effect.close()
         self.assertEqual(captured[0], (3.0, -1.0, 2))
         self.assertEqual(captured[1], 1)
+
+    def test_applies_group_transforms_to_descendant_sprites(self) -> None:
+        captured = []
+
+        class Effect(Generator):
+            def generate(self) -> None:
+                foreground = self.get_layer("Foreground")
+                group = foreground.create_group()
+                group.rotate("None", 0, 1000, 0.0, math.pi / 2)
+                child = group.create_sprite(
+                    "sb/dot.png",
+                    "Centre",
+                    {"x": 10.0, "y": 0.0},
+                )
+                captured.append(child.state_at(500))
+                captured.append(group.state_at(500)["rotation"])
+
+        effect = Effect()
+        try:
+            effect.generate()
+        finally:
+            effect.close()
+        quarter = math.pi / 4
+        self.assertAlmostEqual(captured[0]["position"]["x"], 10 * math.cos(quarter), places=4)
+        self.assertAlmostEqual(captured[0]["position"]["y"], 10 * math.sin(quarter), places=4)
+        self.assertAlmostEqual(captured[1], quarter, places=4)
 
     def test_runs_the_motion_graphics_helpers(self) -> None:
         channel = {

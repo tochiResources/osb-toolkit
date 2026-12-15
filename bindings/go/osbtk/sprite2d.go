@@ -37,7 +37,9 @@ func (r Sprite2dAPICreateRequest) Execute() (*Node2dInput, *http.Response, error
 }
 
 /*
-Create A new 2D sprite node
+Create Create a 2D sprite node with a texture path, origin and optional position.
+
+Create a 2D sprite node with a texture path, origin and optional position.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Sprite2dAPICreateRequest

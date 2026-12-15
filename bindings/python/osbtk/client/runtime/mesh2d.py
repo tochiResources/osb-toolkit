@@ -23,7 +23,7 @@ class Mesh2d:
 
     @overload
     def create(self) -> Node2dInput:
-        """A new 2D mesh node
+        """Create a 2D mesh node with optional texture, origin and bitmap size.
 
         Returns:
             A new 2D mesh node
@@ -32,7 +32,7 @@ class Mesh2d:
 
     @overload
     def create(self, bitmapSize: Optional[List[float]]) -> Node2dInput:
-        """A new 2D mesh node
+        """Create a 2D mesh node with optional texture, origin and bitmap size.
 
         Args:
             bitmapSize: The texture size used for scale conversion.
@@ -44,7 +44,7 @@ class Mesh2d:
 
     @overload
     def create(self, bitmapSize: Optional[List[float]], name: Optional[str]) -> Node2dInput:
-        """A new 2D mesh node
+        """Create a 2D mesh node with optional texture, origin and bitmap size.
 
         Args:
             bitmapSize: The texture size used for scale conversion.
@@ -57,7 +57,7 @@ class Mesh2d:
 
     @overload
     def create(self, bitmapSize: Optional[List[float]], name: Optional[str], origin: Optional[OsbOrigin]) -> Node2dInput:
-        """A new 2D mesh node
+        """Create a 2D mesh node with optional texture, origin and bitmap size.
 
         Args:
             bitmapSize: The texture size used for scale conversion.
@@ -71,7 +71,7 @@ class Mesh2d:
 
     @overload
     def create(self, bitmapSize: Optional[List[float]], name: Optional[str], origin: Optional[OsbOrigin], texturePath: Optional[str]) -> Node2dInput:
-        """A new 2D mesh node
+        """Create a 2D mesh node with optional texture, origin and bitmap size.
 
         Args:
             bitmapSize: The texture size used for scale conversion.
@@ -86,7 +86,7 @@ class Mesh2d:
 
     @overload
     def create(self, options: Mesh2dCreateOptions) -> Node2dInput:
-        """A new 2D mesh node
+        """Create a 2D mesh node with optional texture, origin and bitmap size.
 
         Args:
             options: A `Mesh2d.create` request.
@@ -97,7 +97,7 @@ class Mesh2d:
         ...
 
     def create(self, *args: object, **kwargs: object) -> Node2dInput:
-        """A new 2D mesh node
+        """Create a 2D mesh node with optional texture, origin and bitmap size.
 
         Returns:
             A new 2D mesh node

@@ -22,7 +22,7 @@ class Mesh3d:
 
     @overload
     def create(self) -> Node3dInput:
-        """A new 3D mesh node
+        """Create a 3D mesh node with optional name, texture, origin and bitmap size.
 
         Returns:
             A new 3D mesh node
@@ -31,7 +31,7 @@ class Mesh3d:
 
     @overload
     def create(self, name: Optional[str]) -> Node3dInput:
-        """A new 3D mesh node
+        """Create a 3D mesh node with optional name, texture, origin and bitmap size.
 
         Args:
             name: A label for debugging.
@@ -43,7 +43,7 @@ class Mesh3d:
 
     @overload
     def create(self, options: Mesh3dCreateOptions) -> Node3dInput:
-        """A new 3D mesh node
+        """Create a 3D mesh node with optional name, texture, origin and bitmap size.
 
         Args:
             options: A `Mesh3d.create` request.
@@ -54,7 +54,7 @@ class Mesh3d:
         ...
 
     def create(self, *args: object, **kwargs: object) -> Node3dInput:
-        """A new 3D mesh node
+        """Create a 3D mesh node with optional name, texture, origin and bitmap size.
 
         Returns:
             A new 3D mesh node

@@ -5,6 +5,11 @@ import moe.tochi.osbtk.api.LayerAPI;
 import moe.tochi.osbtk.model.CreateAnimationRequest;
 import moe.tochi.osbtk.model.CreateSampleRequest;
 import moe.tochi.osbtk.model.CreateSpriteRequest;
+import moe.tochi.osbtk.model.GroupAddIndexRequest;
+import moe.tochi.osbtk.model.GroupChangePositionRequest;
+import moe.tochi.osbtk.model.GroupIndexesResult;
+import moe.tochi.osbtk.model.GroupRequest;
+import moe.tochi.osbtk.model.GroupReverseDepthRequest;
 import moe.tochi.osbtk.model.Handle;
 import moe.tochi.osbtk.model.HandleRequest;
 import moe.tochi.osbtk.model.LayerHandle;
@@ -13,22 +18,18 @@ import moe.tochi.osbtk.model.OsbLoopType;
 import moe.tochi.osbtk.model.OsbOrigin;
 import moe.tochi.osbtk.model.SampleHandle;
 import moe.tochi.osbtk.model.SamplesResult;
-import moe.tochi.osbtk.model.SegmentAddIndexRequest;
-import moe.tochi.osbtk.model.SegmentChangePositionRequest;
-import moe.tochi.osbtk.model.SegmentIndexesResult;
-import moe.tochi.osbtk.model.SegmentRequest;
-import moe.tochi.osbtk.model.SegmentReverseDepthRequest;
 import moe.tochi.osbtk.model.SpritesResult;
 import moe.tochi.osbtk.model.Vector2;
 import moe.tochi.osbtk.client.CreateAnimationOptions;
 import moe.tochi.osbtk.client.CreateSampleOptions;
 import moe.tochi.osbtk.client.CreateSpriteOptions;
-import moe.tochi.osbtk.client.SegmentAddIndexOptions;
-import moe.tochi.osbtk.client.SegmentChangePositionOptions;
-import moe.tochi.osbtk.client.SegmentReverseDepthOptions;
+import moe.tochi.osbtk.client.GroupAddIndexOptions;
+import moe.tochi.osbtk.client.GroupChangePositionOptions;
+import moe.tochi.osbtk.client.GroupReverseDepthOptions;
 import moe.tochi.osbtk.api.AnimationAPI;
 import moe.tochi.osbtk.api.SampleAPI;
 import moe.tochi.osbtk.api.SpriteAPI;
+import moe.tochi.osbtk.api.GroupAPI;
 import java.util.List;
 
 /**
@@ -80,57 +81,57 @@ public final class Layer {
     }
 
     /**
-     * Acknowledged
+     * Record a depth index on the layer or group for ordering diagnostics and exports.
      *
      * @param index The index to record.
      */
     public void addIndex(Double index) throws ApiException {
-        addIndex(SegmentAddIndexOptions.builder().index(index).build());
+        addIndex(GroupAddIndexOptions.builder().index(index).build());
     }
 
     /**
-     * Acknowledged
+     * Record a depth index on the layer or group for ordering diagnostics and exports.
      *
-     * @param options Record a depth index on a segment.
+     * @param options Record a depth index on a group.
      */
-    public void addIndex(SegmentAddIndexOptions options) throws ApiException {
-        api.addIndex(new SegmentAddIndexRequest()
+    public void addIndex(GroupAddIndexOptions options) throws ApiException {
+        api.addIndex(new GroupAddIndexRequest()
             .index(options.index)
             .layer(this.handle));
     }
 
     /**
-     * Acknowledged
+     * Move the layer or group to a different standard osu! layer.
      *
      * @param osbLayer The destination osu! layer.
      */
     public void changePosition(OsbLayer osbLayer) throws ApiException {
-        changePosition(SegmentChangePositionOptions.builder().osbLayer(osbLayer).build());
+        changePosition(GroupChangePositionOptions.builder().osbLayer(osbLayer).build());
     }
 
     /**
-     * Acknowledged
+     * Move the layer or group to a different standard osu! layer.
      *
-     * @param options Move a segment to another osu! layer (`ChangePosition`).
+     * @param options Move a group to another osu! layer (`ChangePosition`).
      */
-    public void changePosition(SegmentChangePositionOptions options) throws ApiException {
-        api.changePosition(new SegmentChangePositionRequest()
+    public void changePosition(GroupChangePositionOptions options) throws ApiException {
+        api.changePosition(new GroupChangePositionRequest()
             .layer(this.handle)
             .osbLayer(options.osbLayer));
     }
 
     /**
-     * The number of sprites removed
+     * Remove zero-duration sprites from the layer or group and return the removed count.
      *
      * @return The number of sprites removed
      */
     public int clean() throws ApiException {
-        return api.clean(new SegmentRequest()
+        return api.clean(new GroupRequest()
             .layer(this.handle)).getRemoved();
     }
 
     /**
-     * The new animation handle
+     * Create an animation sprite on a layer or group and return its layer/sprite handle.
      *
      * @param path The texture path (relative to the mapset).
      * @param frames The number of frames.
@@ -146,7 +147,7 @@ public final class Layer {
     }
 
     /**
-     * The new animation handle
+     * Create an animation sprite on a layer or group and return its layer/sprite handle.
      *
      * @param path The texture path (relative to the mapset).
      * @param frames The number of frames.
@@ -163,7 +164,7 @@ public final class Layer {
     }
 
     /**
-     * The new animation handle
+     * Create an animation sprite on a layer or group and return its layer/sprite handle.
      *
      * @param options Create an animation sprite.
      *
@@ -183,7 +184,18 @@ public final class Layer {
     }
 
     /**
-     * The new sample handle
+     * Create a nested child group under this layer or group and return its handle.
+     *
+     * @return The new group handle
+     */
+    public Group createGroup() throws ApiException {
+        LayerHandle handle = api.createGroup(new GroupRequest()
+            .layer(this.handle));
+        return new Group(new GroupAPI(this.api.getApiClient()), this.sprites, this.animations, this.samples, handle.getLayer());
+    }
+
+    /**
+     * Create a sound sample on a layer or group and return its layer/sample handle.
      *
      * @param path The sample path (relative to the mapset).
      * @param time The sample time in milliseconds.
@@ -195,7 +207,7 @@ public final class Layer {
     }
 
     /**
-     * The new sample handle
+     * Create a sound sample on a layer or group and return its layer/sample handle.
      *
      * @param path The sample path (relative to the mapset).
      * @param time The sample time in milliseconds.
@@ -208,7 +220,7 @@ public final class Layer {
     }
 
     /**
-     * The new sample handle
+     * Create a sound sample on a layer or group and return its layer/sample handle.
      *
      * @param path The sample path (relative to the mapset).
      * @param time The sample time in milliseconds.
@@ -222,7 +234,7 @@ public final class Layer {
     }
 
     /**
-     * The new sample handle
+     * Create a sound sample on a layer or group and return its layer/sample handle.
      *
      * @param options Create a sound sample on a layer.
      *
@@ -239,18 +251,7 @@ public final class Layer {
     }
 
     /**
-     * The new segment handle
-     *
-     * @return The new segment handle
-     */
-    public Layer createSegment() throws ApiException {
-        LayerHandle handle = api.createSegment(new SegmentRequest()
-            .layer(this.handle));
-        return new Layer(this.api, this.sprites, this.animations, this.samples, handle.getLayer());
-    }
-
-    /**
-     * The new sprite handle
+     * Create a sprite on a layer or group and return its layer/sprite handle.
      *
      * @param path The texture path (relative to the mapset).
      * @param origin The sprite anchor origin.
@@ -262,7 +263,7 @@ public final class Layer {
     }
 
     /**
-     * The new sprite handle
+     * Create a sprite on a layer or group and return its layer/sprite handle.
      *
      * @param path The texture path (relative to the mapset).
      * @param origin The sprite anchor origin.
@@ -275,7 +276,7 @@ public final class Layer {
     }
 
     /**
-     * The new sprite handle
+     * Create a sprite on a layer or group and return its layer/sprite handle.
      *
      * @param path The texture path (relative to the mapset).
      * @param origin The sprite anchor origin.
@@ -289,7 +290,7 @@ public final class Layer {
     }
 
     /**
-     * The new sprite handle
+     * Create a sprite on a layer or group and return its layer/sprite handle.
      *
      * @param options Create a sprite.
      *
@@ -306,17 +307,17 @@ public final class Layer {
     }
 
     /**
-     * The remaining top-level layer count
+     * Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
      *
      * @return The remaining top-level layer count
      */
     public int discard() throws ApiException {
-        return api.discard(new SegmentRequest()
+        return api.discard(new GroupRequest()
             .layer(this.handle)).getLayerCount();
     }
 
     /**
-     * Whether the sprite was discarded
+     * Exclude a sprite from storyboard output and report whether it existed.
      *
      * @param sprite The sprite handle.
      *
@@ -329,68 +330,68 @@ public final class Layer {
     }
 
     /**
-     * The segment's indexes and bounds
+     * Return the layer or group's recorded depth indexes with their lowest and highest bounds.
      *
-     * @return The segment's indexes and bounds
+     * @return The layer or group's indexes and bounds
      */
-    public moe.tochi.osbtk.model.SegmentIndexesResult indexes() throws ApiException {
-        return api.indexes(new SegmentRequest()
+    public moe.tochi.osbtk.model.GroupIndexesResult indexes() throws ApiException {
+        return api.indexes(new GroupRequest()
             .layer(this.handle));
     }
 
     /**
-     * Acknowledged
+     * Move the layer or group first among its siblings so it draws below them.
      */
     public void moveToBottom() throws ApiException {
-        api.moveToBottom(new SegmentRequest()
+        api.moveToBottom(new GroupRequest()
             .layer(this.handle));
     }
 
     /**
-     * Acknowledged
+     * Move the layer or group last among its siblings so it draws above them.
      */
     public void moveToTop() throws ApiException {
-        api.moveToTop(new SegmentRequest()
+        api.moveToTop(new GroupRequest()
             .layer(this.handle));
     }
 
     /**
-     * Acknowledged
+     * Set whether the layer or group emits its children in reverse depth order.
      *
      * @param value Whether children are emitted in reverse order.
      */
     public void reverseDepth(Boolean value) throws ApiException {
-        reverseDepth(SegmentReverseDepthOptions.builder().value(value).build());
+        reverseDepth(GroupReverseDepthOptions.builder().value(value).build());
     }
 
     /**
-     * Acknowledged
+     * Set whether the layer or group emits its children in reverse depth order.
      *
-     * @param options Set a segment's reverse-depth flag.
+     * @param options Set a group's reverse-depth flag.
      */
-    public void reverseDepth(SegmentReverseDepthOptions options) throws ApiException {
-        api.reverseDepth(new SegmentReverseDepthRequest()
+    public void reverseDepth(GroupReverseDepthOptions options) throws ApiException {
+        api.reverseDepth(new GroupReverseDepthRequest()
             .layer(this.handle)
             .value(options.value));
     }
 
     /**
-     * The layer's sound samples
+     * Return the sound samples attached to the layer or group.
      *
-     * @return The layer's sound samples
+     * @return The layer or group's sound samples
      */
     public moe.tochi.osbtk.model.SamplesResult samples() throws ApiException {
-        return api.samples(new SegmentRequest()
+        return api.samples(new GroupRequest()
             .layer(this.handle));
     }
 
     /**
-     * The layer's sprites
+     * Return the sprites attached to the layer or group.
      *
-     * @return The layer's sprites
+     * @return The layer or group's sprites
      */
     public moe.tochi.osbtk.model.SpritesResult sprites() throws ApiException {
-        return api.sprites(new SegmentRequest()
+        return api.sprites(new GroupRequest()
             .layer(this.handle));
     }
 }

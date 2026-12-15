@@ -24,7 +24,7 @@ class Object2d:
 
     @overload
     def add_child(self, child: Node2dInput, node: Node2dInput) -> Node2dInput:
-        """The updated 2D node
+        """Append a child to a 2D object node and return the updated node.
 
         Args:
             child: The child to append.
@@ -37,7 +37,7 @@ class Object2d:
 
     @overload
     def add_child(self, options: Node2dAddChildOptions) -> Node2dInput:
-        """The updated 2D node
+        """Append a child to a 2D object node and return the updated node.
 
         Args:
             options: A `Node2d.addChild` request.
@@ -48,7 +48,7 @@ class Object2d:
         ...
 
     def add_child(self, *args: object, **kwargs: object) -> Node2dInput:
-        """The updated 2D node
+        """Append a child to a 2D object node and return the updated node.
 
         Returns:
             The updated 2D node
@@ -58,7 +58,7 @@ class Object2d:
 
     @overload
     def state_at(self, node: Node2dInput, time: float) -> Object2dState:
-        """The sampled 2D object state
+        """Sample a 2D object node's transform, opacity and color state at a time.
 
         Args:
             node: The node to sample.
@@ -71,7 +71,7 @@ class Object2d:
 
     @overload
     def state_at(self, options: Object2dStateOptions) -> Object2dState:
-        """The sampled 2D object state
+        """Sample a 2D object node's transform, opacity and color state at a time.
 
         Args:
             options: A request to sample a 2D node.
@@ -82,7 +82,7 @@ class Object2d:
         ...
 
     def state_at(self, *args: object, **kwargs: object) -> Object2dState:
-        """The sampled 2D object state
+        """Sample a 2D object node's transform, opacity and color state at a time.
 
         Returns:
             The sampled 2D object state

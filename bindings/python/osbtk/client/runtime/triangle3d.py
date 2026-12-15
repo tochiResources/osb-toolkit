@@ -22,7 +22,7 @@ class Triangle3d:
 
     @overload
     def create(self, texturePath: str) -> Node3dInput:
-        """A new 3D triangle node
+        """Create a 3D triangle node with optional texture, origin and bitmap size.
 
         Args:
             texturePath: The triangle texture path.
@@ -34,7 +34,7 @@ class Triangle3d:
 
     @overload
     def create(self, texturePath: str, bitmapSize: Optional[List[float]]) -> Node3dInput:
-        """A new 3D triangle node
+        """Create a 3D triangle node with optional texture, origin and bitmap size.
 
         Args:
             texturePath: The triangle texture path.
@@ -47,7 +47,7 @@ class Triangle3d:
 
     @overload
     def create(self, texturePath: str, bitmapSize: Optional[List[float]], origin: Optional[int]) -> Node3dInput:
-        """A new 3D triangle node
+        """Create a 3D triangle node with optional texture, origin and bitmap size.
 
         Args:
             texturePath: The triangle texture path.
@@ -61,7 +61,7 @@ class Triangle3d:
 
     @overload
     def create(self, options: Triangle3dCreateOptions) -> Node3dInput:
-        """A new 3D triangle node
+        """Create a 3D triangle node with optional texture, origin and bitmap size.
 
         Args:
             options: A `Triangle3d.create` request.
@@ -72,7 +72,7 @@ class Triangle3d:
         ...
 
     def create(self, *args: object, **kwargs: object) -> Node3dInput:
-        """A new 3D triangle node
+        """Create a 3D triangle node with optional texture, origin and bitmap size.
 
         Returns:
             A new 3D triangle node

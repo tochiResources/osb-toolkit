@@ -37,7 +37,9 @@ func (r Scene3dAPIAddChildRequest) Execute() (*Scene3dInput, *http.Response, err
 }
 
 /*
-AddChild The updated scene
+AddChild Append a child node to a 3D scene and return the updated scene.
+
+Append a child node to a 3D scene and return the updated scene.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene3dAPIAddChildRequest
@@ -146,7 +148,9 @@ func (r Scene3dAPICreateCameraRequest) Execute() (*Camera3dInput, *http.Response
 }
 
 /*
-CreateCamera A new 3D camera value
+CreateCamera Create an empty 3D camera value of the requested kind.
+
+Create an empty 3D camera value of the requested kind.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene3dAPICreateCameraRequest
@@ -255,7 +259,9 @@ func (r Scene3dAPICreateLineRequest) Execute() (*Node3dInput, *http.Response, er
 }
 
 /*
-CreateLine A new 3D line node
+CreateLine Create a 3D line node for a scene with optional thickness and bitmap size.
+
+Create a 3D line node for a scene with optional thickness and bitmap size.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene3dAPICreateLineRequest
@@ -364,7 +370,9 @@ func (r Scene3dAPICreateMeshRequest) Execute() (*Node3dInput, *http.Response, er
 }
 
 /*
-CreateMesh A new 3D mesh node
+CreateMesh Create a 3D mesh node for a scene with optional texture and bitmap size.
+
+Create a 3D mesh node for a scene with optional texture and bitmap size.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene3dAPICreateMeshRequest
@@ -473,7 +481,9 @@ func (r Scene3dAPICreateNodeRequest) Execute() (*Node3dInput, *http.Response, er
 }
 
 /*
-CreateNode A new 3D node
+CreateNode Create an empty 3D group node for a scene with optional layer and name.
+
+Create an empty 3D group node for a scene with optional layer and name.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene3dAPICreateNodeRequest
@@ -582,7 +592,9 @@ func (r Scene3dAPICreateSpriteRequest) Execute() (*Node3dInput, *http.Response, 
 }
 
 /*
-CreateSprite A new 3D sprite node
+CreateSprite Create a 3D sprite node for a scene with a texture path and optional origin.
+
+Create a 3D sprite node for a scene with a texture path and optional origin.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene3dAPICreateSpriteRequest
@@ -691,7 +703,9 @@ func (r Scene3dAPICreateTriangleRequest) Execute() (*Node3dInput, *http.Response
 }
 
 /*
-CreateTriangle A new 3D triangle node
+CreateTriangle Create a 3D triangle node for a scene with a texture path and optional origin.
+
+Create a 3D triangle node for a scene with a texture path and optional origin.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene3dAPICreateTriangleRequest
@@ -800,7 +814,9 @@ func (r Scene3dAPIGenerateRequest) Execute() (*BakedStoryboard, *http.Response, 
 }
 
 /*
-Generate Baked command spans
+Generate Bake a 3D scene into a storyboard model with resolved command spans.
+
+Bake a 3D scene into a storyboard model with resolved command spans.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene3dAPIGenerateRequest
@@ -909,7 +925,9 @@ func (r Scene3dAPITimeRangeRequest) Execute() (*Scene3dTimeRangeResult, *http.Re
 }
 
 /*
-TimeRange The scene's keyframed span
+TimeRange Return the 3D scene's keyframed time span.
+
+Return the 3D scene's keyframed time span.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene3dAPITimeRangeRequest

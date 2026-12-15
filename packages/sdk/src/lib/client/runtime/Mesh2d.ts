@@ -21,13 +21,13 @@ export class Mesh2d {
     }
 
     /**
-     * A new 2D mesh node
+     * Create a 2D mesh node with optional texture, origin and bitmap size.
      *
      * @returns A new 2D mesh node
      */
     async create(): Promise<Node2dInput>;
     /**
-     * A new 2D mesh node
+     * Create a 2D mesh node with optional texture, origin and bitmap size.
      *
      * @param bitmapSize The texture size used for scale conversion.
      *
@@ -35,7 +35,7 @@ export class Mesh2d {
      */
     async create(bitmapSize: number[] | null): Promise<Node2dInput>;
     /**
-     * A new 2D mesh node
+     * Create a 2D mesh node with optional texture, origin and bitmap size.
      *
      * @param bitmapSize The texture size used for scale conversion.
      * @param name A label for debugging.
@@ -44,7 +44,7 @@ export class Mesh2d {
      */
     async create(bitmapSize: number[] | null, name: string | null): Promise<Node2dInput>;
     /**
-     * A new 2D mesh node
+     * Create a 2D mesh node with optional texture, origin and bitmap size.
      *
      * @param bitmapSize The texture size used for scale conversion.
      * @param name A label for debugging.
@@ -54,7 +54,7 @@ export class Mesh2d {
      */
     async create(bitmapSize: number[] | null, name: string | null, origin: OsbOrigin | null): Promise<Node2dInput>;
     /**
-     * A new 2D mesh node
+     * Create a 2D mesh node with optional texture, origin and bitmap size.
      *
      * @param bitmapSize The texture size used for scale conversion.
      * @param name A label for debugging.
@@ -65,7 +65,7 @@ export class Mesh2d {
      */
     async create(bitmapSize: number[] | null, name: string | null, origin: OsbOrigin | null, texturePath: string | null): Promise<Node2dInput>;
     /**
-     * A new 2D mesh node
+     * Create a 2D mesh node with optional texture, origin and bitmap size.
      *
      * @param options A `Mesh2d.create` request.
      *
@@ -73,7 +73,7 @@ export class Mesh2d {
      */
     async create(options: Mesh2dCreateOptions): Promise<Node2dInput>;
     /**
-     * A new 2D mesh node
+     * Create a 2D mesh node with optional texture, origin and bitmap size.
      *
      * @param options A `Mesh2d.create` request.
      *

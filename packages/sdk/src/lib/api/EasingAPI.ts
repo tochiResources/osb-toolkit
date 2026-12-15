@@ -169,7 +169,8 @@ export class EasingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Easing.amplifyBezier helper result
+     * Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
+     * Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
      */
     protected async _amplifyBezierRaw(requestParameters: ApiEasingAPIAmplifyBezierRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._amplifyBezierRequestOpts(requestParameters);
@@ -179,7 +180,8 @@ export class EasingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Easing.amplifyBezier helper result
+     * Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
+     * Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
      */
     async amplifyBezier(easingHelperRequest: EasingHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._amplifyBezierRaw({ easingHelperRequest: easingHelperRequest }, initOverrides);
@@ -216,7 +218,8 @@ export class EasingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Easing.amplifyEasing helper result
+     * Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
+     * Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
      */
     protected async _amplifyEasingRaw(requestParameters: ApiEasingAPIAmplifyEasingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._amplifyEasingRequestOpts(requestParameters);
@@ -226,7 +229,8 @@ export class EasingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Easing.amplifyEasing helper result
+     * Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
+     * Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
      */
     async amplifyEasing(easingHelperRequest: EasingHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._amplifyEasingRaw({ easingHelperRequest: easingHelperRequest }, initOverrides);
@@ -263,7 +267,8 @@ export class EasingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Easing.bezierValue helper result
+     * Evaluate a cubic-bezier easing curve at normalized time t.
+     * Evaluate a cubic-bezier easing curve at normalized time t.
      */
     protected async _bezierValueRaw(requestParameters: ApiEasingAPIBezierValueRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._bezierValueRequestOpts(requestParameters);
@@ -273,7 +278,8 @@ export class EasingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Easing.bezierValue helper result
+     * Evaluate a cubic-bezier easing curve at normalized time t.
+     * Evaluate a cubic-bezier easing curve at normalized time t.
      */
     async bezierValue(easingHelperRequest: EasingHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._bezierValueRaw({ easingHelperRequest: easingHelperRequest }, initOverrides);
@@ -310,7 +316,8 @@ export class EasingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Easing.blendEasing helper result
+     * Blend the outputs of two easing functions by an amount in 0..1.
+     * Blend the outputs of two easing functions by an amount in 0..1.
      */
     protected async _blendEasingRaw(requestParameters: ApiEasingAPIBlendEasingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._blendEasingRequestOpts(requestParameters);
@@ -320,7 +327,8 @@ export class EasingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Easing.blendEasing helper result
+     * Blend the outputs of two easing functions by an amount in 0..1.
+     * Blend the outputs of two easing functions by an amount in 0..1.
      */
     async blendEasing(easingHelperRequest: EasingHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._blendEasingRaw({ easingHelperRequest: easingHelperRequest }, initOverrides);
@@ -357,7 +365,8 @@ export class EasingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The easing helper result
+     * Dispatch a raw easing helper by name.
+     * Dispatch a raw easing helper by name.
      */
     protected async _callRaw(requestParameters: ApiEasingAPICallRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._callRequestOpts(requestParameters);
@@ -367,7 +376,8 @@ export class EasingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The easing helper result
+     * Dispatch a raw easing helper by name.
+     * Dispatch a raw easing helper by name.
      */
     async call(helperRequest: HelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._callRaw({ helperRequest: helperRequest }, initOverrides);
@@ -404,7 +414,8 @@ export class EasingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Easing.composeEasing helper result
+     * Compose two easing functions as outer(inner(t)).
+     * Compose two easing functions as outer(inner(t)).
      */
     protected async _composeEasingRaw(requestParameters: ApiEasingAPIComposeEasingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._composeEasingRequestOpts(requestParameters);
@@ -414,7 +425,8 @@ export class EasingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Easing.composeEasing helper result
+     * Compose two easing functions as outer(inner(t)).
+     * Compose two easing functions as outer(inner(t)).
      */
     async composeEasing(easingHelperRequest: EasingHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._composeEasingRaw({ easingHelperRequest: easingHelperRequest }, initOverrides);
@@ -451,7 +463,8 @@ export class EasingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Easing.mirrorEasing helper result
+     * Mirror an easing about t = 0.5 while keeping the endpoints fixed.
+     * Mirror an easing about t = 0.5 while keeping the endpoints fixed.
      */
     protected async _mirrorEasingRaw(requestParameters: ApiEasingAPIMirrorEasingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._mirrorEasingRequestOpts(requestParameters);
@@ -461,7 +474,8 @@ export class EasingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Easing.mirrorEasing helper result
+     * Mirror an easing about t = 0.5 while keeping the endpoints fixed.
+     * Mirror an easing about t = 0.5 while keeping the endpoints fixed.
      */
     async mirrorEasing(easingHelperRequest: EasingHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._mirrorEasingRaw({ easingHelperRequest: easingHelperRequest }, initOverrides);
@@ -498,7 +512,8 @@ export class EasingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Easing.pingPongEasing helper result
+     * Run an easing forward over the first half and backward over the second.
+     * Run an easing forward over the first half and backward over the second.
      */
     protected async _pingPongEasingRaw(requestParameters: ApiEasingAPIPingPongEasingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._pingPongEasingRequestOpts(requestParameters);
@@ -508,7 +523,8 @@ export class EasingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Easing.pingPongEasing helper result
+     * Run an easing forward over the first half and backward over the second.
+     * Run an easing forward over the first half and backward over the second.
      */
     async pingPongEasing(easingHelperRequest: EasingHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._pingPongEasingRaw({ easingHelperRequest: easingHelperRequest }, initOverrides);
@@ -545,7 +561,8 @@ export class EasingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Easing.remapEasing helper result
+     * Evaluate a piecewise easing remap defined by segments.
+     * Evaluate a piecewise easing remap defined by segments.
      */
     protected async _remapEasingRaw(requestParameters: ApiEasingAPIRemapEasingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._remapEasingRequestOpts(requestParameters);
@@ -555,7 +572,8 @@ export class EasingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Easing.remapEasing helper result
+     * Evaluate a piecewise easing remap defined by segments.
+     * Evaluate a piecewise easing remap defined by segments.
      */
     async remapEasing(easingHelperRequest: EasingHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._remapEasingRaw({ easingHelperRequest: easingHelperRequest }, initOverrides);
@@ -592,7 +610,8 @@ export class EasingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Easing.repeatEasing helper result
+     * Tile an easing function a number of times across normalized time.
+     * Tile an easing function a number of times across normalized time.
      */
     protected async _repeatEasingRaw(requestParameters: ApiEasingAPIRepeatEasingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._repeatEasingRequestOpts(requestParameters);
@@ -602,7 +621,8 @@ export class EasingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Easing.repeatEasing helper result
+     * Tile an easing function a number of times across normalized time.
+     * Tile an easing function a number of times across normalized time.
      */
     async repeatEasing(easingHelperRequest: EasingHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._repeatEasingRaw({ easingHelperRequest: easingHelperRequest }, initOverrides);
@@ -639,7 +659,8 @@ export class EasingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Easing.reverseEasing helper result
+     * Time-reverse an easing function while keeping the endpoints fixed.
+     * Time-reverse an easing function while keeping the endpoints fixed.
      */
     protected async _reverseEasingRaw(requestParameters: ApiEasingAPIReverseEasingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._reverseEasingRequestOpts(requestParameters);
@@ -649,7 +670,8 @@ export class EasingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Easing.reverseEasing helper result
+     * Time-reverse an easing function while keeping the endpoints fixed.
+     * Time-reverse an easing function while keeping the endpoints fixed.
      */
     async reverseEasing(easingHelperRequest: EasingHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._reverseEasingRaw({ easingHelperRequest: easingHelperRequest }, initOverrides);
@@ -686,7 +708,8 @@ export class EasingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Easing.sampleBezier helper result
+     * Sample a cubic-bezier easing curve into a list of values.
+     * Sample a cubic-bezier easing curve into a list of values.
      */
     protected async _sampleBezierRaw(requestParameters: ApiEasingAPISampleBezierRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._sampleBezierRequestOpts(requestParameters);
@@ -696,7 +719,8 @@ export class EasingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Easing.sampleBezier helper result
+     * Sample a cubic-bezier easing curve into a list of values.
+     * Sample a cubic-bezier easing curve into a list of values.
      */
     async sampleBezier(easingHelperRequest: EasingHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._sampleBezierRaw({ easingHelperRequest: easingHelperRequest }, initOverrides);
@@ -733,7 +757,8 @@ export class EasingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Easing.sampleEasing helper result
+     * Sample a named easing function into a list of evenly spaced values.
+     * Sample a named easing function into a list of evenly spaced values.
      */
     protected async _sampleEasingRaw(requestParameters: ApiEasingAPISampleEasingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._sampleEasingRequestOpts(requestParameters);
@@ -743,7 +768,8 @@ export class EasingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Easing.sampleEasing helper result
+     * Sample a named easing function into a list of evenly spaced values.
+     * Sample a named easing function into a list of evenly spaced values.
      */
     async sampleEasing(easingHelperRequest: EasingHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._sampleEasingRaw({ easingHelperRequest: easingHelperRequest }, initOverrides);
@@ -780,7 +806,8 @@ export class EasingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Easing.staggerEasing helper result
+     * Return the stagger offset for an element index and step.
+     * Return the stagger offset for an element index and step.
      */
     protected async _staggerEasingRaw(requestParameters: ApiEasingAPIStaggerEasingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._staggerEasingRequestOpts(requestParameters);
@@ -790,7 +817,8 @@ export class EasingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Easing.staggerEasing helper result
+     * Return the stagger offset for an element index and step.
+     * Return the stagger offset for an element index and step.
      */
     async staggerEasing(easingHelperRequest: EasingHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._staggerEasingRaw({ easingHelperRequest: easingHelperRequest }, initOverrides);
@@ -827,7 +855,8 @@ export class EasingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Easing.stretchEasing helper result
+     * Evaluate an easing over a subrange by remapping normalized time before applying it.
+     * Evaluate an easing over a subrange by remapping normalized time before applying it.
      */
     protected async _stretchEasingRaw(requestParameters: ApiEasingAPIStretchEasingRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._stretchEasingRequestOpts(requestParameters);
@@ -837,7 +866,8 @@ export class EasingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Easing.stretchEasing helper result
+     * Evaluate an easing over a subrange by remapping normalized time before applying it.
+     * Evaluate an easing over a subrange by remapping normalized time before applying it.
      */
     async stretchEasing(easingHelperRequest: EasingHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._stretchEasingRaw({ easingHelperRequest: easingHelperRequest }, initOverrides);

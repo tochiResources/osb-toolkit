@@ -21,7 +21,7 @@ export class Line2d {
     }
 
     /**
-     * A new 2D line node
+     * Create a 2D line node referencing a line texture with optional origin and bitmap size.
      *
      * @param texturePath The line texture path.
      *
@@ -29,7 +29,7 @@ export class Line2d {
      */
     async create(texturePath: string): Promise<Node2dInput>;
     /**
-     * A new 2D line node
+     * Create a 2D line node referencing a line texture with optional origin and bitmap size.
      *
      * @param texturePath The line texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -38,7 +38,7 @@ export class Line2d {
      */
     async create(texturePath: string, bitmapSize: number[] | null): Promise<Node2dInput>;
     /**
-     * A new 2D line node
+     * Create a 2D line node referencing a line texture with optional origin and bitmap size.
      *
      * @param texturePath The line texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -48,7 +48,7 @@ export class Line2d {
      */
     async create(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null): Promise<Node2dInput>;
     /**
-     * A new 2D line node
+     * Create a 2D line node referencing a line texture with optional origin and bitmap size.
      *
      * @param options A `Line2d.create` request.
      *
@@ -56,7 +56,7 @@ export class Line2d {
      */
     async create(options: Line2dCreateOptions): Promise<Node2dInput>;
     /**
-     * A new 2D line node
+     * Create a 2D line node referencing a line texture with optional origin and bitmap size.
      *
      * @param options A `Line2d.create` request.
      *

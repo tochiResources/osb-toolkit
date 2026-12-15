@@ -20,6 +20,7 @@ import moe.tochi.osbtk.client.CreateSampleOptions;
 import moe.tochi.osbtk.client.CreateSpriteOptions;
 import moe.tochi.osbtk.client.EasingHelperOptions;
 import moe.tochi.osbtk.client.HelperOptions;
+import moe.tochi.osbtk.client.LayerHandleOptions;
 import moe.tochi.osbtk.client.RandomIntOptions;
 import moe.tochi.osbtk.client.SpriteTimeOptions;
 import moe.tochi.osbtk.client.runtime.Animation;
@@ -44,6 +45,7 @@ import moe.tochi.osbtk.model.ImageInfo;
 import moe.tochi.osbtk.model.IntResult;
 import moe.tochi.osbtk.model.Keyframe3;
 import moe.tochi.osbtk.model.Node3dInput;
+import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.OsbLoopType;
 import moe.tochi.osbtk.model.OsbOrigin;
 import moe.tochi.osbtk.model.OptimizeOptionsInput;
@@ -64,6 +66,7 @@ import moe.tochi.osbtk.model.SpriteTimeRequest;
 import moe.tochi.osbtk.model.Storyboard;
 import moe.tochi.osbtk.model.StoryboardCommand;
 import moe.tochi.osbtk.model.StoryboardCommandKind;
+import moe.tochi.osbtk.model.StoryboardLayer;
 import moe.tochi.osbtk.model.Vector2;
 import moe.tochi.osbtk.model.Vector3;
 import okhttp3.OkHttpClient;
@@ -107,6 +110,51 @@ class OsbTKSdkTest {
     @Test
     void appliesEasing() throws Exception {
         assertEquals(0.25, osb.Core.applyEasing(Easing.IN_QUAD, 0.5), 1e-6);
+    }
+
+    @Test
+    void createsLayersWithOsbLayerAndRejectsDuplicates() throws Exception {
+        try (Runtime runtime = new Runtime()) {
+            int created = runtime
+                    .generator()
+                    .createLayer(
+                            LayerHandleOptions.builder()
+                                    .name("Lyrics")
+                                    .osbLayer(OsbLayer.OVERLAY)
+                                    .build());
+            assertTrue(created >= 0);
+            Storyboard storyboard = runtime.generator().storyboard();
+            StoryboardLayer lyrics = storyboard.getLayers().stream()
+                    .filter(layer -> layer.getIdentifier().equals("Lyrics"))
+                    .findFirst()
+                    .orElseThrow();
+            assertEquals(OsbLayer.OVERLAY, lyrics.getOsbLayer());
+
+            assertThrows(
+                    ApiException.class,
+                    () -> runtime.generator().createLayer("Lyrics", OsbLayer.PASS));
+            assertThrows(
+                    ApiException.class,
+                    () -> runtime.generator().createLayer("Foreground"));
+            assertThrows(
+                    ApiException.class,
+                    () -> runtime
+                            .generator()
+                            .createLayer(
+                                    LayerHandleOptions.builder()
+                                            .name("Lyrics")
+                                            .osbLayer(OsbLayer.PASS)
+                                            .build()));
+
+            int hud = runtime.generator().layerHandle("Hud", OsbLayer.PASS);
+            int hudAgain = runtime.generator().getLayer("Hud", OsbLayer.FAIL);
+            assertEquals(hud, hudAgain);
+            StoryboardLayer hudLayer = runtime.generator().storyboard().getLayers().stream()
+                    .filter(layer -> layer.getIdentifier().equals("Hud"))
+                    .findFirst()
+                    .orElseThrow();
+            assertEquals(OsbLayer.PASS, hudLayer.getOsbLayer());
+        }
     }
 
     @Test
@@ -520,7 +568,7 @@ class OsbTKSdkTest {
     }
 
     @Test
-    void nestsSegmentsThroughTheFacade() throws Exception {
+    void nestsGroupsThroughTheFacade() throws Exception {
         final double[] result = new double[3];
 
         class Effect extends osb.Generator {
@@ -528,7 +576,7 @@ class OsbTKSdkTest {
             public void generate() throws ApiException {
                 osb.Layer group = getLayer("Group");
                 group.createSprite("sb/group.png", OsbOrigin.CENTRE);
-                osb.Layer child = group.createSegment();
+                osb.Layer child = group.createGroup();
                 child.createSprite("sb/child.png", OsbOrigin.CENTRE);
                 child.setReverseDepth(true).addIndex(3).addIndex(-1);
                 var indexes = child.indexes();

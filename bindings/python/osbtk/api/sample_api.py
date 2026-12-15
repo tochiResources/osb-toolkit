@@ -59,8 +59,9 @@ class SampleAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> SampleHandle:
-        """The new sample handle
+        """Create a sound sample on a target layer and return its handle.
 
+        Create a sound sample on a target layer and return its handle.
 
         :param create_sample_request: (required)
         :type create_sample_request: CreateSampleRequest
@@ -125,8 +126,9 @@ class SampleAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[SampleHandle]:
-        """The new sample handle
+        """Create a sound sample on a target layer and return its handle.
 
+        Create a sound sample on a target layer and return its handle.
 
         :param create_sample_request: (required)
         :type create_sample_request: CreateSampleRequest
@@ -191,8 +193,9 @@ class SampleAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The new sample handle
+        """Create a sound sample on a target layer and return its handle.
 
+        Create a sound sample on a target layer and return its handle.
 
         :param create_sample_request: (required)
         :type create_sample_request: CreateSampleRequest
@@ -329,8 +332,9 @@ class SampleAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> SampleInfo:
-        """The sample's state and identity
+        """Return a sample's path, time, volume and exclusion state.
 
+        Return a sample's path, time, volume and exclusion state.
 
         :param sample_handle_request: (required)
         :type sample_handle_request: SampleHandleRequest
@@ -395,8 +399,9 @@ class SampleAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[SampleInfo]:
-        """The sample's state and identity
+        """Return a sample's path, time, volume and exclusion state.
 
+        Return a sample's path, time, volume and exclusion state.
 
         :param sample_handle_request: (required)
         :type sample_handle_request: SampleHandleRequest
@@ -461,8 +466,9 @@ class SampleAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The sample's state and identity
+        """Return a sample's path, time, volume and exclusion state.
 
+        Return a sample's path, time, volume and exclusion state.
 
         :param sample_handle_request: (required)
         :type sample_handle_request: SampleHandleRequest
@@ -599,8 +605,9 @@ class SampleAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> OkResult:
-        """Acknowledged
+        """Set whether a sample is excluded from storyboard output.
 
+        Set whether a sample is excluded from storyboard output.
 
         :param sample_exclude_request: (required)
         :type sample_exclude_request: SampleExcludeRequest
@@ -665,8 +672,9 @@ class SampleAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[OkResult]:
-        """Acknowledged
+        """Set whether a sample is excluded from storyboard output.
 
+        Set whether a sample is excluded from storyboard output.
 
         :param sample_exclude_request: (required)
         :type sample_exclude_request: SampleExcludeRequest
@@ -731,8 +739,9 @@ class SampleAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Acknowledged
+        """Set whether a sample is excluded from storyboard output.
 
+        Set whether a sample is excluded from storyboard output.
 
         :param sample_exclude_request: (required)
         :type sample_exclude_request: SampleExcludeRequest
@@ -869,8 +878,9 @@ class SampleAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> StringResult:
-        """The sample's `.osb` line
+        """Write a sample as its .osb line with optional export settings.
 
+        Write a sample as its .osb line with optional export settings.
 
         :param sample_write_osb_request: (required)
         :type sample_write_osb_request: SampleWriteOsbRequest
@@ -935,8 +945,9 @@ class SampleAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[StringResult]:
-        """The sample's `.osb` line
+        """Write a sample as its .osb line with optional export settings.
 
+        Write a sample as its .osb line with optional export settings.
 
         :param sample_write_osb_request: (required)
         :type sample_write_osb_request: SampleWriteOsbRequest
@@ -1001,8 +1012,9 @@ class SampleAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The sample's `.osb` line
+        """Write a sample as its .osb line with optional export settings.
 
+        Write a sample as its .osb line with optional export settings.
 
         :param sample_write_osb_request: (required)
         :type sample_write_osb_request: SampleWriteOsbRequest

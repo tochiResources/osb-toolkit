@@ -4,9 +4,9 @@ use serde_json::{json, Value};
 use crate::client::parse;
 use crate::error::Error;
 use crate::models::{
-    AudioDurationResult, Beatmap, BoolResult, Color4, ControlPoint, Easing, FftResult, Handle,
-    ImportOsbResult, LayerHandle, LoadBeatmapResult, OkResult, OsbLayer, OsbLoopType, OsbOrigin,
-    ParameterType, RandomResult, SegmentCleanResult, SegmentDiscardResult, SegmentIndexesResult,
+    AudioDurationResult, Beatmap, BoolResult, Color4, ControlPoint, Easing, FftResult,
+    GroupCleanResult, GroupDiscardResult, GroupIndexesResult, Handle, ImportOsbResult, LayerHandle,
+    LoadBeatmapResult, OkResult, OsbLayer, OsbLoopType, OsbOrigin, ParameterType, RandomResult,
     SpriteCountResult, SpriteInfo, SpriteState, Vector2,
 };
 
@@ -82,11 +82,67 @@ impl Runtime {
         self.call(json!({ "op": "Generator.layerHandle", "name": name }))
     }
 
-    /// Returns a [`Segment`] view for a layer (creating it on first use), with the
+    /// Returns (creating on first use) a layer handle by name, assigning
+    /// `osb_layer` when the named layer is created.
+    pub fn layer_handle_with_osb_layer(
+        &mut self,
+        name: &str,
+        osb_layer: Option<OsbLayer>,
+    ) -> Result<LayerHandle, Error> {
+        let mut request = json!({ "op": "Generator.layerHandle", "name": name });
+        if let Some(osb_layer) = osb_layer {
+            request["osbLayer"] = json!(osb_layer);
+        }
+        self.call(request)
+    }
+
+    /// Creates a named layer assigned to an osu! layer, failing on duplicate
+    /// layer names.
+    pub fn create_layer(
+        &mut self,
+        name: &str,
+        osb_layer: Option<OsbLayer>,
+    ) -> Result<LayerHandle, Error> {
+        let mut request = json!({ "op": "Generator.createLayer", "name": name });
+        if let Some(osb_layer) = osb_layer {
+            request["osbLayer"] = json!(osb_layer);
+        }
+        self.call(request)
+    }
+
+    /// Returns a [`Group`] view for a layer (creating it on first use), with the
     /// handle kept implicit behind the object.
-    pub fn layer(&mut self, name: &str) -> Result<Segment<'_>, Error> {
+    pub fn layer(&mut self, name: &str) -> Result<Group<'_>, Error> {
         let handle = self.layer_handle(name)?;
-        Ok(Segment {
+        Ok(Group {
+            runtime: self,
+            handle,
+        })
+    }
+
+    /// Returns a [`Group`] view for a layer, assigning `osb_layer` when the
+    /// named layer is created on first use.
+    pub fn layer_with_osb_layer(
+        &mut self,
+        name: &str,
+        osb_layer: Option<OsbLayer>,
+    ) -> Result<Group<'_>, Error> {
+        let handle = self.layer_handle_with_osb_layer(name, osb_layer)?;
+        Ok(Group {
+            runtime: self,
+            handle,
+        })
+    }
+
+    /// Creates a named layer view assigned to an osu! layer, failing when the
+    /// name already exists.
+    pub fn create_layer_view(
+        &mut self,
+        name: &str,
+        osb_layer: Option<OsbLayer>,
+    ) -> Result<Group<'_>, Error> {
+        let handle = self.create_layer(name, osb_layer)?;
+        Ok(Group {
             runtime: self,
             handle,
         })
@@ -457,42 +513,42 @@ impl Runtime {
         }))
     }
 
-    /// Creates an anonymous segment nested in `parent` (`CreateSegment`).
-    pub fn create_segment(&mut self, parent: &LayerHandle) -> Result<LayerHandle, Error> {
-        self.call(json!({ "op": "Layer.createSegment", "layer": parent.layer }))
+    /// Creates an anonymous group nested in `parent` (`CreateGroup`).
+    pub fn create_group(&mut self, parent: &LayerHandle) -> Result<LayerHandle, Error> {
+        self.call(json!({ "op": "Layer.createGroup", "layer": parent.layer }))
     }
 
-    /// Creates a sprite on a segment.
+    /// Creates a sprite on a group.
     pub fn create_sprite_on(
         &mut self,
-        segment: &LayerHandle,
+        group: &LayerHandle,
         path: &str,
         origin: OsbOrigin,
     ) -> Result<Handle, Error> {
         self.call(json!({
-            "op": "Layer.createSprite", "layerHandle": segment.layer, "path": path, "origin": origin
+            "op": "Layer.createSprite", "layerHandle": group.layer, "path": path, "origin": origin
         }))
     }
 
-    /// Creates a positioned sprite on a segment.
+    /// Creates a positioned sprite on a group.
     pub fn create_sprite_at_on(
         &mut self,
-        segment: &LayerHandle,
+        group: &LayerHandle,
         path: &str,
         origin: OsbOrigin,
         position: Vector2,
     ) -> Result<Handle, Error> {
         self.call(json!({
-            "op": "Layer.createSprite", "layerHandle": segment.layer, "path": path, "origin": origin,
+            "op": "Layer.createSprite", "layerHandle": group.layer, "path": path, "origin": origin,
             "position": position
         }))
     }
 
-    /// Creates an animation sprite on a segment.
+    /// Creates an animation sprite on a group.
     #[allow(clippy::too_many_arguments)]
     pub fn create_animation_on(
         &mut self,
-        segment: &LayerHandle,
+        group: &LayerHandle,
         path: &str,
         frames: i32,
         frame_delay: f64,
@@ -501,89 +557,79 @@ impl Runtime {
         position: Vector2,
     ) -> Result<Handle, Error> {
         self.call(json!({
-            "op": "Layer.createAnimation", "layerHandle": segment.layer, "path": path, "frames": frames,
+            "op": "Layer.createAnimation", "layerHandle": group.layer, "path": path, "frames": frames,
             "frameDelay": frame_delay, "loopType": loop_type, "origin": origin, "position": position
         }))
     }
 
-    /// Adds a sound sample to a segment.
+    /// Adds a sound sample to a group.
     pub fn create_sample_on(
         &mut self,
-        segment: &LayerHandle,
+        group: &LayerHandle,
         path: &str,
         time: f64,
         volume: f64,
     ) -> Result<OkResult, Error> {
         self.call(json!({
-            "op": "Layer.createSample", "layerHandle": segment.layer, "path": path, "time": time,
+            "op": "Layer.createSample", "layerHandle": group.layer, "path": path, "time": time,
             "volume": volume
         }))
     }
 
-    /// Sets a segment's reverse-depth flag (`ReverseDepth`).
-    pub fn segment_reverse_depth(
+    /// Sets a group's reverse-depth flag (`ReverseDepth`).
+    pub fn group_reverse_depth(
         &mut self,
-        segment: &LayerHandle,
+        group: &LayerHandle,
         value: bool,
     ) -> Result<OkResult, Error> {
-        self.call(json!({ "op": "Layer.reverseDepth", "layer": segment.layer, "value": value }))
+        self.call(json!({ "op": "Group.reverseDepth", "layer": group.layer, "value": value }))
     }
 
-    /// Records a depth index on a segment (`AddIndex`).
-    pub fn segment_add_index(
-        &mut self,
-        segment: &LayerHandle,
-        index: f64,
-    ) -> Result<OkResult, Error> {
-        self.call(json!({ "op": "Layer.addIndex", "layer": segment.layer, "index": index }))
+    /// Records a depth index on a group (`AddIndex`).
+    pub fn group_add_index(&mut self, group: &LayerHandle, index: f64) -> Result<OkResult, Error> {
+        self.call(json!({ "op": "Group.addIndex", "layer": group.layer, "index": index }))
     }
 
-    /// The segment's depth indexes and bounds (`Indexes`/`LowestIndex`/`HighestIndex`).
-    pub fn segment_indexes(
-        &mut self,
-        segment: &LayerHandle,
-    ) -> Result<SegmentIndexesResult, Error> {
-        self.call(json!({ "op": "Layer.indexes", "layer": segment.layer }))
+    /// The group's depth indexes and bounds (`Indexes`/`LowestIndex`/`HighestIndex`).
+    pub fn group_indexes(&mut self, group: &LayerHandle) -> Result<GroupIndexesResult, Error> {
+        self.call(json!({ "op": "Group.indexes", "layer": group.layer }))
     }
 
-    /// Moves a segment to another osu! layer (`ChangePosition`).
-    pub fn segment_change_position(
+    /// Moves a group to another osu! layer (`ChangePosition`).
+    pub fn group_change_position(
         &mut self,
-        segment: &LayerHandle,
+        group: &LayerHandle,
         osb_layer: OsbLayer,
     ) -> Result<OkResult, Error> {
         self.call(json!({
-            "op": "Layer.changePosition", "layer": segment.layer, "osbLayer": osb_layer
+            "op": "Group.changePosition", "layer": group.layer, "osbLayer": osb_layer
         }))
     }
 
-    /// Moves a segment on top of its siblings (`MoveToTop`).
-    pub fn segment_move_to_top(&mut self, segment: &LayerHandle) -> Result<OkResult, Error> {
-        self.call(json!({ "op": "Layer.moveToTop", "layer": segment.layer }))
+    /// Moves a group on top of its siblings (`MoveToTop`).
+    pub fn group_move_to_top(&mut self, group: &LayerHandle) -> Result<OkResult, Error> {
+        self.call(json!({ "op": "Group.moveToTop", "layer": group.layer }))
     }
 
-    /// Moves a segment below its siblings (`MoveToBottom`).
-    pub fn segment_move_to_bottom(&mut self, segment: &LayerHandle) -> Result<OkResult, Error> {
-        self.call(json!({ "op": "Layer.moveToBottom", "layer": segment.layer }))
+    /// Moves a group below its siblings (`MoveToBottom`).
+    pub fn group_move_to_bottom(&mut self, group: &LayerHandle) -> Result<OkResult, Error> {
+        self.call(json!({ "op": "Group.moveToBottom", "layer": group.layer }))
     }
 
-    /// Removes zero-duration sprites from a segment (`Clean`).
-    pub fn segment_clean(&mut self, segment: &LayerHandle) -> Result<SegmentCleanResult, Error> {
-        self.call(json!({ "op": "Layer.clean", "layer": segment.layer }))
+    /// Removes zero-duration sprites from a group (`Clean`).
+    pub fn group_clean(&mut self, group: &LayerHandle) -> Result<GroupCleanResult, Error> {
+        self.call(json!({ "op": "Group.clean", "layer": group.layer }))
     }
 
-    /// Removes a segment (`Discard`).
-    pub fn segment_discard(
-        &mut self,
-        segment: &LayerHandle,
-    ) -> Result<SegmentDiscardResult, Error> {
-        self.call(json!({ "op": "Layer.discard", "layer": segment.layer }))
+    /// Removes a group (`Discard`).
+    pub fn group_discard(&mut self, group: &LayerHandle) -> Result<GroupDiscardResult, Error> {
+        self.call(json!({ "op": "Group.discard", "layer": group.layer }))
     }
 
     /// Removes a sprite from output (`DiscardSprite`).
-    pub fn segment_discard_sprite(&mut self, handle: &Handle) -> Result<BoolResult, Error> {
+    pub fn group_discard_sprite(&mut self, handle: &Handle) -> Result<BoolResult, Error> {
         self.call(json!({
-            "op": "Layer.discardSprite", "layer": handle.layer, "sprite": handle.sprite
+            "op": "Group.discardSprite", "layer": handle.layer, "sprite": handle.sprite
         }))
     }
 
@@ -721,35 +767,35 @@ impl Drop for Transaction<'_> {
     }
 }
 
-/// A storyboard segment bound to a runtime: the `StoryboardSegment` surface with
-/// the handle implicit (the flat `*_on`/`segment_*` methods on [`Runtime`] are the
+/// A storyboard group bound to a runtime: the `StoryboardGroup` surface with
+/// the handle implicit (the flat `*_on`/`group_*` methods on [`Runtime`] are the
 /// handle-first equivalents).
-pub struct Segment<'a> {
+pub struct Group<'a> {
     runtime: &'a mut Runtime,
     handle: LayerHandle,
 }
 
-impl<'a> Segment<'a> {
-    /// The segment's handle.
+impl<'a> Group<'a> {
+    /// The group's handle.
     pub fn handle(&self) -> LayerHandle {
         self.handle.clone()
     }
 
-    /// Creates an anonymous segment nested in this one (`CreateSegment`).
-    pub fn create_segment(&mut self) -> Result<Segment<'_>, Error> {
-        let handle = self.runtime.create_segment(&self.handle)?;
-        Ok(Segment {
+    /// Creates an anonymous group nested in this one (`CreateGroup`).
+    pub fn create_group(&mut self) -> Result<Group<'_>, Error> {
+        let handle = self.runtime.create_group(&self.handle)?;
+        Ok(Group {
             runtime: &mut *self.runtime,
             handle,
         })
     }
 
-    /// Creates a sprite on this segment.
+    /// Creates a sprite on this group.
     pub fn create_sprite(&mut self, path: &str, origin: OsbOrigin) -> Result<Handle, Error> {
         self.runtime.create_sprite_on(&self.handle, path, origin)
     }
 
-    /// Creates a positioned sprite on this segment.
+    /// Creates a positioned sprite on this group.
     pub fn create_sprite_at(
         &mut self,
         path: &str,
@@ -760,7 +806,7 @@ impl<'a> Segment<'a> {
             .create_sprite_at_on(&self.handle, path, origin, position)
     }
 
-    /// Creates an animation sprite on this segment.
+    /// Creates an animation sprite on this group.
     #[allow(clippy::too_many_arguments)]
     pub fn create_animation(
         &mut self,
@@ -782,7 +828,7 @@ impl<'a> Segment<'a> {
         )
     }
 
-    /// Adds a sound sample to this segment.
+    /// Adds a sound sample to this group.
     pub fn create_sample(&mut self, path: &str, time: f64, volume: f64) -> Result<OkResult, Error> {
         self.runtime
             .create_sample_on(&self.handle, path, time, volume)
@@ -790,48 +836,88 @@ impl<'a> Segment<'a> {
 
     /// Sets the reverse-depth flag (`ReverseDepth`).
     pub fn set_reverse_depth(&mut self, value: bool) -> Result<OkResult, Error> {
-        self.runtime.segment_reverse_depth(&self.handle, value)
+        self.runtime.group_reverse_depth(&self.handle, value)
     }
 
     /// Records a depth index (`AddIndex`).
     pub fn add_index(&mut self, index: f64) -> Result<OkResult, Error> {
-        self.runtime.segment_add_index(&self.handle, index)
+        self.runtime.group_add_index(&self.handle, index)
     }
 
     /// The depth indexes and bounds.
-    pub fn indexes(&mut self) -> Result<SegmentIndexesResult, Error> {
-        self.runtime.segment_indexes(&self.handle)
+    pub fn indexes(&mut self) -> Result<GroupIndexesResult, Error> {
+        self.runtime.group_indexes(&self.handle)
     }
 
-    /// Moves this segment to another osu! layer (`ChangePosition`).
+    /// Moves this group to another osu! layer (`ChangePosition`).
     pub fn change_position(&mut self, osb_layer: OsbLayer) -> Result<OkResult, Error> {
-        self.runtime
-            .segment_change_position(&self.handle, osb_layer)
+        self.runtime.group_change_position(&self.handle, osb_layer)
     }
 
-    /// Moves this segment on top of its siblings (`MoveToTop`).
+    /// Moves this group on top of its siblings (`MoveToTop`).
     pub fn move_to_top(&mut self) -> Result<OkResult, Error> {
-        self.runtime.segment_move_to_top(&self.handle)
+        self.runtime.group_move_to_top(&self.handle)
     }
 
-    /// Moves this segment below its siblings (`MoveToBottom`).
+    /// Moves this group below its siblings (`MoveToBottom`).
     pub fn move_to_bottom(&mut self) -> Result<OkResult, Error> {
-        self.runtime.segment_move_to_bottom(&self.handle)
+        self.runtime.group_move_to_bottom(&self.handle)
     }
 
     /// Removes zero-duration sprites (`Clean`).
-    pub fn clean(&mut self) -> Result<SegmentCleanResult, Error> {
-        self.runtime.segment_clean(&self.handle)
+    pub fn clean(&mut self) -> Result<GroupCleanResult, Error> {
+        self.runtime.group_clean(&self.handle)
     }
 
-    /// Removes this segment (`Discard`).
-    pub fn discard(&mut self) -> Result<SegmentDiscardResult, Error> {
-        self.runtime.segment_discard(&self.handle)
+    /// Removes this group (`Discard`).
+    pub fn discard(&mut self) -> Result<GroupDiscardResult, Error> {
+        self.runtime.group_discard(&self.handle)
     }
 
     /// Removes a sprite from output (`DiscardSprite`).
     pub fn discard_sprite(&mut self, handle: &Handle) -> Result<BoolResult, Error> {
-        self.runtime.segment_discard_sprite(handle)
+        self.runtime.group_discard_sprite(handle)
+    }
+
+    /// Appends a transform command to the group.
+    pub fn command(
+        &mut self,
+        kind: &str,
+        start_time: f64,
+        end_time: f64,
+        easing: Easing,
+        start: Value,
+        end: Value,
+    ) -> Result<(), Error> {
+        let _: OkResult = self.runtime.call(json!({
+            "op": "Group.command",
+            "layer": self.handle.layer,
+            "kind": kind,
+            "startTime": start_time,
+            "endTime": end_time,
+            "easing": easing,
+            "start": start,
+            "end": end,
+        }))?;
+        Ok(())
+    }
+
+    /// Samples the group's own transform state at a time.
+    pub fn state_at(&mut self, time: f64) -> Result<SpriteState, Error> {
+        self.runtime.call(json!({
+            "op": "Group.stateAt",
+            "layer": self.handle.layer,
+            "time": time,
+        }))
+    }
+
+    /// Clears all transform commands on the group.
+    pub fn clear_all_commands(&mut self) -> Result<bool, Error> {
+        let result: BoolResult = self.runtime.call(json!({
+            "op": "Group.clearAllCommands",
+            "layer": self.handle.layer,
+        }))?;
+        Ok(result.value)
     }
 
     /// Borrows the underlying runtime (for command authoring).

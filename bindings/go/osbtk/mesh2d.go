@@ -37,7 +37,9 @@ func (r Mesh2dAPICreateRequest) Execute() (*Node2dInput, *http.Response, error) 
 }
 
 /*
-Create A new 2D mesh node
+Create Create a 2D mesh node with optional texture, origin and bitmap size.
+
+Create a 2D mesh node with optional texture, origin and bitmap size.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Mesh2dAPICreateRequest

@@ -143,8 +143,8 @@ public class SubdivisionAPI {
     }
 
     /**
-     * The subdivision cells
-     * 
+     * Subdivide a sprite into cells across a grid for rendering or spatial indexing.
+     * Subdivide a sprite into cells across a grid for rendering or spatial indexing.
      * @param subdivisionRequest  (required)
      * @return SubdivisionResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -161,8 +161,8 @@ public class SubdivisionAPI {
     }
 
     /**
-     * The subdivision cells
-     * 
+     * Subdivide a sprite into cells across a grid for rendering or spatial indexing.
+     * Subdivide a sprite into cells across a grid for rendering or spatial indexing.
      * @param subdivisionRequest  (required)
      * @return ApiResponse&lt;SubdivisionResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -180,8 +180,8 @@ public class SubdivisionAPI {
     }
 
     /**
-     * The subdivision cells (asynchronously)
-     * 
+     * Subdivide a sprite into cells across a grid for rendering or spatial indexing. (asynchronously)
+     * Subdivide a sprite into cells across a grid for rendering or spatial indexing.
      * @param subdivisionRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

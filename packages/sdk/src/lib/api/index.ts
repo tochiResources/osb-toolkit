@@ -13,6 +13,7 @@ export * from './CurveAPI';
 export * from './DiagnosticsAPI';
 export * from './EasingAPI';
 export * from './GeneratorAPI';
+export * from './GroupAPI';
 export * from './HelpersAPI';
 export * from './ImageAPI';
 export * from './ImageGenAPI';

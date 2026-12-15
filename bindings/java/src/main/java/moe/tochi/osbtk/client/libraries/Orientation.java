@@ -35,7 +35,7 @@ public final class Orientation {
     }
 
     /**
-     * The resolved screen rotation and scale
+     * Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
      *
      * @param context The projected sprite context.
      * @param orientation The orientation algorithm.
@@ -47,7 +47,7 @@ public final class Orientation {
     }
 
     /**
-     * The resolved screen rotation and scale
+     * Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
      *
      * @param options An `Orientation.resolve` request.
      *

@@ -87,6 +87,8 @@ export function tsResultType(tag: string, op: Operation): string {
       return 'Sample';
     case 'layerObject':
       return 'Layer';
+    case 'groupObject':
+      return 'Group';
     case 'void':
       return 'void';
     case 'bool':
@@ -193,7 +195,7 @@ function tsMethod(tag: string, op: Operation, option: OptionModel | undefined): 
   const result = tsResultType(tag, op);
   const hasOptions = (option?.properties.length ?? 0) > 0;
   const helperOption = option !== undefined && helperOptionSources.includes(option.source);
-  const isLayer = tag === 'Layer';
+  const isLayer = tag === 'Layer' || tag === 'Group';
   const isSprite = tag === 'Sprite';
   const isSample = tag === 'Sample';
   const isAnimation = tag === 'Animation';
@@ -241,6 +243,9 @@ function tsMethod(tag: string, op: Operation, option: OptionModel | undefined): 
   if (isSprite && op.name === 'command') {
     call = `${call} as Parameters<SpriteAPI['command']>[0]`;
   }
+  if (tag === 'Group' && op.name === 'command') {
+    call = `${call} as Parameters<GroupAPI['command']>[0]`;
+  }
 
   const info = osbClientResultInfo(tag, op);
   if (info.kind === 'sprite') {
@@ -252,7 +257,10 @@ function tsMethod(tag: string, op: Operation, option: OptionModel | undefined): 
       ? `        const handle = await ${clientApi}.${apiMethod}(${call});\n        return new Sample(this.sampleApi, handle.layer ?? this.handle, handle.sample ?? 0);`
       : `        const handle = await ${clientApi}.${apiMethod}(${call});\n        return new Sample(this.api, handle.layer ?? this.layer, handle.sample ?? this.sample);`;
   } else if (info.kind === 'layerObject') {
-    statement = `        const handle = await ${clientApi}.createSegment(${call});\n        return new Layer(this.api, this.spriteApi, this.animationApi, this.sampleApi, handle.layer ?? this.handle);`;
+    statement = `        const handle = await ${clientApi}.createGroup(${call});\n        return new Layer(this.api, this.spriteApi, this.animationApi, this.sampleApi, handle.layer ?? this.handle);`;
+  } else if (info.kind === 'groupObject') {
+    const groupApi = tag === 'Layer' ? 'new GroupAPI((this.api as any).configuration)' : 'this.api';
+    statement = `        const handle = await ${clientApi}.createGroup(${call});\n        return new Group(${groupApi}, this.spriteApi, this.animationApi, this.sampleApi, handle.layer ?? this.handle);`;
   } else if (info.kind === 'void') {
     statement = `        await ${clientApi}.${apiMethod}(${call});`;
   } else if (info.property) {
@@ -468,7 +476,7 @@ function emitTypeScript(contract: Contract): void {
     const section = sectionOf(tag);
     const outDir = join(dir, section);
     mkdirSync(outDir, { recursive: true });
-    const isLayer = tag === 'Layer';
+    const isLayer = tag === 'Layer' || tag === 'Group';
     const bound = isLayer || tag === 'Sprite' || tag === 'Animation' || tag === 'Sample';
     const results = new Set<string>();
     for (const op of operations) {
@@ -505,6 +513,12 @@ function emitTypeScript(contract: Contract): void {
             `import { Animation } from './Animation';`,
             `import { Sample } from './Sample';`,
             `import { Sprite } from './Sprite';`,
+            ...(tag === 'Layer'
+              ? [
+                  `import { GroupAPI } from '../../api/GroupAPI';`,
+                  `import { Group } from './Group';`,
+                ]
+              : []),
           ]
         : tag === 'Animation'
           ? [
@@ -534,9 +548,14 @@ function emitTypeScript(contract: Contract): void {
       imports.push(`import { ${[...guards].sort().join(', ')} } from '../options';`);
     }
     const methods = operations.map(op => tsMethod(tag, op, optionFor(contract, op))).join('\n\n');
-    const extras = tag === 'Sprite' ? `\n\n${tsSpriteExtras()}` : '';
+    const extras =
+      tag === 'Sprite'
+        ? `\n\n${tsSpriteExtras()}`
+        : tag === 'Group'
+          ? `\n\n${tsSpriteExtras().replaceAll('sprite', 'group').replaceAll('Sprite', 'Group')}`
+          : '';
     const constructor = isLayer
-      ? `    constructor(\n        private readonly api: LayerAPI,\n        private readonly spriteApi: SpriteAPI,\n        private readonly animationApi: AnimationAPI,\n        private readonly sampleApi: SampleAPI,\n        private readonly handle: number\n    ) {}`
+      ? `    constructor(\n        private readonly api: ${tag}API,\n        private readonly spriteApi: SpriteAPI,\n        private readonly animationApi: AnimationAPI,\n        private readonly sampleApi: SampleAPI,\n        private readonly handle: number\n    ) {}`
       : tag === 'Animation'
         ? `    constructor(\n        private readonly animationApi: AnimationAPI,\n        sprites: SpriteAPI,\n        layer: number,\n        sprite: number\n    ) {\n        super(sprites, layer, sprite);\n    }`
         : tag === 'Sample'

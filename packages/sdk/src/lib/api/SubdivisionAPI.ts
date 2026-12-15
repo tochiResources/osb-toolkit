@@ -66,7 +66,8 @@ export class SubdivisionAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The subdivision cells
+     * Subdivide a sprite into cells across a grid for rendering or spatial indexing.
+     * Subdivide a sprite into cells across a grid for rendering or spatial indexing.
      */
     protected async _spriteRaw(requestParameters: ApiSubdivisionAPISpriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SubdivisionResult>> {
         const requestOptions = await this._spriteRequestOpts(requestParameters);
@@ -76,7 +77,8 @@ export class SubdivisionAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The subdivision cells
+     * Subdivide a sprite into cells across a grid for rendering or spatial indexing.
+     * Subdivide a sprite into cells across a grid for rendering or spatial indexing.
      */
     async sprite(subdivisionRequest: SubdivisionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SubdivisionResult> {
         const response = await this._spriteRaw({ subdivisionRequest: subdivisionRequest }, initOverrides);

@@ -117,7 +117,8 @@ export class SampleAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The new sample handle
+     * Create a sound sample on a target layer and return its handle.
+     * Create a sound sample on a target layer and return its handle.
      */
     protected async _createRaw(requestParameters: ApiSampleAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SampleHandle>> {
         const requestOptions = await this._createRequestOpts(requestParameters);
@@ -127,7 +128,8 @@ export class SampleAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The new sample handle
+     * Create a sound sample on a target layer and return its handle.
+     * Create a sound sample on a target layer and return its handle.
      */
     async create(createSampleRequest: CreateSampleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SampleHandle> {
         const response = await this._createRaw({ createSampleRequest: createSampleRequest }, initOverrides);
@@ -164,7 +166,8 @@ export class SampleAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The sample\'s state and identity
+     * Return a sample\'s path, time, volume and exclusion state.
+     * Return a sample\'s path, time, volume and exclusion state.
      */
     protected async _infoRaw(requestParameters: ApiSampleAPIInfoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SampleInfo>> {
         const requestOptions = await this._infoRequestOpts(requestParameters);
@@ -174,7 +177,8 @@ export class SampleAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The sample\'s state and identity
+     * Return a sample\'s path, time, volume and exclusion state.
+     * Return a sample\'s path, time, volume and exclusion state.
      */
     async info(sampleHandleRequest: SampleHandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SampleInfo> {
         const response = await this._infoRaw({ sampleHandleRequest: sampleHandleRequest }, initOverrides);
@@ -211,7 +215,8 @@ export class SampleAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Acknowledged
+     * Set whether a sample is excluded from storyboard output.
+     * Set whether a sample is excluded from storyboard output.
      */
     protected async _setExcludeRaw(requestParameters: ApiSampleAPISetExcludeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
         const requestOptions = await this._setExcludeRequestOpts(requestParameters);
@@ -221,7 +226,8 @@ export class SampleAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Acknowledged
+     * Set whether a sample is excluded from storyboard output.
+     * Set whether a sample is excluded from storyboard output.
      */
     async setExclude(sampleExcludeRequest: SampleExcludeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._setExcludeRaw({ sampleExcludeRequest: sampleExcludeRequest }, initOverrides);
@@ -258,7 +264,8 @@ export class SampleAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The sample\'s `.osb` line
+     * Write a sample as its .osb line with optional export settings.
+     * Write a sample as its .osb line with optional export settings.
      */
     protected async _writeOsbRaw(requestParameters: ApiSampleAPIWriteOsbRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
         const requestOptions = await this._writeOsbRequestOpts(requestParameters);
@@ -268,7 +275,8 @@ export class SampleAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The sample\'s `.osb` line
+     * Write a sample as its .osb line with optional export settings.
+     * Write a sample as its .osb line with optional export settings.
      */
     async writeOsb(sampleWriteOsbRequest: SampleWriteOsbRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
         const response = await this._writeOsbRaw({ sampleWriteOsbRequest: sampleWriteOsbRequest }, initOverrides);

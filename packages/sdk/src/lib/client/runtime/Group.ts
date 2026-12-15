@@ -1,0 +1,1285 @@
+import { GroupAPI } from '../../api/GroupAPI';
+import type { Box2 } from '../../models/Box2';
+import type { Color4 } from '../../models/Color4';
+import type { CommandValue } from '../../models/CommandValue';
+import type { Easing } from '../../models/Easing';
+import type { GroupIndexesResult } from '../../models/GroupIndexesResult';
+import type { OsbLayer } from '../../models/OsbLayer';
+import type { OsbLoopType } from '../../models/OsbLoopType';
+import type { OsbOrigin } from '../../models/OsbOrigin';
+import type { ParameterType } from '../../models/ParameterType';
+import type { SamplesResult } from '../../models/SamplesResult';
+import type { SpriteCommandStats } from '../../models/SpriteCommandStats';
+import type { SpriteCommandsResult } from '../../models/SpriteCommandsResult';
+import type { SpriteState } from '../../models/SpriteState';
+import type { SpritesResult } from '../../models/SpritesResult';
+import type { StoryboardCommandKind } from '../../models/StoryboardCommandKind';
+import type { TimeRangeResult } from '../../models/TimeRangeResult';
+import type { Vector2 } from '../../models/Vector2';
+import type { AnimationAPI } from '../../api/AnimationAPI';
+import type { SampleAPI } from '../../api/SampleAPI';
+import type { SpriteAPI } from '../../api/SpriteAPI';
+import { Animation } from './Animation';
+import { Sample } from './Sample';
+import { Sprite } from './Sprite';
+import type { CreateAnimationOptions, CreateSampleOptions, CreateSpriteOptions, GroupAddIndexOptions, GroupBoundsOptions, GroupChangePositionOptions, GroupClearCommandsOptions, GroupClearOptions, GroupCommandOptions, GroupInitialStateOptions, GroupReverseDepthOptions, GroupTimeOptions } from '../options';
+import { isCreateAnimationOptions, isCreateSampleOptions, isCreateSpriteOptions, isGroupAddIndexOptions, isGroupBoundsOptions, isGroupChangePositionOptions, isGroupClearCommandsOptions, isGroupClearOptions, isGroupCommandOptions, isGroupInitialStateOptions, isGroupReverseDepthOptions, isGroupTimeOptions } from '../options';
+
+/**
+ * The osbClient `Group` client.
+ */
+export class Group {
+    /**
+     * Creates a new `Group` client.
+     */
+    constructor(
+        private readonly api: GroupAPI,
+        private readonly spriteApi: SpriteAPI,
+        private readonly animationApi: AnimationAPI,
+        private readonly sampleApi: SampleAPI,
+        private readonly handle: number
+    ) {}
+
+    /**
+     * Returns whether `value` is a `Group` instance.
+     */
+    static instanceOf(value: unknown): value is Group {
+        return value instanceof Group;
+    }
+
+    /**
+     * Record a depth index on the group for ordering diagnostics and exports.
+     *
+     * @param index The index to record.
+     *
+     * @returns Acknowledged
+     */
+    async addIndex(index: number): Promise<void>;
+    /**
+     * Record a depth index on the group for ordering diagnostics and exports.
+     *
+     * @param options Record a depth index on a group.
+     *
+     * @returns Acknowledged
+     */
+    async addIndex(options: GroupAddIndexOptions): Promise<void>;
+    /**
+     * Record a depth index on the group for ordering diagnostics and exports.
+     *
+     * @param options Record a depth index on a group.
+     *
+     * @returns Acknowledged
+     */
+    async addIndex(optionsOrIndex?: GroupAddIndexOptions | number): Promise<void> {
+        const options: GroupAddIndexOptions = isGroupAddIndexOptions(optionsOrIndex)
+            ? optionsOrIndex
+            : ({ index: optionsOrIndex } as GroupAddIndexOptions);
+        await this.api.addIndex({ layer: this.handle, ...options });
+    }
+
+    /**
+     * Move the group to a different standard osu! layer.
+     *
+     * @param osbLayer The destination osu! layer.
+     *
+     * @returns Acknowledged
+     */
+    async changePosition(osbLayer: OsbLayer): Promise<void>;
+    /**
+     * Move the group to a different standard osu! layer.
+     *
+     * @param options Move a group to another osu! layer (`ChangePosition`).
+     *
+     * @returns Acknowledged
+     */
+    async changePosition(options: GroupChangePositionOptions): Promise<void>;
+    /**
+     * Move the group to a different standard osu! layer.
+     *
+     * @param options Move a group to another osu! layer (`ChangePosition`).
+     *
+     * @returns Acknowledged
+     */
+    async changePosition(optionsOrOsbLayer?: GroupChangePositionOptions | OsbLayer): Promise<void> {
+        const options: GroupChangePositionOptions = isGroupChangePositionOptions(optionsOrOsbLayer)
+            ? optionsOrOsbLayer
+            : ({ osbLayer: optionsOrOsbLayer } as GroupChangePositionOptions);
+        await this.api.changePosition({ layer: this.handle, ...options });
+    }
+
+    /**
+     * Remove zero-duration sprites from the group and return the removed count.
+     *
+     * @returns The number of sprites removed
+     */
+    async clean(): Promise<number> {
+        return (await this.api.clean({ layer: this.handle })).removed;
+    }
+
+    /**
+     * Remove all transform commands from the group and report whether any were cleared.
+     *
+     * @returns Whether any commands were cleared
+     */
+    async clearAllCommands(): Promise<boolean>;
+    /**
+     * Remove all transform commands from the group and report whether any were cleared.
+     *
+     * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
+     *
+     * @returns Whether any commands were cleared
+     */
+    async clearAllCommands(cleanCut: boolean | null): Promise<boolean>;
+    /**
+     * Remove all transform commands from the group and report whether any were cleared.
+     *
+     * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
+     * @param fromTime The range start in milliseconds (unbounded when omitted).
+     *
+     * @returns Whether any commands were cleared
+     */
+    async clearAllCommands(cleanCut: boolean | null, fromTime: number | null): Promise<boolean>;
+    /**
+     * Remove all transform commands from the group and report whether any were cleared.
+     *
+     * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
+     * @param fromTime The range start in milliseconds (unbounded when omitted).
+     * @param toTime The range end in milliseconds (unbounded when omitted).
+     *
+     * @returns Whether any commands were cleared
+     */
+    async clearAllCommands(cleanCut: boolean | null, fromTime: number | null, toTime: number | null): Promise<boolean>;
+    /**
+     * Remove all transform commands from the group and report whether any were cleared.
+     *
+     * @param options Clear all commands on a group, optionally within a time range.
+     *
+     * @returns Whether any commands were cleared
+     */
+    async clearAllCommands(options: GroupClearOptions): Promise<boolean>;
+    /**
+     * Remove all transform commands from the group and report whether any were cleared.
+     *
+     * @param options Clear all commands on a group, optionally within a time range.
+     *
+     * @returns Whether any commands were cleared
+     */
+    async clearAllCommands(optionsOrCleanCut?: GroupClearOptions | boolean | null, fromTime?: number | null, toTime?: number | null): Promise<boolean> {
+        const options: GroupClearOptions = isGroupClearOptions(optionsOrCleanCut)
+            ? optionsOrCleanCut
+            : ({ cleanCut: optionsOrCleanCut, fromTime: fromTime, toTime: toTime } as GroupClearOptions);
+        return (await this.api.clearAllCommands({ layer: this.handle, ...options })).value;
+    }
+
+    /**
+     * Clear group transform commands matching a kind or time range.
+     *
+     * @param kind The command kind to clear.
+     *
+     * @returns Whether any commands were cleared
+     */
+    async clearCommands(kind: StoryboardCommandKind): Promise<boolean>;
+    /**
+     * Clear group transform commands matching a kind or time range.
+     *
+     * @param kind The command kind to clear.
+     * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
+     *
+     * @returns Whether any commands were cleared
+     */
+    async clearCommands(kind: StoryboardCommandKind, cleanCut: boolean | null): Promise<boolean>;
+    /**
+     * Clear group transform commands matching a kind or time range.
+     *
+     * @param kind The command kind to clear.
+     * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
+     * @param fromTime The range start in milliseconds (unbounded when omitted).
+     *
+     * @returns Whether any commands were cleared
+     */
+    async clearCommands(kind: StoryboardCommandKind, cleanCut: boolean | null, fromTime: number | null): Promise<boolean>;
+    /**
+     * Clear group transform commands matching a kind or time range.
+     *
+     * @param kind The command kind to clear.
+     * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
+     * @param fromTime The range start in milliseconds (unbounded when omitted).
+     * @param toTime The range end in milliseconds (unbounded when omitted).
+     *
+     * @returns Whether any commands were cleared
+     */
+    async clearCommands(kind: StoryboardCommandKind, cleanCut: boolean | null, fromTime: number | null, toTime: number | null): Promise<boolean>;
+    /**
+     * Clear group transform commands matching a kind or time range.
+     *
+     * @param options Clear commands of one kind on a group, optionally within a time range.
+     *
+     * @returns Whether any commands were cleared
+     */
+    async clearCommands(options: GroupClearCommandsOptions): Promise<boolean>;
+    /**
+     * Clear group transform commands matching a kind or time range.
+     *
+     * @param options Clear commands of one kind on a group, optionally within a time range.
+     *
+     * @returns Whether any commands were cleared
+     */
+    async clearCommands(optionsOrKind?: GroupClearCommandsOptions | StoryboardCommandKind, cleanCut?: boolean | null, fromTime?: number | null, toTime?: number | null): Promise<boolean> {
+        const options: GroupClearCommandsOptions = isGroupClearCommandsOptions(optionsOrKind)
+            ? optionsOrKind
+            : ({ kind: optionsOrKind, cleanCut: cleanCut, fromTime: fromTime, toTime: toTime } as GroupClearCommandsOptions);
+        return (await this.api.clearCommands({ layer: this.handle, ...options })).value;
+    }
+
+    /**
+     * Append a transform command to the group that applies vector math to all descendant sprites.
+     *
+     * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param easing The easing function.
+     *
+     * @returns Acknowledged
+     */
+    async command(kind: string, startTime: number, endTime: number, easing: Easing): Promise<void>;
+    /**
+     * Append a transform command to the group that applies vector math to all descendant sprites.
+     *
+     * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param easing The easing function.
+     * @param start The start value (scalar, point or color).
+     *
+     * @returns Acknowledged
+     */
+    async command(kind: string, startTime: number, endTime: number, easing: Easing, start: unknown): Promise<void>;
+    /**
+     * Append a transform command to the group that applies vector math to all descendant sprites.
+     *
+     * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param easing The easing function.
+     * @param start The start value (scalar, point or color).
+     * @param end The end value (scalar, point or color).
+     *
+     * @returns Acknowledged
+     */
+    async command(kind: string, startTime: number, endTime: number, easing: Easing, start: unknown, end: unknown): Promise<void>;
+    /**
+     * Append a transform command to the group that applies vector math to all descendant sprites.
+     *
+     * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param easing The easing function.
+     * @param start The start value (scalar, point or color).
+     * @param end The end value (scalar, point or color).
+     * @param parameter The `parameter` value.
+     *
+     * @returns Acknowledged
+     */
+    async command(kind: string, startTime: number, endTime: number, easing: Easing, start: unknown, end: unknown, parameter: ParameterType | null): Promise<void>;
+    /**
+     * Append a transform command to the group that applies vector math to all descendant sprites.
+     *
+     * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param easing The easing function.
+     * @param start The start value (scalar, point or color).
+     * @param end The end value (scalar, point or color).
+     * @param parameter The `parameter` value.
+     * @param cubicBezier An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+     *
+     * @returns Acknowledged
+     */
+    async command(kind: string, startTime: number, endTime: number, easing: Easing, start: unknown, end: unknown, parameter: ParameterType | null, cubicBezier: number[] | null): Promise<void>;
+    /**
+     * Append a transform command to the group that applies vector math to all descendant sprites.
+     *
+     * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param easing The easing function.
+     * @param start The start value (scalar, point or color).
+     * @param end The end value (scalar, point or color).
+     * @param parameter The `parameter` value.
+     * @param cubicBezier An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+     * @param endValue The `endValue` value.
+     *
+     * @returns Acknowledged
+     */
+    async command(kind: string, startTime: number, endTime: number, easing: Easing, start: unknown, end: unknown, parameter: ParameterType | null, cubicBezier: number[] | null, endValue: CommandValue | null): Promise<void>;
+    /**
+     * Append a transform command to the group that applies vector math to all descendant sprites.
+     *
+     * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param easing The easing function.
+     * @param start The start value (scalar, point or color).
+     * @param end The end value (scalar, point or color).
+     * @param parameter The `parameter` value.
+     * @param cubicBezier An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+     * @param endValue The `endValue` value.
+     * @param startValue The `startValue` value.
+     *
+     * @returns Acknowledged
+     */
+    async command(kind: string, startTime: number, endTime: number, easing: Easing, start: unknown, end: unknown, parameter: ParameterType | null, cubicBezier: number[] | null, endValue: CommandValue | null, startValue: CommandValue | null): Promise<void>;
+    /**
+     * Append a transform command to the group that applies vector math to all descendant sprites.
+     *
+     * @param options Append a transform command to a group.
+     *
+     * @returns Acknowledged
+     */
+    async command(options: GroupCommandOptions): Promise<void>;
+    /**
+     * Append a transform command to the group that applies vector math to all descendant sprites.
+     *
+     * @param options Append a transform command to a group.
+     *
+     * @returns Acknowledged
+     */
+    async command(optionsOrKind?: GroupCommandOptions | string, startTime?: number, endTime?: number, easing?: Easing, start?: unknown, end?: unknown, parameter?: ParameterType | null, cubicBezier?: number[] | null, endValue?: CommandValue | null, startValue?: CommandValue | null): Promise<void> {
+        const options: GroupCommandOptions = isGroupCommandOptions(optionsOrKind)
+            ? optionsOrKind
+            : ({ kind: optionsOrKind, startTime: startTime, endTime: endTime, easing: easing, start: start, end: end, parameter: parameter, cubicBezier: cubicBezier, endValue: endValue, startValue: startValue } as GroupCommandOptions);
+        await this.api.command({ layer: this.handle, ...options } as Parameters<GroupAPI['command']>[0]);
+    }
+
+    /**
+     * Return command counts, costs, bounds and diagnostics for the group transform.
+     *
+     * @returns The group's command statistics
+     */
+    async commandStats(): Promise<SpriteCommandStats> {
+        return this.api.commandStats({ layer: this.handle });
+    }
+
+    /**
+     * Return the group's transform commands, loops and triggers.
+     *
+     * @returns The group's commands, loops and triggers
+     */
+    async commands(): Promise<SpriteCommandsResult> {
+        return this.api.commands({ layer: this.handle });
+    }
+
+    /**
+     * Create an animation sprite inside this group and return its layer/sprite handle.
+     *
+     * @param path The texture path (relative to the mapset).
+     * @param frames The number of frames.
+     * @param frameDelay Delay between frames, in milliseconds.
+     * @param loopType How the animation loops.
+     * @param origin The sprite anchor origin.
+     * @param position The initial position.
+     *
+     * @returns The new animation handle
+     */
+    async createAnimation(path: string, frames: number, frameDelay: number, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2): Promise<Animation>;
+    /**
+     * Create an animation sprite inside this group and return its layer/sprite handle.
+     *
+     * @param path The texture path (relative to the mapset).
+     * @param frames The number of frames.
+     * @param frameDelay Delay between frames, in milliseconds.
+     * @param loopType How the animation loops.
+     * @param origin The sprite anchor origin.
+     * @param position The initial position.
+     * @param layer The target layer name (omitted when `layerHandle` is set).
+     *
+     * @returns The new animation handle
+     */
+    async createAnimation(path: string, frames: number, frameDelay: number, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2, layer: string | null): Promise<Animation>;
+    /**
+     * Create an animation sprite inside this group and return its layer/sprite handle.
+     *
+     * @param options Create an animation sprite.
+     *
+     * @returns The new animation handle
+     */
+    async createAnimation(options: CreateAnimationOptions): Promise<Animation>;
+    /**
+     * Create an animation sprite inside this group and return its layer/sprite handle.
+     *
+     * @param options Create an animation sprite.
+     *
+     * @returns The new animation handle
+     */
+    async createAnimation(optionsOrPath?: CreateAnimationOptions | string, frames?: number, frameDelay?: number, loopType?: OsbLoopType, origin?: OsbOrigin, position?: Vector2, layer?: string | null): Promise<Animation> {
+        const options: CreateAnimationOptions = isCreateAnimationOptions(optionsOrPath)
+            ? optionsOrPath
+            : ({ path: optionsOrPath, frames: frames, frameDelay: frameDelay, loopType: loopType, origin: origin, position: position, layer: layer } as CreateAnimationOptions);
+        const handle = await this.api.createAnimation({ layerHandle: this.handle, ...options });
+        return new Animation(this.animationApi, this.spriteApi, handle.layer ?? this.handle, handle.sprite ?? 0);
+    }
+
+    /**
+     * Create a nested child group inside this group and return its handle.
+     *
+     * @returns The new group handle
+     */
+    async createGroup(): Promise<Group> {
+        const handle = await this.api.createGroup({ layer: this.handle });
+        return new Group(this.api, this.spriteApi, this.animationApi, this.sampleApi, handle.layer ?? this.handle);
+    }
+
+    /**
+     * Create a sound sample inside this group and return its layer/sample handle.
+     *
+     * @param path The sample path (relative to the mapset).
+     * @param time The sample time in milliseconds.
+     *
+     * @returns The new sample handle
+     */
+    async createSample(path: string, time: number): Promise<Sample>;
+    /**
+     * Create a sound sample inside this group and return its layer/sample handle.
+     *
+     * @param path The sample path (relative to the mapset).
+     * @param time The sample time in milliseconds.
+     * @param volume The sample volume (`0..=100`).
+     *
+     * @returns The new sample handle
+     */
+    async createSample(path: string, time: number, volume: number | null): Promise<Sample>;
+    /**
+     * Create a sound sample inside this group and return its layer/sample handle.
+     *
+     * @param path The sample path (relative to the mapset).
+     * @param time The sample time in milliseconds.
+     * @param volume The sample volume (`0..=100`).
+     * @param layer The target layer name (omitted when `layerHandle` is set).
+     *
+     * @returns The new sample handle
+     */
+    async createSample(path: string, time: number, volume: number | null, layer: string | null): Promise<Sample>;
+    /**
+     * Create a sound sample inside this group and return its layer/sample handle.
+     *
+     * @param options Create a sound sample on a layer.
+     *
+     * @returns The new sample handle
+     */
+    async createSample(options: CreateSampleOptions): Promise<Sample>;
+    /**
+     * Create a sound sample inside this group and return its layer/sample handle.
+     *
+     * @param options Create a sound sample on a layer.
+     *
+     * @returns The new sample handle
+     */
+    async createSample(optionsOrPath?: CreateSampleOptions | string, time?: number, volume?: number | null, layer?: string | null): Promise<Sample> {
+        const options: CreateSampleOptions = isCreateSampleOptions(optionsOrPath)
+            ? optionsOrPath
+            : ({ path: optionsOrPath, time: time, volume: volume, layer: layer } as CreateSampleOptions);
+        const handle = await this.api.createSample({ layerHandle: this.handle, ...options });
+        return new Sample(this.sampleApi, handle.layer ?? this.handle, handle.sample ?? 0);
+    }
+
+    /**
+     * Create a sprite inside this group and return its layer/sprite handle.
+     *
+     * @param path The texture path (relative to the mapset).
+     * @param origin The sprite anchor origin.
+     *
+     * @returns The new sprite handle
+     */
+    async createSprite(path: string, origin: OsbOrigin): Promise<Sprite>;
+    /**
+     * Create a sprite inside this group and return its layer/sprite handle.
+     *
+     * @param path The texture path (relative to the mapset).
+     * @param origin The sprite anchor origin.
+     * @param position The `position` value.
+     *
+     * @returns The new sprite handle
+     */
+    async createSprite(path: string, origin: OsbOrigin, position: Vector2 | null): Promise<Sprite>;
+    /**
+     * Create a sprite inside this group and return its layer/sprite handle.
+     *
+     * @param path The texture path (relative to the mapset).
+     * @param origin The sprite anchor origin.
+     * @param position The `position` value.
+     * @param layer The target layer name (omitted when `layerHandle` is set).
+     *
+     * @returns The new sprite handle
+     */
+    async createSprite(path: string, origin: OsbOrigin, position: Vector2 | null, layer: string | null): Promise<Sprite>;
+    /**
+     * Create a sprite inside this group and return its layer/sprite handle.
+     *
+     * @param options Create a sprite.
+     *
+     * @returns The new sprite handle
+     */
+    async createSprite(options: CreateSpriteOptions): Promise<Sprite>;
+    /**
+     * Create a sprite inside this group and return its layer/sprite handle.
+     *
+     * @param options Create a sprite.
+     *
+     * @returns The new sprite handle
+     */
+    async createSprite(optionsOrPath?: CreateSpriteOptions | string, origin?: OsbOrigin, position?: Vector2 | null, layer?: string | null): Promise<Sprite> {
+        const options: CreateSpriteOptions = isCreateSpriteOptions(optionsOrPath)
+            ? optionsOrPath
+            : ({ path: optionsOrPath, origin: origin, position: position, layer: layer } as CreateSpriteOptions);
+        const handle = await this.api.createSprite({ layerHandle: this.handle, ...options });
+        return new Sprite(this.spriteApi, handle.layer ?? this.handle, handle.sprite ?? 0);
+    }
+
+    /**
+     * Discard the group and its contents from the storyboard, returning the top-level layer count.
+     *
+     * @returns The remaining top-level layer count
+     */
+    async discard(): Promise<number> {
+        return (await this.api.discard({ layer: this.handle })).layerCount;
+    }
+
+    /**
+     * Exclude a direct child sprite of the group from output and report whether it existed.
+     *
+     * @param sprite The sprite handle.
+     *
+     * @returns Whether the sprite was discarded
+     */
+    async discardSprite(sprite: number): Promise<boolean> {
+        return (await this.api.discardSprite({ layer: this.handle, sprite })).value;
+    }
+
+    /**
+     * Check whether the group's sampled bounds intersect the screen at a time.
+     *
+     * @param size The group bitmap size in pixels.
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Whether the group's bounds intersect the screen
+     */
+    async inScreenBounds(size: Vector2, time: number): Promise<boolean>;
+    /**
+     * Check whether the group's sampled bounds intersect the screen at a time.
+     *
+     * @param size The group bitmap size in pixels.
+     * @param time The sample time in milliseconds.
+     * @param bounds The `bounds` value.
+     *
+     * @returns Whether the group's bounds intersect the screen
+     */
+    async inScreenBounds(size: Vector2, time: number, bounds: Box2 | null): Promise<boolean>;
+    /**
+     * Check whether the group's sampled bounds intersect the screen at a time.
+     *
+     * @param size The group bitmap size in pixels.
+     * @param time The sample time in milliseconds.
+     * @param bounds The `bounds` value.
+     * @param originOffset The `originOffset` value.
+     *
+     * @returns Whether the group's bounds intersect the screen
+     */
+    async inScreenBounds(size: Vector2, time: number, bounds: Box2 | null, originOffset: Vector2 | null): Promise<boolean>;
+    /**
+     * Check whether the group's sampled bounds intersect the screen at a time.
+     *
+     * @param options Check whether a group's sampled bounds intersect the screen.
+     *
+     * @returns Whether the group's bounds intersect the screen
+     */
+    async inScreenBounds(options: GroupBoundsOptions): Promise<boolean>;
+    /**
+     * Check whether the group's sampled bounds intersect the screen at a time.
+     *
+     * @param options Check whether a group's sampled bounds intersect the screen.
+     *
+     * @returns Whether the group's bounds intersect the screen
+     */
+    async inScreenBounds(optionsOrSize?: GroupBoundsOptions | Vector2, time?: number, bounds?: Box2 | null, originOffset?: Vector2 | null): Promise<boolean> {
+        const options: GroupBoundsOptions = isGroupBoundsOptions(optionsOrSize)
+            ? optionsOrSize
+            : ({ size: optionsOrSize, time: time, bounds: bounds, originOffset: originOffset } as GroupBoundsOptions);
+        return (await this.api.inScreenBounds({ layer: this.handle, ...options })).value;
+    }
+
+    /**
+     * Return the group's recorded depth indexes with their lowest and highest bounds.
+     *
+     * @returns The group's indexes and bounds
+     */
+    async indexes(): Promise<GroupIndexesResult> {
+        return this.api.indexes({ layer: this.handle });
+    }
+
+    /**
+     * Return whether any group transform command is active at the requested time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns Whether a group command is active
+     */
+    async isActive(time: number): Promise<boolean>;
+    /**
+     * Return whether any group transform command is active at the requested time.
+     *
+     * @param options Sample a group's transform at a time.
+     *
+     * @returns Whether a group command is active
+     */
+    async isActive(options: GroupTimeOptions): Promise<boolean>;
+    /**
+     * Return whether any group transform command is active at the requested time.
+     *
+     * @param options Sample a group's transform at a time.
+     *
+     * @returns Whether a group command is active
+     */
+    async isActive(optionsOrTime?: GroupTimeOptions | number): Promise<boolean> {
+        const options: GroupTimeOptions = isGroupTimeOptions(optionsOrTime)
+            ? optionsOrTime
+            : ({ time: optionsOrTime } as GroupTimeOptions);
+        return (await this.api.isActive({ layer: this.handle, ...options })).value;
+    }
+
+    /**
+     * Move the group first among its siblings so it draws below them.
+     *
+     * @returns Acknowledged
+     */
+    async moveToBottom(): Promise<void> {
+        await this.api.moveToBottom({ layer: this.handle });
+    }
+
+    /**
+     * Move the group last among its siblings so it draws above them.
+     *
+     * @returns Acknowledged
+     */
+    async moveToTop(): Promise<void> {
+        await this.api.moveToTop({ layer: this.handle });
+    }
+
+    /**
+     * Set whether the group's children are emitted in reverse depth order.
+     *
+     * @param value Whether children are emitted in reverse order.
+     *
+     * @returns Acknowledged
+     */
+    async reverseDepth(value: boolean): Promise<void>;
+    /**
+     * Set whether the group's children are emitted in reverse depth order.
+     *
+     * @param options Set a group's reverse-depth flag.
+     *
+     * @returns Acknowledged
+     */
+    async reverseDepth(options: GroupReverseDepthOptions): Promise<void>;
+    /**
+     * Set whether the group's children are emitted in reverse depth order.
+     *
+     * @param options Set a group's reverse-depth flag.
+     *
+     * @returns Acknowledged
+     */
+    async reverseDepth(optionsOrValue?: GroupReverseDepthOptions | boolean): Promise<void> {
+        const options: GroupReverseDepthOptions = isGroupReverseDepthOptions(optionsOrValue)
+            ? optionsOrValue
+            : ({ value: optionsOrValue } as GroupReverseDepthOptions);
+        await this.api.reverseDepth({ layer: this.handle, ...options });
+    }
+
+    /**
+     * Return the sound samples directly attached to this group.
+     *
+     * @returns The group's sound samples
+     */
+    async samples(): Promise<SamplesResult> {
+        return this.api.samples({ layer: this.handle });
+    }
+
+    /**
+     * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
+     *
+     * @returns The updated group state
+     */
+    async setInitialState(): Promise<SpriteState>;
+    /**
+     * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
+     *
+     * @param additive The new initial additive flag.
+     *
+     * @returns The updated group state
+     */
+    async setInitialState(additive: boolean | null): Promise<SpriteState>;
+    /**
+     * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
+     *
+     * @param additive The new initial additive flag.
+     * @param anchor The `anchor` value.
+     *
+     * @returns The updated group state
+     */
+    async setInitialState(additive: boolean | null, anchor: Vector2 | null): Promise<SpriteState>;
+    /**
+     * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
+     *
+     * @param additive The new initial additive flag.
+     * @param anchor The `anchor` value.
+     * @param color The `color` value.
+     *
+     * @returns The updated group state
+     */
+    async setInitialState(additive: boolean | null, anchor: Vector2 | null, color: Color4 | null): Promise<SpriteState>;
+    /**
+     * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
+     *
+     * @param additive The new initial additive flag.
+     * @param anchor The `anchor` value.
+     * @param color The `color` value.
+     * @param flipH The new initial horizontal-flip flag.
+     *
+     * @returns The updated group state
+     */
+    async setInitialState(additive: boolean | null, anchor: Vector2 | null, color: Color4 | null, flipH: boolean | null): Promise<SpriteState>;
+    /**
+     * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
+     *
+     * @param additive The new initial additive flag.
+     * @param anchor The `anchor` value.
+     * @param color The `color` value.
+     * @param flipH The new initial horizontal-flip flag.
+     * @param flipV The new initial vertical-flip flag.
+     *
+     * @returns The updated group state
+     */
+    async setInitialState(additive: boolean | null, anchor: Vector2 | null, color: Color4 | null, flipH: boolean | null, flipV: boolean | null): Promise<SpriteState>;
+    /**
+     * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
+     *
+     * @param additive The new initial additive flag.
+     * @param anchor The `anchor` value.
+     * @param color The `color` value.
+     * @param flipH The new initial horizontal-flip flag.
+     * @param flipV The new initial vertical-flip flag.
+     * @param opacity The new initial opacity in `0..=1`.
+     *
+     * @returns The updated group state
+     */
+    async setInitialState(additive: boolean | null, anchor: Vector2 | null, color: Color4 | null, flipH: boolean | null, flipV: boolean | null, opacity: number | null): Promise<SpriteState>;
+    /**
+     * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
+     *
+     * @param additive The new initial additive flag.
+     * @param anchor The `anchor` value.
+     * @param color The `color` value.
+     * @param flipH The new initial horizontal-flip flag.
+     * @param flipV The new initial vertical-flip flag.
+     * @param opacity The new initial opacity in `0..=1`.
+     * @param position The `position` value.
+     *
+     * @returns The updated group state
+     */
+    async setInitialState(additive: boolean | null, anchor: Vector2 | null, color: Color4 | null, flipH: boolean | null, flipV: boolean | null, opacity: number | null, position: Vector2 | null): Promise<SpriteState>;
+    /**
+     * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
+     *
+     * @param additive The new initial additive flag.
+     * @param anchor The `anchor` value.
+     * @param color The `color` value.
+     * @param flipH The new initial horizontal-flip flag.
+     * @param flipV The new initial vertical-flip flag.
+     * @param opacity The new initial opacity in `0..=1`.
+     * @param position The `position` value.
+     * @param rotation The new initial rotation in radians.
+     *
+     * @returns The updated group state
+     */
+    async setInitialState(additive: boolean | null, anchor: Vector2 | null, color: Color4 | null, flipH: boolean | null, flipV: boolean | null, opacity: number | null, position: Vector2 | null, rotation: number | null): Promise<SpriteState>;
+    /**
+     * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
+     *
+     * @param additive The new initial additive flag.
+     * @param anchor The `anchor` value.
+     * @param color The `color` value.
+     * @param flipH The new initial horizontal-flip flag.
+     * @param flipV The new initial vertical-flip flag.
+     * @param opacity The new initial opacity in `0..=1`.
+     * @param position The `position` value.
+     * @param rotation The new initial rotation in radians.
+     * @param scale The `scale` value.
+     *
+     * @returns The updated group state
+     */
+    async setInitialState(additive: boolean | null, anchor: Vector2 | null, color: Color4 | null, flipH: boolean | null, flipV: boolean | null, opacity: number | null, position: Vector2 | null, rotation: number | null, scale: Vector2 | null): Promise<SpriteState>;
+    /**
+     * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
+     *
+     * @param options Update a group's initial transform state.
+     *
+     * @returns The updated group state
+     */
+    async setInitialState(options: GroupInitialStateOptions): Promise<SpriteState>;
+    /**
+     * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
+     *
+     * @param options Update a group's initial transform state.
+     *
+     * @returns The updated group state
+     */
+    async setInitialState(optionsOrAdditive?: GroupInitialStateOptions | boolean | null, anchor?: Vector2 | null, color?: Color4 | null, flipH?: boolean | null, flipV?: boolean | null, opacity?: number | null, position?: Vector2 | null, rotation?: number | null, scale?: Vector2 | null): Promise<SpriteState> {
+        const options: GroupInitialStateOptions = isGroupInitialStateOptions(optionsOrAdditive)
+            ? optionsOrAdditive
+            : ({ additive: optionsOrAdditive, anchor: anchor, color: color, flipH: flipH, flipV: flipV, opacity: opacity, position: position, rotation: rotation, scale: scale } as GroupInitialStateOptions);
+        return this.api.setInitialState({ layer: this.handle, ...options });
+    }
+
+    /**
+     * Return the sprites directly attached to this group.
+     *
+     * @returns The group's sprites
+     */
+    async sprites(): Promise<SpritesResult> {
+        return this.api.sprites({ layer: this.handle });
+    }
+
+    /**
+     * Sample the group's transform state at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @returns The sampled group state
+     */
+    async stateAt(time: number): Promise<SpriteState>;
+    /**
+     * Sample the group's transform state at a time.
+     *
+     * @param options Sample a group's transform at a time.
+     *
+     * @returns The sampled group state
+     */
+    async stateAt(options: GroupTimeOptions): Promise<SpriteState>;
+    /**
+     * Sample the group's transform state at a time.
+     *
+     * @param options Sample a group's transform at a time.
+     *
+     * @returns The sampled group state
+     */
+    async stateAt(optionsOrTime?: GroupTimeOptions | number): Promise<SpriteState> {
+        const options: GroupTimeOptions = isGroupTimeOptions(optionsOrTime)
+            ? optionsOrTime
+            : ({ time: optionsOrTime } as GroupTimeOptions);
+        return this.api.stateAt({ layer: this.handle, ...options });
+    }
+
+    /**
+     * Return the group's transform command time span.
+     *
+     * @returns The group's transform time span
+     */
+    async timeRange(): Promise<TimeRangeResult> {
+        return this.api.timeRange({ layer: this.handle });
+    }
+
+    /**
+     * Adds a `moveX` command with scalar start/end values.
+     */
+    async moveX(easing: Easing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    /**
+     * Adds a `moveX` command with scalar start/end values.
+     */
+    async moveX(startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    /**
+     * Adds a `moveX` command with scalar start/end values.
+     */
+    async moveX(time: number, value: number): Promise<void>;
+    /**
+     * Adds a `moveX` command with scalar start/end values.
+     */
+    async moveX(a: Easing | number, b: number, c?: number, d?: number, e?: number): Promise<void> {
+        if (typeof a === 'string') {
+            await this.command({ kind: 'moveX', easing: a, startTime: b, endTime: c ?? b, start: d, end: e });
+        } else if (e !== undefined) {
+            await this.command({ kind: 'moveX', easing: 'None' as Easing, startTime: a, endTime: b, start: c, end: d });
+        } else {
+            await this.command({ kind: 'moveX', easing: 'None' as Easing, startTime: a, endTime: a, start: b, end: b });
+        }
+    }
+
+    /**
+     * Adds a `moveY` command with scalar start/end values.
+     */
+    async moveY(easing: Easing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    /**
+     * Adds a `moveY` command with scalar start/end values.
+     */
+    async moveY(startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    /**
+     * Adds a `moveY` command with scalar start/end values.
+     */
+    async moveY(time: number, value: number): Promise<void>;
+    /**
+     * Adds a `moveY` command with scalar start/end values.
+     */
+    async moveY(a: Easing | number, b: number, c?: number, d?: number, e?: number): Promise<void> {
+        if (typeof a === 'string') {
+            await this.command({ kind: 'moveY', easing: a, startTime: b, endTime: c ?? b, start: d, end: e });
+        } else if (e !== undefined) {
+            await this.command({ kind: 'moveY', easing: 'None' as Easing, startTime: a, endTime: b, start: c, end: d });
+        } else {
+            await this.command({ kind: 'moveY', easing: 'None' as Easing, startTime: a, endTime: a, start: b, end: b });
+        }
+    }
+
+    /**
+     * Adds a `scale` command with scalar start/end values.
+     */
+    async scale(easing: Easing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    /**
+     * Adds a `scale` command with scalar start/end values.
+     */
+    async scale(startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    /**
+     * Adds a `scale` command with scalar start/end values.
+     */
+    async scale(time: number, value: number): Promise<void>;
+    /**
+     * Adds a `scale` command with scalar start/end values.
+     */
+    async scale(a: Easing | number, b: number, c?: number, d?: number, e?: number): Promise<void> {
+        if (typeof a === 'string') {
+            await this.command({ kind: 'scale', easing: a, startTime: b, endTime: c ?? b, start: d, end: e });
+        } else if (e !== undefined) {
+            await this.command({ kind: 'scale', easing: 'None' as Easing, startTime: a, endTime: b, start: c, end: d });
+        } else {
+            await this.command({ kind: 'scale', easing: 'None' as Easing, startTime: a, endTime: a, start: b, end: b });
+        }
+    }
+
+    /**
+     * Adds a `rotate` command with scalar start/end values.
+     */
+    async rotate(easing: Easing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    /**
+     * Adds a `rotate` command with scalar start/end values.
+     */
+    async rotate(startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    /**
+     * Adds a `rotate` command with scalar start/end values.
+     */
+    async rotate(time: number, value: number): Promise<void>;
+    /**
+     * Adds a `rotate` command with scalar start/end values.
+     */
+    async rotate(a: Easing | number, b: number, c?: number, d?: number, e?: number): Promise<void> {
+        if (typeof a === 'string') {
+            await this.command({ kind: 'rotate', easing: a, startTime: b, endTime: c ?? b, start: d, end: e });
+        } else if (e !== undefined) {
+            await this.command({ kind: 'rotate', easing: 'None' as Easing, startTime: a, endTime: b, start: c, end: d });
+        } else {
+            await this.command({ kind: 'rotate', easing: 'None' as Easing, startTime: a, endTime: a, start: b, end: b });
+        }
+    }
+
+    /**
+     * Adds a `fade` command with scalar start/end values.
+     */
+    async fade(easing: Easing, startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    /**
+     * Adds a `fade` command with scalar start/end values.
+     */
+    async fade(startTime: number, endTime: number, start: number, end: number): Promise<void>;
+    /**
+     * Adds a `fade` command with scalar start/end values.
+     */
+    async fade(time: number, value: number): Promise<void>;
+    /**
+     * Adds a `fade` command with scalar start/end values.
+     */
+    async fade(a: Easing | number, b: number, c?: number, d?: number, e?: number): Promise<void> {
+        if (typeof a === 'string') {
+            await this.command({ kind: 'fade', easing: a, startTime: b, endTime: c ?? b, start: d, end: e });
+        } else if (e !== undefined) {
+            await this.command({ kind: 'fade', easing: 'None' as Easing, startTime: a, endTime: b, start: c, end: d });
+        } else {
+            await this.command({ kind: 'fade', easing: 'None' as Easing, startTime: a, endTime: a, start: b, end: b });
+        }
+    }
+
+    /**
+     * Adds a `move` command with vector start/end values.
+     */
+    async move(easing: Easing, startTime: number, endTime: number, start: { x: number; y: number }, end: { x: number; y: number }): Promise<void>;
+    /**
+     * Adds a `move` command with vector start/end values.
+     */
+    async move(startTime: number, endTime: number, start: { x: number; y: number }, end: { x: number; y: number }): Promise<void>;
+    /**
+     * Adds a `move` command with vector start/end values.
+     */
+    async move(time: number, value: { x: number; y: number }): Promise<void>;
+    /**
+     * Adds a `move` command with vector start/end values.
+     */
+    async move(a: Easing | number, b: number | { x: number; y: number }, c?: number | { x: number; y: number }, d?: { x: number; y: number }, e?: { x: number; y: number }): Promise<void> {
+        if (typeof a === 'string') {
+            await this.command({ kind: 'move', easing: a, startTime: b as number, endTime: c as number, start: d, end: e });
+        } else if (e !== undefined) {
+            await this.command({ kind: 'move', easing: 'None' as Easing, startTime: a, endTime: b as number, start: c as { x: number; y: number }, end: d });
+        } else {
+            await this.command({ kind: 'move', easing: 'None' as Easing, startTime: a, endTime: a, start: b as { x: number; y: number }, end: b as { x: number; y: number } });
+        }
+    }
+
+    /**
+     * Adds a `scaleVec` command with vector start/end values.
+     */
+    async scaleVec(easing: Easing, startTime: number, endTime: number, start: { x: number; y: number }, end: { x: number; y: number }): Promise<void>;
+    /**
+     * Adds a `scaleVec` command with vector start/end values.
+     */
+    async scaleVec(startTime: number, endTime: number, start: { x: number; y: number }, end: { x: number; y: number }): Promise<void>;
+    /**
+     * Adds a `scaleVec` command with vector start/end values.
+     */
+    async scaleVec(time: number, value: { x: number; y: number }): Promise<void>;
+    /**
+     * Adds a `scaleVec` command with vector start/end values.
+     */
+    async scaleVec(a: Easing | number, b: number | { x: number; y: number }, c?: number | { x: number; y: number }, d?: { x: number; y: number }, e?: { x: number; y: number }): Promise<void> {
+        if (typeof a === 'string') {
+            await this.command({ kind: 'scaleVec', easing: a, startTime: b as number, endTime: c as number, start: d, end: e });
+        } else if (e !== undefined) {
+            await this.command({ kind: 'scaleVec', easing: 'None' as Easing, startTime: a, endTime: b as number, start: c as { x: number; y: number }, end: d });
+        } else {
+            await this.command({ kind: 'scaleVec', easing: 'None' as Easing, startTime: a, endTime: a, start: b as { x: number; y: number }, end: b as { x: number; y: number } });
+        }
+    }
+
+    /**
+     * Adds a `anchor` command with vector start/end values.
+     */
+    async anchor(easing: Easing, startTime: number, endTime: number, start: { x: number; y: number }, end: { x: number; y: number }): Promise<void>;
+    /**
+     * Adds a `anchor` command with vector start/end values.
+     */
+    async anchor(startTime: number, endTime: number, start: { x: number; y: number }, end: { x: number; y: number }): Promise<void>;
+    /**
+     * Adds a `anchor` command with vector start/end values.
+     */
+    async anchor(time: number, value: { x: number; y: number }): Promise<void>;
+    /**
+     * Adds a `anchor` command with vector start/end values.
+     */
+    async anchor(a: Easing | number, b: number | { x: number; y: number }, c?: number | { x: number; y: number }, d?: { x: number; y: number }, e?: { x: number; y: number }): Promise<void> {
+        if (typeof a === 'string') {
+            await this.command({ kind: 'anchor', easing: a, startTime: b as number, endTime: c as number, start: d, end: e });
+        } else if (e !== undefined) {
+            await this.command({ kind: 'anchor', easing: 'None' as Easing, startTime: a, endTime: b as number, start: c as { x: number; y: number }, end: d });
+        } else {
+            await this.command({ kind: 'anchor', easing: 'None' as Easing, startTime: a, endTime: a, start: b as { x: number; y: number }, end: b as { x: number; y: number } });
+        }
+    }
+
+    /**
+     * Adds a `color` command with color start/end values.
+     */
+    async color(easing: Easing, startTime: number, endTime: number, start: { r: number; g: number; b: number; a: number }, end: { r: number; g: number; b: number; a: number }): Promise<void>;
+    /**
+     * Adds a `color` command with color start/end values.
+     */
+    async color(startTime: number, endTime: number, start: { r: number; g: number; b: number; a: number }, end: { r: number; g: number; b: number; a: number }): Promise<void>;
+    /**
+     * Adds a `color` command with color start/end values.
+     */
+    async color(time: number, value: { r: number; g: number; b: number; a: number }): Promise<void>;
+    /**
+     * Adds a `color` command with color start/end values.
+     */
+    async color(a: Easing | number, b: number | { r: number; g: number; b: number; a: number }, c?: number | { r: number; g: number; b: number; a: number }, d?: { r: number; g: number; b: number; a: number }, e?: { r: number; g: number; b: number; a: number }): Promise<void> {
+        if (typeof a === 'string') {
+            await this.command({ kind: 'color', easing: a, startTime: b as number, endTime: c as number, start: d, end: e });
+        } else if (e !== undefined) {
+            await this.command({ kind: 'color', easing: 'None' as Easing, startTime: a, endTime: b as number, start: c as { r: number; g: number; b: number; a: number }, end: d });
+        } else {
+            await this.command({ kind: 'color', easing: 'None' as Easing, startTime: a, endTime: a, start: b as { r: number; g: number; b: number; a: number }, end: b as { r: number; g: number; b: number; a: number } });
+        }
+    }
+
+    /**
+     * Adds a `colorHsb` command with color start/end values.
+     */
+    async colorHsb(easing: Easing, startTime: number, endTime: number, start: { r: number; g: number; b: number; a: number }, end: { r: number; g: number; b: number; a: number }): Promise<void>;
+    /**
+     * Adds a `colorHsb` command with color start/end values.
+     */
+    async colorHsb(startTime: number, endTime: number, start: { r: number; g: number; b: number; a: number }, end: { r: number; g: number; b: number; a: number }): Promise<void>;
+    /**
+     * Adds a `colorHsb` command with color start/end values.
+     */
+    async colorHsb(time: number, value: { r: number; g: number; b: number; a: number }): Promise<void>;
+    /**
+     * Adds a `colorHsb` command with color start/end values.
+     */
+    async colorHsb(a: Easing | number, b: number | { r: number; g: number; b: number; a: number }, c?: number | { r: number; g: number; b: number; a: number }, d?: { r: number; g: number; b: number; a: number }, e?: { r: number; g: number; b: number; a: number }): Promise<void> {
+        if (typeof a === 'string') {
+            await this.command({ kind: 'colorHsb', easing: a, startTime: b as number, endTime: c as number, start: d, end: e });
+        } else if (e !== undefined) {
+            await this.command({ kind: 'colorHsb', easing: 'None' as Easing, startTime: a, endTime: b as number, start: c as { r: number; g: number; b: number; a: number }, end: d });
+        } else {
+            await this.command({ kind: 'colorHsb', easing: 'None' as Easing, startTime: a, endTime: a, start: b as { r: number; g: number; b: number; a: number }, end: b as { r: number; g: number; b: number; a: number } });
+        }
+    }
+
+    /**
+     * Adds a `Additive` parameter command.
+     */
+    async additive(startTime: number, endTime: number): Promise<void>;
+    /**
+     * Adds a `Additive` parameter command.
+     */
+    async additive(time: number): Promise<void>;
+    /**
+     * Adds a `Additive` parameter command.
+     */
+    async additive(a: number, b?: number): Promise<void> {
+        await this.command({
+            kind: 'parameter',
+            parameter: 'Additive' as ParameterType,
+            easing: 'None' as Easing,
+            startTime: a,
+            endTime: b ?? a,
+            start: 1,
+            end: 1,
+        });
+    }
+
+    /**
+     * Adds a `FlipHorizontal` parameter command.
+     */
+    async flipH(startTime: number, endTime: number): Promise<void>;
+    /**
+     * Adds a `FlipHorizontal` parameter command.
+     */
+    async flipH(time: number): Promise<void>;
+    /**
+     * Adds a `FlipHorizontal` parameter command.
+     */
+    async flipH(a: number, b?: number): Promise<void> {
+        await this.command({
+            kind: 'parameter',
+            parameter: 'FlipHorizontal' as ParameterType,
+            easing: 'None' as Easing,
+            startTime: a,
+            endTime: b ?? a,
+            start: 1,
+            end: 1,
+        });
+    }
+
+    /**
+     * Adds a `FlipVertical` parameter command.
+     */
+    async flipV(startTime: number, endTime: number): Promise<void>;
+    /**
+     * Adds a `FlipVertical` parameter command.
+     */
+    async flipV(time: number): Promise<void>;
+    /**
+     * Adds a `FlipVertical` parameter command.
+     */
+    async flipV(a: number, b?: number): Promise<void> {
+        await this.command({
+            kind: 'parameter',
+            parameter: 'FlipVertical' as ParameterType,
+            easing: 'None' as Easing,
+            startTime: a,
+            endTime: b ?? a,
+            start: 1,
+            end: 1,
+        });
+    }
+
+    /**
+     * Adds a parameter command with an explicit parameter kind.
+     */
+    async parameter(easing: Easing, startTime: number, endTime: number, parameter: ParameterType): Promise<void> {
+        await this.command({ kind: 'parameter', parameter, startTime, endTime, easing, start: 1, end: 1 });
+    }
+
+    /**
+     * The group position at `time`.
+     */
+    async positionAt(time: number): Promise<{ x: number; y: number }> {
+        return (await this.stateAt(time)).position;
+    }
+
+    /**
+     * The group scale at `time`.
+     */
+    async scaleAt(time: number): Promise<{ x: number; y: number }> {
+        return (await this.stateAt(time)).scale;
+    }
+
+    /**
+     * The group rotation at `time` in radians.
+     */
+    async rotationAt(time: number): Promise<number> {
+        return (await this.stateAt(time)).rotation;
+    }
+
+    /**
+     * The group opacity at `time`.
+     */
+    async opacityAt(time: number): Promise<number> {
+        return (await this.stateAt(time)).opacity;
+    }
+
+    /**
+     * The group color at `time`.
+     */
+    async colorAt(time: number): Promise<{ r: number; g: number; b: number; a: number }> {
+        return (await this.stateAt(time)).color;
+    }
+
+    /**
+     * Whether the group is additive at `time`.
+     */
+    async additiveAt(time: number): Promise<boolean> {
+        return (await this.stateAt(time)).additive;
+    }
+
+    /**
+     * Whether the group is horizontally flipped at `time`.
+     */
+    async flipHAt(time: number): Promise<boolean> {
+        return (await this.stateAt(time)).flipH;
+    }
+
+    /**
+     * Whether the group is vertically flipped at `time`.
+     */
+    async flipVAt(time: number): Promise<boolean> {
+        return (await this.stateAt(time)).flipV;
+    }
+
+    /**
+     * The group origin anchor offset at `time`.
+     */
+    async anchorAt(time: number): Promise<{ x: number; y: number }> {
+        return (await this.stateAt(time)).anchor;
+    }
+
+    /**
+     * Sets the group origin anchor offset from time zero.
+     */
+    async setAnchor(anchor: { x: number; y: number }): Promise<void> {
+        await this.anchor(0, anchor);
+    }
+}

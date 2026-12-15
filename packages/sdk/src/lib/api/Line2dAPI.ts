@@ -66,7 +66,8 @@ export class Line2dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * A new 2D line node
+     * Create a 2D line node referencing a line texture with optional origin and bitmap size.
+     * Create a 2D line node referencing a line texture with optional origin and bitmap size.
      */
     protected async _createRaw(requestParameters: ApiLine2dAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2dInput>> {
         const requestOptions = await this._createRequestOpts(requestParameters);
@@ -76,7 +77,8 @@ export class Line2dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * A new 2D line node
+     * Create a 2D line node referencing a line texture with optional origin and bitmap size.
+     * Create a 2D line node referencing a line texture with optional origin and bitmap size.
      */
     async create(line2dCreateRequest: Line2dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2dInput> {
         const response = await this._createRaw({ line2dCreateRequest: line2dCreateRequest }, initOverrides);

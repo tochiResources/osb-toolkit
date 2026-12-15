@@ -145,8 +145,8 @@ public class DiagnosticsAPI {
     }
 
     /**
-     * Diagnostics for the beatmap model
-     * 
+     * Diagnose a beatmap model for timing, structure and metadata issues.
+     * Diagnose a beatmap model for timing, structure and metadata issues.
      * @param diagnoseBeatmapRequest  (required)
      * @return DiagnosticReport
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -163,8 +163,8 @@ public class DiagnosticsAPI {
     }
 
     /**
-     * Diagnostics for the beatmap model
-     * 
+     * Diagnose a beatmap model for timing, structure and metadata issues.
+     * Diagnose a beatmap model for timing, structure and metadata issues.
      * @param diagnoseBeatmapRequest  (required)
      * @return ApiResponse&lt;DiagnosticReport&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -182,8 +182,8 @@ public class DiagnosticsAPI {
     }
 
     /**
-     * Diagnostics for the beatmap model (asynchronously)
-     * 
+     * Diagnose a beatmap model for timing, structure and metadata issues. (asynchronously)
+     * Diagnose a beatmap model for timing, structure and metadata issues.
      * @param diagnoseBeatmapRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -272,8 +272,8 @@ public class DiagnosticsAPI {
     }
 
     /**
-     * Diagnostics for an &#x60;.osb&#x60; storyboard
-     * 
+     * Diagnose .osb storyboard text for parse and authoring issues.
+     * Diagnose .osb storyboard text for parse and authoring issues.
      * @param textRequest  (required)
      * @return DiagnosticReport
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -290,8 +290,8 @@ public class DiagnosticsAPI {
     }
 
     /**
-     * Diagnostics for an &#x60;.osb&#x60; storyboard
-     * 
+     * Diagnose .osb storyboard text for parse and authoring issues.
+     * Diagnose .osb storyboard text for parse and authoring issues.
      * @param textRequest  (required)
      * @return ApiResponse&lt;DiagnosticReport&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -309,8 +309,8 @@ public class DiagnosticsAPI {
     }
 
     /**
-     * Diagnostics for an &#x60;.osb&#x60; storyboard (asynchronously)
-     * 
+     * Diagnose .osb storyboard text for parse and authoring issues. (asynchronously)
+     * Diagnose .osb storyboard text for parse and authoring issues.
      * @param textRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -399,8 +399,8 @@ public class DiagnosticsAPI {
     }
 
     /**
-     * Diagnostics for an &#x60;.osu&#x60; beatmap
-     * 
+     * Diagnose .osu beatmap text for timing and structure issues.
+     * Diagnose .osu beatmap text for timing and structure issues.
      * @param textRequest  (required)
      * @return DiagnosticReport
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -417,8 +417,8 @@ public class DiagnosticsAPI {
     }
 
     /**
-     * Diagnostics for an &#x60;.osu&#x60; beatmap
-     * 
+     * Diagnose .osu beatmap text for timing and structure issues.
+     * Diagnose .osu beatmap text for timing and structure issues.
      * @param textRequest  (required)
      * @return ApiResponse&lt;DiagnosticReport&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -436,8 +436,8 @@ public class DiagnosticsAPI {
     }
 
     /**
-     * Diagnostics for an &#x60;.osu&#x60; beatmap (asynchronously)
-     * 
+     * Diagnose .osu beatmap text for timing and structure issues. (asynchronously)
+     * Diagnose .osu beatmap text for timing and structure issues.
      * @param textRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -526,8 +526,8 @@ public class DiagnosticsAPI {
     }
 
     /**
-     * Diagnostics for the storyboard model
-     * 
+     * Diagnose a storyboard model for command, timing and overlap issues.
+     * Diagnose a storyboard model for command, timing and overlap issues.
      * @param diagnoseStoryboardRequest  (required)
      * @return DiagnosticReport
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -544,8 +544,8 @@ public class DiagnosticsAPI {
     }
 
     /**
-     * Diagnostics for the storyboard model
-     * 
+     * Diagnose a storyboard model for command, timing and overlap issues.
+     * Diagnose a storyboard model for command, timing and overlap issues.
      * @param diagnoseStoryboardRequest  (required)
      * @return ApiResponse&lt;DiagnosticReport&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -563,8 +563,8 @@ public class DiagnosticsAPI {
     }
 
     /**
-     * Diagnostics for the storyboard model (asynchronously)
-     * 
+     * Diagnose a storyboard model for command, timing and overlap issues. (asynchronously)
+     * Diagnose a storyboard model for command, timing and overlap issues.
      * @param diagnoseStoryboardRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

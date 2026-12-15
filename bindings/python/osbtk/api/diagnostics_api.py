@@ -55,8 +55,9 @@ class DiagnosticsAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> DiagnosticReport:
-        """Diagnostics for the beatmap model
+        """Diagnose a beatmap model for timing, structure and metadata issues.
 
+        Diagnose a beatmap model for timing, structure and metadata issues.
 
         :param diagnose_beatmap_request: (required)
         :type diagnose_beatmap_request: DiagnoseBeatmapRequest
@@ -121,8 +122,9 @@ class DiagnosticsAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[DiagnosticReport]:
-        """Diagnostics for the beatmap model
+        """Diagnose a beatmap model for timing, structure and metadata issues.
 
+        Diagnose a beatmap model for timing, structure and metadata issues.
 
         :param diagnose_beatmap_request: (required)
         :type diagnose_beatmap_request: DiagnoseBeatmapRequest
@@ -187,8 +189,9 @@ class DiagnosticsAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Diagnostics for the beatmap model
+        """Diagnose a beatmap model for timing, structure and metadata issues.
 
+        Diagnose a beatmap model for timing, structure and metadata issues.
 
         :param diagnose_beatmap_request: (required)
         :type diagnose_beatmap_request: DiagnoseBeatmapRequest
@@ -325,8 +328,9 @@ class DiagnosticsAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> DiagnosticReport:
-        """Diagnostics for an `.osb` storyboard
+        """Diagnose .osb storyboard text for parse and authoring issues.
 
+        Diagnose .osb storyboard text for parse and authoring issues.
 
         :param text_request: (required)
         :type text_request: TextRequest
@@ -391,8 +395,9 @@ class DiagnosticsAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[DiagnosticReport]:
-        """Diagnostics for an `.osb` storyboard
+        """Diagnose .osb storyboard text for parse and authoring issues.
 
+        Diagnose .osb storyboard text for parse and authoring issues.
 
         :param text_request: (required)
         :type text_request: TextRequest
@@ -457,8 +462,9 @@ class DiagnosticsAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Diagnostics for an `.osb` storyboard
+        """Diagnose .osb storyboard text for parse and authoring issues.
 
+        Diagnose .osb storyboard text for parse and authoring issues.
 
         :param text_request: (required)
         :type text_request: TextRequest
@@ -595,8 +601,9 @@ class DiagnosticsAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> DiagnosticReport:
-        """Diagnostics for an `.osu` beatmap
+        """Diagnose .osu beatmap text for timing and structure issues.
 
+        Diagnose .osu beatmap text for timing and structure issues.
 
         :param text_request: (required)
         :type text_request: TextRequest
@@ -661,8 +668,9 @@ class DiagnosticsAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[DiagnosticReport]:
-        """Diagnostics for an `.osu` beatmap
+        """Diagnose .osu beatmap text for timing and structure issues.
 
+        Diagnose .osu beatmap text for timing and structure issues.
 
         :param text_request: (required)
         :type text_request: TextRequest
@@ -727,8 +735,9 @@ class DiagnosticsAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Diagnostics for an `.osu` beatmap
+        """Diagnose .osu beatmap text for timing and structure issues.
 
+        Diagnose .osu beatmap text for timing and structure issues.
 
         :param text_request: (required)
         :type text_request: TextRequest
@@ -865,8 +874,9 @@ class DiagnosticsAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> DiagnosticReport:
-        """Diagnostics for the storyboard model
+        """Diagnose a storyboard model for command, timing and overlap issues.
 
+        Diagnose a storyboard model for command, timing and overlap issues.
 
         :param diagnose_storyboard_request: (required)
         :type diagnose_storyboard_request: DiagnoseStoryboardRequest
@@ -931,8 +941,9 @@ class DiagnosticsAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[DiagnosticReport]:
-        """Diagnostics for the storyboard model
+        """Diagnose a storyboard model for command, timing and overlap issues.
 
+        Diagnose a storyboard model for command, timing and overlap issues.
 
         :param diagnose_storyboard_request: (required)
         :type diagnose_storyboard_request: DiagnoseStoryboardRequest
@@ -997,8 +1008,9 @@ class DiagnosticsAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Diagnostics for the storyboard model
+        """Diagnose a storyboard model for command, timing and overlap issues.
 
+        Diagnose a storyboard model for command, timing and overlap issues.
 
         :param diagnose_storyboard_request: (required)
         :type diagnose_storyboard_request: DiagnoseStoryboardRequest

@@ -24,7 +24,7 @@ class Image:
 
     @overload
     def info(self, path: str) -> ImageInfo:
-        """The image's metadata
+        """Read an image's dimensions and format metadata from a file path.
 
         Args:
             path: The input file path.
@@ -36,7 +36,7 @@ class Image:
 
     @overload
     def info(self, options: PathOptions) -> ImageInfo:
-        """The image's metadata
+        """Read an image's dimensions and format metadata from a file path.
 
         Args:
             options: A request carrying a single file path.
@@ -47,7 +47,7 @@ class Image:
         ...
 
     def info(self, *args: object, **kwargs: object) -> ImageInfo:
-        """The image's metadata
+        """Read an image's dimensions and format metadata from a file path.
 
         Returns:
             The image's metadata
@@ -57,7 +57,7 @@ class Image:
 
     @overload
     def process(self, options: ImageOptions, output: str, path: str) -> ImageInfo:
-        """The processed image's metadata
+        """Apply image filters, transforms and effects and write the result to an output path.
 
         Args:
             options: The processing options.
@@ -71,7 +71,7 @@ class Image:
 
     @overload
     def process(self, options: ImageProcessOptions) -> ImageInfo:
-        """The processed image's metadata
+        """Apply image filters, transforms and effects and write the result to an output path.
 
         Args:
             options: An image processing request: read `path`, apply `options`, write `output`.
@@ -82,7 +82,7 @@ class Image:
         ...
 
     def process(self, *args: object, **kwargs: object) -> ImageInfo:
-        """The processed image's metadata
+        """Apply image filters, transforms and effects and write the result to an output path.
 
         Returns:
             The processed image's metadata

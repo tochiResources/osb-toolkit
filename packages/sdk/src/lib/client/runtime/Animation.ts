@@ -30,7 +30,7 @@ export class Animation extends Sprite {
     }
 
     /**
-     * The animation's effective end time in milliseconds
+     * Return the effective end time of the animation sprite in milliseconds.
      *
      * @returns The animation's effective end time in milliseconds
      */
@@ -39,7 +39,7 @@ export class Animation extends Sprite {
     }
 
     /**
-     * The active animation frame
+     * Return the frame index active at the requested time.
      *
      * @param time The sample time in milliseconds.
      *
@@ -47,7 +47,7 @@ export class Animation extends Sprite {
      */
     async frameAt(time: number): Promise<FrameIndexResult>;
     /**
-     * The active animation frame
+     * Return the frame index active at the requested time.
      *
      * @param options A sprite handle pair plus a sample time.
      *
@@ -55,7 +55,7 @@ export class Animation extends Sprite {
      */
     async frameAt(options: SpriteTimeOptions): Promise<FrameIndexResult>;
     /**
-     * The active animation frame
+     * Return the frame index active at the requested time.
      *
      * @param options A sprite handle pair plus a sample time.
      *
@@ -69,7 +69,7 @@ export class Animation extends Sprite {
     }
 
     /**
-     * The animation sprite's initial state and animation metadata
+     * Return the animation sprite's initial state and frame metadata.
      *
      * @returns The animation sprite's initial state and animation metadata
      */
@@ -78,7 +78,7 @@ export class Animation extends Sprite {
     }
 
     /**
-     * The duration of one animation loop in milliseconds
+     * Return the duration of one complete animation loop in milliseconds.
      *
      * @returns The duration of one animation loop in milliseconds
      */
@@ -87,7 +87,7 @@ export class Animation extends Sprite {
     }
 
     /**
-     * The frame-numbered texture path at the time
+     * Return the frame-numbered texture path active at the requested time.
      *
      * @param time The sample time in milliseconds.
      *
@@ -95,7 +95,7 @@ export class Animation extends Sprite {
      */
     async texturePathAt(time: number): Promise<string>;
     /**
-     * The frame-numbered texture path at the time
+     * Return the frame-numbered texture path active at the requested time.
      *
      * @param options A sprite handle pair plus a sample time.
      *
@@ -103,7 +103,7 @@ export class Animation extends Sprite {
      */
     async texturePathAt(options: SpriteTimeOptions): Promise<string>;
     /**
-     * The frame-numbered texture path at the time
+     * Return the frame-numbered texture path active at the requested time.
      *
      * @param options A sprite handle pair plus a sample time.
      *

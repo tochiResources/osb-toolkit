@@ -37,7 +37,9 @@ func (r Camera3dAPICreateRequest) Execute() (*Camera3dInput, *http.Response, err
 }
 
 /*
-Create A new 3D camera value
+Create Create an empty 3D camera value of the requested kind.
+
+Create an empty 3D camera value of the requested kind.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Camera3dAPICreateRequest
@@ -146,7 +148,9 @@ func (r Camera3dAPILinearizeZRequest) Execute() (*ScalarResult, *http.Response, 
 }
 
 /*
-LinearizeZ The linearized depth
+LinearizeZ Linearize a normalized device depth value through the camera's clip planes.
+
+Linearize a normalized device depth value through the camera's clip planes.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Camera3dAPILinearizeZRequest
@@ -255,7 +259,9 @@ func (r Camera3dAPIOpacityAtRequest) Execute() (*ScalarResult, *http.Response, e
 }
 
 /*
-OpacityAt The distance fade opacity
+OpacityAt Evaluate the camera's near/far distance fade opacity at a depth.
+
+Evaluate the camera's near/far distance fade opacity at a depth.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Camera3dAPIOpacityAtRequest
@@ -364,7 +370,9 @@ func (r Camera3dAPIStateAtRequest) Execute() (*Camera3dState, *http.Response, er
 }
 
 /*
-StateAt The sampled 3D camera
+StateAt Sample a 3D camera's projection and view state at a time.
+
+Sample a 3D camera's projection and view state at a time.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Camera3dAPIStateAtRequest
@@ -473,7 +481,9 @@ func (r Camera3dAPIToScreenSpaceRequest) Execute() (*Vector4, *http.Response, er
 }
 
 /*
-ToScreenSpace The projected screen-space point `(x, y, depth, w)`
+ToScreenSpace Project a 3D point through the camera into screen-space x, y, depth and w.
+
+Project a 3D point through the camera into screen-space x, y, depth and w.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Camera3dAPIToScreenSpaceRequest

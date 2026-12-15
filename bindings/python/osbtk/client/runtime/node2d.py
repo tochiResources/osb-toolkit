@@ -26,7 +26,7 @@ class Node2d:
 
     @overload
     def add_child(self, child: Node2dInput, node: Node2dInput) -> Node2dInput:
-        """The updated 2D node
+        """Append a child node to a 2D group node and return the updated node.
 
         Args:
             child: The child to append.
@@ -39,7 +39,7 @@ class Node2d:
 
     @overload
     def add_child(self, options: Node2dAddChildOptions) -> Node2dInput:
-        """The updated 2D node
+        """Append a child node to a 2D group node and return the updated node.
 
         Args:
             options: A `Node2d.addChild` request.
@@ -50,7 +50,7 @@ class Node2d:
         ...
 
     def add_child(self, *args: object, **kwargs: object) -> Node2dInput:
-        """The updated 2D node
+        """Append a child node to a 2D group node and return the updated node.
 
         Returns:
             The updated 2D node
@@ -60,7 +60,7 @@ class Node2d:
 
     @overload
     def create(self) -> Node2dInput:
-        """An empty 2D group node
+        """Create an empty 2D group node with an optional name and layer.
 
         Returns:
             An empty 2D group node
@@ -69,7 +69,7 @@ class Node2d:
 
     @overload
     def create(self, layer: Optional[OsbLayer]) -> Node2dInput:
-        """An empty 2D group node
+        """Create an empty 2D group node with an optional name and layer.
 
         Args:
             layer: The `layer` value.
@@ -81,7 +81,7 @@ class Node2d:
 
     @overload
     def create(self, layer: Optional[OsbLayer], name: Optional[str]) -> Node2dInput:
-        """An empty 2D group node
+        """Create an empty 2D group node with an optional name and layer.
 
         Args:
             layer: The `layer` value.
@@ -94,7 +94,7 @@ class Node2d:
 
     @overload
     def create(self, options: Node2dCreateOptions) -> Node2dInput:
-        """An empty 2D group node
+        """Create an empty 2D group node with an optional name and layer.
 
         Args:
             options: A `Node2d.create` request.
@@ -105,7 +105,7 @@ class Node2d:
         ...
 
     def create(self, *args: object, **kwargs: object) -> Node2dInput:
-        """An empty 2D group node
+        """Create an empty 2D group node with an optional name and layer.
 
         Returns:
             An empty 2D group node
@@ -115,7 +115,7 @@ class Node2d:
 
     @overload
     def time_range(self, node: Node2dInput) -> TimeRangeResult:
-        """The node's keyframed span
+        """Return the 2D node subtree's keyframed time span.
 
         Args:
             node: The node to inspect.
@@ -127,7 +127,7 @@ class Node2d:
 
     @overload
     def time_range(self, options: Node2dTimeRangeOptions) -> TimeRangeResult:
-        """The node's keyframed span
+        """Return the 2D node subtree's keyframed time span.
 
         Args:
             options: A `Node2d.timeRange` request.
@@ -138,7 +138,7 @@ class Node2d:
         ...
 
     def time_range(self, *args: object, **kwargs: object) -> TimeRangeResult:
-        """The node's keyframed span
+        """Return the 2D node subtree's keyframed time span.
 
         Returns:
             The node's keyframed span

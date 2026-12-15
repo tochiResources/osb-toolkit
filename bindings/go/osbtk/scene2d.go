@@ -37,7 +37,9 @@ func (r Scene2dAPIAddChildRequest) Execute() (*Scene2dInput, *http.Response, err
 }
 
 /*
-AddChild The updated scene
+AddChild Append a child node to a 2D scene and return the updated scene.
+
+Append a child node to a 2D scene and return the updated scene.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene2dAPIAddChildRequest
@@ -140,7 +142,9 @@ func (r Scene2dAPICreateCameraRequest) Execute() (*Camera2dInput, *http.Response
 }
 
 /*
-CreateCamera A new 2D camera value
+CreateCamera Create an empty 2D camera value for a 2D scene.
+
+Create an empty 2D camera value for a 2D scene.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene2dAPICreateCameraRequest
@@ -244,7 +248,9 @@ func (r Scene2dAPICreateNodeRequest) Execute() (*Node2dInput, *http.Response, er
 }
 
 /*
-CreateNode A new group node
+CreateNode Create a 2D group node for a scene with an optional layer and name.
+
+Create a 2D group node for a scene with an optional layer and name.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene2dAPICreateNodeRequest
@@ -353,7 +359,9 @@ func (r Scene2dAPICreateSpriteRequest) Execute() (*Node2dInput, *http.Response, 
 }
 
 /*
-CreateSprite A new sprite node
+CreateSprite Create a 2D sprite node for a scene with a texture path, origin and optional position.
+
+Create a 2D sprite node for a scene with a texture path, origin and optional position.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene2dAPICreateSpriteRequest
@@ -462,7 +470,9 @@ func (r Scene2dAPIGenerateRequest) Execute() (*Storyboard, *http.Response, error
 }
 
 /*
-Generate The baked 2D storyboard
+Generate Bake a 2D scene of animated nodes into a storyboard model.
+
+Bake a 2D scene of animated nodes into a storyboard model.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene2dAPIGenerateRequest
@@ -571,7 +581,9 @@ func (r Scene2dAPITimeRangeRequest) Execute() (*Scene2dTimeRangeResult, *http.Re
 }
 
 /*
-TimeRange The scene's keyframed span
+TimeRange Return the 2D scene's keyframed time span.
+
+Return the 2D scene's keyframed time span.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Scene2dAPITimeRangeRequest

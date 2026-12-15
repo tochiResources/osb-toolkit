@@ -1951,7 +1951,7 @@ private:
     int sprite_;
 };
 
-/// A storyboard segment (`StoryboardSegment`). The handle is implicit.
+/// A storyboard layer or group container. The handle is implicit.
 class Layer {
 public:
     Layer(Runtime& runtime, std::string name, int handle)
@@ -1971,9 +1971,9 @@ public:
         return *this;
     }
 
-    /// `CreateSegment`: a segment nested in this one.
-    Layer create_segment() {
-        Json handle = runtime_->exec("Layer.createSegment", "{\"layer\":" + std::to_string(handle_) + "}");
+    /// `CreateGroup`: a group nested in this layer or group.
+    Layer create_group() {
+        Json handle = runtime_->exec("Layer.createGroup", "{\"layer\":" + std::to_string(handle_) + "}");
         return Layer(*runtime_, std::string(), static_cast<int>(handle.at("layer").number()));
     }
 
@@ -2043,8 +2043,24 @@ public:
     }
 
     /// `GetLayer`: a layer that creates sprites/animations/samples.
-    Layer get_layer(const std::string& name) {
-        Json handle = runtime_.exec("Generator.layerHandle", "{\"name\":" + detail::quote(name) + "}");
+    Layer get_layer(const std::string& name, std::optional<OsbLayer> osb_layer = std::nullopt) {
+        std::string body = "{\"name\":" + detail::quote(name);
+        if (osb_layer) {
+            body += ",\"osbLayer\":" + detail::quote(to_string(*osb_layer));
+        }
+        body += "}";
+        Json handle = runtime_.exec("Generator.layerHandle", body);
+        return Layer(runtime_, name, static_cast<int>(handle.at("layer").number()));
+    }
+
+    /// Creates a new layer assigned to an osu! layer, failing on duplicate names.
+    Layer create_layer(const std::string& name, std::optional<OsbLayer> osb_layer = std::nullopt) {
+        std::string body = "{\"name\":" + detail::quote(name);
+        if (osb_layer) {
+            body += ",\"osbLayer\":" + detail::quote(to_string(*osb_layer));
+        }
+        body += "}";
+        Json handle = runtime_.exec("Generator.createLayer", body);
         return Layer(runtime_, name, static_cast<int>(handle.at("layer").number()));
     }
 

@@ -55,7 +55,7 @@ public final class Sample {
     }
 
     /**
-     * The new sample handle
+     * Create a sound sample on a target layer and return its handle.
      *
      * @param path The sample path (relative to the mapset).
      * @param time The sample time in milliseconds.
@@ -67,7 +67,7 @@ public final class Sample {
     }
 
     /**
-     * The new sample handle
+     * Create a sound sample on a target layer and return its handle.
      *
      * @param path The sample path (relative to the mapset).
      * @param time The sample time in milliseconds.
@@ -80,7 +80,7 @@ public final class Sample {
     }
 
     /**
-     * The new sample handle
+     * Create a sound sample on a target layer and return its handle.
      *
      * @param path The sample path (relative to the mapset).
      * @param time The sample time in milliseconds.
@@ -94,7 +94,7 @@ public final class Sample {
     }
 
     /**
-     * The new sample handle
+     * Create a sound sample on a target layer and return its handle.
      *
      * @param options Create a sound sample on a layer.
      *
@@ -111,7 +111,7 @@ public final class Sample {
     }
 
     /**
-     * The sample's state and identity
+     * Return a sample's path, time, volume and exclusion state.
      *
      * @return The sample's state and identity
      */
@@ -122,7 +122,7 @@ public final class Sample {
     }
 
     /**
-     * Acknowledged
+     * Set whether a sample is excluded from storyboard output.
      *
      * @param exclude Whether the sample is excluded from output.
      */
@@ -131,7 +131,7 @@ public final class Sample {
     }
 
     /**
-     * Acknowledged
+     * Set whether a sample is excluded from storyboard output.
      *
      * @param options Set a sample's excluded flag.
      */
@@ -143,7 +143,7 @@ public final class Sample {
     }
 
     /**
-     * The sample's `.osb` line
+     * Write a sample as its .osb line with optional export settings.
      *
      * @return The sample's `.osb` line
      */
@@ -152,7 +152,7 @@ public final class Sample {
     }
 
     /**
-     * The sample's `.osb` line
+     * Write a sample as its .osb line with optional export settings.
      *
      * @param exportSettings The `exportSettings` value.
      *
@@ -163,7 +163,7 @@ public final class Sample {
     }
 
     /**
-     * The sample's `.osb` line
+     * Write a sample as its .osb line with optional export settings.
      *
      * @param options Write one sample to its `.osb` text line with writer settings.
      *

@@ -11,17 +11,28 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// LayerHandleRequest : Resolve (or create) a layer by name.
+/// LayerHandleRequest : Create or resolve a layer by name.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct LayerHandleRequest {
     /// The layer name.
     #[serde(rename = "name")]
     pub name: String,
+    /// The standard osu! layer to assign when creating a custom layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.
+    #[serde(
+        rename = "osbLayer",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub osb_layer: Option<Option<models::OsbLayer>>,
 }
 
 impl LayerHandleRequest {
-    /// Resolve (or create) a layer by name.
+    /// Create or resolve a layer by name.
     pub fn new(name: String) -> LayerHandleRequest {
-        LayerHandleRequest { name }
+        LayerHandleRequest {
+            name,
+            osb_layer: None,
+        }
     }
 }

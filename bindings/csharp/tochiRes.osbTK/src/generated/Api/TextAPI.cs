@@ -30,35 +30,41 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// The laid-out glyphs
+        /// Lay out text against a bitmap glyph atlas and return positioned glyphs.
         /// </summary>
+        /// <remarks>
+        /// Lay out text against a bitmap glyph atlas and return positioned glyphs.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textLayoutRequest"></param>
         /// <returns>TextLayoutResult</returns>
         TextLayoutResult Layout(TextLayoutRequest textLayoutRequest);
 
         /// <summary>
-        /// The laid-out glyphs
+        /// Lay out text against a bitmap glyph atlas and return positioned glyphs.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Lay out text against a bitmap glyph atlas and return positioned glyphs.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textLayoutRequest"></param>
         /// <returns>ApiResponse of TextLayoutResult</returns>
         /// <summary>
-        /// A text node ready for a scene
+        /// Create a 3D text node ready to add to a scene from laid-out glyphs.
         /// </summary>
+        /// <remarks>
+        /// Create a 3D text node ready to add to a scene from laid-out glyphs.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textLayoutRequest"></param>
         /// <returns>Node3dInput</returns>
         Node3dInput Plane(TextLayoutRequest textLayoutRequest);
 
         /// <summary>
-        /// A text node ready for a scene
+        /// Create a 3D text node ready to add to a scene from laid-out glyphs.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create a 3D text node ready to add to a scene from laid-out glyphs.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textLayoutRequest"></param>
@@ -73,10 +79,10 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// The laid-out glyphs
+        /// Lay out text against a bitmap glyph atlas and return positioned glyphs.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Lay out text against a bitmap glyph atlas and return positioned glyphs.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textLayoutRequest"></param>
@@ -85,20 +91,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<TextLayoutResult> LayoutAsync(TextLayoutRequest textLayoutRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The laid-out glyphs
+        /// Lay out text against a bitmap glyph atlas and return positioned glyphs.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Lay out text against a bitmap glyph atlas and return positioned glyphs.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textLayoutRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (TextLayoutResult)</returns>
         /// <summary>
-        /// A text node ready for a scene
+        /// Create a 3D text node ready to add to a scene from laid-out glyphs.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create a 3D text node ready to add to a scene from laid-out glyphs.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textLayoutRequest"></param>
@@ -107,10 +113,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Node3dInput> PlaneAsync(TextLayoutRequest textLayoutRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// A text node ready for a scene
+        /// Create a 3D text node ready to add to a scene from laid-out glyphs.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create a 3D text node ready to add to a scene from laid-out glyphs.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textLayoutRequest"></param>
@@ -330,7 +336,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The laid-out glyphs 
+        /// Lay out text against a bitmap glyph atlas and return positioned glyphs. Lay out text against a bitmap glyph atlas and return positioned glyphs.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textLayoutRequest"></param>
@@ -342,7 +348,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The laid-out glyphs 
+        /// Lay out text against a bitmap glyph atlas and return positioned glyphs. Lay out text against a bitmap glyph atlas and return positioned glyphs.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textLayoutRequest"></param>
@@ -386,7 +392,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The laid-out glyphs 
+        /// Lay out text against a bitmap glyph atlas and return positioned glyphs. Lay out text against a bitmap glyph atlas and return positioned glyphs.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textLayoutRequest"></param>
@@ -399,7 +405,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The laid-out glyphs 
+        /// Lay out text against a bitmap glyph atlas and return positioned glyphs. Lay out text against a bitmap glyph atlas and return positioned glyphs.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textLayoutRequest"></param>
@@ -447,7 +453,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// A text node ready for a scene 
+        /// Create a 3D text node ready to add to a scene from laid-out glyphs. Create a 3D text node ready to add to a scene from laid-out glyphs.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textLayoutRequest"></param>
@@ -459,7 +465,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// A text node ready for a scene 
+        /// Create a 3D text node ready to add to a scene from laid-out glyphs. Create a 3D text node ready to add to a scene from laid-out glyphs.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textLayoutRequest"></param>
@@ -503,7 +509,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// A text node ready for a scene 
+        /// Create a 3D text node ready to add to a scene from laid-out glyphs. Create a 3D text node ready to add to a scene from laid-out glyphs.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textLayoutRequest"></param>
@@ -516,7 +522,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// A text node ready for a scene 
+        /// Create a 3D text node ready to add to a scene from laid-out glyphs. Create a 3D text node ready to add to a scene from laid-out glyphs.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textLayoutRequest"></param>

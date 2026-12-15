@@ -92,6 +92,34 @@ public class SdkTests
     }
 
     [Fact]
+    public void CreatesLayersWithOsbLayerAndRejectsDuplicates()
+    {
+        using Entry.Storyboarding.Runtime runtime = new();
+        runtime.CreateLayer("Lyrics", OsbLayer.Overlay).CreateSprite(
+            "sb/lyrics.png",
+            OsbOrigin.Centre
+        );
+        Storyboard storyboard = runtime.Storyboard;
+        StoryboardLayer lyrics = storyboard.Layers.Single(layer => layer.Identifier == "Lyrics");
+        Assert.Equal(OsbLayer.Overlay, lyrics.OsbLayer);
+        Assert.Single(lyrics.Sprites);
+
+        Assert.Throws<osbTKException>(() => runtime.CreateLayer("Lyrics", OsbLayer.Pass));
+        Assert.Throws<osbTKException>(() => runtime.Generator.CreateLayer("Foreground"));
+        Assert.Throws<osbTKException>(() =>
+            runtime.Generator.CreateLayer(
+                new LayerHandleOptions { Name = "Lyrics", OsbLayer = OsbLayer.Pass }
+            )
+        );
+
+        int hud = runtime.Generator.LayerHandle("Hud", OsbLayer.Pass);
+        int hudAgain = runtime.Generator.GetLayer("Hud", OsbLayer.Fail);
+        Assert.Equal(hud, hudAgain);
+        StoryboardLayer hudLayer = runtime.Storyboard.Layers.Single(layer => layer.Identifier == "Hud");
+        Assert.Equal(OsbLayer.Pass, hudLayer.OsbLayer);
+    }
+
+    [Fact]
     public void ReadsBackTheBuiltStoryboard()
     {
         using Entry.Storyboarding.Runtime runtime = new();
@@ -437,16 +465,16 @@ public class SdkTests
     }
 
     [Fact]
-    public void NestsSegmentsThroughTheFacade()
+    public void NestsGroupsThroughTheFacade()
     {
         using Entry.Storyboarding.Runtime runtime = new();
         Layer group = runtime.GetLayer("Group");
         group.CreateSprite("sb/group.png", OsbOrigin.Centre);
-        Layer child = group.CreateSegment();
+        Group child = group.CreateGroup();
         child.CreateSprite("sb/child.png", OsbOrigin.Centre);
         child.ReverseDepth(true).AddIndex(3).AddIndex(-1);
 
-        SegmentIndexesResult indexes = child.Indexes();
+        GroupIndexesResult indexes = child.Indexes();
         Assert.Equal(3.0, indexes.Highest);
         Assert.Equal(-1.0, indexes.Lowest);
         Assert.Equal(2, runtime.SpriteCount);

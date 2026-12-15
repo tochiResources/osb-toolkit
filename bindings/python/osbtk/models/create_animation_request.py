@@ -34,7 +34,7 @@ class CreateAnimationRequest(BaseModel):
     frame_delay: Union[StrictFloat, StrictInt] = Field(description="Delay between frames, in milliseconds.", alias="frameDelay")
     frames: StrictInt = Field(description="The number of frames.")
     layer: Optional[StrictStr] = Field(default=None, description="The target layer name (omitted when `layerHandle` is set).")
-    layer_handle: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The target segment handle (takes precedence over `layer`).", alias="layerHandle")
+    layer_handle: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The target group handle (takes precedence over `layer`).", alias="layerHandle")
     loop_type: OsbLoopType = Field(description="How the animation loops.", alias="loopType")
     origin: OsbOrigin = Field(description="The sprite anchor origin.")
     path: StrictStr = Field(description="The texture path (relative to the mapset).")

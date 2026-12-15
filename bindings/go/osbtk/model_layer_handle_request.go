@@ -19,10 +19,12 @@ import (
 // checks if the LayerHandleRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &LayerHandleRequest{}
 
-// LayerHandleRequest Resolve (or create) a layer by name.
+// LayerHandleRequest Create or resolve a layer by name.
 type LayerHandleRequest struct {
 	// The layer name.
 	Name string `json:"name"`
+	// The standard osu! layer to assign when creating a custom layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.
+	OsbLayer NullableOsbLayer `json:"osbLayer,omitempty"`
 }
 
 type _LayerHandleRequest LayerHandleRequest
@@ -69,6 +71,49 @@ func (o *LayerHandleRequest) SetName(v string) {
 	o.Name = v
 }
 
+// GetOsbLayer returns the OsbLayer field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *LayerHandleRequest) GetOsbLayer() OsbLayer {
+	if o == nil || IsNil(o.OsbLayer.Get()) {
+		var ret OsbLayer
+		return ret
+	}
+	return *o.OsbLayer.Get()
+}
+
+// GetOsbLayerOk returns a tuple with the OsbLayer field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *LayerHandleRequest) GetOsbLayerOk() (*OsbLayer, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.OsbLayer.Get(), o.OsbLayer.IsSet()
+}
+
+// HasOsbLayer returns a boolean if a field has been set.
+func (o *LayerHandleRequest) HasOsbLayer() bool {
+	if o != nil && o.OsbLayer.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOsbLayer gets a reference to the given NullableOsbLayer and assigns it to the OsbLayer field.
+func (o *LayerHandleRequest) SetOsbLayer(v OsbLayer) {
+	o.OsbLayer.Set(&v)
+}
+
+// SetOsbLayerNil sets the value for OsbLayer to be an explicit nil
+func (o *LayerHandleRequest) SetOsbLayerNil() {
+	o.OsbLayer.Set(nil)
+}
+
+// UnsetOsbLayer ensures that no value is present for OsbLayer, not even an explicit nil
+func (o *LayerHandleRequest) UnsetOsbLayer() {
+	o.OsbLayer.Unset()
+}
+
 func (o LayerHandleRequest) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -80,6 +125,9 @@ func (o LayerHandleRequest) MarshalJSON() ([]byte, error) {
 func (o LayerHandleRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["name"] = o.Name
+	if o.OsbLayer.IsSet() {
+		toSerialize["osbLayer"] = o.OsbLayer.Get()
+	}
 	return toSerialize, nil
 }
 

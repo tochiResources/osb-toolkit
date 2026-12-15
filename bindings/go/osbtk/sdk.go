@@ -55,6 +55,16 @@ func (instance *Runtime) Layer() *LayerService {
 	return instance.client.LayerAPI
 }
 
+// Group is the generated group client bound to this runtime.
+func (instance *Runtime) Group() *GroupService {
+	return instance.client.GroupAPI
+}
+
+// Group returns the generated group service sharing this layer client's transport.
+func (a *LayerService) Group() *GroupService {
+	return a.client.GroupAPI
+}
+
 // Sprite is the generated sprite client bound to this runtime.
 func (instance *Runtime) Sprite() *SpriteService {
 	return instance.client.SpriteAPI
@@ -269,14 +279,14 @@ func asInt(value any) int {
 	return 0
 }
 
-// Layer is a storyboard segment (`StoryboardSegment`). The handle is implicit.
+// Layer is a storyboard layer or group handle container. The handle is implicit.
 type Layer struct {
 	bridge bridgeFunc
 	name   string
 	handle int
 }
 
-// CreateSprite creates a sprite on the segment (`CreateSprite`).
+// CreateSprite creates a sprite on the layer or group (`CreateSprite`).
 func (l *Layer) CreateSprite(texturePath string, origin OsbOrigin) (*Sprite, error) {
 	response, err := l.bridge(map[string]any{
 		"op": "Layer.createSprite", "layerHandle": l.handle, "path": texturePath, "origin": origin,
@@ -301,13 +311,16 @@ func (l *Layer) CreateSample(samplePath string, time, volume float64) (*Layer, e
 	return l, nil
 }
 
-// CreateSegment creates a segment nested in this one (`CreateSegment`).
-func (l *Layer) CreateSegment() (*Layer, error) {
-	response, err := l.bridge(map[string]any{"op": "Layer.createSegment", "layer": l.handle})
+// Group is a storyboard group handle container.
+type Group = Layer
+
+// CreateGroup creates a nested group inside this layer or group (`CreateGroup`).
+func (l *Layer) CreateGroup() (*Group, error) {
+	response, err := l.bridge(map[string]any{"op": "Layer.createGroup", "layer": l.handle})
 	if err != nil {
 		return nil, err
 	}
-	return &Layer{bridge: l.bridge, handle: asInt(response["layer"])}, nil
+	return &Group{bridge: l.bridge, handle: asInt(response["layer"])}, nil
 }
 
 // SetReverseDepth sets the reverse-depth flag (`ReverseDepth`).
@@ -335,7 +348,7 @@ func (l *Layer) Indexes() (map[string]any, error) {
 	return l.bridge(map[string]any{"op": "Layer.indexes", "layer": l.handle})
 }
 
-// ChangePosition moves the segment to another osu! layer (`ChangePosition`).
+// ChangePosition moves the layer or group to another osu! layer (`ChangePosition`).
 func (l *Layer) ChangePosition(osbLayer OsbLayer) (*Layer, error) {
 	if _, err := l.bridge(map[string]any{
 		"op": "Layer.changePosition", "layer": l.handle, "osbLayer": osbLayer,
@@ -345,7 +358,7 @@ func (l *Layer) ChangePosition(osbLayer OsbLayer) (*Layer, error) {
 	return l, nil
 }
 
-// MoveToTop moves the segment on top of its siblings (`MoveToTop`).
+// MoveToTop moves the layer or group on top of its siblings (`MoveToTop`).
 func (l *Layer) MoveToTop() (*Layer, error) {
 	if _, err := l.bridge(map[string]any{"op": "Layer.moveToTop", "layer": l.handle}); err != nil {
 		return nil, err
@@ -353,7 +366,7 @@ func (l *Layer) MoveToTop() (*Layer, error) {
 	return l, nil
 }
 
-// MoveToBottom moves the segment below its siblings (`MoveToBottom`).
+// MoveToBottom moves the layer or group below its siblings (`MoveToBottom`).
 func (l *Layer) MoveToBottom() (*Layer, error) {
 	if _, err := l.bridge(map[string]any{"op": "Layer.moveToBottom", "layer": l.handle}); err != nil {
 		return nil, err
@@ -366,7 +379,7 @@ func (l *Layer) Clean() (map[string]any, error) {
 	return l.bridge(map[string]any{"op": "Layer.clean", "layer": l.handle})
 }
 
-// Discard removes the segment (`Discard`).
+// Discard removes the layer or group (`Discard`).
 func (l *Layer) Discard() (map[string]any, error) {
 	return l.bridge(map[string]any{"op": "Layer.discard", "layer": l.handle})
 }

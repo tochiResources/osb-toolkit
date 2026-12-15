@@ -16,7 +16,7 @@ use utoipa::ToSchema;
 use crate::animations::Easing;
 use crate::math::Color4;
 use crate::storyboarding::{
-    Command, CommandType, CommandValue, ExportItem, Loop, OsbSprite, ParameterTypeValue,
+    Command, CommandType, CommandValue, ExportItemOwned, Loop, OsbSprite, ParameterTypeValue,
     Storyboard, Trigger,
 };
 
@@ -513,13 +513,13 @@ impl<'a> Formatter<'a> {
 pub fn export_osb_with_settings(storyboard: &Storyboard, settings: &ExportSettings) -> String {
     let formatter = Formatter::new(settings);
     let mut out = String::from("osu file format v14\n\n[Events]\n");
-    for item in storyboard.export_items() {
+    for item in storyboard.resolved_export_items() {
         match item {
-            ExportItem::Sprite { layer, sprite } => {
-                out.push_str(&export_sprite_text(layer.name(), sprite, &formatter));
+            ExportItemOwned::Sprite { layer, sprite } => {
+                out.push_str(&export_sprite_text(layer.name(), &sprite, &formatter));
             }
-            ExportItem::Sample { layer, sample } => {
-                out.push_str(&export_sample_text(layer.name(), sample, &formatter));
+            ExportItemOwned::Sample { layer, sample } => {
+                out.push_str(&export_sample_text(layer.name(), &sample, &formatter));
             }
         }
     }

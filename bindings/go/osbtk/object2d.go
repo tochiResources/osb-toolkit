@@ -37,7 +37,9 @@ func (r Object2dAPIAddChildRequest) Execute() (*Node2dInput, *http.Response, err
 }
 
 /*
-AddChild The updated 2D node
+AddChild Append a child to a 2D object node and return the updated node.
+
+Append a child to a 2D object node and return the updated node.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Object2dAPIAddChildRequest
@@ -146,7 +148,9 @@ func (r Object2dAPIStateAtRequest) Execute() (*Object2dState, *http.Response, er
 }
 
 /*
-StateAt The sampled 2D object state
+StateAt Sample a 2D object node's transform, opacity and color state at a time.
+
+Sample a 2D object node's transform, opacity and color state at a time.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Object2dAPIStateAtRequest

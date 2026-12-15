@@ -23,7 +23,7 @@ class Triangle2d:
 
     @overload
     def create(self, texturePath: str) -> Node2dInput:
-        """A new 2D triangle node
+        """Create a 2D triangle node with optional texture, origin and bitmap size.
 
         Args:
             texturePath: The triangle texture path.
@@ -35,7 +35,7 @@ class Triangle2d:
 
     @overload
     def create(self, texturePath: str, bitmapSize: Optional[List[float]]) -> Node2dInput:
-        """A new 2D triangle node
+        """Create a 2D triangle node with optional texture, origin and bitmap size.
 
         Args:
             texturePath: The triangle texture path.
@@ -48,7 +48,7 @@ class Triangle2d:
 
     @overload
     def create(self, texturePath: str, bitmapSize: Optional[List[float]], origin: Optional[OsbOrigin]) -> Node2dInput:
-        """A new 2D triangle node
+        """Create a 2D triangle node with optional texture, origin and bitmap size.
 
         Args:
             texturePath: The triangle texture path.
@@ -62,7 +62,7 @@ class Triangle2d:
 
     @overload
     def create(self, options: Triangle2dCreateOptions) -> Node2dInput:
-        """A new 2D triangle node
+        """Create a 2D triangle node with optional texture, origin and bitmap size.
 
         Args:
             options: A `Triangle2d.create` request.
@@ -73,7 +73,7 @@ class Triangle2d:
         ...
 
     def create(self, *args: object, **kwargs: object) -> Node2dInput:
-        """A new 2D triangle node
+        """Create a 2D triangle node with optional texture, origin and bitmap size.
 
         Returns:
             A new 2D triangle node

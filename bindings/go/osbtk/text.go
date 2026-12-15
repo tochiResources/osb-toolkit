@@ -37,7 +37,9 @@ func (r TextAPILayoutRequest) Execute() (*TextLayoutResult, *http.Response, erro
 }
 
 /*
-Layout The laid-out glyphs
+Layout Lay out text against a bitmap glyph atlas and return positioned glyphs.
+
+Lay out text against a bitmap glyph atlas and return positioned glyphs.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return TextAPILayoutRequest
@@ -146,7 +148,9 @@ func (r TextAPIPlaneRequest) Execute() (*Node3dInput, *http.Response, error) {
 }
 
 /*
-Plane A text node ready for a scene
+Plane Create a 3D text node ready to add to a scene from laid-out glyphs.
+
+Create a 3D text node ready to add to a scene from laid-out glyphs.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return TextAPIPlaneRequest

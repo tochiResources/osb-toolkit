@@ -23,7 +23,7 @@ class Line2d:
 
     @overload
     def create(self, texturePath: str) -> Node2dInput:
-        """A new 2D line node
+        """Create a 2D line node referencing a line texture with optional origin and bitmap size.
 
         Args:
             texturePath: The line texture path.
@@ -35,7 +35,7 @@ class Line2d:
 
     @overload
     def create(self, texturePath: str, bitmapSize: Optional[List[float]]) -> Node2dInput:
-        """A new 2D line node
+        """Create a 2D line node referencing a line texture with optional origin and bitmap size.
 
         Args:
             texturePath: The line texture path.
@@ -48,7 +48,7 @@ class Line2d:
 
     @overload
     def create(self, texturePath: str, bitmapSize: Optional[List[float]], origin: Optional[OsbOrigin]) -> Node2dInput:
-        """A new 2D line node
+        """Create a 2D line node referencing a line texture with optional origin and bitmap size.
 
         Args:
             texturePath: The line texture path.
@@ -62,7 +62,7 @@ class Line2d:
 
     @overload
     def create(self, options: Line2dCreateOptions) -> Node2dInput:
-        """A new 2D line node
+        """Create a 2D line node referencing a line texture with optional origin and bitmap size.
 
         Args:
             options: A `Line2d.create` request.
@@ -73,7 +73,7 @@ class Line2d:
         ...
 
     def create(self, *args: object, **kwargs: object) -> Node2dInput:
-        """A new 2D line node
+        """Create a 2D line node referencing a line texture with optional origin and bitmap size.
 
         Returns:
             A new 2D line node

@@ -56,8 +56,9 @@ class Node3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Node3dInput:
-        """The updated 3D node
+        """Append a child node to a 3D group node and return the updated node.
 
+        Append a child node to a 3D group node and return the updated node.
 
         :param node3d_add_child_request: (required)
         :type node3d_add_child_request: Node3dAddChildRequest
@@ -122,8 +123,9 @@ class Node3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Node3dInput]:
-        """The updated 3D node
+        """Append a child node to a 3D group node and return the updated node.
 
+        Append a child node to a 3D group node and return the updated node.
 
         :param node3d_add_child_request: (required)
         :type node3d_add_child_request: Node3dAddChildRequest
@@ -188,8 +190,9 @@ class Node3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The updated 3D node
+        """Append a child node to a 3D group node and return the updated node.
 
+        Append a child node to a 3D group node and return the updated node.
 
         :param node3d_add_child_request: (required)
         :type node3d_add_child_request: Node3dAddChildRequest
@@ -326,8 +329,9 @@ class Node3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Node3dInput:
-        """An empty 3D group node
+        """Create an empty 3D group node with an optional name and layer.
 
+        Create an empty 3D group node with an optional name and layer.
 
         :param node3d_create_request: (required)
         :type node3d_create_request: Node3dCreateRequest
@@ -392,8 +396,9 @@ class Node3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Node3dInput]:
-        """An empty 3D group node
+        """Create an empty 3D group node with an optional name and layer.
 
+        Create an empty 3D group node with an optional name and layer.
 
         :param node3d_create_request: (required)
         :type node3d_create_request: Node3dCreateRequest
@@ -458,8 +463,9 @@ class Node3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """An empty 3D group node
+        """Create an empty 3D group node with an optional name and layer.
 
+        Create an empty 3D group node with an optional name and layer.
 
         :param node3d_create_request: (required)
         :type node3d_create_request: Node3dCreateRequest
@@ -596,8 +602,9 @@ class Node3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> TimeRangeResult:
-        """The node's keyframed span
+        """Return the 3D node subtree's keyframed time span.
 
+        Return the 3D node subtree's keyframed time span.
 
         :param node3d_time_range_request: (required)
         :type node3d_time_range_request: Node3dTimeRangeRequest
@@ -662,8 +669,9 @@ class Node3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[TimeRangeResult]:
-        """The node's keyframed span
+        """Return the 3D node subtree's keyframed time span.
 
+        Return the 3D node subtree's keyframed time span.
 
         :param node3d_time_range_request: (required)
         :type node3d_time_range_request: Node3dTimeRangeRequest
@@ -728,8 +736,9 @@ class Node3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The node's keyframed span
+        """Return the 3D node subtree's keyframed time span.
 
+        Return the 3D node subtree's keyframed time span.
 
         :param node3d_time_range_request: (required)
         :type node3d_time_range_request: Node3dTimeRangeRequest

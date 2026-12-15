@@ -53,8 +53,9 @@ class Triangle3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Node3dInput:
-        """A new 3D triangle node
+        """Create a 3D triangle node with optional texture, origin and bitmap size.
 
+        Create a 3D triangle node with optional texture, origin and bitmap size.
 
         :param triangle3d_create_request: (required)
         :type triangle3d_create_request: Triangle3dCreateRequest
@@ -119,8 +120,9 @@ class Triangle3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Node3dInput]:
-        """A new 3D triangle node
+        """Create a 3D triangle node with optional texture, origin and bitmap size.
 
+        Create a 3D triangle node with optional texture, origin and bitmap size.
 
         :param triangle3d_create_request: (required)
         :type triangle3d_create_request: Triangle3dCreateRequest
@@ -185,8 +187,9 @@ class Triangle3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """A new 3D triangle node
+        """Create a 3D triangle node with optional texture, origin and bitmap size.
 
+        Create a 3D triangle node with optional texture, origin and bitmap size.
 
         :param triangle3d_create_request: (required)
         :type triangle3d_create_request: Triangle3dCreateRequest

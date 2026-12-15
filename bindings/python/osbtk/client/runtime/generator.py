@@ -14,8 +14,8 @@ from ...models.fft_result import FftResult
 from ...models.generator_camera_create_request import GeneratorCameraCreateRequest
 from ...models.generator_context_info import GeneratorContextInfo
 from ...models.generator_context_request import GeneratorContextRequest
+from ...models.generator_group_request import GeneratorGroupRequest
 from ...models.generator_node_create_request import GeneratorNodeCreateRequest
-from ...models.generator_segment_request import GeneratorSegmentRequest
 from ...models.generator_sprite_create_request import GeneratorSpriteCreateRequest
 from ...models.get_fft_request import GetFftRequest
 from ...models.hit_objects_result import HitObjectsResult
@@ -46,7 +46,7 @@ from ...models.timing_points_result import TimingPointsResult
 from ...models.timing_tick_span_request import TimingTickSpanRequest
 from ...models.timing_ticks_result import TimingTicksResult
 from ...models.triangle3d_create_request import Triangle3dCreateRequest
-from ..options import BeatmapNameOptions, FftFrequencyOptions, GeneratorCameraCreateOptions, GeneratorContextOptions, GeneratorNodeCreateOptions, GeneratorSegmentOptions, GeneratorSpriteCreateOptions, GetFftOptions, LayerHandleOptions, Line3dCreateOptions, Mesh3dCreateOptions, PathOptions, RandomIntOptions, RandomOptions, RandomSeedOptions, SceneCreateOptions, SceneGenerateOptions, TextOptions, TimeOptions, TimingTickSpanOptions, Triangle3dCreateOptions, to_kwargs
+from ..options import BeatmapNameOptions, FftFrequencyOptions, GeneratorCameraCreateOptions, GeneratorContextOptions, GeneratorGroupOptions, GeneratorNodeCreateOptions, GeneratorSpriteCreateOptions, GetFftOptions, LayerHandleOptions, Line3dCreateOptions, Mesh3dCreateOptions, PathOptions, RandomIntOptions, RandomOptions, RandomSeedOptions, SceneCreateOptions, SceneGenerateOptions, TextOptions, TimeOptions, TimingTickSpanOptions, Triangle3dCreateOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
@@ -65,7 +65,7 @@ class Generator:
 
     @overload
     def add_dependency(self, path: str) -> None:
-        """Acknowledged
+        """Register a project-relative path as a generator dependency for host watching.
 
         Args:
             path: The input file path.
@@ -77,7 +77,7 @@ class Generator:
 
     @overload
     def add_dependency(self, options: PathOptions) -> None:
-        """Acknowledged
+        """Register a project-relative path as a generator dependency for host watching.
 
         Args:
             options: A request carrying a single file path.
@@ -88,7 +88,7 @@ class Generator:
         ...
 
     def add_dependency(self, *args: object, **kwargs: object) -> None:
-        """Acknowledged
+        """Register a project-relative path as a generator dependency for host watching.
 
         Returns:
             Acknowledged
@@ -97,7 +97,7 @@ class Generator:
         self._api.add_dependency(PathRequest(**to_kwargs(options)))
 
     def audio_duration(self) -> float:
-        """The loaded audio duration in milliseconds
+        """Return the duration of the runtime's loaded audio in milliseconds.
 
         Returns:
             The loaded audio duration in milliseconds
@@ -105,7 +105,7 @@ class Generator:
         return self._api.audio_duration().audio_duration
 
     def beatmap(self) -> Beatmap:
-        """The loaded beatmap, or null
+        """Return the currently selected beatmap, or null when none is loaded.
 
         Returns:
             The loaded beatmap, or null
@@ -113,7 +113,7 @@ class Generator:
         return self._api.beatmap()
 
     def beatmap_count(self) -> float:
-        """The number of loaded beatmaps
+        """Return the number of beatmaps loaded into the generator context.
 
         Returns:
             The number of loaded beatmaps
@@ -121,7 +121,7 @@ class Generator:
         return self._api.beatmap_count().value
 
     def beatmaps(self) -> BeatmapsResult:
-        """The loaded beatmaps
+        """Return every beatmap loaded into the generator context.
 
         Returns:
             The loaded beatmaps
@@ -129,7 +129,7 @@ class Generator:
         return self._api.beatmaps()
 
     def begin_transaction(self) -> None:
-        """Acknowledged
+        """Snapshot the current storyboard so later changes can be rolled back.
 
         Returns:
             Acknowledged
@@ -137,7 +137,7 @@ class Generator:
         self._api.begin_transaction()
 
     def commit_transaction(self) -> bool:
-        """Whether a transaction was committed
+        """Accept the most recent transaction snapshot and keep its changes.
 
         Returns:
             Whether a transaction was committed
@@ -146,7 +146,7 @@ class Generator:
 
     @overload
     def configure_context(self) -> GeneratorContextInfo:
-        """The updated generator context metadata
+        """Update the generator context paths, name, storyboard folder and RNG seed.
 
         Returns:
             The updated generator context metadata
@@ -155,7 +155,7 @@ class Generator:
 
     @overload
     def configure_context(self, baseName: Optional[str]) -> GeneratorContextInfo:
-        """The updated generator context metadata
+        """Update the generator context paths, name, storyboard folder and RNG seed.
 
         Args:
             baseName: The script base identifier.
@@ -167,7 +167,7 @@ class Generator:
 
     @overload
     def configure_context(self, baseName: Optional[str], mapsetPath: Optional[str]) -> GeneratorContextInfo:
-        """The updated generator context metadata
+        """Update the generator context paths, name, storyboard folder and RNG seed.
 
         Args:
             baseName: The script base identifier.
@@ -180,7 +180,7 @@ class Generator:
 
     @overload
     def configure_context(self, baseName: Optional[str], mapsetPath: Optional[str], multithreaded: Optional[bool]) -> GeneratorContextInfo:
-        """The updated generator context metadata
+        """Update the generator context paths, name, storyboard folder and RNG seed.
 
         Args:
             baseName: The script base identifier.
@@ -194,7 +194,7 @@ class Generator:
 
     @overload
     def configure_context(self, baseName: Optional[str], mapsetPath: Optional[str], multithreaded: Optional[bool], name: Optional[str]) -> GeneratorContextInfo:
-        """The updated generator context metadata
+        """Update the generator context paths, name, storyboard folder and RNG seed.
 
         Args:
             baseName: The script base identifier.
@@ -209,7 +209,7 @@ class Generator:
 
     @overload
     def configure_context(self, baseName: Optional[str], mapsetPath: Optional[str], multithreaded: Optional[bool], name: Optional[str], projectPath: Optional[str]) -> GeneratorContextInfo:
-        """The updated generator context metadata
+        """Update the generator context paths, name, storyboard folder and RNG seed.
 
         Args:
             baseName: The script base identifier.
@@ -225,7 +225,7 @@ class Generator:
 
     @overload
     def configure_context(self, baseName: Optional[str], mapsetPath: Optional[str], multithreaded: Optional[bool], name: Optional[str], projectPath: Optional[str], randomSeed: Optional[int]) -> GeneratorContextInfo:
-        """The updated generator context metadata
+        """Update the generator context paths, name, storyboard folder and RNG seed.
 
         Args:
             baseName: The script base identifier.
@@ -242,7 +242,7 @@ class Generator:
 
     @overload
     def configure_context(self, baseName: Optional[str], mapsetPath: Optional[str], multithreaded: Optional[bool], name: Optional[str], projectPath: Optional[str], randomSeed: Optional[int], storyboardFolder: Optional[str]) -> GeneratorContextInfo:
-        """The updated generator context metadata
+        """Update the generator context paths, name, storyboard folder and RNG seed.
 
         Args:
             baseName: The script base identifier.
@@ -260,7 +260,7 @@ class Generator:
 
     @overload
     def configure_context(self, options: GeneratorContextOptions) -> GeneratorContextInfo:
-        """The updated generator context metadata
+        """Update the generator context paths, name, storyboard folder and RNG seed.
 
         Args:
             options: Configure generator context paths and metadata.
@@ -271,7 +271,7 @@ class Generator:
         ...
 
     def configure_context(self, *args: object, **kwargs: object) -> GeneratorContextInfo:
-        """The updated generator context metadata
+        """Update the generator context paths, name, storyboard folder and RNG seed.
 
         Returns:
             The updated generator context metadata
@@ -280,7 +280,7 @@ class Generator:
         return self._api.configure_context(GeneratorContextRequest(**to_kwargs(options)))
 
     def context_info(self) -> GeneratorContextInfo:
-        """The generator context metadata
+        """Return the generator context metadata, log and tracked dependencies.
 
         Returns:
             The generator context metadata
@@ -289,7 +289,7 @@ class Generator:
 
     @overload
     def control_point_at(self, time: float) -> ControlPoint:
-        """The active control point, or null
+        """Return the control point active in the loaded beatmap at a time.
 
         Args:
             time: The time in milliseconds.
@@ -301,7 +301,7 @@ class Generator:
 
     @overload
     def control_point_at(self, options: TimeOptions) -> ControlPoint:
-        """The active control point, or null
+        """Return the control point active in the loaded beatmap at a time.
 
         Args:
             options: A time query.
@@ -312,7 +312,7 @@ class Generator:
         ...
 
     def control_point_at(self, *args: object, **kwargs: object) -> ControlPoint:
-        """The active control point, or null
+        """Return the control point active in the loaded beatmap at a time.
 
         Returns:
             The active control point, or null
@@ -321,7 +321,7 @@ class Generator:
         return self._api.control_point_at(TimeRequest(**to_kwargs(options)))
 
     def control_points(self) -> ControlPointsResult:
-        """The active beatmap's control points
+        """Return all control points from the loaded beatmap.
 
         Returns:
             The active beatmap's control points
@@ -330,7 +330,7 @@ class Generator:
 
     @overload
     def create_camera(self, dimension: SceneKind) -> SceneCameraValue:
-        """A new 2D or 3D camera value
+        """Create a 2D or 3D camera reference value for use in a scene.
 
         Args:
             dimension: The scene dimension.
@@ -342,7 +342,7 @@ class Generator:
 
     @overload
     def create_camera(self, dimension: SceneKind, kind: Optional[Camera3dKind]) -> SceneCameraValue:
-        """A new 2D or 3D camera value
+        """Create a 2D or 3D camera reference value for use in a scene.
 
         Args:
             dimension: The scene dimension.
@@ -355,7 +355,7 @@ class Generator:
 
     @overload
     def create_camera(self, options: GeneratorCameraCreateOptions) -> SceneCameraValue:
-        """A new 2D or 3D camera value
+        """Create a 2D or 3D camera reference value for use in a scene.
 
         Args:
             options: A `Generator.createCamera` request.
@@ -366,7 +366,7 @@ class Generator:
         ...
 
     def create_camera(self, *args: object, **kwargs: object) -> SceneCameraValue:
-        """A new 2D or 3D camera value
+        """Create a 2D or 3D camera reference value for use in a scene.
 
         Returns:
             A new 2D or 3D camera value
@@ -375,8 +375,41 @@ class Generator:
         return self._api.create_camera(GeneratorCameraCreateRequest(**to_kwargs(options)))
 
     @overload
+    def create_group(self, parent: LayerHandle) -> int:
+        """Create an anonymous nested child group beneath the specified parent layer or group.
+
+        Args:
+            parent: The parent layer or group handle.
+
+        Returns:
+            The new group handle
+        """
+        ...
+
+    @overload
+    def create_group(self, options: GeneratorGroupOptions) -> int:
+        """Create an anonymous nested child group beneath the specified parent layer or group.
+
+        Args:
+            options: A `Generator.createGroup` request.
+
+        Returns:
+            The new group handle
+        """
+        ...
+
+    def create_group(self, *args: object, **kwargs: object) -> int:
+        """Create an anonymous nested child group beneath the specified parent layer or group.
+
+        Returns:
+            The new group handle
+        """
+        options = args[0] if args and isinstance(args[0], GeneratorGroupOptions) else GeneratorGroupOptions(*args, **kwargs)
+        return self._api.create_group(GeneratorGroupRequest(**to_kwargs(options))).layer
+
+    @overload
     def create_layer(self, name: str) -> int:
-        """The layer handle
+        """Create a named layer with an optional osu! layer assignment and reject duplicate names.
 
         Args:
             name: The layer name.
@@ -387,11 +420,24 @@ class Generator:
         ...
 
     @overload
-    def create_layer(self, options: LayerHandleOptions) -> int:
-        """The layer handle
+    def create_layer(self, name: str, osbLayer: Optional[OsbLayer]) -> int:
+        """Create a named layer with an optional osu! layer assignment and reject duplicate names.
 
         Args:
-            options: Resolve (or create) a layer by name.
+            name: The layer name.
+            osbLayer: The `osbLayer` value.
+
+        Returns:
+            The layer handle
+        """
+        ...
+
+    @overload
+    def create_layer(self, options: LayerHandleOptions) -> int:
+        """Create a named layer with an optional osu! layer assignment and reject duplicate names.
+
+        Args:
+            options: Create or resolve a layer by name.
 
         Returns:
             The layer handle
@@ -399,7 +445,7 @@ class Generator:
         ...
 
     def create_layer(self, *args: object, **kwargs: object) -> int:
-        """The layer handle
+        """Create a named layer with an optional osu! layer assignment and reject duplicate names.
 
         Returns:
             The layer handle
@@ -409,7 +455,7 @@ class Generator:
 
     @overload
     def create_line(self, texturePath: str) -> Node3dInput:
-        """A new 3D line node
+        """Create a 3D line node referencing a line texture and optional thickness metadata.
 
         Args:
             texturePath: The line texture path.
@@ -421,7 +467,7 @@ class Generator:
 
     @overload
     def create_line(self, texturePath: str, bitmapSize: Optional[List[float]]) -> Node3dInput:
-        """A new 3D line node
+        """Create a 3D line node referencing a line texture and optional thickness metadata.
 
         Args:
             texturePath: The line texture path.
@@ -434,7 +480,7 @@ class Generator:
 
     @overload
     def create_line(self, texturePath: str, bitmapSize: Optional[List[float]], origin: Optional[int]) -> Node3dInput:
-        """A new 3D line node
+        """Create a 3D line node referencing a line texture and optional thickness metadata.
 
         Args:
             texturePath: The line texture path.
@@ -448,7 +494,7 @@ class Generator:
 
     @overload
     def create_line(self, options: Line3dCreateOptions) -> Node3dInput:
-        """A new 3D line node
+        """Create a 3D line node referencing a line texture and optional thickness metadata.
 
         Args:
             options: A `Line3d.create` request.
@@ -459,7 +505,7 @@ class Generator:
         ...
 
     def create_line(self, *args: object, **kwargs: object) -> Node3dInput:
-        """A new 3D line node
+        """Create a 3D line node referencing a line texture and optional thickness metadata.
 
         Returns:
             A new 3D line node
@@ -469,7 +515,7 @@ class Generator:
 
     @overload
     def create_mesh(self) -> Node3dInput:
-        """A new 3D mesh node
+        """Create a 3D mesh node referencing a mesh texture and optional bitmap size.
 
         Returns:
             A new 3D mesh node
@@ -478,7 +524,7 @@ class Generator:
 
     @overload
     def create_mesh(self, name: Optional[str]) -> Node3dInput:
-        """A new 3D mesh node
+        """Create a 3D mesh node referencing a mesh texture and optional bitmap size.
 
         Args:
             name: A label for debugging.
@@ -490,7 +536,7 @@ class Generator:
 
     @overload
     def create_mesh(self, options: Mesh3dCreateOptions) -> Node3dInput:
-        """A new 3D mesh node
+        """Create a 3D mesh node referencing a mesh texture and optional bitmap size.
 
         Args:
             options: A `Mesh3d.create` request.
@@ -501,7 +547,7 @@ class Generator:
         ...
 
     def create_mesh(self, *args: object, **kwargs: object) -> Node3dInput:
-        """A new 3D mesh node
+        """Create a 3D mesh node referencing a mesh texture and optional bitmap size.
 
         Returns:
             A new 3D mesh node
@@ -511,7 +557,7 @@ class Generator:
 
     @overload
     def create_node(self, dimension: SceneKind) -> SceneNodeValue:
-        """A new 2D or 3D node value
+        """Create a 2D or 3D scene node value of the requested dimension.
 
         Args:
             dimension: The scene dimension.
@@ -523,7 +569,7 @@ class Generator:
 
     @overload
     def create_node(self, dimension: SceneKind, layer: Optional[OsbLayer]) -> SceneNodeValue:
-        """A new 2D or 3D node value
+        """Create a 2D or 3D scene node value of the requested dimension.
 
         Args:
             dimension: The scene dimension.
@@ -536,7 +582,7 @@ class Generator:
 
     @overload
     def create_node(self, dimension: SceneKind, layer: Optional[OsbLayer], name: Optional[str]) -> SceneNodeValue:
-        """A new 2D or 3D node value
+        """Create a 2D or 3D scene node value of the requested dimension.
 
         Args:
             dimension: The scene dimension.
@@ -550,7 +596,7 @@ class Generator:
 
     @overload
     def create_node(self, options: GeneratorNodeCreateOptions) -> SceneNodeValue:
-        """A new 2D or 3D node value
+        """Create a 2D or 3D scene node value of the requested dimension.
 
         Args:
             options: A `Generator.createNode` request.
@@ -561,7 +607,7 @@ class Generator:
         ...
 
     def create_node(self, *args: object, **kwargs: object) -> SceneNodeValue:
-        """A new 2D or 3D node value
+        """Create a 2D or 3D scene node value of the requested dimension.
 
         Returns:
             A new 2D or 3D node value
@@ -571,7 +617,7 @@ class Generator:
 
     @overload
     def create_scene(self, kind: SceneKind) -> SceneInput:
-        """An empty scene value
+        """Create an empty 2D or 3D scene value for building a baked storyboard.
 
         Args:
             kind: The dimension of the empty scene.
@@ -583,7 +629,7 @@ class Generator:
 
     @overload
     def create_scene(self, options: SceneCreateOptions) -> SceneInput:
-        """An empty scene value
+        """Create an empty 2D or 3D scene value for building a baked storyboard.
 
         Args:
             options: A `Generator.createScene` request: the scene dimension.
@@ -594,7 +640,7 @@ class Generator:
         ...
 
     def create_scene(self, *args: object, **kwargs: object) -> SceneInput:
-        """An empty scene value
+        """Create an empty 2D or 3D scene value for building a baked storyboard.
 
         Returns:
             An empty scene value
@@ -603,41 +649,8 @@ class Generator:
         return self._api.create_scene(SceneCreateRequest(**to_kwargs(options)))
 
     @overload
-    def create_segment(self, parent: LayerHandle) -> int:
-        """The new segment handle
-
-        Args:
-            parent: The parent layer handle.
-
-        Returns:
-            The new segment handle
-        """
-        ...
-
-    @overload
-    def create_segment(self, options: GeneratorSegmentOptions) -> int:
-        """The new segment handle
-
-        Args:
-            options: A `Generator.createSegment` request.
-
-        Returns:
-            The new segment handle
-        """
-        ...
-
-    def create_segment(self, *args: object, **kwargs: object) -> int:
-        """The new segment handle
-
-        Returns:
-            The new segment handle
-        """
-        options = args[0] if args and isinstance(args[0], GeneratorSegmentOptions) else GeneratorSegmentOptions(*args, **kwargs)
-        return self._api.create_segment(GeneratorSegmentRequest(**to_kwargs(options))).layer
-
-    @overload
     def create_sprite(self, dimension: SceneKind, texturePath: str) -> SceneNodeValue:
-        """A new 2D or 3D sprite node value
+        """Create a 2D or 3D sprite node value of the requested dimension.
 
         Args:
             dimension: The scene dimension.
@@ -650,7 +663,7 @@ class Generator:
 
     @overload
     def create_sprite(self, dimension: SceneKind, texturePath: str, additive: Optional[bool]) -> SceneNodeValue:
-        """A new 2D or 3D sprite node value
+        """Create a 2D or 3D sprite node value of the requested dimension.
 
         Args:
             dimension: The scene dimension.
@@ -664,7 +677,7 @@ class Generator:
 
     @overload
     def create_sprite(self, dimension: SceneKind, texturePath: str, additive: Optional[bool], origin: Optional[OsbOrigin]) -> SceneNodeValue:
-        """A new 2D or 3D sprite node value
+        """Create a 2D or 3D sprite node value of the requested dimension.
 
         Args:
             dimension: The scene dimension.
@@ -679,7 +692,7 @@ class Generator:
 
     @overload
     def create_sprite(self, dimension: SceneKind, texturePath: str, additive: Optional[bool], origin: Optional[OsbOrigin], origin3d: Optional[int]) -> SceneNodeValue:
-        """A new 2D or 3D sprite node value
+        """Create a 2D or 3D sprite node value of the requested dimension.
 
         Args:
             dimension: The scene dimension.
@@ -695,7 +708,7 @@ class Generator:
 
     @overload
     def create_sprite(self, options: GeneratorSpriteCreateOptions) -> SceneNodeValue:
-        """A new 2D or 3D sprite node value
+        """Create a 2D or 3D sprite node value of the requested dimension.
 
         Args:
             options: A `Generator.createSprite` request.
@@ -706,7 +719,7 @@ class Generator:
         ...
 
     def create_sprite(self, *args: object, **kwargs: object) -> SceneNodeValue:
-        """A new 2D or 3D sprite node value
+        """Create a 2D or 3D sprite node value of the requested dimension.
 
         Returns:
             A new 2D or 3D sprite node value
@@ -716,7 +729,7 @@ class Generator:
 
     @overload
     def create_triangle(self, texturePath: str) -> Node3dInput:
-        """A new 3D triangle node
+        """Create a 3D triangle node referencing a triangle texture.
 
         Args:
             texturePath: The triangle texture path.
@@ -728,7 +741,7 @@ class Generator:
 
     @overload
     def create_triangle(self, texturePath: str, bitmapSize: Optional[List[float]]) -> Node3dInput:
-        """A new 3D triangle node
+        """Create a 3D triangle node referencing a triangle texture.
 
         Args:
             texturePath: The triangle texture path.
@@ -741,7 +754,7 @@ class Generator:
 
     @overload
     def create_triangle(self, texturePath: str, bitmapSize: Optional[List[float]], origin: Optional[int]) -> Node3dInput:
-        """A new 3D triangle node
+        """Create a 3D triangle node referencing a triangle texture.
 
         Args:
             texturePath: The triangle texture path.
@@ -755,7 +768,7 @@ class Generator:
 
     @overload
     def create_triangle(self, options: Triangle3dCreateOptions) -> Node3dInput:
-        """A new 3D triangle node
+        """Create a 3D triangle node referencing a triangle texture.
 
         Args:
             options: A `Triangle3d.create` request.
@@ -766,7 +779,7 @@ class Generator:
         ...
 
     def create_triangle(self, *args: object, **kwargs: object) -> Node3dInput:
-        """A new 3D triangle node
+        """Create a 3D triangle node referencing a triangle texture.
 
         Returns:
             A new 3D triangle node
@@ -776,7 +789,7 @@ class Generator:
 
     @overload
     def create_world(self, kind: SceneKind) -> SceneInput:
-        """An empty world value
+        """Create an empty world value for composing scene geometry.
 
         Args:
             kind: The dimension of the empty scene.
@@ -788,7 +801,7 @@ class Generator:
 
     @overload
     def create_world(self, options: SceneCreateOptions) -> SceneInput:
-        """An empty world value
+        """Create an empty world value for composing scene geometry.
 
         Args:
             options: A `Generator.createScene` request: the scene dimension.
@@ -799,7 +812,7 @@ class Generator:
         ...
 
     def create_world(self, *args: object, **kwargs: object) -> SceneInput:
-        """An empty world value
+        """Create an empty world value for composing scene geometry.
 
         Returns:
             An empty world value
@@ -808,7 +821,7 @@ class Generator:
         return self._api.create_world(SceneCreateRequest(**to_kwargs(options)))
 
     def generate(self) -> Storyboard:
-        """The built storyboard model
+        """Build and return the storyboard model authored through the generator runtime.
 
         Returns:
             The built storyboard model
@@ -817,7 +830,7 @@ class Generator:
 
     @overload
     def generate_scene(self, scene: SceneInput) -> Storyboard:
-        """The baked storyboard model
+        """Bake a 2D or 3D scene into a storyboard model.
 
         Args:
             scene: The 2D or 3D scene.
@@ -829,7 +842,7 @@ class Generator:
 
     @overload
     def generate_scene(self, options: SceneGenerateOptions) -> Storyboard:
-        """The baked storyboard model
+        """Bake a 2D or 3D scene into a storyboard model.
 
         Args:
             options: A `Generator.generateScene` request: the scene to bake.
@@ -840,7 +853,7 @@ class Generator:
         ...
 
     def generate_scene(self, *args: object, **kwargs: object) -> Storyboard:
-        """The baked storyboard model
+        """Bake a 2D or 3D scene into a storyboard model.
 
         Returns:
             The baked storyboard model
@@ -850,7 +863,7 @@ class Generator:
 
     @overload
     def get_beatmap(self, name: str) -> Beatmap:
-        """The named beatmap, or null
+        """Return a loaded beatmap by difficulty name, or null when it is missing.
 
         Args:
             name: The beatmap difficulty name (`version`).
@@ -862,7 +875,7 @@ class Generator:
 
     @overload
     def get_beatmap(self, options: BeatmapNameOptions) -> Beatmap:
-        """The named beatmap, or null
+        """Return a loaded beatmap by difficulty name, or null when it is missing.
 
         Args:
             options: A request naming a beatmap difficulty.
@@ -873,7 +886,7 @@ class Generator:
         ...
 
     def get_beatmap(self, *args: object, **kwargs: object) -> Beatmap:
-        """The named beatmap, or null
+        """Return a loaded beatmap by difficulty name, or null when it is missing.
 
         Returns:
             The named beatmap, or null
@@ -883,7 +896,7 @@ class Generator:
 
     @overload
     def get_bitmap(self, path: str) -> BitmapInfo:
-        """The image dimensions at an arbitrary path
+        """Read image dimensions and metadata from an arbitrary file path.
 
         Args:
             path: The input file path.
@@ -895,7 +908,7 @@ class Generator:
 
     @overload
     def get_bitmap(self, options: PathOptions) -> BitmapInfo:
-        """The image dimensions at an arbitrary path
+        """Read image dimensions and metadata from an arbitrary file path.
 
         Args:
             options: A request carrying a single file path.
@@ -906,7 +919,7 @@ class Generator:
         ...
 
     def get_bitmap(self, *args: object, **kwargs: object) -> BitmapInfo:
-        """The image dimensions at an arbitrary path
+        """Read image dimensions and metadata from an arbitrary file path.
 
         Returns:
             The image dimensions at an arbitrary path
@@ -916,7 +929,7 @@ class Generator:
 
     @overload
     def get_fft(self, time: float, magnitudes: int) -> FftResult:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
 
         Args:
             time: Sample time in milliseconds.
@@ -929,7 +942,7 @@ class Generator:
 
     @overload
     def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float]) -> FftResult:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
 
         Args:
             time: Sample time in milliseconds.
@@ -943,7 +956,7 @@ class Generator:
 
     @overload
     def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[Easing]) -> FftResult:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
 
         Args:
             time: Sample time in milliseconds.
@@ -958,7 +971,7 @@ class Generator:
 
     @overload
     def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[Easing], floatingPointValues: Optional[int]) -> FftResult:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
 
         Args:
             time: Sample time in milliseconds.
@@ -974,7 +987,7 @@ class Generator:
 
     @overload
     def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[Easing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float]) -> FftResult:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
 
         Args:
             time: Sample time in milliseconds.
@@ -991,7 +1004,7 @@ class Generator:
 
     @overload
     def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[Easing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int]) -> FftResult:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
 
         Args:
             time: Sample time in milliseconds.
@@ -1009,7 +1022,7 @@ class Generator:
 
     @overload
     def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[Easing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int], path: Optional[str]) -> FftResult:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
 
         Args:
             time: Sample time in milliseconds.
@@ -1028,7 +1041,7 @@ class Generator:
 
     @overload
     def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[Easing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int], path: Optional[str], splitChannels: Optional[bool]) -> FftResult:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
 
         Args:
             time: Sample time in milliseconds.
@@ -1048,7 +1061,7 @@ class Generator:
 
     @overload
     def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[Easing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int], path: Optional[str], splitChannels: Optional[bool], stretch: Optional[float]) -> FftResult:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
 
         Args:
             time: Sample time in milliseconds.
@@ -1069,7 +1082,7 @@ class Generator:
 
     @overload
     def get_fft(self, options: GetFftOptions) -> FftResult:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
 
         Args:
             options: An FFT request against the runtime's loaded audio.
@@ -1080,7 +1093,7 @@ class Generator:
         ...
 
     def get_fft(self, *args: object, **kwargs: object) -> FftResult:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
 
         Returns:
             The FFT magnitudes
@@ -1090,7 +1103,7 @@ class Generator:
 
     @overload
     def get_fft_frequency(self) -> float:
-        """The FFT frequency in hertz
+        """Return the dominant or custom FFT frequency for the loaded audio.
 
         Returns:
             The FFT frequency in hertz
@@ -1099,7 +1112,7 @@ class Generator:
 
     @overload
     def get_fft_frequency(self, customFrequency: Optional[float]) -> float:
-        """The FFT frequency in hertz
+        """Return the dominant or custom FFT frequency for the loaded audio.
 
         Args:
             customFrequency: A positive custom frequency override in hertz.
@@ -1111,7 +1124,7 @@ class Generator:
 
     @overload
     def get_fft_frequency(self, customFrequency: Optional[float], path: Optional[str]) -> float:
-        """The FFT frequency in hertz
+        """Return the dominant or custom FFT frequency for the loaded audio.
 
         Args:
             customFrequency: A positive custom frequency override in hertz.
@@ -1124,7 +1137,7 @@ class Generator:
 
     @overload
     def get_fft_frequency(self, options: FftFrequencyOptions) -> float:
-        """The FFT frequency in hertz
+        """Return the dominant or custom FFT frequency for the loaded audio.
 
         Args:
             options: Query the FFT frequency for an audio path or custom override.
@@ -1135,7 +1148,7 @@ class Generator:
         ...
 
     def get_fft_frequency(self, *args: object, **kwargs: object) -> float:
-        """The FFT frequency in hertz
+        """Return the dominant or custom FFT frequency for the loaded audio.
 
         Returns:
             The FFT frequency in hertz
@@ -1145,7 +1158,7 @@ class Generator:
 
     @overload
     def get_layer(self, name: str) -> int:
-        """The layer handle
+        """Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
 
         Args:
             name: The layer name.
@@ -1156,11 +1169,24 @@ class Generator:
         ...
 
     @overload
-    def get_layer(self, options: LayerHandleOptions) -> int:
-        """The layer handle
+    def get_layer(self, name: str, osbLayer: Optional[OsbLayer]) -> int:
+        """Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
 
         Args:
-            options: Resolve (or create) a layer by name.
+            name: The layer name.
+            osbLayer: The `osbLayer` value.
+
+        Returns:
+            The layer handle
+        """
+        ...
+
+    @overload
+    def get_layer(self, options: LayerHandleOptions) -> int:
+        """Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
+
+        Args:
+            options: Create or resolve a layer by name.
 
         Returns:
             The layer handle
@@ -1168,7 +1194,7 @@ class Generator:
         ...
 
     def get_layer(self, *args: object, **kwargs: object) -> int:
-        """The layer handle
+        """Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
 
         Returns:
             The layer handle
@@ -1178,7 +1204,7 @@ class Generator:
 
     @overload
     def get_mapset_bitmap(self, path: str) -> BitmapInfo:
-        """The mapset image dimensions
+        """Read image dimensions from a path relative to the mapset root.
 
         Args:
             path: The input file path.
@@ -1190,7 +1216,7 @@ class Generator:
 
     @overload
     def get_mapset_bitmap(self, options: PathOptions) -> BitmapInfo:
-        """The mapset image dimensions
+        """Read image dimensions from a path relative to the mapset root.
 
         Args:
             options: A request carrying a single file path.
@@ -1201,7 +1227,7 @@ class Generator:
         ...
 
     def get_mapset_bitmap(self, *args: object, **kwargs: object) -> BitmapInfo:
-        """The mapset image dimensions
+        """Read image dimensions from a path relative to the mapset root.
 
         Returns:
             The mapset image dimensions
@@ -1211,7 +1237,7 @@ class Generator:
 
     @overload
     def get_project_bitmap(self, path: str) -> BitmapInfo:
-        """The project image dimensions
+        """Read image dimensions from a path relative to the project root.
 
         Args:
             path: The input file path.
@@ -1223,7 +1249,7 @@ class Generator:
 
     @overload
     def get_project_bitmap(self, options: PathOptions) -> BitmapInfo:
-        """The project image dimensions
+        """Read image dimensions from a path relative to the project root.
 
         Args:
             options: A request carrying a single file path.
@@ -1234,7 +1260,7 @@ class Generator:
         ...
 
     def get_project_bitmap(self, *args: object, **kwargs: object) -> BitmapInfo:
-        """The project image dimensions
+        """Read image dimensions from a path relative to the project root.
 
         Returns:
             The project image dimensions
@@ -1243,7 +1269,7 @@ class Generator:
         return self._api.get_project_bitmap(PathRequest(**to_kwargs(options)))
 
     def hit_objects(self) -> HitObjectsResult:
-        """The active beatmap's hit objects
+        """Return the hit objects from the loaded beatmap.
 
         Returns:
             The active beatmap's hit objects
@@ -1252,7 +1278,7 @@ class Generator:
 
     @overload
     def import_osb(self, text: str) -> int:
-        """The sprite count after import
+        """Import .osb storyboard text into the active storyboard and return its sprite count.
 
         Args:
             text: The text payload.
@@ -1264,7 +1290,7 @@ class Generator:
 
     @overload
     def import_osb(self, options: TextOptions) -> int:
-        """The sprite count after import
+        """Import .osb storyboard text into the active storyboard and return its sprite count.
 
         Args:
             options: A request carrying a block of text (an effect script, `.osu` or `.osb`).
@@ -1275,7 +1301,7 @@ class Generator:
         ...
 
     def import_osb(self, *args: object, **kwargs: object) -> int:
-        """The sprite count after import
+        """Import .osb storyboard text into the active storyboard and return its sprite count.
 
         Returns:
             The sprite count after import
@@ -1285,7 +1311,7 @@ class Generator:
 
     @overload
     def is_watched(self, path: str) -> bool:
-        """Whether the path is a registered dependency
+        """Return whether a path is registered as a generator dependency.
 
         Args:
             path: The input file path.
@@ -1297,7 +1323,7 @@ class Generator:
 
     @overload
     def is_watched(self, options: PathOptions) -> bool:
-        """Whether the path is a registered dependency
+        """Return whether a path is registered as a generator dependency.
 
         Args:
             options: A request carrying a single file path.
@@ -1308,7 +1334,7 @@ class Generator:
         ...
 
     def is_watched(self, *args: object, **kwargs: object) -> bool:
-        """Whether the path is a registered dependency
+        """Return whether a path is registered as a generator dependency.
 
         Returns:
             Whether the path is a registered dependency
@@ -1318,7 +1344,7 @@ class Generator:
 
     @overload
     def layer_handle(self, name: str) -> int:
-        """The layer handle
+        """Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
 
         Args:
             name: The layer name.
@@ -1329,11 +1355,24 @@ class Generator:
         ...
 
     @overload
-    def layer_handle(self, options: LayerHandleOptions) -> int:
-        """The layer handle
+    def layer_handle(self, name: str, osbLayer: Optional[OsbLayer]) -> int:
+        """Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
 
         Args:
-            options: Resolve (or create) a layer by name.
+            name: The layer name.
+            osbLayer: The `osbLayer` value.
+
+        Returns:
+            The layer handle
+        """
+        ...
+
+    @overload
+    def layer_handle(self, options: LayerHandleOptions) -> int:
+        """Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
+
+        Args:
+            options: Create or resolve a layer by name.
 
         Returns:
             The layer handle
@@ -1341,7 +1380,7 @@ class Generator:
         ...
 
     def layer_handle(self, *args: object, **kwargs: object) -> int:
-        """The layer handle
+        """Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
 
         Returns:
             The layer handle
@@ -1351,7 +1390,7 @@ class Generator:
 
     @overload
     def load_audio(self, path: str) -> float:
-        """The loaded audio duration in milliseconds
+        """Load a WAV audio file into the generator context and return its duration.
 
         Args:
             path: The input file path.
@@ -1363,7 +1402,7 @@ class Generator:
 
     @overload
     def load_audio(self, options: PathOptions) -> float:
-        """The loaded audio duration in milliseconds
+        """Load a WAV audio file into the generator context and return its duration.
 
         Args:
             options: A request carrying a single file path.
@@ -1374,7 +1413,7 @@ class Generator:
         ...
 
     def load_audio(self, *args: object, **kwargs: object) -> float:
-        """The loaded audio duration in milliseconds
+        """Load a WAV audio file into the generator context and return its duration.
 
         Returns:
             The loaded audio duration in milliseconds
@@ -1384,7 +1423,7 @@ class Generator:
 
     @overload
     def load_beatmap(self, text: str) -> LoadBeatmapResult:
-        """A summary of the loaded beatmap
+        """Parse .osu text and make it the active beatmap.
 
         Args:
             text: The text payload.
@@ -1396,7 +1435,7 @@ class Generator:
 
     @overload
     def load_beatmap(self, options: TextOptions) -> LoadBeatmapResult:
-        """A summary of the loaded beatmap
+        """Parse .osu text and make it the active beatmap.
 
         Args:
             options: A request carrying a block of text (an effect script, `.osu` or `.osb`).
@@ -1407,7 +1446,7 @@ class Generator:
         ...
 
     def load_beatmap(self, *args: object, **kwargs: object) -> LoadBeatmapResult:
-        """A summary of the loaded beatmap
+        """Parse .osu text and make it the active beatmap.
 
         Returns:
             A summary of the loaded beatmap
@@ -1417,7 +1456,7 @@ class Generator:
 
     @overload
     def load_beatmap_file(self, path: str) -> LoadBeatmapResult:
-        """A summary of the loaded beatmap
+        """Parse a .osu file and make it the active beatmap.
 
         Args:
             path: The input file path.
@@ -1429,7 +1468,7 @@ class Generator:
 
     @overload
     def load_beatmap_file(self, options: PathOptions) -> LoadBeatmapResult:
-        """A summary of the loaded beatmap
+        """Parse a .osu file and make it the active beatmap.
 
         Args:
             options: A request carrying a single file path.
@@ -1440,7 +1479,7 @@ class Generator:
         ...
 
     def load_beatmap_file(self, *args: object, **kwargs: object) -> LoadBeatmapResult:
-        """A summary of the loaded beatmap
+        """Parse a .osu file and make it the active beatmap.
 
         Returns:
             A summary of the loaded beatmap
@@ -1450,7 +1489,7 @@ class Generator:
 
     @overload
     def load_mapset(self, path: str) -> BeatmapsResult:
-        """The beatmaps loaded from the mapset directory
+        """Load every .osu file from a mapset directory into the context.
 
         Args:
             path: The input file path.
@@ -1462,7 +1501,7 @@ class Generator:
 
     @overload
     def load_mapset(self, options: PathOptions) -> BeatmapsResult:
-        """The beatmaps loaded from the mapset directory
+        """Load every .osu file from a mapset directory into the context.
 
         Args:
             options: A request carrying a single file path.
@@ -1473,7 +1512,7 @@ class Generator:
         ...
 
     def load_mapset(self, *args: object, **kwargs: object) -> BeatmapsResult:
-        """The beatmaps loaded from the mapset directory
+        """Load every .osu file from a mapset directory into the context.
 
         Returns:
             The beatmaps loaded from the mapset directory
@@ -1483,7 +1522,7 @@ class Generator:
 
     @overload
     def log(self, text: str) -> None:
-        """Acknowledged
+        """Append a line to the generator log.
 
         Args:
             text: The text payload.
@@ -1495,7 +1534,7 @@ class Generator:
 
     @overload
     def log(self, options: TextOptions) -> None:
-        """Acknowledged
+        """Append a line to the generator log.
 
         Args:
             options: A request carrying a block of text (an effect script, `.osu` or `.osb`).
@@ -1506,7 +1545,7 @@ class Generator:
         ...
 
     def log(self, *args: object, **kwargs: object) -> None:
-        """Acknowledged
+        """Append a line to the generator log.
 
         Returns:
             Acknowledged
@@ -1515,7 +1554,7 @@ class Generator:
         self._api.log(TextRequest(**to_kwargs(options)))
 
     def log_text(self) -> str:
-        """The generator log text
+        """Return the accumulated generator log text.
 
         Returns:
             The generator log text
@@ -1524,7 +1563,7 @@ class Generator:
 
     @overload
     def random(self, max: float, min: float) -> float:
-        """A deterministic random value
+        """Return a deterministic random number in the requested range.
 
         Args:
             max: The exclusive upper bound.
@@ -1537,7 +1576,7 @@ class Generator:
 
     @overload
     def random(self, options: RandomOptions) -> float:
-        """A deterministic random value
+        """Return a deterministic random number in the requested range.
 
         Args:
             options: A deterministic random request.
@@ -1548,7 +1587,7 @@ class Generator:
         ...
 
     def random(self, *args: object, **kwargs: object) -> float:
-        """A deterministic random value
+        """Return a deterministic random number in the requested range.
 
         Returns:
             A deterministic random value
@@ -1558,7 +1597,7 @@ class Generator:
 
     @overload
     def random_int(self, max: int, min: int) -> IntResult:
-        """A deterministic random integer in min..max
+        """Return a deterministic random 64-bit integer in the requested range.
 
         Args:
             max: The exclusive upper bound.
@@ -1571,7 +1610,7 @@ class Generator:
 
     @overload
     def random_int(self, options: RandomIntOptions) -> IntResult:
-        """A deterministic random integer in min..max
+        """Return a deterministic random 64-bit integer in the requested range.
 
         Args:
             options: An integer random request (`min..max` with an exclusive upper bound).
@@ -1582,7 +1621,7 @@ class Generator:
         ...
 
     def random_int(self, *args: object, **kwargs: object) -> IntResult:
-        """A deterministic random integer in min..max
+        """Return a deterministic random 64-bit integer in the requested range.
 
         Returns:
             A deterministic random integer in min..max
@@ -1591,7 +1630,7 @@ class Generator:
         return self._api.random_int(RandomIntRequest(**to_kwargs(options)))
 
     def random_seed(self) -> SeedResult:
-        """The current RNG seed
+        """Return the current deterministic RNG seed.
 
         Returns:
             The current RNG seed
@@ -1600,7 +1639,7 @@ class Generator:
 
     @overload
     def read_mapset_file(self, path: str) -> str:
-        """The mapset file's text contents
+        """Read a text file relative to the mapset root.
 
         Args:
             path: The input file path.
@@ -1612,7 +1651,7 @@ class Generator:
 
     @overload
     def read_mapset_file(self, options: PathOptions) -> str:
-        """The mapset file's text contents
+        """Read a text file relative to the mapset root.
 
         Args:
             options: A request carrying a single file path.
@@ -1623,7 +1662,7 @@ class Generator:
         ...
 
     def read_mapset_file(self, *args: object, **kwargs: object) -> str:
-        """The mapset file's text contents
+        """Read a text file relative to the mapset root.
 
         Returns:
             The mapset file's text contents
@@ -1633,7 +1672,7 @@ class Generator:
 
     @overload
     def read_project_file(self, path: str) -> str:
-        """The project file's text contents
+        """Read a text file relative to the project root.
 
         Args:
             path: The input file path.
@@ -1645,7 +1684,7 @@ class Generator:
 
     @overload
     def read_project_file(self, options: PathOptions) -> str:
-        """The project file's text contents
+        """Read a text file relative to the project root.
 
         Args:
             options: A request carrying a single file path.
@@ -1656,7 +1695,7 @@ class Generator:
         ...
 
     def read_project_file(self, *args: object, **kwargs: object) -> str:
-        """The project file's text contents
+        """Read a text file relative to the project root.
 
         Returns:
             The project file's text contents
@@ -1665,7 +1704,7 @@ class Generator:
         return self._api.read_project_file(PathRequest(**to_kwargs(options))).value
 
     def rollback_transaction(self) -> bool:
-        """Whether a transaction was rolled back
+        """Restore the storyboard to the most recent transaction snapshot.
 
         Returns:
             Whether a transaction was rolled back
@@ -1674,7 +1713,7 @@ class Generator:
 
     @overload
     def seed(self, seed: int) -> SeedResult:
-        """The applied RNG seed
+        """Set the generator's deterministic RNG seed and return it.
 
         Args:
             seed: The new RNG seed.
@@ -1686,7 +1725,7 @@ class Generator:
 
     @overload
     def seed(self, options: RandomSeedOptions) -> SeedResult:
-        """The applied RNG seed
+        """Set the generator's deterministic RNG seed and return it.
 
         Args:
             options: Set the deterministic RNG seed.
@@ -1697,7 +1736,7 @@ class Generator:
         ...
 
     def seed(self, *args: object, **kwargs: object) -> SeedResult:
-        """The applied RNG seed
+        """Set the generator's deterministic RNG seed and return it.
 
         Returns:
             The applied RNG seed
@@ -1707,7 +1746,7 @@ class Generator:
 
     @overload
     def select_beatmap(self, name: str) -> bool:
-        """Whether a beatmap with the name exists and is now active
+        """Select a loaded beatmap by difficulty name and report whether it exists.
 
         Args:
             name: The beatmap difficulty name (`version`).
@@ -1719,7 +1758,7 @@ class Generator:
 
     @overload
     def select_beatmap(self, options: BeatmapNameOptions) -> bool:
-        """Whether a beatmap with the name exists and is now active
+        """Select a loaded beatmap by difficulty name and report whether it exists.
 
         Args:
             options: A request naming a beatmap difficulty.
@@ -1730,7 +1769,7 @@ class Generator:
         ...
 
     def select_beatmap(self, *args: object, **kwargs: object) -> bool:
-        """Whether a beatmap with the name exists and is now active
+        """Select a loaded beatmap by difficulty name and report whether it exists.
 
         Returns:
             Whether a beatmap with the name exists and is now active
@@ -1740,7 +1779,7 @@ class Generator:
 
     @overload
     def set_log(self, text: str) -> None:
-        """Acknowledged
+        """Replace the generator log text.
 
         Args:
             text: The text payload.
@@ -1752,7 +1791,7 @@ class Generator:
 
     @overload
     def set_log(self, options: TextOptions) -> None:
-        """Acknowledged
+        """Replace the generator log text.
 
         Args:
             options: A request carrying a block of text (an effect script, `.osu` or `.osb`).
@@ -1763,7 +1802,7 @@ class Generator:
         ...
 
     def set_log(self, *args: object, **kwargs: object) -> None:
-        """Acknowledged
+        """Replace the generator log text.
 
         Returns:
             Acknowledged
@@ -1772,7 +1811,7 @@ class Generator:
         self._api.set_log(TextRequest(**to_kwargs(options)))
 
     def sprite_count(self) -> int:
-        """The storyboard sprite count
+        """Return the number of sprites in the generated storyboard.
 
         Returns:
             The storyboard sprite count
@@ -1780,7 +1819,7 @@ class Generator:
         return self._api.sprite_count().sprite_count
 
     def storyboard(self) -> Storyboard:
-        """The built storyboard model
+        """Return the current storyboard model built by the generator.
 
         Returns:
             The built storyboard model
@@ -1789,7 +1828,7 @@ class Generator:
 
     @overload
     def timing_point_at(self, time: float) -> ControlPoint:
-        """The active red timing point
+        """Return the red timing point active in the loaded beatmap at a time.
 
         Args:
             time: The time in milliseconds.
@@ -1801,7 +1840,7 @@ class Generator:
 
     @overload
     def timing_point_at(self, options: TimeOptions) -> ControlPoint:
-        """The active red timing point
+        """Return the red timing point active in the loaded beatmap at a time.
 
         Args:
             options: A time query.
@@ -1812,7 +1851,7 @@ class Generator:
         ...
 
     def timing_point_at(self, *args: object, **kwargs: object) -> ControlPoint:
-        """The active red timing point
+        """Return the red timing point active in the loaded beatmap at a time.
 
         Returns:
             The active red timing point
@@ -1821,7 +1860,7 @@ class Generator:
         return self._api.timing_point_at(TimeRequest(**to_kwargs(options)))
 
     def timing_points(self) -> TimingPointsResult:
-        """The active beatmap's red timing points
+        """Return the red timing points from the loaded beatmap.
 
         Returns:
             The active beatmap's red timing points
@@ -1830,7 +1869,7 @@ class Generator:
 
     @overload
     def timing_ticks(self, endTime: float, snapDivisor: int, startTime: float) -> TimingTicksResult:
-        """The timing ticks in the requested range
+        """Generate timing ticks over a span using the loaded beatmap.
 
         Args:
             endTime: The range end time in milliseconds.
@@ -1844,7 +1883,7 @@ class Generator:
 
     @overload
     def timing_ticks(self, options: TimingTickSpanOptions) -> TimingTicksResult:
-        """The timing ticks in the requested range
+        """Generate timing ticks over a span using the loaded beatmap.
 
         Args:
             options: A runtime `Generator.timingTicks` request against the active beatmap.
@@ -1855,7 +1894,7 @@ class Generator:
         ...
 
     def timing_ticks(self, *args: object, **kwargs: object) -> TimingTicksResult:
-        """The timing ticks in the requested range
+        """Generate timing ticks over a span using the loaded beatmap.
 
         Returns:
             The timing ticks in the requested range

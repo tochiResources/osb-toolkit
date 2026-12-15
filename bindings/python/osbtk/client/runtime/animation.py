@@ -26,7 +26,7 @@ class Animation(Sprite):
         return isinstance(value, Animation)
 
     def end_time(self) -> float:
-        """The animation's effective end time in milliseconds
+        """Return the effective end time of the animation sprite in milliseconds.
 
         Returns:
             The animation's effective end time in milliseconds
@@ -35,7 +35,7 @@ class Animation(Sprite):
 
     @overload
     def frame_at(self, time: float) -> FrameIndexResult:
-        """The active animation frame
+        """Return the frame index active at the requested time.
 
         Args:
             time: The sample time in milliseconds.
@@ -47,7 +47,7 @@ class Animation(Sprite):
 
     @overload
     def frame_at(self, options: SpriteTimeOptions) -> FrameIndexResult:
-        """The active animation frame
+        """Return the frame index active at the requested time.
 
         Args:
             options: A sprite handle pair plus a sample time.
@@ -58,7 +58,7 @@ class Animation(Sprite):
         ...
 
     def frame_at(self, *args: object, **kwargs: object) -> FrameIndexResult:
-        """The active animation frame
+        """Return the frame index active at the requested time.
 
         Returns:
             The active animation frame
@@ -67,7 +67,7 @@ class Animation(Sprite):
         return self._animation_api.frame_at(SpriteTimeRequest(layer=self._layer, sprite=self._sprite, **to_kwargs(options)))
 
     def info(self) -> SpriteInfo:
-        """The animation sprite's initial state and animation metadata
+        """Return the animation sprite's initial state and frame metadata.
 
         Returns:
             The animation sprite's initial state and animation metadata
@@ -75,7 +75,7 @@ class Animation(Sprite):
         return self._animation_api.info(HandleRequest(layer=self._layer, sprite=self._sprite))
 
     def loop_duration(self) -> float:
-        """The duration of one animation loop in milliseconds
+        """Return the duration of one complete animation loop in milliseconds.
 
         Returns:
             The duration of one animation loop in milliseconds
@@ -84,7 +84,7 @@ class Animation(Sprite):
 
     @overload
     def texture_path_at(self, time: float) -> str:
-        """The frame-numbered texture path at the time
+        """Return the frame-numbered texture path active at the requested time.
 
         Args:
             time: The sample time in milliseconds.
@@ -96,7 +96,7 @@ class Animation(Sprite):
 
     @overload
     def texture_path_at(self, options: SpriteTimeOptions) -> str:
-        """The frame-numbered texture path at the time
+        """Return the frame-numbered texture path active at the requested time.
 
         Args:
             options: A sprite handle pair plus a sample time.
@@ -107,7 +107,7 @@ class Animation(Sprite):
         ...
 
     def texture_path_at(self, *args: object, **kwargs: object) -> str:
-        """The frame-numbered texture path at the time
+        """Return the frame-numbered texture path active at the requested time.
 
         Returns:
             The frame-numbered texture path at the time

@@ -24,7 +24,7 @@ func IsTimeline(value any) bool {
 	return ok
 }
 
-// Add: The Timeline.add helper result
+// Add: Add a keyframe channel clip to a timeline at a start time.
 //
 // ctx: The request context.
 // options: A timeline helper's typed input.
@@ -75,7 +75,7 @@ func (c *Timeline) Add(ctx context.Context, options osbClient.TimelineOptions) (
 	return value.Value, resp, nil
 }
 
-// AllClips: The Timeline.allClips helper result
+// AllClips: Return every clip in a timeline tree in shared time coordinates.
 //
 // ctx: The request context.
 // options: A timeline helper's typed input.
@@ -126,7 +126,7 @@ func (c *Timeline) AllClips(ctx context.Context, options osbClient.TimelineOptio
 	return value.Value, resp, nil
 }
 
-// Call: The timeline helper result
+// Call: Dispatch a raw timeline helper by name.
 //
 // ctx: The request context.
 // options: A motion-graphics helper call: a helper `name` plus its input.
@@ -144,7 +144,7 @@ func (c *Timeline) Call(ctx context.Context, options osbClient.HelperOptions) (a
 	return value.Value, resp, nil
 }
 
-// ChildCount: The Timeline.childCount helper result
+// ChildCount: Return the number of direct child timelines.
 //
 // ctx: The request context.
 // options: A timeline helper's typed input.
@@ -195,7 +195,7 @@ func (c *Timeline) ChildCount(ctx context.Context, options osbClient.TimelineOpt
 	return value.Value, resp, nil
 }
 
-// ClipCount: The Timeline.clipCount helper result
+// ClipCount: Return the total number of clips across a timeline tree.
 //
 // ctx: The request context.
 // options: A timeline helper's typed input.
@@ -246,7 +246,7 @@ func (c *Timeline) ClipCount(ctx context.Context, options osbClient.TimelineOpti
 	return value.Value, resp, nil
 }
 
-// Duration: The Timeline.duration helper result
+// Duration: Return a timeline tree's latest clip end time.
 //
 // ctx: The request context.
 // options: A timeline helper's typed input.
@@ -297,7 +297,7 @@ func (c *Timeline) Duration(ctx context.Context, options osbClient.TimelineOptio
 	return value.Value, resp, nil
 }
 
-// Flush: The Timeline.flush helper result
+// Flush: Flatten a timeline tree and resolve every clip to absolute time.
 //
 // ctx: The request context.
 // options: A timeline helper's typed input.
@@ -348,7 +348,7 @@ func (c *Timeline) Flush(ctx context.Context, options osbClient.TimelineOptions)
 	return value.Value, resp, nil
 }
 
-// Group: The Timeline.group helper result
+// Group: Add a child timeline group and return the updated timeline.
 //
 // ctx: The request context.
 // options: A timeline helper's typed input.
@@ -399,7 +399,7 @@ func (c *Timeline) Group(ctx context.Context, options osbClient.TimelineOptions)
 	return value.Value, resp, nil
 }
 
-// Merge: The Timeline.merge helper result
+// Merge: Overlay another timeline's clips and children onto a timeline.
 //
 // ctx: The request context.
 // options: A timeline helper's typed input.
@@ -450,7 +450,7 @@ func (c *Timeline) Merge(ctx context.Context, options osbClient.TimelineOptions)
 	return value.Value, resp, nil
 }
 
-// New: The Timeline.new helper result
+// New: Create an empty timeline model.
 //
 // ctx: The request context.
 // options: A timeline helper's typed input.
@@ -501,7 +501,7 @@ func (c *Timeline) New(ctx context.Context, options osbClient.TimelineOptions) (
 	return value.Value, resp, nil
 }
 
-// Repeat: The Timeline.repeat helper result
+// Repeat: Tile a timeline several times, optionally ping-ponging alternate copies.
 //
 // ctx: The request context.
 // options: A timeline helper's typed input.
@@ -552,7 +552,7 @@ func (c *Timeline) Repeat(ctx context.Context, options osbClient.TimelineOptions
 	return value.Value, resp, nil
 }
 
-// Reverse: The Timeline.reverse helper result
+// Reverse: Reverse a timeline in time about a start and end time.
 //
 // ctx: The request context.
 // options: A timeline helper's typed input.
@@ -603,7 +603,7 @@ func (c *Timeline) Reverse(ctx context.Context, options osbClient.TimelineOption
 	return value.Value, resp, nil
 }
 
-// Scale: The Timeline.scale helper result
+// Scale: Scale a timeline in time about an anchor by a factor.
 //
 // ctx: The request context.
 // options: A timeline helper's typed input.
@@ -654,7 +654,7 @@ func (c *Timeline) Scale(ctx context.Context, options osbClient.TimelineOptions)
 	return value.Value, resp, nil
 }
 
-// Shift: The Timeline.shift helper result
+// Shift: Shift a timeline and its children by a delta in milliseconds.
 //
 // ctx: The request context.
 // options: A timeline helper's typed input.
@@ -705,7 +705,7 @@ func (c *Timeline) Shift(ctx context.Context, options osbClient.TimelineOptions)
 	return value.Value, resp, nil
 }
 
-// Slice: The Timeline.slice helper result
+// Slice: Extract a sub-timeline over a time range and rebase it to zero.
 //
 // ctx: The request context.
 // options: A timeline helper's typed input.
@@ -756,7 +756,7 @@ func (c *Timeline) Slice(ctx context.Context, options osbClient.TimelineOptions)
 	return value.Value, resp, nil
 }
 
-// Stagger: The Timeline.stagger helper result
+// Stagger: Offset each clip in a timeline by an index times a step.
 //
 // ctx: The request context.
 // options: A timeline helper's typed input.
@@ -807,7 +807,7 @@ func (c *Timeline) Stagger(ctx context.Context, options osbClient.TimelineOption
 	return value.Value, resp, nil
 }
 
-// TimeRange: The Timeline.timeRange helper result
+// TimeRange: Return a timeline's occupied start and end time, or null when empty.
 //
 // ctx: The request context.
 // options: A timeline helper's typed input.

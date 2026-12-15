@@ -54,8 +54,9 @@ class Line3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Node3dInput:
-        """A new 3D line node
+        """Create a 3D line node referencing a line texture with optional origin and bitmap size.
 
+        Create a 3D line node referencing a line texture with optional origin and bitmap size.
 
         :param line3d_create_request: (required)
         :type line3d_create_request: Line3dCreateRequest
@@ -120,8 +121,9 @@ class Line3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Node3dInput]:
-        """A new 3D line node
+        """Create a 3D line node referencing a line texture with optional origin and bitmap size.
 
+        Create a 3D line node referencing a line texture with optional origin and bitmap size.
 
         :param line3d_create_request: (required)
         :type line3d_create_request: Line3dCreateRequest
@@ -186,8 +188,9 @@ class Line3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """A new 3D line node
+        """Create a 3D line node referencing a line texture with optional origin and bitmap size.
 
+        Create a 3D line node referencing a line texture with optional origin and bitmap size.
 
         :param line3d_create_request: (required)
         :type line3d_create_request: Line3dCreateRequest
@@ -324,8 +327,9 @@ class Line3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Node3dInput:
-        """A new extended 3D line node
+        """Create an extended 3D line node with separate cap, edge and thickness settings.
 
+        Create an extended 3D line node with separate cap, edge and thickness settings.
 
         :param line3d_ex_create_request: (required)
         :type line3d_ex_create_request: Line3dExCreateRequest
@@ -390,8 +394,9 @@ class Line3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Node3dInput]:
-        """A new extended 3D line node
+        """Create an extended 3D line node with separate cap, edge and thickness settings.
 
+        Create an extended 3D line node with separate cap, edge and thickness settings.
 
         :param line3d_ex_create_request: (required)
         :type line3d_ex_create_request: Line3dExCreateRequest
@@ -456,8 +461,9 @@ class Line3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """A new extended 3D line node
+        """Create an extended 3D line node with separate cap, edge and thickness settings.
 
+        Create an extended 3D line node with separate cap, edge and thickness settings.
 
         :param line3d_ex_create_request: (required)
         :type line3d_ex_create_request: Line3dExCreateRequest

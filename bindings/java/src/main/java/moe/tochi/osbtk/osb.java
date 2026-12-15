@@ -66,13 +66,13 @@ import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.HandleRequest;
 import moe.tochi.osbtk.model.LayerHandle;
 import moe.tochi.osbtk.model.OsbLayer;
-import moe.tochi.osbtk.model.SegmentAddIndexRequest;
-import moe.tochi.osbtk.model.SegmentChangePositionRequest;
-import moe.tochi.osbtk.model.SegmentCleanResult;
-import moe.tochi.osbtk.model.SegmentDiscardResult;
-import moe.tochi.osbtk.model.SegmentIndexesResult;
-import moe.tochi.osbtk.model.SegmentRequest;
-import moe.tochi.osbtk.model.SegmentReverseDepthRequest;
+import moe.tochi.osbtk.model.GroupAddIndexRequest;
+import moe.tochi.osbtk.model.GroupChangePositionRequest;
+import moe.tochi.osbtk.model.GroupCleanResult;
+import moe.tochi.osbtk.model.GroupDiscardResult;
+import moe.tochi.osbtk.model.GroupIndexesResult;
+import moe.tochi.osbtk.model.GroupRequest;
+import moe.tochi.osbtk.model.GroupReverseDepthRequest;
 import moe.tochi.osbtk.model.LayerHandleRequest;
 import moe.tochi.osbtk.model.ParameterType;
 import moe.tochi.osbtk.model.SpriteInfo;
@@ -1517,11 +1517,23 @@ public final class osb {
             return new Layer(runtime.layer(), runtime.sprite(), name, handle);
         }
 
+        /** {@code GetLayer}: creates a layer on first use with the given osu! layer assignment. */
+        public Layer getLayer(String name, OsbLayer osbLayer) throws ApiException {
+            int handle = runtime.generator().layerHandle(name, osbLayer);
+            return new Layer(runtime.layer(), runtime.sprite(), name, handle);
+        }
+
+        /** Creates a new layer assigned to the given osu! layer, failing on duplicate names. */
+        public Layer createLayer(String name, OsbLayer osbLayer) throws ApiException {
+            int handle = runtime.generator().createLayer(name, osbLayer);
+            return new Layer(runtime.layer(), runtime.sprite(), name, handle);
+        }
+
         /** {@code Generate}: build the storyboard. */
         public abstract void generate() throws ApiException;
     }
 
-    /** A storyboard segment ({@code StoryboardSegment}). The handle is implicit. */
+    /** A storyboard layer or group container. The handle is implicit. */
     public static final class Layer {
         private final moe.tochi.osbtk.api.LayerAPI api;
         private final moe.tochi.osbtk.api.SpriteAPI sprites;
@@ -1529,7 +1541,7 @@ public final class osb {
         /** The layer name/identifier. */
         public final String name;
 
-        /** The segment handle. */
+        /** The layer or group handle. */
         public final int handle;
 
         Layer(moe.tochi.osbtk.api.LayerAPI api, moe.tochi.osbtk.api.SpriteAPI sprites, String name, int handle) {
@@ -1567,57 +1579,57 @@ public final class osb {
             return this;
         }
 
-        /** {@code CreateSegment}: a segment nested in this one. */
-        public Layer createSegment() throws ApiException {
-            LayerHandle handle = api.createSegment(new SegmentRequest().layer(this.handle));
+        /** {@code CreateGroup}: a group nested in this layer or group. */
+        public Layer createGroup() throws ApiException {
+            LayerHandle handle = api.createGroup(new GroupRequest().layer(this.handle));
             return new Layer(api, sprites, "", handle.getLayer());
         }
 
         /** {@code ReverseDepth}. */
         public Layer setReverseDepth(boolean value) throws ApiException {
             api.reverseDepth(
-                    new SegmentReverseDepthRequest().layer(this.handle).value(value));
+                    new GroupReverseDepthRequest().layer(this.handle).value(value));
             return this;
         }
 
         /** {@code AddIndex}. */
         public Layer addIndex(double index) throws ApiException {
-            api.addIndex(new SegmentAddIndexRequest().layer(this.handle).index(index));
+            api.addIndex(new GroupAddIndexRequest().layer(this.handle).index(index));
             return this;
         }
 
         /** {@code Indexes}/{@code LowestIndex}/{@code HighestIndex}. */
-        public SegmentIndexesResult indexes() throws ApiException {
-            return api.indexes(new SegmentRequest().layer(this.handle));
+        public GroupIndexesResult indexes() throws ApiException {
+            return api.indexes(new GroupRequest().layer(this.handle));
         }
 
         /** {@code ChangePosition}. */
         public Layer changePosition(OsbLayer osbLayer) throws ApiException {
             api.changePosition(
-                    new SegmentChangePositionRequest().layer(this.handle).osbLayer(osbLayer));
+                    new GroupChangePositionRequest().layer(this.handle).osbLayer(osbLayer));
             return this;
         }
 
         /** {@code MoveToTop}. */
         public Layer moveToTop() throws ApiException {
-            api.moveToTop(new SegmentRequest().layer(this.handle));
+            api.moveToTop(new GroupRequest().layer(this.handle));
             return this;
         }
 
         /** {@code MoveToBottom}. */
         public Layer moveToBottom() throws ApiException {
-            api.moveToBottom(new SegmentRequest().layer(this.handle));
+            api.moveToBottom(new GroupRequest().layer(this.handle));
             return this;
         }
 
         /** {@code Clean}. */
-        public SegmentCleanResult clean() throws ApiException {
-            return api.clean(new SegmentRequest().layer(this.handle));
+        public GroupCleanResult clean() throws ApiException {
+            return api.clean(new GroupRequest().layer(this.handle));
         }
 
         /** {@code Discard}. */
-        public SegmentDiscardResult discard() throws ApiException {
-            return api.discard(new SegmentRequest().layer(this.handle));
+        public GroupDiscardResult discard() throws ApiException {
+            return api.discard(new GroupRequest().layer(this.handle));
         }
 
         /** {@code DiscardSprite}. */

@@ -27,13 +27,13 @@ public sealed class Camera2d
     public static bool InstanceOf(object value) => value is Camera2d;
 
     /// <summary>
-    /// A new 2D camera value
+    /// Create an empty 2D camera value to keyframe in a scene.
     /// </summary>
     /// <returns>A new 2D camera value</returns>
     public Model.Camera2dInput Create() => api.Create();
 
     /// <summary>
-    /// The sampled 2D camera
+    /// Sample a 2D camera's position, zoom and rotation at a time.
     /// </summary>
     /// <param name="Camera">The camera to sample.</param>
     /// <param name="Time">The sample time in milliseconds.</param>
@@ -42,7 +42,7 @@ public sealed class Camera2d
         this.StateAt(new Camera2dStateOptions { Camera = Camera, Time = Time });
 
     /// <summary>
-    /// The sampled 2D camera
+    /// Sample a 2D camera's position, zoom and rotation at a time.
     /// </summary>
     /// <param name="options">A request to sample a 2D camera.</param>
     /// <returns>The sampled 2D camera</returns>

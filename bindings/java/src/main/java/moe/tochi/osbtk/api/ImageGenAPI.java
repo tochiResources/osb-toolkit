@@ -145,8 +145,8 @@ public class ImageGenAPI {
     }
 
     /**
-     * The packed atlas
-     * 
+     * Pack frame images into a sprite atlas and return its frames and output metadata.
+     * Pack frame images into a sprite atlas and return its frames and output metadata.
      * @param atlasRequest  (required)
      * @return AtlasResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -163,8 +163,8 @@ public class ImageGenAPI {
     }
 
     /**
-     * The packed atlas
-     * 
+     * Pack frame images into a sprite atlas and return its frames and output metadata.
+     * Pack frame images into a sprite atlas and return its frames and output metadata.
      * @param atlasRequest  (required)
      * @return ApiResponse&lt;AtlasResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -182,8 +182,8 @@ public class ImageGenAPI {
     }
 
     /**
-     * The packed atlas (asynchronously)
-     * 
+     * Pack frame images into a sprite atlas and return its frames and output metadata. (asynchronously)
+     * Pack frame images into a sprite atlas and return its frames and output metadata.
      * @param atlasRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -272,8 +272,8 @@ public class ImageGenAPI {
     }
 
     /**
-     * The rendered image&#39;s metadata
-     * 
+     * Render vector shapes into an image and return its dimensions and metadata.
+     * Render vector shapes into an image and return its dimensions and metadata.
      * @param renderShapesRequest  (required)
      * @return ImageInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -290,8 +290,8 @@ public class ImageGenAPI {
     }
 
     /**
-     * The rendered image&#39;s metadata
-     * 
+     * Render vector shapes into an image and return its dimensions and metadata.
+     * Render vector shapes into an image and return its dimensions and metadata.
      * @param renderShapesRequest  (required)
      * @return ApiResponse&lt;ImageInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -309,8 +309,8 @@ public class ImageGenAPI {
     }
 
     /**
-     * The rendered image&#39;s metadata (asynchronously)
-     * 
+     * Render vector shapes into an image and return its dimensions and metadata. (asynchronously)
+     * Render vector shapes into an image and return its dimensions and metadata.
      * @param renderShapesRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

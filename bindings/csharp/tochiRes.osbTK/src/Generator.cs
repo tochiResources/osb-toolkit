@@ -17,10 +17,15 @@ public abstract class Generator
         Runtime = new osb.Storyboarding.Runtime(width, height);
 
     /// <summary>Returns the generated OsbClient layer by name.</summary>
-    public Client.Runtime.Layer GetLayer(string name) => Runtime.Layer(name);
+    public Client.Runtime.Layer GetLayer(string name, OsbLayer? osbLayer = null) =>
+        Runtime.Layer(name, osbLayer);
 
     /// <summary>Returns a standard layer.</summary>
     public Client.Runtime.Layer GetLayer(OsbLayer layer) => Runtime.GetLayer(layer);
+
+    /// <summary>Creates a new layer assigned to the given osu! layer.</summary>
+    public Client.Runtime.Layer CreateLayer(string name, OsbLayer? osbLayer = null) =>
+        Runtime.CreateLayer(name, osbLayer);
 
     /// <summary>The loaded beatmap.</summary>
     public Beatmap? Beatmap => Runtime.Beatmap;

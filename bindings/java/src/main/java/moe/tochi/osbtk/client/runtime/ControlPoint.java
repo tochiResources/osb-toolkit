@@ -32,7 +32,7 @@ public final class ControlPoint {
     }
 
     /**
-     * The BPM for the control point
+     * Return the control point's effective beats per minute.
      *
      * @param options A `ControlPoint.*` value query.
      *
@@ -44,7 +44,7 @@ public final class ControlPoint {
     }
 
     /**
-     * Whether the control point is inherited
+     * Return whether the control point is inherited rather than a red timing point.
      *
      * @param options A `ControlPoint.*` value query.
      *

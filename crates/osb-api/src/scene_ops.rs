@@ -34,10 +34,10 @@ pub struct SceneInput {
     pub scene3d: Option<Scene3dInput>,
 }
 
-/// A `Generator.createSegment` request.
+/// A `Generator.createGroup` request.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
-pub struct GeneratorSegmentRequest {
-    /// The parent layer handle.
+pub struct GeneratorGroupRequest {
+    /// The parent layer or group handle.
     pub parent: LayerHandle,
 }
 

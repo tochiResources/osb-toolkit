@@ -54,8 +54,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The Command.alignCommands helper result
+        """Snap command times to a beat grid and quantize scalar values to a step.
 
+        Snap command times to a beat grid and quantize scalar values to a step.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -120,8 +121,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The Command.alignCommands helper result
+        """Snap command times to a beat grid and quantize scalar values to a step.
 
+        Snap command times to a beat grid and quantize scalar values to a step.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -186,8 +188,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The Command.alignCommands helper result
+        """Snap command times to a beat grid and quantize scalar values to a step.
 
+        Snap command times to a beat grid and quantize scalar values to a step.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -324,8 +327,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The Command.applyBezier helper result
+        """Re-ease command spans using a cubic-bezier control curve.
 
+        Re-ease command spans using a cubic-bezier control curve.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -390,8 +394,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The Command.applyBezier helper result
+        """Re-ease command spans using a cubic-bezier control curve.
 
+        Re-ease command spans using a cubic-bezier control curve.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -456,8 +461,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The Command.applyBezier helper result
+        """Re-ease command spans using a cubic-bezier control curve.
 
+        Re-ease command spans using a cubic-bezier control curve.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -594,8 +600,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The Command.applyEasing helper result
+        """Re-ease command spans using the requested easing function.
 
+        Re-ease command spans using the requested easing function.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -660,8 +667,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The Command.applyEasing helper result
+        """Re-ease command spans using the requested easing function.
 
+        Re-ease command spans using the requested easing function.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -726,8 +734,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The Command.applyEasing helper result
+        """Re-ease command spans using the requested easing function.
 
+        Re-ease command spans using the requested easing function.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -864,8 +873,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The command helper result
+        """Dispatch a raw storyboard command helper by name.
 
+        Dispatch a raw storyboard command helper by name.
 
         :param helper_request: (required)
         :type helper_request: HelperRequest
@@ -930,8 +940,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The command helper result
+        """Dispatch a raw storyboard command helper by name.
 
+        Dispatch a raw storyboard command helper by name.
 
         :param helper_request: (required)
         :type helper_request: HelperRequest
@@ -996,8 +1007,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The command helper result
+        """Dispatch a raw storyboard command helper by name.
 
+        Dispatch a raw storyboard command helper by name.
 
         :param helper_request: (required)
         :type helper_request: HelperRequest
@@ -1134,8 +1146,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The Command.duplicateCommands helper result
+        """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
+        Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -1200,8 +1213,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The Command.duplicateCommands helper result
+        """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
+        Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -1266,8 +1280,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The Command.duplicateCommands helper result
+        """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
+        Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -1404,8 +1419,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The Command.filterCommands helper result
+        """Keep only commands matching the kind or time range.
 
+        Keep only commands matching the kind or time range.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -1470,8 +1486,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The Command.filterCommands helper result
+        """Keep only commands matching the kind or time range.
 
+        Keep only commands matching the kind or time range.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -1536,8 +1553,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The Command.filterCommands helper result
+        """Keep only commands matching the kind or time range.
 
+        Keep only commands matching the kind or time range.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -1674,8 +1692,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The Command.flattenCommands helper result
+        """Collapse commands to a single constant span using the chosen flatten mode.
 
+        Collapse commands to a single constant span using the chosen flatten mode.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -1740,8 +1759,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The Command.flattenCommands helper result
+        """Collapse commands to a single constant span using the chosen flatten mode.
 
+        Collapse commands to a single constant span using the chosen flatten mode.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -1806,8 +1826,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The Command.flattenCommands helper result
+        """Collapse commands to a single constant span using the chosen flatten mode.
 
+        Collapse commands to a single constant span using the chosen flatten mode.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -1944,8 +1965,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The Command.mapCommands helper result
+        """Map scalar command values through a scale and offset transform.
 
+        Map scalar command values through a scale and offset transform.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -2010,8 +2032,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The Command.mapCommands helper result
+        """Map scalar command values through a scale and offset transform.
 
+        Map scalar command values through a scale and offset transform.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -2076,8 +2099,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The Command.mapCommands helper result
+        """Map scalar command values through a scale and offset transform.
 
+        Map scalar command values through a scale and offset transform.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -2214,8 +2238,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The Command.mergeCommands helper result
+        """Merge adjacent continuous commands of the same kind within a tolerance.
 
+        Merge adjacent continuous commands of the same kind within a tolerance.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -2280,8 +2305,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The Command.mergeCommands helper result
+        """Merge adjacent continuous commands of the same kind within a tolerance.
 
+        Merge adjacent continuous commands of the same kind within a tolerance.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -2346,8 +2372,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The Command.mergeCommands helper result
+        """Merge adjacent continuous commands of the same kind within a tolerance.
 
+        Merge adjacent continuous commands of the same kind within a tolerance.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -2484,8 +2511,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The Command.quantizeCommands helper result
+        """Round command times and scalar values to the requested steps.
 
+        Round command times and scalar values to the requested steps.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -2550,8 +2578,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The Command.quantizeCommands helper result
+        """Round command times and scalar values to the requested steps.
 
+        Round command times and scalar values to the requested steps.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -2616,8 +2645,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The Command.quantizeCommands helper result
+        """Round command times and scalar values to the requested steps.
 
+        Round command times and scalar values to the requested steps.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -2754,8 +2784,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The Command.randomizeCommands helper result
+        """Add seeded jitter to command endpoint values within a range.
 
+        Add seeded jitter to command endpoint values within a range.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -2820,8 +2851,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The Command.randomizeCommands helper result
+        """Add seeded jitter to command endpoint values within a range.
 
+        Add seeded jitter to command endpoint values within a range.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -2886,8 +2918,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The Command.randomizeCommands helper result
+        """Add seeded jitter to command endpoint values within a range.
 
+        Add seeded jitter to command endpoint values within a range.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -3024,8 +3057,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The Command.removeCommands helper result
+        """Remove commands matching the kind or time range.
 
+        Remove commands matching the kind or time range.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -3090,8 +3124,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The Command.removeCommands helper result
+        """Remove commands matching the kind or time range.
 
+        Remove commands matching the kind or time range.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -3156,8 +3191,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The Command.removeCommands helper result
+        """Remove commands matching the kind or time range.
 
+        Remove commands matching the kind or time range.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -3294,8 +3330,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The Command.reverseCommands helper result
+        """Reverse command order and values in time about a span.
 
+        Reverse command order and values in time about a span.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -3360,8 +3397,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The Command.reverseCommands helper result
+        """Reverse command order and values in time about a span.
 
+        Reverse command order and values in time about a span.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -3426,8 +3464,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The Command.reverseCommands helper result
+        """Reverse command order and values in time about a span.
 
+        Reverse command order and values in time about a span.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -3564,8 +3603,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The Command.scaleCommands helper result
+        """Scale command times about an anchor by a factor.
 
+        Scale command times about an anchor by a factor.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -3630,8 +3670,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The Command.scaleCommands helper result
+        """Scale command times about an anchor by a factor.
 
+        Scale command times about an anchor by a factor.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -3696,8 +3737,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The Command.scaleCommands helper result
+        """Scale command times about an anchor by a factor.
 
+        Scale command times about an anchor by a factor.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -3834,8 +3876,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The Command.selectCommands helper result
+        """Select commands matching a kind and/or time range without mutating the input.
 
+        Select commands matching a kind and/or time range without mutating the input.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -3900,8 +3943,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The Command.selectCommands helper result
+        """Select commands matching a kind and/or time range without mutating the input.
 
+        Select commands matching a kind and/or time range without mutating the input.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -3966,8 +4010,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The Command.selectCommands helper result
+        """Select commands matching a kind and/or time range without mutating the input.
 
+        Select commands matching a kind and/or time range without mutating the input.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -4104,8 +4149,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The Command.setEasing helper result
+        """Set the easing function on every command in the set.
 
+        Set the easing function on every command in the set.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -4170,8 +4216,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The Command.setEasing helper result
+        """Set the easing function on every command in the set.
 
+        Set the easing function on every command in the set.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -4236,8 +4283,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The Command.setEasing helper result
+        """Set the easing function on every command in the set.
 
+        Set the easing function on every command in the set.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -4374,8 +4422,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The Command.shiftCommands helper result
+        """Shift every command's start and end time by a delta in milliseconds.
 
+        Shift every command's start and end time by a delta in milliseconds.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -4440,8 +4489,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The Command.shiftCommands helper result
+        """Shift every command's start and end time by a delta in milliseconds.
 
+        Shift every command's start and end time by a delta in milliseconds.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -4506,8 +4556,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The Command.shiftCommands helper result
+        """Shift every command's start and end time by a delta in milliseconds.
 
+        Shift every command's start and end time by a delta in milliseconds.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -4644,8 +4695,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The Command.splitCommands helper result
+        """Split commands spanning a time into two linear pieces.
 
+        Split commands spanning a time into two linear pieces.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -4710,8 +4762,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The Command.splitCommands helper result
+        """Split commands spanning a time into two linear pieces.
 
+        Split commands spanning a time into two linear pieces.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest
@@ -4776,8 +4829,9 @@ class CommandAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The Command.splitCommands helper result
+        """Split commands spanning a time into two linear pieces.
 
+        Split commands spanning a time into two linear pieces.
 
         :param command_helper_request: (required)
         :type command_helper_request: CommandHelperRequest

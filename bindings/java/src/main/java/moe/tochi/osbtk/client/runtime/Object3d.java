@@ -43,7 +43,7 @@ public final class Object3d {
     }
 
     /**
-     * The updated 3D node
+     * Append a child to a 3D object node and return the updated node.
      *
      * @param child The child to append.
      * @param node The node to update.
@@ -55,7 +55,7 @@ public final class Object3d {
     }
 
     /**
-     * The updated 3D node
+     * Append a child to a 3D object node and return the updated node.
      *
      * @param options A `Node3d.addChild` request.
      *
@@ -68,7 +68,7 @@ public final class Object3d {
     }
 
     /**
-     * The parsed mesh node
+     * Parse a glTF binary or text mesh into a 3D mesh node.
      *
      * @param bytes The file bytes.
      *
@@ -79,7 +79,7 @@ public final class Object3d {
     }
 
     /**
-     * The parsed mesh node
+     * Parse a glTF binary or text mesh into a 3D mesh node.
      *
      * @param bytes The file bytes.
      * @param parseOptions Parsing/material options.
@@ -91,7 +91,7 @@ public final class Object3d {
     }
 
     /**
-     * The parsed mesh node
+     * Parse a glTF binary or text mesh into a 3D mesh node.
      *
      * @param options A binary STL/GLB parsing request.
      *
@@ -104,7 +104,7 @@ public final class Object3d {
     }
 
     /**
-     * The parsed mesh node
+     * Parse Wavefront OBJ text into a 3D mesh node.
      *
      * @param text The OBJ text.
      *
@@ -115,7 +115,7 @@ public final class Object3d {
     }
 
     /**
-     * The parsed mesh node
+     * Parse Wavefront OBJ text into a 3D mesh node.
      *
      * @param text The OBJ text.
      * @param parseOptions Parsing/material options.
@@ -127,7 +127,7 @@ public final class Object3d {
     }
 
     /**
-     * The parsed mesh node
+     * Parse Wavefront OBJ text into a 3D mesh node.
      *
      * @param options A text-based OBJ parsing request.
      *
@@ -140,7 +140,7 @@ public final class Object3d {
     }
 
     /**
-     * The parsed mesh node
+     * Parse binary or text STL mesh data into a 3D mesh node.
      *
      * @param bytes The file bytes.
      *
@@ -151,7 +151,7 @@ public final class Object3d {
     }
 
     /**
-     * The parsed mesh node
+     * Parse binary or text STL mesh data into a 3D mesh node.
      *
      * @param bytes The file bytes.
      * @param parseOptions Parsing/material options.
@@ -163,7 +163,7 @@ public final class Object3d {
     }
 
     /**
-     * The parsed mesh node
+     * Parse binary or text STL mesh data into a 3D mesh node.
      *
      * @param options A binary STL/GLB parsing request.
      *
@@ -176,7 +176,7 @@ public final class Object3d {
     }
 
     /**
-     * The updated 3D object state
+     * Apply a rotation-flip operation to a sampled 3D object state.
      *
      * @param state The state to update.
      *
@@ -187,7 +187,7 @@ public final class Object3d {
     }
 
     /**
-     * The updated 3D object state
+     * Apply a rotation-flip operation to a sampled 3D object state.
      *
      * @param state The state to update.
      * @param flip Whether to negate the rotation.
@@ -199,7 +199,7 @@ public final class Object3d {
     }
 
     /**
-     * The updated 3D object state
+     * Apply a rotation-flip operation to a sampled 3D object state.
      *
      * @param options An `Object3d.rotationFlip` request: optionally negates a state's rotation.
      *
@@ -212,7 +212,7 @@ public final class Object3d {
     }
 
     /**
-     * The sampled 3D object state
+     * Sample a 3D object node's world transform, opacity and depth state at a time.
      *
      * @param node The node to sample.
      * @param time The sample time in milliseconds.
@@ -224,7 +224,7 @@ public final class Object3d {
     }
 
     /**
-     * The sampled 3D object state
+     * Sample a 3D object node's world transform, opacity and depth state at a time.
      *
      * @param options A request to sample a 3D node.
      *

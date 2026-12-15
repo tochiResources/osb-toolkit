@@ -29,16 +29,16 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A layer/segment with its sprites and samples.
+    /// A layer or group with its sprites and samples.
     /// </summary>
     [DataContract(Name = "StoryboardLayer")]
     public partial class StoryboardLayer : IValidatableObject
     {
 
         /// <summary>
-        /// The osu! layer this segment belongs to.
+        /// The osu! layer this layer or group belongs to.
         /// </summary>
-        /// <value>The osu! layer this segment belongs to.</value>
+        /// <value>The osu! layer this layer or group belongs to.</value>
         [DataMember(Name = "osbLayer", IsRequired = true, EmitDefaultValue = true)]
         public OsbLayer OsbLayer { get; set; }
         /// <summary>
@@ -49,9 +49,9 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="StoryboardLayer" /> class.
         /// </summary>
-        /// <param name="identifier">The layer/segment identifier (&#x60;\&quot;\&quot;&#x60; for an anonymous segment). (required).</param>
-        /// <param name="osbLayer">The osu! layer this segment belongs to. (required).</param>
-        /// <param name="reverseDepth">Whether the segment&#39;s children are emitted in reverse order. (required).</param>
+        /// <param name="identifier">The layer/group identifier (&#x60;\&quot;\&quot;&#x60; for an anonymous group). (required).</param>
+        /// <param name="osbLayer">The osu! layer this layer or group belongs to. (required).</param>
+        /// <param name="reverseDepth">Whether the group&#39;s children are emitted in reverse order. (required).</param>
         /// <param name="samples">The layer&#39;s sound samples. (required).</param>
         /// <param name="sprites">The layer&#39;s sprites, in creation order. (required).</param>
         public StoryboardLayer(string identifier = default, OsbLayer osbLayer = default, bool reverseDepth = default, List<StoryboardSample> samples = default, List<StoryboardSprite> sprites = default)
@@ -79,16 +79,16 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
-        /// The layer/segment identifier (&#x60;\&quot;\&quot;&#x60; for an anonymous segment).
+        /// The layer/group identifier (&#x60;\&quot;\&quot;&#x60; for an anonymous group).
         /// </summary>
-        /// <value>The layer/segment identifier (&#x60;\&quot;\&quot;&#x60; for an anonymous segment).</value>
+        /// <value>The layer/group identifier (&#x60;\&quot;\&quot;&#x60; for an anonymous group).</value>
         [DataMember(Name = "identifier", IsRequired = true, EmitDefaultValue = true)]
         public string Identifier { get; set; }
 
         /// <summary>
-        /// Whether the segment&#39;s children are emitted in reverse order.
+        /// Whether the group&#39;s children are emitted in reverse order.
         /// </summary>
-        /// <value>Whether the segment&#39;s children are emitted in reverse order.</value>
+        /// <value>Whether the group&#39;s children are emitted in reverse order.</value>
         [DataMember(Name = "reverseDepth", IsRequired = true, EmitDefaultValue = true)]
         public bool ReverseDepth { get; set; }
 

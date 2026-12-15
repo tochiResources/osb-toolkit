@@ -24,7 +24,7 @@ func IsProcedural(value any) bool {
 	return ok
 }
 
-// Generate: The generated sprite manifest
+// Generate: Generate procedural sprite resources and return the manifest of written files.
 //
 // ctx: The request context.
 // options: A `Procedural.generate` request.

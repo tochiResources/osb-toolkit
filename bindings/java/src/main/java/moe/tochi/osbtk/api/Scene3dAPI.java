@@ -155,8 +155,8 @@ public class Scene3dAPI {
     }
 
     /**
-     * The updated scene
-     * 
+     * Append a child node to a 3D scene and return the updated scene.
+     * Append a child node to a 3D scene and return the updated scene.
      * @param scene3dAddChildRequest  (required)
      * @return Scene3dInput
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -173,8 +173,8 @@ public class Scene3dAPI {
     }
 
     /**
-     * The updated scene
-     * 
+     * Append a child node to a 3D scene and return the updated scene.
+     * Append a child node to a 3D scene and return the updated scene.
      * @param scene3dAddChildRequest  (required)
      * @return ApiResponse&lt;Scene3dInput&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -192,8 +192,8 @@ public class Scene3dAPI {
     }
 
     /**
-     * The updated scene (asynchronously)
-     * 
+     * Append a child node to a 3D scene and return the updated scene. (asynchronously)
+     * Append a child node to a 3D scene and return the updated scene.
      * @param scene3dAddChildRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -282,8 +282,8 @@ public class Scene3dAPI {
     }
 
     /**
-     * A new 3D camera value
-     * 
+     * Create an empty 3D camera value of the requested kind.
+     * Create an empty 3D camera value of the requested kind.
      * @param camera3dCreateRequest  (required)
      * @return Camera3dInput
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -300,8 +300,8 @@ public class Scene3dAPI {
     }
 
     /**
-     * A new 3D camera value
-     * 
+     * Create an empty 3D camera value of the requested kind.
+     * Create an empty 3D camera value of the requested kind.
      * @param camera3dCreateRequest  (required)
      * @return ApiResponse&lt;Camera3dInput&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -319,8 +319,8 @@ public class Scene3dAPI {
     }
 
     /**
-     * A new 3D camera value (asynchronously)
-     * 
+     * Create an empty 3D camera value of the requested kind. (asynchronously)
+     * Create an empty 3D camera value of the requested kind.
      * @param camera3dCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -409,8 +409,8 @@ public class Scene3dAPI {
     }
 
     /**
-     * A new 3D line node
-     * 
+     * Create a 3D line node for a scene with optional thickness and bitmap size.
+     * Create a 3D line node for a scene with optional thickness and bitmap size.
      * @param line3dCreateRequest  (required)
      * @return Node3dInput
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -427,8 +427,8 @@ public class Scene3dAPI {
     }
 
     /**
-     * A new 3D line node
-     * 
+     * Create a 3D line node for a scene with optional thickness and bitmap size.
+     * Create a 3D line node for a scene with optional thickness and bitmap size.
      * @param line3dCreateRequest  (required)
      * @return ApiResponse&lt;Node3dInput&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -446,8 +446,8 @@ public class Scene3dAPI {
     }
 
     /**
-     * A new 3D line node (asynchronously)
-     * 
+     * Create a 3D line node for a scene with optional thickness and bitmap size. (asynchronously)
+     * Create a 3D line node for a scene with optional thickness and bitmap size.
      * @param line3dCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -536,8 +536,8 @@ public class Scene3dAPI {
     }
 
     /**
-     * A new 3D mesh node
-     * 
+     * Create a 3D mesh node for a scene with optional texture and bitmap size.
+     * Create a 3D mesh node for a scene with optional texture and bitmap size.
      * @param mesh3dCreateRequest  (required)
      * @return Node3dInput
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -554,8 +554,8 @@ public class Scene3dAPI {
     }
 
     /**
-     * A new 3D mesh node
-     * 
+     * Create a 3D mesh node for a scene with optional texture and bitmap size.
+     * Create a 3D mesh node for a scene with optional texture and bitmap size.
      * @param mesh3dCreateRequest  (required)
      * @return ApiResponse&lt;Node3dInput&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -573,8 +573,8 @@ public class Scene3dAPI {
     }
 
     /**
-     * A new 3D mesh node (asynchronously)
-     * 
+     * Create a 3D mesh node for a scene with optional texture and bitmap size. (asynchronously)
+     * Create a 3D mesh node for a scene with optional texture and bitmap size.
      * @param mesh3dCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -663,8 +663,8 @@ public class Scene3dAPI {
     }
 
     /**
-     * A new 3D node
-     * 
+     * Create an empty 3D group node for a scene with optional layer and name.
+     * Create an empty 3D group node for a scene with optional layer and name.
      * @param node3dCreateRequest  (required)
      * @return Node3dInput
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -681,8 +681,8 @@ public class Scene3dAPI {
     }
 
     /**
-     * A new 3D node
-     * 
+     * Create an empty 3D group node for a scene with optional layer and name.
+     * Create an empty 3D group node for a scene with optional layer and name.
      * @param node3dCreateRequest  (required)
      * @return ApiResponse&lt;Node3dInput&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -700,8 +700,8 @@ public class Scene3dAPI {
     }
 
     /**
-     * A new 3D node (asynchronously)
-     * 
+     * Create an empty 3D group node for a scene with optional layer and name. (asynchronously)
+     * Create an empty 3D group node for a scene with optional layer and name.
      * @param node3dCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -790,8 +790,8 @@ public class Scene3dAPI {
     }
 
     /**
-     * A new 3D sprite node
-     * 
+     * Create a 3D sprite node for a scene with a texture path and optional origin.
+     * Create a 3D sprite node for a scene with a texture path and optional origin.
      * @param scene3dCreateSpriteRequest  (required)
      * @return Node3dInput
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -808,8 +808,8 @@ public class Scene3dAPI {
     }
 
     /**
-     * A new 3D sprite node
-     * 
+     * Create a 3D sprite node for a scene with a texture path and optional origin.
+     * Create a 3D sprite node for a scene with a texture path and optional origin.
      * @param scene3dCreateSpriteRequest  (required)
      * @return ApiResponse&lt;Node3dInput&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -827,8 +827,8 @@ public class Scene3dAPI {
     }
 
     /**
-     * A new 3D sprite node (asynchronously)
-     * 
+     * Create a 3D sprite node for a scene with a texture path and optional origin. (asynchronously)
+     * Create a 3D sprite node for a scene with a texture path and optional origin.
      * @param scene3dCreateSpriteRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -917,8 +917,8 @@ public class Scene3dAPI {
     }
 
     /**
-     * A new 3D triangle node
-     * 
+     * Create a 3D triangle node for a scene with a texture path and optional origin.
+     * Create a 3D triangle node for a scene with a texture path and optional origin.
      * @param triangle3dCreateRequest  (required)
      * @return Node3dInput
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -935,8 +935,8 @@ public class Scene3dAPI {
     }
 
     /**
-     * A new 3D triangle node
-     * 
+     * Create a 3D triangle node for a scene with a texture path and optional origin.
+     * Create a 3D triangle node for a scene with a texture path and optional origin.
      * @param triangle3dCreateRequest  (required)
      * @return ApiResponse&lt;Node3dInput&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -954,8 +954,8 @@ public class Scene3dAPI {
     }
 
     /**
-     * A new 3D triangle node (asynchronously)
-     * 
+     * Create a 3D triangle node for a scene with a texture path and optional origin. (asynchronously)
+     * Create a 3D triangle node for a scene with a texture path and optional origin.
      * @param triangle3dCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1044,8 +1044,8 @@ public class Scene3dAPI {
     }
 
     /**
-     * Baked command spans
-     * 
+     * Bake a 3D scene into a storyboard model with resolved command spans.
+     * Bake a 3D scene into a storyboard model with resolved command spans.
      * @param scene3dGenerateRequest  (required)
      * @return BakedStoryboard
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1062,8 +1062,8 @@ public class Scene3dAPI {
     }
 
     /**
-     * Baked command spans
-     * 
+     * Bake a 3D scene into a storyboard model with resolved command spans.
+     * Bake a 3D scene into a storyboard model with resolved command spans.
      * @param scene3dGenerateRequest  (required)
      * @return ApiResponse&lt;BakedStoryboard&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1081,8 +1081,8 @@ public class Scene3dAPI {
     }
 
     /**
-     * Baked command spans (asynchronously)
-     * 
+     * Bake a 3D scene into a storyboard model with resolved command spans. (asynchronously)
+     * Bake a 3D scene into a storyboard model with resolved command spans.
      * @param scene3dGenerateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1171,8 +1171,8 @@ public class Scene3dAPI {
     }
 
     /**
-     * The scene&#39;s keyframed span
-     * 
+     * Return the 3D scene&#39;s keyframed time span.
+     * Return the 3D scene&#39;s keyframed time span.
      * @param scene3dTimeRangeRequest  (required)
      * @return Scene3dTimeRangeResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1189,8 +1189,8 @@ public class Scene3dAPI {
     }
 
     /**
-     * The scene&#39;s keyframed span
-     * 
+     * Return the 3D scene&#39;s keyframed time span.
+     * Return the 3D scene&#39;s keyframed time span.
      * @param scene3dTimeRangeRequest  (required)
      * @return ApiResponse&lt;Scene3dTimeRangeResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1208,8 +1208,8 @@ public class Scene3dAPI {
     }
 
     /**
-     * The scene&#39;s keyframed span (asynchronously)
-     * 
+     * Return the 3D scene&#39;s keyframed time span. (asynchronously)
+     * Return the 3D scene&#39;s keyframed time span.
      * @param scene3dTimeRangeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

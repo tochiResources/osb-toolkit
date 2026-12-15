@@ -24,7 +24,7 @@ func IsSubdivision(value any) bool {
 	return ok
 }
 
-// Sprite: The subdivision cells
+// Sprite: Subdivide a sprite into cells across a grid for rendering or spatial indexing.
 //
 // ctx: The request context.
 // options: A `Subdivision.sprite` request.

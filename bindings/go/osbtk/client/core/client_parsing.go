@@ -24,7 +24,7 @@ func IsParsing(value any) bool {
 	return ok
 }
 
-// ExportOsu: The serialized .osu text
+// ExportOsu: Serialize a beatmap model back to .osu text.
 //
 // ctx: The request context.
 // options: A request to export a beatmap as `.osu` text.
@@ -35,7 +35,7 @@ func (c *Parsing) ExportOsu(ctx context.Context, options osbClient.ExportOsuOpti
 	return c.api.ExportOsu(ctx).ExportOsuRequest(*body).Execute()
 }
 
-// ExportOsz: The written archive manifest
+// ExportOsz: Pack the listed files into an .osz archive and return its manifest.
 //
 // ctx: The request context.
 // options: An `.osz` export request.
@@ -46,7 +46,7 @@ func (c *Parsing) ExportOsz(ctx context.Context, options osbClient.OszExportOpti
 	return c.api.ExportOsz(ctx).OszExportRequest(*body).Execute()
 }
 
-// ImportOsz: The extracted archive manifest
+// ImportOsz: Extract an .osz archive into a directory and return its manifest.
 //
 // ctx: The request context.
 // options: An `.osz` import request.
@@ -57,7 +57,7 @@ func (c *Parsing) ImportOsz(ctx context.Context, options osbClient.OszImportOpti
 	return c.api.ImportOsz(ctx).OszImportRequest(*body).Execute()
 }
 
-// ParseOsb: The storyboard summary
+// ParseOsb: Parse .osb storyboard text into a sprite-count summary.
 //
 // ctx: The request context.
 // options: A request carrying a block of text (an effect script, `.osu` or `.osb`).
@@ -68,7 +68,7 @@ func (c *Parsing) ParseOsb(ctx context.Context, options osbClient.TextOptions) (
 	return c.api.ParseOsb(ctx).TextRequest(*body).Execute()
 }
 
-// ParseOsu: The parsed beatmap
+// ParseOsu: Parse .osu beatmap text into the typed beatmap model.
 //
 // ctx: The request context.
 // options: A request carrying a block of text (an effect script, `.osu` or `.osb`).
@@ -79,7 +79,7 @@ func (c *Parsing) ParseOsu(ctx context.Context, options osbClient.TextOptions) (
 	return c.api.ParseOsu(ctx).TextRequest(*body).Execute()
 }
 
-// ParseOsuFile: The parsed beatmap
+// ParseOsuFile: Parse a .osu beatmap file into the typed beatmap model.
 //
 // ctx: The request context.
 // options: A request carrying a single file path.
@@ -90,7 +90,7 @@ func (c *Parsing) ParseOsuFile(ctx context.Context, options osbClient.PathOption
 	return c.api.ParseOsuFile(ctx).PathRequest(*body).Execute()
 }
 
-// Simplify: The simplified polyline
+// Simplify: Simplify a polyline with Douglas-Peucker tolerance.
 //
 // ctx: The request context.
 // options: A Douglas-Peucker simplification request.

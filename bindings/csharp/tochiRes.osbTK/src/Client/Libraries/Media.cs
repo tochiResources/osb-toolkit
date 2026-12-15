@@ -27,7 +27,7 @@ public sealed class Media
     public static bool InstanceOf(object value) => value is Media;
 
     /// <summary>
-    /// The encoded video's metadata
+    /// Encode an image sequence into a video file and return its media metadata.
     /// </summary>
     /// <param name="InputPattern">The input filename pattern (e.g. `frames/frame_%04d.png`).</param>
     /// <param name="Output">The output video path.</param>
@@ -37,7 +37,7 @@ public sealed class Media
         this.EncodeVideo(new EncodeVideoOptions { InputPattern = InputPattern, Output = Output, Fps = Fps });
 
     /// <summary>
-    /// The encoded video's metadata
+    /// Encode an image sequence into a video file and return its media metadata.
     /// </summary>
     /// <param name="InputPattern">The input filename pattern (e.g. `frames/frame_%04d.png`).</param>
     /// <param name="Output">The output video path.</param>
@@ -48,7 +48,7 @@ public sealed class Media
         this.EncodeVideo(new EncodeVideoOptions { InputPattern = InputPattern, Output = Output, Fps = Fps, Codec = Codec });
 
     /// <summary>
-    /// The encoded video's metadata
+    /// Encode an image sequence into a video file and return its media metadata.
     /// </summary>
     /// <param name="InputPattern">The input filename pattern (e.g. `frames/frame_%04d.png`).</param>
     /// <param name="Output">The output video path.</param>
@@ -60,7 +60,7 @@ public sealed class Media
         this.EncodeVideo(new EncodeVideoOptions { InputPattern = InputPattern, Output = Output, Fps = Fps, Codec = Codec, Crf = Crf });
 
     /// <summary>
-    /// The encoded video's metadata
+    /// Encode an image sequence into a video file and return its media metadata.
     /// </summary>
     /// <param name="InputPattern">The input filename pattern (e.g. `frames/frame_%04d.png`).</param>
     /// <param name="Output">The output video path.</param>
@@ -73,14 +73,14 @@ public sealed class Media
         this.EncodeVideo(new EncodeVideoOptions { InputPattern = InputPattern, Output = Output, Fps = Fps, Codec = Codec, Crf = Crf, PixelFormat = PixelFormat });
 
     /// <summary>
-    /// The encoded video's metadata
+    /// Encode an image sequence into a video file and return its media metadata.
     /// </summary>
     /// <param name="options">An image-sequence encoding request (frames -&gt; video).</param>
     /// <returns>The encoded video's metadata</returns>
     public Model.MediaInfo EncodeVideo(EncodeVideoOptions options) => api.EncodeVideo(new Model.EncodeVideoRequest(options.Codec, options.Crf, options.Fps, options.InputPattern, options.Output, options.PixelFormat));
 
     /// <summary>
-    /// The exported video's metadata
+    /// Render storyboard text or a model into a video file and return its media metadata.
     /// </summary>
     /// <param name="Height">The output height in pixels.</param>
     /// <param name="Output">The output video path.</param>
@@ -92,7 +92,7 @@ public sealed class Media
         this.ExportStoryboard(new StoryboardVideoOptions { Height = Height, Output = Output, ResourceDir = ResourceDir, Text = Text, Width = Width });
 
     /// <summary>
-    /// The exported video's metadata
+    /// Render storyboard text or a model into a video file and return its media metadata.
     /// </summary>
     /// <param name="Height">The output height in pixels.</param>
     /// <param name="Output">The output video path.</param>
@@ -105,7 +105,7 @@ public sealed class Media
         this.ExportStoryboard(new StoryboardVideoOptions { Height = Height, Output = Output, ResourceDir = ResourceDir, Text = Text, Width = Width, AudioPath = AudioPath });
 
     /// <summary>
-    /// The exported video's metadata
+    /// Render storyboard text or a model into a video file and return its media metadata.
     /// </summary>
     /// <param name="Height">The output height in pixels.</param>
     /// <param name="Output">The output video path.</param>
@@ -119,7 +119,7 @@ public sealed class Media
         this.ExportStoryboard(new StoryboardVideoOptions { Height = Height, Output = Output, ResourceDir = ResourceDir, Text = Text, Width = Width, AudioPath = AudioPath, Crf = Crf });
 
     /// <summary>
-    /// The exported video's metadata
+    /// Render storyboard text or a model into a video file and return its media metadata.
     /// </summary>
     /// <param name="Height">The output height in pixels.</param>
     /// <param name="Output">The output video path.</param>
@@ -134,7 +134,7 @@ public sealed class Media
         this.ExportStoryboard(new StoryboardVideoOptions { Height = Height, Output = Output, ResourceDir = ResourceDir, Text = Text, Width = Width, AudioPath = AudioPath, Crf = Crf, End = End });
 
     /// <summary>
-    /// The exported video's metadata
+    /// Render storyboard text or a model into a video file and return its media metadata.
     /// </summary>
     /// <param name="Height">The output height in pixels.</param>
     /// <param name="Output">The output video path.</param>
@@ -150,7 +150,7 @@ public sealed class Media
         this.ExportStoryboard(new StoryboardVideoOptions { Height = Height, Output = Output, ResourceDir = ResourceDir, Text = Text, Width = Width, AudioPath = AudioPath, Crf = Crf, End = End, Fps = Fps });
 
     /// <summary>
-    /// The exported video's metadata
+    /// Render storyboard text or a model into a video file and return its media metadata.
     /// </summary>
     /// <param name="Height">The output height in pixels.</param>
     /// <param name="Output">The output video path.</param>
@@ -167,7 +167,7 @@ public sealed class Media
         this.ExportStoryboard(new StoryboardVideoOptions { Height = Height, Output = Output, ResourceDir = ResourceDir, Text = Text, Width = Width, AudioPath = AudioPath, Crf = Crf, End = End, Fps = Fps, PixelFormat = PixelFormat });
 
     /// <summary>
-    /// The exported video's metadata
+    /// Render storyboard text or a model into a video file and return its media metadata.
     /// </summary>
     /// <param name="Height">The output height in pixels.</param>
     /// <param name="Output">The output video path.</param>
@@ -185,7 +185,7 @@ public sealed class Media
         this.ExportStoryboard(new StoryboardVideoOptions { Height = Height, Output = Output, ResourceDir = ResourceDir, Text = Text, Width = Width, AudioPath = AudioPath, Crf = Crf, End = End, Fps = Fps, PixelFormat = PixelFormat, ResolutionX = ResolutionX });
 
     /// <summary>
-    /// The exported video's metadata
+    /// Render storyboard text or a model into a video file and return its media metadata.
     /// </summary>
     /// <param name="Height">The output height in pixels.</param>
     /// <param name="Output">The output video path.</param>
@@ -204,7 +204,7 @@ public sealed class Media
         this.ExportStoryboard(new StoryboardVideoOptions { Height = Height, Output = Output, ResourceDir = ResourceDir, Text = Text, Width = Width, AudioPath = AudioPath, Crf = Crf, End = End, Fps = Fps, PixelFormat = PixelFormat, ResolutionX = ResolutionX, ResolutionY = ResolutionY });
 
     /// <summary>
-    /// The exported video's metadata
+    /// Render storyboard text or a model into a video file and return its media metadata.
     /// </summary>
     /// <param name="Height">The output height in pixels.</param>
     /// <param name="Output">The output video path.</param>
@@ -224,14 +224,14 @@ public sealed class Media
         this.ExportStoryboard(new StoryboardVideoOptions { Height = Height, Output = Output, ResourceDir = ResourceDir, Text = Text, Width = Width, AudioPath = AudioPath, Crf = Crf, End = End, Fps = Fps, PixelFormat = PixelFormat, ResolutionX = ResolutionX, ResolutionY = ResolutionY, Start = Start });
 
     /// <summary>
-    /// The exported video's metadata
+    /// Render storyboard text or a model into a video file and return its media metadata.
     /// </summary>
     /// <param name="options">A storyboard-to-video export request.</param>
     /// <returns>The exported video's metadata</returns>
     public Model.MediaInfo ExportStoryboard(StoryboardVideoOptions options) => api.ExportStoryboard(new Model.StoryboardVideoRequest(options.AudioPath, options.Crf, options.End, options.Fps, options.Height, options.Output, options.PixelFormat, options.ResolutionX, options.ResolutionY, options.ResourceDir, options.Start, options.Text, options.Width));
 
     /// <summary>
-    /// Acknowledged
+    /// Extract the audio track from a media file to the requested output path.
     /// </summary>
     /// <param name="Input">The input media path.</param>
     /// <param name="Output">The output audio path (its extension selects the format).</param>
@@ -239,7 +239,7 @@ public sealed class Media
         this.ExtractAudio(new ExtractAudioOptions { Input = Input, Output = Output });
 
     /// <summary>
-    /// Acknowledged
+    /// Extract the audio track from a media file to the requested output path.
     /// </summary>
     /// <param name="options">An audio-extraction request (media -&gt; audio file).</param>
     public void ExtractAudio(ExtractAudioOptions options)
@@ -248,7 +248,7 @@ public sealed class Media
     }
 
     /// <summary>
-    /// The extracted frame count
+    /// Extract image frames from a video file and return the frame count.
     /// </summary>
     /// <param name="Input">The input media path.</param>
     /// <param name="OutputDir">The directory to write frames into.</param>
@@ -257,7 +257,7 @@ public sealed class Media
         this.ExtractFrames(new ExtractFramesOptions { Input = Input, OutputDir = OutputDir });
 
     /// <summary>
-    /// The extracted frame count
+    /// Extract image frames from a video file and return the frame count.
     /// </summary>
     /// <param name="Input">The input media path.</param>
     /// <param name="OutputDir">The directory to write frames into.</param>
@@ -267,7 +267,7 @@ public sealed class Media
         this.ExtractFrames(new ExtractFramesOptions { Input = Input, OutputDir = OutputDir, Count = Count });
 
     /// <summary>
-    /// The extracted frame count
+    /// Extract image frames from a video file and return the frame count.
     /// </summary>
     /// <param name="Input">The input media path.</param>
     /// <param name="OutputDir">The directory to write frames into.</param>
@@ -278,7 +278,7 @@ public sealed class Media
         this.ExtractFrames(new ExtractFramesOptions { Input = Input, OutputDir = OutputDir, Count = Count, End = End });
 
     /// <summary>
-    /// The extracted frame count
+    /// Extract image frames from a video file and return the frame count.
     /// </summary>
     /// <param name="Input">The input media path.</param>
     /// <param name="OutputDir">The directory to write frames into.</param>
@@ -290,7 +290,7 @@ public sealed class Media
         this.ExtractFrames(new ExtractFramesOptions { Input = Input, OutputDir = OutputDir, Count = Count, End = End, Fps = Fps });
 
     /// <summary>
-    /// The extracted frame count
+    /// Extract image frames from a video file and return the frame count.
     /// </summary>
     /// <param name="Input">The input media path.</param>
     /// <param name="OutputDir">The directory to write frames into.</param>
@@ -303,7 +303,7 @@ public sealed class Media
         this.ExtractFrames(new ExtractFramesOptions { Input = Input, OutputDir = OutputDir, Count = Count, End = End, Fps = Fps, Height = Height });
 
     /// <summary>
-    /// The extracted frame count
+    /// Extract image frames from a video file and return the frame count.
     /// </summary>
     /// <param name="Input">The input media path.</param>
     /// <param name="OutputDir">The directory to write frames into.</param>
@@ -317,7 +317,7 @@ public sealed class Media
         this.ExtractFrames(new ExtractFramesOptions { Input = Input, OutputDir = OutputDir, Count = Count, End = End, Fps = Fps, Height = Height, PixelFormat = PixelFormat });
 
     /// <summary>
-    /// The extracted frame count
+    /// Extract image frames from a video file and return the frame count.
     /// </summary>
     /// <param name="Input">The input media path.</param>
     /// <param name="OutputDir">The directory to write frames into.</param>
@@ -332,7 +332,7 @@ public sealed class Media
         this.ExtractFrames(new ExtractFramesOptions { Input = Input, OutputDir = OutputDir, Count = Count, End = End, Fps = Fps, Height = Height, PixelFormat = PixelFormat, Start = Start });
 
     /// <summary>
-    /// The extracted frame count
+    /// Extract image frames from a video file and return the frame count.
     /// </summary>
     /// <param name="Input">The input media path.</param>
     /// <param name="OutputDir">The directory to write frames into.</param>
@@ -348,14 +348,14 @@ public sealed class Media
         this.ExtractFrames(new ExtractFramesOptions { Input = Input, OutputDir = OutputDir, Count = Count, End = End, Fps = Fps, Height = Height, PixelFormat = PixelFormat, Start = Start, Width = Width });
 
     /// <summary>
-    /// The extracted frame count
+    /// Extract image frames from a video file and return the frame count.
     /// </summary>
     /// <param name="options">A frame-extraction request (video -&gt; image sequence).</param>
     /// <returns>The extracted frame count</returns>
     public Model.FrameResult ExtractFrames(ExtractFramesOptions options) => api.ExtractFrames(new Model.ExtractFramesRequest(options.Count, options.End, options.Fps, options.Height, options.Input, options.OutputDir, options.PixelFormat, options.Start, options.Width));
 
     /// <summary>
-    /// The media metadata
+    /// Read a media file's container, stream and duration metadata.
     /// </summary>
     /// <param name="Path">The input file path.</param>
     /// <returns>The media metadata</returns>
@@ -363,7 +363,7 @@ public sealed class Media
         this.Info(new PathOptions { Path = Path });
 
     /// <summary>
-    /// The media metadata
+    /// Read a media file's container, stream and duration metadata.
     /// </summary>
     /// <param name="options">A request carrying a single file path.</param>
     /// <returns>The media metadata</returns>

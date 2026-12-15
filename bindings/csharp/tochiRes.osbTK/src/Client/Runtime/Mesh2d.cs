@@ -27,14 +27,14 @@ public sealed class Mesh2d
     public static bool InstanceOf(object value) => value is Mesh2d;
 
     /// <summary>
-    /// A new 2D mesh node
+    /// Create a 2D mesh node with optional texture, origin and bitmap size.
     /// </summary>
     /// <returns>A new 2D mesh node</returns>
     public Model.Node2dInput Create() =>
         this.Create(new Mesh2dCreateOptions {  });
 
     /// <summary>
-    /// A new 2D mesh node
+    /// Create a 2D mesh node with optional texture, origin and bitmap size.
     /// </summary>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
     /// <returns>A new 2D mesh node</returns>
@@ -42,7 +42,7 @@ public sealed class Mesh2d
         this.Create(new Mesh2dCreateOptions { BitmapSize = BitmapSize });
 
     /// <summary>
-    /// A new 2D mesh node
+    /// Create a 2D mesh node with optional texture, origin and bitmap size.
     /// </summary>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
     /// <param name="Name">A label for debugging.</param>
@@ -51,7 +51,7 @@ public sealed class Mesh2d
         this.Create(new Mesh2dCreateOptions { BitmapSize = BitmapSize, Name = Name });
 
     /// <summary>
-    /// A new 2D mesh node
+    /// Create a 2D mesh node with optional texture, origin and bitmap size.
     /// </summary>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
     /// <param name="Name">A label for debugging.</param>
@@ -61,7 +61,7 @@ public sealed class Mesh2d
         this.Create(new Mesh2dCreateOptions { BitmapSize = BitmapSize, Name = Name, Origin = Origin });
 
     /// <summary>
-    /// A new 2D mesh node
+    /// Create a 2D mesh node with optional texture, origin and bitmap size.
     /// </summary>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
     /// <param name="Name">A label for debugging.</param>
@@ -72,7 +72,7 @@ public sealed class Mesh2d
         this.Create(new Mesh2dCreateOptions { BitmapSize = BitmapSize, Name = Name, Origin = Origin, TexturePath = TexturePath });
 
     /// <summary>
-    /// A new 2D mesh node
+    /// Create a 2D mesh node with optional texture, origin and bitmap size.
     /// </summary>
     /// <param name="options">A `Mesh2d.create` request.</param>
     /// <returns>A new 2D mesh node</returns>

@@ -53,8 +53,9 @@ class Sprite2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Node2dInput:
-        """A new 2D sprite node
+        """Create a 2D sprite node with a texture path, origin and optional position.
 
+        Create a 2D sprite node with a texture path, origin and optional position.
 
         :param scene2d_create_sprite_request: (required)
         :type scene2d_create_sprite_request: Scene2dCreateSpriteRequest
@@ -119,8 +120,9 @@ class Sprite2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Node2dInput]:
-        """A new 2D sprite node
+        """Create a 2D sprite node with a texture path, origin and optional position.
 
+        Create a 2D sprite node with a texture path, origin and optional position.
 
         :param scene2d_create_sprite_request: (required)
         :type scene2d_create_sprite_request: Scene2dCreateSpriteRequest
@@ -185,8 +187,9 @@ class Sprite2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """A new 2D sprite node
+        """Create a 2D sprite node with a texture path, origin and optional position.
 
+        Create a 2D sprite node with a texture path, origin and optional position.
 
         :param scene2d_create_sprite_request: (required)
         :type scene2d_create_sprite_request: Scene2dCreateSpriteRequest

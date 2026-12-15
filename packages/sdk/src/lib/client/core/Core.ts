@@ -23,7 +23,7 @@ export class Core {
     }
 
     /**
-     * The eased value
+     * Evaluate a named easing function at a normalized time in 0..1.
      *
      * @param easing The easing function.
      * @param t The normalized time in `0.0..=1.0`.
@@ -32,7 +32,7 @@ export class Core {
      */
     async applyEasing(easing: Easing, t: number): Promise<number>;
     /**
-     * The eased value
+     * Evaluate a named easing function at a normalized time in 0..1.
      *
      * @param options An easing evaluation request.
      *
@@ -40,7 +40,7 @@ export class Core {
      */
     async applyEasing(options: ApplyEasingOptions): Promise<number>;
     /**
-     * The eased value
+     * Evaluate a named easing function at a normalized time in 0..1.
      *
      * @param options An easing evaluation request.
      *
@@ -54,7 +54,7 @@ export class Core {
     }
 
     /**
-     * The eased value (named easing or cubic-bezier)
+     * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
      *
      * @param t The normalized time in `0.0..=1.0`.
      *
@@ -62,7 +62,7 @@ export class Core {
      */
     async easingValue(t: number): Promise<number>;
     /**
-     * The eased value (named easing or cubic-bezier)
+     * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
      *
      * @param t The normalized time in `0.0..=1.0`.
      * @param easing The `easing` value.
@@ -71,7 +71,7 @@ export class Core {
      */
     async easingValue(t: number, easing: Easing | null): Promise<number>;
     /**
-     * The eased value (named easing or cubic-bezier)
+     * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
      *
      * @param t The normalized time in `0.0..=1.0`.
      * @param easing The `easing` value.
@@ -81,7 +81,7 @@ export class Core {
      */
     async easingValue(t: number, easing: Easing | null, cubicBezier: number[] | null): Promise<number>;
     /**
-     * The eased value (named easing or cubic-bezier)
+     * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
      *
      * @param options A named-or-custom easing evaluation request.
      *
@@ -89,7 +89,7 @@ export class Core {
      */
     async easingValue(options: EasingValueOptions): Promise<number>;
     /**
-     * The eased value (named easing or cubic-bezier)
+     * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
      *
      * @param options A named-or-custom easing evaluation request.
      *
@@ -103,7 +103,7 @@ export class Core {
     }
 
     /**
-     * The anchor offset for the origin
+     * Return the anchor offset vector for an osu! origin at the given image size.
      *
      * @param origin The sprite anchor origin.
      * @param width The sprite width.
@@ -113,7 +113,7 @@ export class Core {
      */
     async getOriginVector(origin: OsbOrigin, width: number, height: number): Promise<Vector2>;
     /**
-     * The anchor offset for the origin
+     * Return the anchor offset vector for an osu! origin at the given image size.
      *
      * @param options The anchor offset for an origin.
      *
@@ -121,7 +121,7 @@ export class Core {
      */
     async getOriginVector(options: GetOriginVectorOptions): Promise<Vector2>;
     /**
-     * The anchor offset for the origin
+     * Return the anchor offset vector for an osu! origin at the given image size.
      *
      * @param options The anchor offset for an origin.
      *
@@ -135,7 +135,7 @@ export class Core {
     }
 
     /**
-     * Whether the sprite's bounds intersect the screen
+     * Check whether a rotated sprite's bounds intersect the screen.
      *
      * @param position The sprite centre position.
      * @param size The sprite size.
@@ -146,7 +146,7 @@ export class Core {
      */
     async inScreenBounds(position: Vector2, size: Vector2, rotation: number, origin: Vector2): Promise<boolean>;
     /**
-     * Whether the sprite's bounds intersect the screen
+     * Check whether a rotated sprite's bounds intersect the screen.
      *
      * @param options Whether a rotated sprite's bounding box intersects the widescreen storyboard area.
      *
@@ -154,7 +154,7 @@ export class Core {
      */
     async inScreenBounds(options: InScreenBoundsOptions): Promise<boolean>;
     /**
-     * Whether the sprite's bounds intersect the screen
+     * Check whether a rotated sprite's bounds intersect the screen.
      *
      * @param options Whether a rotated sprite's bounding box intersects the widescreen storyboard area.
      *
@@ -168,7 +168,7 @@ export class Core {
     }
 
     /**
-     * The stateless math result
+     * Evaluate a scalar or vector math operation through the stateless math surface.
      *
      * @param name The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.
      *
@@ -176,7 +176,7 @@ export class Core {
      */
     async math(name: string): Promise<MathResult>;
     /**
-     * The stateless math result
+     * Evaluate a scalar or vector math operation through the stateless math surface.
      *
      * @param name The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.
      * @param args The positional arguments (numbers, vectors, matrices, quaternions, ...).
@@ -185,7 +185,7 @@ export class Core {
      */
     async math(name: string, args: unknown[]): Promise<MathResult>;
     /**
-     * The stateless math result
+     * Evaluate a scalar or vector math operation through the stateless math surface.
      *
      * @param options A stateless math operation: a function name plus its positional arguments.
      *
@@ -193,7 +193,7 @@ export class Core {
      */
     async math(options: MathOptions): Promise<MathResult>;
     /**
-     * The stateless math result
+     * Evaluate a scalar or vector math operation through the stateless math surface.
      *
      * @param options A stateless math operation: a function name plus its positional arguments.
      *
@@ -207,7 +207,7 @@ export class Core {
     }
 
     /**
-     * The runtime version
+     * Return the native osbTK engine version string.
      *
      * @returns The runtime version
      */

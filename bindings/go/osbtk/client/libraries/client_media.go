@@ -24,7 +24,7 @@ func IsMedia(value any) bool {
 	return ok
 }
 
-// EncodeVideo: The encoded video's metadata
+// EncodeVideo: Encode an image sequence into a video file and return its media metadata.
 //
 // ctx: The request context.
 // options: An image-sequence encoding request (frames -> video).
@@ -44,7 +44,7 @@ func (c *Media) EncodeVideo(ctx context.Context, options osbClient.EncodeVideoOp
 	return c.api.EncodeVideo(ctx).EncodeVideoRequest(*body).Execute()
 }
 
-// ExportStoryboard: The exported video's metadata
+// ExportStoryboard: Render storyboard text or a model into a video file and return its media metadata.
 //
 // ctx: The request context.
 // options: A storyboard-to-video export request.
@@ -79,7 +79,7 @@ func (c *Media) ExportStoryboard(ctx context.Context, options osbClient.Storyboa
 	return c.api.ExportStoryboard(ctx).StoryboardVideoRequest(*body).Execute()
 }
 
-// ExtractAudio: Acknowledged
+// ExtractAudio: Extract the audio track from a media file to the requested output path.
 //
 // ctx: The request context.
 // options: An audio-extraction request (media -> audio file).
@@ -91,7 +91,7 @@ func (c *Media) ExtractAudio(ctx context.Context, options osbClient.ExtractAudio
 	return resp, err
 }
 
-// ExtractFrames: The extracted frame count
+// ExtractFrames: Extract image frames from a video file and return the frame count.
 //
 // ctx: The request context.
 // options: A frame-extraction request (video -> image sequence).
@@ -123,7 +123,7 @@ func (c *Media) ExtractFrames(ctx context.Context, options osbClient.ExtractFram
 	return c.api.ExtractFrames(ctx).ExtractFramesRequest(*body).Execute()
 }
 
-// Info: The media metadata
+// Info: Read a media file's container, stream and duration metadata.
 //
 // ctx: The request context.
 // options: A request carrying a single file path.

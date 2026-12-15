@@ -37,7 +37,9 @@ func (r Node2dAPIAddChildRequest) Execute() (*Node2dInput, *http.Response, error
 }
 
 /*
-AddChild The updated 2D node
+AddChild Append a child node to a 2D group node and return the updated node.
+
+Append a child node to a 2D group node and return the updated node.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Node2dAPIAddChildRequest
@@ -146,7 +148,9 @@ func (r Node2dAPICreateRequest) Execute() (*Node2dInput, *http.Response, error) 
 }
 
 /*
-Create An empty 2D group node
+Create Create an empty 2D group node with an optional name and layer.
+
+Create an empty 2D group node with an optional name and layer.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Node2dAPICreateRequest
@@ -255,7 +259,9 @@ func (r Node2dAPITimeRangeRequest) Execute() (*TimeRangeResult, *http.Response, 
 }
 
 /*
-TimeRange The node's keyframed span
+TimeRange Return the 2D node subtree's keyframed time span.
+
+Return the 2D node subtree's keyframed time span.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Node2dAPITimeRangeRequest

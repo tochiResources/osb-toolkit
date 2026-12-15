@@ -27,7 +27,7 @@ public sealed class Node3d
     public static bool InstanceOf(object value) => value is Node3d;
 
     /// <summary>
-    /// The updated 3D node
+    /// Append a child node to a 3D group node and return the updated node.
     /// </summary>
     /// <param name="Child">The child to append.</param>
     /// <param name="Node">The node to update.</param>
@@ -36,21 +36,21 @@ public sealed class Node3d
         this.AddChild(new Node3dAddChildOptions { Child = Child, Node = Node });
 
     /// <summary>
-    /// The updated 3D node
+    /// Append a child node to a 3D group node and return the updated node.
     /// </summary>
     /// <param name="options">A `Node3d.addChild` request.</param>
     /// <returns>The updated 3D node</returns>
     public Model.Node3dInput AddChild(Node3dAddChildOptions options) => api.AddChild(new Model.Node3dAddChildRequest(options.Child, options.Node));
 
     /// <summary>
-    /// An empty 3D group node
+    /// Create an empty 3D group node with an optional name and layer.
     /// </summary>
     /// <returns>An empty 3D group node</returns>
     public Model.Node3dInput Create() =>
         this.Create(new Node3dCreateOptions {  });
 
     /// <summary>
-    /// An empty 3D group node
+    /// Create an empty 3D group node with an optional name and layer.
     /// </summary>
     /// <param name="Layer">The `layer` value.</param>
     /// <returns>An empty 3D group node</returns>
@@ -58,7 +58,7 @@ public sealed class Node3d
         this.Create(new Node3dCreateOptions { Layer = Layer });
 
     /// <summary>
-    /// An empty 3D group node
+    /// Create an empty 3D group node with an optional name and layer.
     /// </summary>
     /// <param name="Layer">The `layer` value.</param>
     /// <param name="Name">A label for debugging.</param>
@@ -67,14 +67,14 @@ public sealed class Node3d
         this.Create(new Node3dCreateOptions { Layer = Layer, Name = Name });
 
     /// <summary>
-    /// An empty 3D group node
+    /// Create an empty 3D group node with an optional name and layer.
     /// </summary>
     /// <param name="options">A `Node3d.create` request: an empty group node.</param>
     /// <returns>An empty 3D group node</returns>
     public Model.Node3dInput Create(Node3dCreateOptions options) => api.Create(new Model.Node3dCreateRequest(options.Layer, options.Name));
 
     /// <summary>
-    /// The node's keyframed span
+    /// Return the 3D node subtree's keyframed time span.
     /// </summary>
     /// <param name="Node">The node to inspect.</param>
     /// <returns>The node's keyframed span</returns>
@@ -82,7 +82,7 @@ public sealed class Node3d
         this.TimeRange(new Node3dTimeRangeOptions { Node = Node });
 
     /// <summary>
-    /// The node's keyframed span
+    /// Return the 3D node subtree's keyframed time span.
     /// </summary>
     /// <param name="options">A `Node3d.timeRange` request.</param>
     /// <returns>The node's keyframed span</returns>

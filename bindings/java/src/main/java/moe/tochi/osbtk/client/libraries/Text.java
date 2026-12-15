@@ -36,7 +36,7 @@ public final class Text {
     }
 
     /**
-     * The laid-out glyphs
+     * Lay out text against a bitmap glyph atlas and return positioned glyphs.
      *
      * @param atlas The glyph atlas.
      * @param text The text.
@@ -48,7 +48,7 @@ public final class Text {
     }
 
     /**
-     * The laid-out glyphs
+     * Lay out text against a bitmap glyph atlas and return positioned glyphs.
      *
      * @param atlas The glyph atlas.
      * @param text The text.
@@ -61,7 +61,7 @@ public final class Text {
     }
 
     /**
-     * The laid-out glyphs
+     * Lay out text against a bitmap glyph atlas and return positioned glyphs.
      *
      * @param options A text layout/plane request.
      *
@@ -75,7 +75,7 @@ public final class Text {
     }
 
     /**
-     * A text node ready for a scene
+     * Create a 3D text node ready to add to a scene from laid-out glyphs.
      *
      * @param atlas The glyph atlas.
      * @param text The text.
@@ -87,7 +87,7 @@ public final class Text {
     }
 
     /**
-     * A text node ready for a scene
+     * Create a 3D text node ready to add to a scene from laid-out glyphs.
      *
      * @param atlas The glyph atlas.
      * @param text The text.
@@ -100,7 +100,7 @@ public final class Text {
     }
 
     /**
-     * A text node ready for a scene
+     * Create a 3D text node ready to add to a scene from laid-out glyphs.
      *
      * @param options A text layout/plane request.
      *

@@ -61,7 +61,8 @@ export class Camera2dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * A new 2D camera value
+     * Create an empty 2D camera value to keyframe in a scene.
+     * Create an empty 2D camera value to keyframe in a scene.
      */
     protected async _createRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Camera2dInput>> {
         const requestOptions = await this._createRequestOpts();
@@ -71,7 +72,8 @@ export class Camera2dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * A new 2D camera value
+     * Create an empty 2D camera value to keyframe in a scene.
+     * Create an empty 2D camera value to keyframe in a scene.
      */
     async create(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Camera2dInput> {
         const response = await this._createRaw(initOverrides);
@@ -108,7 +110,8 @@ export class Camera2dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The sampled 2D camera
+     * Sample a 2D camera\'s position, zoom and rotation at a time.
+     * Sample a 2D camera\'s position, zoom and rotation at a time.
      */
     protected async _stateAtRaw(requestParameters: ApiCamera2dAPIStateAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Camera2dState>> {
         const requestOptions = await this._stateAtRequestOpts(requestParameters);
@@ -118,7 +121,8 @@ export class Camera2dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The sampled 2D camera
+     * Sample a 2D camera\'s position, zoom and rotation at a time.
+     * Sample a 2D camera\'s position, zoom and rotation at a time.
      */
     async stateAt(camera2dStateRequest: Camera2dStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Camera2dState> {
         const response = await this._stateAtRaw({ camera2dStateRequest: camera2dStateRequest }, initOverrides);

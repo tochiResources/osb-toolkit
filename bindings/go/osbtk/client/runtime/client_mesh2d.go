@@ -24,7 +24,7 @@ func IsMesh2d(value any) bool {
 	return ok
 }
 
-// Create: A new 2D mesh node
+// Create: Create a 2D mesh node with optional texture, origin and bitmap size.
 //
 // ctx: The request context.
 // options: A `Mesh2d.create` request.

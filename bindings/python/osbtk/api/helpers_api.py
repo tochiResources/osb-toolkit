@@ -53,8 +53,9 @@ class HelpersAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The shared motion-graphics helper's result
+        """Dispatch a shared motion-graphics helper by name with a raw input object.
 
+        Dispatch a shared motion-graphics helper by name with a raw input object.
 
         :param helper_request: (required)
         :type helper_request: HelperRequest
@@ -119,8 +120,9 @@ class HelpersAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The shared motion-graphics helper's result
+        """Dispatch a shared motion-graphics helper by name with a raw input object.
 
+        Dispatch a shared motion-graphics helper by name with a raw input object.
 
         :param helper_request: (required)
         :type helper_request: HelperRequest
@@ -185,8 +187,9 @@ class HelpersAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The shared motion-graphics helper's result
+        """Dispatch a shared motion-graphics helper by name with a raw input object.
 
+        Dispatch a shared motion-graphics helper by name with a raw input object.
 
         :param helper_request: (required)
         :type helper_request: HelperRequest
@@ -323,8 +326,9 @@ class HelpersAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The helper's result (a command list or scalar)
+        """Dispatch a storyboard command helper such as select, shift or merge by name.
 
+        Dispatch a storyboard command helper such as select, shift or merge by name.
 
         :param helper_request: (required)
         :type helper_request: HelperRequest
@@ -389,8 +393,9 @@ class HelpersAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The helper's result (a command list or scalar)
+        """Dispatch a storyboard command helper such as select, shift or merge by name.
 
+        Dispatch a storyboard command helper such as select, shift or merge by name.
 
         :param helper_request: (required)
         :type helper_request: HelperRequest
@@ -455,8 +460,9 @@ class HelpersAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The helper's result (a command list or scalar)
+        """Dispatch a storyboard command helper such as select, shift or merge by name.
 
+        Dispatch a storyboard command helper such as select, shift or merge by name.
 
         :param helper_request: (required)
         :type helper_request: HelperRequest
@@ -593,8 +599,9 @@ class HelpersAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The helper's result (a keyframe channel or vectors)
+        """Dispatch a keyframe channel helper such as flatten, scale or align by name.
 
+        Dispatch a keyframe channel helper such as flatten, scale or align by name.
 
         :param helper_request: (required)
         :type helper_request: HelperRequest
@@ -659,8 +666,9 @@ class HelpersAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The helper's result (a keyframe channel or vectors)
+        """Dispatch a keyframe channel helper such as flatten, scale or align by name.
 
+        Dispatch a keyframe channel helper such as flatten, scale or align by name.
 
         :param helper_request: (required)
         :type helper_request: HelperRequest
@@ -725,8 +733,9 @@ class HelpersAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The helper's result (a keyframe channel or vectors)
+        """Dispatch a keyframe channel helper such as flatten, scale or align by name.
 
+        Dispatch a keyframe channel helper such as flatten, scale or align by name.
 
         :param helper_request: (required)
         :type helper_request: HelperRequest

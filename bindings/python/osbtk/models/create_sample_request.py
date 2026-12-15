@@ -29,7 +29,7 @@ class CreateSampleRequest(BaseModel):
     Create a sound sample on a layer.
     """ # noqa: E501
     layer: Optional[StrictStr] = Field(default=None, description="The target layer name (omitted when `layerHandle` is set).")
-    layer_handle: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The target segment handle (takes precedence over `layer`).", alias="layerHandle")
+    layer_handle: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The target group handle (takes precedence over `layer`).", alias="layerHandle")
     path: StrictStr = Field(description="The sample path (relative to the mapset).")
     time: Union[StrictFloat, StrictInt] = Field(description="The sample time in milliseconds.")
     volume: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The sample volume (`0..=100`).")

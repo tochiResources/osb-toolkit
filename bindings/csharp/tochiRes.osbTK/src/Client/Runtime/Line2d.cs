@@ -27,7 +27,7 @@ public sealed class Line2d
     public static bool InstanceOf(object value) => value is Line2d;
 
     /// <summary>
-    /// A new 2D line node
+    /// Create a 2D line node referencing a line texture with optional origin and bitmap size.
     /// </summary>
     /// <param name="TexturePath">The line texture path.</param>
     /// <returns>A new 2D line node</returns>
@@ -35,7 +35,7 @@ public sealed class Line2d
         this.Create(new Line2dCreateOptions { TexturePath = TexturePath });
 
     /// <summary>
-    /// A new 2D line node
+    /// Create a 2D line node referencing a line texture with optional origin and bitmap size.
     /// </summary>
     /// <param name="TexturePath">The line texture path.</param>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
@@ -44,7 +44,7 @@ public sealed class Line2d
         this.Create(new Line2dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize });
 
     /// <summary>
-    /// A new 2D line node
+    /// Create a 2D line node referencing a line texture with optional origin and bitmap size.
     /// </summary>
     /// <param name="TexturePath">The line texture path.</param>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
@@ -54,7 +54,7 @@ public sealed class Line2d
         this.Create(new Line2dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Origin = Origin });
 
     /// <summary>
-    /// A new 2D line node
+    /// Create a 2D line node referencing a line texture with optional origin and bitmap size.
     /// </summary>
     /// <param name="options">A `Line2d.create` request.</param>
     /// <returns>A new 2D line node</returns>

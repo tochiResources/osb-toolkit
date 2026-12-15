@@ -55,8 +55,9 @@ class Object2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Node2dInput:
-        """The updated 2D node
+        """Append a child to a 2D object node and return the updated node.
 
+        Append a child to a 2D object node and return the updated node.
 
         :param node2d_add_child_request: (required)
         :type node2d_add_child_request: Node2dAddChildRequest
@@ -121,8 +122,9 @@ class Object2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Node2dInput]:
-        """The updated 2D node
+        """Append a child to a 2D object node and return the updated node.
 
+        Append a child to a 2D object node and return the updated node.
 
         :param node2d_add_child_request: (required)
         :type node2d_add_child_request: Node2dAddChildRequest
@@ -187,8 +189,9 @@ class Object2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The updated 2D node
+        """Append a child to a 2D object node and return the updated node.
 
+        Append a child to a 2D object node and return the updated node.
 
         :param node2d_add_child_request: (required)
         :type node2d_add_child_request: Node2dAddChildRequest
@@ -325,8 +328,9 @@ class Object2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Object2dState:
-        """The sampled 2D object state
+        """Sample a 2D object node's transform, opacity and color state at a time.
 
+        Sample a 2D object node's transform, opacity and color state at a time.
 
         :param object2d_state_request: (required)
         :type object2d_state_request: Object2dStateRequest
@@ -391,8 +395,9 @@ class Object2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Object2dState]:
-        """The sampled 2D object state
+        """Sample a 2D object node's transform, opacity and color state at a time.
 
+        Sample a 2D object node's transform, opacity and color state at a time.
 
         :param object2d_state_request: (required)
         :type object2d_state_request: Object2dStateRequest
@@ -457,8 +462,9 @@ class Object2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The sampled 2D object state
+        """Sample a 2D object node's transform, opacity and color state at a time.
 
+        Sample a 2D object node's transform, opacity and color state at a time.
 
         :param object2d_state_request: (required)
         :type object2d_state_request: Object2dStateRequest

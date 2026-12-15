@@ -27,14 +27,14 @@ public sealed class Generator
     public static bool InstanceOf(object value) => value is Generator;
 
     /// <summary>
-    /// Acknowledged
+    /// Register a project-relative path as a generator dependency for host watching.
     /// </summary>
     /// <param name="Path">The input file path.</param>
     public void AddDependency(string Path) =>
         this.AddDependency(new PathOptions { Path = Path });
 
     /// <summary>
-    /// Acknowledged
+    /// Register a project-relative path as a generator dependency for host watching.
     /// </summary>
     /// <param name="options">A request carrying a single file path.</param>
     public void AddDependency(PathOptions options)
@@ -43,31 +43,31 @@ public sealed class Generator
     }
 
     /// <summary>
-    /// The loaded audio duration in milliseconds
+    /// Return the duration of the runtime's loaded audio in milliseconds.
     /// </summary>
     /// <returns>The loaded audio duration in milliseconds</returns>
     public double AudioDuration() => api.AudioDuration().AudioDuration;
 
     /// <summary>
-    /// The loaded beatmap, or null
+    /// Return the currently selected beatmap, or null when none is loaded.
     /// </summary>
     /// <returns>The loaded beatmap, or null</returns>
     public Model.Beatmap Beatmap() => api.Beatmap();
 
     /// <summary>
-    /// The number of loaded beatmaps
+    /// Return the number of beatmaps loaded into the generator context.
     /// </summary>
     /// <returns>The number of loaded beatmaps</returns>
     public double BeatmapCount() => api.BeatmapCount().Value;
 
     /// <summary>
-    /// The loaded beatmaps
+    /// Return every beatmap loaded into the generator context.
     /// </summary>
     /// <returns>The loaded beatmaps</returns>
     public Model.BeatmapsResult Beatmaps() => api.Beatmaps();
 
     /// <summary>
-    /// Acknowledged
+    /// Snapshot the current storyboard so later changes can be rolled back.
     /// </summary>
     public void BeginTransaction()
     {
@@ -75,20 +75,20 @@ public sealed class Generator
     }
 
     /// <summary>
-    /// Whether a transaction was committed
+    /// Accept the most recent transaction snapshot and keep its changes.
     /// </summary>
     /// <returns>Whether a transaction was committed</returns>
     public bool CommitTransaction() => api.CommitTransaction().Value;
 
     /// <summary>
-    /// The updated generator context metadata
+    /// Update the generator context paths, name, storyboard folder and RNG seed.
     /// </summary>
     /// <returns>The updated generator context metadata</returns>
     public Model.GeneratorContextInfo ConfigureContext() =>
         this.ConfigureContext(new GeneratorContextOptions {  });
 
     /// <summary>
-    /// The updated generator context metadata
+    /// Update the generator context paths, name, storyboard folder and RNG seed.
     /// </summary>
     /// <param name="BaseName">The script base identifier.</param>
     /// <returns>The updated generator context metadata</returns>
@@ -96,7 +96,7 @@ public sealed class Generator
         this.ConfigureContext(new GeneratorContextOptions { BaseName = BaseName });
 
     /// <summary>
-    /// The updated generator context metadata
+    /// Update the generator context paths, name, storyboard folder and RNG seed.
     /// </summary>
     /// <param name="BaseName">The script base identifier.</param>
     /// <param name="MapsetPath">The mapset root directory.</param>
@@ -105,7 +105,7 @@ public sealed class Generator
         this.ConfigureContext(new GeneratorContextOptions { BaseName = BaseName, MapsetPath = MapsetPath });
 
     /// <summary>
-    /// The updated generator context metadata
+    /// Update the generator context paths, name, storyboard folder and RNG seed.
     /// </summary>
     /// <param name="BaseName">The script base identifier.</param>
     /// <param name="MapsetPath">The mapset root directory.</param>
@@ -115,7 +115,7 @@ public sealed class Generator
         this.ConfigureContext(new GeneratorContextOptions { BaseName = BaseName, MapsetPath = MapsetPath, Multithreaded = Multithreaded });
 
     /// <summary>
-    /// The updated generator context metadata
+    /// Update the generator context paths, name, storyboard folder and RNG seed.
     /// </summary>
     /// <param name="BaseName">The script base identifier.</param>
     /// <param name="MapsetPath">The mapset root directory.</param>
@@ -126,7 +126,7 @@ public sealed class Generator
         this.ConfigureContext(new GeneratorContextOptions { BaseName = BaseName, MapsetPath = MapsetPath, Multithreaded = Multithreaded, Name = Name });
 
     /// <summary>
-    /// The updated generator context metadata
+    /// Update the generator context paths, name, storyboard folder and RNG seed.
     /// </summary>
     /// <param name="BaseName">The script base identifier.</param>
     /// <param name="MapsetPath">The mapset root directory.</param>
@@ -138,7 +138,7 @@ public sealed class Generator
         this.ConfigureContext(new GeneratorContextOptions { BaseName = BaseName, MapsetPath = MapsetPath, Multithreaded = Multithreaded, Name = Name, ProjectPath = ProjectPath });
 
     /// <summary>
-    /// The updated generator context metadata
+    /// Update the generator context paths, name, storyboard folder and RNG seed.
     /// </summary>
     /// <param name="BaseName">The script base identifier.</param>
     /// <param name="MapsetPath">The mapset root directory.</param>
@@ -151,7 +151,7 @@ public sealed class Generator
         this.ConfigureContext(new GeneratorContextOptions { BaseName = BaseName, MapsetPath = MapsetPath, Multithreaded = Multithreaded, Name = Name, ProjectPath = ProjectPath, RandomSeed = RandomSeed });
 
     /// <summary>
-    /// The updated generator context metadata
+    /// Update the generator context paths, name, storyboard folder and RNG seed.
     /// </summary>
     /// <param name="BaseName">The script base identifier.</param>
     /// <param name="MapsetPath">The mapset root directory.</param>
@@ -165,20 +165,20 @@ public sealed class Generator
         this.ConfigureContext(new GeneratorContextOptions { BaseName = BaseName, MapsetPath = MapsetPath, Multithreaded = Multithreaded, Name = Name, ProjectPath = ProjectPath, RandomSeed = RandomSeed, StoryboardFolder = StoryboardFolder });
 
     /// <summary>
-    /// The updated generator context metadata
+    /// Update the generator context paths, name, storyboard folder and RNG seed.
     /// </summary>
     /// <param name="options">Configure generator context paths and metadata.</param>
     /// <returns>The updated generator context metadata</returns>
     public Model.GeneratorContextInfo ConfigureContext(GeneratorContextOptions options) => api.ConfigureContext(new Model.GeneratorContextRequest(options.BaseName, options.MapsetPath, options.Multithreaded, options.Name, options.ProjectPath, options.RandomSeed, options.StoryboardFolder));
 
     /// <summary>
-    /// The generator context metadata
+    /// Return the generator context metadata, log and tracked dependencies.
     /// </summary>
     /// <returns>The generator context metadata</returns>
     public Model.GeneratorContextInfo ContextInfo() => api.ContextInfo();
 
     /// <summary>
-    /// The active control point, or null
+    /// Return the control point active in the loaded beatmap at a time.
     /// </summary>
     /// <param name="Time">The time in milliseconds.</param>
     /// <returns>The active control point, or null</returns>
@@ -186,20 +186,20 @@ public sealed class Generator
         this.ControlPointAt(new TimeOptions { Time = Time });
 
     /// <summary>
-    /// The active control point, or null
+    /// Return the control point active in the loaded beatmap at a time.
     /// </summary>
     /// <param name="options">A time query.</param>
     /// <returns>The active control point, or null</returns>
     public Model.ControlPoint ControlPointAt(TimeOptions options) => api.ControlPointAt(new Model.TimeRequest(options.Time));
 
     /// <summary>
-    /// The active beatmap's control points
+    /// Return all control points from the loaded beatmap.
     /// </summary>
     /// <returns>The active beatmap's control points</returns>
     public Model.ControlPointsResult ControlPoints() => api.ControlPoints();
 
     /// <summary>
-    /// A new 2D or 3D camera value
+    /// Create a 2D or 3D camera reference value for use in a scene.
     /// </summary>
     /// <param name="Dimension">The scene dimension.</param>
     /// <returns>A new 2D or 3D camera value</returns>
@@ -207,7 +207,7 @@ public sealed class Generator
         this.CreateCamera(new GeneratorCameraCreateOptions { Dimension = Dimension });
 
     /// <summary>
-    /// A new 2D or 3D camera value
+    /// Create a 2D or 3D camera reference value for use in a scene.
     /// </summary>
     /// <param name="Dimension">The scene dimension.</param>
     /// <param name="Kind">The `kind` value.</param>
@@ -216,14 +216,29 @@ public sealed class Generator
         this.CreateCamera(new GeneratorCameraCreateOptions { Dimension = Dimension, Kind = Kind });
 
     /// <summary>
-    /// A new 2D or 3D camera value
+    /// Create a 2D or 3D camera reference value for use in a scene.
     /// </summary>
     /// <param name="options">A `Generator.createCamera` request.</param>
     /// <returns>A new 2D or 3D camera value</returns>
     public Model.SceneCameraValue CreateCamera(GeneratorCameraCreateOptions options) => api.CreateCamera(new Model.GeneratorCameraCreateRequest(options.Dimension, options.Kind));
 
     /// <summary>
-    /// The layer handle
+    /// Create an anonymous nested child group beneath the specified parent layer or group.
+    /// </summary>
+    /// <param name="Parent">The parent layer or group handle.</param>
+    /// <returns>The new group handle</returns>
+    public int CreateGroup(Model.LayerHandle Parent) =>
+        this.CreateGroup(new GeneratorGroupOptions { Parent = Parent });
+
+    /// <summary>
+    /// Create an anonymous nested child group beneath the specified parent layer or group.
+    /// </summary>
+    /// <param name="options">A `Generator.createGroup` request.</param>
+    /// <returns>The new group handle</returns>
+    public int CreateGroup(GeneratorGroupOptions options) => api.CreateGroup(new Model.GeneratorGroupRequest(options.Parent)).Layer;
+
+    /// <summary>
+    /// Create a named layer with an optional osu! layer assignment and reject duplicate names.
     /// </summary>
     /// <param name="Name">The layer name.</param>
     /// <returns>The layer handle</returns>
@@ -231,14 +246,23 @@ public sealed class Generator
         this.CreateLayer(new LayerHandleOptions { Name = Name });
 
     /// <summary>
-    /// The layer handle
+    /// Create a named layer with an optional osu! layer assignment and reject duplicate names.
     /// </summary>
-    /// <param name="options">Resolve (or create) a layer by name.</param>
+    /// <param name="Name">The layer name.</param>
+    /// <param name="OsbLayer">The `osbLayer` value.</param>
     /// <returns>The layer handle</returns>
-    public int CreateLayer(LayerHandleOptions options) => api.CreateLayer(new Model.LayerHandleRequest(options.Name)).Layer;
+    public int CreateLayer(string Name, Model.OsbLayer? OsbLayer) =>
+        this.CreateLayer(new LayerHandleOptions { Name = Name, OsbLayer = OsbLayer });
 
     /// <summary>
-    /// A new 3D line node
+    /// Create a named layer with an optional osu! layer assignment and reject duplicate names.
+    /// </summary>
+    /// <param name="options">Create or resolve a layer by name.</param>
+    /// <returns>The layer handle</returns>
+    public int CreateLayer(LayerHandleOptions options) => api.CreateLayer(new Model.LayerHandleRequest(options.Name, options.OsbLayer)).Layer;
+
+    /// <summary>
+    /// Create a 3D line node referencing a line texture and optional thickness metadata.
     /// </summary>
     /// <param name="TexturePath">The line texture path.</param>
     /// <returns>A new 3D line node</returns>
@@ -246,7 +270,7 @@ public sealed class Generator
         this.CreateLine(new Line3dCreateOptions { TexturePath = TexturePath });
 
     /// <summary>
-    /// A new 3D line node
+    /// Create a 3D line node referencing a line texture and optional thickness metadata.
     /// </summary>
     /// <param name="TexturePath">The line texture path.</param>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
@@ -255,7 +279,7 @@ public sealed class Generator
         this.CreateLine(new Line3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize });
 
     /// <summary>
-    /// A new 3D line node
+    /// Create a 3D line node referencing a line texture and optional thickness metadata.
     /// </summary>
     /// <param name="TexturePath">The line texture path.</param>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
@@ -265,21 +289,21 @@ public sealed class Generator
         this.CreateLine(new Line3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Origin = Origin });
 
     /// <summary>
-    /// A new 3D line node
+    /// Create a 3D line node referencing a line texture and optional thickness metadata.
     /// </summary>
     /// <param name="options">A `Line3d.create` request.</param>
     /// <returns>A new 3D line node</returns>
     public Model.Node3dInput CreateLine(Line3dCreateOptions options) => api.CreateLine(new Model.Line3dCreateRequest(options.BitmapSize, options.Origin, options.TexturePath));
 
     /// <summary>
-    /// A new 3D mesh node
+    /// Create a 3D mesh node referencing a mesh texture and optional bitmap size.
     /// </summary>
     /// <returns>A new 3D mesh node</returns>
     public Model.Node3dInput CreateMesh() =>
         this.CreateMesh(new Mesh3dCreateOptions {  });
 
     /// <summary>
-    /// A new 3D mesh node
+    /// Create a 3D mesh node referencing a mesh texture and optional bitmap size.
     /// </summary>
     /// <param name="Name">A label for debugging.</param>
     /// <returns>A new 3D mesh node</returns>
@@ -287,14 +311,14 @@ public sealed class Generator
         this.CreateMesh(new Mesh3dCreateOptions { Name = Name });
 
     /// <summary>
-    /// A new 3D mesh node
+    /// Create a 3D mesh node referencing a mesh texture and optional bitmap size.
     /// </summary>
     /// <param name="options">A `Mesh3d.create` request.</param>
     /// <returns>A new 3D mesh node</returns>
     public Model.Node3dInput CreateMesh(Mesh3dCreateOptions options) => api.CreateMesh(new Model.Mesh3dCreateRequest(options.Name));
 
     /// <summary>
-    /// A new 2D or 3D node value
+    /// Create a 2D or 3D scene node value of the requested dimension.
     /// </summary>
     /// <param name="Dimension">The scene dimension.</param>
     /// <returns>A new 2D or 3D node value</returns>
@@ -302,7 +326,7 @@ public sealed class Generator
         this.CreateNode(new GeneratorNodeCreateOptions { Dimension = Dimension });
 
     /// <summary>
-    /// A new 2D or 3D node value
+    /// Create a 2D or 3D scene node value of the requested dimension.
     /// </summary>
     /// <param name="Dimension">The scene dimension.</param>
     /// <param name="Layer">The `layer` value.</param>
@@ -311,7 +335,7 @@ public sealed class Generator
         this.CreateNode(new GeneratorNodeCreateOptions { Dimension = Dimension, Layer = Layer });
 
     /// <summary>
-    /// A new 2D or 3D node value
+    /// Create a 2D or 3D scene node value of the requested dimension.
     /// </summary>
     /// <param name="Dimension">The scene dimension.</param>
     /// <param name="Layer">The `layer` value.</param>
@@ -321,14 +345,14 @@ public sealed class Generator
         this.CreateNode(new GeneratorNodeCreateOptions { Dimension = Dimension, Layer = Layer, Name = Name });
 
     /// <summary>
-    /// A new 2D or 3D node value
+    /// Create a 2D or 3D scene node value of the requested dimension.
     /// </summary>
     /// <param name="options">A `Generator.createNode` request.</param>
     /// <returns>A new 2D or 3D node value</returns>
     public Model.SceneNodeValue CreateNode(GeneratorNodeCreateOptions options) => api.CreateNode(new Model.GeneratorNodeCreateRequest(options.Dimension, options.Layer, options.Name));
 
     /// <summary>
-    /// An empty scene value
+    /// Create an empty 2D or 3D scene value for building a baked storyboard.
     /// </summary>
     /// <param name="Kind">The dimension of the empty scene.</param>
     /// <returns>An empty scene value</returns>
@@ -336,29 +360,14 @@ public sealed class Generator
         this.CreateScene(new SceneCreateOptions { Kind = Kind });
 
     /// <summary>
-    /// An empty scene value
+    /// Create an empty 2D or 3D scene value for building a baked storyboard.
     /// </summary>
     /// <param name="options">A `Generator.createScene` request: the scene dimension.</param>
     /// <returns>An empty scene value</returns>
     public Model.SceneInput CreateScene(SceneCreateOptions options) => api.CreateScene(new Model.SceneCreateRequest(options.Kind));
 
     /// <summary>
-    /// The new segment handle
-    /// </summary>
-    /// <param name="Parent">The parent layer handle.</param>
-    /// <returns>The new segment handle</returns>
-    public int CreateSegment(Model.LayerHandle Parent) =>
-        this.CreateSegment(new GeneratorSegmentOptions { Parent = Parent });
-
-    /// <summary>
-    /// The new segment handle
-    /// </summary>
-    /// <param name="options">A `Generator.createSegment` request.</param>
-    /// <returns>The new segment handle</returns>
-    public int CreateSegment(GeneratorSegmentOptions options) => api.CreateSegment(new Model.GeneratorSegmentRequest(options.Parent)).Layer;
-
-    /// <summary>
-    /// A new 2D or 3D sprite node value
+    /// Create a 2D or 3D sprite node value of the requested dimension.
     /// </summary>
     /// <param name="Dimension">The scene dimension.</param>
     /// <param name="TexturePath">The sprite texture path.</param>
@@ -367,7 +376,7 @@ public sealed class Generator
         this.CreateSprite(new GeneratorSpriteCreateOptions { Dimension = Dimension, TexturePath = TexturePath });
 
     /// <summary>
-    /// A new 2D or 3D sprite node value
+    /// Create a 2D or 3D sprite node value of the requested dimension.
     /// </summary>
     /// <param name="Dimension">The scene dimension.</param>
     /// <param name="TexturePath">The sprite texture path.</param>
@@ -377,7 +386,7 @@ public sealed class Generator
         this.CreateSprite(new GeneratorSpriteCreateOptions { Dimension = Dimension, TexturePath = TexturePath, Additive = Additive });
 
     /// <summary>
-    /// A new 2D or 3D sprite node value
+    /// Create a 2D or 3D sprite node value of the requested dimension.
     /// </summary>
     /// <param name="Dimension">The scene dimension.</param>
     /// <param name="TexturePath">The sprite texture path.</param>
@@ -388,7 +397,7 @@ public sealed class Generator
         this.CreateSprite(new GeneratorSpriteCreateOptions { Dimension = Dimension, TexturePath = TexturePath, Additive = Additive, Origin = Origin });
 
     /// <summary>
-    /// A new 2D or 3D sprite node value
+    /// Create a 2D or 3D sprite node value of the requested dimension.
     /// </summary>
     /// <param name="Dimension">The scene dimension.</param>
     /// <param name="TexturePath">The sprite texture path.</param>
@@ -400,14 +409,14 @@ public sealed class Generator
         this.CreateSprite(new GeneratorSpriteCreateOptions { Dimension = Dimension, TexturePath = TexturePath, Additive = Additive, Origin = Origin, Origin3d = Origin3d });
 
     /// <summary>
-    /// A new 2D or 3D sprite node value
+    /// Create a 2D or 3D sprite node value of the requested dimension.
     /// </summary>
     /// <param name="options">A `Generator.createSprite` request.</param>
     /// <returns>A new 2D or 3D sprite node value</returns>
     public Model.SceneNodeValue CreateSprite(GeneratorSpriteCreateOptions options) => api.CreateSprite(new Model.GeneratorSpriteCreateRequest(options.Additive, options.Dimension, options.Origin, options.Origin3d, options.TexturePath));
 
     /// <summary>
-    /// A new 3D triangle node
+    /// Create a 3D triangle node referencing a triangle texture.
     /// </summary>
     /// <param name="TexturePath">The triangle texture path.</param>
     /// <returns>A new 3D triangle node</returns>
@@ -415,7 +424,7 @@ public sealed class Generator
         this.CreateTriangle(new Triangle3dCreateOptions { TexturePath = TexturePath });
 
     /// <summary>
-    /// A new 3D triangle node
+    /// Create a 3D triangle node referencing a triangle texture.
     /// </summary>
     /// <param name="TexturePath">The triangle texture path.</param>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
@@ -424,7 +433,7 @@ public sealed class Generator
         this.CreateTriangle(new Triangle3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize });
 
     /// <summary>
-    /// A new 3D triangle node
+    /// Create a 3D triangle node referencing a triangle texture.
     /// </summary>
     /// <param name="TexturePath">The triangle texture path.</param>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
@@ -434,14 +443,14 @@ public sealed class Generator
         this.CreateTriangle(new Triangle3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Origin = Origin });
 
     /// <summary>
-    /// A new 3D triangle node
+    /// Create a 3D triangle node referencing a triangle texture.
     /// </summary>
     /// <param name="options">A `Triangle3d.create` request.</param>
     /// <returns>A new 3D triangle node</returns>
     public Model.Node3dInput CreateTriangle(Triangle3dCreateOptions options) => api.CreateTriangle(new Model.Triangle3dCreateRequest(options.BitmapSize, options.Origin, options.TexturePath));
 
     /// <summary>
-    /// An empty world value
+    /// Create an empty world value for composing scene geometry.
     /// </summary>
     /// <param name="Kind">The dimension of the empty scene.</param>
     /// <returns>An empty world value</returns>
@@ -449,20 +458,20 @@ public sealed class Generator
         this.CreateWorld(new SceneCreateOptions { Kind = Kind });
 
     /// <summary>
-    /// An empty world value
+    /// Create an empty world value for composing scene geometry.
     /// </summary>
     /// <param name="options">A `Generator.createScene` request: the scene dimension.</param>
     /// <returns>An empty world value</returns>
     public Model.SceneInput CreateWorld(SceneCreateOptions options) => api.CreateWorld(new Model.SceneCreateRequest(options.Kind));
 
     /// <summary>
-    /// The built storyboard model
+    /// Build and return the storyboard model authored through the generator runtime.
     /// </summary>
     /// <returns>The built storyboard model</returns>
     public Model.Storyboard Generate() => api.Generate();
 
     /// <summary>
-    /// The baked storyboard model
+    /// Bake a 2D or 3D scene into a storyboard model.
     /// </summary>
     /// <param name="Scene">The 2D or 3D scene.</param>
     /// <returns>The baked storyboard model</returns>
@@ -470,14 +479,14 @@ public sealed class Generator
         this.GenerateScene(new SceneGenerateOptions { Scene = Scene });
 
     /// <summary>
-    /// The baked storyboard model
+    /// Bake a 2D or 3D scene into a storyboard model.
     /// </summary>
     /// <param name="options">A `Generator.generateScene` request: the scene to bake.</param>
     /// <returns>The baked storyboard model</returns>
     public Model.Storyboard GenerateScene(SceneGenerateOptions options) => api.GenerateScene(new Model.SceneGenerateRequest(options.Scene));
 
     /// <summary>
-    /// The named beatmap, or null
+    /// Return a loaded beatmap by difficulty name, or null when it is missing.
     /// </summary>
     /// <param name="Name">The beatmap difficulty name (`version`).</param>
     /// <returns>The named beatmap, or null</returns>
@@ -485,14 +494,14 @@ public sealed class Generator
         this.GetBeatmap(new BeatmapNameOptions { Name = Name });
 
     /// <summary>
-    /// The named beatmap, or null
+    /// Return a loaded beatmap by difficulty name, or null when it is missing.
     /// </summary>
     /// <param name="options">A request naming a beatmap difficulty.</param>
     /// <returns>The named beatmap, or null</returns>
     public Model.Beatmap GetBeatmap(BeatmapNameOptions options) => api.GetBeatmap(new Model.BeatmapNameRequest(options.Name));
 
     /// <summary>
-    /// The image dimensions at an arbitrary path
+    /// Read image dimensions and metadata from an arbitrary file path.
     /// </summary>
     /// <param name="Path">The input file path.</param>
     /// <returns>The image dimensions at an arbitrary path</returns>
@@ -500,14 +509,14 @@ public sealed class Generator
         this.GetBitmap(new PathOptions { Path = Path });
 
     /// <summary>
-    /// The image dimensions at an arbitrary path
+    /// Read image dimensions and metadata from an arbitrary file path.
     /// </summary>
     /// <param name="options">A request carrying a single file path.</param>
     /// <returns>The image dimensions at an arbitrary path</returns>
     public Model.BitmapInfo GetBitmap(PathOptions options) => api.GetBitmap(new Model.PathRequest(options.Path));
 
     /// <summary>
-    /// The FFT magnitudes
+    /// Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
     /// </summary>
     /// <param name="Time">Sample time in milliseconds.</param>
     /// <param name="Magnitudes">Number of frequency bins.</param>
@@ -516,7 +525,7 @@ public sealed class Generator
         this.GetFft(new GetFftOptions { Time = Time, Magnitudes = Magnitudes });
 
     /// <summary>
-    /// The FFT magnitudes
+    /// Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
     /// </summary>
     /// <param name="Time">Sample time in milliseconds.</param>
     /// <param name="Magnitudes">Number of frequency bins.</param>
@@ -526,7 +535,7 @@ public sealed class Generator
         this.GetFft(new GetFftOptions { Time = Time, Magnitudes = Magnitudes, Cutoff = Cutoff });
 
     /// <summary>
-    /// The FFT magnitudes
+    /// Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
     /// </summary>
     /// <param name="Time">Sample time in milliseconds.</param>
     /// <param name="Magnitudes">Number of frequency bins.</param>
@@ -537,7 +546,7 @@ public sealed class Generator
         this.GetFft(new GetFftOptions { Time = Time, Magnitudes = Magnitudes, Cutoff = Cutoff, Easing = Easing });
 
     /// <summary>
-    /// The FFT magnitudes
+    /// Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
     /// </summary>
     /// <param name="Time">Sample time in milliseconds.</param>
     /// <param name="Magnitudes">Number of frequency bins.</param>
@@ -549,7 +558,7 @@ public sealed class Generator
         this.GetFft(new GetFftOptions { Time = Time, Magnitudes = Magnitudes, Cutoff = Cutoff, Easing = Easing, FloatingPointValues = FloatingPointValues });
 
     /// <summary>
-    /// The FFT magnitudes
+    /// Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
     /// </summary>
     /// <param name="Time">Sample time in milliseconds.</param>
     /// <param name="Magnitudes">Number of frequency bins.</param>
@@ -562,7 +571,7 @@ public sealed class Generator
         this.GetFft(new GetFftOptions { Time = Time, Magnitudes = Magnitudes, Cutoff = Cutoff, Easing = Easing, FloatingPointValues = FloatingPointValues, FrequencyCutoff = FrequencyCutoff });
 
     /// <summary>
-    /// The FFT magnitudes
+    /// Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
     /// </summary>
     /// <param name="Time">Sample time in milliseconds.</param>
     /// <param name="Magnitudes">Number of frequency bins.</param>
@@ -576,7 +585,7 @@ public sealed class Generator
         this.GetFft(new GetFftOptions { Time = Time, Magnitudes = Magnitudes, Cutoff = Cutoff, Easing = Easing, FloatingPointValues = FloatingPointValues, FrequencyCutoff = FrequencyCutoff, LengthMultiplier = LengthMultiplier });
 
     /// <summary>
-    /// The FFT magnitudes
+    /// Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
     /// </summary>
     /// <param name="Time">Sample time in milliseconds.</param>
     /// <param name="Magnitudes">Number of frequency bins.</param>
@@ -591,7 +600,7 @@ public sealed class Generator
         this.GetFft(new GetFftOptions { Time = Time, Magnitudes = Magnitudes, Cutoff = Cutoff, Easing = Easing, FloatingPointValues = FloatingPointValues, FrequencyCutoff = FrequencyCutoff, LengthMultiplier = LengthMultiplier, Path = Path });
 
     /// <summary>
-    /// The FFT magnitudes
+    /// Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
     /// </summary>
     /// <param name="Time">Sample time in milliseconds.</param>
     /// <param name="Magnitudes">Number of frequency bins.</param>
@@ -607,7 +616,7 @@ public sealed class Generator
         this.GetFft(new GetFftOptions { Time = Time, Magnitudes = Magnitudes, Cutoff = Cutoff, Easing = Easing, FloatingPointValues = FloatingPointValues, FrequencyCutoff = FrequencyCutoff, LengthMultiplier = LengthMultiplier, Path = Path, SplitChannels = SplitChannels });
 
     /// <summary>
-    /// The FFT magnitudes
+    /// Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
     /// </summary>
     /// <param name="Time">Sample time in milliseconds.</param>
     /// <param name="Magnitudes">Number of frequency bins.</param>
@@ -624,21 +633,21 @@ public sealed class Generator
         this.GetFft(new GetFftOptions { Time = Time, Magnitudes = Magnitudes, Cutoff = Cutoff, Easing = Easing, FloatingPointValues = FloatingPointValues, FrequencyCutoff = FrequencyCutoff, LengthMultiplier = LengthMultiplier, Path = Path, SplitChannels = SplitChannels, Stretch = Stretch });
 
     /// <summary>
-    /// The FFT magnitudes
+    /// Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
     /// </summary>
     /// <param name="options">An FFT request against the runtime's loaded audio.</param>
     /// <returns>The FFT magnitudes</returns>
     public Model.FftResult GetFft(GetFftOptions options) => api.GetFft(new Model.GetFftRequest(options.Cutoff, options.Easing, options.FloatingPointValues, options.FrequencyCutoff, options.LengthMultiplier, options.Magnitudes, options.Path, options.SplitChannels, options.Stretch, options.Time));
 
     /// <summary>
-    /// The FFT frequency in hertz
+    /// Return the dominant or custom FFT frequency for the loaded audio.
     /// </summary>
     /// <returns>The FFT frequency in hertz</returns>
     public double GetFftFrequency() =>
         this.GetFftFrequency(new FftFrequencyOptions {  });
 
     /// <summary>
-    /// The FFT frequency in hertz
+    /// Return the dominant or custom FFT frequency for the loaded audio.
     /// </summary>
     /// <param name="CustomFrequency">A positive custom frequency override in hertz.</param>
     /// <returns>The FFT frequency in hertz</returns>
@@ -646,7 +655,7 @@ public sealed class Generator
         this.GetFftFrequency(new FftFrequencyOptions { CustomFrequency = CustomFrequency });
 
     /// <summary>
-    /// The FFT frequency in hertz
+    /// Return the dominant or custom FFT frequency for the loaded audio.
     /// </summary>
     /// <param name="CustomFrequency">A positive custom frequency override in hertz.</param>
     /// <param name="Path">Optional audio path (relative to the mapset root) to inspect.</param>
@@ -655,14 +664,14 @@ public sealed class Generator
         this.GetFftFrequency(new FftFrequencyOptions { CustomFrequency = CustomFrequency, Path = Path });
 
     /// <summary>
-    /// The FFT frequency in hertz
+    /// Return the dominant or custom FFT frequency for the loaded audio.
     /// </summary>
     /// <param name="options">Query the FFT frequency for an audio path or custom override.</param>
     /// <returns>The FFT frequency in hertz</returns>
     public double GetFftFrequency(FftFrequencyOptions options) => api.GetFftFrequency(new Model.FftFrequencyRequest(options.CustomFrequency, options.Path)).Value;
 
     /// <summary>
-    /// The layer handle
+    /// Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
     /// </summary>
     /// <param name="Name">The layer name.</param>
     /// <returns>The layer handle</returns>
@@ -670,14 +679,23 @@ public sealed class Generator
         this.GetLayer(new LayerHandleOptions { Name = Name });
 
     /// <summary>
-    /// The layer handle
+    /// Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
     /// </summary>
-    /// <param name="options">Resolve (or create) a layer by name.</param>
+    /// <param name="Name">The layer name.</param>
+    /// <param name="OsbLayer">The `osbLayer` value.</param>
     /// <returns>The layer handle</returns>
-    public int GetLayer(LayerHandleOptions options) => api.GetLayer(new Model.LayerHandleRequest(options.Name)).Layer;
+    public int GetLayer(string Name, Model.OsbLayer? OsbLayer) =>
+        this.GetLayer(new LayerHandleOptions { Name = Name, OsbLayer = OsbLayer });
 
     /// <summary>
-    /// The mapset image dimensions
+    /// Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
+    /// </summary>
+    /// <param name="options">Create or resolve a layer by name.</param>
+    /// <returns>The layer handle</returns>
+    public int GetLayer(LayerHandleOptions options) => api.GetLayer(new Model.LayerHandleRequest(options.Name, options.OsbLayer)).Layer;
+
+    /// <summary>
+    /// Read image dimensions from a path relative to the mapset root.
     /// </summary>
     /// <param name="Path">The input file path.</param>
     /// <returns>The mapset image dimensions</returns>
@@ -685,14 +703,14 @@ public sealed class Generator
         this.GetMapsetBitmap(new PathOptions { Path = Path });
 
     /// <summary>
-    /// The mapset image dimensions
+    /// Read image dimensions from a path relative to the mapset root.
     /// </summary>
     /// <param name="options">A request carrying a single file path.</param>
     /// <returns>The mapset image dimensions</returns>
     public Model.BitmapInfo GetMapsetBitmap(PathOptions options) => api.GetMapsetBitmap(new Model.PathRequest(options.Path));
 
     /// <summary>
-    /// The project image dimensions
+    /// Read image dimensions from a path relative to the project root.
     /// </summary>
     /// <param name="Path">The input file path.</param>
     /// <returns>The project image dimensions</returns>
@@ -700,20 +718,20 @@ public sealed class Generator
         this.GetProjectBitmap(new PathOptions { Path = Path });
 
     /// <summary>
-    /// The project image dimensions
+    /// Read image dimensions from a path relative to the project root.
     /// </summary>
     /// <param name="options">A request carrying a single file path.</param>
     /// <returns>The project image dimensions</returns>
     public Model.BitmapInfo GetProjectBitmap(PathOptions options) => api.GetProjectBitmap(new Model.PathRequest(options.Path));
 
     /// <summary>
-    /// The active beatmap's hit objects
+    /// Return the hit objects from the loaded beatmap.
     /// </summary>
     /// <returns>The active beatmap's hit objects</returns>
     public Model.HitObjectsResult HitObjects() => api.HitObjects();
 
     /// <summary>
-    /// The sprite count after import
+    /// Import .osb storyboard text into the active storyboard and return its sprite count.
     /// </summary>
     /// <param name="Text">The text payload.</param>
     /// <returns>The sprite count after import</returns>
@@ -721,14 +739,14 @@ public sealed class Generator
         this.ImportOsb(new TextOptions { Text = Text });
 
     /// <summary>
-    /// The sprite count after import
+    /// Import .osb storyboard text into the active storyboard and return its sprite count.
     /// </summary>
     /// <param name="options">A request carrying a block of text (an effect script, `.osu` or `.osb`).</param>
     /// <returns>The sprite count after import</returns>
     public int ImportOsb(TextOptions options) => api.ImportOsb(new Model.TextRequest(options.Text)).SpriteCount;
 
     /// <summary>
-    /// Whether the path is a registered dependency
+    /// Return whether a path is registered as a generator dependency.
     /// </summary>
     /// <param name="Path">The input file path.</param>
     /// <returns>Whether the path is a registered dependency</returns>
@@ -736,14 +754,14 @@ public sealed class Generator
         this.IsWatched(new PathOptions { Path = Path });
 
     /// <summary>
-    /// Whether the path is a registered dependency
+    /// Return whether a path is registered as a generator dependency.
     /// </summary>
     /// <param name="options">A request carrying a single file path.</param>
     /// <returns>Whether the path is a registered dependency</returns>
     public bool IsWatched(PathOptions options) => api.IsWatched(new Model.PathRequest(options.Path)).Value;
 
     /// <summary>
-    /// The layer handle
+    /// Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
     /// </summary>
     /// <param name="Name">The layer name.</param>
     /// <returns>The layer handle</returns>
@@ -751,14 +769,23 @@ public sealed class Generator
         this.LayerHandle(new LayerHandleOptions { Name = Name });
 
     /// <summary>
-    /// The layer handle
+    /// Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
     /// </summary>
-    /// <param name="options">Resolve (or create) a layer by name.</param>
+    /// <param name="Name">The layer name.</param>
+    /// <param name="OsbLayer">The `osbLayer` value.</param>
     /// <returns>The layer handle</returns>
-    public int LayerHandle(LayerHandleOptions options) => api.LayerHandle(new Model.LayerHandleRequest(options.Name)).Layer;
+    public int LayerHandle(string Name, Model.OsbLayer? OsbLayer) =>
+        this.LayerHandle(new LayerHandleOptions { Name = Name, OsbLayer = OsbLayer });
 
     /// <summary>
-    /// The loaded audio duration in milliseconds
+    /// Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
+    /// </summary>
+    /// <param name="options">Create or resolve a layer by name.</param>
+    /// <returns>The layer handle</returns>
+    public int LayerHandle(LayerHandleOptions options) => api.LayerHandle(new Model.LayerHandleRequest(options.Name, options.OsbLayer)).Layer;
+
+    /// <summary>
+    /// Load a WAV audio file into the generator context and return its duration.
     /// </summary>
     /// <param name="Path">The input file path.</param>
     /// <returns>The loaded audio duration in milliseconds</returns>
@@ -766,14 +793,14 @@ public sealed class Generator
         this.LoadAudio(new PathOptions { Path = Path });
 
     /// <summary>
-    /// The loaded audio duration in milliseconds
+    /// Load a WAV audio file into the generator context and return its duration.
     /// </summary>
     /// <param name="options">A request carrying a single file path.</param>
     /// <returns>The loaded audio duration in milliseconds</returns>
     public double LoadAudio(PathOptions options) => api.LoadAudio(new Model.PathRequest(options.Path)).AudioDuration;
 
     /// <summary>
-    /// A summary of the loaded beatmap
+    /// Parse .osu text and make it the active beatmap.
     /// </summary>
     /// <param name="Text">The text payload.</param>
     /// <returns>A summary of the loaded beatmap</returns>
@@ -781,14 +808,14 @@ public sealed class Generator
         this.LoadBeatmap(new TextOptions { Text = Text });
 
     /// <summary>
-    /// A summary of the loaded beatmap
+    /// Parse .osu text and make it the active beatmap.
     /// </summary>
     /// <param name="options">A request carrying a block of text (an effect script, `.osu` or `.osb`).</param>
     /// <returns>A summary of the loaded beatmap</returns>
     public Model.LoadBeatmapResult LoadBeatmap(TextOptions options) => api.LoadBeatmap(new Model.TextRequest(options.Text));
 
     /// <summary>
-    /// A summary of the loaded beatmap
+    /// Parse a .osu file and make it the active beatmap.
     /// </summary>
     /// <param name="Path">The input file path.</param>
     /// <returns>A summary of the loaded beatmap</returns>
@@ -796,14 +823,14 @@ public sealed class Generator
         this.LoadBeatmapFile(new PathOptions { Path = Path });
 
     /// <summary>
-    /// A summary of the loaded beatmap
+    /// Parse a .osu file and make it the active beatmap.
     /// </summary>
     /// <param name="options">A request carrying a single file path.</param>
     /// <returns>A summary of the loaded beatmap</returns>
     public Model.LoadBeatmapResult LoadBeatmapFile(PathOptions options) => api.LoadBeatmapFile(new Model.PathRequest(options.Path));
 
     /// <summary>
-    /// The beatmaps loaded from the mapset directory
+    /// Load every .osu file from a mapset directory into the context.
     /// </summary>
     /// <param name="Path">The input file path.</param>
     /// <returns>The beatmaps loaded from the mapset directory</returns>
@@ -811,21 +838,21 @@ public sealed class Generator
         this.LoadMapset(new PathOptions { Path = Path });
 
     /// <summary>
-    /// The beatmaps loaded from the mapset directory
+    /// Load every .osu file from a mapset directory into the context.
     /// </summary>
     /// <param name="options">A request carrying a single file path.</param>
     /// <returns>The beatmaps loaded from the mapset directory</returns>
     public Model.BeatmapsResult LoadMapset(PathOptions options) => api.LoadMapset(new Model.PathRequest(options.Path));
 
     /// <summary>
-    /// Acknowledged
+    /// Append a line to the generator log.
     /// </summary>
     /// <param name="Text">The text payload.</param>
     public void Log(string Text) =>
         this.Log(new TextOptions { Text = Text });
 
     /// <summary>
-    /// Acknowledged
+    /// Append a line to the generator log.
     /// </summary>
     /// <param name="options">A request carrying a block of text (an effect script, `.osu` or `.osb`).</param>
     public void Log(TextOptions options)
@@ -834,13 +861,13 @@ public sealed class Generator
     }
 
     /// <summary>
-    /// The generator log text
+    /// Return the accumulated generator log text.
     /// </summary>
     /// <returns>The generator log text</returns>
     public string LogText() => api.LogText().Value;
 
     /// <summary>
-    /// A deterministic random value
+    /// Return a deterministic random number in the requested range.
     /// </summary>
     /// <param name="Max">The exclusive upper bound.</param>
     /// <param name="Min">The inclusive lower bound.</param>
@@ -849,14 +876,14 @@ public sealed class Generator
         this.Random(new RandomOptions { Max = Max, Min = Min });
 
     /// <summary>
-    /// A deterministic random value
+    /// Return a deterministic random number in the requested range.
     /// </summary>
     /// <param name="options">A deterministic random request.</param>
     /// <returns>A deterministic random value</returns>
     public double Random(RandomOptions options) => api.Random(new Model.RandomRequest(options.Max, options.Min)).Value;
 
     /// <summary>
-    /// A deterministic random integer in min..max
+    /// Return a deterministic random 64-bit integer in the requested range.
     /// </summary>
     /// <param name="Max">The exclusive upper bound.</param>
     /// <param name="Min">The inclusive lower bound.</param>
@@ -865,20 +892,20 @@ public sealed class Generator
         this.RandomInt(new RandomIntOptions { Max = Max, Min = Min });
 
     /// <summary>
-    /// A deterministic random integer in min..max
+    /// Return a deterministic random 64-bit integer in the requested range.
     /// </summary>
     /// <param name="options">An integer random request (`min..max` with an exclusive upper bound).</param>
     /// <returns>A deterministic random integer in min..max</returns>
     public Model.IntResult RandomInt(RandomIntOptions options) => api.RandomInt(new Model.RandomIntRequest(options.Max, options.Min));
 
     /// <summary>
-    /// The current RNG seed
+    /// Return the current deterministic RNG seed.
     /// </summary>
     /// <returns>The current RNG seed</returns>
     public Model.SeedResult RandomSeed() => api.RandomSeed();
 
     /// <summary>
-    /// The mapset file's text contents
+    /// Read a text file relative to the mapset root.
     /// </summary>
     /// <param name="Path">The input file path.</param>
     /// <returns>The mapset file's text contents</returns>
@@ -886,14 +913,14 @@ public sealed class Generator
         this.ReadMapsetFile(new PathOptions { Path = Path });
 
     /// <summary>
-    /// The mapset file's text contents
+    /// Read a text file relative to the mapset root.
     /// </summary>
     /// <param name="options">A request carrying a single file path.</param>
     /// <returns>The mapset file's text contents</returns>
     public string ReadMapsetFile(PathOptions options) => api.ReadMapsetFile(new Model.PathRequest(options.Path)).Value;
 
     /// <summary>
-    /// The project file's text contents
+    /// Read a text file relative to the project root.
     /// </summary>
     /// <param name="Path">The input file path.</param>
     /// <returns>The project file's text contents</returns>
@@ -901,20 +928,20 @@ public sealed class Generator
         this.ReadProjectFile(new PathOptions { Path = Path });
 
     /// <summary>
-    /// The project file's text contents
+    /// Read a text file relative to the project root.
     /// </summary>
     /// <param name="options">A request carrying a single file path.</param>
     /// <returns>The project file's text contents</returns>
     public string ReadProjectFile(PathOptions options) => api.ReadProjectFile(new Model.PathRequest(options.Path)).Value;
 
     /// <summary>
-    /// Whether a transaction was rolled back
+    /// Restore the storyboard to the most recent transaction snapshot.
     /// </summary>
     /// <returns>Whether a transaction was rolled back</returns>
     public bool RollbackTransaction() => api.RollbackTransaction().Value;
 
     /// <summary>
-    /// The applied RNG seed
+    /// Set the generator's deterministic RNG seed and return it.
     /// </summary>
     /// <param name="Seed">The new RNG seed.</param>
     /// <returns>The applied RNG seed</returns>
@@ -922,14 +949,14 @@ public sealed class Generator
         this.Seed(new RandomSeedOptions { Seed = Seed });
 
     /// <summary>
-    /// The applied RNG seed
+    /// Set the generator's deterministic RNG seed and return it.
     /// </summary>
     /// <param name="options">Set the deterministic RNG seed.</param>
     /// <returns>The applied RNG seed</returns>
     public Model.SeedResult Seed(RandomSeedOptions options) => api.Seed(new Model.RandomSeedRequest(options.Seed));
 
     /// <summary>
-    /// Whether a beatmap with the name exists and is now active
+    /// Select a loaded beatmap by difficulty name and report whether it exists.
     /// </summary>
     /// <param name="Name">The beatmap difficulty name (`version`).</param>
     /// <returns>Whether a beatmap with the name exists and is now active</returns>
@@ -937,21 +964,21 @@ public sealed class Generator
         this.SelectBeatmap(new BeatmapNameOptions { Name = Name });
 
     /// <summary>
-    /// Whether a beatmap with the name exists and is now active
+    /// Select a loaded beatmap by difficulty name and report whether it exists.
     /// </summary>
     /// <param name="options">A request naming a beatmap difficulty.</param>
     /// <returns>Whether a beatmap with the name exists and is now active</returns>
     public bool SelectBeatmap(BeatmapNameOptions options) => api.SelectBeatmap(new Model.BeatmapNameRequest(options.Name)).Value;
 
     /// <summary>
-    /// Acknowledged
+    /// Replace the generator log text.
     /// </summary>
     /// <param name="Text">The text payload.</param>
     public void SetLog(string Text) =>
         this.SetLog(new TextOptions { Text = Text });
 
     /// <summary>
-    /// Acknowledged
+    /// Replace the generator log text.
     /// </summary>
     /// <param name="options">A request carrying a block of text (an effect script, `.osu` or `.osb`).</param>
     public void SetLog(TextOptions options)
@@ -960,19 +987,19 @@ public sealed class Generator
     }
 
     /// <summary>
-    /// The storyboard sprite count
+    /// Return the number of sprites in the generated storyboard.
     /// </summary>
     /// <returns>The storyboard sprite count</returns>
     public int SpriteCount() => api.SpriteCount().SpriteCount;
 
     /// <summary>
-    /// The built storyboard model
+    /// Return the current storyboard model built by the generator.
     /// </summary>
     /// <returns>The built storyboard model</returns>
     public Model.Storyboard Storyboard() => api.Storyboard();
 
     /// <summary>
-    /// The active red timing point
+    /// Return the red timing point active in the loaded beatmap at a time.
     /// </summary>
     /// <param name="Time">The time in milliseconds.</param>
     /// <returns>The active red timing point</returns>
@@ -980,20 +1007,20 @@ public sealed class Generator
         this.TimingPointAt(new TimeOptions { Time = Time });
 
     /// <summary>
-    /// The active red timing point
+    /// Return the red timing point active in the loaded beatmap at a time.
     /// </summary>
     /// <param name="options">A time query.</param>
     /// <returns>The active red timing point</returns>
     public Model.ControlPoint TimingPointAt(TimeOptions options) => api.TimingPointAt(new Model.TimeRequest(options.Time));
 
     /// <summary>
-    /// The active beatmap's red timing points
+    /// Return the red timing points from the loaded beatmap.
     /// </summary>
     /// <returns>The active beatmap's red timing points</returns>
     public Model.TimingPointsResult TimingPoints() => api.TimingPoints();
 
     /// <summary>
-    /// The timing ticks in the requested range
+    /// Generate timing ticks over a span using the loaded beatmap.
     /// </summary>
     /// <param name="EndTime">The range end time in milliseconds.</param>
     /// <param name="SnapDivisor">The subdivision count per beat (for example `4` for quarter beats).</param>
@@ -1003,7 +1030,7 @@ public sealed class Generator
         this.TimingTicks(new TimingTickSpanOptions { EndTime = EndTime, SnapDivisor = SnapDivisor, StartTime = StartTime });
 
     /// <summary>
-    /// The timing ticks in the requested range
+    /// Generate timing ticks over a span using the loaded beatmap.
     /// </summary>
     /// <param name="options">A runtime `Generator.timingTicks` request against the active beatmap.</param>
     /// <returns>The timing ticks in the requested range</returns>

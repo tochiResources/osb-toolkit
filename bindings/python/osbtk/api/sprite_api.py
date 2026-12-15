@@ -71,8 +71,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> BoolResult:
-        """Whether any commands were cleared
+        """Remove all commands from the sprite and report whether any were cleared.
 
+        Remove all commands from the sprite and report whether any were cleared.
 
         :param sprite_clear_request: (required)
         :type sprite_clear_request: SpriteClearRequest
@@ -137,8 +138,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[BoolResult]:
-        """Whether any commands were cleared
+        """Remove all commands from the sprite and report whether any were cleared.
 
+        Remove all commands from the sprite and report whether any were cleared.
 
         :param sprite_clear_request: (required)
         :type sprite_clear_request: SpriteClearRequest
@@ -203,8 +205,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Whether any commands were cleared
+        """Remove all commands from the sprite and report whether any were cleared.
 
+        Remove all commands from the sprite and report whether any were cleared.
 
         :param sprite_clear_request: (required)
         :type sprite_clear_request: SpriteClearRequest
@@ -341,8 +344,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> BoolResult:
-        """Whether any commands were cleared
+        """Clear sprite commands matching a kind, time range or selector.
 
+        Clear sprite commands matching a kind, time range or selector.
 
         :param sprite_clear_commands_request: (required)
         :type sprite_clear_commands_request: SpriteClearCommandsRequest
@@ -407,8 +411,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[BoolResult]:
-        """Whether any commands were cleared
+        """Clear sprite commands matching a kind, time range or selector.
 
+        Clear sprite commands matching a kind, time range or selector.
 
         :param sprite_clear_commands_request: (required)
         :type sprite_clear_commands_request: SpriteClearCommandsRequest
@@ -473,8 +478,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Whether any commands were cleared
+        """Clear sprite commands matching a kind, time range or selector.
 
+        Clear sprite commands matching a kind, time range or selector.
 
         :param sprite_clear_commands_request: (required)
         :type sprite_clear_commands_request: SpriteClearCommandsRequest
@@ -611,8 +617,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> OkResult:
-        """Acknowledged
+        """Append a typed sprite command such as move, scale, fade or parameter.
 
+        Append a typed sprite command such as move, scale, fade or parameter.
 
         :param command_request: (required)
         :type command_request: CommandRequest
@@ -677,8 +684,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[OkResult]:
-        """Acknowledged
+        """Append a typed sprite command such as move, scale, fade or parameter.
 
+        Append a typed sprite command such as move, scale, fade or parameter.
 
         :param command_request: (required)
         :type command_request: CommandRequest
@@ -743,8 +751,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Acknowledged
+        """Append a typed sprite command such as move, scale, fade or parameter.
 
+        Append a typed sprite command such as move, scale, fade or parameter.
 
         :param command_request: (required)
         :type command_request: CommandRequest
@@ -881,8 +890,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> SpriteCommandStats:
-        """The sprite's command counts, costs, bounds and diagnostics
+        """Return command counts, costs, bounds and diagnostics for the sprite.
 
+        Return command counts, costs, bounds and diagnostics for the sprite.
 
         :param handle_request: (required)
         :type handle_request: HandleRequest
@@ -947,8 +957,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[SpriteCommandStats]:
-        """The sprite's command counts, costs, bounds and diagnostics
+        """Return command counts, costs, bounds and diagnostics for the sprite.
 
+        Return command counts, costs, bounds and diagnostics for the sprite.
 
         :param handle_request: (required)
         :type handle_request: HandleRequest
@@ -1013,8 +1024,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The sprite's command counts, costs, bounds and diagnostics
+        """Return command counts, costs, bounds and diagnostics for the sprite.
 
+        Return command counts, costs, bounds and diagnostics for the sprite.
 
         :param handle_request: (required)
         :type handle_request: HandleRequest
@@ -1151,8 +1163,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> SpriteCommandsResult:
-        """The sprite's commands, loops and triggers
+        """Return the sprite's top-level commands, loop groups and trigger groups.
 
+        Return the sprite's top-level commands, loop groups and trigger groups.
 
         :param handle_request: (required)
         :type handle_request: HandleRequest
@@ -1217,8 +1230,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[SpriteCommandsResult]:
-        """The sprite's commands, loops and triggers
+        """Return the sprite's top-level commands, loop groups and trigger groups.
 
+        Return the sprite's top-level commands, loop groups and trigger groups.
 
         :param handle_request: (required)
         :type handle_request: HandleRequest
@@ -1283,8 +1297,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The sprite's commands, loops and triggers
+        """Return the sprite's top-level commands, loop groups and trigger groups.
 
+        Return the sprite's top-level commands, loop groups and trigger groups.
 
         :param handle_request: (required)
         :type handle_request: HandleRequest
@@ -1421,8 +1436,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> OkResult:
-        """Acknowledged
+        """Close the most recent loop or trigger command group on the sprite.
 
+        Close the most recent loop or trigger command group on the sprite.
 
         :param handle_request: (required)
         :type handle_request: HandleRequest
@@ -1487,8 +1503,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[OkResult]:
-        """Acknowledged
+        """Close the most recent loop or trigger command group on the sprite.
 
+        Close the most recent loop or trigger command group on the sprite.
 
         :param handle_request: (required)
         :type handle_request: HandleRequest
@@ -1553,8 +1570,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Acknowledged
+        """Close the most recent loop or trigger command group on the sprite.
 
+        Close the most recent loop or trigger command group on the sprite.
 
         :param handle_request: (required)
         :type handle_request: HandleRequest
@@ -1691,8 +1709,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> BoolResult:
-        """Whether the sprite's sampled bounds intersect the screen
+        """Check whether the sprite's sampled bounds intersect the screen at a time.
 
+        Check whether the sprite's sampled bounds intersect the screen at a time.
 
         :param sprite_bounds_request: (required)
         :type sprite_bounds_request: SpriteBoundsRequest
@@ -1757,8 +1776,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[BoolResult]:
-        """Whether the sprite's sampled bounds intersect the screen
+        """Check whether the sprite's sampled bounds intersect the screen at a time.
 
+        Check whether the sprite's sampled bounds intersect the screen at a time.
 
         :param sprite_bounds_request: (required)
         :type sprite_bounds_request: SpriteBoundsRequest
@@ -1823,8 +1843,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Whether the sprite's sampled bounds intersect the screen
+        """Check whether the sprite's sampled bounds intersect the screen at a time.
 
+        Check whether the sprite's sampled bounds intersect the screen at a time.
 
         :param sprite_bounds_request: (required)
         :type sprite_bounds_request: SpriteBoundsRequest
@@ -1961,8 +1982,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> SpriteInfo:
-        """The sprite's initial state
+        """Return the sprite's identifier, texture, origin and initial state.
 
+        Return the sprite's identifier, texture, origin and initial state.
 
         :param handle_request: (required)
         :type handle_request: HandleRequest
@@ -2027,8 +2049,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[SpriteInfo]:
-        """The sprite's initial state
+        """Return the sprite's identifier, texture, origin and initial state.
 
+        Return the sprite's identifier, texture, origin and initial state.
 
         :param handle_request: (required)
         :type handle_request: HandleRequest
@@ -2093,8 +2116,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The sprite's initial state
+        """Return the sprite's identifier, texture, origin and initial state.
 
+        Return the sprite's identifier, texture, origin and initial state.
 
         :param handle_request: (required)
         :type handle_request: HandleRequest
@@ -2231,8 +2255,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> BoolResult:
-        """Whether any command is active at the time
+        """Return whether any sprite command is active at the requested time.
 
+        Return whether any sprite command is active at the requested time.
 
         :param sprite_time_request: (required)
         :type sprite_time_request: SpriteTimeRequest
@@ -2297,8 +2322,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[BoolResult]:
-        """Whether any command is active at the time
+        """Return whether any sprite command is active at the requested time.
 
+        Return whether any sprite command is active at the requested time.
 
         :param sprite_time_request: (required)
         :type sprite_time_request: SpriteTimeRequest
@@ -2363,8 +2389,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Whether any command is active at the time
+        """Return whether any sprite command is active at the requested time.
 
+        Return whether any sprite command is active at the requested time.
 
         :param sprite_time_request: (required)
         :type sprite_time_request: SpriteTimeRequest
@@ -2501,8 +2528,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> OkResult:
-        """Acknowledged
+        """Set whether the sprite is excluded from storyboard output.
 
+        Set whether the sprite is excluded from storyboard output.
 
         :param sprite_exclude_request: (required)
         :type sprite_exclude_request: SpriteExcludeRequest
@@ -2567,8 +2595,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[OkResult]:
-        """Acknowledged
+        """Set whether the sprite is excluded from storyboard output.
 
+        Set whether the sprite is excluded from storyboard output.
 
         :param sprite_exclude_request: (required)
         :type sprite_exclude_request: SpriteExcludeRequest
@@ -2633,8 +2662,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Acknowledged
+        """Set whether the sprite is excluded from storyboard output.
 
+        Set whether the sprite is excluded from storyboard output.
 
         :param sprite_exclude_request: (required)
         :type sprite_exclude_request: SpriteExcludeRequest
@@ -2771,8 +2801,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> SpriteInfo:
-        """The updated sprite state
+        """Update the sprite's initial texture, origin, position, transform or flags.
 
+        Update the sprite's initial texture, origin, position, transform or flags.
 
         :param sprite_initial_state_request: (required)
         :type sprite_initial_state_request: SpriteInitialStateRequest
@@ -2837,8 +2868,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[SpriteInfo]:
-        """The updated sprite state
+        """Update the sprite's initial texture, origin, position, transform or flags.
 
+        Update the sprite's initial texture, origin, position, transform or flags.
 
         :param sprite_initial_state_request: (required)
         :type sprite_initial_state_request: SpriteInitialStateRequest
@@ -2903,8 +2935,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The updated sprite state
+        """Update the sprite's initial texture, origin, position, transform or flags.
 
+        Update the sprite's initial texture, origin, position, transform or flags.
 
         :param sprite_initial_state_request: (required)
         :type sprite_initial_state_request: SpriteInitialStateRequest
@@ -3041,8 +3074,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> OkResult:
-        """Acknowledged
+        """Set the sprite's display name.
 
+        Set the sprite's display name.
 
         :param sprite_name_request: (required)
         :type sprite_name_request: SpriteNameRequest
@@ -3107,8 +3141,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[OkResult]:
-        """Acknowledged
+        """Set the sprite's display name.
 
+        Set the sprite's display name.
 
         :param sprite_name_request: (required)
         :type sprite_name_request: SpriteNameRequest
@@ -3173,8 +3208,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Acknowledged
+        """Set the sprite's display name.
 
+        Set the sprite's display name.
 
         :param sprite_name_request: (required)
         :type sprite_name_request: SpriteNameRequest
@@ -3311,8 +3347,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> OkResult:
-        """Acknowledged
+        """Start a loop command group on the sprite with a count and start time.
 
+        Start a loop command group on the sprite with a count and start time.
 
         :param start_loop_group_request: (required)
         :type start_loop_group_request: StartLoopGroupRequest
@@ -3377,8 +3414,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[OkResult]:
-        """Acknowledged
+        """Start a loop command group on the sprite with a count and start time.
 
+        Start a loop command group on the sprite with a count and start time.
 
         :param start_loop_group_request: (required)
         :type start_loop_group_request: StartLoopGroupRequest
@@ -3443,8 +3481,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Acknowledged
+        """Start a loop command group on the sprite with a count and start time.
 
+        Start a loop command group on the sprite with a count and start time.
 
         :param start_loop_group_request: (required)
         :type start_loop_group_request: StartLoopGroupRequest
@@ -3581,8 +3620,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> OkResult:
-        """Acknowledged
+        """Start a trigger command group on the sprite with a name, time span and group id.
 
+        Start a trigger command group on the sprite with a name, time span and group id.
 
         :param start_trigger_group_request: (required)
         :type start_trigger_group_request: StartTriggerGroupRequest
@@ -3647,8 +3687,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[OkResult]:
-        """Acknowledged
+        """Start a trigger command group on the sprite with a name, time span and group id.
 
+        Start a trigger command group on the sprite with a name, time span and group id.
 
         :param start_trigger_group_request: (required)
         :type start_trigger_group_request: StartTriggerGroupRequest
@@ -3713,8 +3754,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Acknowledged
+        """Start a trigger command group on the sprite with a name, time span and group id.
 
+        Start a trigger command group on the sprite with a name, time span and group id.
 
         :param start_trigger_group_request: (required)
         :type start_trigger_group_request: StartTriggerGroupRequest
@@ -3851,8 +3893,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> SpriteState:
-        """The sampled sprite state
+        """Sample the sprite's position, scale, rotation, opacity, color and flags at a time.
 
+        Sample the sprite's position, scale, rotation, opacity, color and flags at a time.
 
         :param sprite_time_request: (required)
         :type sprite_time_request: SpriteTimeRequest
@@ -3917,8 +3960,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[SpriteState]:
-        """The sampled sprite state
+        """Sample the sprite's position, scale, rotation, opacity, color and flags at a time.
 
+        Sample the sprite's position, scale, rotation, opacity, color and flags at a time.
 
         :param sprite_time_request: (required)
         :type sprite_time_request: SpriteTimeRequest
@@ -3983,8 +4027,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The sampled sprite state
+        """Sample the sprite's position, scale, rotation, opacity, color and flags at a time.
 
+        Sample the sprite's position, scale, rotation, opacity, color and flags at a time.
 
         :param sprite_time_request: (required)
         :type sprite_time_request: SpriteTimeRequest
@@ -4121,8 +4166,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> TimeRangeResult:
-        """The sprite's command time span
+        """Return the sprite's effective command time span.
 
+        Return the sprite's effective command time span.
 
         :param handle_request: (required)
         :type handle_request: HandleRequest
@@ -4187,8 +4233,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[TimeRangeResult]:
-        """The sprite's command time span
+        """Return the sprite's effective command time span.
 
+        Return the sprite's effective command time span.
 
         :param handle_request: (required)
         :type handle_request: HandleRequest
@@ -4253,8 +4300,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The sprite's command time span
+        """Return the sprite's effective command time span.
 
+        Return the sprite's effective command time span.
 
         :param handle_request: (required)
         :type handle_request: HandleRequest
@@ -4391,8 +4439,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> StringResult:
-        """The sprite's `.osb` text
+        """Write the sprite as .osb text using optional writer settings.
 
+        Write the sprite as .osb text using optional writer settings.
 
         :param sprite_write_osb_request: (required)
         :type sprite_write_osb_request: SpriteWriteOsbRequest
@@ -4457,8 +4506,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[StringResult]:
-        """The sprite's `.osb` text
+        """Write the sprite as .osb text using optional writer settings.
 
+        Write the sprite as .osb text using optional writer settings.
 
         :param sprite_write_osb_request: (required)
         :type sprite_write_osb_request: SpriteWriteOsbRequest
@@ -4523,8 +4573,9 @@ class SpriteAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The sprite's `.osb` text
+        """Write the sprite as .osb text using optional writer settings.
 
+        Write the sprite as .osb text using optional writer settings.
 
         :param sprite_write_osb_request: (required)
         :type sprite_write_osb_request: SpriteWriteOsbRequest

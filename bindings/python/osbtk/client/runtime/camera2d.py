@@ -22,7 +22,7 @@ class Camera2d:
         return isinstance(value, Camera2d)
 
     def create(self) -> Camera2dInput:
-        """A new 2D camera value
+        """Create an empty 2D camera value to keyframe in a scene.
 
         Returns:
             A new 2D camera value
@@ -31,7 +31,7 @@ class Camera2d:
 
     @overload
     def state_at(self, camera: Camera2dInput, time: float) -> Camera2dState:
-        """The sampled 2D camera
+        """Sample a 2D camera's position, zoom and rotation at a time.
 
         Args:
             camera: The camera to sample.
@@ -44,7 +44,7 @@ class Camera2d:
 
     @overload
     def state_at(self, options: Camera2dStateOptions) -> Camera2dState:
-        """The sampled 2D camera
+        """Sample a 2D camera's position, zoom and rotation at a time.
 
         Args:
             options: A request to sample a 2D camera.
@@ -55,7 +55,7 @@ class Camera2d:
         ...
 
     def state_at(self, *args: object, **kwargs: object) -> Camera2dState:
-        """The sampled 2D camera
+        """Sample a 2D camera's position, zoom and rotation at a time.
 
         Returns:
             The sampled 2D camera

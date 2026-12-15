@@ -149,8 +149,8 @@ public class SampleAPI {
     }
 
     /**
-     * The new sample handle
-     * 
+     * Create a sound sample on a target layer and return its handle.
+     * Create a sound sample on a target layer and return its handle.
      * @param createSampleRequest  (required)
      * @return SampleHandle
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -167,8 +167,8 @@ public class SampleAPI {
     }
 
     /**
-     * The new sample handle
-     * 
+     * Create a sound sample on a target layer and return its handle.
+     * Create a sound sample on a target layer and return its handle.
      * @param createSampleRequest  (required)
      * @return ApiResponse&lt;SampleHandle&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -186,8 +186,8 @@ public class SampleAPI {
     }
 
     /**
-     * The new sample handle (asynchronously)
-     * 
+     * Create a sound sample on a target layer and return its handle. (asynchronously)
+     * Create a sound sample on a target layer and return its handle.
      * @param createSampleRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -276,8 +276,8 @@ public class SampleAPI {
     }
 
     /**
-     * The sample&#39;s state and identity
-     * 
+     * Return a sample&#39;s path, time, volume and exclusion state.
+     * Return a sample&#39;s path, time, volume and exclusion state.
      * @param sampleHandleRequest  (required)
      * @return SampleInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -294,8 +294,8 @@ public class SampleAPI {
     }
 
     /**
-     * The sample&#39;s state and identity
-     * 
+     * Return a sample&#39;s path, time, volume and exclusion state.
+     * Return a sample&#39;s path, time, volume and exclusion state.
      * @param sampleHandleRequest  (required)
      * @return ApiResponse&lt;SampleInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -313,8 +313,8 @@ public class SampleAPI {
     }
 
     /**
-     * The sample&#39;s state and identity (asynchronously)
-     * 
+     * Return a sample&#39;s path, time, volume and exclusion state. (asynchronously)
+     * Return a sample&#39;s path, time, volume and exclusion state.
      * @param sampleHandleRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -403,8 +403,8 @@ public class SampleAPI {
     }
 
     /**
-     * Acknowledged
-     * 
+     * Set whether a sample is excluded from storyboard output.
+     * Set whether a sample is excluded from storyboard output.
      * @param sampleExcludeRequest  (required)
      * @return OkResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -421,8 +421,8 @@ public class SampleAPI {
     }
 
     /**
-     * Acknowledged
-     * 
+     * Set whether a sample is excluded from storyboard output.
+     * Set whether a sample is excluded from storyboard output.
      * @param sampleExcludeRequest  (required)
      * @return ApiResponse&lt;OkResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -440,8 +440,8 @@ public class SampleAPI {
     }
 
     /**
-     * Acknowledged (asynchronously)
-     * 
+     * Set whether a sample is excluded from storyboard output. (asynchronously)
+     * Set whether a sample is excluded from storyboard output.
      * @param sampleExcludeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -530,8 +530,8 @@ public class SampleAPI {
     }
 
     /**
-     * The sample&#39;s &#x60;.osb&#x60; line
-     * 
+     * Write a sample as its .osb line with optional export settings.
+     * Write a sample as its .osb line with optional export settings.
      * @param sampleWriteOsbRequest  (required)
      * @return StringResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -548,8 +548,8 @@ public class SampleAPI {
     }
 
     /**
-     * The sample&#39;s &#x60;.osb&#x60; line
-     * 
+     * Write a sample as its .osb line with optional export settings.
+     * Write a sample as its .osb line with optional export settings.
      * @param sampleWriteOsbRequest  (required)
      * @return ApiResponse&lt;StringResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -567,8 +567,8 @@ public class SampleAPI {
     }
 
     /**
-     * The sample&#39;s &#x60;.osb&#x60; line (asynchronously)
-     * 
+     * Write a sample as its .osb line with optional export settings. (asynchronously)
+     * Write a sample as its .osb line with optional export settings.
      * @param sampleWriteOsbRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

@@ -27,7 +27,7 @@ type CreateAnimationRequest struct {
 	Frames int32 `json:"frames"`
 	// The target layer name (omitted when `layerHandle` is set).
 	Layer NullableString `json:"layer,omitempty"`
-	// The target segment handle (takes precedence over `layer`).
+	// The target group handle (takes precedence over `layer`).
 	LayerHandle NullableInt32 `json:"layerHandle,omitempty"`
 	// How the animation loops.
 	LoopType OsbLoopType `json:"loopType"`

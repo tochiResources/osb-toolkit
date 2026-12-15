@@ -33,45 +33,45 @@ func IsLayer(value any) bool {
 	return ok
 }
 
-// AddIndex: Acknowledged
+// AddIndex: Record a depth index on the layer or group for ordering diagnostics and exports.
 //
 // ctx: The request context.
-// options: Record a depth index on a segment.
+// options: Record a depth index on a group.
 //
 // returns: Acknowledged
-func (c *Layer) AddIndex(ctx context.Context, options osbClient.SegmentAddIndexOptions) (*http.Response, error) {
-	body := osbtk.NewSegmentAddIndexRequest(options.Index, c.handle)
-	_, resp, err := c.api.AddIndex(ctx).SegmentAddIndexRequest(*body).Execute()
+func (c *Layer) AddIndex(ctx context.Context, options osbClient.GroupAddIndexOptions) (*http.Response, error) {
+	body := osbtk.NewGroupAddIndexRequest(options.Index, c.handle)
+	_, resp, err := c.api.AddIndex(ctx).GroupAddIndexRequest(*body).Execute()
 	return resp, err
 }
 
-// ChangePosition: Acknowledged
+// ChangePosition: Move the layer or group to a different standard osu! layer.
 //
 // ctx: The request context.
-// options: Move a segment to another osu! layer (`ChangePosition`).
+// options: Move a group to another osu! layer (`ChangePosition`).
 //
 // returns: Acknowledged
-func (c *Layer) ChangePosition(ctx context.Context, options osbClient.SegmentChangePositionOptions) (*http.Response, error) {
-	body := osbtk.NewSegmentChangePositionRequest(c.handle, options.OsbLayer)
-	_, resp, err := c.api.ChangePosition(ctx).SegmentChangePositionRequest(*body).Execute()
+func (c *Layer) ChangePosition(ctx context.Context, options osbClient.GroupChangePositionOptions) (*http.Response, error) {
+	body := osbtk.NewGroupChangePositionRequest(c.handle, options.OsbLayer)
+	_, resp, err := c.api.ChangePosition(ctx).GroupChangePositionRequest(*body).Execute()
 	return resp, err
 }
 
-// Clean: The number of sprites removed
+// Clean: Remove zero-duration sprites from the layer or group and return the removed count.
 //
 // ctx: The request context.
 //
 // returns: The number of sprites removed
 func (c *Layer) Clean(ctx context.Context) (int32, *http.Response, error) {
-	body := osbtk.NewSegmentRequest(c.handle)
-	value, resp, err := c.api.Clean(ctx).SegmentRequest(*body).Execute()
+	body := osbtk.NewGroupRequest(c.handle)
+	value, resp, err := c.api.Clean(ctx).GroupRequest(*body).Execute()
 	if err != nil {
 		return 0, resp, err
 	}
 	return value.Removed, resp, nil
 }
 
-// CreateAnimation: The new animation handle
+// CreateAnimation: Create an animation sprite on a layer or group and return its layer/sprite handle.
 //
 // ctx: The request context.
 // options: Create an animation sprite.
@@ -90,7 +90,21 @@ func (c *Layer) CreateAnimation(ctx context.Context, options osbClient.CreateAni
 	return NewAnimation(c.animations, handle.Layer, handle.Sprite), resp, nil
 }
 
-// CreateSample: The new sample handle
+// CreateGroup: Create a nested child group under this layer or group and return its handle.
+//
+// ctx: The request context.
+//
+// returns: The new group handle
+func (c *Layer) CreateGroup(ctx context.Context) (*Group, *http.Response, error) {
+	body := osbtk.NewGroupRequest(c.handle)
+	handle, resp, err := c.api.CreateGroup(ctx).GroupRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	return NewGroupWithServices(c.api.Group(), c.sprites, handle.Layer, c.animations, c.samples), resp, nil
+}
+
+// CreateSample: Create a sound sample on a layer or group and return its layer/sample handle.
 //
 // ctx: The request context.
 // options: Create a sound sample on a layer.
@@ -112,21 +126,7 @@ func (c *Layer) CreateSample(ctx context.Context, options osbClient.CreateSample
 	return NewSample(c.samples, handle.Layer, handle.Sample), resp, nil
 }
 
-// CreateSegment: The new segment handle
-//
-// ctx: The request context.
-//
-// returns: The new segment handle
-func (c *Layer) CreateSegment(ctx context.Context) (*Layer, *http.Response, error) {
-	body := osbtk.NewSegmentRequest(c.handle)
-	handle, resp, err := c.api.CreateSegment(ctx).SegmentRequest(*body).Execute()
-	if err != nil {
-		return nil, resp, err
-	}
-	return NewLayerWithServices(c.api, c.sprites, handle.Layer, c.animations, c.samples), resp, nil
-}
-
-// CreateSprite: The new sprite handle
+// CreateSprite: Create a sprite on a layer or group and return its layer/sprite handle.
 //
 // ctx: The request context.
 // options: Create a sprite.
@@ -148,21 +148,21 @@ func (c *Layer) CreateSprite(ctx context.Context, options osbClient.CreateSprite
 	return NewSprite(c.sprites, handle.Layer, handle.Sprite), resp, nil
 }
 
-// Discard: The remaining top-level layer count
+// Discard: Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
 //
 // ctx: The request context.
 //
 // returns: The remaining top-level layer count
 func (c *Layer) Discard(ctx context.Context) (int32, *http.Response, error) {
-	body := osbtk.NewSegmentRequest(c.handle)
-	value, resp, err := c.api.Discard(ctx).SegmentRequest(*body).Execute()
+	body := osbtk.NewGroupRequest(c.handle)
+	value, resp, err := c.api.Discard(ctx).GroupRequest(*body).Execute()
 	if err != nil {
 		return 0, resp, err
 	}
 	return value.LayerCount, resp, nil
 }
 
-// DiscardSprite: Whether the sprite was discarded
+// DiscardSprite: Exclude a sprite from storyboard output and report whether it existed.
 //
 // ctx: The request context.
 // sprite: The sprite handle.
@@ -177,66 +177,66 @@ func (c *Layer) DiscardSprite(ctx context.Context, sprite int32) (bool, *http.Re
 	return value.Value, resp, nil
 }
 
-// Indexes: The segment's indexes and bounds
+// Indexes: Return the layer or group's recorded depth indexes with their lowest and highest bounds.
 //
 // ctx: The request context.
 //
-// returns: The segment's indexes and bounds
-func (c *Layer) Indexes(ctx context.Context) (*osbtk.SegmentIndexesResult, *http.Response, error) {
-	body := osbtk.NewSegmentRequest(c.handle)
-	return c.api.Indexes(ctx).SegmentRequest(*body).Execute()
+// returns: The layer or group's indexes and bounds
+func (c *Layer) Indexes(ctx context.Context) (*osbtk.GroupIndexesResult, *http.Response, error) {
+	body := osbtk.NewGroupRequest(c.handle)
+	return c.api.Indexes(ctx).GroupRequest(*body).Execute()
 }
 
-// MoveToBottom: Acknowledged
+// MoveToBottom: Move the layer or group first among its siblings so it draws below them.
 //
 // ctx: The request context.
 //
 // returns: Acknowledged
 func (c *Layer) MoveToBottom(ctx context.Context) (*http.Response, error) {
-	body := osbtk.NewSegmentRequest(c.handle)
-	_, resp, err := c.api.MoveToBottom(ctx).SegmentRequest(*body).Execute()
+	body := osbtk.NewGroupRequest(c.handle)
+	_, resp, err := c.api.MoveToBottom(ctx).GroupRequest(*body).Execute()
 	return resp, err
 }
 
-// MoveToTop: Acknowledged
+// MoveToTop: Move the layer or group last among its siblings so it draws above them.
 //
 // ctx: The request context.
 //
 // returns: Acknowledged
 func (c *Layer) MoveToTop(ctx context.Context) (*http.Response, error) {
-	body := osbtk.NewSegmentRequest(c.handle)
-	_, resp, err := c.api.MoveToTop(ctx).SegmentRequest(*body).Execute()
+	body := osbtk.NewGroupRequest(c.handle)
+	_, resp, err := c.api.MoveToTop(ctx).GroupRequest(*body).Execute()
 	return resp, err
 }
 
-// ReverseDepth: Acknowledged
+// ReverseDepth: Set whether the layer or group emits its children in reverse depth order.
 //
 // ctx: The request context.
-// options: Set a segment's reverse-depth flag.
+// options: Set a group's reverse-depth flag.
 //
 // returns: Acknowledged
-func (c *Layer) ReverseDepth(ctx context.Context, options osbClient.SegmentReverseDepthOptions) (*http.Response, error) {
-	body := osbtk.NewSegmentReverseDepthRequest(c.handle, options.Value)
-	_, resp, err := c.api.ReverseDepth(ctx).SegmentReverseDepthRequest(*body).Execute()
+func (c *Layer) ReverseDepth(ctx context.Context, options osbClient.GroupReverseDepthOptions) (*http.Response, error) {
+	body := osbtk.NewGroupReverseDepthRequest(c.handle, options.Value)
+	_, resp, err := c.api.ReverseDepth(ctx).GroupReverseDepthRequest(*body).Execute()
 	return resp, err
 }
 
-// Samples: The layer's sound samples
+// Samples: Return the sound samples attached to the layer or group.
 //
 // ctx: The request context.
 //
-// returns: The layer's sound samples
+// returns: The layer or group's sound samples
 func (c *Layer) Samples(ctx context.Context) (*osbtk.SamplesResult, *http.Response, error) {
-	body := osbtk.NewSegmentRequest(c.handle)
-	return c.api.Samples(ctx).SegmentRequest(*body).Execute()
+	body := osbtk.NewGroupRequest(c.handle)
+	return c.api.Samples(ctx).GroupRequest(*body).Execute()
 }
 
-// Sprites: The layer's sprites
+// Sprites: Return the sprites attached to the layer or group.
 //
 // ctx: The request context.
 //
-// returns: The layer's sprites
+// returns: The layer or group's sprites
 func (c *Layer) Sprites(ctx context.Context) (*osbtk.SpritesResult, *http.Response, error) {
-	body := osbtk.NewSegmentRequest(c.handle)
-	return c.api.Sprites(ctx).SegmentRequest(*body).Execute()
+	body := osbtk.NewGroupRequest(c.handle)
+	return c.api.Sprites(ctx).GroupRequest(*body).Execute()
 }

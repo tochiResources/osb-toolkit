@@ -1,0 +1,94 @@
+package moe.tochi.osbtk.client;
+
+import moe.tochi.osbtk.model.StoryboardCommandKind;
+import java.util.List;
+
+/**
+ * Clear commands of one kind on a group, optionally within a time range.
+ */
+public final class GroupClearCommandsOptions {
+    /**
+     * Split/trim overlapping commands at the cut boundaries (default `true`).
+     */
+    public final Boolean cleanCut;
+    /**
+     * The range start in milliseconds (unbounded when omitted).
+     */
+    public final Double fromTime;
+    /**
+     * The command kind to clear.
+     */
+    public final StoryboardCommandKind kind;
+    /**
+     * The range end in milliseconds (unbounded when omitted).
+     */
+    public final Double toTime;
+
+    private GroupClearCommandsOptions(Builder builder) {
+        this.cleanCut = builder.cleanCut;
+        this.fromTime = builder.fromTime;
+        this.kind = builder.kind;
+        this.toTime = builder.toTime;
+    }
+
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    /**
+     * Builder for {@link GroupClearCommandsOptions}.
+     */
+    public static final class Builder {
+        private Boolean cleanCut;
+        private Double fromTime;
+        private StoryboardCommandKind kind;
+        private Double toTime;
+
+        /**
+         * Split/trim overlapping commands at the cut boundaries (default `true`).
+         */
+        public Builder cleanCut(Boolean value) {
+            this.cleanCut = value;
+            return this;
+        }
+
+        /**
+         * The range start in milliseconds (unbounded when omitted).
+         */
+        public Builder fromTime(Double value) {
+            this.fromTime = value;
+            return this;
+        }
+
+        /**
+         * The command kind to clear.
+         */
+        public Builder kind(StoryboardCommandKind value) {
+            this.kind = value;
+            return this;
+        }
+
+        /**
+         * The range end in milliseconds (unbounded when omitted).
+         */
+        public Builder toTime(Double value) {
+            this.toTime = value;
+            return this;
+        }
+
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
+        public GroupClearCommandsOptions build() {
+            java.util.Objects.requireNonNull(kind, "kind");
+            return new GroupClearCommandsOptions(this);
+        }
+    }
+}

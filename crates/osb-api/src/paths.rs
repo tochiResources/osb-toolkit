@@ -46,19 +46,20 @@ use crate::request::{
     ApplyEasingRequest, CommandRequest, CreateAnimationRequest, CreateSampleRequest,
     CreateSpriteRequest, CurveDistanceRequest, CurveOffsetRequest, CurvePointRequest, CurveRequest,
     CurveSampleRequest, EasingValueRequest, FftFrequencyRequest, FftRequest,
-    GeneratorContextRequest, GetFftRequest, GetOriginVectorRequest, HandleRequest,
-    InScreenBoundsRequest, LayerHandleRequest, RandomIntRequest, RandomRequest, RandomSeedRequest,
-    SampleExcludeRequest, SampleHandleRequest, SampleWriteOsbRequest, Scene3dGenerateRequest,
-    SegmentAddIndexRequest, SegmentChangePositionRequest, SegmentRequest,
-    SegmentReverseDepthRequest, SimplifyRequest, SpriteBoundsRequest, SpriteClearCommandsRequest,
-    SpriteClearRequest, SpriteExcludeRequest, SpriteInitialStateRequest, SpriteNameRequest,
-    SpriteTimeRequest, SpriteWriteOsbRequest, StartLoopGroupRequest, StartTriggerGroupRequest,
-    TextRequest, TimeRequest,
+    GeneratorContextRequest, GetFftRequest, GetOriginVectorRequest, GroupAddIndexRequest,
+    GroupBoundsRequest, GroupChangePositionRequest, GroupClearCommandsRequest, GroupClearRequest,
+    GroupCommandRequest, GroupInitialStateRequest, GroupRequest, GroupReverseDepthRequest,
+    GroupTimeRequest, HandleRequest, InScreenBoundsRequest, LayerHandleRequest, RandomIntRequest,
+    RandomRequest, RandomSeedRequest, SampleExcludeRequest, SampleHandleRequest,
+    SampleWriteOsbRequest, Scene3dGenerateRequest, SimplifyRequest, SpriteBoundsRequest,
+    SpriteClearCommandsRequest, SpriteClearRequest, SpriteExcludeRequest,
+    SpriteInitialStateRequest, SpriteNameRequest, SpriteTimeRequest, SpriteWriteOsbRequest,
+    StartLoopGroupRequest, StartTriggerGroupRequest, TextRequest, TimeRequest,
 };
 use crate::response::{
-    AudioDurationResult, BitmapInfo, BoolResult, EasingResult, FftResult, ImportOsbResult,
-    IntResult, LoadBeatmapResult, OkResult, ParseOsbResult, PointListResult, RandomResult,
-    ScalarResult, SeedResult, SegmentCleanResult, SegmentDiscardResult, SegmentIndexesResult,
+    AudioDurationResult, BitmapInfo, BoolResult, EasingResult, FftResult, GroupCleanResult,
+    GroupDiscardResult, GroupIndexesResult, ImportOsbResult, IntResult, LoadBeatmapResult,
+    OkResult, ParseOsbResult, PointListResult, RandomResult, ScalarResult, SeedResult,
     SpriteCountResult, StringResult, VersionResult,
 };
 use crate::runtime_classes::{
@@ -72,7 +73,7 @@ use crate::runtime_classes::{
 use crate::scene_ops::{
     Camera2dState, Camera2dStateRequest, Camera3dCreateRequest, Camera3dLinearizeZRequest,
     Camera3dOpacityAtRequest, Camera3dStateRequest, Camera3dToScreenSpaceRequest,
-    GeneratorCameraCreateRequest, GeneratorNodeCreateRequest, GeneratorSegmentRequest,
+    GeneratorCameraCreateRequest, GeneratorGroupRequest, GeneratorNodeCreateRequest,
     GeneratorSpriteCreateRequest, Line2dCreateRequest, Line3dCreateRequest, Line3dExCreateRequest,
     Mesh2dCreateRequest, Mesh3dCreateRequest, Node2dAddChildRequest, Node2dCreateRequest,
     Node2dTimeRangeRequest, Node3dAddChildRequest, Node3dCreateRequest, Node3dTimeRangeRequest,
@@ -98,6 +99,7 @@ use crate::OszManifest;
     path = "/bridge/Core.version",
     tag = "Core",
     operation_id = "Core.version",
+    description = "Return the native osbTK engine version string.",
     responses((status = 200, description = "The runtime version", body = VersionResult))
 )]
 #[allow(dead_code)]
@@ -108,6 +110,7 @@ pub(crate) fn version() {}
     path = "/bridge/Scene2d.generate",
     tag = "Scene2d",
     operation_id = "Scene2d.generate",
+    description = "Bake a 2D scene of animated nodes into a storyboard model.",
     request_body = Scene2dGenerateRequest,
     responses((status = 200, description = "The baked 2D storyboard", body = Storyboard))
 )]
@@ -119,6 +122,7 @@ pub(crate) fn generate_scene2d() {}
     path = "/bridge/Scene2d.createNode",
     tag = "Scene2d",
     operation_id = "Scene2d.createNode",
+    description = "Create a 2D group node for a scene with an optional layer and name.",
     request_body = Scene2dCreateNodeRequest,
     responses((status = 200, description = "A new group node", body = Node2dInput))
 )]
@@ -130,6 +134,7 @@ pub(crate) fn create_scene2d_node() {}
     path = "/bridge/Scene2d.createSprite",
     tag = "Scene2d",
     operation_id = "Scene2d.createSprite",
+    description = "Create a 2D sprite node for a scene with a texture path, origin and optional position.",
     request_body = Scene2dCreateSpriteRequest,
     responses((status = 200, description = "A new sprite node", body = Node2dInput))
 )]
@@ -141,6 +146,7 @@ pub(crate) fn create_scene2d_sprite() {}
     path = "/bridge/Scene2d.addChild",
     tag = "Scene2d",
     operation_id = "Scene2d.addChild",
+    description = "Append a child node to a 2D scene and return the updated scene.",
     request_body = Scene2dAddChildRequest,
     responses((status = 200, description = "The updated scene", body = Scene2dInput))
 )]
@@ -152,6 +158,7 @@ pub(crate) fn add_scene2d_child() {}
     path = "/bridge/Scene2d.timeRange",
     tag = "Scene2d",
     operation_id = "Scene2d.timeRange",
+    description = "Return the 2D scene's keyframed time span.",
     request_body = Scene2dTimeRangeRequest,
     responses((status = 200, description = "The scene's keyframed span", body = Scene2dTimeRangeResult))
 )]
@@ -163,6 +170,7 @@ pub(crate) fn scene2d_time_range() {}
     path = "/bridge/Scene3d.generate",
     tag = "Scene3d",
     operation_id = "Scene3d.generate",
+    description = "Bake a 3D scene into a storyboard model with resolved command spans.",
     request_body = Scene3dGenerateRequest,
     responses((status = 200, description = "Baked command spans", body = BakedStoryboard))
 )]
@@ -174,6 +182,7 @@ pub(crate) fn generate_scene3d() {}
     path = "/bridge/Scene3d.createNode",
     tag = "Scene3d",
     operation_id = "Scene3d.createNode",
+    description = "Create an empty 3D group node for a scene with optional layer and name.",
     request_body = Node3dCreateRequest,
     responses((status = 200, description = "A new 3D node", body = Node3dInput))
 )]
@@ -185,6 +194,7 @@ pub(crate) fn create_scene3d_node() {}
     path = "/bridge/Scene3d.createSprite",
     tag = "Scene3d",
     operation_id = "Scene3d.createSprite",
+    description = "Create a 3D sprite node for a scene with a texture path and optional origin.",
     request_body = Scene3dCreateSpriteRequest,
     responses((status = 200, description = "A new 3D sprite node", body = Node3dInput))
 )]
@@ -196,6 +206,7 @@ pub(crate) fn create_scene3d_sprite() {}
     path = "/bridge/Scene3d.addChild",
     tag = "Scene3d",
     operation_id = "Scene3d.addChild",
+    description = "Append a child node to a 3D scene and return the updated scene.",
     request_body = Scene3dAddChildRequest,
     responses((status = 200, description = "The updated scene", body = Scene3dInput))
 )]
@@ -207,6 +218,7 @@ pub(crate) fn add_scene3d_child() {}
     path = "/bridge/Scene3d.timeRange",
     tag = "Scene3d",
     operation_id = "Scene3d.timeRange",
+    description = "Return the 3D scene's keyframed time span.",
     request_body = Scene3dTimeRangeRequest,
     responses((status = 200, description = "The scene's keyframed span", body = Scene3dTimeRangeResult))
 )]
@@ -218,6 +230,7 @@ pub(crate) fn scene3d_time_range() {}
     path = "/bridge/Parsing.parseOsu",
     tag = "Parsing",
     operation_id = "Parsing.parseOsu",
+    description = "Parse .osu beatmap text into the typed beatmap model.",
     request_body = TextRequest,
     responses((status = 200, description = "The parsed beatmap", body = Beatmap))
 )]
@@ -229,6 +242,7 @@ pub(crate) fn parse_osu() {}
     path = "/bridge/Parsing.parseOsuFile",
     tag = "Parsing",
     operation_id = "Parsing.parseOsuFile",
+    description = "Parse a .osu beatmap file into the typed beatmap model.",
     request_body = PathRequest,
     responses((status = 200, description = "The parsed beatmap", body = Beatmap))
 )]
@@ -240,6 +254,7 @@ pub(crate) fn parse_osu_file() {}
     path = "/bridge/Parsing.parseOsb",
     tag = "Parsing",
     operation_id = "Parsing.parseOsb",
+    description = "Parse .osb storyboard text into a sprite-count summary.",
     request_body = TextRequest,
     responses((status = 200, description = "The storyboard summary", body = ParseOsbResult))
 )]
@@ -251,6 +266,7 @@ pub(crate) fn parse_osb() {}
     path = "/bridge/Parsing.exportOsu",
     tag = "Parsing",
     operation_id = "Parsing.exportOsu",
+    description = "Serialize a beatmap model back to .osu text.",
     request_body = ExportOsuRequest,
     responses((status = 200, description = "The serialized .osu text", body = ExportOsuResult))
 )]
@@ -262,6 +278,7 @@ pub(crate) fn export_osu() {}
     path = "/bridge/Parsing.importOsz",
     tag = "Parsing",
     operation_id = "Parsing.importOsz",
+    description = "Extract an .osz archive into a directory and return its manifest.",
     request_body = OszImportRequest,
     responses((status = 200, description = "The extracted archive manifest", body = OszManifest))
 )]
@@ -273,6 +290,7 @@ pub(crate) fn import_osz() {}
     path = "/bridge/Parsing.exportOsz",
     tag = "Parsing",
     operation_id = "Parsing.exportOsz",
+    description = "Pack the listed files into an .osz archive and return its manifest.",
     request_body = OszExportRequest,
     responses((status = 200, description = "The written archive manifest", body = OszManifest))
 )]
@@ -284,6 +302,7 @@ pub(crate) fn export_osz() {}
     path = "/bridge/Audio.fft",
     tag = "Audio",
     operation_id = "Audio.fft",
+    description = "Sample FFT magnitudes from a WAV file at a time with the requested bin count.",
     request_body = FftRequest,
     responses((status = 200, description = "The FFT magnitudes", body = FftResult))
 )]
@@ -295,6 +314,7 @@ pub(crate) fn fft() {}
     path = "/runtime/Generator.importOsb",
     tag = "Generator",
     operation_id = "Generator.importOsb",
+    description = "Import .osb storyboard text into the active storyboard and return its sprite count.",
     request_body = TextRequest,
     responses((status = 200, description = "The sprite count after import", body = ImportOsbResult))
 )]
@@ -306,6 +326,7 @@ pub(crate) fn import_osb() {}
     path = "/runtime/Generator.loadBeatmap",
     tag = "Generator",
     operation_id = "Generator.loadBeatmap",
+    description = "Parse .osu text and make it the active beatmap.",
     request_body = TextRequest,
     responses((status = 200, description = "A summary of the loaded beatmap", body = LoadBeatmapResult))
 )]
@@ -317,6 +338,7 @@ pub(crate) fn load_beatmap() {}
     path = "/runtime/Generator.beatmap",
     tag = "Generator",
     operation_id = "Generator.beatmap",
+    description = "Return the currently selected beatmap, or null when none is loaded.",
     responses((status = 200, description = "The loaded beatmap, or null", body = Beatmap))
 )]
 #[allow(dead_code)]
@@ -327,6 +349,7 @@ pub(crate) fn beatmap() {}
     path = "/runtime/Generator.timingPointAt",
     tag = "Generator",
     operation_id = "Generator.timingPointAt",
+    description = "Return the red timing point active in the loaded beatmap at a time.",
     request_body = TimeRequest,
     responses((status = 200, description = "The active red timing point", body = ControlPoint))
 )]
@@ -338,6 +361,7 @@ pub(crate) fn timing_point_at() {}
     path = "/runtime/Generator.controlPointAt",
     tag = "Generator",
     operation_id = "Generator.controlPointAt",
+    description = "Return the control point active in the loaded beatmap at a time.",
     request_body = TimeRequest,
     responses((status = 200, description = "The active control point, or null", body = ControlPoint))
 )]
@@ -349,6 +373,7 @@ pub(crate) fn control_point_at() {}
     path = "/runtime/Generator.layerHandle",
     tag = "Generator",
     operation_id = "Generator.layerHandle",
+    description = "Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.",
     request_body = LayerHandleRequest,
     responses((status = 200, description = "The layer handle", body = LayerHandle))
 )]
@@ -360,6 +385,7 @@ pub(crate) fn layer_handle() {}
     path = "/runtime/Layer.createSprite",
     tag = "Layer",
     operation_id = "Layer.createSprite",
+    description = "Create a sprite on a layer or group and return its layer/sprite handle.",
     request_body = CreateSpriteRequest,
     responses((status = 200, description = "The new sprite handle", body = Handle))
 )]
@@ -371,6 +397,7 @@ pub(crate) fn create_sprite() {}
     path = "/runtime/Layer.createAnimation",
     tag = "Layer",
     operation_id = "Layer.createAnimation",
+    description = "Create an animation sprite on a layer or group and return its layer/sprite handle.",
     request_body = CreateAnimationRequest,
     responses((status = 200, description = "The new animation handle", body = Handle))
 )]
@@ -382,6 +409,7 @@ pub(crate) fn create_animation() {}
     path = "/runtime/Sprite.command",
     tag = "Sprite",
     operation_id = "Sprite.command",
+    description = "Append a typed sprite command such as move, scale, fade or parameter.",
     request_body = CommandRequest,
     responses((status = 200, description = "Acknowledged", body = OkResult))
 )]
@@ -393,6 +421,7 @@ pub(crate) fn command() {}
     path = "/runtime/Sprite.startLoopGroup",
     tag = "Sprite",
     operation_id = "Sprite.startLoopGroup",
+    description = "Start a loop command group on the sprite with a count and start time.",
     request_body = StartLoopGroupRequest,
     responses((status = 200, description = "Acknowledged", body = OkResult))
 )]
@@ -404,6 +433,7 @@ pub(crate) fn start_loop_group() {}
     path = "/runtime/Sprite.endGroup",
     tag = "Sprite",
     operation_id = "Sprite.endGroup",
+    description = "Close the most recent loop or trigger command group on the sprite.",
     request_body = HandleRequest,
     responses((status = 200, description = "Acknowledged", body = OkResult))
 )]
@@ -415,6 +445,7 @@ pub(crate) fn end_group() {}
     path = "/runtime/Sprite.startTriggerGroup",
     tag = "Sprite",
     operation_id = "Sprite.startTriggerGroup",
+    description = "Start a trigger command group on the sprite with a name, time span and group id.",
     request_body = StartTriggerGroupRequest,
     responses((status = 200, description = "Acknowledged", body = OkResult))
 )]
@@ -426,6 +457,7 @@ pub(crate) fn start_trigger_group() {}
     path = "/runtime/Sprite.stateAt",
     tag = "Sprite",
     operation_id = "Sprite.stateAt",
+    description = "Sample the sprite's position, scale, rotation, opacity, color and flags at a time.",
     request_body = SpriteTimeRequest,
     responses((status = 200, description = "The sampled sprite state", body = SpriteState))
 )]
@@ -437,6 +469,7 @@ pub(crate) fn sprite_state_at() {}
     path = "/runtime/Sprite.info",
     tag = "Sprite",
     operation_id = "Sprite.info",
+    description = "Return the sprite's identifier, texture, origin and initial state.",
     request_body = HandleRequest,
     responses((status = 200, description = "The sprite's initial state", body = SpriteInfo))
 )]
@@ -448,6 +481,7 @@ pub(crate) fn sprite_info() {}
     path = "/runtime/Sprite.commands",
     tag = "Sprite",
     operation_id = "Sprite.commands",
+    description = "Return the sprite's top-level commands, loop groups and trigger groups.",
     request_body = HandleRequest,
     responses((status = 200, description = "The sprite's commands, loops and triggers", body = SpriteCommandsResult))
 )]
@@ -459,6 +493,7 @@ pub(crate) fn sprite_commands() {}
     path = "/runtime/Sprite.commandStats",
     tag = "Sprite",
     operation_id = "Sprite.commandStats",
+    description = "Return command counts, costs, bounds and diagnostics for the sprite.",
     request_body = HandleRequest,
     responses((status = 200, description = "The sprite's command counts, costs, bounds and diagnostics", body = SpriteCommandStats))
 )]
@@ -470,6 +505,7 @@ pub(crate) fn sprite_command_stats() {}
     path = "/runtime/Sprite.clearAllCommands",
     tag = "Sprite",
     operation_id = "Sprite.clearAllCommands",
+    description = "Remove all commands from the sprite and report whether any were cleared.",
     request_body = SpriteClearRequest,
     responses((status = 200, description = "Whether any commands were cleared", body = BoolResult))
 )]
@@ -481,6 +517,7 @@ pub(crate) fn sprite_clear_all_commands() {}
     path = "/runtime/Sprite.clearCommands",
     tag = "Sprite",
     operation_id = "Sprite.clearCommands",
+    description = "Clear sprite commands matching a kind, time range or selector.",
     request_body = SpriteClearCommandsRequest,
     responses((status = 200, description = "Whether any commands were cleared", body = BoolResult))
 )]
@@ -492,6 +529,7 @@ pub(crate) fn sprite_clear_commands() {}
     path = "/runtime/Sprite.isActive",
     tag = "Sprite",
     operation_id = "Sprite.isActive",
+    description = "Return whether any sprite command is active at the requested time.",
     request_body = SpriteTimeRequest,
     responses((status = 200, description = "Whether any command is active at the time", body = BoolResult))
 )]
@@ -503,6 +541,7 @@ pub(crate) fn sprite_is_active() {}
     path = "/runtime/Sprite.inScreenBounds",
     tag = "Sprite",
     operation_id = "Sprite.inScreenBounds",
+    description = "Check whether the sprite's sampled bounds intersect the screen at a time.",
     request_body = SpriteBoundsRequest,
     responses((status = 200, description = "Whether the sprite's sampled bounds intersect the screen", body = BoolResult))
 )]
@@ -514,6 +553,7 @@ pub(crate) fn sprite_in_screen_bounds() {}
     path = "/runtime/Sprite.timeRange",
     tag = "Sprite",
     operation_id = "Sprite.timeRange",
+    description = "Return the sprite's effective command time span.",
     request_body = HandleRequest,
     responses((status = 200, description = "The sprite's command time span", body = TimeRangeResult))
 )]
@@ -525,6 +565,7 @@ pub(crate) fn sprite_time_range() {}
     path = "/runtime/Sprite.setInitialState",
     tag = "Sprite",
     operation_id = "Sprite.setInitialState",
+    description = "Update the sprite's initial texture, origin, position, transform or flags.",
     request_body = SpriteInitialStateRequest,
     responses((status = 200, description = "The updated sprite state", body = SpriteInfo))
 )]
@@ -536,6 +577,7 @@ pub(crate) fn sprite_set_initial_state() {}
     path = "/runtime/Sprite.writeOsb",
     tag = "Sprite",
     operation_id = "Sprite.writeOsb",
+    description = "Write the sprite as .osb text using optional writer settings.",
     request_body = SpriteWriteOsbRequest,
     responses((status = 200, description = "The sprite's `.osb` text", body = StringResult))
 )]
@@ -547,6 +589,7 @@ pub(crate) fn sprite_write_osb() {}
     path = "/runtime/Sprite.setName",
     tag = "Sprite",
     operation_id = "Sprite.setName",
+    description = "Set the sprite's display name.",
     request_body = SpriteNameRequest,
     responses((status = 200, description = "Acknowledged", body = OkResult))
 )]
@@ -558,6 +601,7 @@ pub(crate) fn sprite_set_name() {}
     path = "/runtime/Sprite.setExclude",
     tag = "Sprite",
     operation_id = "Sprite.setExclude",
+    description = "Set whether the sprite is excluded from storyboard output.",
     request_body = SpriteExcludeRequest,
     responses((status = 200, description = "Acknowledged", body = OkResult))
 )]
@@ -569,6 +613,7 @@ pub(crate) fn sprite_set_exclude() {}
     path = "/runtime/Layer.createSample",
     tag = "Layer",
     operation_id = "Layer.createSample",
+    description = "Create a sound sample on a layer or group and return its layer/sample handle.",
     request_body = CreateSampleRequest,
     responses((status = 200, description = "The new sample handle", body = SampleHandle))
 )]
@@ -580,8 +625,9 @@ pub(crate) fn create_sample() {}
     path = "/runtime/Layer.sprites",
     tag = "Layer",
     operation_id = "Layer.sprites",
-    request_body = SegmentRequest,
-    responses((status = 200, description = "The layer's sprites", body = SpritesResult))
+    description = "Return the sprites attached to the layer or group.",
+    request_body = GroupRequest,
+    responses((status = 200, description = "The layer or group's sprites", body = SpritesResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn layer_sprites() {}
@@ -591,127 +637,441 @@ pub(crate) fn layer_sprites() {}
     path = "/runtime/Layer.samples",
     tag = "Layer",
     operation_id = "Layer.samples",
-    request_body = SegmentRequest,
-    responses((status = 200, description = "The layer's sound samples", body = SamplesResult))
+    description = "Return the sound samples attached to the layer or group.",
+    request_body = GroupRequest,
+    responses((status = 200, description = "The layer or group's sound samples", body = SamplesResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn layer_samples() {}
 
 #[utoipa::path(
     post,
-    path = "/runtime/Layer.createSegment",
+    path = "/runtime/Layer.createGroup",
     tag = "Layer",
-    operation_id = "Layer.createSegment",
-    request_body = SegmentRequest,
-    responses((status = 200, description = "The new segment handle", body = LayerHandle))
+    operation_id = "Layer.createGroup",
+    description = "Create a nested child group under this layer or group and return its handle.",
+    request_body = GroupRequest,
+    responses((status = 200, description = "The new group handle", body = LayerHandle))
 )]
 #[allow(dead_code)]
-pub(crate) fn create_segment() {}
+pub(crate) fn create_group() {}
 
 #[utoipa::path(
     post,
     path = "/runtime/Layer.reverseDepth",
     tag = "Layer",
     operation_id = "Layer.reverseDepth",
-    request_body = SegmentReverseDepthRequest,
+    description = "Set whether the layer or group emits its children in reverse depth order.",
+    request_body = GroupReverseDepthRequest,
     responses((status = 200, description = "Acknowledged", body = OkResult))
 )]
 #[allow(dead_code)]
-pub(crate) fn segment_reverse_depth() {}
+pub(crate) fn group_reverse_depth() {}
 
 #[utoipa::path(
     post,
     path = "/runtime/Layer.addIndex",
     tag = "Layer",
     operation_id = "Layer.addIndex",
-    request_body = SegmentAddIndexRequest,
+    description = "Record a depth index on the layer or group for ordering diagnostics and exports.",
+    request_body = GroupAddIndexRequest,
     responses((status = 200, description = "Acknowledged", body = OkResult))
 )]
 #[allow(dead_code)]
-pub(crate) fn segment_add_index() {}
+pub(crate) fn group_add_index() {}
 
 #[utoipa::path(
     post,
     path = "/runtime/Layer.indexes",
     tag = "Layer",
     operation_id = "Layer.indexes",
-    request_body = SegmentRequest,
-    responses((status = 200, description = "The segment's indexes and bounds", body = SegmentIndexesResult))
+    description = "Return the layer or group's recorded depth indexes with their lowest and highest bounds.",
+    request_body = GroupRequest,
+    responses((status = 200, description = "The layer or group's indexes and bounds", body = GroupIndexesResult))
 )]
 #[allow(dead_code)]
-pub(crate) fn segment_indexes() {}
+pub(crate) fn group_indexes() {}
 
 #[utoipa::path(
     post,
     path = "/runtime/Layer.changePosition",
     tag = "Layer",
     operation_id = "Layer.changePosition",
-    request_body = SegmentChangePositionRequest,
+    description = "Move the layer or group to a different standard osu! layer.",
+    request_body = GroupChangePositionRequest,
     responses((status = 200, description = "Acknowledged", body = OkResult))
 )]
 #[allow(dead_code)]
-pub(crate) fn segment_change_position() {}
+pub(crate) fn group_change_position() {}
 
 #[utoipa::path(
     post,
     path = "/runtime/Layer.moveToTop",
     tag = "Layer",
     operation_id = "Layer.moveToTop",
-    request_body = SegmentRequest,
+    description = "Move the layer or group last among its siblings so it draws above them.",
+    request_body = GroupRequest,
     responses((status = 200, description = "Acknowledged", body = OkResult))
 )]
 #[allow(dead_code)]
-pub(crate) fn segment_move_to_top() {}
+pub(crate) fn group_move_to_top() {}
 
 #[utoipa::path(
     post,
     path = "/runtime/Layer.moveToBottom",
     tag = "Layer",
     operation_id = "Layer.moveToBottom",
-    request_body = SegmentRequest,
+    description = "Move the layer or group first among its siblings so it draws below them.",
+    request_body = GroupRequest,
     responses((status = 200, description = "Acknowledged", body = OkResult))
 )]
 #[allow(dead_code)]
-pub(crate) fn segment_move_to_bottom() {}
+pub(crate) fn group_move_to_bottom() {}
 
 #[utoipa::path(
     post,
     path = "/runtime/Layer.clean",
     tag = "Layer",
     operation_id = "Layer.clean",
-    request_body = SegmentRequest,
-    responses((status = 200, description = "The number of sprites removed", body = SegmentCleanResult))
+    description = "Remove zero-duration sprites from the layer or group and return the removed count.",
+    request_body = GroupRequest,
+    responses((status = 200, description = "The number of sprites removed", body = GroupCleanResult))
 )]
 #[allow(dead_code)]
-pub(crate) fn segment_clean() {}
+pub(crate) fn group_clean() {}
 
 #[utoipa::path(
     post,
     path = "/runtime/Layer.discard",
     tag = "Layer",
     operation_id = "Layer.discard",
-    request_body = SegmentRequest,
-    responses((status = 200, description = "The remaining top-level layer count", body = SegmentDiscardResult))
+    description = "Discard the layer or group and its contents from the storyboard, returning the top-level layer count.",
+    request_body = GroupRequest,
+    responses((status = 200, description = "The remaining top-level layer count", body = GroupDiscardResult))
 )]
 #[allow(dead_code)]
-pub(crate) fn segment_discard() {}
+pub(crate) fn group_discard() {}
 
 #[utoipa::path(
     post,
     path = "/runtime/Layer.discardSprite",
     tag = "Layer",
     operation_id = "Layer.discardSprite",
+    description = "Exclude a sprite from storyboard output and report whether it existed.",
     request_body = HandleRequest,
     responses((status = 200, description = "Whether the sprite was discarded", body = BoolResult))
 )]
 #[allow(dead_code)]
-pub(crate) fn segment_discard_sprite() {}
+pub(crate) fn group_discard_sprite() {}
+
+// -- group class surface ----------------------------------------------------
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Group.createSprite",
+    tag = "Group",
+    operation_id = "Group.createSprite",
+    description = "Create a sprite inside this group and return its layer/sprite handle.",
+    request_body = CreateSpriteRequest,
+    responses((status = 200, description = "The new sprite handle", body = Handle))
+)]
+#[allow(dead_code)]
+pub(crate) fn group_create_sprite() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Group.createAnimation",
+    tag = "Group",
+    operation_id = "Group.createAnimation",
+    description = "Create an animation sprite inside this group and return its layer/sprite handle.",
+    request_body = CreateAnimationRequest,
+    responses((status = 200, description = "The new animation handle", body = Handle))
+)]
+#[allow(dead_code)]
+pub(crate) fn group_create_animation() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Group.createSample",
+    tag = "Group",
+    operation_id = "Group.createSample",
+    description = "Create a sound sample inside this group and return its layer/sample handle.",
+    request_body = CreateSampleRequest,
+    responses((status = 200, description = "The new sample handle", body = SampleHandle))
+)]
+#[allow(dead_code)]
+pub(crate) fn group_create_sample() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Group.createGroup",
+    tag = "Group",
+    operation_id = "Group.createGroup",
+    description = "Create a nested child group inside this group and return its handle.",
+    request_body = GroupRequest,
+    responses((status = 200, description = "The new group handle", body = LayerHandle))
+)]
+#[allow(dead_code)]
+pub(crate) fn group_create_group() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Group.sprites",
+    tag = "Group",
+    operation_id = "Group.sprites",
+    description = "Return the sprites directly attached to this group.",
+    request_body = GroupRequest,
+    responses((status = 200, description = "The group's sprites", body = SpritesResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn group_sprites() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Group.samples",
+    tag = "Group",
+    operation_id = "Group.samples",
+    description = "Return the sound samples directly attached to this group.",
+    request_body = GroupRequest,
+    responses((status = 200, description = "The group's sound samples", body = SamplesResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn group_samples() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Group.clean",
+    tag = "Group",
+    operation_id = "Group.clean",
+    description = "Remove zero-duration sprites from the group and return the removed count.",
+    request_body = GroupRequest,
+    responses((status = 200, description = "The number of sprites removed", body = GroupCleanResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn group_clean_op() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Group.discard",
+    tag = "Group",
+    operation_id = "Group.discard",
+    description = "Discard the group and its contents from the storyboard, returning the top-level layer count.",
+    request_body = GroupRequest,
+    responses((status = 200, description = "The remaining top-level layer count", body = GroupDiscardResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn group_discard_op() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Group.discardSprite",
+    tag = "Group",
+    operation_id = "Group.discardSprite",
+    description = "Exclude a direct child sprite of the group from output and report whether it existed.",
+    request_body = HandleRequest,
+    responses((status = 200, description = "Whether the sprite was discarded", body = BoolResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn group_discard_sprite_op() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Group.reverseDepth",
+    tag = "Group",
+    operation_id = "Group.reverseDepth",
+    description = "Set whether the group's children are emitted in reverse depth order.",
+    request_body = GroupReverseDepthRequest,
+    responses((status = 200, description = "Acknowledged", body = OkResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn group_reverse_depth_op() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Group.addIndex",
+    tag = "Group",
+    operation_id = "Group.addIndex",
+    description = "Record a depth index on the group for ordering diagnostics and exports.",
+    request_body = GroupAddIndexRequest,
+    responses((status = 200, description = "Acknowledged", body = OkResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn group_add_index_op() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Group.indexes",
+    tag = "Group",
+    operation_id = "Group.indexes",
+    description = "Return the group's recorded depth indexes with their lowest and highest bounds.",
+    request_body = GroupRequest,
+    responses((status = 200, description = "The group's indexes and bounds", body = GroupIndexesResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn group_indexes_op() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Group.changePosition",
+    tag = "Group",
+    operation_id = "Group.changePosition",
+    description = "Move the group to a different standard osu! layer.",
+    request_body = GroupChangePositionRequest,
+    responses((status = 200, description = "Acknowledged", body = OkResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn group_change_position_op() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Group.moveToTop",
+    tag = "Group",
+    operation_id = "Group.moveToTop",
+    description = "Move the group last among its siblings so it draws above them.",
+    request_body = GroupRequest,
+    responses((status = 200, description = "Acknowledged", body = OkResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn group_move_to_top_op() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Group.moveToBottom",
+    tag = "Group",
+    operation_id = "Group.moveToBottom",
+    description = "Move the group first among its siblings so it draws below them.",
+    request_body = GroupRequest,
+    responses((status = 200, description = "Acknowledged", body = OkResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn group_move_to_bottom_op() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Group.command",
+    tag = "Group",
+    operation_id = "Group.command",
+    description = "Append a transform command to the group that applies vector math to all descendant sprites.",
+    request_body = GroupCommandRequest,
+    responses((status = 200, description = "Acknowledged", body = OkResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn group_command() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Group.stateAt",
+    tag = "Group",
+    operation_id = "Group.stateAt",
+    description = "Sample the group's transform state at a time.",
+    request_body = GroupTimeRequest,
+    responses((status = 200, description = "The sampled group state", body = SpriteState))
+)]
+#[allow(dead_code)]
+pub(crate) fn group_state_at() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Group.commands",
+    tag = "Group",
+    operation_id = "Group.commands",
+    description = "Return the group's transform commands, loops and triggers.",
+    request_body = GroupRequest,
+    responses((status = 200, description = "The group's commands, loops and triggers", body = SpriteCommandsResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn group_commands() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Group.commandStats",
+    tag = "Group",
+    operation_id = "Group.commandStats",
+    description = "Return command counts, costs, bounds and diagnostics for the group transform.",
+    request_body = GroupRequest,
+    responses((status = 200, description = "The group's command statistics", body = SpriteCommandStats))
+)]
+#[allow(dead_code)]
+pub(crate) fn group_command_stats() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Group.clearAllCommands",
+    tag = "Group",
+    operation_id = "Group.clearAllCommands",
+    description = "Remove all transform commands from the group and report whether any were cleared.",
+    request_body = GroupClearRequest,
+    responses((status = 200, description = "Whether any commands were cleared", body = BoolResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn group_clear_all_commands() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Group.clearCommands",
+    tag = "Group",
+    operation_id = "Group.clearCommands",
+    description = "Clear group transform commands matching a kind or time range.",
+    request_body = GroupClearCommandsRequest,
+    responses((status = 200, description = "Whether any commands were cleared", body = BoolResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn group_clear_commands() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Group.isActive",
+    tag = "Group",
+    operation_id = "Group.isActive",
+    description = "Return whether any group transform command is active at the requested time.",
+    request_body = GroupTimeRequest,
+    responses((status = 200, description = "Whether a group command is active", body = BoolResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn group_is_active() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Group.inScreenBounds",
+    tag = "Group",
+    operation_id = "Group.inScreenBounds",
+    description = "Check whether the group's sampled bounds intersect the screen at a time.",
+    request_body = GroupBoundsRequest,
+    responses((status = 200, description = "Whether the group's bounds intersect the screen", body = BoolResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn group_in_screen_bounds() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Group.timeRange",
+    tag = "Group",
+    operation_id = "Group.timeRange",
+    description = "Return the group's transform command time span.",
+    request_body = GroupRequest,
+    responses((status = 200, description = "The group's transform time span", body = TimeRangeResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn group_time_range() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Group.setInitialState",
+    tag = "Group",
+    operation_id = "Group.setInitialState",
+    description = "Update the group's initial position, scale, rotation, opacity, color, anchor or flags.",
+    request_body = GroupInitialStateRequest,
+    responses((status = 200, description = "The updated group state", body = SpriteState))
+)]
+#[allow(dead_code)]
+pub(crate) fn group_set_initial_state() {}
 
 #[utoipa::path(
     post,
     path = "/bridge/Audio.getFft",
     tag = "Audio",
     operation_id = "Audio.getFft",
+    description = "Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.",
     request_body = GetFftRequest,
     responses((status = 200, description = "The FFT magnitudes", body = FftResult))
 )]
@@ -723,6 +1083,7 @@ pub(crate) fn get_fft() {}
     path = "/runtime/Audio.getFftFrequency",
     tag = "Audio",
     operation_id = "Audio.getFftFrequency",
+    description = "Return the dominant or custom FFT frequency in hertz.",
     request_body = FftFrequencyRequest,
     responses((status = 200, description = "The FFT frequency in hertz", body = ScalarResult))
 )]
@@ -734,6 +1095,7 @@ pub(crate) fn audio_get_fft_frequency() {}
     path = "/runtime/Generator.random",
     tag = "Generator",
     operation_id = "Generator.random",
+    description = "Return a deterministic random number in the requested range.",
     request_body = RandomRequest,
     responses((status = 200, description = "A deterministic random value", body = RandomResult))
 )]
@@ -745,6 +1107,7 @@ pub(crate) fn random() {}
     path = "/runtime/Generator.randomInt",
     tag = "Generator",
     operation_id = "Generator.randomInt",
+    description = "Return a deterministic random 64-bit integer in the requested range.",
     request_body = RandomIntRequest,
     responses((status = 200, description = "A deterministic random integer in min..max", body = IntResult))
 )]
@@ -756,6 +1119,7 @@ pub(crate) fn generator_random_int() {}
     path = "/runtime/Generator.seed",
     tag = "Generator",
     operation_id = "Generator.seed",
+    description = "Set the generator's deterministic RNG seed and return it.",
     request_body = RandomSeedRequest,
     responses((status = 200, description = "The applied RNG seed", body = SeedResult))
 )]
@@ -767,6 +1131,7 @@ pub(crate) fn generator_seed() {}
     path = "/runtime/Generator.randomSeed",
     tag = "Generator",
     operation_id = "Generator.randomSeed",
+    description = "Return the current deterministic RNG seed.",
     responses((status = 200, description = "The current RNG seed", body = SeedResult))
 )]
 #[allow(dead_code)]
@@ -777,6 +1142,7 @@ pub(crate) fn generator_random_seed() {}
     path = "/runtime/Generator.getFftFrequency",
     tag = "Generator",
     operation_id = "Generator.getFftFrequency",
+    description = "Return the dominant or custom FFT frequency for the loaded audio.",
     request_body = FftFrequencyRequest,
     responses((status = 200, description = "The FFT frequency in hertz", body = ScalarResult))
 )]
@@ -788,6 +1154,7 @@ pub(crate) fn generator_get_fft_frequency() {}
     path = "/runtime/Generator.getFft",
     tag = "Generator",
     operation_id = "Generator.getFft",
+    description = "Sample FFT magnitudes from the loaded audio with cutoff and advanced options.",
     request_body = GetFftRequest,
     responses((status = 200, description = "The FFT magnitudes", body = FftResult))
 )]
@@ -799,6 +1166,7 @@ pub(crate) fn generator_get_fft() {}
     path = "/runtime/Generator.audioDuration",
     tag = "Generator",
     operation_id = "Generator.audioDuration",
+    description = "Return the duration of the runtime's loaded audio in milliseconds.",
     responses((status = 200, description = "The loaded audio duration in milliseconds", body = AudioDurationResult))
 )]
 #[allow(dead_code)]
@@ -809,6 +1177,7 @@ pub(crate) fn generator_audio_duration() {}
     path = "/runtime/Generator.loadAudio",
     tag = "Generator",
     operation_id = "Generator.loadAudio",
+    description = "Load a WAV audio file into the generator context and return its duration.",
     request_body = PathRequest,
     responses((status = 200, description = "The loaded audio duration in milliseconds", body = AudioDurationResult))
 )]
@@ -820,6 +1189,7 @@ pub(crate) fn generator_load_audio() {}
     path = "/runtime/Generator.contextInfo",
     tag = "Generator",
     operation_id = "Generator.contextInfo",
+    description = "Return the generator context metadata, log and tracked dependencies.",
     responses((status = 200, description = "The generator context metadata", body = GeneratorContextInfo))
 )]
 #[allow(dead_code)]
@@ -830,6 +1200,7 @@ pub(crate) fn generator_context_info() {}
     path = "/runtime/Generator.configureContext",
     tag = "Generator",
     operation_id = "Generator.configureContext",
+    description = "Update the generator context paths, name, storyboard folder and RNG seed.",
     request_body = GeneratorContextRequest,
     responses((status = 200, description = "The updated generator context metadata", body = GeneratorContextInfo))
 )]
@@ -841,6 +1212,7 @@ pub(crate) fn generator_configure_context() {}
     path = "/runtime/Generator.addDependency",
     tag = "Generator",
     operation_id = "Generator.addDependency",
+    description = "Register a project-relative path as a generator dependency for host watching.",
     request_body = PathRequest,
     responses((status = 200, description = "Acknowledged", body = OkResult))
 )]
@@ -852,6 +1224,7 @@ pub(crate) fn generator_add_dependency() {}
     path = "/runtime/Generator.isWatched",
     tag = "Generator",
     operation_id = "Generator.isWatched",
+    description = "Return whether a path is registered as a generator dependency.",
     request_body = PathRequest,
     responses((status = 200, description = "Whether the path is a registered dependency", body = BoolResult))
 )]
@@ -863,6 +1236,7 @@ pub(crate) fn generator_is_watched() {}
     path = "/runtime/Generator.log",
     tag = "Generator",
     operation_id = "Generator.log",
+    description = "Append a line to the generator log.",
     request_body = TextRequest,
     responses((status = 200, description = "Acknowledged", body = OkResult))
 )]
@@ -874,6 +1248,7 @@ pub(crate) fn generator_log() {}
     path = "/runtime/Generator.setLog",
     tag = "Generator",
     operation_id = "Generator.setLog",
+    description = "Replace the generator log text.",
     request_body = TextRequest,
     responses((status = 200, description = "Acknowledged", body = OkResult))
 )]
@@ -885,6 +1260,7 @@ pub(crate) fn generator_set_log() {}
     path = "/runtime/Generator.logText",
     tag = "Generator",
     operation_id = "Generator.logText",
+    description = "Return the accumulated generator log text.",
     responses((status = 200, description = "The generator log text", body = StringResult))
 )]
 #[allow(dead_code)]
@@ -895,6 +1271,7 @@ pub(crate) fn generator_log_text() {}
     path = "/runtime/Generator.getMapsetBitmap",
     tag = "Generator",
     operation_id = "Generator.getMapsetBitmap",
+    description = "Read image dimensions from a path relative to the mapset root.",
     request_body = PathRequest,
     responses((status = 200, description = "The mapset image dimensions", body = BitmapInfo))
 )]
@@ -906,6 +1283,7 @@ pub(crate) fn generator_get_mapset_bitmap() {}
     path = "/runtime/Generator.getProjectBitmap",
     tag = "Generator",
     operation_id = "Generator.getProjectBitmap",
+    description = "Read image dimensions from a path relative to the project root.",
     request_body = PathRequest,
     responses((status = 200, description = "The project image dimensions", body = BitmapInfo))
 )]
@@ -917,6 +1295,7 @@ pub(crate) fn generator_get_project_bitmap() {}
     path = "/runtime/Generator.getBitmap",
     tag = "Generator",
     operation_id = "Generator.getBitmap",
+    description = "Read image dimensions and metadata from an arbitrary file path.",
     request_body = PathRequest,
     responses((status = 200, description = "The image dimensions at an arbitrary path", body = BitmapInfo))
 )]
@@ -928,6 +1307,7 @@ pub(crate) fn generator_get_bitmap() {}
     path = "/runtime/Generator.readProjectFile",
     tag = "Generator",
     operation_id = "Generator.readProjectFile",
+    description = "Read a text file relative to the project root.",
     request_body = PathRequest,
     responses((status = 200, description = "The project file's text contents", body = StringResult))
 )]
@@ -939,6 +1319,7 @@ pub(crate) fn generator_read_project_file() {}
     path = "/runtime/Generator.readMapsetFile",
     tag = "Generator",
     operation_id = "Generator.readMapsetFile",
+    description = "Read a text file relative to the mapset root.",
     request_body = PathRequest,
     responses((status = 200, description = "The mapset file's text contents", body = StringResult))
 )]
@@ -950,6 +1331,7 @@ pub(crate) fn generator_read_mapset_file() {}
     path = "/bridge/Core.applyEasing",
     tag = "Core",
     operation_id = "Core.applyEasing",
+    description = "Evaluate a named easing function at a normalized time in 0..1.",
     request_body = ApplyEasingRequest,
     responses((status = 200, description = "The eased value", body = EasingResult))
 )]
@@ -961,6 +1343,7 @@ pub(crate) fn apply_easing() {}
     path = "/bridge/Core.easingValue",
     tag = "Core",
     operation_id = "Core.easingValue",
+    description = "Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.",
     request_body = EasingValueRequest,
     responses((status = 200, description = "The eased value (named easing or cubic-bezier)", body = EasingResult))
 )]
@@ -972,6 +1355,7 @@ pub(crate) fn easing_value() {}
     path = "/runtime/Generator.storyboard",
     tag = "Generator",
     operation_id = "Generator.storyboard",
+    description = "Return the current storyboard model built by the generator.",
     responses((status = 200, description = "The built storyboard model", body = Storyboard))
 )]
 #[allow(dead_code)]
@@ -982,6 +1366,7 @@ pub(crate) fn storyboard() {}
     path = "/runtime/Generator.spriteCount",
     tag = "Generator",
     operation_id = "Generator.spriteCount",
+    description = "Return the number of sprites in the generated storyboard.",
     responses((status = 200, description = "The storyboard sprite count", body = SpriteCountResult))
 )]
 #[allow(dead_code)]
@@ -991,6 +1376,7 @@ pub(crate) fn sprite_count() {}
     path = "/bridge/Audio.audioDuration",
     tag = "Audio",
     operation_id = "Audio.audioDuration",
+    description = "Return the duration of the runtime's loaded audio in milliseconds.",
     responses((status = 200, description = "The loaded audio duration", body = AudioDurationResult))
 )]
 #[allow(dead_code)]
@@ -1001,6 +1387,7 @@ pub(crate) fn audio_duration() {}
     path = "/bridge/Curve.length",
     tag = "Curve",
     operation_id = "Curve.length",
+    description = "Return the arc length of the curve.",
     request_body = CurveRequest,
     responses((status = 200, description = "The curve's arc length", body = ScalarResult))
 )]
@@ -1011,6 +1398,7 @@ pub(crate) fn curve_length() {}
     path = "/bridge/Curve.boundingBox",
     tag = "Curve",
     operation_id = "Curve.boundingBox",
+    description = "Return the axis-aligned bounding box of a curve or polyline.",
     request_body = CurveRequest,
     responses((status = 200, description = "The curve's axis-aligned bounding box", body = Box2))
 )]
@@ -1022,6 +1410,7 @@ pub(crate) fn curve_bounding_box() {}
     path = "/bridge/Curve.point",
     tag = "Curve",
     operation_id = "Curve.point",
+    description = "Evaluate the curve at t parametrically or by arc length.",
     request_body = CurvePointRequest,
     responses((status = 200, description = "The point at `t`, parametrically or by arc length", body = Vector2))
 )]
@@ -1033,6 +1422,7 @@ pub(crate) fn curve_point() {}
     path = "/bridge/Curve.tangent",
     tag = "Curve",
     operation_id = "Curve.tangent",
+    description = "Return the unit tangent vector at parameter t.",
     request_body = CurvePointRequest,
     responses((status = 200, description = "The unit tangent at `t`", body = Vector2))
 )]
@@ -1044,6 +1434,7 @@ pub(crate) fn curve_tangent() {}
     path = "/bridge/Curve.sample",
     tag = "Curve",
     operation_id = "Curve.sample",
+    description = "Sample evenly spaced points along the curve.",
     request_body = CurveSampleRequest,
     responses((status = 200, description = "`count` points along the curve", body = PointListResult))
 )]
@@ -1055,6 +1446,7 @@ pub(crate) fn curve_sample() {}
     path = "/bridge/Parsing.simplify",
     tag = "Parsing",
     operation_id = "Parsing.simplify",
+    description = "Simplify a polyline with Douglas-Peucker tolerance.",
     request_body = SimplifyRequest,
     responses((status = 200, description = "The simplified polyline", body = PointListResult))
 )]
@@ -1066,6 +1458,7 @@ pub(crate) fn simplify() {}
     path = "/bridge/Curve.normal",
     tag = "Curve",
     operation_id = "Curve.normal",
+    description = "Return the unit normal vector at parameter t.",
     request_body = CurvePointRequest,
     responses((status = 200, description = "The unit normal at `t`", body = Vector2))
 )]
@@ -1077,6 +1470,7 @@ pub(crate) fn curve_normal() {}
     path = "/bridge/Curve.curvature",
     tag = "Curve",
     operation_id = "Curve.curvature",
+    description = "Return the signed curvature of the curve at parameter t.",
     request_body = CurvePointRequest,
     responses((status = 200, description = "The curvature at `t`", body = ScalarResult))
 )]
@@ -1088,6 +1482,7 @@ pub(crate) fn curve_curvature() {}
     path = "/bridge/Curve.distanceTo",
     tag = "Curve",
     operation_id = "Curve.distanceTo",
+    description = "Return the shortest distance from a point to the curve.",
     request_body = CurveDistanceRequest,
     responses((status = 200, description = "The distance from a point to the curve", body = ScalarResult))
 )]
@@ -1099,6 +1494,7 @@ pub(crate) fn curve_distance_to() {}
     path = "/bridge/Curve.offset",
     tag = "Curve",
     operation_id = "Curve.offset",
+    description = "Offset a curve along its normal by a distance.",
     request_body = CurveOffsetRequest,
     responses((status = 200, description = "The polyline offset along the curve's normal", body = PointListResult))
 )]
@@ -1110,6 +1506,7 @@ pub(crate) fn curve_offset() {}
     path = "/bridge/Curve.arc",
     tag = "Curve",
     operation_id = "Curve.arc",
+    description = "Sample points along a circular arc defined by center, radius and sweep angle.",
     request_body = ArcRequest,
     responses((status = 200, description = "Points along a circular arc", body = PointListResult))
 )]
@@ -1121,6 +1518,7 @@ pub(crate) fn curve_arc() {}
     path = "/bridge/Curve.ellipse",
     tag = "Curve",
     operation_id = "Curve.ellipse",
+    description = "Sample points around an ellipse defined by center and radii.",
     request_body = EllipseRequest,
     responses((status = 200, description = "Points around an ellipse", body = PointListResult))
 )]
@@ -1132,6 +1530,7 @@ pub(crate) fn curve_ellipse() {}
     path = "/bridge/Curve.fit",
     tag = "Curve",
     operation_id = "Curve.fit",
+    description = "Fit cubic Bezier segments to a polyline within a tolerance.",
     request_body = FitRequest,
     responses((status = 200, description = "The fitted cubic Bézier segments", body = FitResult))
 )]
@@ -1143,6 +1542,7 @@ pub(crate) fn curve_fit() {}
     path = "/bridge/Curve.stroke",
     tag = "Curve",
     operation_id = "Curve.stroke",
+    description = "Build the closed outline of a stroked polyline with the given width.",
     request_body = StrokeRequest,
     responses((status = 200, description = "The closed stroke outline", body = PointListResult))
 )]
@@ -1154,6 +1554,7 @@ pub(crate) fn curve_stroke() {}
     path = "/bridge/Curve.boolean",
     tag = "Curve",
     operation_id = "Curve.boolean",
+    description = "Combine two closed contours with a boolean polygon operation.",
     request_body = BooleanRequest,
     responses((status = 200, description = "The resulting contours", body = ContourListResult))
 )]
@@ -1165,6 +1566,7 @@ pub(crate) fn curve_boolean() {}
     path = "/bridge/Curve.lineIntersect",
     tag = "Curve",
     operation_id = "Curve.lineIntersect",
+    description = "Return the intersection of two line segments, or null when they do not cross.",
     request_body = LineIntersectRequest,
     responses((status = 200, description = "The intersection point, or null", body = OptionalPointResult))
 )]
@@ -1176,6 +1578,7 @@ pub(crate) fn line_intersect() {}
     path = "/bridge/Diagnostics.diagnoseOsb",
     tag = "Diagnostics",
     operation_id = "Diagnostics.diagnoseOsb",
+    description = "Diagnose .osb storyboard text for parse and authoring issues.",
     request_body = TextRequest,
     responses((status = 200, description = "Diagnostics for an `.osb` storyboard", body = DiagnosticReport))
 )]
@@ -1187,6 +1590,7 @@ pub(crate) fn diagnose_osb() {}
     path = "/bridge/Diagnostics.diagnoseOsu",
     tag = "Diagnostics",
     operation_id = "Diagnostics.diagnoseOsu",
+    description = "Diagnose .osu beatmap text for timing and structure issues.",
     request_body = TextRequest,
     responses((status = 200, description = "Diagnostics for an `.osu` beatmap", body = DiagnosticReport))
 )]
@@ -1198,6 +1602,7 @@ pub(crate) fn diagnose_osu() {}
     path = "/bridge/Optimize.optimizeOsb",
     tag = "Optimize",
     operation_id = "Optimize.optimizeOsb",
+    description = "Optimize .osb storyboard text and return the rewritten text with statistics.",
     request_body = OptimizeRequest,
     responses((status = 200, description = "The optimized `.osb` text and stats", body = OptimizeResult))
 )]
@@ -1209,6 +1614,7 @@ pub(crate) fn optimize_osb() {}
     path = "/bridge/Optimize.optimizeStoryboard",
     tag = "Optimize",
     operation_id = "Optimize.optimizeStoryboard",
+    description = "Optimize a storyboard model and return the rewritten .osb text with statistics.",
     request_body = OptimizeStoryboardRequest,
     responses((status = 200, description = "The optimized `.osb` text and stats", body = OptimizeResult))
 )]
@@ -1220,6 +1626,7 @@ pub(crate) fn optimize_storyboard() {}
     path = "/bridge/Optimize.exportOsb",
     tag = "Optimize",
     operation_id = "Optimize.exportOsb",
+    description = "Re-export .osb storyboard text using the requested writer settings.",
     request_body = ExportOsbRequest,
     responses((status = 200, description = "The exported `.osb` text", body = StringResult))
 )]
@@ -1231,6 +1638,7 @@ pub(crate) fn export_osb() {}
     path = "/bridge/Optimize.exportStoryboard",
     tag = "Optimize",
     operation_id = "Optimize.exportStoryboard",
+    description = "Export a storyboard model to .osb text using the requested writer settings.",
     request_body = ExportStoryboardRequest,
     responses((status = 200, description = "The exported `.osb` text", body = StringResult))
 )]
@@ -1242,6 +1650,7 @@ pub(crate) fn export_storyboard_model() {}
     path = "/bridge/Optimize.optimizeOsu",
     tag = "Optimize",
     operation_id = "Optimize.optimizeOsu",
+    description = "Remove duplicate or unnecessary timing points from .osu text and return statistics.",
     request_body = OptimizeOsuRequest,
     responses((status = 200, description = "The optimized `.osu` text and stats", body = OptimizeOsuResult))
 )]
@@ -1253,6 +1662,7 @@ pub(crate) fn optimize_osu() {}
     path = "/bridge/Image.info",
     tag = "Image",
     operation_id = "Image.info",
+    description = "Read an image's dimensions and format metadata from a file path.",
     request_body = PathRequest,
     responses((status = 200, description = "The image's metadata", body = ImageInfo))
 )]
@@ -1264,6 +1674,7 @@ pub(crate) fn image_info() {}
     path = "/bridge/Image.process",
     tag = "Image",
     operation_id = "Image.process",
+    description = "Apply image filters, transforms and effects and write the result to an output path.",
     request_body = ImageProcessRequest,
     responses((status = 200, description = "The processed image's metadata", body = ImageInfo))
 )]
@@ -1275,6 +1686,7 @@ pub(crate) fn image_process() {}
     path = "/bridge/ImageGen.renderShapes",
     tag = "ImageGen",
     operation_id = "ImageGen.renderShapes",
+    description = "Render vector shapes into an image and return its dimensions and metadata.",
     request_body = RenderShapesRequest,
     responses((status = 200, description = "The rendered image's metadata", body = ImageInfo))
 )]
@@ -1286,6 +1698,7 @@ pub(crate) fn render_shapes() {}
     path = "/bridge/ImageGen.packAtlas",
     tag = "ImageGen",
     operation_id = "ImageGen.packAtlas",
+    description = "Pack frame images into a sprite atlas and return its frames and output metadata.",
     request_body = AtlasRequest,
     responses((status = 200, description = "The packed atlas", body = AtlasResult))
 )]
@@ -1297,6 +1710,7 @@ pub(crate) fn pack_atlas() {}
     path = "/bridge/Media.info",
     tag = "Media",
     operation_id = "Media.info",
+    description = "Read a media file's container, stream and duration metadata.",
     request_body = PathRequest,
     responses((status = 200, description = "The media metadata", body = MediaInfo))
 )]
@@ -1308,6 +1722,7 @@ pub(crate) fn media_info() {}
     path = "/bridge/Media.extractFrames",
     tag = "Media",
     operation_id = "Media.extractFrames",
+    description = "Extract image frames from a video file and return the frame count.",
     request_body = ExtractFramesRequest,
     responses((status = 200, description = "The extracted frame count", body = FrameResult))
 )]
@@ -1319,6 +1734,7 @@ pub(crate) fn extract_frames() {}
     path = "/bridge/Media.encodeVideo",
     tag = "Media",
     operation_id = "Media.encodeVideo",
+    description = "Encode an image sequence into a video file and return its media metadata.",
     request_body = EncodeVideoRequest,
     responses((status = 200, description = "The encoded video's metadata", body = MediaInfo))
 )]
@@ -1330,6 +1746,7 @@ pub(crate) fn encode_video() {}
     path = "/bridge/Media.extractAudio",
     tag = "Media",
     operation_id = "Media.extractAudio",
+    description = "Extract the audio track from a media file to the requested output path.",
     request_body = ExtractAudioRequest,
     responses((status = 200, description = "Acknowledged", body = OkResult))
 )]
@@ -1341,6 +1758,7 @@ pub(crate) fn extract_audio() {}
     path = "/bridge/Media.exportStoryboard",
     tag = "Media",
     operation_id = "Media.exportStoryboard",
+    description = "Render storyboard text or a model into a video file and return its media metadata.",
     request_body = StoryboardVideoRequest,
     responses((status = 200, description = "The exported video's metadata", body = MediaInfo))
 )]
@@ -1352,6 +1770,7 @@ pub(crate) fn export_storyboard() {}
     path = "/bridge/Core.getOriginVector",
     tag = "Core",
     operation_id = "Core.getOriginVector",
+    description = "Return the anchor offset vector for an osu! origin at the given image size.",
     request_body = GetOriginVectorRequest,
     responses((status = 200, description = "The anchor offset for the origin", body = Vector2))
 )]
@@ -1363,6 +1782,7 @@ pub(crate) fn get_origin_vector() {}
     path = "/bridge/Core.inScreenBounds",
     tag = "Core",
     operation_id = "Core.inScreenBounds",
+    description = "Check whether a rotated sprite's bounds intersect the screen.",
     request_body = InScreenBoundsRequest,
     responses((status = 200, description = "Whether the sprite's bounds intersect the screen", body = BoolResult))
 )]
@@ -1374,6 +1794,7 @@ pub(crate) fn in_screen_bounds() {}
     path = "/bridge/Helpers.keyframes",
     tag = "Helpers",
     operation_id = "Helpers.keyframes",
+    description = "Dispatch a keyframe channel helper such as flatten, scale or align by name.",
     request_body = HelperRequest,
     responses((status = 200, description = "The helper's result (a keyframe channel or vectors)", body = HelperResult))
 )]
@@ -1385,6 +1806,7 @@ pub(crate) fn storyboarding3d_helper() {}
     path = "/bridge/Helpers.call",
     tag = "Helpers",
     operation_id = "Helpers.call",
+    description = "Dispatch a shared motion-graphics helper by name with a raw input object.",
     request_body = HelperRequest,
     responses((status = 200, description = "The shared motion-graphics helper's result", body = HelperResult))
 )]
@@ -1396,6 +1818,7 @@ pub(crate) fn helper() {}
     path = "/bridge/Helpers.commands",
     tag = "Helpers",
     operation_id = "Helpers.commands",
+    description = "Dispatch a storyboard command helper such as select, shift or merge by name.",
     request_body = HelperRequest,
     responses((status = 200, description = "The helper's result (a command list or scalar)", body = HelperResult))
 )]
@@ -1409,6 +1832,7 @@ pub(crate) fn storyboard_helper() {}
     path = "/runtime/Generator.createLayer",
     tag = "Generator",
     operation_id = "Generator.createLayer",
+    description = "Create a named layer with an optional osu! layer assignment and reject duplicate names.",
     request_body = LayerHandleRequest,
     responses((status = 200, description = "The layer handle", body = LayerHandle))
 )]
@@ -1420,6 +1844,7 @@ pub(crate) fn generator_create_layer() {}
     path = "/runtime/Generator.getLayer",
     tag = "Generator",
     operation_id = "Generator.getLayer",
+    description = "Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.",
     request_body = LayerHandleRequest,
     responses((status = 200, description = "The layer handle", body = LayerHandle))
 )]
@@ -1428,20 +1853,22 @@ pub(crate) fn generator_get_layer() {}
 
 #[utoipa::path(
     post,
-    path = "/runtime/Generator.createSegment",
+    path = "/runtime/Generator.createGroup",
     tag = "Generator",
-    operation_id = "Generator.createSegment",
-    request_body = GeneratorSegmentRequest,
-    responses((status = 200, description = "The new segment handle", body = LayerHandle))
+    operation_id = "Generator.createGroup",
+    description = "Create an anonymous nested child group beneath the specified parent layer or group.",
+    request_body = GeneratorGroupRequest,
+    responses((status = 200, description = "The new group handle", body = LayerHandle))
 )]
 #[allow(dead_code)]
-pub(crate) fn generator_create_segment() {}
+pub(crate) fn generator_create_group() {}
 
 #[utoipa::path(
     post,
     path = "/runtime/Generator.createScene",
     tag = "Generator",
     operation_id = "Generator.createScene",
+    description = "Create an empty 2D or 3D scene value for building a baked storyboard.",
     request_body = SceneCreateRequest,
     responses((status = 200, description = "An empty scene value", body = SceneInput))
 )]
@@ -1453,6 +1880,7 @@ pub(crate) fn generator_create_scene() {}
     path = "/runtime/Generator.createWorld",
     tag = "Generator",
     operation_id = "Generator.createWorld",
+    description = "Create an empty world value for composing scene geometry.",
     request_body = SceneCreateRequest,
     responses((status = 200, description = "An empty world value", body = SceneInput))
 )]
@@ -1464,6 +1892,7 @@ pub(crate) fn generator_create_world() {}
     path = "/runtime/Generator.generateScene",
     tag = "Generator",
     operation_id = "Generator.generateScene",
+    description = "Bake a 2D or 3D scene into a storyboard model.",
     request_body = SceneGenerateRequest,
     responses((status = 200, description = "The baked storyboard model", body = Storyboard))
 )]
@@ -1475,6 +1904,7 @@ pub(crate) fn generator_generate_scene() {}
     path = "/runtime/Generator.createNode",
     tag = "Generator",
     operation_id = "Generator.createNode",
+    description = "Create a 2D or 3D scene node value of the requested dimension.",
     request_body = GeneratorNodeCreateRequest,
     responses((status = 200, description = "A new 2D or 3D node value", body = SceneNodeValue))
 )]
@@ -1486,6 +1916,7 @@ pub(crate) fn generator_create_node() {}
     path = "/runtime/Generator.createSprite",
     tag = "Generator",
     operation_id = "Generator.createSprite",
+    description = "Create a 2D or 3D sprite node value of the requested dimension.",
     request_body = GeneratorSpriteCreateRequest,
     responses((status = 200, description = "A new 2D or 3D sprite node value", body = SceneNodeValue))
 )]
@@ -1497,6 +1928,7 @@ pub(crate) fn generator_create_sprite() {}
     path = "/runtime/Generator.createCamera",
     tag = "Generator",
     operation_id = "Generator.createCamera",
+    description = "Create a 2D or 3D camera reference value for use in a scene.",
     request_body = GeneratorCameraCreateRequest,
     responses((status = 200, description = "A new 2D or 3D camera value", body = SceneCameraValue))
 )]
@@ -1508,6 +1940,7 @@ pub(crate) fn generator_create_camera() {}
     path = "/runtime/Generator.createLine",
     tag = "Generator",
     operation_id = "Generator.createLine",
+    description = "Create a 3D line node referencing a line texture and optional thickness metadata.",
     request_body = Line3dCreateRequest,
     responses((status = 200, description = "A new 3D line node", body = Node3dInput))
 )]
@@ -1519,6 +1952,7 @@ pub(crate) fn generator_create_line() {}
     path = "/runtime/Generator.createTriangle",
     tag = "Generator",
     operation_id = "Generator.createTriangle",
+    description = "Create a 3D triangle node referencing a triangle texture.",
     request_body = Triangle3dCreateRequest,
     responses((status = 200, description = "A new 3D triangle node", body = Node3dInput))
 )]
@@ -1530,6 +1964,7 @@ pub(crate) fn generator_create_triangle() {}
     path = "/runtime/Generator.createMesh",
     tag = "Generator",
     operation_id = "Generator.createMesh",
+    description = "Create a 3D mesh node referencing a mesh texture and optional bitmap size.",
     request_body = Mesh3dCreateRequest,
     responses((status = 200, description = "A new 3D mesh node", body = Node3dInput))
 )]
@@ -1541,6 +1976,7 @@ pub(crate) fn generator_create_mesh() {}
     path = "/runtime/Generator.generate",
     tag = "Generator",
     operation_id = "Generator.generate",
+    description = "Build and return the storyboard model authored through the generator runtime.",
     responses((status = 200, description = "The built storyboard model", body = Storyboard))
 )]
 #[allow(dead_code)]
@@ -1551,6 +1987,7 @@ pub(crate) fn generator_generate() {}
     path = "/runtime/Generator.beginTransaction",
     tag = "Generator",
     operation_id = "Generator.beginTransaction",
+    description = "Snapshot the current storyboard so later changes can be rolled back.",
     responses((status = 200, description = "Acknowledged", body = OkResult))
 )]
 #[allow(dead_code)]
@@ -1561,6 +1998,7 @@ pub(crate) fn generator_begin_transaction() {}
     path = "/runtime/Generator.commitTransaction",
     tag = "Generator",
     operation_id = "Generator.commitTransaction",
+    description = "Accept the most recent transaction snapshot and keep its changes.",
     responses((status = 200, description = "Whether a transaction was committed", body = BoolResult))
 )]
 #[allow(dead_code)]
@@ -1571,6 +2009,7 @@ pub(crate) fn generator_commit_transaction() {}
     path = "/runtime/Generator.rollbackTransaction",
     tag = "Generator",
     operation_id = "Generator.rollbackTransaction",
+    description = "Restore the storyboard to the most recent transaction snapshot.",
     responses((status = 200, description = "Whether a transaction was rolled back", body = BoolResult))
 )]
 #[allow(dead_code)]
@@ -1581,6 +2020,7 @@ pub(crate) fn generator_rollback_transaction() {}
     path = "/runtime/Generator.loadBeatmapFile",
     tag = "Generator",
     operation_id = "Generator.loadBeatmapFile",
+    description = "Parse a .osu file and make it the active beatmap.",
     request_body = PathRequest,
     responses((status = 200, description = "A summary of the loaded beatmap", body = LoadBeatmapResult))
 )]
@@ -1592,6 +2032,7 @@ pub(crate) fn generator_load_beatmap_file() {}
     path = "/runtime/Generator.loadMapset",
     tag = "Generator",
     operation_id = "Generator.loadMapset",
+    description = "Load every .osu file from a mapset directory into the context.",
     request_body = PathRequest,
     responses((status = 200, description = "The beatmaps loaded from the mapset directory", body = BeatmapsResult))
 )]
@@ -1603,6 +2044,7 @@ pub(crate) fn generator_load_mapset() {}
     path = "/runtime/Generator.beatmaps",
     tag = "Generator",
     operation_id = "Generator.beatmaps",
+    description = "Return every beatmap loaded into the generator context.",
     responses((status = 200, description = "The loaded beatmaps", body = BeatmapsResult))
 )]
 #[allow(dead_code)]
@@ -1613,6 +2055,7 @@ pub(crate) fn generator_beatmaps() {}
     path = "/runtime/Generator.beatmapCount",
     tag = "Generator",
     operation_id = "Generator.beatmapCount",
+    description = "Return the number of beatmaps loaded into the generator context.",
     responses((status = 200, description = "The number of loaded beatmaps", body = ScalarResult))
 )]
 #[allow(dead_code)]
@@ -1623,6 +2066,7 @@ pub(crate) fn generator_beatmap_count() {}
     path = "/runtime/Generator.getBeatmap",
     tag = "Generator",
     operation_id = "Generator.getBeatmap",
+    description = "Return a loaded beatmap by difficulty name, or null when it is missing.",
     request_body = BeatmapNameRequest,
     responses((status = 200, description = "The named beatmap, or null", body = Beatmap))
 )]
@@ -1634,6 +2078,7 @@ pub(crate) fn generator_get_beatmap() {}
     path = "/runtime/Generator.selectBeatmap",
     tag = "Generator",
     operation_id = "Generator.selectBeatmap",
+    description = "Select a loaded beatmap by difficulty name and report whether it exists.",
     request_body = BeatmapNameRequest,
     responses((status = 200, description = "Whether a beatmap with the name exists and is now active", body = BoolResult))
 )]
@@ -1645,6 +2090,7 @@ pub(crate) fn generator_select_beatmap() {}
     path = "/runtime/Generator.hitObjects",
     tag = "Generator",
     operation_id = "Generator.hitObjects",
+    description = "Return the hit objects from the loaded beatmap.",
     responses((status = 200, description = "The active beatmap's hit objects", body = HitObjectsResult))
 )]
 #[allow(dead_code)]
@@ -1655,6 +2101,7 @@ pub(crate) fn generator_hit_objects() {}
     path = "/runtime/Generator.controlPoints",
     tag = "Generator",
     operation_id = "Generator.controlPoints",
+    description = "Return all control points from the loaded beatmap.",
     responses((status = 200, description = "The active beatmap's control points", body = ControlPointsResult))
 )]
 #[allow(dead_code)]
@@ -1665,6 +2112,7 @@ pub(crate) fn generator_control_points() {}
     path = "/runtime/Generator.timingPoints",
     tag = "Generator",
     operation_id = "Generator.timingPoints",
+    description = "Return the red timing points from the loaded beatmap.",
     responses((status = 200, description = "The active beatmap's red timing points", body = TimingPointsResult))
 )]
 #[allow(dead_code)]
@@ -1675,6 +2123,7 @@ pub(crate) fn generator_timing_points() {}
     path = "/runtime/Generator.timingTicks",
     tag = "Generator",
     operation_id = "Generator.timingTicks",
+    description = "Generate timing ticks over a span using the loaded beatmap.",
     request_body = TimingTickSpanRequest,
     responses((status = 200, description = "The timing ticks in the requested range", body = TimingTicksResult))
 )]
@@ -1686,6 +2135,7 @@ pub(crate) fn generator_timing_ticks() {}
     path = "/bridge/Object3d.addChild",
     tag = "Object3d",
     operation_id = "Object3d.addChild",
+    description = "Append a child to a 3D object node and return the updated node.",
     request_body = Node3dAddChildRequest,
     responses((status = 200, description = "The updated 3D node", body = Node3dInput))
 )]
@@ -1697,6 +2147,7 @@ pub(crate) fn object3d_add_child() {}
     path = "/bridge/Node3d.create",
     tag = "Node3d",
     operation_id = "Node3d.create",
+    description = "Create an empty 3D group node with an optional name and layer.",
     request_body = Node3dCreateRequest,
     responses((status = 200, description = "An empty 3D group node", body = Node3dInput))
 )]
@@ -1708,6 +2159,7 @@ pub(crate) fn node3d_create() {}
     path = "/bridge/Node3d.addChild",
     tag = "Node3d",
     operation_id = "Node3d.addChild",
+    description = "Append a child node to a 3D group node and return the updated node.",
     request_body = Node3dAddChildRequest,
     responses((status = 200, description = "The updated 3D node", body = Node3dInput))
 )]
@@ -1719,6 +2171,7 @@ pub(crate) fn node3d_add_child() {}
     path = "/bridge/Node3d.timeRange",
     tag = "Node3d",
     operation_id = "Node3d.timeRange",
+    description = "Return the 3D node subtree's keyframed time span.",
     request_body = Node3dTimeRangeRequest,
     responses((status = 200, description = "The node's keyframed span", body = TimeRangeResult))
 )]
@@ -1730,6 +2183,7 @@ pub(crate) fn node3d_time_range() {}
     path = "/bridge/Object3d.stateAt",
     tag = "Object3d",
     operation_id = "Object3d.stateAt",
+    description = "Sample a 3D object node's world transform, opacity and depth state at a time.",
     request_body = Object3dStateRequest,
     responses((status = 200, description = "The sampled 3D object state", body = Object3dState))
 )]
@@ -1741,6 +2195,7 @@ pub(crate) fn object3d_state_at() {}
     path = "/bridge/Camera3d.stateAt",
     tag = "Camera3d",
     operation_id = "Camera3d.stateAt",
+    description = "Sample a 3D camera's projection and view state at a time.",
     request_body = Camera3dStateRequest,
     responses((status = 200, description = "The sampled 3D camera", body = Camera3dState))
 )]
@@ -1752,6 +2207,7 @@ pub(crate) fn camera3d_state_at() {}
     path = "/bridge/Object2d.stateAt",
     tag = "Object2d",
     operation_id = "Object2d.stateAt",
+    description = "Sample a 2D object node's transform, opacity and color state at a time.",
     request_body = Object2dStateRequest,
     responses((status = 200, description = "The sampled 2D object state", body = Object2dState))
 )]
@@ -1763,6 +2219,7 @@ pub(crate) fn object2d_state_at() {}
     path = "/bridge/Camera2d.stateAt",
     tag = "Camera2d",
     operation_id = "Camera2d.stateAt",
+    description = "Sample a 2D camera's position, zoom and rotation at a time.",
     request_body = Camera2dStateRequest,
     responses((status = 200, description = "The sampled 2D camera", body = Camera2dState))
 )]
@@ -1774,6 +2231,7 @@ pub(crate) fn camera2d_state_at() {}
     path = "/bridge/Sprite3d.create",
     tag = "Sprite3d",
     operation_id = "Sprite3d.create",
+    description = "Create a 3D sprite node with a texture path, origin and optional additive flag.",
     request_body = Sprite3dCreateRequest,
     responses((status = 200, description = "A new 3D sprite node", body = Node3dInput))
 )]
@@ -1785,6 +2243,7 @@ pub(crate) fn sprite3d_create() {}
     path = "/bridge/Line2d.create",
     tag = "Line2d",
     operation_id = "Line2d.create",
+    description = "Create a 2D line node referencing a line texture with optional origin and bitmap size.",
     request_body = Line2dCreateRequest,
     responses((status = 200, description = "A new 2D line node", body = Node2dInput))
 )]
@@ -1796,6 +2255,7 @@ pub(crate) fn line2d_create() {}
     path = "/bridge/Triangle2d.create",
     tag = "Triangle2d",
     operation_id = "Triangle2d.create",
+    description = "Create a 2D triangle node with optional texture, origin and bitmap size.",
     request_body = Triangle2dCreateRequest,
     responses((status = 200, description = "A new 2D triangle node", body = Node2dInput))
 )]
@@ -1807,6 +2267,7 @@ pub(crate) fn triangle2d_create() {}
     path = "/bridge/Mesh2d.create",
     tag = "Mesh2d",
     operation_id = "Mesh2d.create",
+    description = "Create a 2D mesh node with optional texture, origin and bitmap size.",
     request_body = Mesh2dCreateRequest,
     responses((status = 200, description = "A new 2D mesh node", body = Node2dInput))
 )]
@@ -1818,6 +2279,7 @@ pub(crate) fn mesh2d_create() {}
     path = "/bridge/Line3d.create",
     tag = "Line3d",
     operation_id = "Line3d.create",
+    description = "Create a 3D line node referencing a line texture with optional origin and bitmap size.",
     request_body = Line3dCreateRequest,
     responses((status = 200, description = "A new 3D line node", body = Node3dInput))
 )]
@@ -1829,6 +2291,7 @@ pub(crate) fn line3d_create() {}
     path = "/bridge/Triangle3d.create",
     tag = "Triangle3d",
     operation_id = "Triangle3d.create",
+    description = "Create a 3D triangle node with optional texture, origin and bitmap size.",
     request_body = Triangle3dCreateRequest,
     responses((status = 200, description = "A new 3D triangle node", body = Node3dInput))
 )]
@@ -1840,6 +2303,7 @@ pub(crate) fn triangle3d_create() {}
     path = "/bridge/Mesh3d.create",
     tag = "Mesh3d",
     operation_id = "Mesh3d.create",
+    description = "Create a 3D mesh node with optional name, texture, origin and bitmap size.",
     request_body = Mesh3dCreateRequest,
     responses((status = 200, description = "A new 3D mesh node", body = Node3dInput))
 )]
@@ -1851,6 +2315,7 @@ pub(crate) fn mesh3d_create() {}
     path = "/bridge/Camera3d.create",
     tag = "Camera3d",
     operation_id = "Camera3d.create",
+    description = "Create an empty 3D camera value of the requested kind.",
     request_body = Camera3dCreateRequest,
     responses((status = 200, description = "A new 3D camera value", body = Camera3dInput))
 )]
@@ -1862,6 +2327,7 @@ pub(crate) fn camera3d_create() {}
     path = "/bridge/Scene3d.createLine",
     tag = "Scene3d",
     operation_id = "Scene3d.createLine",
+    description = "Create a 3D line node for a scene with optional thickness and bitmap size.",
     request_body = Line3dCreateRequest,
     responses((status = 200, description = "A new 3D line node", body = Node3dInput))
 )]
@@ -1873,6 +2339,7 @@ pub(crate) fn scene3d_create_line() {}
     path = "/bridge/Scene3d.createTriangle",
     tag = "Scene3d",
     operation_id = "Scene3d.createTriangle",
+    description = "Create a 3D triangle node for a scene with a texture path and optional origin.",
     request_body = Triangle3dCreateRequest,
     responses((status = 200, description = "A new 3D triangle node", body = Node3dInput))
 )]
@@ -1884,6 +2351,7 @@ pub(crate) fn scene3d_create_triangle() {}
     path = "/bridge/Scene3d.createMesh",
     tag = "Scene3d",
     operation_id = "Scene3d.createMesh",
+    description = "Create a 3D mesh node for a scene with optional texture and bitmap size.",
     request_body = Mesh3dCreateRequest,
     responses((status = 200, description = "A new 3D mesh node", body = Node3dInput))
 )]
@@ -1895,6 +2363,7 @@ pub(crate) fn scene3d_create_mesh() {}
     path = "/bridge/Scene3d.createCamera",
     tag = "Scene3d",
     operation_id = "Scene3d.createCamera",
+    description = "Create an empty 3D camera value of the requested kind.",
     request_body = Camera3dCreateRequest,
     responses((status = 200, description = "A new 3D camera value", body = Camera3dInput))
 )]
@@ -1906,6 +2375,7 @@ pub(crate) fn scene3d_create_camera() {}
     path = "/bridge/Object2d.addChild",
     tag = "Object2d",
     operation_id = "Object2d.addChild",
+    description = "Append a child to a 2D object node and return the updated node.",
     request_body = Node2dAddChildRequest,
     responses((status = 200, description = "The updated 2D node", body = Node2dInput))
 )]
@@ -1917,6 +2387,7 @@ pub(crate) fn object2d_add_child() {}
     path = "/bridge/Node2d.create",
     tag = "Node2d",
     operation_id = "Node2d.create",
+    description = "Create an empty 2D group node with an optional name and layer.",
     request_body = Node2dCreateRequest,
     responses((status = 200, description = "An empty 2D group node", body = Node2dInput))
 )]
@@ -1928,6 +2399,7 @@ pub(crate) fn node2d_create() {}
     path = "/bridge/Node2d.addChild",
     tag = "Node2d",
     operation_id = "Node2d.addChild",
+    description = "Append a child node to a 2D group node and return the updated node.",
     request_body = Node2dAddChildRequest,
     responses((status = 200, description = "The updated 2D node", body = Node2dInput))
 )]
@@ -1939,6 +2411,7 @@ pub(crate) fn node2d_add_child() {}
     path = "/bridge/Node2d.timeRange",
     tag = "Node2d",
     operation_id = "Node2d.timeRange",
+    description = "Return the 2D node subtree's keyframed time span.",
     request_body = Node2dTimeRangeRequest,
     responses((status = 200, description = "The node's keyframed span", body = TimeRangeResult))
 )]
@@ -1950,6 +2423,7 @@ pub(crate) fn node2d_time_range() {}
     path = "/bridge/Sprite2d.create",
     tag = "Sprite2d",
     operation_id = "Sprite2d.create",
+    description = "Create a 2D sprite node with a texture path, origin and optional position.",
     request_body = Scene2dCreateSpriteRequest,
     responses((status = 200, description = "A new 2D sprite node", body = Node2dInput))
 )]
@@ -1961,6 +2435,7 @@ pub(crate) fn sprite2d_create() {}
     path = "/bridge/Camera2d.create",
     tag = "Camera2d",
     operation_id = "Camera2d.create",
+    description = "Create an empty 2D camera value to keyframe in a scene.",
     responses((status = 200, description = "A new 2D camera value", body = Camera2dInput))
 )]
 #[allow(dead_code)]
@@ -1971,6 +2446,7 @@ pub(crate) fn camera2d_create() {}
     path = "/bridge/Scene2d.createCamera",
     tag = "Scene2d",
     operation_id = "Scene2d.createCamera",
+    description = "Create an empty 2D camera value for a 2D scene.",
     responses((status = 200, description = "A new 2D camera value", body = Camera2dInput))
 )]
 #[allow(dead_code)]
@@ -1981,6 +2457,7 @@ pub(crate) fn scene2d_create_camera() {}
     path = "/bridge/Core.math",
     tag = "Core",
     operation_id = "Core.math",
+    description = "Evaluate a scalar or vector math operation through the stateless math surface.",
     request_body = MathRequest,
     responses((status = 200, description = "The stateless math result", body = MathResult))
 )]
@@ -1992,6 +2469,7 @@ pub(crate) fn core_math() {}
     path = "/bridge/Curve.flatten",
     tag = "Curve",
     operation_id = "Curve.flatten",
+    description = "Flatten a curve into a polyline of points.",
     request_body = CurveRequest,
     responses((status = 200, description = "The flattened polyline", body = PointListResult))
 )]
@@ -2003,6 +2481,7 @@ pub(crate) fn curve_flatten() {}
     path = "/bridge/Diagnostics.diagnoseStoryboard",
     tag = "Diagnostics",
     operation_id = "Diagnostics.diagnoseStoryboard",
+    description = "Diagnose a storyboard model for command, timing and overlap issues.",
     request_body = DiagnoseStoryboardRequest,
     responses((status = 200, description = "Diagnostics for the storyboard model", body = DiagnosticReport))
 )]
@@ -2014,6 +2493,7 @@ pub(crate) fn diagnose_storyboard_model() {}
     path = "/bridge/Diagnostics.diagnoseBeatmap",
     tag = "Diagnostics",
     operation_id = "Diagnostics.diagnoseBeatmap",
+    description = "Diagnose a beatmap model for timing, structure and metadata issues.",
     request_body = DiagnoseBeatmapRequest,
     responses((status = 200, description = "Diagnostics for the beatmap model", body = DiagnosticReport))
 )]
@@ -2025,6 +2505,7 @@ pub(crate) fn diagnose_beatmap_model() {}
     path = "/bridge/Keyframe.call",
     tag = "Keyframe",
     operation_id = "Keyframe.call",
+    description = "Dispatch a raw keyframe helper by name.",
     request_body = HelperRequest,
     responses((status = 200, description = "The keyframe helper result", body = HelperResult))
 )]
@@ -2036,6 +2517,7 @@ pub(crate) fn keyframe_call() {}
     path = "/bridge/Timeline.call",
     tag = "Timeline",
     operation_id = "Timeline.call",
+    description = "Dispatch a raw timeline helper by name.",
     request_body = HelperRequest,
     responses((status = 200, description = "The timeline helper result", body = HelperResult))
 )]
@@ -2047,6 +2529,7 @@ pub(crate) fn timeline_call() {}
     path = "/bridge/Color.call",
     tag = "Color",
     operation_id = "Color.call",
+    description = "Dispatch a raw color helper by name.",
     request_body = HelperRequest,
     responses((status = 200, description = "The color helper result", body = HelperResult))
 )]
@@ -2058,6 +2541,7 @@ pub(crate) fn color_call() {}
     path = "/bridge/Command.call",
     tag = "Command",
     operation_id = "Command.call",
+    description = "Dispatch a raw storyboard command helper by name.",
     request_body = HelperRequest,
     responses((status = 200, description = "The command helper result", body = HelperResult))
 )]
@@ -2069,6 +2553,7 @@ pub(crate) fn command_call() {}
     path = "/bridge/Origin.call",
     tag = "Origin",
     operation_id = "Origin.call",
+    description = "Dispatch a raw origin helper by name.",
     request_body = HelperRequest,
     responses((status = 200, description = "The origin helper result", body = HelperResult))
 )]
@@ -2080,6 +2565,7 @@ pub(crate) fn origin_call() {}
     path = "/bridge/Easing.call",
     tag = "Easing",
     operation_id = "Easing.call",
+    description = "Dispatch a raw easing helper by name.",
     request_body = HelperRequest,
     responses((status = 200, description = "The easing helper result", body = HelperResult))
 )]
@@ -2091,6 +2577,7 @@ pub(crate) fn easing_call() {}
     path = "/bridge/Object3d.parseObj",
     tag = "Object3d",
     operation_id = "Object3d.parseObj",
+    description = "Parse Wavefront OBJ text into a 3D mesh node.",
     request_body = ParseObjRequest,
     responses((status = 200, description = "The parsed mesh node", body = Node3dInput))
 )]
@@ -2102,6 +2589,7 @@ pub(crate) fn object3d_parse_obj() {}
     path = "/bridge/Object3d.parseStl",
     tag = "Object3d",
     operation_id = "Object3d.parseStl",
+    description = "Parse binary or text STL mesh data into a 3D mesh node.",
     request_body = ParseBytesRequest,
     responses((status = 200, description = "The parsed mesh node", body = Node3dInput))
 )]
@@ -2113,6 +2601,7 @@ pub(crate) fn object3d_parse_stl() {}
     path = "/bridge/Object3d.parseGltf",
     tag = "Object3d",
     operation_id = "Object3d.parseGltf",
+    description = "Parse a glTF binary or text mesh into a 3D mesh node.",
     request_body = ParseBytesRequest,
     responses((status = 200, description = "The parsed mesh node", body = Node3dInput))
 )]
@@ -2124,6 +2613,7 @@ pub(crate) fn object3d_parse_gltf() {}
     path = "/bridge/Subdivision.sprite",
     tag = "Subdivision",
     operation_id = "Subdivision.sprite",
+    description = "Subdivide a sprite into cells across a grid for rendering or spatial indexing.",
     request_body = SubdivisionRequest,
     responses((status = 200, description = "The subdivision cells", body = SubdivisionResult))
 )]
@@ -2135,6 +2625,7 @@ pub(crate) fn subdivision_sprite() {}
     path = "/bridge/Orientation.resolve",
     tag = "Orientation",
     operation_id = "Orientation.resolve",
+    description = "Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.",
     request_body = OrientationResolveRequest,
     responses((status = 200, description = "The resolved screen rotation and scale", body = ResolvedSpriteOutput))
 )]
@@ -2146,6 +2637,7 @@ pub(crate) fn orientation_resolve() {}
     path = "/bridge/Loop.detect",
     tag = "Loop",
     operation_id = "Loop.detect",
+    description = "Detect a repeating loop period in a channel or sample sequence.",
     request_body = LoopDetectRequest,
     responses((status = 200, description = "The detected loop period, if any", body = LoopDetectResult))
 )]
@@ -2157,6 +2649,7 @@ pub(crate) fn loop_detect() {}
     path = "/bridge/Procedural.generate",
     tag = "Procedural",
     operation_id = "Procedural.generate",
+    description = "Generate procedural sprite resources and return the manifest of written files.",
     request_body = SpriteGenerateRequest,
     responses((status = 200, description = "The generated sprite manifest", body = SpriteManifestResult))
 )]
@@ -2168,6 +2661,7 @@ pub(crate) fn procedural_generate() {}
     path = "/bridge/Text.layout",
     tag = "Text",
     operation_id = "Text.layout",
+    description = "Lay out text against a bitmap glyph atlas and return positioned glyphs.",
     request_body = TextLayoutRequest,
     responses((status = 200, description = "The laid-out glyphs", body = TextLayoutResult))
 )]
@@ -2179,6 +2673,7 @@ pub(crate) fn text_layout() {}
     path = "/bridge/Text.plane",
     tag = "Text",
     operation_id = "Text.plane",
+    description = "Create a 3D text node ready to add to a scene from laid-out glyphs.",
     request_body = TextLayoutRequest,
     responses((status = 200, description = "A text node ready for a scene", body = Node3dInput))
 )]
@@ -2190,6 +2685,7 @@ pub(crate) fn text_plane() {}
     path = "/runtime/Animation.info",
     tag = "Animation",
     operation_id = "Animation.info",
+    description = "Return the animation sprite's initial state and frame metadata.",
     request_body = HandleRequest,
     responses((status = 200, description = "The animation sprite's initial state and animation metadata", body = SpriteInfo))
 )]
@@ -2201,6 +2697,7 @@ pub(crate) fn animation_info() {}
     path = "/runtime/Animation.frameAt",
     tag = "Animation",
     operation_id = "Animation.frameAt",
+    description = "Return the frame index active at the requested time.",
     request_body = SpriteTimeRequest,
     responses((status = 200, description = "The active animation frame", body = FrameIndexResult))
 )]
@@ -2212,6 +2709,7 @@ pub(crate) fn animation_frame_at() {}
     path = "/runtime/Animation.loopDuration",
     tag = "Animation",
     operation_id = "Animation.loopDuration",
+    description = "Return the duration of one complete animation loop in milliseconds.",
     request_body = HandleRequest,
     responses((status = 200, description = "The duration of one animation loop in milliseconds", body = ScalarResult))
 )]
@@ -2223,6 +2721,7 @@ pub(crate) fn animation_loop_duration() {}
     path = "/runtime/Animation.endTime",
     tag = "Animation",
     operation_id = "Animation.endTime",
+    description = "Return the effective end time of the animation sprite in milliseconds.",
     request_body = HandleRequest,
     responses((status = 200, description = "The animation's effective end time in milliseconds", body = ScalarResult))
 )]
@@ -2234,6 +2733,7 @@ pub(crate) fn animation_end_time() {}
     path = "/runtime/Animation.texturePathAt",
     tag = "Animation",
     operation_id = "Animation.texturePathAt",
+    description = "Return the frame-numbered texture path active at the requested time.",
     request_body = SpriteTimeRequest,
     responses((status = 200, description = "The frame-numbered texture path at the time", body = StringResult))
 )]
@@ -2245,6 +2745,7 @@ pub(crate) fn animation_texture_path_at() {}
     path = "/runtime/Sample.create",
     tag = "Sample",
     operation_id = "Sample.create",
+    description = "Create a sound sample on a target layer and return its handle.",
     request_body = CreateSampleRequest,
     responses((status = 200, description = "The new sample handle", body = SampleHandle))
 )]
@@ -2256,6 +2757,7 @@ pub(crate) fn sample_create() {}
     path = "/runtime/Sample.info",
     tag = "Sample",
     operation_id = "Sample.info",
+    description = "Return a sample's path, time, volume and exclusion state.",
     request_body = SampleHandleRequest,
     responses((status = 200, description = "The sample's state and identity", body = SampleInfo))
 )]
@@ -2267,6 +2769,7 @@ pub(crate) fn sample_info() {}
     path = "/runtime/Sample.setExclude",
     tag = "Sample",
     operation_id = "Sample.setExclude",
+    description = "Set whether a sample is excluded from storyboard output.",
     request_body = SampleExcludeRequest,
     responses((status = 200, description = "Acknowledged", body = OkResult))
 )]
@@ -2278,6 +2781,7 @@ pub(crate) fn sample_set_exclude() {}
     path = "/runtime/Sample.writeOsb",
     tag = "Sample",
     operation_id = "Sample.writeOsb",
+    description = "Write a sample as its .osb line with optional export settings.",
     request_body = SampleWriteOsbRequest,
     responses((status = 200, description = "The sample's `.osb` line", body = StringResult))
 )]
@@ -2289,6 +2793,7 @@ pub(crate) fn sample_write_osb() {}
     path = "/bridge/Beatmap.timingPointAt",
     tag = "Beatmap",
     operation_id = "Beatmap.timingPointAt",
+    description = "Return the red (uninherited) timing point active at a time.",
     request_body = BeatmapTimeRequest,
     responses((status = 200, description = "The active red timing point", body = ControlPoint))
 )]
@@ -2300,6 +2805,7 @@ pub(crate) fn beatmap_timing_point_at() {}
     path = "/bridge/Beatmap.controlPointAt",
     tag = "Beatmap",
     operation_id = "Beatmap.controlPointAt",
+    description = "Return the control point active at a time, or no result when none applies.",
     request_body = BeatmapTimeRequest,
     responses((status = 200, description = "The active control point, if any", body = OptionalControlPointResult))
 )]
@@ -2311,6 +2817,7 @@ pub(crate) fn beatmap_control_point_at() {}
     path = "/bridge/Beatmap.bpmAt",
     tag = "Beatmap",
     operation_id = "Beatmap.bpmAt",
+    description = "Return the beats per minute from the timing point active at a time.",
     request_body = BeatmapTimeRequest,
     responses((status = 200, description = "The BPM at the time", body = BeatmapBpmResult))
 )]
@@ -2322,6 +2829,7 @@ pub(crate) fn beatmap_bpm_at() {}
     path = "/bridge/Beatmap.beatDurationAt",
     tag = "Beatmap",
     operation_id = "Beatmap.beatDurationAt",
+    description = "Return the beat duration in milliseconds from the timing point active at a time.",
     request_body = BeatmapTimeRequest,
     responses((status = 200, description = "The beat duration at the time", body = BeatmapBpmResult))
 )]
@@ -2333,6 +2841,7 @@ pub(crate) fn beatmap_beat_duration_at() {}
     path = "/bridge/Beatmap.hitObjectCount",
     tag = "Beatmap",
     operation_id = "Beatmap.hitObjectCount",
+    description = "Return the number of hit objects in the beatmap.",
     request_body = BeatmapValueRequest,
     responses((status = 200, description = "The number of hit objects", body = BeatmapCountResult))
 )]
@@ -2344,6 +2853,7 @@ pub(crate) fn beatmap_hit_object_count() {}
     path = "/bridge/Beatmap.info",
     tag = "Beatmap",
     operation_id = "Beatmap.info",
+    description = "Return the beatmap's metadata, timing points and hit objects.",
     request_body = BeatmapValueRequest,
     responses((status = 200, description = "The beatmap model", body = Beatmap))
 )]
@@ -2355,6 +2865,7 @@ pub(crate) fn beatmap_info() {}
     path = "/bridge/Beatmap.difficultyRange",
     tag = "Beatmap",
     operation_id = "Beatmap.difficultyRange",
+    description = "Scale a difficulty setting between min, mid and max across difficulty 0..10.",
     request_body = DifficultyRangeRequest,
     responses((status = 200, description = "The scaled difficulty value", body = ScalarResult))
 )]
@@ -2366,6 +2877,7 @@ pub(crate) fn beatmap_difficulty_range() {}
     path = "/bridge/Beatmap.hitObjects",
     tag = "Beatmap",
     operation_id = "Beatmap.hitObjects",
+    description = "Return the beatmap's hit objects with their geometry, timing and sample data.",
     request_body = BeatmapValueRequest,
     responses((status = 200, description = "The beatmap's hit objects", body = HitObjectsResult))
 )]
@@ -2377,6 +2889,7 @@ pub(crate) fn beatmap_hit_objects() {}
     path = "/bridge/Beatmap.controlPoints",
     tag = "Beatmap",
     operation_id = "Beatmap.controlPoints",
+    description = "Return every timing and inherited control point in playback order.",
     request_body = BeatmapValueRequest,
     responses((status = 200, description = "The beatmap's control points", body = ControlPointsResult))
 )]
@@ -2388,6 +2901,7 @@ pub(crate) fn beatmap_control_points() {}
     path = "/bridge/Beatmap.timingPoints",
     tag = "Beatmap",
     operation_id = "Beatmap.timingPoints",
+    description = "Return all red timing points in the beatmap.",
     request_body = BeatmapValueRequest,
     responses((status = 200, description = "The beatmap's red timing points", body = TimingPointsResult))
 )]
@@ -2399,6 +2913,7 @@ pub(crate) fn beatmap_timing_points() {}
     path = "/bridge/Beatmap.timingTicks",
     tag = "Beatmap",
     operation_id = "Beatmap.timingTicks",
+    description = "Generate snap ticks across a time range using the beatmap's timing points.",
     request_body = TimingTickRequest,
     responses((status = 200, description = "The timing ticks in the requested range", body = TimingTicksResult))
 )]
@@ -2410,6 +2925,7 @@ pub(crate) fn beatmap_timing_ticks() {}
     path = "/bridge/ControlPoint.bpm",
     tag = "ControlPoint",
     operation_id = "ControlPoint.bpm",
+    description = "Return the control point's effective beats per minute.",
     request_body = ControlPointValueRequest,
     responses((status = 200, description = "The BPM for the control point", body = ControlPointBpmResult))
 )]
@@ -2421,6 +2937,7 @@ pub(crate) fn control_point_bpm() {}
     path = "/bridge/ControlPoint.isInherited",
     tag = "ControlPoint",
     operation_id = "ControlPoint.isInherited",
+    description = "Return whether the control point is inherited rather than a red timing point.",
     request_body = ControlPointValueRequest,
     responses((status = 200, description = "Whether the control point is inherited", body = ControlPointInheritedResult))
 )]
@@ -2434,6 +2951,7 @@ pub(crate) fn control_point_is_inherited() {}
     path = "/bridge/Keyframe.stagger",
     tag = "Keyframe",
     operation_id = "Keyframe.stagger",
+    description = "Return the stagger offset for an element index and step.",
     request_body = KeyframeRequest,
     responses((status = 200, description = "The Keyframe.stagger helper result", body = HelperResult))
 )]
@@ -2445,6 +2963,7 @@ pub(crate) fn keyframe_stagger() {}
     path = "/bridge/Keyframe.pulse",
     tag = "Keyframe",
     operation_id = "Keyframe.pulse",
+    description = "Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.",
     request_body = KeyframeRequest,
     responses((status = 200, description = "The Keyframe.pulse helper result", body = HelperResult))
 )]
@@ -2456,6 +2975,7 @@ pub(crate) fn keyframe_pulse() {}
     path = "/bridge/Keyframe.scatter",
     tag = "Keyframe",
     operation_id = "Keyframe.scatter",
+    description = "Generate seeded scattered 3D points around a center with a spread.",
     request_body = KeyframeRequest,
     responses((status = 200, description = "The Keyframe.scatter helper result", body = HelperResult))
 )]
@@ -2467,6 +2987,7 @@ pub(crate) fn keyframe_scatter() {}
     path = "/bridge/Keyframe.flatten",
     tag = "Keyframe",
     operation_id = "Keyframe.flatten",
+    description = "Collapse a keyframe channel to a constant value using the chosen mode.",
     request_body = KeyframeRequest,
     responses((status = 200, description = "The Keyframe.flatten helper result", body = HelperResult))
 )]
@@ -2478,6 +2999,7 @@ pub(crate) fn keyframe_flatten() {}
     path = "/bridge/Keyframe.scaleKeyframes",
     tag = "Keyframe",
     operation_id = "Keyframe.scaleKeyframes",
+    description = "Multiply keyframe values by a scaling factor.",
     request_body = KeyframeRequest,
     responses((status = 200, description = "The Keyframe.scaleKeyframes helper result", body = HelperResult))
 )]
@@ -2489,6 +3011,7 @@ pub(crate) fn keyframe_scale_keyframes() {}
     path = "/bridge/Keyframe.offsetKeyframes",
     tag = "Keyframe",
     operation_id = "Keyframe.offsetKeyframes",
+    description = "Offset keyframe values by a scalar delta or a delta channel.",
     request_body = KeyframeRequest,
     responses((status = 200, description = "The Keyframe.offsetKeyframes helper result", body = HelperResult))
 )]
@@ -2500,6 +3023,7 @@ pub(crate) fn keyframe_offset_keyframes() {}
     path = "/bridge/Keyframe.mirror",
     tag = "Keyframe",
     operation_id = "Keyframe.mirror",
+    description = "Reflect keyframe values about a pivot value.",
     request_body = KeyframeRequest,
     responses((status = 200, description = "The Keyframe.mirror helper result", body = HelperResult))
 )]
@@ -2511,6 +3035,7 @@ pub(crate) fn keyframe_mirror() {}
     path = "/bridge/Keyframe.randomize",
     tag = "Keyframe",
     operation_id = "Keyframe.randomize",
+    description = "Add seeded jitter to keyframe values within the requested range and step.",
     request_body = KeyframeRequest,
     responses((status = 200, description = "The Keyframe.randomize helper result", body = HelperResult))
 )]
@@ -2522,6 +3047,7 @@ pub(crate) fn keyframe_randomize() {}
     path = "/bridge/Keyframe.reverseKeyframes",
     tag = "Keyframe",
     operation_id = "Keyframe.reverseKeyframes",
+    description = "Reverse keyframe timing within a time range while preserving values.",
     request_body = KeyframeRequest,
     responses((status = 200, description = "The Keyframe.reverseKeyframes helper result", body = HelperResult))
 )]
@@ -2533,6 +3059,7 @@ pub(crate) fn keyframe_reverse_keyframes() {}
     path = "/bridge/Keyframe.repeatKeyframes",
     tag = "Keyframe",
     operation_id = "Keyframe.repeatKeyframes",
+    description = "Repeat a keyframe channel several times across a time span.",
     request_body = KeyframeRequest,
     responses((status = 200, description = "The Keyframe.repeatKeyframes helper result", body = HelperResult))
 )]
@@ -2544,6 +3071,7 @@ pub(crate) fn keyframe_repeat_keyframes() {}
     path = "/bridge/Keyframe.loopKeyframes",
     tag = "Keyframe",
     operation_id = "Keyframe.loopKeyframes",
+    description = "Repeat a keyframe channel several times, optionally ping-ponging copies.",
     request_body = KeyframeRequest,
     responses((status = 200, description = "The Keyframe.loopKeyframes helper result", body = HelperResult))
 )]
@@ -2555,6 +3083,7 @@ pub(crate) fn keyframe_loop_keyframes() {}
     path = "/bridge/Keyframe.resampleKeyframes",
     tag = "Keyframe",
     operation_id = "Keyframe.resampleKeyframes",
+    description = "Resample a keyframe channel to a fixed time step or sample count.",
     request_body = KeyframeRequest,
     responses((status = 200, description = "The Keyframe.resampleKeyframes helper result", body = HelperResult))
 )]
@@ -2566,6 +3095,7 @@ pub(crate) fn keyframe_resample_keyframes() {}
     path = "/bridge/Keyframe.smoothKeyframes",
     tag = "Keyframe",
     operation_id = "Keyframe.smoothKeyframes",
+    description = "Smooth keyframe values with a moving-average window.",
     request_body = KeyframeRequest,
     responses((status = 200, description = "The Keyframe.smoothKeyframes helper result", body = HelperResult))
 )]
@@ -2577,6 +3107,7 @@ pub(crate) fn keyframe_smooth_keyframes() {}
     path = "/bridge/Keyframe.simplifyKeyframes",
     tag = "Keyframe",
     operation_id = "Keyframe.simplifyKeyframes",
+    description = "Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.",
     request_body = KeyframeRequest,
     responses((status = 200, description = "The Keyframe.simplifyKeyframes helper result", body = HelperResult))
 )]
@@ -2588,6 +3119,7 @@ pub(crate) fn keyframe_simplify_keyframes() {}
     path = "/bridge/Keyframe.alignKeyframes",
     tag = "Keyframe",
     operation_id = "Keyframe.alignKeyframes",
+    description = "Snap keyframe times to a beat grid with optional offset and subdivision.",
     request_body = KeyframeRequest,
     responses((status = 200, description = "The Keyframe.alignKeyframes helper result", body = HelperResult))
 )]
@@ -2599,6 +3131,7 @@ pub(crate) fn keyframe_align_keyframes() {}
     path = "/bridge/Keyframe.easeKeyframes",
     tag = "Keyframe",
     operation_id = "Keyframe.easeKeyframes",
+    description = "Re-ease keyframe spans by inserting intermediate samples for the requested easing.",
     request_body = KeyframeRequest,
     responses((status = 200, description = "The Keyframe.easeKeyframes helper result", body = HelperResult))
 )]
@@ -2610,6 +3143,7 @@ pub(crate) fn keyframe_ease_keyframes() {}
     path = "/bridge/Keyframe.mergeKeyframes",
     tag = "Keyframe",
     operation_id = "Keyframe.mergeKeyframes",
+    description = "Blend a second keyframe channel into the first by the requested amount.",
     request_body = KeyframeRequest,
     responses((status = 200, description = "The Keyframe.mergeKeyframes helper result", body = HelperResult))
 )]
@@ -2621,6 +3155,7 @@ pub(crate) fn keyframe_merge_keyframes() {}
     path = "/bridge/Timeline.new",
     tag = "Timeline",
     operation_id = "Timeline.new",
+    description = "Create an empty timeline model.",
     request_body = TimelineRequest,
     responses((status = 200, description = "The Timeline.new helper result", body = HelperResult))
 )]
@@ -2632,6 +3167,7 @@ pub(crate) fn timeline_new() {}
     path = "/bridge/Timeline.duration",
     tag = "Timeline",
     operation_id = "Timeline.duration",
+    description = "Return a timeline tree's latest clip end time.",
     request_body = TimelineRequest,
     responses((status = 200, description = "The Timeline.duration helper result", body = HelperResult))
 )]
@@ -2643,6 +3179,7 @@ pub(crate) fn timeline_duration() {}
     path = "/bridge/Timeline.timeRange",
     tag = "Timeline",
     operation_id = "Timeline.timeRange",
+    description = "Return a timeline's occupied start and end time, or null when empty.",
     request_body = TimelineRequest,
     responses((status = 200, description = "The Timeline.timeRange helper result", body = HelperResult))
 )]
@@ -2654,6 +3191,7 @@ pub(crate) fn timeline_time_range() {}
     path = "/bridge/Timeline.shift",
     tag = "Timeline",
     operation_id = "Timeline.shift",
+    description = "Shift a timeline and its children by a delta in milliseconds.",
     request_body = TimelineRequest,
     responses((status = 200, description = "The Timeline.shift helper result", body = HelperResult))
 )]
@@ -2665,6 +3203,7 @@ pub(crate) fn timeline_shift() {}
     path = "/bridge/Timeline.scale",
     tag = "Timeline",
     operation_id = "Timeline.scale",
+    description = "Scale a timeline in time about an anchor by a factor.",
     request_body = TimelineRequest,
     responses((status = 200, description = "The Timeline.scale helper result", body = HelperResult))
 )]
@@ -2676,6 +3215,7 @@ pub(crate) fn timeline_scale() {}
     path = "/bridge/Timeline.reverse",
     tag = "Timeline",
     operation_id = "Timeline.reverse",
+    description = "Reverse a timeline in time about a start and end time.",
     request_body = TimelineRequest,
     responses((status = 200, description = "The Timeline.reverse helper result", body = HelperResult))
 )]
@@ -2687,6 +3227,7 @@ pub(crate) fn timeline_reverse() {}
     path = "/bridge/Timeline.repeat",
     tag = "Timeline",
     operation_id = "Timeline.repeat",
+    description = "Tile a timeline several times, optionally ping-ponging alternate copies.",
     request_body = TimelineRequest,
     responses((status = 200, description = "The Timeline.repeat helper result", body = HelperResult))
 )]
@@ -2698,6 +3239,7 @@ pub(crate) fn timeline_repeat() {}
     path = "/bridge/Timeline.stagger",
     tag = "Timeline",
     operation_id = "Timeline.stagger",
+    description = "Offset each clip in a timeline by an index times a step.",
     request_body = TimelineRequest,
     responses((status = 200, description = "The Timeline.stagger helper result", body = HelperResult))
 )]
@@ -2709,6 +3251,7 @@ pub(crate) fn timeline_stagger() {}
     path = "/bridge/Timeline.slice",
     tag = "Timeline",
     operation_id = "Timeline.slice",
+    description = "Extract a sub-timeline over a time range and rebase it to zero.",
     request_body = TimelineRequest,
     responses((status = 200, description = "The Timeline.slice helper result", body = HelperResult))
 )]
@@ -2720,6 +3263,7 @@ pub(crate) fn timeline_slice() {}
     path = "/bridge/Timeline.flush",
     tag = "Timeline",
     operation_id = "Timeline.flush",
+    description = "Flatten a timeline tree and resolve every clip to absolute time.",
     request_body = TimelineRequest,
     responses((status = 200, description = "The Timeline.flush helper result", body = HelperResult))
 )]
@@ -2731,6 +3275,7 @@ pub(crate) fn timeline_flush() {}
     path = "/bridge/Timeline.merge",
     tag = "Timeline",
     operation_id = "Timeline.merge",
+    description = "Overlay another timeline's clips and children onto a timeline.",
     request_body = TimelineRequest,
     responses((status = 200, description = "The Timeline.merge helper result", body = HelperResult))
 )]
@@ -2742,6 +3287,7 @@ pub(crate) fn timeline_merge() {}
     path = "/bridge/Timeline.add",
     tag = "Timeline",
     operation_id = "Timeline.add",
+    description = "Add a keyframe channel clip to a timeline at a start time.",
     request_body = TimelineRequest,
     responses((status = 200, description = "The Timeline.add helper result", body = HelperResult))
 )]
@@ -2753,6 +3299,7 @@ pub(crate) fn timeline_add() {}
     path = "/bridge/Timeline.group",
     tag = "Timeline",
     operation_id = "Timeline.group",
+    description = "Add a child timeline group and return the updated timeline.",
     request_body = TimelineRequest,
     responses((status = 200, description = "The Timeline.group helper result", body = HelperResult))
 )]
@@ -2764,6 +3311,7 @@ pub(crate) fn timeline_group() {}
     path = "/bridge/Timeline.allClips",
     tag = "Timeline",
     operation_id = "Timeline.allClips",
+    description = "Return every clip in a timeline tree in shared time coordinates.",
     request_body = TimelineRequest,
     responses((status = 200, description = "The Timeline.allClips helper result", body = HelperResult))
 )]
@@ -2775,6 +3323,7 @@ pub(crate) fn timeline_all_clips() {}
     path = "/bridge/Timeline.childCount",
     tag = "Timeline",
     operation_id = "Timeline.childCount",
+    description = "Return the number of direct child timelines.",
     request_body = TimelineRequest,
     responses((status = 200, description = "The Timeline.childCount helper result", body = HelperResult))
 )]
@@ -2786,6 +3335,7 @@ pub(crate) fn timeline_child_count() {}
     path = "/bridge/Timeline.clipCount",
     tag = "Timeline",
     operation_id = "Timeline.clipCount",
+    description = "Return the total number of clips across a timeline tree.",
     request_body = TimelineRequest,
     responses((status = 200, description = "The Timeline.clipCount helper result", body = HelperResult))
 )]
@@ -2797,6 +3347,7 @@ pub(crate) fn timeline_clip_count() {}
     path = "/bridge/Color.lighten",
     tag = "Color",
     operation_id = "Color.lighten",
+    description = "Raise a color's HSL lightness by the given amount.",
     request_body = ColorRequest,
     responses((status = 200, description = "The Color.lighten helper result", body = HelperResult))
 )]
@@ -2808,6 +3359,7 @@ pub(crate) fn color_lighten() {}
     path = "/bridge/Color.darken",
     tag = "Color",
     operation_id = "Color.darken",
+    description = "Reduce a color's HSL lightness by the given amount.",
     request_body = ColorRequest,
     responses((status = 200, description = "The Color.darken helper result", body = HelperResult))
 )]
@@ -2819,6 +3371,7 @@ pub(crate) fn color_darken() {}
     path = "/bridge/Color.saturate",
     tag = "Color",
     operation_id = "Color.saturate",
+    description = "Raise a color's HSL saturation by the given amount.",
     request_body = ColorRequest,
     responses((status = 200, description = "The Color.saturate helper result", body = HelperResult))
 )]
@@ -2830,6 +3383,7 @@ pub(crate) fn color_saturate() {}
     path = "/bridge/Color.desaturate",
     tag = "Color",
     operation_id = "Color.desaturate",
+    description = "Reduce a color's HSL saturation by the given amount.",
     request_body = ColorRequest,
     responses((status = 200, description = "The Color.desaturate helper result", body = HelperResult))
 )]
@@ -2841,6 +3395,7 @@ pub(crate) fn color_desaturate() {}
     path = "/bridge/Color.adjustHue",
     tag = "Color",
     operation_id = "Color.adjustHue",
+    description = "Rotate a color's HSL hue by the given angle in degrees.",
     request_body = ColorRequest,
     responses((status = 200, description = "The Color.adjustHue helper result", body = HelperResult))
 )]
@@ -2852,6 +3407,7 @@ pub(crate) fn color_adjust_hue() {}
     path = "/bridge/Color.rotateHue",
     tag = "Color",
     operation_id = "Color.rotateHue",
+    description = "Rotate a color's HSL hue by the given angle in degrees.",
     request_body = ColorRequest,
     responses((status = 200, description = "The Color.rotateHue helper result", body = HelperResult))
 )]
@@ -2863,6 +3419,7 @@ pub(crate) fn color_rotate_hue() {}
     path = "/bridge/Color.complement",
     tag = "Color",
     operation_id = "Color.complement",
+    description = "Return the color with its HSL hue rotated by 180 degrees.",
     request_body = ColorRequest,
     responses((status = 200, description = "The Color.complement helper result", body = HelperResult))
 )]
@@ -2874,6 +3431,7 @@ pub(crate) fn color_complement() {}
     path = "/bridge/Color.grayscale",
     tag = "Color",
     operation_id = "Color.grayscale",
+    description = "Drop HSL saturation to zero while preserving lightness and alpha.",
     request_body = ColorRequest,
     responses((status = 200, description = "The Color.grayscale helper result", body = HelperResult))
 )]
@@ -2885,6 +3443,7 @@ pub(crate) fn color_grayscale() {}
     path = "/bridge/Color.invert",
     tag = "Color",
     operation_id = "Color.invert",
+    description = "Invert RGB channels while keeping alpha unchanged.",
     request_body = ColorRequest,
     responses((status = 200, description = "The Color.invert helper result", body = HelperResult))
 )]
@@ -2896,6 +3455,7 @@ pub(crate) fn color_invert() {}
     path = "/bridge/Color.mix",
     tag = "Color",
     operation_id = "Color.mix",
+    description = "Blend two colors using a weighted mix that accounts for alpha.",
     request_body = ColorRequest,
     responses((status = 200, description = "The Color.mix helper result", body = HelperResult))
 )]
@@ -2907,6 +3467,7 @@ pub(crate) fn color_mix() {}
     path = "/bridge/Color.tint",
     tag = "Color",
     operation_id = "Color.tint",
+    description = "Mix a color toward white by the given weight.",
     request_body = ColorRequest,
     responses((status = 200, description = "The Color.tint helper result", body = HelperResult))
 )]
@@ -2918,6 +3479,7 @@ pub(crate) fn color_tint() {}
     path = "/bridge/Color.shade",
     tag = "Color",
     operation_id = "Color.shade",
+    description = "Mix a color toward black by the given weight.",
     request_body = ColorRequest,
     responses((status = 200, description = "The Color.shade helper result", body = HelperResult))
 )]
@@ -2929,6 +3491,7 @@ pub(crate) fn color_shade() {}
     path = "/bridge/Color.opacify",
     tag = "Color",
     operation_id = "Color.opacify",
+    description = "Increase a color's alpha channel by the given amount.",
     request_body = ColorRequest,
     responses((status = 200, description = "The Color.opacify helper result", body = HelperResult))
 )]
@@ -2940,6 +3503,7 @@ pub(crate) fn color_opacify() {}
     path = "/bridge/Color.fadeIn",
     tag = "Color",
     operation_id = "Color.fadeIn",
+    description = "Raise a color's alpha channel by the given amount.",
     request_body = ColorRequest,
     responses((status = 200, description = "The Color.fadeIn helper result", body = HelperResult))
 )]
@@ -2951,6 +3515,7 @@ pub(crate) fn color_fade_in() {}
     path = "/bridge/Color.transparentize",
     tag = "Color",
     operation_id = "Color.transparentize",
+    description = "Decrease a color's alpha channel by the given amount.",
     request_body = ColorRequest,
     responses((status = 200, description = "The Color.transparentize helper result", body = HelperResult))
 )]
@@ -2962,6 +3527,7 @@ pub(crate) fn color_transparentize() {}
     path = "/bridge/Color.fadeOut",
     tag = "Color",
     operation_id = "Color.fadeOut",
+    description = "Lower a color's alpha channel by the given amount.",
     request_body = ColorRequest,
     responses((status = 200, description = "The Color.fadeOut helper result", body = HelperResult))
 )]
@@ -2973,6 +3539,7 @@ pub(crate) fn color_fade_out() {}
     path = "/bridge/Color.withAlpha",
     tag = "Color",
     operation_id = "Color.withAlpha",
+    description = "Return a color with its alpha channel set to the given value.",
     request_body = ColorRequest,
     responses((status = 200, description = "The Color.withAlpha helper result", body = HelperResult))
 )]
@@ -2984,6 +3551,7 @@ pub(crate) fn color_with_alpha() {}
     path = "/bridge/Color.fade",
     tag = "Color",
     operation_id = "Color.fade",
+    description = "Set a color's alpha channel to the given alpha value.",
     request_body = ColorRequest,
     responses((status = 200, description = "The Color.fade helper result", body = HelperResult))
 )]
@@ -2995,6 +3563,7 @@ pub(crate) fn color_fade() {}
     path = "/bridge/Color.setComponent",
     tag = "Color",
     operation_id = "Color.setComponent",
+    description = "Replace one component of a color in the chosen color space.",
     request_body = ColorRequest,
     responses((status = 200, description = "The Color.setComponent helper result", body = HelperResult))
 )]
@@ -3006,6 +3575,7 @@ pub(crate) fn color_set_component() {}
     path = "/bridge/Color.toSpace",
     tag = "Color",
     operation_id = "Color.toSpace",
+    description = "Convert a color to an (x, y, z, w) tuple in the chosen color space.",
     request_body = ColorRequest,
     responses((status = 200, description = "The Color.toSpace helper result", body = HelperResult))
 )]
@@ -3017,6 +3587,7 @@ pub(crate) fn color_to_space() {}
     path = "/bridge/Color.fromSpace",
     tag = "Color",
     operation_id = "Color.fromSpace",
+    description = "Convert an (x, y, z, w) tuple from the chosen color space back to a color.",
     request_body = ColorRequest,
     responses((status = 200, description = "The Color.fromSpace helper result", body = HelperResult))
 )]
@@ -3028,6 +3599,7 @@ pub(crate) fn color_from_space() {}
     path = "/bridge/Color.offset",
     tag = "Color",
     operation_id = "Color.offset",
+    description = "Add a per-component (x, y, z, w) delta to a color in the chosen color space.",
     request_body = ColorRequest,
     responses((status = 200, description = "The Color.offset helper result", body = HelperResult))
 )]
@@ -3039,6 +3611,7 @@ pub(crate) fn color_offset() {}
     path = "/bridge/Color.scale",
     tag = "Color",
     operation_id = "Color.scale",
+    description = "Multiply a color's components by a per-component factor in the chosen color space.",
     request_body = ColorRequest,
     responses((status = 200, description = "The Color.scale helper result", body = HelperResult))
 )]
@@ -3050,6 +3623,7 @@ pub(crate) fn color_scale() {}
     path = "/bridge/Color.randomize",
     tag = "Color",
     operation_id = "Color.randomize",
+    description = "Jitter a color's components within seeded per-component ranges in the chosen space.",
     request_body = ColorRequest,
     responses((status = 200, description = "The Color.randomize helper result", body = HelperResult))
 )]
@@ -3061,6 +3635,7 @@ pub(crate) fn color_randomize() {}
     path = "/bridge/Color.apply",
     tag = "Color",
     operation_id = "Color.apply",
+    description = "Apply a named color operation to a single color.",
     request_body = ColorRequest,
     responses((status = 200, description = "The Color.apply helper result", body = HelperResult))
 )]
@@ -3072,6 +3647,7 @@ pub(crate) fn color_apply() {}
     path = "/bridge/Color.gradient",
     tag = "Color",
     operation_id = "Color.gradient",
+    description = "Sample a multi-stop gradient at a normalized time in the chosen color space.",
     request_body = ColorRequest,
     responses((status = 200, description = "The Color.gradient helper result", body = HelperResult))
 )]
@@ -3083,6 +3659,7 @@ pub(crate) fn color_gradient() {}
     path = "/bridge/Color.gradientChannel",
     tag = "Color",
     operation_id = "Color.gradientChannel",
+    description = "Build a color keyframe channel by sampling a gradient across a time range.",
     request_body = ColorRequest,
     responses((status = 200, description = "The Color.gradientChannel helper result", body = HelperResult))
 )]
@@ -3094,6 +3671,7 @@ pub(crate) fn color_gradient_channel() {}
     path = "/bridge/Color.offsetChannel",
     tag = "Color",
     operation_id = "Color.offsetChannel",
+    description = "Offset every keyframe in a color channel by a per-component delta.",
     request_body = ColorRequest,
     responses((status = 200, description = "The Color.offsetChannel helper result", body = HelperResult))
 )]
@@ -3105,6 +3683,7 @@ pub(crate) fn color_offset_channel() {}
     path = "/bridge/Color.scaleChannel",
     tag = "Color",
     operation_id = "Color.scaleChannel",
+    description = "Multiply every keyframe of a color channel by a per-component factor.",
     request_body = ColorRequest,
     responses((status = 200, description = "The Color.scaleChannel helper result", body = HelperResult))
 )]
@@ -3116,6 +3695,7 @@ pub(crate) fn color_scale_channel() {}
     path = "/bridge/Color.randomizeChannel",
     tag = "Color",
     operation_id = "Color.randomizeChannel",
+    description = "Jitter every keyframe of a color channel within seeded per-component ranges.",
     request_body = ColorRequest,
     responses((status = 200, description = "The Color.randomizeChannel helper result", body = HelperResult))
 )]
@@ -3127,6 +3707,7 @@ pub(crate) fn color_randomize_channel() {}
     path = "/bridge/Color.applyChannel",
     tag = "Color",
     operation_id = "Color.applyChannel",
+    description = "Apply a named color operation to every keyframe in a color channel.",
     request_body = ColorRequest,
     responses((status = 200, description = "The Color.applyChannel helper result", body = HelperResult))
 )]
@@ -3138,6 +3719,7 @@ pub(crate) fn color_apply_channel() {}
     path = "/bridge/Command.selectCommands",
     tag = "Command",
     operation_id = "Command.selectCommands",
+    description = "Select commands matching a kind and/or time range without mutating the input.",
     request_body = CommandHelperRequest,
     responses((status = 200, description = "The Command.selectCommands helper result", body = HelperResult))
 )]
@@ -3149,6 +3731,7 @@ pub(crate) fn command_select_commands() {}
     path = "/bridge/Command.shiftCommands",
     tag = "Command",
     operation_id = "Command.shiftCommands",
+    description = "Shift every command's start and end time by a delta in milliseconds.",
     request_body = CommandHelperRequest,
     responses((status = 200, description = "The Command.shiftCommands helper result", body = HelperResult))
 )]
@@ -3160,6 +3743,7 @@ pub(crate) fn command_shift_commands() {}
     path = "/bridge/Command.scaleCommands",
     tag = "Command",
     operation_id = "Command.scaleCommands",
+    description = "Scale command times about an anchor by a factor.",
     request_body = CommandHelperRequest,
     responses((status = 200, description = "The Command.scaleCommands helper result", body = HelperResult))
 )]
@@ -3171,6 +3755,7 @@ pub(crate) fn command_scale_commands() {}
     path = "/bridge/Command.reverseCommands",
     tag = "Command",
     operation_id = "Command.reverseCommands",
+    description = "Reverse command order and values in time about a span.",
     request_body = CommandHelperRequest,
     responses((status = 200, description = "The Command.reverseCommands helper result", body = HelperResult))
 )]
@@ -3182,6 +3767,7 @@ pub(crate) fn command_reverse_commands() {}
     path = "/bridge/Command.mergeCommands",
     tag = "Command",
     operation_id = "Command.mergeCommands",
+    description = "Merge adjacent continuous commands of the same kind within a tolerance.",
     request_body = CommandHelperRequest,
     responses((status = 200, description = "The Command.mergeCommands helper result", body = HelperResult))
 )]
@@ -3193,6 +3779,7 @@ pub(crate) fn command_merge_commands() {}
     path = "/bridge/Command.splitCommands",
     tag = "Command",
     operation_id = "Command.splitCommands",
+    description = "Split commands spanning a time into two linear pieces.",
     request_body = CommandHelperRequest,
     responses((status = 200, description = "The Command.splitCommands helper result", body = HelperResult))
 )]
@@ -3204,6 +3791,7 @@ pub(crate) fn command_split_commands() {}
     path = "/bridge/Command.flattenCommands",
     tag = "Command",
     operation_id = "Command.flattenCommands",
+    description = "Collapse commands to a single constant span using the chosen flatten mode.",
     request_body = CommandHelperRequest,
     responses((status = 200, description = "The Command.flattenCommands helper result", body = HelperResult))
 )]
@@ -3215,6 +3803,7 @@ pub(crate) fn command_flatten_commands() {}
     path = "/bridge/Command.randomizeCommands",
     tag = "Command",
     operation_id = "Command.randomizeCommands",
+    description = "Add seeded jitter to command endpoint values within a range.",
     request_body = CommandHelperRequest,
     responses((status = 200, description = "The Command.randomizeCommands helper result", body = HelperResult))
 )]
@@ -3226,6 +3815,7 @@ pub(crate) fn command_randomize_commands() {}
     path = "/bridge/Command.filterCommands",
     tag = "Command",
     operation_id = "Command.filterCommands",
+    description = "Keep only commands matching the kind or time range.",
     request_body = CommandHelperRequest,
     responses((status = 200, description = "The Command.filterCommands helper result", body = HelperResult))
 )]
@@ -3237,6 +3827,7 @@ pub(crate) fn command_filter_commands() {}
     path = "/bridge/Command.removeCommands",
     tag = "Command",
     operation_id = "Command.removeCommands",
+    description = "Remove commands matching the kind or time range.",
     request_body = CommandHelperRequest,
     responses((status = 200, description = "The Command.removeCommands helper result", body = HelperResult))
 )]
@@ -3248,6 +3839,7 @@ pub(crate) fn command_remove_commands() {}
     path = "/bridge/Command.mapCommands",
     tag = "Command",
     operation_id = "Command.mapCommands",
+    description = "Map scalar command values through a scale and offset transform.",
     request_body = CommandHelperRequest,
     responses((status = 200, description = "The Command.mapCommands helper result", body = HelperResult))
 )]
@@ -3259,6 +3851,7 @@ pub(crate) fn command_map_commands() {}
     path = "/bridge/Command.duplicateCommands",
     tag = "Command",
     operation_id = "Command.duplicateCommands",
+    description = "Clone a command set several times, shifting each copy by an offset in milliseconds.",
     request_body = CommandHelperRequest,
     responses((status = 200, description = "The Command.duplicateCommands helper result", body = HelperResult))
 )]
@@ -3270,6 +3863,7 @@ pub(crate) fn command_duplicate_commands() {}
     path = "/bridge/Command.alignCommands",
     tag = "Command",
     operation_id = "Command.alignCommands",
+    description = "Snap command times to a beat grid and quantize scalar values to a step.",
     request_body = CommandHelperRequest,
     responses((status = 200, description = "The Command.alignCommands helper result", body = HelperResult))
 )]
@@ -3281,6 +3875,7 @@ pub(crate) fn command_align_commands() {}
     path = "/bridge/Command.quantizeCommands",
     tag = "Command",
     operation_id = "Command.quantizeCommands",
+    description = "Round command times and scalar values to the requested steps.",
     request_body = CommandHelperRequest,
     responses((status = 200, description = "The Command.quantizeCommands helper result", body = HelperResult))
 )]
@@ -3292,6 +3887,7 @@ pub(crate) fn command_quantize_commands() {}
     path = "/bridge/Command.setEasing",
     tag = "Command",
     operation_id = "Command.setEasing",
+    description = "Set the easing function on every command in the set.",
     request_body = CommandHelperRequest,
     responses((status = 200, description = "The Command.setEasing helper result", body = HelperResult))
 )]
@@ -3303,6 +3899,7 @@ pub(crate) fn command_set_easing() {}
     path = "/bridge/Command.applyEasing",
     tag = "Command",
     operation_id = "Command.applyEasing",
+    description = "Re-ease command spans using the requested easing function.",
     request_body = CommandHelperRequest,
     responses((status = 200, description = "The Command.applyEasing helper result", body = HelperResult))
 )]
@@ -3314,6 +3911,7 @@ pub(crate) fn command_apply_easing() {}
     path = "/bridge/Command.applyBezier",
     tag = "Command",
     operation_id = "Command.applyBezier",
+    description = "Re-ease command spans using a cubic-bezier control curve.",
     request_body = CommandHelperRequest,
     responses((status = 200, description = "The Command.applyBezier helper result", body = HelperResult))
 )]
@@ -3325,6 +3923,7 @@ pub(crate) fn command_apply_bezier() {}
     path = "/bridge/Origin.getOriginVector",
     tag = "Origin",
     operation_id = "Origin.getOriginVector",
+    description = "Return an anchor origin's offset vector for an image size.",
     request_body = OriginHelperRequest,
     responses((status = 200, description = "The Origin.getOriginVector helper result", body = HelperResult))
 )]
@@ -3336,6 +3935,7 @@ pub(crate) fn origin_get_origin_vector() {}
     path = "/bridge/Origin.resolveAnchor",
     tag = "Origin",
     operation_id = "Origin.resolveAnchor",
+    description = "Resolve a 2D anchor point relative to an image size and origin.",
     request_body = OriginHelperRequest,
     responses((status = 200, description = "The Origin.resolveAnchor helper result", body = HelperResult))
 )]
@@ -3347,6 +3947,7 @@ pub(crate) fn origin_resolve_anchor() {}
     path = "/bridge/Origin.resolveAnchor3d",
     tag = "Origin",
     operation_id = "Origin.resolveAnchor3d",
+    description = "Resolve a 3D anchor point relative to an image size and origin.",
     request_body = OriginHelperRequest,
     responses((status = 200, description = "The Origin.resolveAnchor3d helper result", body = HelperResult))
 )]
@@ -3358,6 +3959,7 @@ pub(crate) fn origin_resolve_anchor3d() {}
     path = "/bridge/Origin.inScreenBounds",
     tag = "Origin",
     operation_id = "Origin.inScreenBounds",
+    description = "Check whether a rotated sprite's bounds intersect the screen.",
     request_body = OriginHelperRequest,
     responses((status = 200, description = "The Origin.inScreenBounds helper result", body = HelperResult))
 )]
@@ -3369,6 +3971,7 @@ pub(crate) fn origin_in_screen_bounds() {}
     path = "/bridge/Easing.stretchEasing",
     tag = "Easing",
     operation_id = "Easing.stretchEasing",
+    description = "Evaluate an easing over a subrange by remapping normalized time before applying it.",
     request_body = EasingHelperRequest,
     responses((status = 200, description = "The Easing.stretchEasing helper result", body = HelperResult))
 )]
@@ -3380,6 +3983,7 @@ pub(crate) fn easing_stretch_easing() {}
     path = "/bridge/Easing.amplifyEasing",
     tag = "Easing",
     operation_id = "Easing.amplifyEasing",
+    description = "Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.",
     request_body = EasingHelperRequest,
     responses((status = 200, description = "The Easing.amplifyEasing helper result", body = HelperResult))
 )]
@@ -3391,6 +3995,7 @@ pub(crate) fn easing_amplify_easing() {}
     path = "/bridge/Easing.reverseEasing",
     tag = "Easing",
     operation_id = "Easing.reverseEasing",
+    description = "Time-reverse an easing function while keeping the endpoints fixed.",
     request_body = EasingHelperRequest,
     responses((status = 200, description = "The Easing.reverseEasing helper result", body = HelperResult))
 )]
@@ -3402,6 +4007,7 @@ pub(crate) fn easing_reverse_easing() {}
     path = "/bridge/Easing.mirrorEasing",
     tag = "Easing",
     operation_id = "Easing.mirrorEasing",
+    description = "Mirror an easing about t = 0.5 while keeping the endpoints fixed.",
     request_body = EasingHelperRequest,
     responses((status = 200, description = "The Easing.mirrorEasing helper result", body = HelperResult))
 )]
@@ -3413,6 +4019,7 @@ pub(crate) fn easing_mirror_easing() {}
     path = "/bridge/Easing.pingPongEasing",
     tag = "Easing",
     operation_id = "Easing.pingPongEasing",
+    description = "Run an easing forward over the first half and backward over the second.",
     request_body = EasingHelperRequest,
     responses((status = 200, description = "The Easing.pingPongEasing helper result", body = HelperResult))
 )]
@@ -3424,6 +4031,7 @@ pub(crate) fn easing_ping_pong_easing() {}
     path = "/bridge/Easing.repeatEasing",
     tag = "Easing",
     operation_id = "Easing.repeatEasing",
+    description = "Tile an easing function a number of times across normalized time.",
     request_body = EasingHelperRequest,
     responses((status = 200, description = "The Easing.repeatEasing helper result", body = HelperResult))
 )]
@@ -3435,6 +4043,7 @@ pub(crate) fn easing_repeat_easing() {}
     path = "/bridge/Easing.composeEasing",
     tag = "Easing",
     operation_id = "Easing.composeEasing",
+    description = "Compose two easing functions as outer(inner(t)).",
     request_body = EasingHelperRequest,
     responses((status = 200, description = "The Easing.composeEasing helper result", body = HelperResult))
 )]
@@ -3446,6 +4055,7 @@ pub(crate) fn easing_compose_easing() {}
     path = "/bridge/Easing.blendEasing",
     tag = "Easing",
     operation_id = "Easing.blendEasing",
+    description = "Blend the outputs of two easing functions by an amount in 0..1.",
     request_body = EasingHelperRequest,
     responses((status = 200, description = "The Easing.blendEasing helper result", body = HelperResult))
 )]
@@ -3457,6 +4067,7 @@ pub(crate) fn easing_blend_easing() {}
     path = "/bridge/Easing.bezierValue",
     tag = "Easing",
     operation_id = "Easing.bezierValue",
+    description = "Evaluate a cubic-bezier easing curve at normalized time t.",
     request_body = EasingHelperRequest,
     responses((status = 200, description = "The Easing.bezierValue helper result", body = HelperResult))
 )]
@@ -3468,6 +4079,7 @@ pub(crate) fn easing_bezier_value() {}
     path = "/bridge/Easing.amplifyBezier",
     tag = "Easing",
     operation_id = "Easing.amplifyBezier",
+    description = "Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.",
     request_body = EasingHelperRequest,
     responses((status = 200, description = "The Easing.amplifyBezier helper result", body = HelperResult))
 )]
@@ -3479,6 +4091,7 @@ pub(crate) fn easing_amplify_bezier() {}
     path = "/bridge/Easing.sampleEasing",
     tag = "Easing",
     operation_id = "Easing.sampleEasing",
+    description = "Sample a named easing function into a list of evenly spaced values.",
     request_body = EasingHelperRequest,
     responses((status = 200, description = "The Easing.sampleEasing helper result", body = HelperResult))
 )]
@@ -3490,6 +4103,7 @@ pub(crate) fn easing_sample_easing() {}
     path = "/bridge/Easing.sampleBezier",
     tag = "Easing",
     operation_id = "Easing.sampleBezier",
+    description = "Sample a cubic-bezier easing curve into a list of values.",
     request_body = EasingHelperRequest,
     responses((status = 200, description = "The Easing.sampleBezier helper result", body = HelperResult))
 )]
@@ -3501,6 +4115,7 @@ pub(crate) fn easing_sample_bezier() {}
     path = "/bridge/Easing.staggerEasing",
     tag = "Easing",
     operation_id = "Easing.staggerEasing",
+    description = "Return the stagger offset for an element index and step.",
     request_body = EasingHelperRequest,
     responses((status = 200, description = "The Easing.staggerEasing helper result", body = HelperResult))
 )]
@@ -3512,6 +4127,7 @@ pub(crate) fn easing_stagger_easing() {}
     path = "/bridge/Easing.remapEasing",
     tag = "Easing",
     operation_id = "Easing.remapEasing",
+    description = "Evaluate a piecewise easing remap defined by segments.",
     request_body = EasingHelperRequest,
     responses((status = 200, description = "The Easing.remapEasing helper result", body = HelperResult))
 )]
@@ -3523,6 +4139,7 @@ pub(crate) fn easing_remap_easing() {}
     path = "/bridge/Line3d.createEx",
     tag = "Line3d",
     operation_id = "Line3d.createEx",
+    description = "Create an extended 3D line node with separate cap, edge and thickness settings.",
     request_body = Line3dExCreateRequest,
     responses((status = 200, description = "A new extended 3D line node", body = Node3dInput))
 )]
@@ -3534,6 +4151,7 @@ pub(crate) fn line3d_create_ex() {}
     path = "/bridge/Object3d.rotationFlip",
     tag = "Object3d",
     operation_id = "Object3d.rotationFlip",
+    description = "Apply a rotation-flip operation to a sampled 3D object state.",
     request_body = Object3dRotationFlipRequest,
     responses((status = 200, description = "The updated 3D object state", body = Object3dState))
 )]
@@ -3545,6 +4163,7 @@ pub(crate) fn object3d_rotation_flip() {}
     path = "/bridge/Camera3d.toScreenSpace",
     tag = "Camera3d",
     operation_id = "Camera3d.toScreenSpace",
+    description = "Project a 3D point through the camera into screen-space x, y, depth and w.",
     request_body = Camera3dToScreenSpaceRequest,
     responses((status = 200, description = "The projected screen-space point `(x, y, depth, w)`", body = Vector4))
 )]
@@ -3556,6 +4175,7 @@ pub(crate) fn camera3d_to_screen_space() {}
     path = "/bridge/Camera3d.linearizeZ",
     tag = "Camera3d",
     operation_id = "Camera3d.linearizeZ",
+    description = "Linearize a normalized device depth value through the camera's clip planes.",
     request_body = Camera3dLinearizeZRequest,
     responses((status = 200, description = "The linearized depth", body = ScalarResult))
 )]
@@ -3567,6 +4187,7 @@ pub(crate) fn camera3d_linearize_z() {}
     path = "/bridge/Camera3d.opacityAt",
     tag = "Camera3d",
     operation_id = "Camera3d.opacityAt",
+    description = "Evaluate the camera's near/far distance fade opacity at a depth.",
     request_body = Camera3dOpacityAtRequest,
     responses((status = 200, description = "The distance fade opacity", body = ScalarResult))
 )]

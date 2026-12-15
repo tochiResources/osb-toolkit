@@ -37,7 +37,9 @@ func (r BeatmapAPIBeatDurationAtRequest) Execute() (*ScalarResult, *http.Respons
 }
 
 /*
-BeatDurationAt The beat duration at the time
+BeatDurationAt Return the beat duration in milliseconds from the timing point active at a time.
+
+Return the beat duration in milliseconds from the timing point active at a time.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return BeatmapAPIBeatDurationAtRequest
@@ -146,7 +148,9 @@ func (r BeatmapAPIBpmAtRequest) Execute() (*ScalarResult, *http.Response, error)
 }
 
 /*
-BpmAt The BPM at the time
+BpmAt Return the beats per minute from the timing point active at a time.
+
+Return the beats per minute from the timing point active at a time.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return BeatmapAPIBpmAtRequest
@@ -255,7 +259,9 @@ func (r BeatmapAPIControlPointAtRequest) Execute() (*OptionalControlPointResult,
 }
 
 /*
-ControlPointAt The active control point, if any
+ControlPointAt Return the control point active at a time, or no result when none applies.
+
+Return the control point active at a time, or no result when none applies.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return BeatmapAPIControlPointAtRequest
@@ -364,7 +370,9 @@ func (r BeatmapAPIControlPointsRequest) Execute() (*ControlPointsResult, *http.R
 }
 
 /*
-ControlPoints The beatmap's control points
+ControlPoints Return every timing and inherited control point in playback order.
+
+Return every timing and inherited control point in playback order.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return BeatmapAPIControlPointsRequest
@@ -473,7 +481,9 @@ func (r BeatmapAPIDifficultyRangeRequest) Execute() (*ScalarResult, *http.Respon
 }
 
 /*
-DifficultyRange The scaled difficulty value
+DifficultyRange Scale a difficulty setting between min, mid and max across difficulty 0..10.
+
+Scale a difficulty setting between min, mid and max across difficulty 0..10.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return BeatmapAPIDifficultyRangeRequest
@@ -582,7 +592,9 @@ func (r BeatmapAPIHitObjectCountRequest) Execute() (*ScalarResult, *http.Respons
 }
 
 /*
-HitObjectCount The number of hit objects
+HitObjectCount Return the number of hit objects in the beatmap.
+
+Return the number of hit objects in the beatmap.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return BeatmapAPIHitObjectCountRequest
@@ -691,7 +703,9 @@ func (r BeatmapAPIHitObjectsRequest) Execute() (*HitObjectsResult, *http.Respons
 }
 
 /*
-HitObjects The beatmap's hit objects
+HitObjects Return the beatmap's hit objects with their geometry, timing and sample data.
+
+Return the beatmap's hit objects with their geometry, timing and sample data.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return BeatmapAPIHitObjectsRequest
@@ -800,7 +814,9 @@ func (r BeatmapAPIInfoRequest) Execute() (*Beatmap, *http.Response, error) {
 }
 
 /*
-Info The beatmap model
+Info Return the beatmap's metadata, timing points and hit objects.
+
+Return the beatmap's metadata, timing points and hit objects.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return BeatmapAPIInfoRequest
@@ -909,7 +925,9 @@ func (r BeatmapAPITimingPointAtRequest) Execute() (*ControlPoint, *http.Response
 }
 
 /*
-TimingPointAt The active red timing point
+TimingPointAt Return the red (uninherited) timing point active at a time.
+
+Return the red (uninherited) timing point active at a time.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return BeatmapAPITimingPointAtRequest
@@ -1018,7 +1036,9 @@ func (r BeatmapAPITimingPointsRequest) Execute() (*TimingPointsResult, *http.Res
 }
 
 /*
-TimingPoints The beatmap's red timing points
+TimingPoints Return all red timing points in the beatmap.
+
+Return all red timing points in the beatmap.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return BeatmapAPITimingPointsRequest
@@ -1127,7 +1147,9 @@ func (r BeatmapAPITimingTicksRequest) Execute() (*TimingTicksResult, *http.Respo
 }
 
 /*
-TimingTicks The timing ticks in the requested range
+TimingTicks Generate snap ticks across a time range using the beatmap's timing points.
+
+Generate snap ticks across a time range using the beatmap's timing points.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return BeatmapAPITimingTicksRequest

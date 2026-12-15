@@ -143,8 +143,8 @@ public class HelpersAPI {
     }
 
     /**
-     * The shared motion-graphics helper&#39;s result
-     * 
+     * Dispatch a shared motion-graphics helper by name with a raw input object.
+     * Dispatch a shared motion-graphics helper by name with a raw input object.
      * @param helperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -161,8 +161,8 @@ public class HelpersAPI {
     }
 
     /**
-     * The shared motion-graphics helper&#39;s result
-     * 
+     * Dispatch a shared motion-graphics helper by name with a raw input object.
+     * Dispatch a shared motion-graphics helper by name with a raw input object.
      * @param helperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -180,8 +180,8 @@ public class HelpersAPI {
     }
 
     /**
-     * The shared motion-graphics helper&#39;s result (asynchronously)
-     * 
+     * Dispatch a shared motion-graphics helper by name with a raw input object. (asynchronously)
+     * Dispatch a shared motion-graphics helper by name with a raw input object.
      * @param helperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -270,8 +270,8 @@ public class HelpersAPI {
     }
 
     /**
-     * The helper&#39;s result (a command list or scalar)
-     * 
+     * Dispatch a storyboard command helper such as select, shift or merge by name.
+     * Dispatch a storyboard command helper such as select, shift or merge by name.
      * @param helperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -288,8 +288,8 @@ public class HelpersAPI {
     }
 
     /**
-     * The helper&#39;s result (a command list or scalar)
-     * 
+     * Dispatch a storyboard command helper such as select, shift or merge by name.
+     * Dispatch a storyboard command helper such as select, shift or merge by name.
      * @param helperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -307,8 +307,8 @@ public class HelpersAPI {
     }
 
     /**
-     * The helper&#39;s result (a command list or scalar) (asynchronously)
-     * 
+     * Dispatch a storyboard command helper such as select, shift or merge by name. (asynchronously)
+     * Dispatch a storyboard command helper such as select, shift or merge by name.
      * @param helperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -397,8 +397,8 @@ public class HelpersAPI {
     }
 
     /**
-     * The helper&#39;s result (a keyframe channel or vectors)
-     * 
+     * Dispatch a keyframe channel helper such as flatten, scale or align by name.
+     * Dispatch a keyframe channel helper such as flatten, scale or align by name.
      * @param helperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -415,8 +415,8 @@ public class HelpersAPI {
     }
 
     /**
-     * The helper&#39;s result (a keyframe channel or vectors)
-     * 
+     * Dispatch a keyframe channel helper such as flatten, scale or align by name.
+     * Dispatch a keyframe channel helper such as flatten, scale or align by name.
      * @param helperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -434,8 +434,8 @@ public class HelpersAPI {
     }
 
     /**
-     * The helper&#39;s result (a keyframe channel or vectors) (asynchronously)
-     * 
+     * Dispatch a keyframe channel helper such as flatten, scale or align by name. (asynchronously)
+     * Dispatch a keyframe channel helper such as flatten, scale or align by name.
      * @param helperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

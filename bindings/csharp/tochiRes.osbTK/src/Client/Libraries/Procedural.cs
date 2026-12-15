@@ -27,7 +27,7 @@ public sealed class Procedural
     public static bool InstanceOf(object value) => value is Procedural;
 
     /// <summary>
-    /// The generated sprite manifest
+    /// Generate procedural sprite resources and return the manifest of written files.
     /// </summary>
     /// <param name="Anchor">The sprite anchor in local `0..1` space.</param>
     /// <param name="BitmapSize">The source bitmap size.</param>
@@ -40,7 +40,7 @@ public sealed class Procedural
         this.Generate(new SpriteGenerateOptions { Anchor = Anchor, BitmapSize = BitmapSize, Context = Context, OutDir = OutDir, Projection = Projection, SourcePath = SourcePath });
 
     /// <summary>
-    /// The generated sprite manifest
+    /// Generate procedural sprite resources and return the manifest of written files.
     /// </summary>
     /// <param name="options">A `Procedural.generate` request.</param>
     /// <returns>The generated sprite manifest</returns>

@@ -22,7 +22,7 @@ export class Object3d {
     }
 
     /**
-     * The updated 3D node
+     * Append a child to a 3D object node and return the updated node.
      *
      * @param child The child to append.
      * @param node The node to update.
@@ -31,7 +31,7 @@ export class Object3d {
      */
     async addChild(child: Node3dInput, node: Node3dInput): Promise<Node3dInput>;
     /**
-     * The updated 3D node
+     * Append a child to a 3D object node and return the updated node.
      *
      * @param options A `Node3d.addChild` request.
      *
@@ -39,7 +39,7 @@ export class Object3d {
      */
     async addChild(options: Node3dAddChildOptions): Promise<Node3dInput>;
     /**
-     * The updated 3D node
+     * Append a child to a 3D object node and return the updated node.
      *
      * @param options A `Node3d.addChild` request.
      *
@@ -53,7 +53,7 @@ export class Object3d {
     }
 
     /**
-     * The parsed mesh node
+     * Parse a glTF binary or text mesh into a 3D mesh node.
      *
      * @param bytes The file bytes.
      *
@@ -61,7 +61,7 @@ export class Object3d {
      */
     async parseGltf(bytes: number[]): Promise<Node3dInput>;
     /**
-     * The parsed mesh node
+     * Parse a glTF binary or text mesh into a 3D mesh node.
      *
      * @param bytes The file bytes.
      * @param parseOptions Parsing/material options.
@@ -70,7 +70,7 @@ export class Object3d {
      */
     async parseGltf(bytes: number[], parseOptions: ObjParseOptionsInput): Promise<Node3dInput>;
     /**
-     * The parsed mesh node
+     * Parse a glTF binary or text mesh into a 3D mesh node.
      *
      * @param options A binary STL/GLB parsing request.
      *
@@ -78,7 +78,7 @@ export class Object3d {
      */
     async parseGltf(options: ParseBytesOptions): Promise<Node3dInput>;
     /**
-     * The parsed mesh node
+     * Parse a glTF binary or text mesh into a 3D mesh node.
      *
      * @param options A binary STL/GLB parsing request.
      *
@@ -92,7 +92,7 @@ export class Object3d {
     }
 
     /**
-     * The parsed mesh node
+     * Parse Wavefront OBJ text into a 3D mesh node.
      *
      * @param text The OBJ text.
      *
@@ -100,7 +100,7 @@ export class Object3d {
      */
     async parseObj(text: string): Promise<Node3dInput>;
     /**
-     * The parsed mesh node
+     * Parse Wavefront OBJ text into a 3D mesh node.
      *
      * @param text The OBJ text.
      * @param parseOptions Parsing/material options.
@@ -109,7 +109,7 @@ export class Object3d {
      */
     async parseObj(text: string, parseOptions: ObjParseOptionsInput): Promise<Node3dInput>;
     /**
-     * The parsed mesh node
+     * Parse Wavefront OBJ text into a 3D mesh node.
      *
      * @param options A text-based OBJ parsing request.
      *
@@ -117,7 +117,7 @@ export class Object3d {
      */
     async parseObj(options: ParseObjOptions): Promise<Node3dInput>;
     /**
-     * The parsed mesh node
+     * Parse Wavefront OBJ text into a 3D mesh node.
      *
      * @param options A text-based OBJ parsing request.
      *
@@ -131,7 +131,7 @@ export class Object3d {
     }
 
     /**
-     * The parsed mesh node
+     * Parse binary or text STL mesh data into a 3D mesh node.
      *
      * @param bytes The file bytes.
      *
@@ -139,7 +139,7 @@ export class Object3d {
      */
     async parseStl(bytes: number[]): Promise<Node3dInput>;
     /**
-     * The parsed mesh node
+     * Parse binary or text STL mesh data into a 3D mesh node.
      *
      * @param bytes The file bytes.
      * @param parseOptions Parsing/material options.
@@ -148,7 +148,7 @@ export class Object3d {
      */
     async parseStl(bytes: number[], parseOptions: ObjParseOptionsInput): Promise<Node3dInput>;
     /**
-     * The parsed mesh node
+     * Parse binary or text STL mesh data into a 3D mesh node.
      *
      * @param options A binary STL/GLB parsing request.
      *
@@ -156,7 +156,7 @@ export class Object3d {
      */
     async parseStl(options: ParseBytesOptions): Promise<Node3dInput>;
     /**
-     * The parsed mesh node
+     * Parse binary or text STL mesh data into a 3D mesh node.
      *
      * @param options A binary STL/GLB parsing request.
      *
@@ -170,7 +170,7 @@ export class Object3d {
     }
 
     /**
-     * The updated 3D object state
+     * Apply a rotation-flip operation to a sampled 3D object state.
      *
      * @param state The state to update.
      *
@@ -178,7 +178,7 @@ export class Object3d {
      */
     async rotationFlip(state: Object3dState): Promise<Object3dState>;
     /**
-     * The updated 3D object state
+     * Apply a rotation-flip operation to a sampled 3D object state.
      *
      * @param state The state to update.
      * @param flip Whether to negate the rotation.
@@ -187,7 +187,7 @@ export class Object3d {
      */
     async rotationFlip(state: Object3dState, flip: boolean | null): Promise<Object3dState>;
     /**
-     * The updated 3D object state
+     * Apply a rotation-flip operation to a sampled 3D object state.
      *
      * @param options An `Object3d.rotationFlip` request: optionally negates a state's rotation.
      *
@@ -195,7 +195,7 @@ export class Object3d {
      */
     async rotationFlip(options: Object3dRotationFlipOptions): Promise<Object3dState>;
     /**
-     * The updated 3D object state
+     * Apply a rotation-flip operation to a sampled 3D object state.
      *
      * @param options An `Object3d.rotationFlip` request: optionally negates a state's rotation.
      *
@@ -209,7 +209,7 @@ export class Object3d {
     }
 
     /**
-     * The sampled 3D object state
+     * Sample a 3D object node's world transform, opacity and depth state at a time.
      *
      * @param node The node to sample.
      * @param time The sample time in milliseconds.
@@ -218,7 +218,7 @@ export class Object3d {
      */
     async stateAt(node: Node3dInput, time: number): Promise<Object3dState>;
     /**
-     * The sampled 3D object state
+     * Sample a 3D object node's world transform, opacity and depth state at a time.
      *
      * @param options A request to sample a 3D node.
      *
@@ -226,7 +226,7 @@ export class Object3d {
      */
     async stateAt(options: Object3dStateOptions): Promise<Object3dState>;
     /**
-     * The sampled 3D object state
+     * Sample a 3D object node's world transform, opacity and depth state at a time.
      *
      * @param options A request to sample a 3D node.
      *

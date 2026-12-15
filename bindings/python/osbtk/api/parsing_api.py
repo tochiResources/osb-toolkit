@@ -62,8 +62,9 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ExportOsuResult:
-        """The serialized .osu text
+        """Serialize a beatmap model back to .osu text.
 
+        Serialize a beatmap model back to .osu text.
 
         :param export_osu_request: (required)
         :type export_osu_request: ExportOsuRequest
@@ -128,8 +129,9 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ExportOsuResult]:
-        """The serialized .osu text
+        """Serialize a beatmap model back to .osu text.
 
+        Serialize a beatmap model back to .osu text.
 
         :param export_osu_request: (required)
         :type export_osu_request: ExportOsuRequest
@@ -194,8 +196,9 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The serialized .osu text
+        """Serialize a beatmap model back to .osu text.
 
+        Serialize a beatmap model back to .osu text.
 
         :param export_osu_request: (required)
         :type export_osu_request: ExportOsuRequest
@@ -332,8 +335,9 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> OszManifest:
-        """The written archive manifest
+        """Pack the listed files into an .osz archive and return its manifest.
 
+        Pack the listed files into an .osz archive and return its manifest.
 
         :param osz_export_request: (required)
         :type osz_export_request: OszExportRequest
@@ -398,8 +402,9 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[OszManifest]:
-        """The written archive manifest
+        """Pack the listed files into an .osz archive and return its manifest.
 
+        Pack the listed files into an .osz archive and return its manifest.
 
         :param osz_export_request: (required)
         :type osz_export_request: OszExportRequest
@@ -464,8 +469,9 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The written archive manifest
+        """Pack the listed files into an .osz archive and return its manifest.
 
+        Pack the listed files into an .osz archive and return its manifest.
 
         :param osz_export_request: (required)
         :type osz_export_request: OszExportRequest
@@ -602,8 +608,9 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> OszManifest:
-        """The extracted archive manifest
+        """Extract an .osz archive into a directory and return its manifest.
 
+        Extract an .osz archive into a directory and return its manifest.
 
         :param osz_import_request: (required)
         :type osz_import_request: OszImportRequest
@@ -668,8 +675,9 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[OszManifest]:
-        """The extracted archive manifest
+        """Extract an .osz archive into a directory and return its manifest.
 
+        Extract an .osz archive into a directory and return its manifest.
 
         :param osz_import_request: (required)
         :type osz_import_request: OszImportRequest
@@ -734,8 +742,9 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The extracted archive manifest
+        """Extract an .osz archive into a directory and return its manifest.
 
+        Extract an .osz archive into a directory and return its manifest.
 
         :param osz_import_request: (required)
         :type osz_import_request: OszImportRequest
@@ -872,8 +881,9 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ParseOsbResult:
-        """The storyboard summary
+        """Parse .osb storyboard text into a sprite-count summary.
 
+        Parse .osb storyboard text into a sprite-count summary.
 
         :param text_request: (required)
         :type text_request: TextRequest
@@ -938,8 +948,9 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ParseOsbResult]:
-        """The storyboard summary
+        """Parse .osb storyboard text into a sprite-count summary.
 
+        Parse .osb storyboard text into a sprite-count summary.
 
         :param text_request: (required)
         :type text_request: TextRequest
@@ -1004,8 +1015,9 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The storyboard summary
+        """Parse .osb storyboard text into a sprite-count summary.
 
+        Parse .osb storyboard text into a sprite-count summary.
 
         :param text_request: (required)
         :type text_request: TextRequest
@@ -1142,8 +1154,9 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Beatmap:
-        """The parsed beatmap
+        """Parse .osu beatmap text into the typed beatmap model.
 
+        Parse .osu beatmap text into the typed beatmap model.
 
         :param text_request: (required)
         :type text_request: TextRequest
@@ -1208,8 +1221,9 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Beatmap]:
-        """The parsed beatmap
+        """Parse .osu beatmap text into the typed beatmap model.
 
+        Parse .osu beatmap text into the typed beatmap model.
 
         :param text_request: (required)
         :type text_request: TextRequest
@@ -1274,8 +1288,9 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The parsed beatmap
+        """Parse .osu beatmap text into the typed beatmap model.
 
+        Parse .osu beatmap text into the typed beatmap model.
 
         :param text_request: (required)
         :type text_request: TextRequest
@@ -1412,8 +1427,9 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Beatmap:
-        """The parsed beatmap
+        """Parse a .osu beatmap file into the typed beatmap model.
 
+        Parse a .osu beatmap file into the typed beatmap model.
 
         :param path_request: (required)
         :type path_request: PathRequest
@@ -1478,8 +1494,9 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Beatmap]:
-        """The parsed beatmap
+        """Parse a .osu beatmap file into the typed beatmap model.
 
+        Parse a .osu beatmap file into the typed beatmap model.
 
         :param path_request: (required)
         :type path_request: PathRequest
@@ -1544,8 +1561,9 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The parsed beatmap
+        """Parse a .osu beatmap file into the typed beatmap model.
 
+        Parse a .osu beatmap file into the typed beatmap model.
 
         :param path_request: (required)
         :type path_request: PathRequest
@@ -1682,8 +1700,9 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> PointListResult:
-        """The simplified polyline
+        """Simplify a polyline with Douglas-Peucker tolerance.
 
+        Simplify a polyline with Douglas-Peucker tolerance.
 
         :param simplify_request: (required)
         :type simplify_request: SimplifyRequest
@@ -1748,8 +1767,9 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[PointListResult]:
-        """The simplified polyline
+        """Simplify a polyline with Douglas-Peucker tolerance.
 
+        Simplify a polyline with Douglas-Peucker tolerance.
 
         :param simplify_request: (required)
         :type simplify_request: SimplifyRequest
@@ -1814,8 +1834,9 @@ class ParsingAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The simplified polyline
+        """Simplify a polyline with Douglas-Peucker tolerance.
 
+        Simplify a polyline with Douglas-Peucker tolerance.
 
         :param simplify_request: (required)
         :type simplify_request: SimplifyRequest

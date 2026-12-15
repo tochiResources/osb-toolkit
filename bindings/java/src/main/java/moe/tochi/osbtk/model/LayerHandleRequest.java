@@ -21,6 +21,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
+import moe.tochi.osbtk.model.OsbLayer;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -47,7 +49,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * Resolve (or create) a layer by name.
+ * Create or resolve a layer by name.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class LayerHandleRequest {
@@ -55,6 +57,11 @@ public class LayerHandleRequest {
   @SerializedName(SERIALIZED_NAME_NAME)
   @javax.annotation.Nonnull
   private String name;
+
+  public static final String SERIALIZED_NAME_OSB_LAYER = "osbLayer";
+  @SerializedName(SERIALIZED_NAME_OSB_LAYER)
+  @javax.annotation.Nullable
+  private OsbLayer osbLayer;
 
   public LayerHandleRequest() {
   }
@@ -78,6 +85,25 @@ public class LayerHandleRequest {
   }
 
 
+  public LayerHandleRequest osbLayer(@javax.annotation.Nullable OsbLayer osbLayer) {
+    this.osbLayer = osbLayer;
+    return this;
+  }
+
+  /**
+   * The standard osu! layer to assign when creating a custom layer. When omitted, standard layer names keep their matching layer and custom names default to &#x60;Foreground&#x60;.
+   * @return osbLayer
+   */
+  @javax.annotation.Nullable
+  public OsbLayer getOsbLayer() {
+    return osbLayer;
+  }
+
+  public void setOsbLayer(@javax.annotation.Nullable OsbLayer osbLayer) {
+    this.osbLayer = osbLayer;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -88,12 +114,24 @@ public class LayerHandleRequest {
       return false;
     }
     LayerHandleRequest layerHandleRequest = (LayerHandleRequest) o;
-    return Objects.equals(this.name, layerHandleRequest.name);
+    return Objects.equals(this.name, layerHandleRequest.name) &&
+        Objects.equals(this.osbLayer, layerHandleRequest.osbLayer);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(name);
+    return Objects.hash(name, osbLayer);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
@@ -101,6 +139,7 @@ public class LayerHandleRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class LayerHandleRequest {\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    osbLayer: ").append(toIndentedString(osbLayer)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -119,7 +158,7 @@ public class LayerHandleRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("name"));
+    openapiFields = new HashSet<String>(Arrays.asList("name", "osbLayer"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("name"));
@@ -155,6 +194,10 @@ public class LayerHandleRequest {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if (!jsonObj.get("name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
+      }
+      // validate the optional field `osbLayer`
+      if (jsonObj.get("osbLayer") != null && !jsonObj.get("osbLayer").isJsonNull()) {
+        OsbLayer.validateJsonElement(jsonObj.get("osbLayer"));
       }
   }
 

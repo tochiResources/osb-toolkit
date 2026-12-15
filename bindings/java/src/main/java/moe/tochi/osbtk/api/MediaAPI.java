@@ -149,8 +149,8 @@ public class MediaAPI {
     }
 
     /**
-     * The encoded video&#39;s metadata
-     * 
+     * Encode an image sequence into a video file and return its media metadata.
+     * Encode an image sequence into a video file and return its media metadata.
      * @param encodeVideoRequest  (required)
      * @return MediaInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -167,8 +167,8 @@ public class MediaAPI {
     }
 
     /**
-     * The encoded video&#39;s metadata
-     * 
+     * Encode an image sequence into a video file and return its media metadata.
+     * Encode an image sequence into a video file and return its media metadata.
      * @param encodeVideoRequest  (required)
      * @return ApiResponse&lt;MediaInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -186,8 +186,8 @@ public class MediaAPI {
     }
 
     /**
-     * The encoded video&#39;s metadata (asynchronously)
-     * 
+     * Encode an image sequence into a video file and return its media metadata. (asynchronously)
+     * Encode an image sequence into a video file and return its media metadata.
      * @param encodeVideoRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -276,8 +276,8 @@ public class MediaAPI {
     }
 
     /**
-     * The exported video&#39;s metadata
-     * 
+     * Render storyboard text or a model into a video file and return its media metadata.
+     * Render storyboard text or a model into a video file and return its media metadata.
      * @param storyboardVideoRequest  (required)
      * @return MediaInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -294,8 +294,8 @@ public class MediaAPI {
     }
 
     /**
-     * The exported video&#39;s metadata
-     * 
+     * Render storyboard text or a model into a video file and return its media metadata.
+     * Render storyboard text or a model into a video file and return its media metadata.
      * @param storyboardVideoRequest  (required)
      * @return ApiResponse&lt;MediaInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -313,8 +313,8 @@ public class MediaAPI {
     }
 
     /**
-     * The exported video&#39;s metadata (asynchronously)
-     * 
+     * Render storyboard text or a model into a video file and return its media metadata. (asynchronously)
+     * Render storyboard text or a model into a video file and return its media metadata.
      * @param storyboardVideoRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -403,8 +403,8 @@ public class MediaAPI {
     }
 
     /**
-     * Acknowledged
-     * 
+     * Extract the audio track from a media file to the requested output path.
+     * Extract the audio track from a media file to the requested output path.
      * @param extractAudioRequest  (required)
      * @return OkResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -421,8 +421,8 @@ public class MediaAPI {
     }
 
     /**
-     * Acknowledged
-     * 
+     * Extract the audio track from a media file to the requested output path.
+     * Extract the audio track from a media file to the requested output path.
      * @param extractAudioRequest  (required)
      * @return ApiResponse&lt;OkResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -440,8 +440,8 @@ public class MediaAPI {
     }
 
     /**
-     * Acknowledged (asynchronously)
-     * 
+     * Extract the audio track from a media file to the requested output path. (asynchronously)
+     * Extract the audio track from a media file to the requested output path.
      * @param extractAudioRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -530,8 +530,8 @@ public class MediaAPI {
     }
 
     /**
-     * The extracted frame count
-     * 
+     * Extract image frames from a video file and return the frame count.
+     * Extract image frames from a video file and return the frame count.
      * @param extractFramesRequest  (required)
      * @return FrameResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -548,8 +548,8 @@ public class MediaAPI {
     }
 
     /**
-     * The extracted frame count
-     * 
+     * Extract image frames from a video file and return the frame count.
+     * Extract image frames from a video file and return the frame count.
      * @param extractFramesRequest  (required)
      * @return ApiResponse&lt;FrameResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -567,8 +567,8 @@ public class MediaAPI {
     }
 
     /**
-     * The extracted frame count (asynchronously)
-     * 
+     * Extract image frames from a video file and return the frame count. (asynchronously)
+     * Extract image frames from a video file and return the frame count.
      * @param extractFramesRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -657,8 +657,8 @@ public class MediaAPI {
     }
 
     /**
-     * The media metadata
-     * 
+     * Read a media file&#39;s container, stream and duration metadata.
+     * Read a media file&#39;s container, stream and duration metadata.
      * @param pathRequest  (required)
      * @return MediaInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -675,8 +675,8 @@ public class MediaAPI {
     }
 
     /**
-     * The media metadata
-     * 
+     * Read a media file&#39;s container, stream and duration metadata.
+     * Read a media file&#39;s container, stream and duration metadata.
      * @param pathRequest  (required)
      * @return ApiResponse&lt;MediaInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -694,8 +694,8 @@ public class MediaAPI {
     }
 
     /**
-     * The media metadata (asynchronously)
-     * 
+     * Read a media file&#39;s container, stream and duration metadata. (asynchronously)
+     * Read a media file&#39;s container, stream and duration metadata.
      * @param pathRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

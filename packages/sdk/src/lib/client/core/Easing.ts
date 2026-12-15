@@ -19,7 +19,7 @@ export class Easing {
     }
 
     /**
-     * The Easing.amplifyBezier helper result
+     * Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
      *
      * @returns The Easing.amplifyBezier helper result
      */
@@ -28,7 +28,7 @@ export class Easing {
     }
 
     /**
-     * The Easing.amplifyEasing helper result
+     * Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
      *
      * @returns The Easing.amplifyEasing helper result
      */
@@ -37,7 +37,7 @@ export class Easing {
     }
 
     /**
-     * The Easing.bezierValue helper result
+     * Evaluate a cubic-bezier easing curve at normalized time t.
      *
      * @returns The Easing.bezierValue helper result
      */
@@ -46,7 +46,7 @@ export class Easing {
     }
 
     /**
-     * The Easing.blendEasing helper result
+     * Blend the outputs of two easing functions by an amount in 0..1.
      *
      * @returns The Easing.blendEasing helper result
      */
@@ -55,7 +55,7 @@ export class Easing {
     }
 
     /**
-     * The easing helper result
+     * Dispatch a raw easing helper by name.
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
@@ -63,7 +63,7 @@ export class Easing {
      */
     async call(name: string): Promise<unknown>;
     /**
-     * The easing helper result
+     * Dispatch a raw easing helper by name.
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
@@ -72,7 +72,7 @@ export class Easing {
      */
     async call(name: string, input: unknown): Promise<unknown>;
     /**
-     * The easing helper result
+     * Dispatch a raw easing helper by name.
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
@@ -80,7 +80,7 @@ export class Easing {
      */
     async call(options: HelperOptions): Promise<unknown>;
     /**
-     * The easing helper result
+     * Dispatch a raw easing helper by name.
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
@@ -94,7 +94,7 @@ export class Easing {
     }
 
     /**
-     * The Easing.composeEasing helper result
+     * Compose two easing functions as outer(inner(t)).
      *
      * @returns The Easing.composeEasing helper result
      */
@@ -103,7 +103,7 @@ export class Easing {
     }
 
     /**
-     * The Easing.mirrorEasing helper result
+     * Mirror an easing about t = 0.5 while keeping the endpoints fixed.
      *
      * @returns The Easing.mirrorEasing helper result
      */
@@ -112,7 +112,7 @@ export class Easing {
     }
 
     /**
-     * The Easing.pingPongEasing helper result
+     * Run an easing forward over the first half and backward over the second.
      *
      * @returns The Easing.pingPongEasing helper result
      */
@@ -121,7 +121,7 @@ export class Easing {
     }
 
     /**
-     * The Easing.remapEasing helper result
+     * Evaluate a piecewise easing remap defined by segments.
      *
      * @returns The Easing.remapEasing helper result
      */
@@ -130,7 +130,7 @@ export class Easing {
     }
 
     /**
-     * The Easing.repeatEasing helper result
+     * Tile an easing function a number of times across normalized time.
      *
      * @returns The Easing.repeatEasing helper result
      */
@@ -139,7 +139,7 @@ export class Easing {
     }
 
     /**
-     * The Easing.reverseEasing helper result
+     * Time-reverse an easing function while keeping the endpoints fixed.
      *
      * @returns The Easing.reverseEasing helper result
      */
@@ -148,7 +148,7 @@ export class Easing {
     }
 
     /**
-     * The Easing.sampleBezier helper result
+     * Sample a cubic-bezier easing curve into a list of values.
      *
      * @returns The Easing.sampleBezier helper result
      */
@@ -157,7 +157,7 @@ export class Easing {
     }
 
     /**
-     * The Easing.sampleEasing helper result
+     * Sample a named easing function into a list of evenly spaced values.
      *
      * @returns The Easing.sampleEasing helper result
      */
@@ -166,7 +166,7 @@ export class Easing {
     }
 
     /**
-     * The Easing.staggerEasing helper result
+     * Return the stagger offset for an element index and step.
      *
      * @returns The Easing.staggerEasing helper result
      */
@@ -175,7 +175,7 @@ export class Easing {
     }
 
     /**
-     * The Easing.stretchEasing helper result
+     * Evaluate an easing over a subrange by remapping normalized time before applying it.
      *
      * @returns The Easing.stretchEasing helper result
      */

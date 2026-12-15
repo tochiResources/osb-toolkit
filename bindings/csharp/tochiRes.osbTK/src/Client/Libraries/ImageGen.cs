@@ -27,7 +27,7 @@ public sealed class ImageGen
     public static bool InstanceOf(object value) => value is ImageGen;
 
     /// <summary>
-    /// The packed atlas
+    /// Pack frame images into a sprite atlas and return its frames and output metadata.
     /// </summary>
     /// <param name="MaxWidth">The maximum atlas width in pixels.</param>
     /// <param name="Output">The atlas output path.</param>
@@ -37,7 +37,7 @@ public sealed class ImageGen
         this.PackAtlas(new AtlasOptions { MaxWidth = MaxWidth, Output = Output, Paths = Paths });
 
     /// <summary>
-    /// The packed atlas
+    /// Pack frame images into a sprite atlas and return its frames and output metadata.
     /// </summary>
     /// <param name="MaxWidth">The maximum atlas width in pixels.</param>
     /// <param name="Output">The atlas output path.</param>
@@ -48,14 +48,14 @@ public sealed class ImageGen
         this.PackAtlas(new AtlasOptions { MaxWidth = MaxWidth, Output = Output, Paths = Paths, Padding = Padding });
 
     /// <summary>
-    /// The packed atlas
+    /// Pack frame images into a sprite atlas and return its frames and output metadata.
     /// </summary>
     /// <param name="options">A sprite-atlas packing request.</param>
     /// <returns>The packed atlas</returns>
     public Model.AtlasResult PackAtlas(AtlasOptions options) => api.PackAtlas(new Model.AtlasRequest(options.MaxWidth, options.Output, options.Padding, options.Paths));
 
     /// <summary>
-    /// The rendered image's metadata
+    /// Render vector shapes into an image and return its dimensions and metadata.
     /// </summary>
     /// <param name="Width">The canvas width in pixels.</param>
     /// <param name="Height">The canvas height in pixels.</param>
@@ -66,7 +66,7 @@ public sealed class ImageGen
         this.RenderShapes(new RenderShapesOptions { Width = Width, Height = Height, Shapes = Shapes, Output = Output });
 
     /// <summary>
-    /// The rendered image's metadata
+    /// Render vector shapes into an image and return its dimensions and metadata.
     /// </summary>
     /// <param name="Width">The canvas width in pixels.</param>
     /// <param name="Height">The canvas height in pixels.</param>
@@ -78,7 +78,7 @@ public sealed class ImageGen
         this.RenderShapes(new RenderShapesOptions { Width = Width, Height = Height, Shapes = Shapes, Output = Output, Background = Background });
 
     /// <summary>
-    /// The rendered image's metadata
+    /// Render vector shapes into an image and return its dimensions and metadata.
     /// </summary>
     /// <param name="Width">The canvas width in pixels.</param>
     /// <param name="Height">The canvas height in pixels.</param>
@@ -91,7 +91,7 @@ public sealed class ImageGen
         this.RenderShapes(new RenderShapesOptions { Width = Width, Height = Height, Shapes = Shapes, Output = Output, Background = Background, Supersample = Supersample });
 
     /// <summary>
-    /// The rendered image's metadata
+    /// Render vector shapes into an image and return its dimensions and metadata.
     /// </summary>
     /// <param name="options">A shape-rendering request: a canvas, a background and a shape list.</param>
     /// <returns>The rendered image's metadata</returns>

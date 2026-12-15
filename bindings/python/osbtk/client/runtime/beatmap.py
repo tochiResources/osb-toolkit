@@ -31,7 +31,7 @@ class Beatmap:
 
     @overload
     def beat_duration_at(self, beatmap: Beatmap, time: float) -> float:
-        """The beat duration at the time
+        """Return the beat duration in milliseconds from the timing point active at a time.
 
         Args:
             beatmap: The beatmap value.
@@ -44,7 +44,7 @@ class Beatmap:
 
     @overload
     def beat_duration_at(self, options: BeatmapTimeOptions) -> float:
-        """The beat duration at the time
+        """Return the beat duration in milliseconds from the timing point active at a time.
 
         Args:
             options: A `Beatmap.*` value query.
@@ -55,7 +55,7 @@ class Beatmap:
         ...
 
     def beat_duration_at(self, *args: object, **kwargs: object) -> float:
-        """The beat duration at the time
+        """Return the beat duration in milliseconds from the timing point active at a time.
 
         Returns:
             The beat duration at the time
@@ -65,7 +65,7 @@ class Beatmap:
 
     @overload
     def bpm_at(self, beatmap: Beatmap, time: float) -> float:
-        """The BPM at the time
+        """Return the beats per minute from the timing point active at a time.
 
         Args:
             beatmap: The beatmap value.
@@ -78,7 +78,7 @@ class Beatmap:
 
     @overload
     def bpm_at(self, options: BeatmapTimeOptions) -> float:
-        """The BPM at the time
+        """Return the beats per minute from the timing point active at a time.
 
         Args:
             options: A `Beatmap.*` value query.
@@ -89,7 +89,7 @@ class Beatmap:
         ...
 
     def bpm_at(self, *args: object, **kwargs: object) -> float:
-        """The BPM at the time
+        """Return the beats per minute from the timing point active at a time.
 
         Returns:
             The BPM at the time
@@ -99,7 +99,7 @@ class Beatmap:
 
     @overload
     def control_point_at(self, beatmap: Beatmap, time: float) -> OptionalControlPointResult:
-        """The active control point, if any
+        """Return the control point active at a time, or no result when none applies.
 
         Args:
             beatmap: The beatmap value.
@@ -112,7 +112,7 @@ class Beatmap:
 
     @overload
     def control_point_at(self, options: BeatmapTimeOptions) -> OptionalControlPointResult:
-        """The active control point, if any
+        """Return the control point active at a time, or no result when none applies.
 
         Args:
             options: A `Beatmap.*` value query.
@@ -123,7 +123,7 @@ class Beatmap:
         ...
 
     def control_point_at(self, *args: object, **kwargs: object) -> OptionalControlPointResult:
-        """The active control point, if any
+        """Return the control point active at a time, or no result when none applies.
 
         Returns:
             The active control point, if any
@@ -133,7 +133,7 @@ class Beatmap:
 
     @overload
     def control_points(self, beatmap: Beatmap) -> ControlPointsResult:
-        """The beatmap's control points
+        """Return every timing and inherited control point in playback order.
 
         Args:
             beatmap: The beatmap model.
@@ -145,7 +145,7 @@ class Beatmap:
 
     @overload
     def control_points(self, options: BeatmapValueOptions) -> ControlPointsResult:
-        """The beatmap's control points
+        """Return every timing and inherited control point in playback order.
 
         Args:
             options: A value request carrying a beatmap.
@@ -156,7 +156,7 @@ class Beatmap:
         ...
 
     def control_points(self, *args: object, **kwargs: object) -> ControlPointsResult:
-        """The beatmap's control points
+        """Return every timing and inherited control point in playback order.
 
         Returns:
             The beatmap's control points
@@ -166,7 +166,7 @@ class Beatmap:
 
     @overload
     def difficulty_range(self, difficulty: float, max: float, mid: float, min: float) -> float:
-        """The scaled difficulty value
+        """Scale a difficulty setting between min, mid and max across difficulty 0..10.
 
         Args:
             difficulty: The difficulty setting value in `0..=10`.
@@ -181,7 +181,7 @@ class Beatmap:
 
     @overload
     def difficulty_range(self, options: DifficultyRangeOptions) -> float:
-        """The scaled difficulty value
+        """Scale a difficulty setting between min, mid and max across difficulty 0..10.
 
         Args:
             options: A `Beatmap.difficultyRange` request.
@@ -192,7 +192,7 @@ class Beatmap:
         ...
 
     def difficulty_range(self, *args: object, **kwargs: object) -> float:
-        """The scaled difficulty value
+        """Scale a difficulty setting between min, mid and max across difficulty 0..10.
 
         Returns:
             The scaled difficulty value
@@ -202,7 +202,7 @@ class Beatmap:
 
     @overload
     def hit_object_count(self, beatmap: Beatmap) -> float:
-        """The number of hit objects
+        """Return the number of hit objects in the beatmap.
 
         Args:
             beatmap: The beatmap model.
@@ -214,7 +214,7 @@ class Beatmap:
 
     @overload
     def hit_object_count(self, options: BeatmapValueOptions) -> float:
-        """The number of hit objects
+        """Return the number of hit objects in the beatmap.
 
         Args:
             options: A value request carrying a beatmap.
@@ -225,7 +225,7 @@ class Beatmap:
         ...
 
     def hit_object_count(self, *args: object, **kwargs: object) -> float:
-        """The number of hit objects
+        """Return the number of hit objects in the beatmap.
 
         Returns:
             The number of hit objects
@@ -235,7 +235,7 @@ class Beatmap:
 
     @overload
     def hit_objects(self, beatmap: Beatmap) -> HitObjectsResult:
-        """The beatmap's hit objects
+        """Return the beatmap's hit objects with their geometry, timing and sample data.
 
         Args:
             beatmap: The beatmap model.
@@ -247,7 +247,7 @@ class Beatmap:
 
     @overload
     def hit_objects(self, options: BeatmapValueOptions) -> HitObjectsResult:
-        """The beatmap's hit objects
+        """Return the beatmap's hit objects with their geometry, timing and sample data.
 
         Args:
             options: A value request carrying a beatmap.
@@ -258,7 +258,7 @@ class Beatmap:
         ...
 
     def hit_objects(self, *args: object, **kwargs: object) -> HitObjectsResult:
-        """The beatmap's hit objects
+        """Return the beatmap's hit objects with their geometry, timing and sample data.
 
         Returns:
             The beatmap's hit objects
@@ -268,7 +268,7 @@ class Beatmap:
 
     @overload
     def info(self, beatmap: Beatmap) -> Beatmap:
-        """The beatmap model
+        """Return the beatmap's metadata, timing points and hit objects.
 
         Args:
             beatmap: The beatmap model.
@@ -280,7 +280,7 @@ class Beatmap:
 
     @overload
     def info(self, options: BeatmapValueOptions) -> Beatmap:
-        """The beatmap model
+        """Return the beatmap's metadata, timing points and hit objects.
 
         Args:
             options: A value request carrying a beatmap.
@@ -291,7 +291,7 @@ class Beatmap:
         ...
 
     def info(self, *args: object, **kwargs: object) -> Beatmap:
-        """The beatmap model
+        """Return the beatmap's metadata, timing points and hit objects.
 
         Returns:
             The beatmap model
@@ -301,7 +301,7 @@ class Beatmap:
 
     @overload
     def timing_point_at(self, beatmap: Beatmap, time: float) -> ControlPoint:
-        """The active red timing point
+        """Return the red (uninherited) timing point active at a time.
 
         Args:
             beatmap: The beatmap value.
@@ -314,7 +314,7 @@ class Beatmap:
 
     @overload
     def timing_point_at(self, options: BeatmapTimeOptions) -> ControlPoint:
-        """The active red timing point
+        """Return the red (uninherited) timing point active at a time.
 
         Args:
             options: A `Beatmap.*` value query.
@@ -325,7 +325,7 @@ class Beatmap:
         ...
 
     def timing_point_at(self, *args: object, **kwargs: object) -> ControlPoint:
-        """The active red timing point
+        """Return the red (uninherited) timing point active at a time.
 
         Returns:
             The active red timing point
@@ -335,7 +335,7 @@ class Beatmap:
 
     @overload
     def timing_points(self, beatmap: Beatmap) -> TimingPointsResult:
-        """The beatmap's red timing points
+        """Return all red timing points in the beatmap.
 
         Args:
             beatmap: The beatmap model.
@@ -347,7 +347,7 @@ class Beatmap:
 
     @overload
     def timing_points(self, options: BeatmapValueOptions) -> TimingPointsResult:
-        """The beatmap's red timing points
+        """Return all red timing points in the beatmap.
 
         Args:
             options: A value request carrying a beatmap.
@@ -358,7 +358,7 @@ class Beatmap:
         ...
 
     def timing_points(self, *args: object, **kwargs: object) -> TimingPointsResult:
-        """The beatmap's red timing points
+        """Return all red timing points in the beatmap.
 
         Returns:
             The beatmap's red timing points
@@ -368,7 +368,7 @@ class Beatmap:
 
     @overload
     def timing_ticks(self, beatmap: Beatmap, endTime: float, snapDivisor: int, startTime: float) -> TimingTicksResult:
-        """The timing ticks in the requested range
+        """Generate snap ticks across a time range using the beatmap's timing points.
 
         Args:
             beatmap: The beatmap model.
@@ -383,7 +383,7 @@ class Beatmap:
 
     @overload
     def timing_ticks(self, options: TimingTickOptions) -> TimingTicksResult:
-        """The timing ticks in the requested range
+        """Generate snap ticks across a time range using the beatmap's timing points.
 
         Args:
             options: A stateless `Beatmap.timingTicks` request.
@@ -394,7 +394,7 @@ class Beatmap:
         ...
 
     def timing_ticks(self, *args: object, **kwargs: object) -> TimingTicksResult:
-        """The timing ticks in the requested range
+        """Generate snap ticks across a time range using the beatmap's timing points.
 
         Returns:
             The timing ticks in the requested range

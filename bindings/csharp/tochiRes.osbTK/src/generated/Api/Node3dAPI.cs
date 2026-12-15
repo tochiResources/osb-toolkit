@@ -30,52 +30,61 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// The updated 3D node
+        /// Append a child node to a 3D group node and return the updated node.
         /// </summary>
+        /// <remarks>
+        /// Append a child node to a 3D group node and return the updated node.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dAddChildRequest"></param>
         /// <returns>Node3dInput</returns>
         Node3dInput AddChild(Node3dAddChildRequest node3dAddChildRequest);
 
         /// <summary>
-        /// The updated 3D node
+        /// Append a child node to a 3D group node and return the updated node.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Append a child node to a 3D group node and return the updated node.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dAddChildRequest"></param>
         /// <returns>ApiResponse of Node3dInput</returns>
         /// <summary>
-        /// An empty 3D group node
+        /// Create an empty 3D group node with an optional name and layer.
         /// </summary>
+        /// <remarks>
+        /// Create an empty 3D group node with an optional name and layer.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dCreateRequest"></param>
         /// <returns>Node3dInput</returns>
         Node3dInput Create(Node3dCreateRequest node3dCreateRequest);
 
         /// <summary>
-        /// An empty 3D group node
+        /// Create an empty 3D group node with an optional name and layer.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create an empty 3D group node with an optional name and layer.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dCreateRequest"></param>
         /// <returns>ApiResponse of Node3dInput</returns>
         /// <summary>
-        /// The node&#39;s keyframed span
+        /// Return the 3D node subtree&#39;s keyframed time span.
         /// </summary>
+        /// <remarks>
+        /// Return the 3D node subtree&#39;s keyframed time span.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dTimeRangeRequest"></param>
         /// <returns>TimeRangeResult</returns>
         TimeRangeResult TimeRange(Node3dTimeRangeRequest node3dTimeRangeRequest);
 
         /// <summary>
-        /// The node&#39;s keyframed span
+        /// Return the 3D node subtree&#39;s keyframed time span.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return the 3D node subtree&#39;s keyframed time span.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dTimeRangeRequest"></param>
@@ -90,10 +99,10 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// The updated 3D node
+        /// Append a child node to a 3D group node and return the updated node.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Append a child node to a 3D group node and return the updated node.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dAddChildRequest"></param>
@@ -102,20 +111,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Node3dInput> AddChildAsync(Node3dAddChildRequest node3dAddChildRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The updated 3D node
+        /// Append a child node to a 3D group node and return the updated node.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Append a child node to a 3D group node and return the updated node.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dAddChildRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Node3dInput)</returns>
         /// <summary>
-        /// An empty 3D group node
+        /// Create an empty 3D group node with an optional name and layer.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create an empty 3D group node with an optional name and layer.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dCreateRequest"></param>
@@ -124,20 +133,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Node3dInput> CreateAsync(Node3dCreateRequest node3dCreateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// An empty 3D group node
+        /// Create an empty 3D group node with an optional name and layer.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create an empty 3D group node with an optional name and layer.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Node3dInput)</returns>
         /// <summary>
-        /// The node&#39;s keyframed span
+        /// Return the 3D node subtree&#39;s keyframed time span.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return the 3D node subtree&#39;s keyframed time span.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dTimeRangeRequest"></param>
@@ -146,10 +155,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<TimeRangeResult> TimeRangeAsync(Node3dTimeRangeRequest node3dTimeRangeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The node&#39;s keyframed span
+        /// Return the 3D node subtree&#39;s keyframed time span.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return the 3D node subtree&#39;s keyframed time span.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dTimeRangeRequest"></param>
@@ -369,7 +378,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The updated 3D node 
+        /// Append a child node to a 3D group node and return the updated node. Append a child node to a 3D group node and return the updated node.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dAddChildRequest"></param>
@@ -381,7 +390,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The updated 3D node 
+        /// Append a child node to a 3D group node and return the updated node. Append a child node to a 3D group node and return the updated node.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dAddChildRequest"></param>
@@ -425,7 +434,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The updated 3D node 
+        /// Append a child node to a 3D group node and return the updated node. Append a child node to a 3D group node and return the updated node.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dAddChildRequest"></param>
@@ -438,7 +447,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The updated 3D node 
+        /// Append a child node to a 3D group node and return the updated node. Append a child node to a 3D group node and return the updated node.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dAddChildRequest"></param>
@@ -486,7 +495,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// An empty 3D group node 
+        /// Create an empty 3D group node with an optional name and layer. Create an empty 3D group node with an optional name and layer.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dCreateRequest"></param>
@@ -498,7 +507,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// An empty 3D group node 
+        /// Create an empty 3D group node with an optional name and layer. Create an empty 3D group node with an optional name and layer.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dCreateRequest"></param>
@@ -542,7 +551,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// An empty 3D group node 
+        /// Create an empty 3D group node with an optional name and layer. Create an empty 3D group node with an optional name and layer.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dCreateRequest"></param>
@@ -555,7 +564,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// An empty 3D group node 
+        /// Create an empty 3D group node with an optional name and layer. Create an empty 3D group node with an optional name and layer.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dCreateRequest"></param>
@@ -603,7 +612,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The node&#39;s keyframed span 
+        /// Return the 3D node subtree&#39;s keyframed time span. Return the 3D node subtree&#39;s keyframed time span.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dTimeRangeRequest"></param>
@@ -615,7 +624,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The node&#39;s keyframed span 
+        /// Return the 3D node subtree&#39;s keyframed time span. Return the 3D node subtree&#39;s keyframed time span.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dTimeRangeRequest"></param>
@@ -659,7 +668,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The node&#39;s keyframed span 
+        /// Return the 3D node subtree&#39;s keyframed time span. Return the 3D node subtree&#39;s keyframed time span.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dTimeRangeRequest"></param>
@@ -672,7 +681,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The node&#39;s keyframed span 
+        /// Return the 3D node subtree&#39;s keyframed time span. Return the 3D node subtree&#39;s keyframed time span.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dTimeRangeRequest"></param>

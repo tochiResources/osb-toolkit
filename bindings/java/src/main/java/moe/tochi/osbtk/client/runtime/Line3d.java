@@ -35,7 +35,7 @@ public final class Line3d {
     }
 
     /**
-     * A new 3D line node
+     * Create a 3D line node referencing a line texture with optional origin and bitmap size.
      *
      * @param texturePath The line texture path.
      *
@@ -46,7 +46,7 @@ public final class Line3d {
     }
 
     /**
-     * A new 3D line node
+     * Create a 3D line node referencing a line texture with optional origin and bitmap size.
      *
      * @param texturePath The line texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -58,7 +58,7 @@ public final class Line3d {
     }
 
     /**
-     * A new 3D line node
+     * Create a 3D line node referencing a line texture with optional origin and bitmap size.
      *
      * @param texturePath The line texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -71,7 +71,7 @@ public final class Line3d {
     }
 
     /**
-     * A new 3D line node
+     * Create a 3D line node referencing a line texture with optional origin and bitmap size.
      *
      * @param options A `Line3d.create` request.
      *
@@ -85,7 +85,7 @@ public final class Line3d {
     }
 
     /**
-     * A new extended 3D line node
+     * Create an extended 3D line node with separate cap, edge and thickness settings.
      *
      * @param texturePath The body texture path.
      *
@@ -96,7 +96,7 @@ public final class Line3d {
     }
 
     /**
-     * A new extended 3D line node
+     * Create an extended 3D line node with separate cap, edge and thickness settings.
      *
      * @param texturePath The body texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -108,7 +108,7 @@ public final class Line3d {
     }
 
     /**
-     * A new extended 3D line node
+     * Create an extended 3D line node with separate cap, edge and thickness settings.
      *
      * @param texturePath The body texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -121,7 +121,7 @@ public final class Line3d {
     }
 
     /**
-     * A new extended 3D line node
+     * Create an extended 3D line node with separate cap, edge and thickness settings.
      *
      * @param texturePath The body texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -135,7 +135,7 @@ public final class Line3d {
     }
 
     /**
-     * A new extended 3D line node
+     * Create an extended 3D line node with separate cap, edge and thickness settings.
      *
      * @param texturePath The body texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -150,7 +150,7 @@ public final class Line3d {
     }
 
     /**
-     * A new extended 3D line node
+     * Create an extended 3D line node with separate cap, edge and thickness settings.
      *
      * @param texturePath The body texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -166,7 +166,7 @@ public final class Line3d {
     }
 
     /**
-     * A new extended 3D line node
+     * Create an extended 3D line node with separate cap, edge and thickness settings.
      *
      * @param texturePath The body texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -183,7 +183,7 @@ public final class Line3d {
     }
 
     /**
-     * A new extended 3D line node
+     * Create an extended 3D line node with separate cap, edge and thickness settings.
      *
      * @param texturePath The body texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -201,7 +201,7 @@ public final class Line3d {
     }
 
     /**
-     * A new extended 3D line node
+     * Create an extended 3D line node with separate cap, edge and thickness settings.
      *
      * @param texturePath The body texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -220,7 +220,7 @@ public final class Line3d {
     }
 
     /**
-     * A new extended 3D line node
+     * Create an extended 3D line node with separate cap, edge and thickness settings.
      *
      * @param texturePath The body texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -240,7 +240,7 @@ public final class Line3d {
     }
 
     /**
-     * A new extended 3D line node
+     * Create an extended 3D line node with separate cap, edge and thickness settings.
      *
      * @param texturePath The body texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -261,7 +261,7 @@ public final class Line3d {
     }
 
     /**
-     * A new extended 3D line node
+     * Create an extended 3D line node with separate cap, edge and thickness settings.
      *
      * @param texturePath The body texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -283,7 +283,7 @@ public final class Line3d {
     }
 
     /**
-     * A new extended 3D line node
+     * Create an extended 3D line node with separate cap, edge and thickness settings.
      *
      * @param options A `Line3d.createEx` request (extended line with separate start/end thickness).
      *

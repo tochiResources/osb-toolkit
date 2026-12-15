@@ -33,7 +33,7 @@ public final class Triangle3d {
     }
 
     /**
-     * A new 3D triangle node
+     * Create a 3D triangle node with optional texture, origin and bitmap size.
      *
      * @param texturePath The triangle texture path.
      *
@@ -44,7 +44,7 @@ public final class Triangle3d {
     }
 
     /**
-     * A new 3D triangle node
+     * Create a 3D triangle node with optional texture, origin and bitmap size.
      *
      * @param texturePath The triangle texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -56,7 +56,7 @@ public final class Triangle3d {
     }
 
     /**
-     * A new 3D triangle node
+     * Create a 3D triangle node with optional texture, origin and bitmap size.
      *
      * @param texturePath The triangle texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -69,7 +69,7 @@ public final class Triangle3d {
     }
 
     /**
-     * A new 3D triangle node
+     * Create a 3D triangle node with optional texture, origin and bitmap size.
      *
      * @param options A `Triangle3d.create` request.
      *

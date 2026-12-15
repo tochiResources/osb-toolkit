@@ -56,8 +56,9 @@ class AudioAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> AudioDurationResult:
-        """The loaded audio duration
+        """Return the duration of the runtime's loaded audio in milliseconds.
 
+        Return the duration of the runtime's loaded audio in milliseconds.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -118,8 +119,9 @@ class AudioAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[AudioDurationResult]:
-        """The loaded audio duration
+        """Return the duration of the runtime's loaded audio in milliseconds.
 
+        Return the duration of the runtime's loaded audio in milliseconds.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -180,8 +182,9 @@ class AudioAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The loaded audio duration
+        """Return the duration of the runtime's loaded audio in milliseconds.
 
+        Return the duration of the runtime's loaded audio in milliseconds.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -299,8 +302,9 @@ class AudioAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> FftResult:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from a WAV file at a time with the requested bin count.
 
+        Sample FFT magnitudes from a WAV file at a time with the requested bin count.
 
         :param fft_request: (required)
         :type fft_request: FftRequest
@@ -365,8 +369,9 @@ class AudioAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[FftResult]:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from a WAV file at a time with the requested bin count.
 
+        Sample FFT magnitudes from a WAV file at a time with the requested bin count.
 
         :param fft_request: (required)
         :type fft_request: FftRequest
@@ -431,8 +436,9 @@ class AudioAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from a WAV file at a time with the requested bin count.
 
+        Sample FFT magnitudes from a WAV file at a time with the requested bin count.
 
         :param fft_request: (required)
         :type fft_request: FftRequest
@@ -569,8 +575,9 @@ class AudioAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> FftResult:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
 
+        Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
 
         :param get_fft_request: (required)
         :type get_fft_request: GetFftRequest
@@ -635,8 +642,9 @@ class AudioAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[FftResult]:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
 
+        Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
 
         :param get_fft_request: (required)
         :type get_fft_request: GetFftRequest
@@ -701,8 +709,9 @@ class AudioAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
 
+        Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
 
         :param get_fft_request: (required)
         :type get_fft_request: GetFftRequest
@@ -839,8 +848,9 @@ class AudioAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ScalarResult:
-        """The FFT frequency in hertz
+        """Return the dominant or custom FFT frequency in hertz.
 
+        Return the dominant or custom FFT frequency in hertz.
 
         :param fft_frequency_request: (required)
         :type fft_frequency_request: FftFrequencyRequest
@@ -905,8 +915,9 @@ class AudioAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ScalarResult]:
-        """The FFT frequency in hertz
+        """Return the dominant or custom FFT frequency in hertz.
 
+        Return the dominant or custom FFT frequency in hertz.
 
         :param fft_frequency_request: (required)
         :type fft_frequency_request: FftFrequencyRequest
@@ -971,8 +982,9 @@ class AudioAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The FFT frequency in hertz
+        """Return the dominant or custom FFT frequency in hertz.
 
+        Return the dominant or custom FFT frequency in hertz.
 
         :param fft_frequency_request: (required)
         :type fft_frequency_request: FftFrequencyRequest

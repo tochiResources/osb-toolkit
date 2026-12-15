@@ -18,7 +18,7 @@ export class ControlPoint {
     }
 
     /**
-     * The BPM for the control point
+     * Return the control point's effective beats per minute.
      *
      * @returns The BPM for the control point
      */
@@ -27,7 +27,7 @@ export class ControlPoint {
     }
 
     /**
-     * Whether the control point is inherited
+     * Return whether the control point is inherited rather than a red timing point.
      *
      * @returns Whether the control point is inherited
      */

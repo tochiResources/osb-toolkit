@@ -25,7 +25,7 @@ func IsHelpers(value any) bool {
 	return ok
 }
 
-// Call: The shared motion-graphics helper's result
+// Call: Dispatch a shared motion-graphics helper by name with a raw input object.
 //
 // ctx: The request context.
 // options: A motion-graphics helper call: a helper `name` plus its input.
@@ -43,7 +43,7 @@ func (c *Helpers) Call(ctx context.Context, options osbClient.HelperOptions) (an
 	return value.Value, resp, nil
 }
 
-// Commands: The helper's result (a command list or scalar)
+// Commands: Dispatch a storyboard command helper such as select, shift or merge by name.
 //
 // ctx: The request context.
 // options: A motion-graphics helper call: a helper `name` plus its input.
@@ -61,7 +61,7 @@ func (c *Helpers) Commands(ctx context.Context, options osbClient.HelperOptions)
 	return value.Value, resp, nil
 }
 
-// Keyframes: The helper's result (a keyframe channel or vectors)
+// Keyframes: Dispatch a keyframe channel helper such as flatten, scale or align by name.
 //
 // ctx: The request context.
 // options: A motion-graphics helper call: a helper `name` plus its input.

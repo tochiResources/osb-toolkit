@@ -30,18 +30,21 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// The generated sprite manifest
+        /// Generate procedural sprite resources and return the manifest of written files.
         /// </summary>
+        /// <remarks>
+        /// Generate procedural sprite resources and return the manifest of written files.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteGenerateRequest"></param>
         /// <returns>SpriteManifestResult</returns>
         SpriteManifestResult Generate(SpriteGenerateRequest spriteGenerateRequest);
 
         /// <summary>
-        /// The generated sprite manifest
+        /// Generate procedural sprite resources and return the manifest of written files.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Generate procedural sprite resources and return the manifest of written files.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteGenerateRequest"></param>
@@ -56,10 +59,10 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// The generated sprite manifest
+        /// Generate procedural sprite resources and return the manifest of written files.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Generate procedural sprite resources and return the manifest of written files.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteGenerateRequest"></param>
@@ -68,10 +71,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<SpriteManifestResult> GenerateAsync(SpriteGenerateRequest spriteGenerateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The generated sprite manifest
+        /// Generate procedural sprite resources and return the manifest of written files.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Generate procedural sprite resources and return the manifest of written files.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteGenerateRequest"></param>
@@ -291,7 +294,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The generated sprite manifest 
+        /// Generate procedural sprite resources and return the manifest of written files. Generate procedural sprite resources and return the manifest of written files.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteGenerateRequest"></param>
@@ -303,7 +306,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The generated sprite manifest 
+        /// Generate procedural sprite resources and return the manifest of written files. Generate procedural sprite resources and return the manifest of written files.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteGenerateRequest"></param>
@@ -347,7 +350,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The generated sprite manifest 
+        /// Generate procedural sprite resources and return the manifest of written files. Generate procedural sprite resources and return the manifest of written files.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteGenerateRequest"></param>
@@ -360,7 +363,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The generated sprite manifest 
+        /// Generate procedural sprite resources and return the manifest of written files. Generate procedural sprite resources and return the manifest of written files.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="spriteGenerateRequest"></param>

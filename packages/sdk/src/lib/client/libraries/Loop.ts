@@ -21,7 +21,7 @@ export class Loop {
     }
 
     /**
-     * The detected loop period, if any
+     * Detect a repeating loop period in a channel or sample sequence.
      *
      * @param maxPeriod Maximum candidate period.
      * @param minPeriod Minimum candidate period.
@@ -32,7 +32,7 @@ export class Loop {
      */
     async detect(maxPeriod: number, minPeriod: number, samples: LoopSampleInput[], tolerance: number): Promise<LoopDetectResult>;
     /**
-     * The detected loop period, if any
+     * Detect a repeating loop period in a channel or sample sequence.
      *
      * @param options A `Loop.detect` request.
      *
@@ -40,7 +40,7 @@ export class Loop {
      */
     async detect(options: LoopDetectOptions): Promise<LoopDetectResult>;
     /**
-     * The detected loop period, if any
+     * Detect a repeating loop period in a channel or sample sequence.
      *
      * @param options A `Loop.detect` request.
      *

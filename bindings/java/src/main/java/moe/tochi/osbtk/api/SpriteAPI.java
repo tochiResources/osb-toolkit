@@ -161,8 +161,8 @@ public class SpriteAPI {
     }
 
     /**
-     * Whether any commands were cleared
-     * 
+     * Remove all commands from the sprite and report whether any were cleared.
+     * Remove all commands from the sprite and report whether any were cleared.
      * @param spriteClearRequest  (required)
      * @return BoolResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -179,8 +179,8 @@ public class SpriteAPI {
     }
 
     /**
-     * Whether any commands were cleared
-     * 
+     * Remove all commands from the sprite and report whether any were cleared.
+     * Remove all commands from the sprite and report whether any were cleared.
      * @param spriteClearRequest  (required)
      * @return ApiResponse&lt;BoolResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -198,8 +198,8 @@ public class SpriteAPI {
     }
 
     /**
-     * Whether any commands were cleared (asynchronously)
-     * 
+     * Remove all commands from the sprite and report whether any were cleared. (asynchronously)
+     * Remove all commands from the sprite and report whether any were cleared.
      * @param spriteClearRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -288,8 +288,8 @@ public class SpriteAPI {
     }
 
     /**
-     * Whether any commands were cleared
-     * 
+     * Clear sprite commands matching a kind, time range or selector.
+     * Clear sprite commands matching a kind, time range or selector.
      * @param spriteClearCommandsRequest  (required)
      * @return BoolResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -306,8 +306,8 @@ public class SpriteAPI {
     }
 
     /**
-     * Whether any commands were cleared
-     * 
+     * Clear sprite commands matching a kind, time range or selector.
+     * Clear sprite commands matching a kind, time range or selector.
      * @param spriteClearCommandsRequest  (required)
      * @return ApiResponse&lt;BoolResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -325,8 +325,8 @@ public class SpriteAPI {
     }
 
     /**
-     * Whether any commands were cleared (asynchronously)
-     * 
+     * Clear sprite commands matching a kind, time range or selector. (asynchronously)
+     * Clear sprite commands matching a kind, time range or selector.
      * @param spriteClearCommandsRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -415,8 +415,8 @@ public class SpriteAPI {
     }
 
     /**
-     * Acknowledged
-     * 
+     * Append a typed sprite command such as move, scale, fade or parameter.
+     * Append a typed sprite command such as move, scale, fade or parameter.
      * @param commandRequest  (required)
      * @return OkResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -433,8 +433,8 @@ public class SpriteAPI {
     }
 
     /**
-     * Acknowledged
-     * 
+     * Append a typed sprite command such as move, scale, fade or parameter.
+     * Append a typed sprite command such as move, scale, fade or parameter.
      * @param commandRequest  (required)
      * @return ApiResponse&lt;OkResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -452,8 +452,8 @@ public class SpriteAPI {
     }
 
     /**
-     * Acknowledged (asynchronously)
-     * 
+     * Append a typed sprite command such as move, scale, fade or parameter. (asynchronously)
+     * Append a typed sprite command such as move, scale, fade or parameter.
      * @param commandRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -542,8 +542,8 @@ public class SpriteAPI {
     }
 
     /**
-     * The sprite&#39;s command counts, costs, bounds and diagnostics
-     * 
+     * Return command counts, costs, bounds and diagnostics for the sprite.
+     * Return command counts, costs, bounds and diagnostics for the sprite.
      * @param handleRequest  (required)
      * @return SpriteCommandStats
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -560,8 +560,8 @@ public class SpriteAPI {
     }
 
     /**
-     * The sprite&#39;s command counts, costs, bounds and diagnostics
-     * 
+     * Return command counts, costs, bounds and diagnostics for the sprite.
+     * Return command counts, costs, bounds and diagnostics for the sprite.
      * @param handleRequest  (required)
      * @return ApiResponse&lt;SpriteCommandStats&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -579,8 +579,8 @@ public class SpriteAPI {
     }
 
     /**
-     * The sprite&#39;s command counts, costs, bounds and diagnostics (asynchronously)
-     * 
+     * Return command counts, costs, bounds and diagnostics for the sprite. (asynchronously)
+     * Return command counts, costs, bounds and diagnostics for the sprite.
      * @param handleRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -669,8 +669,8 @@ public class SpriteAPI {
     }
 
     /**
-     * The sprite&#39;s commands, loops and triggers
-     * 
+     * Return the sprite&#39;s top-level commands, loop groups and trigger groups.
+     * Return the sprite&#39;s top-level commands, loop groups and trigger groups.
      * @param handleRequest  (required)
      * @return SpriteCommandsResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -687,8 +687,8 @@ public class SpriteAPI {
     }
 
     /**
-     * The sprite&#39;s commands, loops and triggers
-     * 
+     * Return the sprite&#39;s top-level commands, loop groups and trigger groups.
+     * Return the sprite&#39;s top-level commands, loop groups and trigger groups.
      * @param handleRequest  (required)
      * @return ApiResponse&lt;SpriteCommandsResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -706,8 +706,8 @@ public class SpriteAPI {
     }
 
     /**
-     * The sprite&#39;s commands, loops and triggers (asynchronously)
-     * 
+     * Return the sprite&#39;s top-level commands, loop groups and trigger groups. (asynchronously)
+     * Return the sprite&#39;s top-level commands, loop groups and trigger groups.
      * @param handleRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -796,8 +796,8 @@ public class SpriteAPI {
     }
 
     /**
-     * Acknowledged
-     * 
+     * Close the most recent loop or trigger command group on the sprite.
+     * Close the most recent loop or trigger command group on the sprite.
      * @param handleRequest  (required)
      * @return OkResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -814,8 +814,8 @@ public class SpriteAPI {
     }
 
     /**
-     * Acknowledged
-     * 
+     * Close the most recent loop or trigger command group on the sprite.
+     * Close the most recent loop or trigger command group on the sprite.
      * @param handleRequest  (required)
      * @return ApiResponse&lt;OkResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -833,8 +833,8 @@ public class SpriteAPI {
     }
 
     /**
-     * Acknowledged (asynchronously)
-     * 
+     * Close the most recent loop or trigger command group on the sprite. (asynchronously)
+     * Close the most recent loop or trigger command group on the sprite.
      * @param handleRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -923,8 +923,8 @@ public class SpriteAPI {
     }
 
     /**
-     * Whether the sprite&#39;s sampled bounds intersect the screen
-     * 
+     * Check whether the sprite&#39;s sampled bounds intersect the screen at a time.
+     * Check whether the sprite&#39;s sampled bounds intersect the screen at a time.
      * @param spriteBoundsRequest  (required)
      * @return BoolResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -941,8 +941,8 @@ public class SpriteAPI {
     }
 
     /**
-     * Whether the sprite&#39;s sampled bounds intersect the screen
-     * 
+     * Check whether the sprite&#39;s sampled bounds intersect the screen at a time.
+     * Check whether the sprite&#39;s sampled bounds intersect the screen at a time.
      * @param spriteBoundsRequest  (required)
      * @return ApiResponse&lt;BoolResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -960,8 +960,8 @@ public class SpriteAPI {
     }
 
     /**
-     * Whether the sprite&#39;s sampled bounds intersect the screen (asynchronously)
-     * 
+     * Check whether the sprite&#39;s sampled bounds intersect the screen at a time. (asynchronously)
+     * Check whether the sprite&#39;s sampled bounds intersect the screen at a time.
      * @param spriteBoundsRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1050,8 +1050,8 @@ public class SpriteAPI {
     }
 
     /**
-     * The sprite&#39;s initial state
-     * 
+     * Return the sprite&#39;s identifier, texture, origin and initial state.
+     * Return the sprite&#39;s identifier, texture, origin and initial state.
      * @param handleRequest  (required)
      * @return SpriteInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1068,8 +1068,8 @@ public class SpriteAPI {
     }
 
     /**
-     * The sprite&#39;s initial state
-     * 
+     * Return the sprite&#39;s identifier, texture, origin and initial state.
+     * Return the sprite&#39;s identifier, texture, origin and initial state.
      * @param handleRequest  (required)
      * @return ApiResponse&lt;SpriteInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1087,8 +1087,8 @@ public class SpriteAPI {
     }
 
     /**
-     * The sprite&#39;s initial state (asynchronously)
-     * 
+     * Return the sprite&#39;s identifier, texture, origin and initial state. (asynchronously)
+     * Return the sprite&#39;s identifier, texture, origin and initial state.
      * @param handleRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1177,8 +1177,8 @@ public class SpriteAPI {
     }
 
     /**
-     * Whether any command is active at the time
-     * 
+     * Return whether any sprite command is active at the requested time.
+     * Return whether any sprite command is active at the requested time.
      * @param spriteTimeRequest  (required)
      * @return BoolResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1195,8 +1195,8 @@ public class SpriteAPI {
     }
 
     /**
-     * Whether any command is active at the time
-     * 
+     * Return whether any sprite command is active at the requested time.
+     * Return whether any sprite command is active at the requested time.
      * @param spriteTimeRequest  (required)
      * @return ApiResponse&lt;BoolResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1214,8 +1214,8 @@ public class SpriteAPI {
     }
 
     /**
-     * Whether any command is active at the time (asynchronously)
-     * 
+     * Return whether any sprite command is active at the requested time. (asynchronously)
+     * Return whether any sprite command is active at the requested time.
      * @param spriteTimeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1304,8 +1304,8 @@ public class SpriteAPI {
     }
 
     /**
-     * Acknowledged
-     * 
+     * Set whether the sprite is excluded from storyboard output.
+     * Set whether the sprite is excluded from storyboard output.
      * @param spriteExcludeRequest  (required)
      * @return OkResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1322,8 +1322,8 @@ public class SpriteAPI {
     }
 
     /**
-     * Acknowledged
-     * 
+     * Set whether the sprite is excluded from storyboard output.
+     * Set whether the sprite is excluded from storyboard output.
      * @param spriteExcludeRequest  (required)
      * @return ApiResponse&lt;OkResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1341,8 +1341,8 @@ public class SpriteAPI {
     }
 
     /**
-     * Acknowledged (asynchronously)
-     * 
+     * Set whether the sprite is excluded from storyboard output. (asynchronously)
+     * Set whether the sprite is excluded from storyboard output.
      * @param spriteExcludeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1431,8 +1431,8 @@ public class SpriteAPI {
     }
 
     /**
-     * The updated sprite state
-     * 
+     * Update the sprite&#39;s initial texture, origin, position, transform or flags.
+     * Update the sprite&#39;s initial texture, origin, position, transform or flags.
      * @param spriteInitialStateRequest  (required)
      * @return SpriteInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1449,8 +1449,8 @@ public class SpriteAPI {
     }
 
     /**
-     * The updated sprite state
-     * 
+     * Update the sprite&#39;s initial texture, origin, position, transform or flags.
+     * Update the sprite&#39;s initial texture, origin, position, transform or flags.
      * @param spriteInitialStateRequest  (required)
      * @return ApiResponse&lt;SpriteInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1468,8 +1468,8 @@ public class SpriteAPI {
     }
 
     /**
-     * The updated sprite state (asynchronously)
-     * 
+     * Update the sprite&#39;s initial texture, origin, position, transform or flags. (asynchronously)
+     * Update the sprite&#39;s initial texture, origin, position, transform or flags.
      * @param spriteInitialStateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1558,8 +1558,8 @@ public class SpriteAPI {
     }
 
     /**
-     * Acknowledged
-     * 
+     * Set the sprite&#39;s display name.
+     * Set the sprite&#39;s display name.
      * @param spriteNameRequest  (required)
      * @return OkResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1576,8 +1576,8 @@ public class SpriteAPI {
     }
 
     /**
-     * Acknowledged
-     * 
+     * Set the sprite&#39;s display name.
+     * Set the sprite&#39;s display name.
      * @param spriteNameRequest  (required)
      * @return ApiResponse&lt;OkResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1595,8 +1595,8 @@ public class SpriteAPI {
     }
 
     /**
-     * Acknowledged (asynchronously)
-     * 
+     * Set the sprite&#39;s display name. (asynchronously)
+     * Set the sprite&#39;s display name.
      * @param spriteNameRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1685,8 +1685,8 @@ public class SpriteAPI {
     }
 
     /**
-     * Acknowledged
-     * 
+     * Start a loop command group on the sprite with a count and start time.
+     * Start a loop command group on the sprite with a count and start time.
      * @param startLoopGroupRequest  (required)
      * @return OkResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1703,8 +1703,8 @@ public class SpriteAPI {
     }
 
     /**
-     * Acknowledged
-     * 
+     * Start a loop command group on the sprite with a count and start time.
+     * Start a loop command group on the sprite with a count and start time.
      * @param startLoopGroupRequest  (required)
      * @return ApiResponse&lt;OkResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1722,8 +1722,8 @@ public class SpriteAPI {
     }
 
     /**
-     * Acknowledged (asynchronously)
-     * 
+     * Start a loop command group on the sprite with a count and start time. (asynchronously)
+     * Start a loop command group on the sprite with a count and start time.
      * @param startLoopGroupRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1812,8 +1812,8 @@ public class SpriteAPI {
     }
 
     /**
-     * Acknowledged
-     * 
+     * Start a trigger command group on the sprite with a name, time span and group id.
+     * Start a trigger command group on the sprite with a name, time span and group id.
      * @param startTriggerGroupRequest  (required)
      * @return OkResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1830,8 +1830,8 @@ public class SpriteAPI {
     }
 
     /**
-     * Acknowledged
-     * 
+     * Start a trigger command group on the sprite with a name, time span and group id.
+     * Start a trigger command group on the sprite with a name, time span and group id.
      * @param startTriggerGroupRequest  (required)
      * @return ApiResponse&lt;OkResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1849,8 +1849,8 @@ public class SpriteAPI {
     }
 
     /**
-     * Acknowledged (asynchronously)
-     * 
+     * Start a trigger command group on the sprite with a name, time span and group id. (asynchronously)
+     * Start a trigger command group on the sprite with a name, time span and group id.
      * @param startTriggerGroupRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1939,8 +1939,8 @@ public class SpriteAPI {
     }
 
     /**
-     * The sampled sprite state
-     * 
+     * Sample the sprite&#39;s position, scale, rotation, opacity, color and flags at a time.
+     * Sample the sprite&#39;s position, scale, rotation, opacity, color and flags at a time.
      * @param spriteTimeRequest  (required)
      * @return SpriteState
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1957,8 +1957,8 @@ public class SpriteAPI {
     }
 
     /**
-     * The sampled sprite state
-     * 
+     * Sample the sprite&#39;s position, scale, rotation, opacity, color and flags at a time.
+     * Sample the sprite&#39;s position, scale, rotation, opacity, color and flags at a time.
      * @param spriteTimeRequest  (required)
      * @return ApiResponse&lt;SpriteState&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1976,8 +1976,8 @@ public class SpriteAPI {
     }
 
     /**
-     * The sampled sprite state (asynchronously)
-     * 
+     * Sample the sprite&#39;s position, scale, rotation, opacity, color and flags at a time. (asynchronously)
+     * Sample the sprite&#39;s position, scale, rotation, opacity, color and flags at a time.
      * @param spriteTimeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -2066,8 +2066,8 @@ public class SpriteAPI {
     }
 
     /**
-     * The sprite&#39;s command time span
-     * 
+     * Return the sprite&#39;s effective command time span.
+     * Return the sprite&#39;s effective command time span.
      * @param handleRequest  (required)
      * @return TimeRangeResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2084,8 +2084,8 @@ public class SpriteAPI {
     }
 
     /**
-     * The sprite&#39;s command time span
-     * 
+     * Return the sprite&#39;s effective command time span.
+     * Return the sprite&#39;s effective command time span.
      * @param handleRequest  (required)
      * @return ApiResponse&lt;TimeRangeResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2103,8 +2103,8 @@ public class SpriteAPI {
     }
 
     /**
-     * The sprite&#39;s command time span (asynchronously)
-     * 
+     * Return the sprite&#39;s effective command time span. (asynchronously)
+     * Return the sprite&#39;s effective command time span.
      * @param handleRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -2193,8 +2193,8 @@ public class SpriteAPI {
     }
 
     /**
-     * The sprite&#39;s &#x60;.osb&#x60; text
-     * 
+     * Write the sprite as .osb text using optional writer settings.
+     * Write the sprite as .osb text using optional writer settings.
      * @param spriteWriteOsbRequest  (required)
      * @return StringResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2211,8 +2211,8 @@ public class SpriteAPI {
     }
 
     /**
-     * The sprite&#39;s &#x60;.osb&#x60; text
-     * 
+     * Write the sprite as .osb text using optional writer settings.
+     * Write the sprite as .osb text using optional writer settings.
      * @param spriteWriteOsbRequest  (required)
      * @return ApiResponse&lt;StringResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2230,8 +2230,8 @@ public class SpriteAPI {
     }
 
     /**
-     * The sprite&#39;s &#x60;.osb&#x60; text (asynchronously)
-     * 
+     * Write the sprite as .osb text using optional writer settings. (asynchronously)
+     * Write the sprite as .osb text using optional writer settings.
      * @param spriteWriteOsbRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

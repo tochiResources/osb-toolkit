@@ -24,7 +24,7 @@ func IsImage(value any) bool {
 	return ok
 }
 
-// Info: The image's metadata
+// Info: Read an image's dimensions and format metadata from a file path.
 //
 // ctx: The request context.
 // options: A request carrying a single file path.
@@ -35,7 +35,7 @@ func (c *Image) Info(ctx context.Context, options osbClient.PathOptions) (*osbtk
 	return c.api.Info(ctx).PathRequest(*body).Execute()
 }
 
-// Process: The processed image's metadata
+// Process: Apply image filters, transforms and effects and write the result to an output path.
 //
 // ctx: The request context.
 // options: An image processing request: read `path`, apply `options`, write `output`.

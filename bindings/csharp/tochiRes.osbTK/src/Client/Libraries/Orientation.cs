@@ -27,7 +27,7 @@ public sealed class Orientation
     public static bool InstanceOf(object value) => value is Orientation;
 
     /// <summary>
-    /// The resolved screen rotation and scale
+    /// Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
     /// </summary>
     /// <param name="Context">The projected sprite context.</param>
     /// <param name="Orientation">The orientation algorithm.</param>
@@ -36,7 +36,7 @@ public sealed class Orientation
         this.Resolve(new OrientationResolveOptions { Context = Context, Orientation = Orientation });
 
     /// <summary>
-    /// The resolved screen rotation and scale
+    /// Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
     /// </summary>
     /// <param name="options">An `Orientation.resolve` request.</param>
     /// <returns>The resolved screen rotation and scale</returns>

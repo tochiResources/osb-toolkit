@@ -30,35 +30,41 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// The BPM for the control point
+        /// Return the control point&#39;s effective beats per minute.
         /// </summary>
+        /// <remarks>
+        /// Return the control point&#39;s effective beats per minute.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="controlPointValueRequest"></param>
         /// <returns>ScalarResult</returns>
         ScalarResult Bpm(ControlPointValueRequest controlPointValueRequest);
 
         /// <summary>
-        /// The BPM for the control point
+        /// Return the control point&#39;s effective beats per minute.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return the control point&#39;s effective beats per minute.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="controlPointValueRequest"></param>
         /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
-        /// Whether the control point is inherited
+        /// Return whether the control point is inherited rather than a red timing point.
         /// </summary>
+        /// <remarks>
+        /// Return whether the control point is inherited rather than a red timing point.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="controlPointValueRequest"></param>
         /// <returns>BoolResult</returns>
         BoolResult IsInherited(ControlPointValueRequest controlPointValueRequest);
 
         /// <summary>
-        /// Whether the control point is inherited
+        /// Return whether the control point is inherited rather than a red timing point.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return whether the control point is inherited rather than a red timing point.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="controlPointValueRequest"></param>
@@ -73,10 +79,10 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// The BPM for the control point
+        /// Return the control point&#39;s effective beats per minute.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return the control point&#39;s effective beats per minute.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="controlPointValueRequest"></param>
@@ -85,20 +91,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<ScalarResult> BpmAsync(ControlPointValueRequest controlPointValueRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The BPM for the control point
+        /// Return the control point&#39;s effective beats per minute.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return the control point&#39;s effective beats per minute.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="controlPointValueRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
-        /// Whether the control point is inherited
+        /// Return whether the control point is inherited rather than a red timing point.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return whether the control point is inherited rather than a red timing point.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="controlPointValueRequest"></param>
@@ -107,10 +113,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<BoolResult> IsInheritedAsync(ControlPointValueRequest controlPointValueRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Whether the control point is inherited
+        /// Return whether the control point is inherited rather than a red timing point.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return whether the control point is inherited rather than a red timing point.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="controlPointValueRequest"></param>
@@ -330,7 +336,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The BPM for the control point 
+        /// Return the control point&#39;s effective beats per minute. Return the control point&#39;s effective beats per minute.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="controlPointValueRequest"></param>
@@ -342,7 +348,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The BPM for the control point 
+        /// Return the control point&#39;s effective beats per minute. Return the control point&#39;s effective beats per minute.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="controlPointValueRequest"></param>
@@ -386,7 +392,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The BPM for the control point 
+        /// Return the control point&#39;s effective beats per minute. Return the control point&#39;s effective beats per minute.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="controlPointValueRequest"></param>
@@ -399,7 +405,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The BPM for the control point 
+        /// Return the control point&#39;s effective beats per minute. Return the control point&#39;s effective beats per minute.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="controlPointValueRequest"></param>
@@ -447,7 +453,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Whether the control point is inherited 
+        /// Return whether the control point is inherited rather than a red timing point. Return whether the control point is inherited rather than a red timing point.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="controlPointValueRequest"></param>
@@ -459,7 +465,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Whether the control point is inherited 
+        /// Return whether the control point is inherited rather than a red timing point. Return whether the control point is inherited rather than a red timing point.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="controlPointValueRequest"></param>
@@ -503,7 +509,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Whether the control point is inherited 
+        /// Return whether the control point is inherited rather than a red timing point. Return whether the control point is inherited rather than a red timing point.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="controlPointValueRequest"></param>
@@ -516,7 +522,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Whether the control point is inherited 
+        /// Return whether the control point is inherited rather than a red timing point. Return whether the control point is inherited rather than a red timing point.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="controlPointValueRequest"></param>

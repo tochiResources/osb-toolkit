@@ -23,7 +23,7 @@ export class Procedural {
     }
 
     /**
-     * The generated sprite manifest
+     * Generate procedural sprite resources and return the manifest of written files.
      *
      * @param anchor The sprite anchor in local `0..1` space.
      * @param bitmapSize The source bitmap size.
@@ -36,7 +36,7 @@ export class Procedural {
      */
     async generate(anchor: number[], bitmapSize: Vector2, context: ProjectionContextInput, outDir: string, projection: SpriteProjectionInput, sourcePath: string): Promise<SpriteManifestResult>;
     /**
-     * The generated sprite manifest
+     * Generate procedural sprite resources and return the manifest of written files.
      *
      * @param options A `Procedural.generate` request.
      *
@@ -44,7 +44,7 @@ export class Procedural {
      */
     async generate(options: SpriteGenerateOptions): Promise<SpriteManifestResult>;
     /**
-     * The generated sprite manifest
+     * Generate procedural sprite resources and return the manifest of written files.
      *
      * @param options A `Procedural.generate` request.
      *

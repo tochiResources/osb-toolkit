@@ -27,7 +27,7 @@ public sealed class Text
     public static bool InstanceOf(object value) => value is Text;
 
     /// <summary>
-    /// The laid-out glyphs
+    /// Lay out text against a bitmap glyph atlas and return positioned glyphs.
     /// </summary>
     /// <param name="Atlas">The glyph atlas.</param>
     /// <param name="Text">The text.</param>
@@ -36,7 +36,7 @@ public sealed class Text
         this.Layout(new TextLayoutOptions { Atlas = Atlas, Text = Text });
 
     /// <summary>
-    /// The laid-out glyphs
+    /// Lay out text against a bitmap glyph atlas and return positioned glyphs.
     /// </summary>
     /// <param name="Atlas">The glyph atlas.</param>
     /// <param name="Text">The text.</param>
@@ -46,14 +46,14 @@ public sealed class Text
         this.Layout(new TextLayoutOptions { Atlas = Atlas, Text = Text, LayoutOptions = LayoutOptions });
 
     /// <summary>
-    /// The laid-out glyphs
+    /// Lay out text against a bitmap glyph atlas and return positioned glyphs.
     /// </summary>
     /// <param name="options">A text layout/plane request.</param>
     /// <returns>The laid-out glyphs</returns>
     public Model.TextLayoutResult Layout(TextLayoutOptions options) => api.Layout(new Model.TextLayoutRequest(options.Atlas, options.LayoutOptions, options.Text));
 
     /// <summary>
-    /// A text node ready for a scene
+    /// Create a 3D text node ready to add to a scene from laid-out glyphs.
     /// </summary>
     /// <param name="Atlas">The glyph atlas.</param>
     /// <param name="Text">The text.</param>
@@ -62,7 +62,7 @@ public sealed class Text
         this.Plane(new TextLayoutOptions { Atlas = Atlas, Text = Text });
 
     /// <summary>
-    /// A text node ready for a scene
+    /// Create a 3D text node ready to add to a scene from laid-out glyphs.
     /// </summary>
     /// <param name="Atlas">The glyph atlas.</param>
     /// <param name="Text">The text.</param>
@@ -72,7 +72,7 @@ public sealed class Text
         this.Plane(new TextLayoutOptions { Atlas = Atlas, Text = Text, LayoutOptions = LayoutOptions });
 
     /// <summary>
-    /// A text node ready for a scene
+    /// Create a 3D text node ready to add to a scene from laid-out glyphs.
     /// </summary>
     /// <param name="options">A text layout/plane request.</param>
     /// <returns>A text node ready for a scene</returns>

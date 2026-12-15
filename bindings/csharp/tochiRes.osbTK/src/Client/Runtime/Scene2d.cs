@@ -27,7 +27,7 @@ public sealed class Scene2d
     public static bool InstanceOf(object value) => value is Scene2d;
 
     /// <summary>
-    /// The updated scene
+    /// Append a child node to a 2D scene and return the updated scene.
     /// </summary>
     /// <param name="Child">The node to append.</param>
     /// <param name="Scene">The scene to update.</param>
@@ -36,27 +36,27 @@ public sealed class Scene2d
         this.AddChild(new Scene2dAddChildOptions { Child = Child, Scene = Scene });
 
     /// <summary>
-    /// The updated scene
+    /// Append a child node to a 2D scene and return the updated scene.
     /// </summary>
     /// <param name="options">A `Scene2d.addChild` request: append a node to a scene's root.</param>
     /// <returns>The updated scene</returns>
     public Model.Scene2dInput AddChild(Scene2dAddChildOptions options) => api.AddChild(new Model.Scene2dAddChildRequest(options.Child, options.Scene));
 
     /// <summary>
-    /// A new 2D camera value
+    /// Create an empty 2D camera value for a 2D scene.
     /// </summary>
     /// <returns>A new 2D camera value</returns>
     public Model.Camera2dInput CreateCamera() => api.CreateCamera();
 
     /// <summary>
-    /// A new group node
+    /// Create a 2D group node for a scene with an optional layer and name.
     /// </summary>
     /// <returns>A new group node</returns>
     public Model.Node2dInput CreateNode() =>
         this.CreateNode(new Scene2dCreateNodeOptions {  });
 
     /// <summary>
-    /// A new group node
+    /// Create a 2D group node for a scene with an optional layer and name.
     /// </summary>
     /// <param name="Layer">The `layer` value.</param>
     /// <returns>A new group node</returns>
@@ -64,7 +64,7 @@ public sealed class Scene2d
         this.CreateNode(new Scene2dCreateNodeOptions { Layer = Layer });
 
     /// <summary>
-    /// A new group node
+    /// Create a 2D group node for a scene with an optional layer and name.
     /// </summary>
     /// <param name="Layer">The `layer` value.</param>
     /// <param name="Name">A label for debugging.</param>
@@ -73,14 +73,14 @@ public sealed class Scene2d
         this.CreateNode(new Scene2dCreateNodeOptions { Layer = Layer, Name = Name });
 
     /// <summary>
-    /// A new group node
+    /// Create a 2D group node for a scene with an optional layer and name.
     /// </summary>
     /// <param name="options">A `Scene2d.createNode` request: an empty group node.</param>
     /// <returns>A new group node</returns>
     public Model.Node2dInput CreateNode(Scene2dCreateNodeOptions options) => api.CreateNode(new Model.Scene2dCreateNodeRequest(options.Layer, options.Name));
 
     /// <summary>
-    /// A new sprite node
+    /// Create a 2D sprite node for a scene with a texture path, origin and optional position.
     /// </summary>
     /// <param name="Origin">The sprite anchor origin.</param>
     /// <param name="TexturePath">The texture path (relative to the mapset).</param>
@@ -89,7 +89,7 @@ public sealed class Scene2d
         this.CreateSprite(new Scene2dCreateSpriteOptions { Origin = Origin, TexturePath = TexturePath });
 
     /// <summary>
-    /// A new sprite node
+    /// Create a 2D sprite node for a scene with a texture path, origin and optional position.
     /// </summary>
     /// <param name="Origin">The sprite anchor origin.</param>
     /// <param name="TexturePath">The texture path (relative to the mapset).</param>
@@ -99,14 +99,14 @@ public sealed class Scene2d
         this.CreateSprite(new Scene2dCreateSpriteOptions { Origin = Origin, TexturePath = TexturePath, Additive = Additive });
 
     /// <summary>
-    /// A new sprite node
+    /// Create a 2D sprite node for a scene with a texture path, origin and optional position.
     /// </summary>
     /// <param name="options">A `Scene2d.createSprite` request: a sprite leaf.</param>
     /// <returns>A new sprite node</returns>
     public Model.Node2dInput CreateSprite(Scene2dCreateSpriteOptions options) => api.CreateSprite(new Model.Scene2dCreateSpriteRequest(options.Additive, options.Origin, options.TexturePath));
 
     /// <summary>
-    /// The baked 2D storyboard
+    /// Bake a 2D scene of animated nodes into a storyboard model.
     /// </summary>
     /// <param name="Input">The 2D scene.</param>
     /// <returns>The baked 2D storyboard</returns>
@@ -114,14 +114,14 @@ public sealed class Scene2d
         this.Generate(new Scene2dGenerateOptions { Input = Input });
 
     /// <summary>
-    /// The baked 2D storyboard
+    /// Bake a 2D scene of animated nodes into a storyboard model.
     /// </summary>
     /// <param name="options">A `Scene2d.generate` request: a plain 2D scene.</param>
     /// <returns>The baked 2D storyboard</returns>
     public Model.Storyboard Generate(Scene2dGenerateOptions options) => api.Generate(new Model.Scene2dGenerateRequest(options.Input));
 
     /// <summary>
-    /// The scene's keyframed span
+    /// Return the 2D scene's keyframed time span.
     /// </summary>
     /// <param name="Scene">The scene to inspect.</param>
     /// <returns>The scene's keyframed span</returns>
@@ -129,7 +129,7 @@ public sealed class Scene2d
         this.TimeRange(new Scene2dTimeRangeOptions { Scene = Scene });
 
     /// <summary>
-    /// The scene's keyframed span
+    /// Return the 2D scene's keyframed time span.
     /// </summary>
     /// <param name="options">A `Scene2d.timeRange` request: read a scene's keyframed span.</param>
     /// <returns>The scene's keyframed span</returns>

@@ -26,7 +26,7 @@ export class Scene3d {
     }
 
     /**
-     * The updated scene
+     * Append a child node to a 3D scene and return the updated scene.
      *
      * @param child The node to append.
      * @param scene The scene to update.
@@ -35,7 +35,7 @@ export class Scene3d {
      */
     async addChild(child: Node3dInput, scene: Scene3dInput): Promise<Scene3dInput>;
     /**
-     * The updated scene
+     * Append a child node to a 3D scene and return the updated scene.
      *
      * @param options A `Scene3d.addChild` request: append a node to a scene's root list.
      *
@@ -43,7 +43,7 @@ export class Scene3d {
      */
     async addChild(options: Scene3dAddChildOptions): Promise<Scene3dInput>;
     /**
-     * The updated scene
+     * Append a child node to a 3D scene and return the updated scene.
      *
      * @param options A `Scene3d.addChild` request: append a node to a scene's root list.
      *
@@ -57,13 +57,13 @@ export class Scene3d {
     }
 
     /**
-     * A new 3D camera value
+     * Create an empty 3D camera value of the requested kind.
      *
      * @returns A new 3D camera value
      */
     async createCamera(): Promise<Camera3dInput>;
     /**
-     * A new 3D camera value
+     * Create an empty 3D camera value of the requested kind.
      *
      * @param kind The `kind` value.
      *
@@ -71,7 +71,7 @@ export class Scene3d {
      */
     async createCamera(kind: Camera3dKind | null): Promise<Camera3dInput>;
     /**
-     * A new 3D camera value
+     * Create an empty 3D camera value of the requested kind.
      *
      * @param options A `Camera3d.create` request.
      *
@@ -79,7 +79,7 @@ export class Scene3d {
      */
     async createCamera(options: Camera3dCreateOptions): Promise<Camera3dInput>;
     /**
-     * A new 3D camera value
+     * Create an empty 3D camera value of the requested kind.
      *
      * @param options A `Camera3d.create` request.
      *
@@ -93,7 +93,7 @@ export class Scene3d {
     }
 
     /**
-     * A new 3D line node
+     * Create a 3D line node for a scene with optional thickness and bitmap size.
      *
      * @param texturePath The line texture path.
      *
@@ -101,7 +101,7 @@ export class Scene3d {
      */
     async createLine(texturePath: string): Promise<Node3dInput>;
     /**
-     * A new 3D line node
+     * Create a 3D line node for a scene with optional thickness and bitmap size.
      *
      * @param texturePath The line texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -110,7 +110,7 @@ export class Scene3d {
      */
     async createLine(texturePath: string, bitmapSize: number[] | null): Promise<Node3dInput>;
     /**
-     * A new 3D line node
+     * Create a 3D line node for a scene with optional thickness and bitmap size.
      *
      * @param texturePath The line texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -120,7 +120,7 @@ export class Scene3d {
      */
     async createLine(texturePath: string, bitmapSize: number[] | null, origin: number | null): Promise<Node3dInput>;
     /**
-     * A new 3D line node
+     * Create a 3D line node for a scene with optional thickness and bitmap size.
      *
      * @param options A `Line3d.create` request.
      *
@@ -128,7 +128,7 @@ export class Scene3d {
      */
     async createLine(options: Line3dCreateOptions): Promise<Node3dInput>;
     /**
-     * A new 3D line node
+     * Create a 3D line node for a scene with optional thickness and bitmap size.
      *
      * @param options A `Line3d.create` request.
      *
@@ -142,13 +142,13 @@ export class Scene3d {
     }
 
     /**
-     * A new 3D mesh node
+     * Create a 3D mesh node for a scene with optional texture and bitmap size.
      *
      * @returns A new 3D mesh node
      */
     async createMesh(): Promise<Node3dInput>;
     /**
-     * A new 3D mesh node
+     * Create a 3D mesh node for a scene with optional texture and bitmap size.
      *
      * @param name A label for debugging.
      *
@@ -156,7 +156,7 @@ export class Scene3d {
      */
     async createMesh(name: string | null): Promise<Node3dInput>;
     /**
-     * A new 3D mesh node
+     * Create a 3D mesh node for a scene with optional texture and bitmap size.
      *
      * @param options A `Mesh3d.create` request.
      *
@@ -164,7 +164,7 @@ export class Scene3d {
      */
     async createMesh(options: Mesh3dCreateOptions): Promise<Node3dInput>;
     /**
-     * A new 3D mesh node
+     * Create a 3D mesh node for a scene with optional texture and bitmap size.
      *
      * @param options A `Mesh3d.create` request.
      *
@@ -178,13 +178,13 @@ export class Scene3d {
     }
 
     /**
-     * A new 3D node
+     * Create an empty 3D group node for a scene with optional layer and name.
      *
      * @returns A new 3D node
      */
     async createNode(): Promise<Node3dInput>;
     /**
-     * A new 3D node
+     * Create an empty 3D group node for a scene with optional layer and name.
      *
      * @param layer The `layer` value.
      *
@@ -192,7 +192,7 @@ export class Scene3d {
      */
     async createNode(layer: OsbLayer | null): Promise<Node3dInput>;
     /**
-     * A new 3D node
+     * Create an empty 3D group node for a scene with optional layer and name.
      *
      * @param layer The `layer` value.
      * @param name A label for debugging.
@@ -201,7 +201,7 @@ export class Scene3d {
      */
     async createNode(layer: OsbLayer | null, name: string | null): Promise<Node3dInput>;
     /**
-     * A new 3D node
+     * Create an empty 3D group node for a scene with optional layer and name.
      *
      * @param options A `Node3d.create` request: an empty group node.
      *
@@ -209,7 +209,7 @@ export class Scene3d {
      */
     async createNode(options: Node3dCreateOptions): Promise<Node3dInput>;
     /**
-     * A new 3D node
+     * Create an empty 3D group node for a scene with optional layer and name.
      *
      * @param options A `Node3d.create` request: an empty group node.
      *
@@ -223,7 +223,7 @@ export class Scene3d {
     }
 
     /**
-     * A new 3D sprite node
+     * Create a 3D sprite node for a scene with a texture path and optional origin.
      *
      * @param texturePath The sprite texture path.
      *
@@ -231,7 +231,7 @@ export class Scene3d {
      */
     async createSprite(texturePath: string): Promise<Node3dInput>;
     /**
-     * A new 3D sprite node
+     * Create a 3D sprite node for a scene with a texture path and optional origin.
      *
      * @param texturePath The sprite texture path.
      * @param additive Whether the sprite composites additively.
@@ -240,7 +240,7 @@ export class Scene3d {
      */
     async createSprite(texturePath: string, additive: boolean | null): Promise<Node3dInput>;
     /**
-     * A new 3D sprite node
+     * Create a 3D sprite node for a scene with a texture path and optional origin.
      *
      * @param texturePath The sprite texture path.
      * @param additive Whether the sprite composites additively.
@@ -250,7 +250,7 @@ export class Scene3d {
      */
     async createSprite(texturePath: string, additive: boolean | null, origin: number | null): Promise<Node3dInput>;
     /**
-     * A new 3D sprite node
+     * Create a 3D sprite node for a scene with a texture path and optional origin.
      *
      * @param options A `Scene3d.createSprite` request: a sprite node.
      *
@@ -258,7 +258,7 @@ export class Scene3d {
      */
     async createSprite(options: Scene3dCreateSpriteOptions): Promise<Node3dInput>;
     /**
-     * A new 3D sprite node
+     * Create a 3D sprite node for a scene with a texture path and optional origin.
      *
      * @param options A `Scene3d.createSprite` request: a sprite node.
      *
@@ -272,7 +272,7 @@ export class Scene3d {
     }
 
     /**
-     * A new 3D triangle node
+     * Create a 3D triangle node for a scene with a texture path and optional origin.
      *
      * @param texturePath The triangle texture path.
      *
@@ -280,7 +280,7 @@ export class Scene3d {
      */
     async createTriangle(texturePath: string): Promise<Node3dInput>;
     /**
-     * A new 3D triangle node
+     * Create a 3D triangle node for a scene with a texture path and optional origin.
      *
      * @param texturePath The triangle texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -289,7 +289,7 @@ export class Scene3d {
      */
     async createTriangle(texturePath: string, bitmapSize: number[] | null): Promise<Node3dInput>;
     /**
-     * A new 3D triangle node
+     * Create a 3D triangle node for a scene with a texture path and optional origin.
      *
      * @param texturePath The triangle texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -299,7 +299,7 @@ export class Scene3d {
      */
     async createTriangle(texturePath: string, bitmapSize: number[] | null, origin: number | null): Promise<Node3dInput>;
     /**
-     * A new 3D triangle node
+     * Create a 3D triangle node for a scene with a texture path and optional origin.
      *
      * @param options A `Triangle3d.create` request.
      *
@@ -307,7 +307,7 @@ export class Scene3d {
      */
     async createTriangle(options: Triangle3dCreateOptions): Promise<Node3dInput>;
     /**
-     * A new 3D triangle node
+     * Create a 3D triangle node for a scene with a texture path and optional origin.
      *
      * @param options A `Triangle3d.create` request.
      *
@@ -321,7 +321,7 @@ export class Scene3d {
     }
 
     /**
-     * Baked command spans
+     * Bake a 3D scene into a storyboard model with resolved command spans.
      *
      * @param input The 3D scene.
      *
@@ -329,7 +329,7 @@ export class Scene3d {
      */
     async generate(input: Scene3dInput): Promise<BakedStoryboard>;
     /**
-     * Baked command spans
+     * Bake a 3D scene into a storyboard model with resolved command spans.
      *
      * @param options A `Scene3d.generate` request: a plain 3D scene.
      *
@@ -337,7 +337,7 @@ export class Scene3d {
      */
     async generate(options: Scene3dGenerateOptions): Promise<BakedStoryboard>;
     /**
-     * Baked command spans
+     * Bake a 3D scene into a storyboard model with resolved command spans.
      *
      * @param options A `Scene3d.generate` request: a plain 3D scene.
      *
@@ -351,7 +351,7 @@ export class Scene3d {
     }
 
     /**
-     * The scene's keyframed span
+     * Return the 3D scene's keyframed time span.
      *
      * @param scene The scene to inspect.
      *
@@ -359,7 +359,7 @@ export class Scene3d {
      */
     async timeRange(scene: Scene3dInput): Promise<Scene3dTimeRangeResult>;
     /**
-     * The scene's keyframed span
+     * Return the 3D scene's keyframed time span.
      *
      * @param options A `Scene3d.timeRange` request: read a scene's keyframed span.
      *
@@ -367,7 +367,7 @@ export class Scene3d {
      */
     async timeRange(options: Scene3dTimeRangeOptions): Promise<Scene3dTimeRangeResult>;
     /**
-     * The scene's keyframed span
+     * Return the 3D scene's keyframed time span.
      *
      * @param options A `Scene3d.timeRange` request: read a scene's keyframed span.
      *

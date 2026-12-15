@@ -144,8 +144,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.adjustHue helper result
-     * 
+     * Rotate a color&#39;s HSL hue by the given angle in degrees.
+     * Rotate a color&#39;s HSL hue by the given angle in degrees.
      * @param colorRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -162,8 +162,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.adjustHue helper result
-     * 
+     * Rotate a color&#39;s HSL hue by the given angle in degrees.
+     * Rotate a color&#39;s HSL hue by the given angle in degrees.
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -181,8 +181,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.adjustHue helper result (asynchronously)
-     * 
+     * Rotate a color&#39;s HSL hue by the given angle in degrees. (asynchronously)
+     * Rotate a color&#39;s HSL hue by the given angle in degrees.
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -271,8 +271,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.apply helper result
-     * 
+     * Apply a named color operation to a single color.
+     * Apply a named color operation to a single color.
      * @param colorRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -289,8 +289,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.apply helper result
-     * 
+     * Apply a named color operation to a single color.
+     * Apply a named color operation to a single color.
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -308,8 +308,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.apply helper result (asynchronously)
-     * 
+     * Apply a named color operation to a single color. (asynchronously)
+     * Apply a named color operation to a single color.
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -398,8 +398,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.applyChannel helper result
-     * 
+     * Apply a named color operation to every keyframe in a color channel.
+     * Apply a named color operation to every keyframe in a color channel.
      * @param colorRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -416,8 +416,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.applyChannel helper result
-     * 
+     * Apply a named color operation to every keyframe in a color channel.
+     * Apply a named color operation to every keyframe in a color channel.
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -435,8 +435,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.applyChannel helper result (asynchronously)
-     * 
+     * Apply a named color operation to every keyframe in a color channel. (asynchronously)
+     * Apply a named color operation to every keyframe in a color channel.
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -525,8 +525,8 @@ public class ColorAPI {
     }
 
     /**
-     * The color helper result
-     * 
+     * Dispatch a raw color helper by name.
+     * Dispatch a raw color helper by name.
      * @param helperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -543,8 +543,8 @@ public class ColorAPI {
     }
 
     /**
-     * The color helper result
-     * 
+     * Dispatch a raw color helper by name.
+     * Dispatch a raw color helper by name.
      * @param helperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -562,8 +562,8 @@ public class ColorAPI {
     }
 
     /**
-     * The color helper result (asynchronously)
-     * 
+     * Dispatch a raw color helper by name. (asynchronously)
+     * Dispatch a raw color helper by name.
      * @param helperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -652,8 +652,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.complement helper result
-     * 
+     * Return the color with its HSL hue rotated by 180 degrees.
+     * Return the color with its HSL hue rotated by 180 degrees.
      * @param colorRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -670,8 +670,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.complement helper result
-     * 
+     * Return the color with its HSL hue rotated by 180 degrees.
+     * Return the color with its HSL hue rotated by 180 degrees.
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -689,8 +689,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.complement helper result (asynchronously)
-     * 
+     * Return the color with its HSL hue rotated by 180 degrees. (asynchronously)
+     * Return the color with its HSL hue rotated by 180 degrees.
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -779,8 +779,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.darken helper result
-     * 
+     * Reduce a color&#39;s HSL lightness by the given amount.
+     * Reduce a color&#39;s HSL lightness by the given amount.
      * @param colorRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -797,8 +797,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.darken helper result
-     * 
+     * Reduce a color&#39;s HSL lightness by the given amount.
+     * Reduce a color&#39;s HSL lightness by the given amount.
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -816,8 +816,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.darken helper result (asynchronously)
-     * 
+     * Reduce a color&#39;s HSL lightness by the given amount. (asynchronously)
+     * Reduce a color&#39;s HSL lightness by the given amount.
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -906,8 +906,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.desaturate helper result
-     * 
+     * Reduce a color&#39;s HSL saturation by the given amount.
+     * Reduce a color&#39;s HSL saturation by the given amount.
      * @param colorRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -924,8 +924,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.desaturate helper result
-     * 
+     * Reduce a color&#39;s HSL saturation by the given amount.
+     * Reduce a color&#39;s HSL saturation by the given amount.
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -943,8 +943,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.desaturate helper result (asynchronously)
-     * 
+     * Reduce a color&#39;s HSL saturation by the given amount. (asynchronously)
+     * Reduce a color&#39;s HSL saturation by the given amount.
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1033,8 +1033,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.fade helper result
-     * 
+     * Set a color&#39;s alpha channel to the given alpha value.
+     * Set a color&#39;s alpha channel to the given alpha value.
      * @param colorRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1051,8 +1051,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.fade helper result
-     * 
+     * Set a color&#39;s alpha channel to the given alpha value.
+     * Set a color&#39;s alpha channel to the given alpha value.
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1070,8 +1070,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.fade helper result (asynchronously)
-     * 
+     * Set a color&#39;s alpha channel to the given alpha value. (asynchronously)
+     * Set a color&#39;s alpha channel to the given alpha value.
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1160,8 +1160,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.fadeIn helper result
-     * 
+     * Raise a color&#39;s alpha channel by the given amount.
+     * Raise a color&#39;s alpha channel by the given amount.
      * @param colorRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1178,8 +1178,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.fadeIn helper result
-     * 
+     * Raise a color&#39;s alpha channel by the given amount.
+     * Raise a color&#39;s alpha channel by the given amount.
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1197,8 +1197,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.fadeIn helper result (asynchronously)
-     * 
+     * Raise a color&#39;s alpha channel by the given amount. (asynchronously)
+     * Raise a color&#39;s alpha channel by the given amount.
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1287,8 +1287,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.fadeOut helper result
-     * 
+     * Lower a color&#39;s alpha channel by the given amount.
+     * Lower a color&#39;s alpha channel by the given amount.
      * @param colorRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1305,8 +1305,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.fadeOut helper result
-     * 
+     * Lower a color&#39;s alpha channel by the given amount.
+     * Lower a color&#39;s alpha channel by the given amount.
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1324,8 +1324,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.fadeOut helper result (asynchronously)
-     * 
+     * Lower a color&#39;s alpha channel by the given amount. (asynchronously)
+     * Lower a color&#39;s alpha channel by the given amount.
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1414,8 +1414,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.fromSpace helper result
-     * 
+     * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
+     * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      * @param colorRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1432,8 +1432,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.fromSpace helper result
-     * 
+     * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
+     * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1451,8 +1451,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.fromSpace helper result (asynchronously)
-     * 
+     * Convert an (x, y, z, w) tuple from the chosen color space back to a color. (asynchronously)
+     * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1541,8 +1541,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.gradient helper result
-     * 
+     * Sample a multi-stop gradient at a normalized time in the chosen color space.
+     * Sample a multi-stop gradient at a normalized time in the chosen color space.
      * @param colorRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1559,8 +1559,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.gradient helper result
-     * 
+     * Sample a multi-stop gradient at a normalized time in the chosen color space.
+     * Sample a multi-stop gradient at a normalized time in the chosen color space.
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1578,8 +1578,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.gradient helper result (asynchronously)
-     * 
+     * Sample a multi-stop gradient at a normalized time in the chosen color space. (asynchronously)
+     * Sample a multi-stop gradient at a normalized time in the chosen color space.
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1668,8 +1668,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.gradientChannel helper result
-     * 
+     * Build a color keyframe channel by sampling a gradient across a time range.
+     * Build a color keyframe channel by sampling a gradient across a time range.
      * @param colorRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1686,8 +1686,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.gradientChannel helper result
-     * 
+     * Build a color keyframe channel by sampling a gradient across a time range.
+     * Build a color keyframe channel by sampling a gradient across a time range.
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1705,8 +1705,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.gradientChannel helper result (asynchronously)
-     * 
+     * Build a color keyframe channel by sampling a gradient across a time range. (asynchronously)
+     * Build a color keyframe channel by sampling a gradient across a time range.
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1795,8 +1795,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.grayscale helper result
-     * 
+     * Drop HSL saturation to zero while preserving lightness and alpha.
+     * Drop HSL saturation to zero while preserving lightness and alpha.
      * @param colorRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1813,8 +1813,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.grayscale helper result
-     * 
+     * Drop HSL saturation to zero while preserving lightness and alpha.
+     * Drop HSL saturation to zero while preserving lightness and alpha.
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1832,8 +1832,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.grayscale helper result (asynchronously)
-     * 
+     * Drop HSL saturation to zero while preserving lightness and alpha. (asynchronously)
+     * Drop HSL saturation to zero while preserving lightness and alpha.
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1922,8 +1922,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.invert helper result
-     * 
+     * Invert RGB channels while keeping alpha unchanged.
+     * Invert RGB channels while keeping alpha unchanged.
      * @param colorRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1940,8 +1940,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.invert helper result
-     * 
+     * Invert RGB channels while keeping alpha unchanged.
+     * Invert RGB channels while keeping alpha unchanged.
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1959,8 +1959,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.invert helper result (asynchronously)
-     * 
+     * Invert RGB channels while keeping alpha unchanged. (asynchronously)
+     * Invert RGB channels while keeping alpha unchanged.
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -2049,8 +2049,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.lighten helper result
-     * 
+     * Raise a color&#39;s HSL lightness by the given amount.
+     * Raise a color&#39;s HSL lightness by the given amount.
      * @param colorRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2067,8 +2067,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.lighten helper result
-     * 
+     * Raise a color&#39;s HSL lightness by the given amount.
+     * Raise a color&#39;s HSL lightness by the given amount.
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2086,8 +2086,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.lighten helper result (asynchronously)
-     * 
+     * Raise a color&#39;s HSL lightness by the given amount. (asynchronously)
+     * Raise a color&#39;s HSL lightness by the given amount.
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -2176,8 +2176,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.mix helper result
-     * 
+     * Blend two colors using a weighted mix that accounts for alpha.
+     * Blend two colors using a weighted mix that accounts for alpha.
      * @param colorRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2194,8 +2194,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.mix helper result
-     * 
+     * Blend two colors using a weighted mix that accounts for alpha.
+     * Blend two colors using a weighted mix that accounts for alpha.
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2213,8 +2213,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.mix helper result (asynchronously)
-     * 
+     * Blend two colors using a weighted mix that accounts for alpha. (asynchronously)
+     * Blend two colors using a weighted mix that accounts for alpha.
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -2303,8 +2303,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.offset helper result
-     * 
+     * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
+     * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      * @param colorRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2321,8 +2321,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.offset helper result
-     * 
+     * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
+     * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2340,8 +2340,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.offset helper result (asynchronously)
-     * 
+     * Add a per-component (x, y, z, w) delta to a color in the chosen color space. (asynchronously)
+     * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -2430,8 +2430,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.offsetChannel helper result
-     * 
+     * Offset every keyframe in a color channel by a per-component delta.
+     * Offset every keyframe in a color channel by a per-component delta.
      * @param colorRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2448,8 +2448,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.offsetChannel helper result
-     * 
+     * Offset every keyframe in a color channel by a per-component delta.
+     * Offset every keyframe in a color channel by a per-component delta.
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2467,8 +2467,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.offsetChannel helper result (asynchronously)
-     * 
+     * Offset every keyframe in a color channel by a per-component delta. (asynchronously)
+     * Offset every keyframe in a color channel by a per-component delta.
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -2557,8 +2557,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.opacify helper result
-     * 
+     * Increase a color&#39;s alpha channel by the given amount.
+     * Increase a color&#39;s alpha channel by the given amount.
      * @param colorRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2575,8 +2575,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.opacify helper result
-     * 
+     * Increase a color&#39;s alpha channel by the given amount.
+     * Increase a color&#39;s alpha channel by the given amount.
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2594,8 +2594,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.opacify helper result (asynchronously)
-     * 
+     * Increase a color&#39;s alpha channel by the given amount. (asynchronously)
+     * Increase a color&#39;s alpha channel by the given amount.
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -2684,8 +2684,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.randomize helper result
-     * 
+     * Jitter a color&#39;s components within seeded per-component ranges in the chosen space.
+     * Jitter a color&#39;s components within seeded per-component ranges in the chosen space.
      * @param colorRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2702,8 +2702,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.randomize helper result
-     * 
+     * Jitter a color&#39;s components within seeded per-component ranges in the chosen space.
+     * Jitter a color&#39;s components within seeded per-component ranges in the chosen space.
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2721,8 +2721,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.randomize helper result (asynchronously)
-     * 
+     * Jitter a color&#39;s components within seeded per-component ranges in the chosen space. (asynchronously)
+     * Jitter a color&#39;s components within seeded per-component ranges in the chosen space.
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -2811,8 +2811,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.randomizeChannel helper result
-     * 
+     * Jitter every keyframe of a color channel within seeded per-component ranges.
+     * Jitter every keyframe of a color channel within seeded per-component ranges.
      * @param colorRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2829,8 +2829,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.randomizeChannel helper result
-     * 
+     * Jitter every keyframe of a color channel within seeded per-component ranges.
+     * Jitter every keyframe of a color channel within seeded per-component ranges.
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2848,8 +2848,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.randomizeChannel helper result (asynchronously)
-     * 
+     * Jitter every keyframe of a color channel within seeded per-component ranges. (asynchronously)
+     * Jitter every keyframe of a color channel within seeded per-component ranges.
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -2938,8 +2938,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.rotateHue helper result
-     * 
+     * Rotate a color&#39;s HSL hue by the given angle in degrees.
+     * Rotate a color&#39;s HSL hue by the given angle in degrees.
      * @param colorRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2956,8 +2956,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.rotateHue helper result
-     * 
+     * Rotate a color&#39;s HSL hue by the given angle in degrees.
+     * Rotate a color&#39;s HSL hue by the given angle in degrees.
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2975,8 +2975,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.rotateHue helper result (asynchronously)
-     * 
+     * Rotate a color&#39;s HSL hue by the given angle in degrees. (asynchronously)
+     * Rotate a color&#39;s HSL hue by the given angle in degrees.
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -3065,8 +3065,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.saturate helper result
-     * 
+     * Raise a color&#39;s HSL saturation by the given amount.
+     * Raise a color&#39;s HSL saturation by the given amount.
      * @param colorRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -3083,8 +3083,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.saturate helper result
-     * 
+     * Raise a color&#39;s HSL saturation by the given amount.
+     * Raise a color&#39;s HSL saturation by the given amount.
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -3102,8 +3102,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.saturate helper result (asynchronously)
-     * 
+     * Raise a color&#39;s HSL saturation by the given amount. (asynchronously)
+     * Raise a color&#39;s HSL saturation by the given amount.
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -3192,8 +3192,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.scale helper result
-     * 
+     * Multiply a color&#39;s components by a per-component factor in the chosen color space.
+     * Multiply a color&#39;s components by a per-component factor in the chosen color space.
      * @param colorRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -3210,8 +3210,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.scale helper result
-     * 
+     * Multiply a color&#39;s components by a per-component factor in the chosen color space.
+     * Multiply a color&#39;s components by a per-component factor in the chosen color space.
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -3229,8 +3229,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.scale helper result (asynchronously)
-     * 
+     * Multiply a color&#39;s components by a per-component factor in the chosen color space. (asynchronously)
+     * Multiply a color&#39;s components by a per-component factor in the chosen color space.
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -3319,8 +3319,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.scaleChannel helper result
-     * 
+     * Multiply every keyframe of a color channel by a per-component factor.
+     * Multiply every keyframe of a color channel by a per-component factor.
      * @param colorRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -3337,8 +3337,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.scaleChannel helper result
-     * 
+     * Multiply every keyframe of a color channel by a per-component factor.
+     * Multiply every keyframe of a color channel by a per-component factor.
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -3356,8 +3356,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.scaleChannel helper result (asynchronously)
-     * 
+     * Multiply every keyframe of a color channel by a per-component factor. (asynchronously)
+     * Multiply every keyframe of a color channel by a per-component factor.
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -3446,8 +3446,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.setComponent helper result
-     * 
+     * Replace one component of a color in the chosen color space.
+     * Replace one component of a color in the chosen color space.
      * @param colorRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -3464,8 +3464,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.setComponent helper result
-     * 
+     * Replace one component of a color in the chosen color space.
+     * Replace one component of a color in the chosen color space.
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -3483,8 +3483,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.setComponent helper result (asynchronously)
-     * 
+     * Replace one component of a color in the chosen color space. (asynchronously)
+     * Replace one component of a color in the chosen color space.
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -3573,8 +3573,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.shade helper result
-     * 
+     * Mix a color toward black by the given weight.
+     * Mix a color toward black by the given weight.
      * @param colorRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -3591,8 +3591,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.shade helper result
-     * 
+     * Mix a color toward black by the given weight.
+     * Mix a color toward black by the given weight.
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -3610,8 +3610,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.shade helper result (asynchronously)
-     * 
+     * Mix a color toward black by the given weight. (asynchronously)
+     * Mix a color toward black by the given weight.
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -3700,8 +3700,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.tint helper result
-     * 
+     * Mix a color toward white by the given weight.
+     * Mix a color toward white by the given weight.
      * @param colorRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -3718,8 +3718,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.tint helper result
-     * 
+     * Mix a color toward white by the given weight.
+     * Mix a color toward white by the given weight.
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -3737,8 +3737,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.tint helper result (asynchronously)
-     * 
+     * Mix a color toward white by the given weight. (asynchronously)
+     * Mix a color toward white by the given weight.
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -3827,8 +3827,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.toSpace helper result
-     * 
+     * Convert a color to an (x, y, z, w) tuple in the chosen color space.
+     * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      * @param colorRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -3845,8 +3845,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.toSpace helper result
-     * 
+     * Convert a color to an (x, y, z, w) tuple in the chosen color space.
+     * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -3864,8 +3864,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.toSpace helper result (asynchronously)
-     * 
+     * Convert a color to an (x, y, z, w) tuple in the chosen color space. (asynchronously)
+     * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -3954,8 +3954,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.transparentize helper result
-     * 
+     * Decrease a color&#39;s alpha channel by the given amount.
+     * Decrease a color&#39;s alpha channel by the given amount.
      * @param colorRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -3972,8 +3972,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.transparentize helper result
-     * 
+     * Decrease a color&#39;s alpha channel by the given amount.
+     * Decrease a color&#39;s alpha channel by the given amount.
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -3991,8 +3991,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.transparentize helper result (asynchronously)
-     * 
+     * Decrease a color&#39;s alpha channel by the given amount. (asynchronously)
+     * Decrease a color&#39;s alpha channel by the given amount.
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -4081,8 +4081,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.withAlpha helper result
-     * 
+     * Return a color with its alpha channel set to the given value.
+     * Return a color with its alpha channel set to the given value.
      * @param colorRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4099,8 +4099,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.withAlpha helper result
-     * 
+     * Return a color with its alpha channel set to the given value.
+     * Return a color with its alpha channel set to the given value.
      * @param colorRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4118,8 +4118,8 @@ public class ColorAPI {
     }
 
     /**
-     * The Color.withAlpha helper result (asynchronously)
-     * 
+     * Return a color with its alpha channel set to the given value. (asynchronously)
+     * Return a color with its alpha channel set to the given value.
      * @param colorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

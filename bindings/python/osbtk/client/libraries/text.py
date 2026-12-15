@@ -25,7 +25,7 @@ class Text:
 
     @overload
     def layout(self, atlas: GlyphAtlasInput, text: str) -> TextLayoutResult:
-        """The laid-out glyphs
+        """Lay out text against a bitmap glyph atlas and return positioned glyphs.
 
         Args:
             atlas: The glyph atlas.
@@ -38,7 +38,7 @@ class Text:
 
     @overload
     def layout(self, atlas: GlyphAtlasInput, text: str, layoutOptions: Optional[TextOptionsInput]) -> TextLayoutResult:
-        """The laid-out glyphs
+        """Lay out text against a bitmap glyph atlas and return positioned glyphs.
 
         Args:
             atlas: The glyph atlas.
@@ -52,7 +52,7 @@ class Text:
 
     @overload
     def layout(self, options: TextLayoutOptions) -> TextLayoutResult:
-        """The laid-out glyphs
+        """Lay out text against a bitmap glyph atlas and return positioned glyphs.
 
         Args:
             options: A text layout/plane request.
@@ -63,7 +63,7 @@ class Text:
         ...
 
     def layout(self, *args: object, **kwargs: object) -> TextLayoutResult:
-        """The laid-out glyphs
+        """Lay out text against a bitmap glyph atlas and return positioned glyphs.
 
         Returns:
             The laid-out glyphs
@@ -73,7 +73,7 @@ class Text:
 
     @overload
     def plane(self, atlas: GlyphAtlasInput, text: str) -> Node3dInput:
-        """A text node ready for a scene
+        """Create a 3D text node ready to add to a scene from laid-out glyphs.
 
         Args:
             atlas: The glyph atlas.
@@ -86,7 +86,7 @@ class Text:
 
     @overload
     def plane(self, atlas: GlyphAtlasInput, text: str, layoutOptions: Optional[TextOptionsInput]) -> Node3dInput:
-        """A text node ready for a scene
+        """Create a 3D text node ready to add to a scene from laid-out glyphs.
 
         Args:
             atlas: The glyph atlas.
@@ -100,7 +100,7 @@ class Text:
 
     @overload
     def plane(self, options: TextLayoutOptions) -> Node3dInput:
-        """A text node ready for a scene
+        """Create a 3D text node ready to add to a scene from laid-out glyphs.
 
         Args:
             options: A text layout/plane request.
@@ -111,7 +111,7 @@ class Text:
         ...
 
     def plane(self, *args: object, **kwargs: object) -> Node3dInput:
-        """A text node ready for a scene
+        """Create a 3D text node ready to add to a scene from laid-out glyphs.
 
         Returns:
             A text node ready for a scene

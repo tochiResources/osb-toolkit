@@ -21,7 +21,7 @@ export class Image {
     }
 
     /**
-     * The image's metadata
+     * Read an image's dimensions and format metadata from a file path.
      *
      * @param path The input file path.
      *
@@ -29,7 +29,7 @@ export class Image {
      */
     async info(path: string): Promise<ImageInfo>;
     /**
-     * The image's metadata
+     * Read an image's dimensions and format metadata from a file path.
      *
      * @param options A request carrying a single file path.
      *
@@ -37,7 +37,7 @@ export class Image {
      */
     async info(options: PathOptions): Promise<ImageInfo>;
     /**
-     * The image's metadata
+     * Read an image's dimensions and format metadata from a file path.
      *
      * @param options A request carrying a single file path.
      *
@@ -51,7 +51,7 @@ export class Image {
     }
 
     /**
-     * The processed image's metadata
+     * Apply image filters, transforms and effects and write the result to an output path.
      *
      * @param options The processing options.
      * @param output The output file path (its extension selects the format).
@@ -61,7 +61,7 @@ export class Image {
      */
     async process(options: ImageOptions, output: string, path: string): Promise<ImageInfo>;
     /**
-     * The processed image's metadata
+     * Apply image filters, transforms and effects and write the result to an output path.
      *
      * @param options An image processing request: read `path`, apply `options`, write `output`.
      *
@@ -69,7 +69,7 @@ export class Image {
      */
     async process(options: ImageProcessOptions): Promise<ImageInfo>;
     /**
-     * The processed image's metadata
+     * Apply image filters, transforms and effects and write the result to an output path.
      *
      * @param options An image processing request: read `path`, apply `options`, write `output`.
      *

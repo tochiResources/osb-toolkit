@@ -26,7 +26,7 @@ class Node3d:
 
     @overload
     def add_child(self, child: Node3dInput, node: Node3dInput) -> Node3dInput:
-        """The updated 3D node
+        """Append a child node to a 3D group node and return the updated node.
 
         Args:
             child: The child to append.
@@ -39,7 +39,7 @@ class Node3d:
 
     @overload
     def add_child(self, options: Node3dAddChildOptions) -> Node3dInput:
-        """The updated 3D node
+        """Append a child node to a 3D group node and return the updated node.
 
         Args:
             options: A `Node3d.addChild` request.
@@ -50,7 +50,7 @@ class Node3d:
         ...
 
     def add_child(self, *args: object, **kwargs: object) -> Node3dInput:
-        """The updated 3D node
+        """Append a child node to a 3D group node and return the updated node.
 
         Returns:
             The updated 3D node
@@ -60,7 +60,7 @@ class Node3d:
 
     @overload
     def create(self) -> Node3dInput:
-        """An empty 3D group node
+        """Create an empty 3D group node with an optional name and layer.
 
         Returns:
             An empty 3D group node
@@ -69,7 +69,7 @@ class Node3d:
 
     @overload
     def create(self, layer: Optional[OsbLayer]) -> Node3dInput:
-        """An empty 3D group node
+        """Create an empty 3D group node with an optional name and layer.
 
         Args:
             layer: The `layer` value.
@@ -81,7 +81,7 @@ class Node3d:
 
     @overload
     def create(self, layer: Optional[OsbLayer], name: Optional[str]) -> Node3dInput:
-        """An empty 3D group node
+        """Create an empty 3D group node with an optional name and layer.
 
         Args:
             layer: The `layer` value.
@@ -94,7 +94,7 @@ class Node3d:
 
     @overload
     def create(self, options: Node3dCreateOptions) -> Node3dInput:
-        """An empty 3D group node
+        """Create an empty 3D group node with an optional name and layer.
 
         Args:
             options: A `Node3d.create` request: an empty group node.
@@ -105,7 +105,7 @@ class Node3d:
         ...
 
     def create(self, *args: object, **kwargs: object) -> Node3dInput:
-        """An empty 3D group node
+        """Create an empty 3D group node with an optional name and layer.
 
         Returns:
             An empty 3D group node
@@ -115,7 +115,7 @@ class Node3d:
 
     @overload
     def time_range(self, node: Node3dInput) -> TimeRangeResult:
-        """The node's keyframed span
+        """Return the 3D node subtree's keyframed time span.
 
         Args:
             node: The node to inspect.
@@ -127,7 +127,7 @@ class Node3d:
 
     @overload
     def time_range(self, options: Node3dTimeRangeOptions) -> TimeRangeResult:
-        """The node's keyframed span
+        """Return the 3D node subtree's keyframed time span.
 
         Args:
             options: A `Node3d.timeRange` request.
@@ -138,7 +138,7 @@ class Node3d:
         ...
 
     def time_range(self, *args: object, **kwargs: object) -> TimeRangeResult:
-        """The node's keyframed span
+        """Return the 3D node subtree's keyframed time span.
 
         Returns:
             The node's keyframed span

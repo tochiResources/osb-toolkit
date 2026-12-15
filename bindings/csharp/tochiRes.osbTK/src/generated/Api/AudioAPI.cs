@@ -30,67 +30,79 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// The loaded audio duration
+        /// Return the duration of the runtime&#39;s loaded audio in milliseconds.
         /// </summary>
+        /// <remarks>
+        /// Return the duration of the runtime&#39;s loaded audio in milliseconds.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>AudioDurationResult</returns>
         AudioDurationResult AudioDuration();
 
         /// <summary>
-        /// The loaded audio duration
+        /// Return the duration of the runtime&#39;s loaded audio in milliseconds.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return the duration of the runtime&#39;s loaded audio in milliseconds.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of AudioDurationResult</returns>
         /// <summary>
-        /// The FFT magnitudes
+        /// Sample FFT magnitudes from a WAV file at a time with the requested bin count.
         /// </summary>
+        /// <remarks>
+        /// Sample FFT magnitudes from a WAV file at a time with the requested bin count.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fftRequest"></param>
         /// <returns>FftResult</returns>
         FftResult Fft(FftRequest fftRequest);
 
         /// <summary>
-        /// The FFT magnitudes
+        /// Sample FFT magnitudes from a WAV file at a time with the requested bin count.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Sample FFT magnitudes from a WAV file at a time with the requested bin count.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fftRequest"></param>
         /// <returns>ApiResponse of FftResult</returns>
         /// <summary>
-        /// The FFT magnitudes
+        /// Sample FFT magnitudes from the runtime&#39;s loaded audio with optional cutoff and advanced options.
         /// </summary>
+        /// <remarks>
+        /// Sample FFT magnitudes from the runtime&#39;s loaded audio with optional cutoff and advanced options.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="getFftRequest"></param>
         /// <returns>FftResult</returns>
         FftResult GetFft(GetFftRequest getFftRequest);
 
         /// <summary>
-        /// The FFT magnitudes
+        /// Sample FFT magnitudes from the runtime&#39;s loaded audio with optional cutoff and advanced options.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Sample FFT magnitudes from the runtime&#39;s loaded audio with optional cutoff and advanced options.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="getFftRequest"></param>
         /// <returns>ApiResponse of FftResult</returns>
         /// <summary>
-        /// The FFT frequency in hertz
+        /// Return the dominant or custom FFT frequency in hertz.
         /// </summary>
+        /// <remarks>
+        /// Return the dominant or custom FFT frequency in hertz.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fftFrequencyRequest"></param>
         /// <returns>ScalarResult</returns>
         ScalarResult GetFftFrequency(FftFrequencyRequest fftFrequencyRequest);
 
         /// <summary>
-        /// The FFT frequency in hertz
+        /// Return the dominant or custom FFT frequency in hertz.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return the dominant or custom FFT frequency in hertz.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fftFrequencyRequest"></param>
@@ -105,10 +117,10 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// The loaded audio duration
+        /// Return the duration of the runtime&#39;s loaded audio in milliseconds.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return the duration of the runtime&#39;s loaded audio in milliseconds.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -116,19 +128,19 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<AudioDurationResult> AudioDurationAsync(System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The loaded audio duration
+        /// Return the duration of the runtime&#39;s loaded audio in milliseconds.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return the duration of the runtime&#39;s loaded audio in milliseconds.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AudioDurationResult)</returns>
         /// <summary>
-        /// The FFT magnitudes
+        /// Sample FFT magnitudes from a WAV file at a time with the requested bin count.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Sample FFT magnitudes from a WAV file at a time with the requested bin count.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fftRequest"></param>
@@ -137,20 +149,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<FftResult> FftAsync(FftRequest fftRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The FFT magnitudes
+        /// Sample FFT magnitudes from a WAV file at a time with the requested bin count.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Sample FFT magnitudes from a WAV file at a time with the requested bin count.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fftRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (FftResult)</returns>
         /// <summary>
-        /// The FFT magnitudes
+        /// Sample FFT magnitudes from the runtime&#39;s loaded audio with optional cutoff and advanced options.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Sample FFT magnitudes from the runtime&#39;s loaded audio with optional cutoff and advanced options.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="getFftRequest"></param>
@@ -159,20 +171,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<FftResult> GetFftAsync(GetFftRequest getFftRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The FFT magnitudes
+        /// Sample FFT magnitudes from the runtime&#39;s loaded audio with optional cutoff and advanced options.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Sample FFT magnitudes from the runtime&#39;s loaded audio with optional cutoff and advanced options.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="getFftRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (FftResult)</returns>
         /// <summary>
-        /// The FFT frequency in hertz
+        /// Return the dominant or custom FFT frequency in hertz.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return the dominant or custom FFT frequency in hertz.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fftFrequencyRequest"></param>
@@ -181,10 +193,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<ScalarResult> GetFftFrequencyAsync(FftFrequencyRequest fftFrequencyRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The FFT frequency in hertz
+        /// Return the dominant or custom FFT frequency in hertz.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return the dominant or custom FFT frequency in hertz.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fftFrequencyRequest"></param>
@@ -404,7 +416,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The loaded audio duration 
+        /// Return the duration of the runtime&#39;s loaded audio in milliseconds. Return the duration of the runtime&#39;s loaded audio in milliseconds.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>AudioDurationResult</returns>
@@ -415,7 +427,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The loaded audio duration 
+        /// Return the duration of the runtime&#39;s loaded audio in milliseconds. Return the duration of the runtime&#39;s loaded audio in milliseconds.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of AudioDurationResult</returns>
@@ -452,7 +464,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The loaded audio duration 
+        /// Return the duration of the runtime&#39;s loaded audio in milliseconds. Return the duration of the runtime&#39;s loaded audio in milliseconds.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -464,7 +476,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The loaded audio duration 
+        /// Return the duration of the runtime&#39;s loaded audio in milliseconds. Return the duration of the runtime&#39;s loaded audio in milliseconds.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -505,7 +517,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The FFT magnitudes 
+        /// Sample FFT magnitudes from a WAV file at a time with the requested bin count. Sample FFT magnitudes from a WAV file at a time with the requested bin count.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fftRequest"></param>
@@ -517,7 +529,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The FFT magnitudes 
+        /// Sample FFT magnitudes from a WAV file at a time with the requested bin count. Sample FFT magnitudes from a WAV file at a time with the requested bin count.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fftRequest"></param>
@@ -561,7 +573,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The FFT magnitudes 
+        /// Sample FFT magnitudes from a WAV file at a time with the requested bin count. Sample FFT magnitudes from a WAV file at a time with the requested bin count.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fftRequest"></param>
@@ -574,7 +586,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The FFT magnitudes 
+        /// Sample FFT magnitudes from a WAV file at a time with the requested bin count. Sample FFT magnitudes from a WAV file at a time with the requested bin count.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fftRequest"></param>
@@ -622,7 +634,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The FFT magnitudes 
+        /// Sample FFT magnitudes from the runtime&#39;s loaded audio with optional cutoff and advanced options. Sample FFT magnitudes from the runtime&#39;s loaded audio with optional cutoff and advanced options.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="getFftRequest"></param>
@@ -634,7 +646,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The FFT magnitudes 
+        /// Sample FFT magnitudes from the runtime&#39;s loaded audio with optional cutoff and advanced options. Sample FFT magnitudes from the runtime&#39;s loaded audio with optional cutoff and advanced options.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="getFftRequest"></param>
@@ -678,7 +690,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The FFT magnitudes 
+        /// Sample FFT magnitudes from the runtime&#39;s loaded audio with optional cutoff and advanced options. Sample FFT magnitudes from the runtime&#39;s loaded audio with optional cutoff and advanced options.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="getFftRequest"></param>
@@ -691,7 +703,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The FFT magnitudes 
+        /// Sample FFT magnitudes from the runtime&#39;s loaded audio with optional cutoff and advanced options. Sample FFT magnitudes from the runtime&#39;s loaded audio with optional cutoff and advanced options.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="getFftRequest"></param>
@@ -739,7 +751,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The FFT frequency in hertz 
+        /// Return the dominant or custom FFT frequency in hertz. Return the dominant or custom FFT frequency in hertz.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fftFrequencyRequest"></param>
@@ -751,7 +763,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The FFT frequency in hertz 
+        /// Return the dominant or custom FFT frequency in hertz. Return the dominant or custom FFT frequency in hertz.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fftFrequencyRequest"></param>
@@ -795,7 +807,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The FFT frequency in hertz 
+        /// Return the dominant or custom FFT frequency in hertz. Return the dominant or custom FFT frequency in hertz.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fftFrequencyRequest"></param>
@@ -808,7 +820,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The FFT frequency in hertz 
+        /// Return the dominant or custom FFT frequency in hertz. Return the dominant or custom FFT frequency in hertz.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="fftFrequencyRequest"></param>

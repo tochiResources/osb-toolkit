@@ -46,7 +46,7 @@ public final class Camera3d {
     }
 
     /**
-     * A new 3D camera value
+     * Create an empty 3D camera value of the requested kind.
      *
      * @return A new 3D camera value
      */
@@ -55,7 +55,7 @@ public final class Camera3d {
     }
 
     /**
-     * A new 3D camera value
+     * Create an empty 3D camera value of the requested kind.
      *
      * @param kind The `kind` value.
      *
@@ -66,7 +66,7 @@ public final class Camera3d {
     }
 
     /**
-     * A new 3D camera value
+     * Create an empty 3D camera value of the requested kind.
      *
      * @param options A `Camera3d.create` request.
      *
@@ -78,7 +78,7 @@ public final class Camera3d {
     }
 
     /**
-     * The linearized depth
+     * Linearize a normalized device depth value through the camera's clip planes.
      *
      * @param camera The sampled camera state.
      * @param z The normalized device depth.
@@ -90,7 +90,7 @@ public final class Camera3d {
     }
 
     /**
-     * The linearized depth
+     * Linearize a normalized device depth value through the camera's clip planes.
      *
      * @param options A `Camera3d.linearizeZ` request.
      *
@@ -103,7 +103,7 @@ public final class Camera3d {
     }
 
     /**
-     * The distance fade opacity
+     * Evaluate the camera's near/far distance fade opacity at a depth.
      *
      * @param camera The sampled camera state.
      * @param distance The projected `w` distance.
@@ -115,7 +115,7 @@ public final class Camera3d {
     }
 
     /**
-     * The distance fade opacity
+     * Evaluate the camera's near/far distance fade opacity at a depth.
      *
      * @param options A `Camera3d.opacityAt` request.
      *
@@ -128,7 +128,7 @@ public final class Camera3d {
     }
 
     /**
-     * The sampled 3D camera
+     * Sample a 3D camera's projection and view state at a time.
      *
      * @param camera The camera to sample.
      * @param time The sample time in milliseconds.
@@ -140,7 +140,7 @@ public final class Camera3d {
     }
 
     /**
-     * The sampled 3D camera
+     * Sample a 3D camera's projection and view state at a time.
      *
      * @param options A request to sample a 3D camera.
      *
@@ -153,7 +153,7 @@ public final class Camera3d {
     }
 
     /**
-     * The projected screen-space point `(x, y, depth, w)`
+     * Project a 3D point through the camera into screen-space x, y, depth and w.
      *
      * @param camera The sampled camera state.
      * @param point The world-space point to project.
@@ -166,7 +166,7 @@ public final class Camera3d {
     }
 
     /**
-     * The projected screen-space point `(x, y, depth, w)`
+     * Project a 3D point through the camera into screen-space x, y, depth and w.
      *
      * @param options A `Camera3d.toScreenSpace` request.
      *

@@ -27,7 +27,7 @@ public sealed class Object2d
     public static bool InstanceOf(object value) => value is Object2d;
 
     /// <summary>
-    /// The updated 2D node
+    /// Append a child to a 2D object node and return the updated node.
     /// </summary>
     /// <param name="Child">The child to append.</param>
     /// <param name="Node">The node to update.</param>
@@ -36,14 +36,14 @@ public sealed class Object2d
         this.AddChild(new Node2dAddChildOptions { Child = Child, Node = Node });
 
     /// <summary>
-    /// The updated 2D node
+    /// Append a child to a 2D object node and return the updated node.
     /// </summary>
     /// <param name="options">A `Node2d.addChild` request.</param>
     /// <returns>The updated 2D node</returns>
     public Model.Node2dInput AddChild(Node2dAddChildOptions options) => api.AddChild(new Model.Node2dAddChildRequest(options.Child, options.Node));
 
     /// <summary>
-    /// The sampled 2D object state
+    /// Sample a 2D object node's transform, opacity and color state at a time.
     /// </summary>
     /// <param name="Node">The node to sample.</param>
     /// <param name="Time">The sample time in milliseconds.</param>
@@ -52,7 +52,7 @@ public sealed class Object2d
         this.StateAt(new Object2dStateOptions { Node = Node, Time = Time });
 
     /// <summary>
-    /// The sampled 2D object state
+    /// Sample a 2D object node's transform, opacity and color state at a time.
     /// </summary>
     /// <param name="options">A request to sample a 2D node.</param>
     /// <returns>The sampled 2D object state</returns>

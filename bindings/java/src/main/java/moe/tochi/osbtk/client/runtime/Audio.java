@@ -38,7 +38,7 @@ public final class Audio {
     }
 
     /**
-     * The loaded audio duration
+     * Return the duration of the runtime's loaded audio in milliseconds.
      *
      * @return The loaded audio duration
      */
@@ -47,7 +47,7 @@ public final class Audio {
     }
 
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
      *
      * @param path Path to the audio file.
      *
@@ -58,7 +58,7 @@ public final class Audio {
     }
 
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
      *
      * @param path Path to the audio file.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
@@ -70,7 +70,7 @@ public final class Audio {
     }
 
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
      *
      * @param path Path to the audio file.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
@@ -83,7 +83,7 @@ public final class Audio {
     }
 
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
      *
      * @param path Path to the audio file.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
@@ -97,7 +97,7 @@ public final class Audio {
     }
 
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
      *
      * @param path Path to the audio file.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
@@ -112,7 +112,7 @@ public final class Audio {
     }
 
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
      *
      * @param path Path to the audio file.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
@@ -128,7 +128,7 @@ public final class Audio {
     }
 
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
      *
      * @param path Path to the audio file.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
@@ -145,7 +145,7 @@ public final class Audio {
     }
 
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
      *
      * @param path Path to the audio file.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
@@ -163,7 +163,7 @@ public final class Audio {
     }
 
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
      *
      * @param path Path to the audio file.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
@@ -182,7 +182,7 @@ public final class Audio {
     }
 
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
      *
      * @param path Path to the audio file.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
@@ -202,7 +202,7 @@ public final class Audio {
     }
 
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
      *
      * @param options An FFT request against a `.wav` file.
      *
@@ -223,7 +223,7 @@ public final class Audio {
     }
 
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
@@ -235,7 +235,7 @@ public final class Audio {
     }
 
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
@@ -248,7 +248,7 @@ public final class Audio {
     }
 
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
@@ -262,7 +262,7 @@ public final class Audio {
     }
 
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
@@ -277,7 +277,7 @@ public final class Audio {
     }
 
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
@@ -293,7 +293,7 @@ public final class Audio {
     }
 
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
@@ -310,7 +310,7 @@ public final class Audio {
     }
 
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
@@ -328,7 +328,7 @@ public final class Audio {
     }
 
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
@@ -347,7 +347,7 @@ public final class Audio {
     }
 
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
@@ -367,7 +367,7 @@ public final class Audio {
     }
 
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
      *
      * @param options An FFT request against the runtime's loaded audio.
      *
@@ -388,7 +388,7 @@ public final class Audio {
     }
 
     /**
-     * The FFT frequency in hertz
+     * Return the dominant or custom FFT frequency in hertz.
      *
      * @return The FFT frequency in hertz
      */
@@ -397,7 +397,7 @@ public final class Audio {
     }
 
     /**
-     * The FFT frequency in hertz
+     * Return the dominant or custom FFT frequency in hertz.
      *
      * @param customFrequency A positive custom frequency override in hertz.
      *
@@ -408,7 +408,7 @@ public final class Audio {
     }
 
     /**
-     * The FFT frequency in hertz
+     * Return the dominant or custom FFT frequency in hertz.
      *
      * @param customFrequency A positive custom frequency override in hertz.
      * @param path Optional audio path (relative to the mapset root) to inspect.
@@ -420,7 +420,7 @@ public final class Audio {
     }
 
     /**
-     * The FFT frequency in hertz
+     * Return the dominant or custom FFT frequency in hertz.
      *
      * @param options Query the FFT frequency for an audio path or custom override.
      *

@@ -26,6 +26,7 @@ import {
   Layer as OsbClientLayer,
   Line3d,
   Object3d,
+  OsbLayer,
   OsbLoopType,
   OsbOrigin,
   nativeConfiguration,
@@ -120,6 +121,42 @@ describe('@tochii/osb-sdk-js', () => {
       await sprite.command('move', 0, 1000, Easing.None, { x: 0, y: 0 }, { x: 100, y: 0 });
       const state = await sprite.stateAt(500);
       expect(state.position.x).toBeCloseTo(50, 4);
+    } finally {
+      runtime.free();
+    }
+  });
+
+  it('assigns an osb layer when creating layers and rejects duplicate names', async () => {
+    const runtime = new Runtime();
+    try {
+      const lyrics = await runtime.createLayer('Lyrics', OsbLayer.Overlay);
+      await lyrics.createSprite('sb/lyrics.png', OsbOrigin.Centre);
+      const storyboard = await runtime.generator.storyboard();
+      const created = storyboard.layers.find(layer => layer.identifier === 'Lyrics');
+      expect(created?.osbLayer).toBe(OsbLayer.Overlay);
+      expect(created?.sprites).toHaveLength(1);
+
+      await expect(runtime.createLayer('Lyrics', OsbLayer.Pass)).rejects.toThrow();
+      await expect(
+        runtime.generator.createLayer({ name: 'Lyrics', osbLayer: OsbLayer.Pass })
+      ).rejects.toThrow();
+      await expect(runtime.createLayer('Foreground')).rejects.toThrow();
+
+      const hudHandle = await runtime.generator.layerHandle({
+        name: 'Hud',
+        osbLayer: OsbLayer.Pass,
+      });
+      const hudAgain = await runtime.generator.layerHandle({
+        name: 'Hud',
+        osbLayer: OsbLayer.Fail,
+      });
+      expect(hudAgain).toBe(hudHandle);
+      const updated = await runtime.generator.storyboard();
+      const hud = updated.layers.find(layer => layer.identifier === 'Hud');
+      expect(hud?.osbLayer).toBe(OsbLayer.Pass);
+
+      expect(typeof (await runtime.generator.layerHandle({ name: 'Foreground' }))).toBe('number');
+      expect(typeof (await runtime.generator.layerHandle('Background'))).toBe('number');
     } finally {
       runtime.free();
     }
@@ -648,15 +685,15 @@ describe('@tochii/osb-sdk-js', () => {
         }
 
         const group = await this.getLayer('Group');
-        const child = await group.createSegment();
+        const child = await group.createGroup();
         await child.reverseDepth(true);
         await child.addIndex(3);
-        const segment = await child.createSprite('sb/seg.png', OsbOrigin.TopLeft, {
+        const groupSprite = await child.createSprite('sb/group-child.png', OsbOrigin.TopLeft, {
           x: 10,
           y: 10,
         });
-        await segment.anchor(Easing.OutQuad, 0, 1000, { x: 0, y: 0 }, { x: 20, y: 10 });
-        await segment.fade(Easing.None, 0, 1000, 0, 1);
+        await groupSprite.anchor(Easing.OutQuad, 0, 1000, { x: 0, y: 0 }, { x: 20, y: 10 });
+        await groupSprite.fade(Easing.None, 0, 1000, 0, 1);
       }
     }
     const effect = new Rich();
@@ -907,12 +944,12 @@ describe('@tochii/osb-sdk-js', () => {
     }
   });
 
-  it('nests segments through the object facade', async () => {
+  it('nests groups through the object facade', async () => {
     class Effect extends Generator {
       async generate(): Promise<void> {
         const group = await this.getLayer('Group');
         await group.createSprite('sb/group.png', OsbOrigin.Centre);
-        const child = await group.createSegment();
+        const child = await group.createGroup();
         await child.createSprite('sb/child.png', OsbOrigin.Centre);
         await child.reverseDepth(true);
         await child.addIndex(3);
@@ -923,6 +960,42 @@ describe('@tochii/osb-sdk-js', () => {
         expect(await this.spriteCount()).toBe(2);
         await child.discard();
         expect(await this.spriteCount()).toBe(1);
+      }
+    }
+    const effect = new Effect();
+    try {
+      await effect.generate();
+    } finally {
+      effect.free();
+    }
+  });
+
+  it('applies group transforms to descendant sprites', async () => {
+    class Effect extends Generator {
+      async generate(): Promise<void> {
+        const foreground = await this.getLayer('Foreground');
+        const group = await foreground.createGroup();
+        await group.move(Easing.None, 0, 1000, { x: 0, y: 0 }, { x: 100, y: 0 });
+        await group.rotate(Easing.None, 0, 1000, 0, Math.PI / 2);
+        await group.scale(Easing.None, 0, 1000, 1, 2);
+        await group.fade(Easing.None, 0, 1000, 1, 0.5);
+        const child = await group.createSprite('sb/dot.png', OsbOrigin.Centre, {
+          x: 10,
+          y: 0,
+        });
+        const mid = await child.stateAt(500);
+        const quarterTurn = Math.PI / 4;
+        expect(mid.position.x).toBeCloseTo(50 + 15 * Math.cos(quarterTurn), 4);
+        expect(mid.position.y).toBeCloseTo(15 * Math.sin(quarterTurn), 4);
+        expect(mid.rotation).toBeCloseTo(quarterTurn, 4);
+        expect(mid.scale.x).toBeCloseTo(1.5, 4);
+        expect(mid.opacity).toBeCloseTo(0.75, 4);
+        const groupState = await group.stateAt(500);
+        expect(groupState.position.x).toBeCloseTo(50, 4);
+        expect(groupState.rotation).toBeCloseTo(quarterTurn, 4);
+        expect(await group.isActive(500)).toBe(true);
+        await group.clearAllCommands();
+        expect(await group.isActive(500)).toBe(false);
       }
     }
     const effect = new Effect();

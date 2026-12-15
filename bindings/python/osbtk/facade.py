@@ -25,7 +25,7 @@ def _normalize(args: tuple[Any, ...]) -> tuple[Any, Any, Any, Any, Any]:
 
 
 class Layer:
-    """A storyboard segment (the ``StoryboardSegment`` surface)."""
+    """A storyboard layer or group container."""
 
     def __init__(self, bridge: Bridge, name: str, handle: int) -> None:
         self._bridge = bridge
@@ -84,10 +84,10 @@ class Layer:
         )
         return self
 
-    def create_segment(self) -> "Layer":
-        """``CreateSegment``: a segment nested in this one."""
-        handle = self._bridge({"op": "Layer.createSegment", "layer": self.handle})
-        return Layer(self._bridge, "", handle["layer"])
+    def create_group(self) -> "Group":
+        """``CreateGroup``: a group nested in this layer or group."""
+        handle = self._bridge({"op": "Layer.createGroup", "layer": self.handle})
+        return Group(self._bridge, "", handle["layer"])
 
     def set_reverse_depth(self, value: bool) -> "Layer":
         """``ReverseDepth``."""
@@ -134,6 +134,198 @@ class Layer:
             {"op": "Layer.discardSprite", "layer": self.handle, "sprite": sprite.sprite}
         )
         return self
+
+
+class Group(Layer):
+    """A layering group with transform commands applied to its descendants."""
+
+    def _command(self, kind: str, args: tuple[Any, ...]) -> "Group":
+        start_time, end_time, easing, start, end = _normalize(args)
+        return self._add(kind, start_time, end_time, easing, start, end)
+
+    def _add(
+        self,
+        kind: str,
+        start_time: float,
+        end_time: float,
+        easing: str = "None",
+        start: Any = None,
+        end: Any = None,
+        parameter: str | None = None,
+        cubic_bezier: Any = None,
+    ) -> "Group":
+        request: dict[str, Any] = {
+            "op": "Group.command",
+            "layer": self.handle,
+            "kind": kind,
+            "startTime": start_time,
+            "endTime": end_time,
+            "easing": easing,
+            "start": start,
+            "end": end,
+        }
+        if parameter is not None:
+            request["parameter"] = parameter
+        if cubic_bezier is not None:
+            request["cubicBezier"] = cubic_bezier
+        self._bridge(request)
+        return self
+
+    def command(
+        self,
+        kind: str,
+        start_time: float,
+        end_time: float,
+        easing: str = "None",
+        start: Any = None,
+        end: Any = None,
+        parameter: str | None = None,
+        cubic_bezier: Any = None,
+    ) -> "Group":
+        """Appends a transform command to the group."""
+        return self._add(
+            kind, start_time, end_time, easing, start, end, parameter, cubic_bezier
+        )
+
+    def move(self, *args: Any) -> "Group":
+        return self._command("move", args)
+
+    def move_x(self, *args: Any) -> "Group":
+        return self._command("moveX", args)
+
+    def move_y(self, *args: Any) -> "Group":
+        return self._command("moveY", args)
+
+    def scale(self, *args: Any) -> "Group":
+        return self._command("scale", args)
+
+    def scale_vec(self, *args: Any) -> "Group":
+        return self._command("scaleVec", args)
+
+    def rotate(self, *args: Any) -> "Group":
+        return self._command("rotate", args)
+
+    def fade(self, *args: Any) -> "Group":
+        return self._command("fade", args)
+
+    def color(self, *args: Any) -> "Group":
+        return self._command("color", args)
+
+    def color_hsb(self, *args: Any) -> "Group":
+        return self._command("colorHsb", args)
+
+    def anchor(self, *args: Any) -> "Group":
+        return self._command("anchor", args)
+
+    def set_anchor(self, point: Any) -> "Group":
+        return self.anchor(0, 0, point, point)
+
+    def parameter(
+        self,
+        parameter: str,
+        start_time: float,
+        end_time: float,
+        start: float = 1.0,
+        end: float = 1.0,
+        easing: str = "None",
+    ) -> "Group":
+        return self._add("parameter", start_time, end_time, easing, start, end, parameter)
+
+    def flip_h(self, start_time: float, end_time: float) -> "Group":
+        return self.parameter("FlipHorizontal", start_time, end_time)
+
+    def flip_v(self, start_time: float, end_time: float) -> "Group":
+        return self.parameter("FlipVertical", start_time, end_time)
+
+    def additive(self, start_time: float, end_time: float) -> "Group":
+        return self.parameter("Additive", start_time, end_time)
+
+    def state_at(self, time: float) -> Any:
+        return self._bridge({"op": "Group.stateAt", "layer": self.handle, "time": time})
+
+    def position_at(self, time: float) -> Any:
+        return self.state_at(time)["position"]
+
+    def scale_at(self, time: float) -> Any:
+        return self.state_at(time)["scale"]
+
+    def rotation_at(self, time: float) -> float:
+        return self.state_at(time)["rotation"]
+
+    def opacity_at(self, time: float) -> float:
+        return self.state_at(time)["opacity"]
+
+    def color_at(self, time: float) -> Any:
+        return self.state_at(time)["color"]
+
+    def additive_at(self, time: float) -> bool:
+        return self.state_at(time)["additive"]
+
+    def flip_h_at(self, time: float) -> bool:
+        return self.state_at(time)["flipH"]
+
+    def flip_v_at(self, time: float) -> bool:
+        return self.state_at(time)["flipV"]
+
+    def anchor_at(self, time: float) -> Any:
+        return self.state_at(time)["anchor"]
+
+    def commands(self) -> Any:
+        return self._bridge({"op": "Group.commands", "layer": self.handle})
+
+    def command_stats(self) -> Any:
+        return self._bridge({"op": "Group.commandStats", "layer": self.handle})
+
+    def clear_all_commands(
+        self,
+        clean_cut: bool = True,
+        from_time: float | None = None,
+        to_time: float | None = None,
+    ) -> bool:
+        request: dict[str, Any] = {
+            "op": "Group.clearAllCommands",
+            "layer": self.handle,
+            "cleanCut": clean_cut,
+        }
+        if from_time is not None:
+            request["fromTime"] = from_time
+        if to_time is not None:
+            request["toTime"] = to_time
+        return bool(self._bridge(request)["value"])
+
+    def clear_commands(
+        self,
+        kind: str,
+        clean_cut: bool = True,
+        from_time: float | None = None,
+        to_time: float | None = None,
+    ) -> bool:
+        request: dict[str, Any] = {
+            "op": "Group.clearCommands",
+            "layer": self.handle,
+            "kind": kind,
+            "cleanCut": clean_cut,
+        }
+        if from_time is not None:
+            request["fromTime"] = from_time
+        if to_time is not None:
+            request["toTime"] = to_time
+        return bool(self._bridge(request)["value"])
+
+    def is_active(self, time: float) -> bool:
+        return bool(
+            self._bridge({"op": "Group.isActive", "layer": self.handle, "time": time})[
+                "value"
+            ]
+        )
+
+    def time_range(self) -> Any:
+        return self._bridge({"op": "Group.timeRange", "layer": self.handle})
+
+    def set_initial_state(self, **state: Any) -> Any:
+        request: dict[str, Any] = {"op": "Group.setInitialState", "layer": self.handle}
+        request.update({key: value for key, value in state.items() if value is not None})
+        return self._bridge(request)
 
 
 class Sprite:

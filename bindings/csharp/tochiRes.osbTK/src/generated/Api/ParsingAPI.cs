@@ -30,120 +30,141 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// The serialized .osu text
+        /// Serialize a beatmap model back to .osu text.
         /// </summary>
+        /// <remarks>
+        /// Serialize a beatmap model back to .osu text.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="exportOsuRequest"></param>
         /// <returns>ExportOsuResult</returns>
         ExportOsuResult ExportOsu(ExportOsuRequest exportOsuRequest);
 
         /// <summary>
-        /// The serialized .osu text
+        /// Serialize a beatmap model back to .osu text.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Serialize a beatmap model back to .osu text.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="exportOsuRequest"></param>
         /// <returns>ApiResponse of ExportOsuResult</returns>
         /// <summary>
-        /// The written archive manifest
+        /// Pack the listed files into an .osz archive and return its manifest.
         /// </summary>
+        /// <remarks>
+        /// Pack the listed files into an .osz archive and return its manifest.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="oszExportRequest"></param>
         /// <returns>OszManifest</returns>
         OszManifest ExportOsz(OszExportRequest oszExportRequest);
 
         /// <summary>
-        /// The written archive manifest
+        /// Pack the listed files into an .osz archive and return its manifest.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Pack the listed files into an .osz archive and return its manifest.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="oszExportRequest"></param>
         /// <returns>ApiResponse of OszManifest</returns>
         /// <summary>
-        /// The extracted archive manifest
+        /// Extract an .osz archive into a directory and return its manifest.
         /// </summary>
+        /// <remarks>
+        /// Extract an .osz archive into a directory and return its manifest.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="oszImportRequest"></param>
         /// <returns>OszManifest</returns>
         OszManifest ImportOsz(OszImportRequest oszImportRequest);
 
         /// <summary>
-        /// The extracted archive manifest
+        /// Extract an .osz archive into a directory and return its manifest.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Extract an .osz archive into a directory and return its manifest.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="oszImportRequest"></param>
         /// <returns>ApiResponse of OszManifest</returns>
         /// <summary>
-        /// The storyboard summary
+        /// Parse .osb storyboard text into a sprite-count summary.
         /// </summary>
+        /// <remarks>
+        /// Parse .osb storyboard text into a sprite-count summary.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
         /// <returns>ParseOsbResult</returns>
         ParseOsbResult ParseOsb(TextRequest textRequest);
 
         /// <summary>
-        /// The storyboard summary
+        /// Parse .osb storyboard text into a sprite-count summary.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Parse .osb storyboard text into a sprite-count summary.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
         /// <returns>ApiResponse of ParseOsbResult</returns>
         /// <summary>
-        /// The parsed beatmap
+        /// Parse .osu beatmap text into the typed beatmap model.
         /// </summary>
+        /// <remarks>
+        /// Parse .osu beatmap text into the typed beatmap model.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
         /// <returns>Beatmap</returns>
         Beatmap ParseOsu(TextRequest textRequest);
 
         /// <summary>
-        /// The parsed beatmap
+        /// Parse .osu beatmap text into the typed beatmap model.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Parse .osu beatmap text into the typed beatmap model.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
         /// <returns>ApiResponse of Beatmap</returns>
         /// <summary>
-        /// The parsed beatmap
+        /// Parse a .osu beatmap file into the typed beatmap model.
         /// </summary>
+        /// <remarks>
+        /// Parse a .osu beatmap file into the typed beatmap model.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
         /// <returns>Beatmap</returns>
         Beatmap ParseOsuFile(PathRequest pathRequest);
 
         /// <summary>
-        /// The parsed beatmap
+        /// Parse a .osu beatmap file into the typed beatmap model.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Parse a .osu beatmap file into the typed beatmap model.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
         /// <returns>ApiResponse of Beatmap</returns>
         /// <summary>
-        /// The simplified polyline
+        /// Simplify a polyline with Douglas-Peucker tolerance.
         /// </summary>
+        /// <remarks>
+        /// Simplify a polyline with Douglas-Peucker tolerance.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="simplifyRequest"></param>
         /// <returns>PointListResult</returns>
         PointListResult Simplify(SimplifyRequest simplifyRequest);
 
         /// <summary>
-        /// The simplified polyline
+        /// Simplify a polyline with Douglas-Peucker tolerance.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Simplify a polyline with Douglas-Peucker tolerance.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="simplifyRequest"></param>
@@ -158,10 +179,10 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// The serialized .osu text
+        /// Serialize a beatmap model back to .osu text.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Serialize a beatmap model back to .osu text.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="exportOsuRequest"></param>
@@ -170,20 +191,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<ExportOsuResult> ExportOsuAsync(ExportOsuRequest exportOsuRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The serialized .osu text
+        /// Serialize a beatmap model back to .osu text.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Serialize a beatmap model back to .osu text.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="exportOsuRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ExportOsuResult)</returns>
         /// <summary>
-        /// The written archive manifest
+        /// Pack the listed files into an .osz archive and return its manifest.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Pack the listed files into an .osz archive and return its manifest.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="oszExportRequest"></param>
@@ -192,20 +213,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<OszManifest> ExportOszAsync(OszExportRequest oszExportRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The written archive manifest
+        /// Pack the listed files into an .osz archive and return its manifest.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Pack the listed files into an .osz archive and return its manifest.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="oszExportRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OszManifest)</returns>
         /// <summary>
-        /// The extracted archive manifest
+        /// Extract an .osz archive into a directory and return its manifest.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Extract an .osz archive into a directory and return its manifest.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="oszImportRequest"></param>
@@ -214,20 +235,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<OszManifest> ImportOszAsync(OszImportRequest oszImportRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The extracted archive manifest
+        /// Extract an .osz archive into a directory and return its manifest.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Extract an .osz archive into a directory and return its manifest.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="oszImportRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OszManifest)</returns>
         /// <summary>
-        /// The storyboard summary
+        /// Parse .osb storyboard text into a sprite-count summary.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Parse .osb storyboard text into a sprite-count summary.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -236,20 +257,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<ParseOsbResult> ParseOsbAsync(TextRequest textRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The storyboard summary
+        /// Parse .osb storyboard text into a sprite-count summary.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Parse .osb storyboard text into a sprite-count summary.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ParseOsbResult)</returns>
         /// <summary>
-        /// The parsed beatmap
+        /// Parse .osu beatmap text into the typed beatmap model.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Parse .osu beatmap text into the typed beatmap model.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -258,20 +279,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Beatmap> ParseOsuAsync(TextRequest textRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The parsed beatmap
+        /// Parse .osu beatmap text into the typed beatmap model.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Parse .osu beatmap text into the typed beatmap model.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Beatmap)</returns>
         /// <summary>
-        /// The parsed beatmap
+        /// Parse a .osu beatmap file into the typed beatmap model.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Parse a .osu beatmap file into the typed beatmap model.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -280,20 +301,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Beatmap> ParseOsuFileAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The parsed beatmap
+        /// Parse a .osu beatmap file into the typed beatmap model.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Parse a .osu beatmap file into the typed beatmap model.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Beatmap)</returns>
         /// <summary>
-        /// The simplified polyline
+        /// Simplify a polyline with Douglas-Peucker tolerance.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Simplify a polyline with Douglas-Peucker tolerance.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="simplifyRequest"></param>
@@ -302,10 +323,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<PointListResult> SimplifyAsync(SimplifyRequest simplifyRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The simplified polyline
+        /// Simplify a polyline with Douglas-Peucker tolerance.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Simplify a polyline with Douglas-Peucker tolerance.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="simplifyRequest"></param>
@@ -525,7 +546,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The serialized .osu text 
+        /// Serialize a beatmap model back to .osu text. Serialize a beatmap model back to .osu text.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="exportOsuRequest"></param>
@@ -537,7 +558,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The serialized .osu text 
+        /// Serialize a beatmap model back to .osu text. Serialize a beatmap model back to .osu text.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="exportOsuRequest"></param>
@@ -581,7 +602,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The serialized .osu text 
+        /// Serialize a beatmap model back to .osu text. Serialize a beatmap model back to .osu text.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="exportOsuRequest"></param>
@@ -594,7 +615,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The serialized .osu text 
+        /// Serialize a beatmap model back to .osu text. Serialize a beatmap model back to .osu text.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="exportOsuRequest"></param>
@@ -642,7 +663,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The written archive manifest 
+        /// Pack the listed files into an .osz archive and return its manifest. Pack the listed files into an .osz archive and return its manifest.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="oszExportRequest"></param>
@@ -654,7 +675,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The written archive manifest 
+        /// Pack the listed files into an .osz archive and return its manifest. Pack the listed files into an .osz archive and return its manifest.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="oszExportRequest"></param>
@@ -698,7 +719,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The written archive manifest 
+        /// Pack the listed files into an .osz archive and return its manifest. Pack the listed files into an .osz archive and return its manifest.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="oszExportRequest"></param>
@@ -711,7 +732,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The written archive manifest 
+        /// Pack the listed files into an .osz archive and return its manifest. Pack the listed files into an .osz archive and return its manifest.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="oszExportRequest"></param>
@@ -759,7 +780,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The extracted archive manifest 
+        /// Extract an .osz archive into a directory and return its manifest. Extract an .osz archive into a directory and return its manifest.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="oszImportRequest"></param>
@@ -771,7 +792,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The extracted archive manifest 
+        /// Extract an .osz archive into a directory and return its manifest. Extract an .osz archive into a directory and return its manifest.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="oszImportRequest"></param>
@@ -815,7 +836,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The extracted archive manifest 
+        /// Extract an .osz archive into a directory and return its manifest. Extract an .osz archive into a directory and return its manifest.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="oszImportRequest"></param>
@@ -828,7 +849,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The extracted archive manifest 
+        /// Extract an .osz archive into a directory and return its manifest. Extract an .osz archive into a directory and return its manifest.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="oszImportRequest"></param>
@@ -876,7 +897,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The storyboard summary 
+        /// Parse .osb storyboard text into a sprite-count summary. Parse .osb storyboard text into a sprite-count summary.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -888,7 +909,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The storyboard summary 
+        /// Parse .osb storyboard text into a sprite-count summary. Parse .osb storyboard text into a sprite-count summary.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -932,7 +953,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The storyboard summary 
+        /// Parse .osb storyboard text into a sprite-count summary. Parse .osb storyboard text into a sprite-count summary.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -945,7 +966,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The storyboard summary 
+        /// Parse .osb storyboard text into a sprite-count summary. Parse .osb storyboard text into a sprite-count summary.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -993,7 +1014,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The parsed beatmap 
+        /// Parse .osu beatmap text into the typed beatmap model. Parse .osu beatmap text into the typed beatmap model.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -1005,7 +1026,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The parsed beatmap 
+        /// Parse .osu beatmap text into the typed beatmap model. Parse .osu beatmap text into the typed beatmap model.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -1049,7 +1070,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The parsed beatmap 
+        /// Parse .osu beatmap text into the typed beatmap model. Parse .osu beatmap text into the typed beatmap model.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -1062,7 +1083,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The parsed beatmap 
+        /// Parse .osu beatmap text into the typed beatmap model. Parse .osu beatmap text into the typed beatmap model.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -1110,7 +1131,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The parsed beatmap 
+        /// Parse a .osu beatmap file into the typed beatmap model. Parse a .osu beatmap file into the typed beatmap model.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -1122,7 +1143,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The parsed beatmap 
+        /// Parse a .osu beatmap file into the typed beatmap model. Parse a .osu beatmap file into the typed beatmap model.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -1166,7 +1187,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The parsed beatmap 
+        /// Parse a .osu beatmap file into the typed beatmap model. Parse a .osu beatmap file into the typed beatmap model.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -1179,7 +1200,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The parsed beatmap 
+        /// Parse a .osu beatmap file into the typed beatmap model. Parse a .osu beatmap file into the typed beatmap model.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -1227,7 +1248,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The simplified polyline 
+        /// Simplify a polyline with Douglas-Peucker tolerance. Simplify a polyline with Douglas-Peucker tolerance.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="simplifyRequest"></param>
@@ -1239,7 +1260,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The simplified polyline 
+        /// Simplify a polyline with Douglas-Peucker tolerance. Simplify a polyline with Douglas-Peucker tolerance.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="simplifyRequest"></param>
@@ -1283,7 +1304,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The simplified polyline 
+        /// Simplify a polyline with Douglas-Peucker tolerance. Simplify a polyline with Douglas-Peucker tolerance.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="simplifyRequest"></param>
@@ -1296,7 +1317,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The simplified polyline 
+        /// Simplify a polyline with Douglas-Peucker tolerance. Simplify a polyline with Douglas-Peucker tolerance.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="simplifyRequest"></param>

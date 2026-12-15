@@ -26,7 +26,7 @@ func IsAnimation(value any) bool {
 	return ok
 }
 
-// EndTime: The animation's effective end time in milliseconds
+// EndTime: Return the effective end time of the animation sprite in milliseconds.
 //
 // ctx: The request context.
 //
@@ -40,7 +40,7 @@ func (c *Animation) EndTime(ctx context.Context) (float64, *http.Response, error
 	return value.Value, resp, nil
 }
 
-// FrameAt: The active animation frame
+// FrameAt: Return the frame index active at the requested time.
 //
 // ctx: The request context.
 // options: A sprite handle pair plus a sample time.
@@ -51,7 +51,7 @@ func (c *Animation) FrameAt(ctx context.Context, options osbClient.SpriteTimeOpt
 	return c.api.FrameAt(ctx).SpriteTimeRequest(*body).Execute()
 }
 
-// Info: The animation sprite's initial state and animation metadata
+// Info: Return the animation sprite's initial state and frame metadata.
 //
 // ctx: The request context.
 //
@@ -61,7 +61,7 @@ func (c *Animation) Info(ctx context.Context) (*osbtk.SpriteInfo, *http.Response
 	return c.api.Info(ctx).HandleRequest(*body).Execute()
 }
 
-// LoopDuration: The duration of one animation loop in milliseconds
+// LoopDuration: Return the duration of one complete animation loop in milliseconds.
 //
 // ctx: The request context.
 //
@@ -75,7 +75,7 @@ func (c *Animation) LoopDuration(ctx context.Context) (float64, *http.Response, 
 	return value.Value, resp, nil
 }
 
-// TexturePathAt: The frame-numbered texture path at the time
+// TexturePathAt: Return the frame-numbered texture path active at the requested time.
 //
 // ctx: The request context.
 // options: A sprite handle pair plus a sample time.

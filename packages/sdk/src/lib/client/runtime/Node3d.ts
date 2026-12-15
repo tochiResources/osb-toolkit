@@ -22,7 +22,7 @@ export class Node3d {
     }
 
     /**
-     * The updated 3D node
+     * Append a child node to a 3D group node and return the updated node.
      *
      * @param child The child to append.
      * @param node The node to update.
@@ -31,7 +31,7 @@ export class Node3d {
      */
     async addChild(child: Node3dInput, node: Node3dInput): Promise<Node3dInput>;
     /**
-     * The updated 3D node
+     * Append a child node to a 3D group node and return the updated node.
      *
      * @param options A `Node3d.addChild` request.
      *
@@ -39,7 +39,7 @@ export class Node3d {
      */
     async addChild(options: Node3dAddChildOptions): Promise<Node3dInput>;
     /**
-     * The updated 3D node
+     * Append a child node to a 3D group node and return the updated node.
      *
      * @param options A `Node3d.addChild` request.
      *
@@ -53,13 +53,13 @@ export class Node3d {
     }
 
     /**
-     * An empty 3D group node
+     * Create an empty 3D group node with an optional name and layer.
      *
      * @returns An empty 3D group node
      */
     async create(): Promise<Node3dInput>;
     /**
-     * An empty 3D group node
+     * Create an empty 3D group node with an optional name and layer.
      *
      * @param layer The `layer` value.
      *
@@ -67,7 +67,7 @@ export class Node3d {
      */
     async create(layer: OsbLayer | null): Promise<Node3dInput>;
     /**
-     * An empty 3D group node
+     * Create an empty 3D group node with an optional name and layer.
      *
      * @param layer The `layer` value.
      * @param name A label for debugging.
@@ -76,7 +76,7 @@ export class Node3d {
      */
     async create(layer: OsbLayer | null, name: string | null): Promise<Node3dInput>;
     /**
-     * An empty 3D group node
+     * Create an empty 3D group node with an optional name and layer.
      *
      * @param options A `Node3d.create` request: an empty group node.
      *
@@ -84,7 +84,7 @@ export class Node3d {
      */
     async create(options: Node3dCreateOptions): Promise<Node3dInput>;
     /**
-     * An empty 3D group node
+     * Create an empty 3D group node with an optional name and layer.
      *
      * @param options A `Node3d.create` request: an empty group node.
      *
@@ -98,7 +98,7 @@ export class Node3d {
     }
 
     /**
-     * The node's keyframed span
+     * Return the 3D node subtree's keyframed time span.
      *
      * @param node The node to inspect.
      *
@@ -106,7 +106,7 @@ export class Node3d {
      */
     async timeRange(node: Node3dInput): Promise<TimeRangeResult>;
     /**
-     * The node's keyframed span
+     * Return the 3D node subtree's keyframed time span.
      *
      * @param options A `Node3d.timeRange` request.
      *
@@ -114,7 +114,7 @@ export class Node3d {
      */
     async timeRange(options: Node3dTimeRangeOptions): Promise<TimeRangeResult>;
     /**
-     * The node's keyframed span
+     * Return the 3D node subtree's keyframed time span.
      *
      * @param options A `Node3d.timeRange` request.
      *

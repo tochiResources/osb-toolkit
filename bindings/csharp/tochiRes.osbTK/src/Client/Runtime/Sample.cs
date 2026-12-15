@@ -31,7 +31,7 @@ public sealed class Sample
     public static bool InstanceOf(object value) => value is Sample;
 
     /// <summary>
-    /// The new sample handle
+    /// Create a sound sample on a target layer and return its handle.
     /// </summary>
     /// <param name="Path">The sample path (relative to the mapset).</param>
     /// <param name="Time">The sample time in milliseconds.</param>
@@ -40,7 +40,7 @@ public sealed class Sample
         this.Create(new CreateSampleOptions { Path = Path, Time = Time });
 
     /// <summary>
-    /// The new sample handle
+    /// Create a sound sample on a target layer and return its handle.
     /// </summary>
     /// <param name="Path">The sample path (relative to the mapset).</param>
     /// <param name="Time">The sample time in milliseconds.</param>
@@ -50,7 +50,7 @@ public sealed class Sample
         this.Create(new CreateSampleOptions { Path = Path, Time = Time, Volume = Volume });
 
     /// <summary>
-    /// The new sample handle
+    /// Create a sound sample on a target layer and return its handle.
     /// </summary>
     /// <param name="Path">The sample path (relative to the mapset).</param>
     /// <param name="Time">The sample time in milliseconds.</param>
@@ -61,7 +61,7 @@ public sealed class Sample
         this.Create(new CreateSampleOptions { Path = Path, Time = Time, Volume = Volume, Layer = Layer });
 
     /// <summary>
-    /// The new sample handle
+    /// Create a sound sample on a target layer and return its handle.
     /// </summary>
     /// <param name="options">Create a sound sample on a layer.</param>
     /// <returns>The new sample handle</returns>
@@ -72,20 +72,20 @@ public sealed class Sample
     }
 
     /// <summary>
-    /// The sample's state and identity
+    /// Return a sample's path, time, volume and exclusion state.
     /// </summary>
     /// <returns>The sample's state and identity</returns>
     public Model.SampleInfo Info() => api.Info(new Model.SampleHandleRequest(this.layer, this.sample));
 
     /// <summary>
-    /// Acknowledged
+    /// Set whether a sample is excluded from storyboard output.
     /// </summary>
     /// <param name="Exclude">Whether the sample is excluded from output.</param>
     public void SetExclude(bool Exclude) =>
         this.SetExclude(new SampleExcludeOptions { Exclude = Exclude });
 
     /// <summary>
-    /// Acknowledged
+    /// Set whether a sample is excluded from storyboard output.
     /// </summary>
     /// <param name="options">Set a sample's excluded flag.</param>
     public void SetExclude(SampleExcludeOptions options)
@@ -94,14 +94,14 @@ public sealed class Sample
     }
 
     /// <summary>
-    /// The sample's `.osb` line
+    /// Write a sample as its .osb line with optional export settings.
     /// </summary>
     /// <returns>The sample's `.osb` line</returns>
     public string WriteOsb() =>
         this.WriteOsb(new SampleWriteOsbOptions {  });
 
     /// <summary>
-    /// The sample's `.osb` line
+    /// Write a sample as its .osb line with optional export settings.
     /// </summary>
     /// <param name="ExportSettings">The `exportSettings` value.</param>
     /// <returns>The sample's `.osb` line</returns>
@@ -109,7 +109,7 @@ public sealed class Sample
         this.WriteOsb(new SampleWriteOsbOptions { ExportSettings = ExportSettings });
 
     /// <summary>
-    /// The sample's `.osb` line
+    /// Write a sample as its .osb line with optional export settings.
     /// </summary>
     /// <param name="options">Write one sample to its `.osb` text line with writer settings.</param>
     /// <returns>The sample's `.osb` line</returns>

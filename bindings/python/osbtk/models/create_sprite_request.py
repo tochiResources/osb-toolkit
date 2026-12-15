@@ -31,7 +31,7 @@ class CreateSpriteRequest(BaseModel):
     Create a sprite.
     """ # noqa: E501
     layer: Optional[StrictStr] = Field(default=None, description="The target layer name (omitted when `layerHandle` is set).")
-    layer_handle: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The target segment handle (takes precedence over `layer`).", alias="layerHandle")
+    layer_handle: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The target group handle (takes precedence over `layer`).", alias="layerHandle")
     origin: OsbOrigin = Field(description="The sprite anchor origin.")
     path: StrictStr = Field(description="The texture path (relative to the mapset).")
     position: Optional[Vector2] = Field(default=None, description="The initial position; omitted means the sprite's default.")

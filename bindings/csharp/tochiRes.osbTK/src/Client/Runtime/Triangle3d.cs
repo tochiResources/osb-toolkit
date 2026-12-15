@@ -27,7 +27,7 @@ public sealed class Triangle3d
     public static bool InstanceOf(object value) => value is Triangle3d;
 
     /// <summary>
-    /// A new 3D triangle node
+    /// Create a 3D triangle node with optional texture, origin and bitmap size.
     /// </summary>
     /// <param name="TexturePath">The triangle texture path.</param>
     /// <returns>A new 3D triangle node</returns>
@@ -35,7 +35,7 @@ public sealed class Triangle3d
         this.Create(new Triangle3dCreateOptions { TexturePath = TexturePath });
 
     /// <summary>
-    /// A new 3D triangle node
+    /// Create a 3D triangle node with optional texture, origin and bitmap size.
     /// </summary>
     /// <param name="TexturePath">The triangle texture path.</param>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
@@ -44,7 +44,7 @@ public sealed class Triangle3d
         this.Create(new Triangle3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize });
 
     /// <summary>
-    /// A new 3D triangle node
+    /// Create a 3D triangle node with optional texture, origin and bitmap size.
     /// </summary>
     /// <param name="TexturePath">The triangle texture path.</param>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
@@ -54,7 +54,7 @@ public sealed class Triangle3d
         this.Create(new Triangle3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Origin = Origin });
 
     /// <summary>
-    /// A new 3D triangle node
+    /// Create a 3D triangle node with optional texture, origin and bitmap size.
     /// </summary>
     /// <param name="options">A `Triangle3d.create` request.</param>
     /// <returns>A new 3D triangle node</returns>

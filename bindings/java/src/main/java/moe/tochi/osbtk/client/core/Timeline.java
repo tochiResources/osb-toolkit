@@ -34,7 +34,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.add helper result
+     * Add a keyframe channel clip to a timeline at a start time.
      *
      * @return The Timeline.add helper result
      */
@@ -43,7 +43,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.add helper result
+     * Add a keyframe channel clip to a timeline at a start time.
      *
      * @param anchor The scaling anchor time.
      *
@@ -54,7 +54,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.add helper result
+     * Add a keyframe channel clip to a timeline at a start time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -66,7 +66,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.add helper result
+     * Add a keyframe channel clip to a timeline at a start time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -79,7 +79,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.add helper result
+     * Add a keyframe channel clip to a timeline at a start time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -93,7 +93,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.add helper result
+     * Add a keyframe channel clip to a timeline at a start time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -108,7 +108,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.add helper result
+     * Add a keyframe channel clip to a timeline at a start time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -124,7 +124,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.add helper result
+     * Add a keyframe channel clip to a timeline at a start time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -141,7 +141,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.add helper result
+     * Add a keyframe channel clip to a timeline at a start time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -159,7 +159,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.add helper result
+     * Add a keyframe channel clip to a timeline at a start time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -178,7 +178,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.add helper result
+     * Add a keyframe channel clip to a timeline at a start time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -198,7 +198,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.add helper result
+     * Add a keyframe channel clip to a timeline at a start time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -219,7 +219,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.add helper result
+     * Add a keyframe channel clip to a timeline at a start time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -241,7 +241,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.add helper result
+     * Add a keyframe channel clip to a timeline at a start time.
      *
      * @param options A timeline helper's typed input.
      *
@@ -264,7 +264,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.allClips helper result
+     * Return every clip in a timeline tree in shared time coordinates.
      *
      * @return The Timeline.allClips helper result
      */
@@ -273,7 +273,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.allClips helper result
+     * Return every clip in a timeline tree in shared time coordinates.
      *
      * @param anchor The scaling anchor time.
      *
@@ -284,7 +284,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.allClips helper result
+     * Return every clip in a timeline tree in shared time coordinates.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -296,7 +296,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.allClips helper result
+     * Return every clip in a timeline tree in shared time coordinates.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -309,7 +309,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.allClips helper result
+     * Return every clip in a timeline tree in shared time coordinates.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -323,7 +323,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.allClips helper result
+     * Return every clip in a timeline tree in shared time coordinates.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -338,7 +338,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.allClips helper result
+     * Return every clip in a timeline tree in shared time coordinates.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -354,7 +354,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.allClips helper result
+     * Return every clip in a timeline tree in shared time coordinates.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -371,7 +371,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.allClips helper result
+     * Return every clip in a timeline tree in shared time coordinates.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -389,7 +389,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.allClips helper result
+     * Return every clip in a timeline tree in shared time coordinates.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -408,7 +408,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.allClips helper result
+     * Return every clip in a timeline tree in shared time coordinates.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -428,7 +428,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.allClips helper result
+     * Return every clip in a timeline tree in shared time coordinates.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -449,7 +449,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.allClips helper result
+     * Return every clip in a timeline tree in shared time coordinates.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -471,7 +471,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.allClips helper result
+     * Return every clip in a timeline tree in shared time coordinates.
      *
      * @param options A timeline helper's typed input.
      *
@@ -494,7 +494,7 @@ public final class Timeline {
     }
 
     /**
-     * The timeline helper result
+     * Dispatch a raw timeline helper by name.
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
@@ -505,7 +505,7 @@ public final class Timeline {
     }
 
     /**
-     * The timeline helper result
+     * Dispatch a raw timeline helper by name.
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
@@ -517,7 +517,7 @@ public final class Timeline {
     }
 
     /**
-     * The timeline helper result
+     * Dispatch a raw timeline helper by name.
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
@@ -530,7 +530,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.childCount helper result
+     * Return the number of direct child timelines.
      *
      * @return The Timeline.childCount helper result
      */
@@ -539,7 +539,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.childCount helper result
+     * Return the number of direct child timelines.
      *
      * @param anchor The scaling anchor time.
      *
@@ -550,7 +550,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.childCount helper result
+     * Return the number of direct child timelines.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -562,7 +562,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.childCount helper result
+     * Return the number of direct child timelines.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -575,7 +575,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.childCount helper result
+     * Return the number of direct child timelines.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -589,7 +589,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.childCount helper result
+     * Return the number of direct child timelines.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -604,7 +604,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.childCount helper result
+     * Return the number of direct child timelines.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -620,7 +620,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.childCount helper result
+     * Return the number of direct child timelines.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -637,7 +637,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.childCount helper result
+     * Return the number of direct child timelines.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -655,7 +655,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.childCount helper result
+     * Return the number of direct child timelines.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -674,7 +674,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.childCount helper result
+     * Return the number of direct child timelines.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -694,7 +694,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.childCount helper result
+     * Return the number of direct child timelines.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -715,7 +715,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.childCount helper result
+     * Return the number of direct child timelines.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -737,7 +737,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.childCount helper result
+     * Return the number of direct child timelines.
      *
      * @param options A timeline helper's typed input.
      *
@@ -760,7 +760,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.clipCount helper result
+     * Return the total number of clips across a timeline tree.
      *
      * @return The Timeline.clipCount helper result
      */
@@ -769,7 +769,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.clipCount helper result
+     * Return the total number of clips across a timeline tree.
      *
      * @param anchor The scaling anchor time.
      *
@@ -780,7 +780,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.clipCount helper result
+     * Return the total number of clips across a timeline tree.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -792,7 +792,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.clipCount helper result
+     * Return the total number of clips across a timeline tree.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -805,7 +805,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.clipCount helper result
+     * Return the total number of clips across a timeline tree.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -819,7 +819,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.clipCount helper result
+     * Return the total number of clips across a timeline tree.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -834,7 +834,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.clipCount helper result
+     * Return the total number of clips across a timeline tree.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -850,7 +850,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.clipCount helper result
+     * Return the total number of clips across a timeline tree.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -867,7 +867,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.clipCount helper result
+     * Return the total number of clips across a timeline tree.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -885,7 +885,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.clipCount helper result
+     * Return the total number of clips across a timeline tree.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -904,7 +904,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.clipCount helper result
+     * Return the total number of clips across a timeline tree.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -924,7 +924,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.clipCount helper result
+     * Return the total number of clips across a timeline tree.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -945,7 +945,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.clipCount helper result
+     * Return the total number of clips across a timeline tree.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -967,7 +967,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.clipCount helper result
+     * Return the total number of clips across a timeline tree.
      *
      * @param options A timeline helper's typed input.
      *
@@ -990,7 +990,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.duration helper result
+     * Return a timeline tree's latest clip end time.
      *
      * @return The Timeline.duration helper result
      */
@@ -999,7 +999,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.duration helper result
+     * Return a timeline tree's latest clip end time.
      *
      * @param anchor The scaling anchor time.
      *
@@ -1010,7 +1010,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.duration helper result
+     * Return a timeline tree's latest clip end time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1022,7 +1022,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.duration helper result
+     * Return a timeline tree's latest clip end time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1035,7 +1035,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.duration helper result
+     * Return a timeline tree's latest clip end time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1049,7 +1049,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.duration helper result
+     * Return a timeline tree's latest clip end time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1064,7 +1064,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.duration helper result
+     * Return a timeline tree's latest clip end time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1080,7 +1080,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.duration helper result
+     * Return a timeline tree's latest clip end time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1097,7 +1097,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.duration helper result
+     * Return a timeline tree's latest clip end time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1115,7 +1115,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.duration helper result
+     * Return a timeline tree's latest clip end time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1134,7 +1134,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.duration helper result
+     * Return a timeline tree's latest clip end time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1154,7 +1154,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.duration helper result
+     * Return a timeline tree's latest clip end time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1175,7 +1175,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.duration helper result
+     * Return a timeline tree's latest clip end time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1197,7 +1197,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.duration helper result
+     * Return a timeline tree's latest clip end time.
      *
      * @param options A timeline helper's typed input.
      *
@@ -1220,7 +1220,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.flush helper result
+     * Flatten a timeline tree and resolve every clip to absolute time.
      *
      * @return The Timeline.flush helper result
      */
@@ -1229,7 +1229,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.flush helper result
+     * Flatten a timeline tree and resolve every clip to absolute time.
      *
      * @param anchor The scaling anchor time.
      *
@@ -1240,7 +1240,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.flush helper result
+     * Flatten a timeline tree and resolve every clip to absolute time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1252,7 +1252,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.flush helper result
+     * Flatten a timeline tree and resolve every clip to absolute time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1265,7 +1265,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.flush helper result
+     * Flatten a timeline tree and resolve every clip to absolute time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1279,7 +1279,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.flush helper result
+     * Flatten a timeline tree and resolve every clip to absolute time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1294,7 +1294,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.flush helper result
+     * Flatten a timeline tree and resolve every clip to absolute time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1310,7 +1310,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.flush helper result
+     * Flatten a timeline tree and resolve every clip to absolute time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1327,7 +1327,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.flush helper result
+     * Flatten a timeline tree and resolve every clip to absolute time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1345,7 +1345,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.flush helper result
+     * Flatten a timeline tree and resolve every clip to absolute time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1364,7 +1364,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.flush helper result
+     * Flatten a timeline tree and resolve every clip to absolute time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1384,7 +1384,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.flush helper result
+     * Flatten a timeline tree and resolve every clip to absolute time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1405,7 +1405,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.flush helper result
+     * Flatten a timeline tree and resolve every clip to absolute time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1427,7 +1427,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.flush helper result
+     * Flatten a timeline tree and resolve every clip to absolute time.
      *
      * @param options A timeline helper's typed input.
      *
@@ -1450,7 +1450,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.group helper result
+     * Add a child timeline group and return the updated timeline.
      *
      * @return The Timeline.group helper result
      */
@@ -1459,7 +1459,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.group helper result
+     * Add a child timeline group and return the updated timeline.
      *
      * @param anchor The scaling anchor time.
      *
@@ -1470,7 +1470,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.group helper result
+     * Add a child timeline group and return the updated timeline.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1482,7 +1482,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.group helper result
+     * Add a child timeline group and return the updated timeline.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1495,7 +1495,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.group helper result
+     * Add a child timeline group and return the updated timeline.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1509,7 +1509,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.group helper result
+     * Add a child timeline group and return the updated timeline.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1524,7 +1524,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.group helper result
+     * Add a child timeline group and return the updated timeline.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1540,7 +1540,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.group helper result
+     * Add a child timeline group and return the updated timeline.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1557,7 +1557,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.group helper result
+     * Add a child timeline group and return the updated timeline.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1575,7 +1575,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.group helper result
+     * Add a child timeline group and return the updated timeline.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1594,7 +1594,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.group helper result
+     * Add a child timeline group and return the updated timeline.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1614,7 +1614,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.group helper result
+     * Add a child timeline group and return the updated timeline.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1635,7 +1635,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.group helper result
+     * Add a child timeline group and return the updated timeline.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1657,7 +1657,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.group helper result
+     * Add a child timeline group and return the updated timeline.
      *
      * @param options A timeline helper's typed input.
      *
@@ -1680,7 +1680,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.merge helper result
+     * Overlay another timeline's clips and children onto a timeline.
      *
      * @return The Timeline.merge helper result
      */
@@ -1689,7 +1689,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.merge helper result
+     * Overlay another timeline's clips and children onto a timeline.
      *
      * @param anchor The scaling anchor time.
      *
@@ -1700,7 +1700,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.merge helper result
+     * Overlay another timeline's clips and children onto a timeline.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1712,7 +1712,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.merge helper result
+     * Overlay another timeline's clips and children onto a timeline.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1725,7 +1725,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.merge helper result
+     * Overlay another timeline's clips and children onto a timeline.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1739,7 +1739,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.merge helper result
+     * Overlay another timeline's clips and children onto a timeline.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1754,7 +1754,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.merge helper result
+     * Overlay another timeline's clips and children onto a timeline.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1770,7 +1770,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.merge helper result
+     * Overlay another timeline's clips and children onto a timeline.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1787,7 +1787,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.merge helper result
+     * Overlay another timeline's clips and children onto a timeline.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1805,7 +1805,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.merge helper result
+     * Overlay another timeline's clips and children onto a timeline.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1824,7 +1824,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.merge helper result
+     * Overlay another timeline's clips and children onto a timeline.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1844,7 +1844,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.merge helper result
+     * Overlay another timeline's clips and children onto a timeline.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1865,7 +1865,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.merge helper result
+     * Overlay another timeline's clips and children onto a timeline.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1887,7 +1887,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.merge helper result
+     * Overlay another timeline's clips and children onto a timeline.
      *
      * @param options A timeline helper's typed input.
      *
@@ -1910,7 +1910,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.new helper result
+     * Create an empty timeline model.
      *
      * @return The Timeline.new helper result
      */
@@ -1919,7 +1919,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.new helper result
+     * Create an empty timeline model.
      *
      * @param anchor The scaling anchor time.
      *
@@ -1930,7 +1930,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.new helper result
+     * Create an empty timeline model.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1942,7 +1942,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.new helper result
+     * Create an empty timeline model.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1955,7 +1955,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.new helper result
+     * Create an empty timeline model.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1969,7 +1969,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.new helper result
+     * Create an empty timeline model.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -1984,7 +1984,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.new helper result
+     * Create an empty timeline model.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2000,7 +2000,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.new helper result
+     * Create an empty timeline model.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2017,7 +2017,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.new helper result
+     * Create an empty timeline model.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2035,7 +2035,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.new helper result
+     * Create an empty timeline model.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2054,7 +2054,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.new helper result
+     * Create an empty timeline model.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2074,7 +2074,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.new helper result
+     * Create an empty timeline model.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2095,7 +2095,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.new helper result
+     * Create an empty timeline model.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2117,7 +2117,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.new helper result
+     * Create an empty timeline model.
      *
      * @param options A timeline helper's typed input.
      *
@@ -2140,7 +2140,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.repeat helper result
+     * Tile a timeline several times, optionally ping-ponging alternate copies.
      *
      * @return The Timeline.repeat helper result
      */
@@ -2149,7 +2149,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.repeat helper result
+     * Tile a timeline several times, optionally ping-ponging alternate copies.
      *
      * @param anchor The scaling anchor time.
      *
@@ -2160,7 +2160,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.repeat helper result
+     * Tile a timeline several times, optionally ping-ponging alternate copies.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2172,7 +2172,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.repeat helper result
+     * Tile a timeline several times, optionally ping-ponging alternate copies.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2185,7 +2185,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.repeat helper result
+     * Tile a timeline several times, optionally ping-ponging alternate copies.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2199,7 +2199,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.repeat helper result
+     * Tile a timeline several times, optionally ping-ponging alternate copies.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2214,7 +2214,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.repeat helper result
+     * Tile a timeline several times, optionally ping-ponging alternate copies.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2230,7 +2230,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.repeat helper result
+     * Tile a timeline several times, optionally ping-ponging alternate copies.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2247,7 +2247,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.repeat helper result
+     * Tile a timeline several times, optionally ping-ponging alternate copies.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2265,7 +2265,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.repeat helper result
+     * Tile a timeline several times, optionally ping-ponging alternate copies.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2284,7 +2284,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.repeat helper result
+     * Tile a timeline several times, optionally ping-ponging alternate copies.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2304,7 +2304,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.repeat helper result
+     * Tile a timeline several times, optionally ping-ponging alternate copies.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2325,7 +2325,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.repeat helper result
+     * Tile a timeline several times, optionally ping-ponging alternate copies.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2347,7 +2347,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.repeat helper result
+     * Tile a timeline several times, optionally ping-ponging alternate copies.
      *
      * @param options A timeline helper's typed input.
      *
@@ -2370,7 +2370,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.reverse helper result
+     * Reverse a timeline in time about a start and end time.
      *
      * @return The Timeline.reverse helper result
      */
@@ -2379,7 +2379,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.reverse helper result
+     * Reverse a timeline in time about a start and end time.
      *
      * @param anchor The scaling anchor time.
      *
@@ -2390,7 +2390,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.reverse helper result
+     * Reverse a timeline in time about a start and end time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2402,7 +2402,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.reverse helper result
+     * Reverse a timeline in time about a start and end time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2415,7 +2415,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.reverse helper result
+     * Reverse a timeline in time about a start and end time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2429,7 +2429,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.reverse helper result
+     * Reverse a timeline in time about a start and end time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2444,7 +2444,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.reverse helper result
+     * Reverse a timeline in time about a start and end time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2460,7 +2460,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.reverse helper result
+     * Reverse a timeline in time about a start and end time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2477,7 +2477,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.reverse helper result
+     * Reverse a timeline in time about a start and end time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2495,7 +2495,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.reverse helper result
+     * Reverse a timeline in time about a start and end time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2514,7 +2514,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.reverse helper result
+     * Reverse a timeline in time about a start and end time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2534,7 +2534,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.reverse helper result
+     * Reverse a timeline in time about a start and end time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2555,7 +2555,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.reverse helper result
+     * Reverse a timeline in time about a start and end time.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2577,7 +2577,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.reverse helper result
+     * Reverse a timeline in time about a start and end time.
      *
      * @param options A timeline helper's typed input.
      *
@@ -2600,7 +2600,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.scale helper result
+     * Scale a timeline in time about an anchor by a factor.
      *
      * @return The Timeline.scale helper result
      */
@@ -2609,7 +2609,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.scale helper result
+     * Scale a timeline in time about an anchor by a factor.
      *
      * @param anchor The scaling anchor time.
      *
@@ -2620,7 +2620,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.scale helper result
+     * Scale a timeline in time about an anchor by a factor.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2632,7 +2632,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.scale helper result
+     * Scale a timeline in time about an anchor by a factor.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2645,7 +2645,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.scale helper result
+     * Scale a timeline in time about an anchor by a factor.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2659,7 +2659,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.scale helper result
+     * Scale a timeline in time about an anchor by a factor.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2674,7 +2674,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.scale helper result
+     * Scale a timeline in time about an anchor by a factor.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2690,7 +2690,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.scale helper result
+     * Scale a timeline in time about an anchor by a factor.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2707,7 +2707,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.scale helper result
+     * Scale a timeline in time about an anchor by a factor.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2725,7 +2725,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.scale helper result
+     * Scale a timeline in time about an anchor by a factor.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2744,7 +2744,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.scale helper result
+     * Scale a timeline in time about an anchor by a factor.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2764,7 +2764,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.scale helper result
+     * Scale a timeline in time about an anchor by a factor.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2785,7 +2785,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.scale helper result
+     * Scale a timeline in time about an anchor by a factor.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2807,7 +2807,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.scale helper result
+     * Scale a timeline in time about an anchor by a factor.
      *
      * @param options A timeline helper's typed input.
      *
@@ -2830,7 +2830,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.shift helper result
+     * Shift a timeline and its children by a delta in milliseconds.
      *
      * @return The Timeline.shift helper result
      */
@@ -2839,7 +2839,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.shift helper result
+     * Shift a timeline and its children by a delta in milliseconds.
      *
      * @param anchor The scaling anchor time.
      *
@@ -2850,7 +2850,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.shift helper result
+     * Shift a timeline and its children by a delta in milliseconds.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2862,7 +2862,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.shift helper result
+     * Shift a timeline and its children by a delta in milliseconds.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2875,7 +2875,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.shift helper result
+     * Shift a timeline and its children by a delta in milliseconds.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2889,7 +2889,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.shift helper result
+     * Shift a timeline and its children by a delta in milliseconds.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2904,7 +2904,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.shift helper result
+     * Shift a timeline and its children by a delta in milliseconds.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2920,7 +2920,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.shift helper result
+     * Shift a timeline and its children by a delta in milliseconds.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2937,7 +2937,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.shift helper result
+     * Shift a timeline and its children by a delta in milliseconds.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2955,7 +2955,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.shift helper result
+     * Shift a timeline and its children by a delta in milliseconds.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2974,7 +2974,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.shift helper result
+     * Shift a timeline and its children by a delta in milliseconds.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -2994,7 +2994,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.shift helper result
+     * Shift a timeline and its children by a delta in milliseconds.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -3015,7 +3015,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.shift helper result
+     * Shift a timeline and its children by a delta in milliseconds.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -3037,7 +3037,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.shift helper result
+     * Shift a timeline and its children by a delta in milliseconds.
      *
      * @param options A timeline helper's typed input.
      *
@@ -3060,7 +3060,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.slice helper result
+     * Extract a sub-timeline over a time range and rebase it to zero.
      *
      * @return The Timeline.slice helper result
      */
@@ -3069,7 +3069,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.slice helper result
+     * Extract a sub-timeline over a time range and rebase it to zero.
      *
      * @param anchor The scaling anchor time.
      *
@@ -3080,7 +3080,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.slice helper result
+     * Extract a sub-timeline over a time range and rebase it to zero.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -3092,7 +3092,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.slice helper result
+     * Extract a sub-timeline over a time range and rebase it to zero.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -3105,7 +3105,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.slice helper result
+     * Extract a sub-timeline over a time range and rebase it to zero.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -3119,7 +3119,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.slice helper result
+     * Extract a sub-timeline over a time range and rebase it to zero.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -3134,7 +3134,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.slice helper result
+     * Extract a sub-timeline over a time range and rebase it to zero.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -3150,7 +3150,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.slice helper result
+     * Extract a sub-timeline over a time range and rebase it to zero.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -3167,7 +3167,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.slice helper result
+     * Extract a sub-timeline over a time range and rebase it to zero.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -3185,7 +3185,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.slice helper result
+     * Extract a sub-timeline over a time range and rebase it to zero.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -3204,7 +3204,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.slice helper result
+     * Extract a sub-timeline over a time range and rebase it to zero.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -3224,7 +3224,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.slice helper result
+     * Extract a sub-timeline over a time range and rebase it to zero.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -3245,7 +3245,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.slice helper result
+     * Extract a sub-timeline over a time range and rebase it to zero.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -3267,7 +3267,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.slice helper result
+     * Extract a sub-timeline over a time range and rebase it to zero.
      *
      * @param options A timeline helper's typed input.
      *
@@ -3290,7 +3290,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.stagger helper result
+     * Offset each clip in a timeline by an index times a step.
      *
      * @return The Timeline.stagger helper result
      */
@@ -3299,7 +3299,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.stagger helper result
+     * Offset each clip in a timeline by an index times a step.
      *
      * @param anchor The scaling anchor time.
      *
@@ -3310,7 +3310,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.stagger helper result
+     * Offset each clip in a timeline by an index times a step.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -3322,7 +3322,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.stagger helper result
+     * Offset each clip in a timeline by an index times a step.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -3335,7 +3335,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.stagger helper result
+     * Offset each clip in a timeline by an index times a step.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -3349,7 +3349,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.stagger helper result
+     * Offset each clip in a timeline by an index times a step.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -3364,7 +3364,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.stagger helper result
+     * Offset each clip in a timeline by an index times a step.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -3380,7 +3380,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.stagger helper result
+     * Offset each clip in a timeline by an index times a step.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -3397,7 +3397,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.stagger helper result
+     * Offset each clip in a timeline by an index times a step.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -3415,7 +3415,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.stagger helper result
+     * Offset each clip in a timeline by an index times a step.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -3434,7 +3434,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.stagger helper result
+     * Offset each clip in a timeline by an index times a step.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -3454,7 +3454,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.stagger helper result
+     * Offset each clip in a timeline by an index times a step.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -3475,7 +3475,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.stagger helper result
+     * Offset each clip in a timeline by an index times a step.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -3497,7 +3497,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.stagger helper result
+     * Offset each clip in a timeline by an index times a step.
      *
      * @param options A timeline helper's typed input.
      *
@@ -3520,7 +3520,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.timeRange helper result
+     * Return a timeline's occupied start and end time, or null when empty.
      *
      * @return The Timeline.timeRange helper result
      */
@@ -3529,7 +3529,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.timeRange helper result
+     * Return a timeline's occupied start and end time, or null when empty.
      *
      * @param anchor The scaling anchor time.
      *
@@ -3540,7 +3540,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.timeRange helper result
+     * Return a timeline's occupied start and end time, or null when empty.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -3552,7 +3552,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.timeRange helper result
+     * Return a timeline's occupied start and end time, or null when empty.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -3565,7 +3565,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.timeRange helper result
+     * Return a timeline's occupied start and end time, or null when empty.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -3579,7 +3579,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.timeRange helper result
+     * Return a timeline's occupied start and end time, or null when empty.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -3594,7 +3594,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.timeRange helper result
+     * Return a timeline's occupied start and end time, or null when empty.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -3610,7 +3610,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.timeRange helper result
+     * Return a timeline's occupied start and end time, or null when empty.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -3627,7 +3627,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.timeRange helper result
+     * Return a timeline's occupied start and end time, or null when empty.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -3645,7 +3645,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.timeRange helper result
+     * Return a timeline's occupied start and end time, or null when empty.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -3664,7 +3664,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.timeRange helper result
+     * Return a timeline's occupied start and end time, or null when empty.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -3684,7 +3684,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.timeRange helper result
+     * Return a timeline's occupied start and end time, or null when empty.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -3705,7 +3705,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.timeRange helper result
+     * Return a timeline's occupied start and end time, or null when empty.
      *
      * @param anchor The scaling anchor time.
      * @param channel A channel to add as a clip.
@@ -3727,7 +3727,7 @@ public final class Timeline {
     }
 
     /**
-     * The Timeline.timeRange helper result
+     * Return a timeline's occupied start and end time, or null when empty.
      *
      * @param options A timeline helper's typed input.
      *

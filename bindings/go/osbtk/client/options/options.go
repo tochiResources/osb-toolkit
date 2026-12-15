@@ -557,6 +557,12 @@ type GeneratorContextOptions struct {
 	StoryboardFolder *string
 }
 
+// A `Generator.createGroup` request.
+type GeneratorGroupOptions struct {
+	// The parent layer or group handle.
+	Parent osbtk.LayerHandle
+}
+
 // A `Generator.createNode` request.
 type GeneratorNodeCreateOptions struct {
 	// The scene dimension.
@@ -565,12 +571,6 @@ type GeneratorNodeCreateOptions struct {
 	Layer *osbtk.OsbLayer
 	// A label for debugging.
 	Name *string
-}
-
-// A `Generator.createSegment` request.
-type GeneratorSegmentOptions struct {
-	// The parent layer handle.
-	Parent osbtk.LayerHandle
 }
 
 // A `Generator.createSprite` request.
@@ -620,6 +620,112 @@ type GetOriginVectorOptions struct {
 	Origin osbtk.OsbOrigin
 	// The sprite width.
 	Width float64
+}
+
+// Record a depth index on a group.
+type GroupAddIndexOptions struct {
+	// The index to record.
+	Index float64
+}
+
+// Check whether a group's sampled bounds intersect the screen.
+type GroupBoundsOptions struct {
+	// The `bounds` value.
+	Bounds *osbtk.Box2
+	// The `originOffset` value.
+	OriginOffset *osbtk.Vector2
+	// The group bitmap size in pixels.
+	Size osbtk.Vector2
+	// The sample time in milliseconds.
+	Time float64
+}
+
+// Move a group to another osu! layer (`ChangePosition`).
+type GroupChangePositionOptions struct {
+	// The destination osu! layer.
+	OsbLayer osbtk.OsbLayer
+}
+
+// Clear commands of one kind on a group, optionally within a time range.
+type GroupClearCommandsOptions struct {
+	// Split/trim overlapping commands at the cut boundaries (default `true`).
+	CleanCut *bool
+	// The range start in milliseconds (unbounded when omitted).
+	FromTime *float64
+	// The command kind to clear.
+	Kind osbtk.StoryboardCommandKind
+	// The range end in milliseconds (unbounded when omitted).
+	ToTime *float64
+}
+
+// Clear all commands on a group, optionally within a time range.
+type GroupClearOptions struct {
+	// Split/trim overlapping commands at the cut boundaries (default `true`).
+	CleanCut *bool
+	// The range start in milliseconds (unbounded when omitted).
+	FromTime *float64
+	// The range end in milliseconds (unbounded when omitted).
+	ToTime *float64
+}
+
+// Append a transform command to a group.
+type GroupCommandOptions struct {
+	// An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+	CubicBezier []float64
+	// The easing function.
+	Easing osbtk.Easing
+	// The end value (scalar, point or color).
+	End map[string]interface{}
+	// The command end time in milliseconds.
+	EndTime float64
+	// The `endValue` value.
+	EndValue *osbtk.CommandValue
+	// The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`,
+	// `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`,
+	// `flipV`, `additive`).
+	Kind string
+	// The `parameter` value.
+	Parameter *osbtk.ParameterType
+	// The start value (scalar, point or color).
+	Start map[string]interface{}
+	// The command start time in milliseconds.
+	StartTime float64
+	// The `startValue` value.
+	StartValue *osbtk.CommandValue
+}
+
+// Update a group's initial transform state.
+type GroupInitialStateOptions struct {
+	// The new initial additive flag.
+	Additive *bool
+	// The `anchor` value.
+	Anchor *osbtk.Vector2
+	// The `color` value.
+	Color *osbtk.Color4
+	// The new initial horizontal-flip flag.
+	FlipH *bool
+	// The new initial vertical-flip flag.
+	FlipV *bool
+	// The new initial opacity in `0..=1`.
+	Opacity *float64
+	// The `position` value.
+	Position *osbtk.Vector2
+	// The new initial rotation in radians.
+	Rotation *float64
+	// The `scale` value.
+	Scale *osbtk.Vector2
+}
+
+// Set a group's reverse-depth flag.
+type GroupReverseDepthOptions struct {
+	// Whether children are emitted in reverse order.
+	Value bool
+}
+
+// Sample a group's transform at a time.
+type GroupTimeOptions struct {
+	// The sample time in milliseconds.
+	Time float64
 }
 
 // A motion-graphics helper call: a helper `name` plus its input.
@@ -727,10 +833,12 @@ type KeyframeOptions struct {
 	Window *int32
 }
 
-// Resolve (or create) a layer by name.
+// Create or resolve a layer by name.
 type LayerHandleOptions struct {
 	// The layer name.
 	Name string
+	// The `osbLayer` value.
+	OsbLayer *osbtk.OsbLayer
 }
 
 // A `Line2d.create` request.
@@ -1119,24 +1227,6 @@ type SceneCreateOptions struct {
 type SceneGenerateOptions struct {
 	// The 2D or 3D scene.
 	Scene osbtk.SceneInput
-}
-
-// Record a depth index on a segment.
-type SegmentAddIndexOptions struct {
-	// The index to record.
-	Index float64
-}
-
-// Move a segment to another osu! layer (`ChangePosition`).
-type SegmentChangePositionOptions struct {
-	// The destination osu! layer.
-	OsbLayer osbtk.OsbLayer
-}
-
-// Set a segment's reverse-depth flag.
-type SegmentReverseDepthOptions struct {
-	// Whether children are emitted in reverse order.
-	Value bool
 }
 
 // A Douglas-Peucker simplification request.

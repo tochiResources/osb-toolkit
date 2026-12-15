@@ -51,8 +51,9 @@ pub mod prelude {
     };
     pub use crate::render::{render, Concurrency, RenderOptions};
     pub use crate::storyboarding::{
-        AnimationMeta, Command, CommandType, Effect, ExportItem, Layer, LayerHandle, LayerKey,
-        Loop, OsbLayer, OsbLoopType, OsbOrigin, OsbSample, OsbSprite, ParameterType, Runtime,
-        SampleHandle, SpriteHandle, SpriteTarget, Storyboard, Trigger,
+        AnimationMeta, Command, CommandType, Effect, ExportItem, ExportItemOwned, Layer,
+        LayerHandle, LayerKey, Loop, OsbLayer, OsbLoopType, OsbOrigin, OsbSample, OsbSprite,
+        ParameterType, ResolvedSpriteState, Runtime, SampleHandle, SpriteHandle, SpriteTarget,
+        Storyboard, Trigger, VectorTransform2d,
     };
 }

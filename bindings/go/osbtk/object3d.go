@@ -37,7 +37,9 @@ func (r Object3dAPIAddChildRequest) Execute() (*Node3dInput, *http.Response, err
 }
 
 /*
-AddChild The updated 3D node
+AddChild Append a child to a 3D object node and return the updated node.
+
+Append a child to a 3D object node and return the updated node.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Object3dAPIAddChildRequest
@@ -146,7 +148,9 @@ func (r Object3dAPIParseGltfRequest) Execute() (*Node3dInput, *http.Response, er
 }
 
 /*
-ParseGltf The parsed mesh node
+ParseGltf Parse a glTF binary or text mesh into a 3D mesh node.
+
+Parse a glTF binary or text mesh into a 3D mesh node.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Object3dAPIParseGltfRequest
@@ -255,7 +259,9 @@ func (r Object3dAPIParseObjRequest) Execute() (*Node3dInput, *http.Response, err
 }
 
 /*
-ParseObj The parsed mesh node
+ParseObj Parse Wavefront OBJ text into a 3D mesh node.
+
+Parse Wavefront OBJ text into a 3D mesh node.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Object3dAPIParseObjRequest
@@ -364,7 +370,9 @@ func (r Object3dAPIParseStlRequest) Execute() (*Node3dInput, *http.Response, err
 }
 
 /*
-ParseStl The parsed mesh node
+ParseStl Parse binary or text STL mesh data into a 3D mesh node.
+
+Parse binary or text STL mesh data into a 3D mesh node.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Object3dAPIParseStlRequest
@@ -473,7 +481,9 @@ func (r Object3dAPIRotationFlipRequest) Execute() (*Object3dState, *http.Respons
 }
 
 /*
-RotationFlip The updated 3D object state
+RotationFlip Apply a rotation-flip operation to a sampled 3D object state.
+
+Apply a rotation-flip operation to a sampled 3D object state.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Object3dAPIRotationFlipRequest
@@ -582,7 +592,9 @@ func (r Object3dAPIStateAtRequest) Execute() (*Object3dState, *http.Response, er
 }
 
 /*
-StateAt The sampled 3D object state
+StateAt Sample a 3D object node's world transform, opacity and depth state at a time.
+
+Sample a 3D object node's world transform, opacity and depth state at a time.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Object3dAPIStateAtRequest

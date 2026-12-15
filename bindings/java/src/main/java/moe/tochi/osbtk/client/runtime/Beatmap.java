@@ -44,7 +44,7 @@ public final class Beatmap {
     }
 
     /**
-     * The beat duration at the time
+     * Return the beat duration in milliseconds from the timing point active at a time.
      *
      * @param options A `Beatmap.*` value query.
      *
@@ -57,7 +57,7 @@ public final class Beatmap {
     }
 
     /**
-     * The BPM at the time
+     * Return the beats per minute from the timing point active at a time.
      *
      * @param options A `Beatmap.*` value query.
      *
@@ -70,7 +70,7 @@ public final class Beatmap {
     }
 
     /**
-     * The active control point, if any
+     * Return the control point active at a time, or no result when none applies.
      *
      * @param options A `Beatmap.*` value query.
      *
@@ -83,7 +83,7 @@ public final class Beatmap {
     }
 
     /**
-     * The beatmap's control points
+     * Return every timing and inherited control point in playback order.
      *
      * @param options A value request carrying a beatmap.
      *
@@ -95,7 +95,7 @@ public final class Beatmap {
     }
 
     /**
-     * The scaled difficulty value
+     * Scale a difficulty setting between min, mid and max across difficulty 0..10.
      *
      * @param difficulty The difficulty setting value in `0..=10`.
      * @param max The output value at difficulty `10`.
@@ -109,7 +109,7 @@ public final class Beatmap {
     }
 
     /**
-     * The scaled difficulty value
+     * Scale a difficulty setting between min, mid and max across difficulty 0..10.
      *
      * @param options A `Beatmap.difficultyRange` request.
      *
@@ -124,7 +124,7 @@ public final class Beatmap {
     }
 
     /**
-     * The number of hit objects
+     * Return the number of hit objects in the beatmap.
      *
      * @param options A value request carrying a beatmap.
      *
@@ -136,7 +136,7 @@ public final class Beatmap {
     }
 
     /**
-     * The beatmap's hit objects
+     * Return the beatmap's hit objects with their geometry, timing and sample data.
      *
      * @param options A value request carrying a beatmap.
      *
@@ -148,7 +148,7 @@ public final class Beatmap {
     }
 
     /**
-     * The beatmap model
+     * Return the beatmap's metadata, timing points and hit objects.
      *
      * @param options A value request carrying a beatmap.
      *
@@ -160,7 +160,7 @@ public final class Beatmap {
     }
 
     /**
-     * The active red timing point
+     * Return the red (uninherited) timing point active at a time.
      *
      * @param options A `Beatmap.*` value query.
      *
@@ -173,7 +173,7 @@ public final class Beatmap {
     }
 
     /**
-     * The beatmap's red timing points
+     * Return all red timing points in the beatmap.
      *
      * @param options A value request carrying a beatmap.
      *
@@ -185,7 +185,7 @@ public final class Beatmap {
     }
 
     /**
-     * The timing ticks in the requested range
+     * Generate snap ticks across a time range using the beatmap's timing points.
      *
      * @param options A stateless `Beatmap.timingTicks` request.
      *

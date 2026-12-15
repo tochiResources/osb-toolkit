@@ -24,7 +24,7 @@ func IsSprite3d(value any) bool {
 	return ok
 }
 
-// Create: A new 3D sprite node
+// Create: Create a 3D sprite node with a texture path, origin and optional additive flag.
 //
 // ctx: The request context.
 // options: A `Sprite3d.create` request.

@@ -37,7 +37,9 @@ func (r ParsingAPIExportOsuRequest) Execute() (*ExportOsuResult, *http.Response,
 }
 
 /*
-ExportOsu The serialized .osu text
+ExportOsu Serialize a beatmap model back to .osu text.
+
+Serialize a beatmap model back to .osu text.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ParsingAPIExportOsuRequest
@@ -146,7 +148,9 @@ func (r ParsingAPIExportOszRequest) Execute() (*OszManifest, *http.Response, err
 }
 
 /*
-ExportOsz The written archive manifest
+ExportOsz Pack the listed files into an .osz archive and return its manifest.
+
+Pack the listed files into an .osz archive and return its manifest.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ParsingAPIExportOszRequest
@@ -255,7 +259,9 @@ func (r ParsingAPIImportOszRequest) Execute() (*OszManifest, *http.Response, err
 }
 
 /*
-ImportOsz The extracted archive manifest
+ImportOsz Extract an .osz archive into a directory and return its manifest.
+
+Extract an .osz archive into a directory and return its manifest.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ParsingAPIImportOszRequest
@@ -364,7 +370,9 @@ func (r ParsingAPIParseOsbRequest) Execute() (*ParseOsbResult, *http.Response, e
 }
 
 /*
-ParseOsb The storyboard summary
+ParseOsb Parse .osb storyboard text into a sprite-count summary.
+
+Parse .osb storyboard text into a sprite-count summary.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ParsingAPIParseOsbRequest
@@ -473,7 +481,9 @@ func (r ParsingAPIParseOsuRequest) Execute() (*Beatmap, *http.Response, error) {
 }
 
 /*
-ParseOsu The parsed beatmap
+ParseOsu Parse .osu beatmap text into the typed beatmap model.
+
+Parse .osu beatmap text into the typed beatmap model.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ParsingAPIParseOsuRequest
@@ -582,7 +592,9 @@ func (r ParsingAPIParseOsuFileRequest) Execute() (*Beatmap, *http.Response, erro
 }
 
 /*
-ParseOsuFile The parsed beatmap
+ParseOsuFile Parse a .osu beatmap file into the typed beatmap model.
+
+Parse a .osu beatmap file into the typed beatmap model.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ParsingAPIParseOsuFileRequest
@@ -691,7 +703,9 @@ func (r ParsingAPISimplifyRequest) Execute() (*PointListResult, *http.Response, 
 }
 
 /*
-Simplify The simplified polyline
+Simplify Simplify a polyline with Douglas-Peucker tolerance.
+
+Simplify a polyline with Douglas-Peucker tolerance.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ParsingAPISimplifyRequest

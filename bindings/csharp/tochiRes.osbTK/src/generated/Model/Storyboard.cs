@@ -42,7 +42,7 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="Storyboard" /> class.
         /// </summary>
-        /// <param name="layers">The layers/segments in draw order. (required).</param>
+        /// <param name="layers">The layers and groups in draw order. (required).</param>
         public Storyboard(List<StoryboardLayer> layers = default)
         {
             // to ensure "layers" is required (not null)
@@ -54,9 +54,9 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
-        /// The layers/segments in draw order.
+        /// The layers and groups in draw order.
         /// </summary>
-        /// <value>The layers/segments in draw order.</value>
+        /// <value>The layers and groups in draw order.</value>
         [DataMember(Name = "layers", IsRequired = true, EmitDefaultValue = true)]
         public List<StoryboardLayer> Layers { get; set; }
 

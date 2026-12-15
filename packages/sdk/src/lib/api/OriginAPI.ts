@@ -99,7 +99,8 @@ export class OriginAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The origin helper result
+     * Dispatch a raw origin helper by name.
+     * Dispatch a raw origin helper by name.
      */
     protected async _callRaw(requestParameters: ApiOriginAPICallRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._callRequestOpts(requestParameters);
@@ -109,7 +110,8 @@ export class OriginAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The origin helper result
+     * Dispatch a raw origin helper by name.
+     * Dispatch a raw origin helper by name.
      */
     async call(helperRequest: HelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._callRaw({ helperRequest: helperRequest }, initOverrides);
@@ -146,7 +148,8 @@ export class OriginAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Origin.getOriginVector helper result
+     * Return an anchor origin\'s offset vector for an image size.
+     * Return an anchor origin\'s offset vector for an image size.
      */
     protected async _getOriginVectorRaw(requestParameters: ApiOriginAPIGetOriginVectorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._getOriginVectorRequestOpts(requestParameters);
@@ -156,7 +159,8 @@ export class OriginAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Origin.getOriginVector helper result
+     * Return an anchor origin\'s offset vector for an image size.
+     * Return an anchor origin\'s offset vector for an image size.
      */
     async getOriginVector(originHelperRequest: OriginHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._getOriginVectorRaw({ originHelperRequest: originHelperRequest }, initOverrides);
@@ -193,7 +197,8 @@ export class OriginAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Origin.inScreenBounds helper result
+     * Check whether a rotated sprite\'s bounds intersect the screen.
+     * Check whether a rotated sprite\'s bounds intersect the screen.
      */
     protected async _inScreenBoundsRaw(requestParameters: ApiOriginAPIInScreenBoundsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._inScreenBoundsRequestOpts(requestParameters);
@@ -203,7 +208,8 @@ export class OriginAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Origin.inScreenBounds helper result
+     * Check whether a rotated sprite\'s bounds intersect the screen.
+     * Check whether a rotated sprite\'s bounds intersect the screen.
      */
     async inScreenBounds(originHelperRequest: OriginHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._inScreenBoundsRaw({ originHelperRequest: originHelperRequest }, initOverrides);
@@ -240,7 +246,8 @@ export class OriginAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Origin.resolveAnchor helper result
+     * Resolve a 2D anchor point relative to an image size and origin.
+     * Resolve a 2D anchor point relative to an image size and origin.
      */
     protected async _resolveAnchorRaw(requestParameters: ApiOriginAPIResolveAnchorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._resolveAnchorRequestOpts(requestParameters);
@@ -250,7 +257,8 @@ export class OriginAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Origin.resolveAnchor helper result
+     * Resolve a 2D anchor point relative to an image size and origin.
+     * Resolve a 2D anchor point relative to an image size and origin.
      */
     async resolveAnchor(originHelperRequest: OriginHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._resolveAnchorRaw({ originHelperRequest: originHelperRequest }, initOverrides);
@@ -287,7 +295,8 @@ export class OriginAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Origin.resolveAnchor3d helper result
+     * Resolve a 3D anchor point relative to an image size and origin.
+     * Resolve a 3D anchor point relative to an image size and origin.
      */
     protected async _resolveAnchor3dRaw(requestParameters: ApiOriginAPIResolveAnchor3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._resolveAnchor3dRequestOpts(requestParameters);
@@ -297,7 +306,8 @@ export class OriginAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Origin.resolveAnchor3d helper result
+     * Resolve a 3D anchor point relative to an image size and origin.
+     * Resolve a 3D anchor point relative to an image size and origin.
      */
     async resolveAnchor3d(originHelperRequest: OriginHelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._resolveAnchor3dRaw({ originHelperRequest: originHelperRequest }, initOverrides);

@@ -19,7 +19,7 @@ export class Color {
     }
 
     /**
-     * The Color.adjustHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @returns The Color.adjustHue helper result
      */
@@ -28,7 +28,7 @@ export class Color {
     }
 
     /**
-     * The Color.apply helper result
+     * Apply a named color operation to a single color.
      *
      * @returns The Color.apply helper result
      */
@@ -37,7 +37,7 @@ export class Color {
     }
 
     /**
-     * The Color.applyChannel helper result
+     * Apply a named color operation to every keyframe in a color channel.
      *
      * @returns The Color.applyChannel helper result
      */
@@ -46,7 +46,7 @@ export class Color {
     }
 
     /**
-     * The color helper result
+     * Dispatch a raw color helper by name.
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
@@ -54,7 +54,7 @@ export class Color {
      */
     async call(name: string): Promise<unknown>;
     /**
-     * The color helper result
+     * Dispatch a raw color helper by name.
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
@@ -63,7 +63,7 @@ export class Color {
      */
     async call(name: string, input: unknown): Promise<unknown>;
     /**
-     * The color helper result
+     * Dispatch a raw color helper by name.
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
@@ -71,7 +71,7 @@ export class Color {
      */
     async call(options: HelperOptions): Promise<unknown>;
     /**
-     * The color helper result
+     * Dispatch a raw color helper by name.
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
@@ -85,7 +85,7 @@ export class Color {
     }
 
     /**
-     * The Color.complement helper result
+     * Return the color with its HSL hue rotated by 180 degrees.
      *
      * @returns The Color.complement helper result
      */
@@ -94,7 +94,7 @@ export class Color {
     }
 
     /**
-     * The Color.darken helper result
+     * Reduce a color's HSL lightness by the given amount.
      *
      * @returns The Color.darken helper result
      */
@@ -103,7 +103,7 @@ export class Color {
     }
 
     /**
-     * The Color.desaturate helper result
+     * Reduce a color's HSL saturation by the given amount.
      *
      * @returns The Color.desaturate helper result
      */
@@ -112,7 +112,7 @@ export class Color {
     }
 
     /**
-     * The Color.fade helper result
+     * Set a color's alpha channel to the given alpha value.
      *
      * @returns The Color.fade helper result
      */
@@ -121,7 +121,7 @@ export class Color {
     }
 
     /**
-     * The Color.fadeIn helper result
+     * Raise a color's alpha channel by the given amount.
      *
      * @returns The Color.fadeIn helper result
      */
@@ -130,7 +130,7 @@ export class Color {
     }
 
     /**
-     * The Color.fadeOut helper result
+     * Lower a color's alpha channel by the given amount.
      *
      * @returns The Color.fadeOut helper result
      */
@@ -139,7 +139,7 @@ export class Color {
     }
 
     /**
-     * The Color.fromSpace helper result
+     * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      *
      * @returns The Color.fromSpace helper result
      */
@@ -148,7 +148,7 @@ export class Color {
     }
 
     /**
-     * The Color.gradient helper result
+     * Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
      * @returns The Color.gradient helper result
      */
@@ -157,7 +157,7 @@ export class Color {
     }
 
     /**
-     * The Color.gradientChannel helper result
+     * Build a color keyframe channel by sampling a gradient across a time range.
      *
      * @returns The Color.gradientChannel helper result
      */
@@ -166,7 +166,7 @@ export class Color {
     }
 
     /**
-     * The Color.grayscale helper result
+     * Drop HSL saturation to zero while preserving lightness and alpha.
      *
      * @returns The Color.grayscale helper result
      */
@@ -175,7 +175,7 @@ export class Color {
     }
 
     /**
-     * The Color.invert helper result
+     * Invert RGB channels while keeping alpha unchanged.
      *
      * @returns The Color.invert helper result
      */
@@ -184,7 +184,7 @@ export class Color {
     }
 
     /**
-     * The Color.lighten helper result
+     * Raise a color's HSL lightness by the given amount.
      *
      * @returns The Color.lighten helper result
      */
@@ -193,7 +193,7 @@ export class Color {
     }
 
     /**
-     * The Color.mix helper result
+     * Blend two colors using a weighted mix that accounts for alpha.
      *
      * @returns The Color.mix helper result
      */
@@ -202,7 +202,7 @@ export class Color {
     }
 
     /**
-     * The Color.offset helper result
+     * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      *
      * @returns The Color.offset helper result
      */
@@ -211,7 +211,7 @@ export class Color {
     }
 
     /**
-     * The Color.offsetChannel helper result
+     * Offset every keyframe in a color channel by a per-component delta.
      *
      * @returns The Color.offsetChannel helper result
      */
@@ -220,7 +220,7 @@ export class Color {
     }
 
     /**
-     * The Color.opacify helper result
+     * Increase a color's alpha channel by the given amount.
      *
      * @returns The Color.opacify helper result
      */
@@ -229,7 +229,7 @@ export class Color {
     }
 
     /**
-     * The Color.randomize helper result
+     * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
      * @returns The Color.randomize helper result
      */
@@ -238,7 +238,7 @@ export class Color {
     }
 
     /**
-     * The Color.randomizeChannel helper result
+     * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
      * @returns The Color.randomizeChannel helper result
      */
@@ -247,7 +247,7 @@ export class Color {
     }
 
     /**
-     * The Color.rotateHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @returns The Color.rotateHue helper result
      */
@@ -256,7 +256,7 @@ export class Color {
     }
 
     /**
-     * The Color.saturate helper result
+     * Raise a color's HSL saturation by the given amount.
      *
      * @returns The Color.saturate helper result
      */
@@ -265,7 +265,7 @@ export class Color {
     }
 
     /**
-     * The Color.scale helper result
+     * Multiply a color's components by a per-component factor in the chosen color space.
      *
      * @returns The Color.scale helper result
      */
@@ -274,7 +274,7 @@ export class Color {
     }
 
     /**
-     * The Color.scaleChannel helper result
+     * Multiply every keyframe of a color channel by a per-component factor.
      *
      * @returns The Color.scaleChannel helper result
      */
@@ -283,7 +283,7 @@ export class Color {
     }
 
     /**
-     * The Color.setComponent helper result
+     * Replace one component of a color in the chosen color space.
      *
      * @returns The Color.setComponent helper result
      */
@@ -292,7 +292,7 @@ export class Color {
     }
 
     /**
-     * The Color.shade helper result
+     * Mix a color toward black by the given weight.
      *
      * @returns The Color.shade helper result
      */
@@ -301,7 +301,7 @@ export class Color {
     }
 
     /**
-     * The Color.tint helper result
+     * Mix a color toward white by the given weight.
      *
      * @returns The Color.tint helper result
      */
@@ -310,7 +310,7 @@ export class Color {
     }
 
     /**
-     * The Color.toSpace helper result
+     * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      *
      * @returns The Color.toSpace helper result
      */
@@ -319,7 +319,7 @@ export class Color {
     }
 
     /**
-     * The Color.transparentize helper result
+     * Decrease a color's alpha channel by the given amount.
      *
      * @returns The Color.transparentize helper result
      */
@@ -328,7 +328,7 @@ export class Color {
     }
 
     /**
-     * The Color.withAlpha helper result
+     * Return a color with its alpha channel set to the given value.
      *
      * @returns The Color.withAlpha helper result
      */

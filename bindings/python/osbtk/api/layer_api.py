@@ -19,19 +19,19 @@ from osbtk.models.bool_result import BoolResult
 from osbtk.models.create_animation_request import CreateAnimationRequest
 from osbtk.models.create_sample_request import CreateSampleRequest
 from osbtk.models.create_sprite_request import CreateSpriteRequest
+from osbtk.models.group_add_index_request import GroupAddIndexRequest
+from osbtk.models.group_change_position_request import GroupChangePositionRequest
+from osbtk.models.group_clean_result import GroupCleanResult
+from osbtk.models.group_discard_result import GroupDiscardResult
+from osbtk.models.group_indexes_result import GroupIndexesResult
+from osbtk.models.group_request import GroupRequest
+from osbtk.models.group_reverse_depth_request import GroupReverseDepthRequest
 from osbtk.models.handle import Handle
 from osbtk.models.handle_request import HandleRequest
 from osbtk.models.layer_handle import LayerHandle
 from osbtk.models.ok_result import OkResult
 from osbtk.models.sample_handle import SampleHandle
 from osbtk.models.samples_result import SamplesResult
-from osbtk.models.segment_add_index_request import SegmentAddIndexRequest
-from osbtk.models.segment_change_position_request import SegmentChangePositionRequest
-from osbtk.models.segment_clean_result import SegmentCleanResult
-from osbtk.models.segment_discard_result import SegmentDiscardResult
-from osbtk.models.segment_indexes_result import SegmentIndexesResult
-from osbtk.models.segment_request import SegmentRequest
-from osbtk.models.segment_reverse_depth_request import SegmentReverseDepthRequest
 from osbtk.models.sprites_result import SpritesResult
 
 from osbtk.api_client import ApiClient, RequestSerialized
@@ -55,7 +55,7 @@ class LayerAPI:
     @validate_call
     def add_index(
         self,
-        segment_add_index_request: SegmentAddIndexRequest,
+        group_add_index_request: GroupAddIndexRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -69,11 +69,12 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> OkResult:
-        """Acknowledged
+        """Record a depth index on the layer or group for ordering diagnostics and exports.
 
+        Record a depth index on the layer or group for ordering diagnostics and exports.
 
-        :param segment_add_index_request: (required)
-        :type segment_add_index_request: SegmentAddIndexRequest
+        :param group_add_index_request: (required)
+        :type group_add_index_request: GroupAddIndexRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -97,7 +98,7 @@ class LayerAPI:
         """ # noqa: E501
 
         _param = self._add_index_serialize(
-            segment_add_index_request=segment_add_index_request,
+            group_add_index_request=group_add_index_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -121,7 +122,7 @@ class LayerAPI:
     @validate_call
     def _add_index_with_http_info(
         self,
-        segment_add_index_request: SegmentAddIndexRequest,
+        group_add_index_request: GroupAddIndexRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -135,11 +136,12 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[OkResult]:
-        """Acknowledged
+        """Record a depth index on the layer or group for ordering diagnostics and exports.
 
+        Record a depth index on the layer or group for ordering diagnostics and exports.
 
-        :param segment_add_index_request: (required)
-        :type segment_add_index_request: SegmentAddIndexRequest
+        :param group_add_index_request: (required)
+        :type group_add_index_request: GroupAddIndexRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -163,7 +165,7 @@ class LayerAPI:
         """ # noqa: E501
 
         _param = self._add_index_serialize(
-            segment_add_index_request=segment_add_index_request,
+            group_add_index_request=group_add_index_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -187,7 +189,7 @@ class LayerAPI:
     @validate_call
     def _add_index_without_preload_content(
         self,
-        segment_add_index_request: SegmentAddIndexRequest,
+        group_add_index_request: GroupAddIndexRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -201,11 +203,12 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Acknowledged
+        """Record a depth index on the layer or group for ordering diagnostics and exports.
 
+        Record a depth index on the layer or group for ordering diagnostics and exports.
 
-        :param segment_add_index_request: (required)
-        :type segment_add_index_request: SegmentAddIndexRequest
+        :param group_add_index_request: (required)
+        :type group_add_index_request: GroupAddIndexRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -229,7 +232,7 @@ class LayerAPI:
         """ # noqa: E501
 
         _param = self._add_index_serialize(
-            segment_add_index_request=segment_add_index_request,
+            group_add_index_request=group_add_index_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -248,7 +251,7 @@ class LayerAPI:
 
     def _add_index_serialize(
         self,
-        segment_add_index_request,
+        group_add_index_request,
         _request_auth,
         _content_type,
         _headers,
@@ -274,8 +277,8 @@ class LayerAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if segment_add_index_request is not None:
-            _body_params = segment_add_index_request
+        if group_add_index_request is not None:
+            _body_params = group_add_index_request
 
 
         # set the HTTP header `Accept`
@@ -325,7 +328,7 @@ class LayerAPI:
     @validate_call
     def change_position(
         self,
-        segment_change_position_request: SegmentChangePositionRequest,
+        group_change_position_request: GroupChangePositionRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -339,11 +342,12 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> OkResult:
-        """Acknowledged
+        """Move the layer or group to a different standard osu! layer.
 
+        Move the layer or group to a different standard osu! layer.
 
-        :param segment_change_position_request: (required)
-        :type segment_change_position_request: SegmentChangePositionRequest
+        :param group_change_position_request: (required)
+        :type group_change_position_request: GroupChangePositionRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -367,7 +371,7 @@ class LayerAPI:
         """ # noqa: E501
 
         _param = self._change_position_serialize(
-            segment_change_position_request=segment_change_position_request,
+            group_change_position_request=group_change_position_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -391,7 +395,7 @@ class LayerAPI:
     @validate_call
     def _change_position_with_http_info(
         self,
-        segment_change_position_request: SegmentChangePositionRequest,
+        group_change_position_request: GroupChangePositionRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -405,11 +409,12 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[OkResult]:
-        """Acknowledged
+        """Move the layer or group to a different standard osu! layer.
 
+        Move the layer or group to a different standard osu! layer.
 
-        :param segment_change_position_request: (required)
-        :type segment_change_position_request: SegmentChangePositionRequest
+        :param group_change_position_request: (required)
+        :type group_change_position_request: GroupChangePositionRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -433,7 +438,7 @@ class LayerAPI:
         """ # noqa: E501
 
         _param = self._change_position_serialize(
-            segment_change_position_request=segment_change_position_request,
+            group_change_position_request=group_change_position_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -457,7 +462,7 @@ class LayerAPI:
     @validate_call
     def _change_position_without_preload_content(
         self,
-        segment_change_position_request: SegmentChangePositionRequest,
+        group_change_position_request: GroupChangePositionRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -471,11 +476,12 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Acknowledged
+        """Move the layer or group to a different standard osu! layer.
 
+        Move the layer or group to a different standard osu! layer.
 
-        :param segment_change_position_request: (required)
-        :type segment_change_position_request: SegmentChangePositionRequest
+        :param group_change_position_request: (required)
+        :type group_change_position_request: GroupChangePositionRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -499,7 +505,7 @@ class LayerAPI:
         """ # noqa: E501
 
         _param = self._change_position_serialize(
-            segment_change_position_request=segment_change_position_request,
+            group_change_position_request=group_change_position_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -518,7 +524,7 @@ class LayerAPI:
 
     def _change_position_serialize(
         self,
-        segment_change_position_request,
+        group_change_position_request,
         _request_auth,
         _content_type,
         _headers,
@@ -544,8 +550,8 @@ class LayerAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if segment_change_position_request is not None:
-            _body_params = segment_change_position_request
+        if group_change_position_request is not None:
+            _body_params = group_change_position_request
 
 
         # set the HTTP header `Accept`
@@ -595,7 +601,7 @@ class LayerAPI:
     @validate_call
     def clean(
         self,
-        segment_request: SegmentRequest,
+        group_request: GroupRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -608,12 +614,13 @@ class LayerAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> SegmentCleanResult:
-        """The number of sprites removed
+    ) -> GroupCleanResult:
+        """Remove zero-duration sprites from the layer or group and return the removed count.
 
+        Remove zero-duration sprites from the layer or group and return the removed count.
 
-        :param segment_request: (required)
-        :type segment_request: SegmentRequest
+        :param group_request: (required)
+        :type group_request: GroupRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -637,7 +644,7 @@ class LayerAPI:
         """ # noqa: E501
 
         _param = self._clean_serialize(
-            segment_request=segment_request,
+            group_request=group_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -645,7 +652,7 @@ class LayerAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "SegmentCleanResult",
+            '200': "GroupCleanResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -661,7 +668,7 @@ class LayerAPI:
     @validate_call
     def _clean_with_http_info(
         self,
-        segment_request: SegmentRequest,
+        group_request: GroupRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -674,12 +681,13 @@ class LayerAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[SegmentCleanResult]:
-        """The number of sprites removed
+    ) -> ApiResponse[GroupCleanResult]:
+        """Remove zero-duration sprites from the layer or group and return the removed count.
 
+        Remove zero-duration sprites from the layer or group and return the removed count.
 
-        :param segment_request: (required)
-        :type segment_request: SegmentRequest
+        :param group_request: (required)
+        :type group_request: GroupRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -703,7 +711,7 @@ class LayerAPI:
         """ # noqa: E501
 
         _param = self._clean_serialize(
-            segment_request=segment_request,
+            group_request=group_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -711,7 +719,7 @@ class LayerAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "SegmentCleanResult",
+            '200': "GroupCleanResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -727,7 +735,7 @@ class LayerAPI:
     @validate_call
     def _clean_without_preload_content(
         self,
-        segment_request: SegmentRequest,
+        group_request: GroupRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -741,11 +749,12 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The number of sprites removed
+        """Remove zero-duration sprites from the layer or group and return the removed count.
 
+        Remove zero-duration sprites from the layer or group and return the removed count.
 
-        :param segment_request: (required)
-        :type segment_request: SegmentRequest
+        :param group_request: (required)
+        :type group_request: GroupRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -769,7 +778,7 @@ class LayerAPI:
         """ # noqa: E501
 
         _param = self._clean_serialize(
-            segment_request=segment_request,
+            group_request=group_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -777,7 +786,7 @@ class LayerAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "SegmentCleanResult",
+            '200': "GroupCleanResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -788,7 +797,7 @@ class LayerAPI:
 
     def _clean_serialize(
         self,
-        segment_request,
+        group_request,
         _request_auth,
         _content_type,
         _headers,
@@ -814,8 +823,8 @@ class LayerAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if segment_request is not None:
-            _body_params = segment_request
+        if group_request is not None:
+            _body_params = group_request
 
 
         # set the HTTP header `Accept`
@@ -879,8 +888,9 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Handle:
-        """The new animation handle
+        """Create an animation sprite on a layer or group and return its layer/sprite handle.
 
+        Create an animation sprite on a layer or group and return its layer/sprite handle.
 
         :param create_animation_request: (required)
         :type create_animation_request: CreateAnimationRequest
@@ -945,8 +955,9 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Handle]:
-        """The new animation handle
+        """Create an animation sprite on a layer or group and return its layer/sprite handle.
 
+        Create an animation sprite on a layer or group and return its layer/sprite handle.
 
         :param create_animation_request: (required)
         :type create_animation_request: CreateAnimationRequest
@@ -1011,8 +1022,9 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The new animation handle
+        """Create an animation sprite on a layer or group and return its layer/sprite handle.
 
+        Create an animation sprite on a layer or group and return its layer/sprite handle.
 
         :param create_animation_request: (required)
         :type create_animation_request: CreateAnimationRequest
@@ -1133,6 +1145,279 @@ class LayerAPI:
 
 
     @validate_call
+    def create_group(
+        self,
+        group_request: GroupRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> LayerHandle:
+        """Create a nested child group under this layer or group and return its handle.
+
+        Create a nested child group under this layer or group and return its handle.
+
+        :param group_request: (required)
+        :type group_request: GroupRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._create_group_serialize(
+            group_request=group_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "LayerHandle",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        ).data
+
+
+    @validate_call
+    def _create_group_with_http_info(
+        self,
+        group_request: GroupRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> ApiResponse[LayerHandle]:
+        """Create a nested child group under this layer or group and return its handle.
+
+        Create a nested child group under this layer or group and return its handle.
+
+        :param group_request: (required)
+        :type group_request: GroupRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._create_group_serialize(
+            group_request=group_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "LayerHandle",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        response_data.read()
+        return self.api_client.response_deserialize(
+            response_data=response_data,
+            response_types_map=_response_types_map,
+        )
+
+
+    @validate_call
+    def _create_group_without_preload_content(
+        self,
+        group_request: GroupRequest,
+        _request_timeout: Union[
+            None,
+            Annotated[StrictFloat, Field(gt=0)],
+            Tuple[
+                Annotated[StrictFloat, Field(gt=0)],
+                Annotated[StrictFloat, Field(gt=0)]
+            ]
+        ] = None,
+        _request_auth: Optional[Dict[StrictStr, Any]] = None,
+        _content_type: Optional[StrictStr] = None,
+        _headers: Optional[Dict[StrictStr, Any]] = None,
+        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
+    ) -> RESTResponseType:
+        """Create a nested child group under this layer or group and return its handle.
+
+        Create a nested child group under this layer or group and return its handle.
+
+        :param group_request: (required)
+        :type group_request: GroupRequest
+        :param _request_timeout: timeout setting for this request. If one
+                                 number provided, it will be total request
+                                 timeout. It can also be a pair (tuple) of
+                                 (connection, read) timeouts.
+        :type _request_timeout: int, tuple(int, int), optional
+        :param _request_auth: set to override the auth_settings for an a single
+                              request; this effectively ignores the
+                              authentication in the spec for a single request.
+        :type _request_auth: dict, optional
+        :param _content_type: force content-type for the request.
+        :type _content_type: str, Optional
+        :param _headers: set to override the headers for a single
+                         request; this effectively ignores the headers
+                         in the spec for a single request.
+        :type _headers: dict, optional
+        :param _host_index: set to override the host_index for a single
+                            request; this effectively ignores the host_index
+                            in the spec for a single request.
+        :type _host_index: int, optional
+        :return: Returns the result object.
+        """ # noqa: E501
+
+        _param = self._create_group_serialize(
+            group_request=group_request,
+            _request_auth=_request_auth,
+            _content_type=_content_type,
+            _headers=_headers,
+            _host_index=_host_index
+        )
+
+        _response_types_map: Dict[str, Optional[str]] = {
+            '200': "LayerHandle",
+        }
+        response_data = self.api_client.call_api(
+            *_param,
+            _request_timeout=_request_timeout
+        )
+        return response_data.response
+
+
+    def _create_group_serialize(
+        self,
+        group_request,
+        _request_auth,
+        _content_type,
+        _headers,
+        _host_index,
+    ) -> RequestSerialized:
+
+        _host = None
+
+        _collection_formats: Dict[str, str] = {
+        }
+
+        _path_params: Dict[str, str] = {}
+        _query_params: List[Tuple[str, str]] = []
+        _header_params: Dict[str, Optional[str]] = _headers or {}
+        _form_params: List[Tuple[str, str]] = []
+        _files: Dict[
+            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
+        ] = {}
+        _body_params: Optional[bytes] = None
+
+        # process the path parameters
+        # process the query parameters
+        # process the header parameters
+        # process the form parameters
+        # process the body parameter
+        if group_request is not None:
+            _body_params = group_request
+
+
+        # set the HTTP header `Accept`
+        if 'Accept' not in _header_params:
+            _header_params['Accept'] = self.api_client.select_header_accept(
+                [
+                    'application/json'
+                ]
+            )
+
+        # set the HTTP header `Content-Type`
+        if _content_type:
+            _header_params['Content-Type'] = _content_type
+        else:
+            _default_content_type = (
+                self.api_client.select_header_content_type(
+                    [
+                        'application/json'
+                    ]
+                )
+            )
+            if _default_content_type is not None:
+                _header_params['Content-Type'] = _default_content_type
+
+        # authentication setting
+        _auth_settings: List[str] = [
+        ]
+
+        return self.api_client.param_serialize(
+            method='POST',
+            resource_path='/runtime/Layer.createGroup',
+            path_params=_path_params,
+            query_params=_query_params,
+            header_params=_header_params,
+            body=_body_params,
+            post_params=_form_params,
+            files=_files,
+            auth_settings=_auth_settings,
+            collection_formats=_collection_formats,
+            _host=_host,
+            _request_auth=_request_auth
+        )
+
+
+
+
+    @validate_call
     def create_sample(
         self,
         create_sample_request: CreateSampleRequest,
@@ -1149,8 +1434,9 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> SampleHandle:
-        """The new sample handle
+        """Create a sound sample on a layer or group and return its layer/sample handle.
 
+        Create a sound sample on a layer or group and return its layer/sample handle.
 
         :param create_sample_request: (required)
         :type create_sample_request: CreateSampleRequest
@@ -1215,8 +1501,9 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[SampleHandle]:
-        """The new sample handle
+        """Create a sound sample on a layer or group and return its layer/sample handle.
 
+        Create a sound sample on a layer or group and return its layer/sample handle.
 
         :param create_sample_request: (required)
         :type create_sample_request: CreateSampleRequest
@@ -1281,8 +1568,9 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The new sample handle
+        """Create a sound sample on a layer or group and return its layer/sample handle.
 
+        Create a sound sample on a layer or group and return its layer/sample handle.
 
         :param create_sample_request: (required)
         :type create_sample_request: CreateSampleRequest
@@ -1403,276 +1691,6 @@ class LayerAPI:
 
 
     @validate_call
-    def create_segment(
-        self,
-        segment_request: SegmentRequest,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> LayerHandle:
-        """The new segment handle
-
-
-        :param segment_request: (required)
-        :type segment_request: SegmentRequest
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._create_segment_serialize(
-            segment_request=segment_request,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "LayerHandle",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        ).data
-
-
-    @validate_call
-    def _create_segment_with_http_info(
-        self,
-        segment_request: SegmentRequest,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[LayerHandle]:
-        """The new segment handle
-
-
-        :param segment_request: (required)
-        :type segment_request: SegmentRequest
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._create_segment_serialize(
-            segment_request=segment_request,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "LayerHandle",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        response_data.read()
-        return self.api_client.response_deserialize(
-            response_data=response_data,
-            response_types_map=_response_types_map,
-        )
-
-
-    @validate_call
-    def _create_segment_without_preload_content(
-        self,
-        segment_request: SegmentRequest,
-        _request_timeout: Union[
-            None,
-            Annotated[StrictFloat, Field(gt=0)],
-            Tuple[
-                Annotated[StrictFloat, Field(gt=0)],
-                Annotated[StrictFloat, Field(gt=0)]
-            ]
-        ] = None,
-        _request_auth: Optional[Dict[StrictStr, Any]] = None,
-        _content_type: Optional[StrictStr] = None,
-        _headers: Optional[Dict[StrictStr, Any]] = None,
-        _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> RESTResponseType:
-        """The new segment handle
-
-
-        :param segment_request: (required)
-        :type segment_request: SegmentRequest
-        :param _request_timeout: timeout setting for this request. If one
-                                 number provided, it will be total request
-                                 timeout. It can also be a pair (tuple) of
-                                 (connection, read) timeouts.
-        :type _request_timeout: int, tuple(int, int), optional
-        :param _request_auth: set to override the auth_settings for an a single
-                              request; this effectively ignores the
-                              authentication in the spec for a single request.
-        :type _request_auth: dict, optional
-        :param _content_type: force content-type for the request.
-        :type _content_type: str, Optional
-        :param _headers: set to override the headers for a single
-                         request; this effectively ignores the headers
-                         in the spec for a single request.
-        :type _headers: dict, optional
-        :param _host_index: set to override the host_index for a single
-                            request; this effectively ignores the host_index
-                            in the spec for a single request.
-        :type _host_index: int, optional
-        :return: Returns the result object.
-        """ # noqa: E501
-
-        _param = self._create_segment_serialize(
-            segment_request=segment_request,
-            _request_auth=_request_auth,
-            _content_type=_content_type,
-            _headers=_headers,
-            _host_index=_host_index
-        )
-
-        _response_types_map: Dict[str, Optional[str]] = {
-            '200': "LayerHandle",
-        }
-        response_data = self.api_client.call_api(
-            *_param,
-            _request_timeout=_request_timeout
-        )
-        return response_data.response
-
-
-    def _create_segment_serialize(
-        self,
-        segment_request,
-        _request_auth,
-        _content_type,
-        _headers,
-        _host_index,
-    ) -> RequestSerialized:
-
-        _host = None
-
-        _collection_formats: Dict[str, str] = {
-        }
-
-        _path_params: Dict[str, str] = {}
-        _query_params: List[Tuple[str, str]] = []
-        _header_params: Dict[str, Optional[str]] = _headers or {}
-        _form_params: List[Tuple[str, str]] = []
-        _files: Dict[
-            str, Union[str, bytes, List[str], List[bytes], List[Tuple[str, bytes]]]
-        ] = {}
-        _body_params: Optional[bytes] = None
-
-        # process the path parameters
-        # process the query parameters
-        # process the header parameters
-        # process the form parameters
-        # process the body parameter
-        if segment_request is not None:
-            _body_params = segment_request
-
-
-        # set the HTTP header `Accept`
-        if 'Accept' not in _header_params:
-            _header_params['Accept'] = self.api_client.select_header_accept(
-                [
-                    'application/json'
-                ]
-            )
-
-        # set the HTTP header `Content-Type`
-        if _content_type:
-            _header_params['Content-Type'] = _content_type
-        else:
-            _default_content_type = (
-                self.api_client.select_header_content_type(
-                    [
-                        'application/json'
-                    ]
-                )
-            )
-            if _default_content_type is not None:
-                _header_params['Content-Type'] = _default_content_type
-
-        # authentication setting
-        _auth_settings: List[str] = [
-        ]
-
-        return self.api_client.param_serialize(
-            method='POST',
-            resource_path='/runtime/Layer.createSegment',
-            path_params=_path_params,
-            query_params=_query_params,
-            header_params=_header_params,
-            body=_body_params,
-            post_params=_form_params,
-            files=_files,
-            auth_settings=_auth_settings,
-            collection_formats=_collection_formats,
-            _host=_host,
-            _request_auth=_request_auth
-        )
-
-
-
-
-    @validate_call
     def create_sprite(
         self,
         create_sprite_request: CreateSpriteRequest,
@@ -1689,8 +1707,9 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Handle:
-        """The new sprite handle
+        """Create a sprite on a layer or group and return its layer/sprite handle.
 
+        Create a sprite on a layer or group and return its layer/sprite handle.
 
         :param create_sprite_request: (required)
         :type create_sprite_request: CreateSpriteRequest
@@ -1755,8 +1774,9 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Handle]:
-        """The new sprite handle
+        """Create a sprite on a layer or group and return its layer/sprite handle.
 
+        Create a sprite on a layer or group and return its layer/sprite handle.
 
         :param create_sprite_request: (required)
         :type create_sprite_request: CreateSpriteRequest
@@ -1821,8 +1841,9 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The new sprite handle
+        """Create a sprite on a layer or group and return its layer/sprite handle.
 
+        Create a sprite on a layer or group and return its layer/sprite handle.
 
         :param create_sprite_request: (required)
         :type create_sprite_request: CreateSpriteRequest
@@ -1945,7 +1966,7 @@ class LayerAPI:
     @validate_call
     def discard(
         self,
-        segment_request: SegmentRequest,
+        group_request: GroupRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -1958,12 +1979,13 @@ class LayerAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> SegmentDiscardResult:
-        """The remaining top-level layer count
+    ) -> GroupDiscardResult:
+        """Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
 
+        Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
 
-        :param segment_request: (required)
-        :type segment_request: SegmentRequest
+        :param group_request: (required)
+        :type group_request: GroupRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -1987,7 +2009,7 @@ class LayerAPI:
         """ # noqa: E501
 
         _param = self._discard_serialize(
-            segment_request=segment_request,
+            group_request=group_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -1995,7 +2017,7 @@ class LayerAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "SegmentDiscardResult",
+            '200': "GroupDiscardResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2011,7 +2033,7 @@ class LayerAPI:
     @validate_call
     def _discard_with_http_info(
         self,
-        segment_request: SegmentRequest,
+        group_request: GroupRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2024,12 +2046,13 @@ class LayerAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[SegmentDiscardResult]:
-        """The remaining top-level layer count
+    ) -> ApiResponse[GroupDiscardResult]:
+        """Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
 
+        Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
 
-        :param segment_request: (required)
-        :type segment_request: SegmentRequest
+        :param group_request: (required)
+        :type group_request: GroupRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2053,7 +2076,7 @@ class LayerAPI:
         """ # noqa: E501
 
         _param = self._discard_serialize(
-            segment_request=segment_request,
+            group_request=group_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2061,7 +2084,7 @@ class LayerAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "SegmentDiscardResult",
+            '200': "GroupDiscardResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2077,7 +2100,7 @@ class LayerAPI:
     @validate_call
     def _discard_without_preload_content(
         self,
-        segment_request: SegmentRequest,
+        group_request: GroupRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2091,11 +2114,12 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The remaining top-level layer count
+        """Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
 
+        Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
 
-        :param segment_request: (required)
-        :type segment_request: SegmentRequest
+        :param group_request: (required)
+        :type group_request: GroupRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2119,7 +2143,7 @@ class LayerAPI:
         """ # noqa: E501
 
         _param = self._discard_serialize(
-            segment_request=segment_request,
+            group_request=group_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2127,7 +2151,7 @@ class LayerAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "SegmentDiscardResult",
+            '200': "GroupDiscardResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2138,7 +2162,7 @@ class LayerAPI:
 
     def _discard_serialize(
         self,
-        segment_request,
+        group_request,
         _request_auth,
         _content_type,
         _headers,
@@ -2164,8 +2188,8 @@ class LayerAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if segment_request is not None:
-            _body_params = segment_request
+        if group_request is not None:
+            _body_params = group_request
 
 
         # set the HTTP header `Accept`
@@ -2229,8 +2253,9 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> BoolResult:
-        """Whether the sprite was discarded
+        """Exclude a sprite from storyboard output and report whether it existed.
 
+        Exclude a sprite from storyboard output and report whether it existed.
 
         :param handle_request: (required)
         :type handle_request: HandleRequest
@@ -2295,8 +2320,9 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[BoolResult]:
-        """Whether the sprite was discarded
+        """Exclude a sprite from storyboard output and report whether it existed.
 
+        Exclude a sprite from storyboard output and report whether it existed.
 
         :param handle_request: (required)
         :type handle_request: HandleRequest
@@ -2361,8 +2387,9 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Whether the sprite was discarded
+        """Exclude a sprite from storyboard output and report whether it existed.
 
+        Exclude a sprite from storyboard output and report whether it existed.
 
         :param handle_request: (required)
         :type handle_request: HandleRequest
@@ -2485,7 +2512,7 @@ class LayerAPI:
     @validate_call
     def indexes(
         self,
-        segment_request: SegmentRequest,
+        group_request: GroupRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2498,12 +2525,13 @@ class LayerAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> SegmentIndexesResult:
-        """The segment's indexes and bounds
+    ) -> GroupIndexesResult:
+        """Return the layer or group's recorded depth indexes with their lowest and highest bounds.
 
+        Return the layer or group's recorded depth indexes with their lowest and highest bounds.
 
-        :param segment_request: (required)
-        :type segment_request: SegmentRequest
+        :param group_request: (required)
+        :type group_request: GroupRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2527,7 +2555,7 @@ class LayerAPI:
         """ # noqa: E501
 
         _param = self._indexes_serialize(
-            segment_request=segment_request,
+            group_request=group_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2535,7 +2563,7 @@ class LayerAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "SegmentIndexesResult",
+            '200': "GroupIndexesResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2551,7 +2579,7 @@ class LayerAPI:
     @validate_call
     def _indexes_with_http_info(
         self,
-        segment_request: SegmentRequest,
+        group_request: GroupRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2564,12 +2592,13 @@ class LayerAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[SegmentIndexesResult]:
-        """The segment's indexes and bounds
+    ) -> ApiResponse[GroupIndexesResult]:
+        """Return the layer or group's recorded depth indexes with their lowest and highest bounds.
 
+        Return the layer or group's recorded depth indexes with their lowest and highest bounds.
 
-        :param segment_request: (required)
-        :type segment_request: SegmentRequest
+        :param group_request: (required)
+        :type group_request: GroupRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2593,7 +2622,7 @@ class LayerAPI:
         """ # noqa: E501
 
         _param = self._indexes_serialize(
-            segment_request=segment_request,
+            group_request=group_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2601,7 +2630,7 @@ class LayerAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "SegmentIndexesResult",
+            '200': "GroupIndexesResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2617,7 +2646,7 @@ class LayerAPI:
     @validate_call
     def _indexes_without_preload_content(
         self,
-        segment_request: SegmentRequest,
+        group_request: GroupRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2631,11 +2660,12 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The segment's indexes and bounds
+        """Return the layer or group's recorded depth indexes with their lowest and highest bounds.
 
+        Return the layer or group's recorded depth indexes with their lowest and highest bounds.
 
-        :param segment_request: (required)
-        :type segment_request: SegmentRequest
+        :param group_request: (required)
+        :type group_request: GroupRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2659,7 +2689,7 @@ class LayerAPI:
         """ # noqa: E501
 
         _param = self._indexes_serialize(
-            segment_request=segment_request,
+            group_request=group_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2667,7 +2697,7 @@ class LayerAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "SegmentIndexesResult",
+            '200': "GroupIndexesResult",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2678,7 +2708,7 @@ class LayerAPI:
 
     def _indexes_serialize(
         self,
-        segment_request,
+        group_request,
         _request_auth,
         _content_type,
         _headers,
@@ -2704,8 +2734,8 @@ class LayerAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if segment_request is not None:
-            _body_params = segment_request
+        if group_request is not None:
+            _body_params = group_request
 
 
         # set the HTTP header `Accept`
@@ -2755,7 +2785,7 @@ class LayerAPI:
     @validate_call
     def move_to_bottom(
         self,
-        segment_request: SegmentRequest,
+        group_request: GroupRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2769,11 +2799,12 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> OkResult:
-        """Acknowledged
+        """Move the layer or group first among its siblings so it draws below them.
 
+        Move the layer or group first among its siblings so it draws below them.
 
-        :param segment_request: (required)
-        :type segment_request: SegmentRequest
+        :param group_request: (required)
+        :type group_request: GroupRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2797,7 +2828,7 @@ class LayerAPI:
         """ # noqa: E501
 
         _param = self._move_to_bottom_serialize(
-            segment_request=segment_request,
+            group_request=group_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2821,7 +2852,7 @@ class LayerAPI:
     @validate_call
     def _move_to_bottom_with_http_info(
         self,
-        segment_request: SegmentRequest,
+        group_request: GroupRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2835,11 +2866,12 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[OkResult]:
-        """Acknowledged
+        """Move the layer or group first among its siblings so it draws below them.
 
+        Move the layer or group first among its siblings so it draws below them.
 
-        :param segment_request: (required)
-        :type segment_request: SegmentRequest
+        :param group_request: (required)
+        :type group_request: GroupRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2863,7 +2895,7 @@ class LayerAPI:
         """ # noqa: E501
 
         _param = self._move_to_bottom_serialize(
-            segment_request=segment_request,
+            group_request=group_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2887,7 +2919,7 @@ class LayerAPI:
     @validate_call
     def _move_to_bottom_without_preload_content(
         self,
-        segment_request: SegmentRequest,
+        group_request: GroupRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -2901,11 +2933,12 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Acknowledged
+        """Move the layer or group first among its siblings so it draws below them.
 
+        Move the layer or group first among its siblings so it draws below them.
 
-        :param segment_request: (required)
-        :type segment_request: SegmentRequest
+        :param group_request: (required)
+        :type group_request: GroupRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -2929,7 +2962,7 @@ class LayerAPI:
         """ # noqa: E501
 
         _param = self._move_to_bottom_serialize(
-            segment_request=segment_request,
+            group_request=group_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -2948,7 +2981,7 @@ class LayerAPI:
 
     def _move_to_bottom_serialize(
         self,
-        segment_request,
+        group_request,
         _request_auth,
         _content_type,
         _headers,
@@ -2974,8 +3007,8 @@ class LayerAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if segment_request is not None:
-            _body_params = segment_request
+        if group_request is not None:
+            _body_params = group_request
 
 
         # set the HTTP header `Accept`
@@ -3025,7 +3058,7 @@ class LayerAPI:
     @validate_call
     def move_to_top(
         self,
-        segment_request: SegmentRequest,
+        group_request: GroupRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3039,11 +3072,12 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> OkResult:
-        """Acknowledged
+        """Move the layer or group last among its siblings so it draws above them.
 
+        Move the layer or group last among its siblings so it draws above them.
 
-        :param segment_request: (required)
-        :type segment_request: SegmentRequest
+        :param group_request: (required)
+        :type group_request: GroupRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3067,7 +3101,7 @@ class LayerAPI:
         """ # noqa: E501
 
         _param = self._move_to_top_serialize(
-            segment_request=segment_request,
+            group_request=group_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3091,7 +3125,7 @@ class LayerAPI:
     @validate_call
     def _move_to_top_with_http_info(
         self,
-        segment_request: SegmentRequest,
+        group_request: GroupRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3105,11 +3139,12 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[OkResult]:
-        """Acknowledged
+        """Move the layer or group last among its siblings so it draws above them.
 
+        Move the layer or group last among its siblings so it draws above them.
 
-        :param segment_request: (required)
-        :type segment_request: SegmentRequest
+        :param group_request: (required)
+        :type group_request: GroupRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3133,7 +3168,7 @@ class LayerAPI:
         """ # noqa: E501
 
         _param = self._move_to_top_serialize(
-            segment_request=segment_request,
+            group_request=group_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3157,7 +3192,7 @@ class LayerAPI:
     @validate_call
     def _move_to_top_without_preload_content(
         self,
-        segment_request: SegmentRequest,
+        group_request: GroupRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3171,11 +3206,12 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Acknowledged
+        """Move the layer or group last among its siblings so it draws above them.
 
+        Move the layer or group last among its siblings so it draws above them.
 
-        :param segment_request: (required)
-        :type segment_request: SegmentRequest
+        :param group_request: (required)
+        :type group_request: GroupRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3199,7 +3235,7 @@ class LayerAPI:
         """ # noqa: E501
 
         _param = self._move_to_top_serialize(
-            segment_request=segment_request,
+            group_request=group_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3218,7 +3254,7 @@ class LayerAPI:
 
     def _move_to_top_serialize(
         self,
-        segment_request,
+        group_request,
         _request_auth,
         _content_type,
         _headers,
@@ -3244,8 +3280,8 @@ class LayerAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if segment_request is not None:
-            _body_params = segment_request
+        if group_request is not None:
+            _body_params = group_request
 
 
         # set the HTTP header `Accept`
@@ -3295,7 +3331,7 @@ class LayerAPI:
     @validate_call
     def reverse_depth(
         self,
-        segment_reverse_depth_request: SegmentReverseDepthRequest,
+        group_reverse_depth_request: GroupReverseDepthRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3309,11 +3345,12 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> OkResult:
-        """Acknowledged
+        """Set whether the layer or group emits its children in reverse depth order.
 
+        Set whether the layer or group emits its children in reverse depth order.
 
-        :param segment_reverse_depth_request: (required)
-        :type segment_reverse_depth_request: SegmentReverseDepthRequest
+        :param group_reverse_depth_request: (required)
+        :type group_reverse_depth_request: GroupReverseDepthRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3337,7 +3374,7 @@ class LayerAPI:
         """ # noqa: E501
 
         _param = self._reverse_depth_serialize(
-            segment_reverse_depth_request=segment_reverse_depth_request,
+            group_reverse_depth_request=group_reverse_depth_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3361,7 +3398,7 @@ class LayerAPI:
     @validate_call
     def _reverse_depth_with_http_info(
         self,
-        segment_reverse_depth_request: SegmentReverseDepthRequest,
+        group_reverse_depth_request: GroupReverseDepthRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3375,11 +3412,12 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[OkResult]:
-        """Acknowledged
+        """Set whether the layer or group emits its children in reverse depth order.
 
+        Set whether the layer or group emits its children in reverse depth order.
 
-        :param segment_reverse_depth_request: (required)
-        :type segment_reverse_depth_request: SegmentReverseDepthRequest
+        :param group_reverse_depth_request: (required)
+        :type group_reverse_depth_request: GroupReverseDepthRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3403,7 +3441,7 @@ class LayerAPI:
         """ # noqa: E501
 
         _param = self._reverse_depth_serialize(
-            segment_reverse_depth_request=segment_reverse_depth_request,
+            group_reverse_depth_request=group_reverse_depth_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3427,7 +3465,7 @@ class LayerAPI:
     @validate_call
     def _reverse_depth_without_preload_content(
         self,
-        segment_reverse_depth_request: SegmentReverseDepthRequest,
+        group_reverse_depth_request: GroupReverseDepthRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3441,11 +3479,12 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Acknowledged
+        """Set whether the layer or group emits its children in reverse depth order.
 
+        Set whether the layer or group emits its children in reverse depth order.
 
-        :param segment_reverse_depth_request: (required)
-        :type segment_reverse_depth_request: SegmentReverseDepthRequest
+        :param group_reverse_depth_request: (required)
+        :type group_reverse_depth_request: GroupReverseDepthRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3469,7 +3508,7 @@ class LayerAPI:
         """ # noqa: E501
 
         _param = self._reverse_depth_serialize(
-            segment_reverse_depth_request=segment_reverse_depth_request,
+            group_reverse_depth_request=group_reverse_depth_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3488,7 +3527,7 @@ class LayerAPI:
 
     def _reverse_depth_serialize(
         self,
-        segment_reverse_depth_request,
+        group_reverse_depth_request,
         _request_auth,
         _content_type,
         _headers,
@@ -3514,8 +3553,8 @@ class LayerAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if segment_reverse_depth_request is not None:
-            _body_params = segment_reverse_depth_request
+        if group_reverse_depth_request is not None:
+            _body_params = group_reverse_depth_request
 
 
         # set the HTTP header `Accept`
@@ -3565,7 +3604,7 @@ class LayerAPI:
     @validate_call
     def samples(
         self,
-        segment_request: SegmentRequest,
+        group_request: GroupRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3579,11 +3618,12 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> SamplesResult:
-        """The layer's sound samples
+        """Return the sound samples attached to the layer or group.
 
+        Return the sound samples attached to the layer or group.
 
-        :param segment_request: (required)
-        :type segment_request: SegmentRequest
+        :param group_request: (required)
+        :type group_request: GroupRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3607,7 +3647,7 @@ class LayerAPI:
         """ # noqa: E501
 
         _param = self._samples_serialize(
-            segment_request=segment_request,
+            group_request=group_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3631,7 +3671,7 @@ class LayerAPI:
     @validate_call
     def _samples_with_http_info(
         self,
-        segment_request: SegmentRequest,
+        group_request: GroupRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3645,11 +3685,12 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[SamplesResult]:
-        """The layer's sound samples
+        """Return the sound samples attached to the layer or group.
 
+        Return the sound samples attached to the layer or group.
 
-        :param segment_request: (required)
-        :type segment_request: SegmentRequest
+        :param group_request: (required)
+        :type group_request: GroupRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3673,7 +3714,7 @@ class LayerAPI:
         """ # noqa: E501
 
         _param = self._samples_serialize(
-            segment_request=segment_request,
+            group_request=group_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3697,7 +3738,7 @@ class LayerAPI:
     @validate_call
     def _samples_without_preload_content(
         self,
-        segment_request: SegmentRequest,
+        group_request: GroupRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3711,11 +3752,12 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The layer's sound samples
+        """Return the sound samples attached to the layer or group.
 
+        Return the sound samples attached to the layer or group.
 
-        :param segment_request: (required)
-        :type segment_request: SegmentRequest
+        :param group_request: (required)
+        :type group_request: GroupRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3739,7 +3781,7 @@ class LayerAPI:
         """ # noqa: E501
 
         _param = self._samples_serialize(
-            segment_request=segment_request,
+            group_request=group_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3758,7 +3800,7 @@ class LayerAPI:
 
     def _samples_serialize(
         self,
-        segment_request,
+        group_request,
         _request_auth,
         _content_type,
         _headers,
@@ -3784,8 +3826,8 @@ class LayerAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if segment_request is not None:
-            _body_params = segment_request
+        if group_request is not None:
+            _body_params = group_request
 
 
         # set the HTTP header `Accept`
@@ -3835,7 +3877,7 @@ class LayerAPI:
     @validate_call
     def sprites(
         self,
-        segment_request: SegmentRequest,
+        group_request: GroupRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3849,11 +3891,12 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> SpritesResult:
-        """The layer's sprites
+        """Return the sprites attached to the layer or group.
 
+        Return the sprites attached to the layer or group.
 
-        :param segment_request: (required)
-        :type segment_request: SegmentRequest
+        :param group_request: (required)
+        :type group_request: GroupRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3877,7 +3920,7 @@ class LayerAPI:
         """ # noqa: E501
 
         _param = self._sprites_serialize(
-            segment_request=segment_request,
+            group_request=group_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3901,7 +3944,7 @@ class LayerAPI:
     @validate_call
     def _sprites_with_http_info(
         self,
-        segment_request: SegmentRequest,
+        group_request: GroupRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3915,11 +3958,12 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[SpritesResult]:
-        """The layer's sprites
+        """Return the sprites attached to the layer or group.
 
+        Return the sprites attached to the layer or group.
 
-        :param segment_request: (required)
-        :type segment_request: SegmentRequest
+        :param group_request: (required)
+        :type group_request: GroupRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -3943,7 +3987,7 @@ class LayerAPI:
         """ # noqa: E501
 
         _param = self._sprites_serialize(
-            segment_request=segment_request,
+            group_request=group_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -3967,7 +4011,7 @@ class LayerAPI:
     @validate_call
     def _sprites_without_preload_content(
         self,
-        segment_request: SegmentRequest,
+        group_request: GroupRequest,
         _request_timeout: Union[
             None,
             Annotated[StrictFloat, Field(gt=0)],
@@ -3981,11 +4025,12 @@ class LayerAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The layer's sprites
+        """Return the sprites attached to the layer or group.
 
+        Return the sprites attached to the layer or group.
 
-        :param segment_request: (required)
-        :type segment_request: SegmentRequest
+        :param group_request: (required)
+        :type group_request: GroupRequest
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
                                  timeout. It can also be a pair (tuple) of
@@ -4009,7 +4054,7 @@ class LayerAPI:
         """ # noqa: E501
 
         _param = self._sprites_serialize(
-            segment_request=segment_request,
+            group_request=group_request,
             _request_auth=_request_auth,
             _content_type=_content_type,
             _headers=_headers,
@@ -4028,7 +4073,7 @@ class LayerAPI:
 
     def _sprites_serialize(
         self,
-        segment_request,
+        group_request,
         _request_auth,
         _content_type,
         _headers,
@@ -4054,8 +4099,8 @@ class LayerAPI:
         # process the header parameters
         # process the form parameters
         # process the body parameter
-        if segment_request is not None:
-            _body_params = segment_request
+        if group_request is not None:
+            _body_params = group_request
 
 
         # set the HTTP header `Accept`

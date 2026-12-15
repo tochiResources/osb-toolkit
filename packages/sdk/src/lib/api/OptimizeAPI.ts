@@ -124,7 +124,8 @@ export class OptimizeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The exported `.osb` text
+     * Re-export .osb storyboard text using the requested writer settings.
+     * Re-export .osb storyboard text using the requested writer settings.
      */
     protected async _exportOsbRaw(requestParameters: ApiOptimizeAPIExportOsbOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
         const requestOptions = await this._exportOsbRequestOpts(requestParameters);
@@ -134,7 +135,8 @@ export class OptimizeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The exported `.osb` text
+     * Re-export .osb storyboard text using the requested writer settings.
+     * Re-export .osb storyboard text using the requested writer settings.
      */
     async exportOsb(exportOsbRequest: ExportOsbRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
         const response = await this._exportOsbRaw({ exportOsbRequest: exportOsbRequest }, initOverrides);
@@ -171,7 +173,8 @@ export class OptimizeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The exported `.osb` text
+     * Export a storyboard model to .osb text using the requested writer settings.
+     * Export a storyboard model to .osb text using the requested writer settings.
      */
     protected async _exportStoryboardRaw(requestParameters: ApiOptimizeAPIExportStoryboardOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
         const requestOptions = await this._exportStoryboardRequestOpts(requestParameters);
@@ -181,7 +184,8 @@ export class OptimizeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The exported `.osb` text
+     * Export a storyboard model to .osb text using the requested writer settings.
+     * Export a storyboard model to .osb text using the requested writer settings.
      */
     async exportStoryboard(exportStoryboardRequest: ExportStoryboardRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
         const response = await this._exportStoryboardRaw({ exportStoryboardRequest: exportStoryboardRequest }, initOverrides);
@@ -218,7 +222,8 @@ export class OptimizeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The optimized `.osb` text and stats
+     * Optimize .osb storyboard text and return the rewritten text with statistics.
+     * Optimize .osb storyboard text and return the rewritten text with statistics.
      */
     protected async _optimizeOsbRaw(requestParameters: ApiOptimizeAPIOptimizeOsbRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OptimizeResult>> {
         const requestOptions = await this._optimizeOsbRequestOpts(requestParameters);
@@ -228,7 +233,8 @@ export class OptimizeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The optimized `.osb` text and stats
+     * Optimize .osb storyboard text and return the rewritten text with statistics.
+     * Optimize .osb storyboard text and return the rewritten text with statistics.
      */
     async optimizeOsb(optimizeRequest: OptimizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OptimizeResult> {
         const response = await this._optimizeOsbRaw({ optimizeRequest: optimizeRequest }, initOverrides);
@@ -265,7 +271,8 @@ export class OptimizeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The optimized `.osu` text and stats
+     * Remove duplicate or unnecessary timing points from .osu text and return statistics.
+     * Remove duplicate or unnecessary timing points from .osu text and return statistics.
      */
     protected async _optimizeOsuRaw(requestParameters: ApiOptimizeAPIOptimizeOsuOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OptimizeOsuResult>> {
         const requestOptions = await this._optimizeOsuRequestOpts(requestParameters);
@@ -275,7 +282,8 @@ export class OptimizeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The optimized `.osu` text and stats
+     * Remove duplicate or unnecessary timing points from .osu text and return statistics.
+     * Remove duplicate or unnecessary timing points from .osu text and return statistics.
      */
     async optimizeOsu(optimizeOsuRequest: OptimizeOsuRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OptimizeOsuResult> {
         const response = await this._optimizeOsuRaw({ optimizeOsuRequest: optimizeOsuRequest }, initOverrides);
@@ -312,7 +320,8 @@ export class OptimizeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The optimized `.osb` text and stats
+     * Optimize a storyboard model and return the rewritten .osb text with statistics.
+     * Optimize a storyboard model and return the rewritten .osb text with statistics.
      */
     protected async _optimizeStoryboardRaw(requestParameters: ApiOptimizeAPIOptimizeStoryboardOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OptimizeResult>> {
         const requestOptions = await this._optimizeStoryboardRequestOpts(requestParameters);
@@ -322,7 +331,8 @@ export class OptimizeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The optimized `.osb` text and stats
+     * Optimize a storyboard model and return the rewritten .osb text with statistics.
+     * Optimize a storyboard model and return the rewritten .osb text with statistics.
      */
     async optimizeStoryboard(optimizeStoryboardRequest: OptimizeStoryboardRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OptimizeResult> {
         const response = await this._optimizeStoryboardRaw({ optimizeStoryboardRequest: optimizeStoryboardRequest }, initOverrides);

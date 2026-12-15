@@ -602,6 +602,12 @@ class GeneratorContextOptions:
     storyboardFolder: Optional[str] = None
 
 @dataclass
+class GeneratorGroupOptions:
+    """A `Generator.createGroup` request."""
+    # The parent layer or group handle.
+    parent: LayerHandle
+
+@dataclass
 class GeneratorNodeCreateOptions:
     """A `Generator.createNode` request."""
     # The scene dimension.
@@ -610,12 +616,6 @@ class GeneratorNodeCreateOptions:
     layer: Optional[OsbLayer] = None
     # A label for debugging.
     name: Optional[str] = None
-
-@dataclass
-class GeneratorSegmentOptions:
-    """A `Generator.createSegment` request."""
-    # The parent layer handle.
-    parent: LayerHandle
 
 @dataclass
 class GeneratorSpriteCreateOptions:
@@ -665,6 +665,112 @@ class GetOriginVectorOptions:
     width: float
     # The sprite height.
     height: float
+
+@dataclass
+class GroupAddIndexOptions:
+    """Record a depth index on a group."""
+    # The index to record.
+    index: float
+
+@dataclass
+class GroupBoundsOptions:
+    """Check whether a group's sampled bounds intersect the screen."""
+    # The group bitmap size in pixels.
+    size: Vector2
+    # The sample time in milliseconds.
+    time: float
+    # The `bounds` value.
+    bounds: Optional[Box2] = None
+    # The `originOffset` value.
+    originOffset: Optional[Vector2] = None
+
+@dataclass
+class GroupChangePositionOptions:
+    """Move a group to another osu! layer (`ChangePosition`)."""
+    # The destination osu! layer.
+    osbLayer: OsbLayer
+
+@dataclass
+class GroupClearCommandsOptions:
+    """Clear commands of one kind on a group, optionally within a time range."""
+    # The command kind to clear.
+    kind: StoryboardCommandKind
+    # Split/trim overlapping commands at the cut boundaries (default `true`).
+    cleanCut: Optional[bool] = None
+    # The range start in milliseconds (unbounded when omitted).
+    fromTime: Optional[float] = None
+    # The range end in milliseconds (unbounded when omitted).
+    toTime: Optional[float] = None
+
+@dataclass
+class GroupClearOptions:
+    """Clear all commands on a group, optionally within a time range."""
+    # Split/trim overlapping commands at the cut boundaries (default `true`).
+    cleanCut: Optional[bool] = None
+    # The range start in milliseconds (unbounded when omitted).
+    fromTime: Optional[float] = None
+    # The range end in milliseconds (unbounded when omitted).
+    toTime: Optional[float] = None
+
+@dataclass
+class GroupCommandOptions:
+    """Append a transform command to a group."""
+    # The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`,
+    # `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`,
+    # `flipV`, `additive`).
+    kind: str
+    # The command start time in milliseconds.
+    startTime: float
+    # The command end time in milliseconds.
+    endTime: float
+    # The easing function.
+    easing: Easing
+    # The start value (scalar, point or color).
+    start: Optional[Any] = None
+    # The end value (scalar, point or color).
+    end: Optional[Any] = None
+    # The `parameter` value.
+    parameter: Optional[ParameterType] = None
+    # An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+    cubicBezier: Optional[List[float]] = None
+    # The `endValue` value.
+    endValue: Optional[CommandValue] = None
+    # The `startValue` value.
+    startValue: Optional[CommandValue] = None
+
+@dataclass
+class GroupInitialStateOptions:
+    """Update a group's initial transform state."""
+    # The new initial additive flag.
+    additive: Optional[bool] = None
+    # The `anchor` value.
+    anchor: Optional[Vector2] = None
+    # The `color` value.
+    color: Optional[Color4] = None
+    # The new initial horizontal-flip flag.
+    flipH: Optional[bool] = None
+    # The new initial vertical-flip flag.
+    flipV: Optional[bool] = None
+    # The new initial opacity in `0..=1`.
+    opacity: Optional[float] = None
+    # The `position` value.
+    position: Optional[Vector2] = None
+    # The new initial rotation in radians.
+    rotation: Optional[float] = None
+    # The `scale` value.
+    scale: Optional[Vector2] = None
+
+@dataclass
+class GroupReverseDepthOptions:
+    """Set a group's reverse-depth flag."""
+    # Whether children are emitted in reverse order.
+    value: bool
+
+@dataclass
+class GroupTimeOptions:
+    """Sample a group's transform at a time."""
+    # The sample time in milliseconds.
+    time: float
 
 @dataclass
 class HelperOptions:
@@ -773,9 +879,11 @@ class KeyframeOptions:
 
 @dataclass
 class LayerHandleOptions:
-    """Resolve (or create) a layer by name."""
+    """Create or resolve a layer by name."""
     # The layer name.
     name: str
+    # The `osbLayer` value.
+    osbLayer: Optional[OsbLayer] = None
 
 @dataclass
 class Line2dCreateOptions:
@@ -1164,24 +1272,6 @@ class SceneGenerateOptions:
     """A `Generator.generateScene` request: the scene to bake."""
     # The 2D or 3D scene.
     scene: SceneInput
-
-@dataclass
-class SegmentAddIndexOptions:
-    """Record a depth index on a segment."""
-    # The index to record.
-    index: float
-
-@dataclass
-class SegmentChangePositionOptions:
-    """Move a segment to another osu! layer (`ChangePosition`)."""
-    # The destination osu! layer.
-    osbLayer: OsbLayer
-
-@dataclass
-class SegmentReverseDepthOptions:
-    """Set a segment's reverse-depth flag."""
-    # Whether children are emitted in reverse order.
-    value: bool
 
 @dataclass
 class SimplifyOptions:

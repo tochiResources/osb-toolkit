@@ -28,7 +28,7 @@ import {
  */
 export interface Storyboard {
     /**
-     * The layers/segments in draw order.
+     * The layers and groups in draw order.
      */
     layers: Array<StoryboardLayer>;
 }

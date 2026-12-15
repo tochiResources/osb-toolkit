@@ -24,7 +24,7 @@ class Audio:
         return isinstance(value, Audio)
 
     def audio_duration(self) -> float:
-        """The loaded audio duration
+        """Return the duration of the runtime's loaded audio in milliseconds.
 
         Returns:
             The loaded audio duration
@@ -33,7 +33,7 @@ class Audio:
 
     @overload
     def fft(self, path: str) -> FftResult:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from a WAV file at a time with the requested bin count.
 
         Args:
             path: Path to the audio file.
@@ -45,7 +45,7 @@ class Audio:
 
     @overload
     def fft(self, path: str, cutoff: Optional[float]) -> FftResult:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from a WAV file at a time with the requested bin count.
 
         Args:
             path: Path to the audio file.
@@ -58,7 +58,7 @@ class Audio:
 
     @overload
     def fft(self, path: str, cutoff: Optional[float], easing: Optional[Easing]) -> FftResult:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from a WAV file at a time with the requested bin count.
 
         Args:
             path: Path to the audio file.
@@ -72,7 +72,7 @@ class Audio:
 
     @overload
     def fft(self, path: str, cutoff: Optional[float], easing: Optional[Easing], floatingPointValues: Optional[int]) -> FftResult:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from a WAV file at a time with the requested bin count.
 
         Args:
             path: Path to the audio file.
@@ -87,7 +87,7 @@ class Audio:
 
     @overload
     def fft(self, path: str, cutoff: Optional[float], easing: Optional[Easing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float]) -> FftResult:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from a WAV file at a time with the requested bin count.
 
         Args:
             path: Path to the audio file.
@@ -103,7 +103,7 @@ class Audio:
 
     @overload
     def fft(self, path: str, cutoff: Optional[float], easing: Optional[Easing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int]) -> FftResult:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from a WAV file at a time with the requested bin count.
 
         Args:
             path: Path to the audio file.
@@ -120,7 +120,7 @@ class Audio:
 
     @overload
     def fft(self, path: str, cutoff: Optional[float], easing: Optional[Easing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int], magnitudes: Optional[int]) -> FftResult:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from a WAV file at a time with the requested bin count.
 
         Args:
             path: Path to the audio file.
@@ -138,7 +138,7 @@ class Audio:
 
     @overload
     def fft(self, path: str, cutoff: Optional[float], easing: Optional[Easing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int], magnitudes: Optional[int], splitChannels: Optional[bool]) -> FftResult:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from a WAV file at a time with the requested bin count.
 
         Args:
             path: Path to the audio file.
@@ -157,7 +157,7 @@ class Audio:
 
     @overload
     def fft(self, path: str, cutoff: Optional[float], easing: Optional[Easing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int], magnitudes: Optional[int], splitChannels: Optional[bool], stretch: Optional[float]) -> FftResult:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from a WAV file at a time with the requested bin count.
 
         Args:
             path: Path to the audio file.
@@ -177,7 +177,7 @@ class Audio:
 
     @overload
     def fft(self, path: str, cutoff: Optional[float], easing: Optional[Easing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int], magnitudes: Optional[int], splitChannels: Optional[bool], stretch: Optional[float], time: Optional[float]) -> FftResult:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from a WAV file at a time with the requested bin count.
 
         Args:
             path: Path to the audio file.
@@ -198,7 +198,7 @@ class Audio:
 
     @overload
     def fft(self, options: FftOptions) -> FftResult:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from a WAV file at a time with the requested bin count.
 
         Args:
             options: An FFT request against a `.wav` file.
@@ -209,7 +209,7 @@ class Audio:
         ...
 
     def fft(self, *args: object, **kwargs: object) -> FftResult:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from a WAV file at a time with the requested bin count.
 
         Returns:
             The FFT magnitudes
@@ -219,7 +219,7 @@ class Audio:
 
     @overload
     def get_fft(self, time: float, magnitudes: int) -> FftResult:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
 
         Args:
             time: Sample time in milliseconds.
@@ -232,7 +232,7 @@ class Audio:
 
     @overload
     def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float]) -> FftResult:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
 
         Args:
             time: Sample time in milliseconds.
@@ -246,7 +246,7 @@ class Audio:
 
     @overload
     def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[Easing]) -> FftResult:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
 
         Args:
             time: Sample time in milliseconds.
@@ -261,7 +261,7 @@ class Audio:
 
     @overload
     def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[Easing], floatingPointValues: Optional[int]) -> FftResult:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
 
         Args:
             time: Sample time in milliseconds.
@@ -277,7 +277,7 @@ class Audio:
 
     @overload
     def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[Easing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float]) -> FftResult:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
 
         Args:
             time: Sample time in milliseconds.
@@ -294,7 +294,7 @@ class Audio:
 
     @overload
     def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[Easing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int]) -> FftResult:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
 
         Args:
             time: Sample time in milliseconds.
@@ -312,7 +312,7 @@ class Audio:
 
     @overload
     def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[Easing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int], path: Optional[str]) -> FftResult:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
 
         Args:
             time: Sample time in milliseconds.
@@ -331,7 +331,7 @@ class Audio:
 
     @overload
     def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[Easing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int], path: Optional[str], splitChannels: Optional[bool]) -> FftResult:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
 
         Args:
             time: Sample time in milliseconds.
@@ -351,7 +351,7 @@ class Audio:
 
     @overload
     def get_fft(self, time: float, magnitudes: int, cutoff: Optional[float], easing: Optional[Easing], floatingPointValues: Optional[int], frequencyCutoff: Optional[float], lengthMultiplier: Optional[int], path: Optional[str], splitChannels: Optional[bool], stretch: Optional[float]) -> FftResult:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
 
         Args:
             time: Sample time in milliseconds.
@@ -372,7 +372,7 @@ class Audio:
 
     @overload
     def get_fft(self, options: GetFftOptions) -> FftResult:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
 
         Args:
             options: An FFT request against the runtime's loaded audio.
@@ -383,7 +383,7 @@ class Audio:
         ...
 
     def get_fft(self, *args: object, **kwargs: object) -> FftResult:
-        """The FFT magnitudes
+        """Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
 
         Returns:
             The FFT magnitudes
@@ -393,7 +393,7 @@ class Audio:
 
     @overload
     def get_fft_frequency(self) -> float:
-        """The FFT frequency in hertz
+        """Return the dominant or custom FFT frequency in hertz.
 
         Returns:
             The FFT frequency in hertz
@@ -402,7 +402,7 @@ class Audio:
 
     @overload
     def get_fft_frequency(self, customFrequency: Optional[float]) -> float:
-        """The FFT frequency in hertz
+        """Return the dominant or custom FFT frequency in hertz.
 
         Args:
             customFrequency: A positive custom frequency override in hertz.
@@ -414,7 +414,7 @@ class Audio:
 
     @overload
     def get_fft_frequency(self, customFrequency: Optional[float], path: Optional[str]) -> float:
-        """The FFT frequency in hertz
+        """Return the dominant or custom FFT frequency in hertz.
 
         Args:
             customFrequency: A positive custom frequency override in hertz.
@@ -427,7 +427,7 @@ class Audio:
 
     @overload
     def get_fft_frequency(self, options: FftFrequencyOptions) -> float:
-        """The FFT frequency in hertz
+        """Return the dominant or custom FFT frequency in hertz.
 
         Args:
             options: Query the FFT frequency for an audio path or custom override.
@@ -438,7 +438,7 @@ class Audio:
         ...
 
     def get_fft_frequency(self, *args: object, **kwargs: object) -> float:
-        """The FFT frequency in hertz
+        """Return the dominant or custom FFT frequency in hertz.
 
         Returns:
             The FFT frequency in hertz

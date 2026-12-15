@@ -83,20 +83,21 @@ pub use request::{
     ApplyEasingRequest, CommandRequest, CreateAnimationRequest, CreateSampleRequest,
     CreateSpriteRequest, CurveDistanceRequest, CurveOffsetRequest, CurvePointRequest, CurveRequest,
     CurveSampleRequest, EasingValueRequest, FftFrequencyRequest, FftRequest,
-    GeneratorContextRequest, GetFftRequest, GetOriginVectorRequest, HandleRequest,
-    InScreenBoundsRequest, LayerHandleRequest, RandomIntRequest, RandomRequest, RandomSeedRequest,
-    SampleExcludeRequest, SampleHandleRequest, SampleWriteOsbRequest, Scene3dGenerateRequest,
-    SegmentAddIndexRequest, SegmentChangePositionRequest, SegmentRequest,
-    SegmentReverseDepthRequest, SimplifyRequest, SpriteBoundsRequest, SpriteClearCommandsRequest,
-    SpriteClearRequest, SpriteExcludeRequest, SpriteInitialStateRequest, SpriteNameRequest,
-    SpriteTimeRequest, SpriteWriteOsbRequest, StartLoopGroupRequest, StartTriggerGroupRequest,
-    TextRequest, TimeRequest,
+    GeneratorContextRequest, GetFftRequest, GetOriginVectorRequest, GroupAddIndexRequest,
+    GroupBoundsRequest, GroupChangePositionRequest, GroupClearCommandsRequest, GroupClearRequest,
+    GroupCommandRequest, GroupInitialStateRequest, GroupRequest, GroupReverseDepthRequest,
+    GroupTimeRequest, HandleRequest, InScreenBoundsRequest, LayerHandleRequest, RandomIntRequest,
+    RandomRequest, RandomSeedRequest, SampleExcludeRequest, SampleHandleRequest,
+    SampleWriteOsbRequest, Scene3dGenerateRequest, SimplifyRequest, SpriteBoundsRequest,
+    SpriteClearCommandsRequest, SpriteClearRequest, SpriteExcludeRequest,
+    SpriteInitialStateRequest, SpriteNameRequest, SpriteTimeRequest, SpriteWriteOsbRequest,
+    StartLoopGroupRequest, StartTriggerGroupRequest, TextRequest, TimeRequest,
 };
 pub use response::{
     AudioDurationResult, BitmapInfo, BoolResult, EasingResult, ErrorResult, FftResult,
-    ImportOsbResult, IntResult, LoadBeatmapResult, OkResult, ParseOsbResult, PointListResult,
-    RandomResult, ScalarResult, SeedResult, SegmentCleanResult, SegmentDiscardResult,
-    SegmentIndexesResult, SpriteCountResult, StringResult, VersionResult,
+    GroupCleanResult, GroupDiscardResult, GroupIndexesResult, ImportOsbResult, IntResult,
+    LoadBeatmapResult, OkResult, ParseOsbResult, PointListResult, RandomResult, ScalarResult,
+    SeedResult, SpriteCountResult, StringResult, VersionResult,
 };
 pub use runtime_classes::{
     BeatmapBpmResult, BeatmapCountResult, BeatmapHitObjectCountResult, BeatmapNameRequest,
@@ -109,12 +110,12 @@ pub use runtime_classes::{
 };
 pub use scene_ops::{
     Camera3dCreateRequest, Camera3dLinearizeZRequest, Camera3dOpacityAtRequest,
-    Camera3dToScreenSpaceRequest, GeneratorSegmentRequest, Line2dCreateRequest,
-    Line3dCreateRequest, Line3dExCreateRequest, Mesh2dCreateRequest, Mesh3dCreateRequest,
-    Node2dAddChildRequest, Node2dCreateRequest, Node2dTimeRangeRequest, Node3dAddChildRequest,
-    Node3dCreateRequest, Node3dTimeRangeRequest, Object3dRotationFlipRequest, SceneCreateRequest,
-    SceneGenerateRequest, SceneInput, SceneKind, Sprite3dCreateRequest, TimeRangeResult,
-    Triangle2dCreateRequest, Triangle3dCreateRequest,
+    Camera3dToScreenSpaceRequest, GeneratorGroupRequest, Line2dCreateRequest, Line3dCreateRequest,
+    Line3dExCreateRequest, Mesh2dCreateRequest, Mesh3dCreateRequest, Node2dAddChildRequest,
+    Node2dCreateRequest, Node2dTimeRangeRequest, Node3dAddChildRequest, Node3dCreateRequest,
+    Node3dTimeRangeRequest, Object3dRotationFlipRequest, SceneCreateRequest, SceneGenerateRequest,
+    SceneInput, SceneKind, Sprite3dCreateRequest, TimeRangeResult, Triangle2dCreateRequest,
+    Triangle3dCreateRequest,
 };
 pub use storyboard::{
     CommandKindStats, CommandValue, ParameterValue, SpriteCommandStats, SpriteCommandsResult,

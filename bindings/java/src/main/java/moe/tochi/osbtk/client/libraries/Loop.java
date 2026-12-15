@@ -34,7 +34,7 @@ public final class Loop {
     }
 
     /**
-     * The detected loop period, if any
+     * Detect a repeating loop period in a channel or sample sequence.
      *
      * @param maxPeriod Maximum candidate period.
      * @param minPeriod Minimum candidate period.
@@ -48,7 +48,7 @@ public final class Loop {
     }
 
     /**
-     * The detected loop period, if any
+     * Detect a repeating loop period in a channel or sample sequence.
      *
      * @param options A `Loop.detect` request.
      *

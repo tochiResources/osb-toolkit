@@ -23,7 +23,7 @@ var _ MappedNullable = &CreateSpriteRequest{}
 type CreateSpriteRequest struct {
 	// The target layer name (omitted when `layerHandle` is set).
 	Layer NullableString `json:"layer,omitempty"`
-	// The target segment handle (takes precedence over `layer`).
+	// The target group handle (takes precedence over `layer`).
 	LayerHandle NullableInt32 `json:"layerHandle,omitempty"`
 	// The sprite anchor origin.
 	Origin OsbOrigin `json:"origin"`

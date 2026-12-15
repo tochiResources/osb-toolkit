@@ -37,7 +37,9 @@ func (r OptimizeAPIExportOsbRequest) Execute() (*StringResult, *http.Response, e
 }
 
 /*
-ExportOsb The exported `.osb` text
+ExportOsb Re-export .osb storyboard text using the requested writer settings.
+
+Re-export .osb storyboard text using the requested writer settings.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OptimizeAPIExportOsbRequest
@@ -146,7 +148,9 @@ func (r OptimizeAPIExportStoryboardRequest) Execute() (*StringResult, *http.Resp
 }
 
 /*
-ExportStoryboard The exported `.osb` text
+ExportStoryboard Export a storyboard model to .osb text using the requested writer settings.
+
+Export a storyboard model to .osb text using the requested writer settings.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OptimizeAPIExportStoryboardRequest
@@ -255,7 +259,9 @@ func (r OptimizeAPIOptimizeOsbRequest) Execute() (*OptimizeResult, *http.Respons
 }
 
 /*
-OptimizeOsb The optimized `.osb` text and stats
+OptimizeOsb Optimize .osb storyboard text and return the rewritten text with statistics.
+
+Optimize .osb storyboard text and return the rewritten text with statistics.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OptimizeAPIOptimizeOsbRequest
@@ -364,7 +370,9 @@ func (r OptimizeAPIOptimizeOsuRequest) Execute() (*OptimizeOsuResult, *http.Resp
 }
 
 /*
-OptimizeOsu The optimized `.osu` text and stats
+OptimizeOsu Remove duplicate or unnecessary timing points from .osu text and return statistics.
+
+Remove duplicate or unnecessary timing points from .osu text and return statistics.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OptimizeAPIOptimizeOsuRequest
@@ -473,7 +481,9 @@ func (r OptimizeAPIOptimizeStoryboardRequest) Execute() (*OptimizeResult, *http.
 }
 
 /*
-OptimizeStoryboard The optimized `.osb` text and stats
+OptimizeStoryboard Optimize a storyboard model and return the rewritten .osb text with statistics.
+
+Optimize a storyboard model and return the rewritten .osb text with statistics.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OptimizeAPIOptimizeStoryboardRequest

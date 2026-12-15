@@ -56,6 +56,8 @@ type Client struct {
 	ControlPoint *osbClientRuntime.ControlPoint
 	// Generator is the Generator OsbClient.
 	Generator *osbClientRuntime.Generator
+	// Group is the Group OsbClient.
+	Group *osbClientRuntime.Group
 	// Helpers is the Helpers OsbClient.
 	Helpers *osbClientRuntime.Helpers
 	// Line2d is the Line2d OsbClient.
@@ -135,6 +137,7 @@ func New() (*Client, error) {
 		Camera3d:     osbClientRuntime.NewCamera3d(api.Camera3dAPI),
 		ControlPoint: osbClientRuntime.NewControlPoint(api.ControlPointAPI),
 		Generator:    osbClientRuntime.NewGenerator(api.GeneratorAPI),
+		Group:        osbClientRuntime.NewGroup(api.GroupAPI, api.SpriteAPI, 0),
 		Helpers:      osbClientRuntime.NewHelpers(api.HelpersAPI),
 		Line2d:       osbClientRuntime.NewLine2d(api.Line2dAPI),
 		Line3d:       osbClientRuntime.NewLine3d(api.Line3dAPI),
@@ -176,6 +179,7 @@ type Runtime struct {
 	Generator *osbClientRuntime.Generator
 
 	layers     *osbtk.LayerService
+	groups     *osbtk.GroupService
 	sprites    *osbtk.SpriteService
 	animations *osbtk.AnimationService
 	samples    *osbtk.SampleService
@@ -192,6 +196,7 @@ func NewRuntime(width, height float64) (*Runtime, error) {
 		Audio:      osbClientRuntime.NewAudio(instance.Audio()),
 		Generator:  osbClientRuntime.NewGenerator(instance.Generator()),
 		layers:     instance.Layer(),
+		groups:     instance.Group(),
 		sprites:    instance.Sprite(),
 		animations: instance.Animation(),
 		samples:    instance.Sample(),
@@ -200,17 +205,45 @@ func NewRuntime(width, height float64) (*Runtime, error) {
 
 // Layer resolves (creating on first use) a layer by name and binds its handle.
 func (r *Runtime) Layer(name string) (*osbClientRuntime.Layer, error) {
+	return r.layerWithOptions(osbClient.LayerHandleOptions{Name: name})
+}
+
+// LayerWithOsbLayer resolves (creating on first use) a layer by name with an
+// osu! layer assignment applied when the layer is created.
+func (r *Runtime) LayerWithOsbLayer(name string, osbLayer osbtk.OsbLayer) (*osbClientRuntime.Layer, error) {
+	return r.layerWithOptions(osbClient.LayerHandleOptions{Name: name, OsbLayer: &osbLayer})
+}
+
+// CreateLayer creates a new named layer assigned to an osu! layer, failing on
+// duplicate layer names.
+func (r *Runtime) CreateLayer(name string, osbLayer *osbtk.OsbLayer) (*osbClientRuntime.Layer, error) {
 	if name == "" {
 		return nil, errors.New("osbtk: layer name is required")
 	}
-	handle, _, err := r.Generator.LayerHandle(
+	handle, _, err := r.Generator.CreateLayer(
 		context.Background(),
-		osbClient.LayerHandleOptions{Name: name},
+		osbClient.LayerHandleOptions{Name: name, OsbLayer: osbLayer},
 	)
 	if err != nil {
 		return nil, err
 	}
 	return osbClientRuntime.NewLayerWithServices(r.layers, r.sprites, handle, r.animations, r.samples), nil
+}
+
+func (r *Runtime) layerWithOptions(options osbClient.LayerHandleOptions) (*osbClientRuntime.Layer, error) {
+	if options.Name == "" {
+		return nil, errors.New("osbtk: layer name is required")
+	}
+	handle, _, err := r.Generator.LayerHandle(context.Background(), options)
+	if err != nil {
+		return nil, err
+	}
+	return osbClientRuntime.NewLayerWithServices(r.layers, r.sprites, handle, r.animations, r.samples), nil
+}
+
+// Group binds an existing group handle.
+func (r *Runtime) Group(handle int32) *osbClientRuntime.Group {
+	return osbClientRuntime.NewGroupWithServices(r.groups, r.sprites, handle, r.animations, r.samples)
 }
 
 // Sprite binds an existing layer/sprite handle pair.

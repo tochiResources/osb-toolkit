@@ -30,69 +30,81 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// Diagnostics for the beatmap model
+        /// Diagnose a beatmap model for timing, structure and metadata issues.
         /// </summary>
+        /// <remarks>
+        /// Diagnose a beatmap model for timing, structure and metadata issues.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="diagnoseBeatmapRequest"></param>
         /// <returns>DiagnosticReport</returns>
         DiagnosticReport DiagnoseBeatmap(DiagnoseBeatmapRequest diagnoseBeatmapRequest);
 
         /// <summary>
-        /// Diagnostics for the beatmap model
+        /// Diagnose a beatmap model for timing, structure and metadata issues.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Diagnose a beatmap model for timing, structure and metadata issues.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="diagnoseBeatmapRequest"></param>
         /// <returns>ApiResponse of DiagnosticReport</returns>
         /// <summary>
-        /// Diagnostics for an &#x60;.osb&#x60; storyboard
+        /// Diagnose .osb storyboard text for parse and authoring issues.
         /// </summary>
+        /// <remarks>
+        /// Diagnose .osb storyboard text for parse and authoring issues.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
         /// <returns>DiagnosticReport</returns>
         DiagnosticReport DiagnoseOsb(TextRequest textRequest);
 
         /// <summary>
-        /// Diagnostics for an &#x60;.osb&#x60; storyboard
+        /// Diagnose .osb storyboard text for parse and authoring issues.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Diagnose .osb storyboard text for parse and authoring issues.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
         /// <returns>ApiResponse of DiagnosticReport</returns>
         /// <summary>
-        /// Diagnostics for an &#x60;.osu&#x60; beatmap
+        /// Diagnose .osu beatmap text for timing and structure issues.
         /// </summary>
+        /// <remarks>
+        /// Diagnose .osu beatmap text for timing and structure issues.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
         /// <returns>DiagnosticReport</returns>
         DiagnosticReport DiagnoseOsu(TextRequest textRequest);
 
         /// <summary>
-        /// Diagnostics for an &#x60;.osu&#x60; beatmap
+        /// Diagnose .osu beatmap text for timing and structure issues.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Diagnose .osu beatmap text for timing and structure issues.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
         /// <returns>ApiResponse of DiagnosticReport</returns>
         /// <summary>
-        /// Diagnostics for the storyboard model
+        /// Diagnose a storyboard model for command, timing and overlap issues.
         /// </summary>
+        /// <remarks>
+        /// Diagnose a storyboard model for command, timing and overlap issues.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="diagnoseStoryboardRequest"></param>
         /// <returns>DiagnosticReport</returns>
         DiagnosticReport DiagnoseStoryboard(DiagnoseStoryboardRequest diagnoseStoryboardRequest);
 
         /// <summary>
-        /// Diagnostics for the storyboard model
+        /// Diagnose a storyboard model for command, timing and overlap issues.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Diagnose a storyboard model for command, timing and overlap issues.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="diagnoseStoryboardRequest"></param>
@@ -107,10 +119,10 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// Diagnostics for the beatmap model
+        /// Diagnose a beatmap model for timing, structure and metadata issues.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Diagnose a beatmap model for timing, structure and metadata issues.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="diagnoseBeatmapRequest"></param>
@@ -119,20 +131,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<DiagnosticReport> DiagnoseBeatmapAsync(DiagnoseBeatmapRequest diagnoseBeatmapRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Diagnostics for the beatmap model
+        /// Diagnose a beatmap model for timing, structure and metadata issues.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Diagnose a beatmap model for timing, structure and metadata issues.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="diagnoseBeatmapRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DiagnosticReport)</returns>
         /// <summary>
-        /// Diagnostics for an &#x60;.osb&#x60; storyboard
+        /// Diagnose .osb storyboard text for parse and authoring issues.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Diagnose .osb storyboard text for parse and authoring issues.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -141,20 +153,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<DiagnosticReport> DiagnoseOsbAsync(TextRequest textRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Diagnostics for an &#x60;.osb&#x60; storyboard
+        /// Diagnose .osb storyboard text for parse and authoring issues.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Diagnose .osb storyboard text for parse and authoring issues.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DiagnosticReport)</returns>
         /// <summary>
-        /// Diagnostics for an &#x60;.osu&#x60; beatmap
+        /// Diagnose .osu beatmap text for timing and structure issues.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Diagnose .osu beatmap text for timing and structure issues.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -163,20 +175,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<DiagnosticReport> DiagnoseOsuAsync(TextRequest textRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Diagnostics for an &#x60;.osu&#x60; beatmap
+        /// Diagnose .osu beatmap text for timing and structure issues.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Diagnose .osu beatmap text for timing and structure issues.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (DiagnosticReport)</returns>
         /// <summary>
-        /// Diagnostics for the storyboard model
+        /// Diagnose a storyboard model for command, timing and overlap issues.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Diagnose a storyboard model for command, timing and overlap issues.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="diagnoseStoryboardRequest"></param>
@@ -185,10 +197,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<DiagnosticReport> DiagnoseStoryboardAsync(DiagnoseStoryboardRequest diagnoseStoryboardRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Diagnostics for the storyboard model
+        /// Diagnose a storyboard model for command, timing and overlap issues.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Diagnose a storyboard model for command, timing and overlap issues.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="diagnoseStoryboardRequest"></param>
@@ -408,7 +420,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Diagnostics for the beatmap model 
+        /// Diagnose a beatmap model for timing, structure and metadata issues. Diagnose a beatmap model for timing, structure and metadata issues.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="diagnoseBeatmapRequest"></param>
@@ -420,7 +432,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Diagnostics for the beatmap model 
+        /// Diagnose a beatmap model for timing, structure and metadata issues. Diagnose a beatmap model for timing, structure and metadata issues.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="diagnoseBeatmapRequest"></param>
@@ -464,7 +476,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Diagnostics for the beatmap model 
+        /// Diagnose a beatmap model for timing, structure and metadata issues. Diagnose a beatmap model for timing, structure and metadata issues.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="diagnoseBeatmapRequest"></param>
@@ -477,7 +489,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Diagnostics for the beatmap model 
+        /// Diagnose a beatmap model for timing, structure and metadata issues. Diagnose a beatmap model for timing, structure and metadata issues.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="diagnoseBeatmapRequest"></param>
@@ -525,7 +537,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Diagnostics for an &#x60;.osb&#x60; storyboard 
+        /// Diagnose .osb storyboard text for parse and authoring issues. Diagnose .osb storyboard text for parse and authoring issues.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -537,7 +549,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Diagnostics for an &#x60;.osb&#x60; storyboard 
+        /// Diagnose .osb storyboard text for parse and authoring issues. Diagnose .osb storyboard text for parse and authoring issues.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -581,7 +593,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Diagnostics for an &#x60;.osb&#x60; storyboard 
+        /// Diagnose .osb storyboard text for parse and authoring issues. Diagnose .osb storyboard text for parse and authoring issues.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -594,7 +606,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Diagnostics for an &#x60;.osb&#x60; storyboard 
+        /// Diagnose .osb storyboard text for parse and authoring issues. Diagnose .osb storyboard text for parse and authoring issues.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -642,7 +654,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Diagnostics for an &#x60;.osu&#x60; beatmap 
+        /// Diagnose .osu beatmap text for timing and structure issues. Diagnose .osu beatmap text for timing and structure issues.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -654,7 +666,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Diagnostics for an &#x60;.osu&#x60; beatmap 
+        /// Diagnose .osu beatmap text for timing and structure issues. Diagnose .osu beatmap text for timing and structure issues.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -698,7 +710,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Diagnostics for an &#x60;.osu&#x60; beatmap 
+        /// Diagnose .osu beatmap text for timing and structure issues. Diagnose .osu beatmap text for timing and structure issues.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -711,7 +723,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Diagnostics for an &#x60;.osu&#x60; beatmap 
+        /// Diagnose .osu beatmap text for timing and structure issues. Diagnose .osu beatmap text for timing and structure issues.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textRequest"></param>
@@ -759,7 +771,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Diagnostics for the storyboard model 
+        /// Diagnose a storyboard model for command, timing and overlap issues. Diagnose a storyboard model for command, timing and overlap issues.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="diagnoseStoryboardRequest"></param>
@@ -771,7 +783,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Diagnostics for the storyboard model 
+        /// Diagnose a storyboard model for command, timing and overlap issues. Diagnose a storyboard model for command, timing and overlap issues.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="diagnoseStoryboardRequest"></param>
@@ -815,7 +827,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Diagnostics for the storyboard model 
+        /// Diagnose a storyboard model for command, timing and overlap issues. Diagnose a storyboard model for command, timing and overlap issues.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="diagnoseStoryboardRequest"></param>
@@ -828,7 +840,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Diagnostics for the storyboard model 
+        /// Diagnose a storyboard model for command, timing and overlap issues. Diagnose a storyboard model for command, timing and overlap issues.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="diagnoseStoryboardRequest"></param>

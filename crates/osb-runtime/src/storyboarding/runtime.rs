@@ -2,8 +2,11 @@ use std::collections::HashMap;
 
 use crate::animations::Easing;
 use crate::context::Context;
+use crate::error::RuntimeError;
 use crate::math::{Color4, Vec2};
 
+use super::command::{Command, CommandType, CommandValue, ParameterTypeValue};
+use super::group::{is_identity_transform, multiply_color, ResolvedSpriteState, VectorTransform2d};
 use super::layer::{Entry, Layer, OsbSample};
 use super::sprite::OsbSprite;
 use super::types::{
@@ -53,31 +56,40 @@ pub enum ExportItem<'a> {
     },
 }
 
-/// The mutable storyboard an effect builds: a tree of layers/segments and their
+/// One resolved export unit (a sprite with group transforms baked in, or a
+/// sample) in draw order.
+pub enum ExportItemOwned {
+    /// A resolved sprite on an osu! layer.
+    Sprite { layer: OsbLayer, sprite: OsbSprite },
+    /// A sound sample on an osu! layer.
+    Sample { layer: OsbLayer, sample: OsbSample },
+}
+
+/// The mutable storyboard an effect builds: a tree of layers/groups and their
 /// sprites/samples.
 #[derive(Debug, Clone)]
 pub struct Storyboard {
-    segments: Vec<Layer>,
+    layers: Vec<Layer>,
     roots: Vec<usize>,
     layer_index: HashMap<String, usize>,
 }
 
 impl Storyboard {
     pub fn new() -> Self {
-        let mut segments = Vec::new();
+        let mut layers = Vec::new();
         let mut roots = Vec::new();
         let mut layer_index = HashMap::new();
         // The five standard layers exist up front so they keep their z-order even
         // when a script only ever retrieves one of them.
         for layer in OsbLayer::all() {
-            let id = segments.len();
+            let id = layers.len();
             let name = layer.name().to_string();
-            segments.push(Layer::named(name.clone(), layer));
+            layers.push(Layer::named(name.clone(), layer));
             layer_index.insert(name, id);
             roots.push(id);
         }
         Storyboard {
-            segments,
+            layers,
             roots,
             layer_index,
         }
@@ -87,18 +99,63 @@ impl Storyboard {
     /// creating a named layer on first use.
     pub fn layer<L: LayerKey>(&mut self, key: L) -> &mut Layer {
         let index = self.ensure_layer(key);
-        &mut self.segments[index]
+        &mut self.layers[index]
+    }
+
+    /// Creates a new named layer and assigns it to an osu! layer.
+    ///
+    /// When `osb_layer` is omitted, standard layer names keep their matching
+    /// layer and custom names default to [`OsbLayer::Foreground`]. Creating a
+    /// layer with a name that already exists (including a standard layer or a
+    /// previously created custom layer) fails with
+    /// [`RuntimeError::LayerAlreadyExists`].
+    pub fn create_layer(
+        &mut self,
+        name: impl Into<String>,
+        osb_layer: impl Into<Option<OsbLayer>>,
+    ) -> Result<LayerHandle, RuntimeError> {
+        let name = name.into();
+        if self.layer_index.contains_key(&name) {
+            return Err(RuntimeError::LayerAlreadyExists(name));
+        }
+        let osb_layer = osb_layer
+            .into()
+            .or_else(|| OsbLayer::from_name(&name))
+            .unwrap_or(OsbLayer::Foreground);
+        let index = self.insert_layer(name, osb_layer);
+        Ok(LayerHandle(index))
     }
 
     /// Resolves a layer to its index, creating a named layer on first use.
     pub fn ensure_layer<L: LayerKey>(&mut self, key: L) -> usize {
+        self.ensure_layer_with(key, None)
+    }
+
+    /// Resolves a layer to its index, creating a named layer on first use.
+    ///
+    /// When the layer does not exist yet, `osb_layer` assigns its osu! layer;
+    /// when omitted, standard names keep their matching layer and custom names
+    /// default to [`OsbLayer::Foreground`]. Existing layers keep their current
+    /// assignment.
+    pub fn ensure_layer_with<L: LayerKey>(
+        &mut self,
+        key: L,
+        osb_layer: impl Into<Option<OsbLayer>>,
+    ) -> usize {
         let name = key.layer_name();
         if let Some(&index) = self.layer_index.get(&name) {
             return index;
         }
-        let osb_layer = OsbLayer::from_name(&name).unwrap_or(OsbLayer::Foreground);
-        let index = self.segments.len();
-        self.segments.push(Layer::named(name.clone(), osb_layer));
+        let osb_layer = osb_layer
+            .into()
+            .or_else(|| OsbLayer::from_name(&name))
+            .unwrap_or(OsbLayer::Foreground);
+        self.insert_layer(name, osb_layer)
+    }
+
+    fn insert_layer(&mut self, name: String, osb_layer: OsbLayer) -> usize {
+        let index = self.layers.len();
+        self.layers.push(Layer::named(name.clone(), osb_layer));
         self.layer_index.insert(name, index);
         self.roots.push(index);
         index
@@ -109,47 +166,57 @@ impl Storyboard {
         LayerHandle(self.ensure_layer(key))
     }
 
-    // -- segment API (the `StoryboardSegment` surface) ----------------------
+    /// Returns a non-borrowing [`LayerHandle`] for a layer, assigning an
+    /// [`OsbLayer`] when the named layer is created on first use.
+    pub fn layer_handle_with<L: LayerKey>(
+        &mut self,
+        key: L,
+        osb_layer: impl Into<Option<OsbLayer>>,
+    ) -> LayerHandle {
+        LayerHandle(self.ensure_layer_with(key, osb_layer))
+    }
 
-    /// Creates an anonymous segment nested in `parent` (`CreateSegment`).
-    pub fn create_segment(&mut self, parent: LayerHandle) -> LayerHandle {
+    // -- group API ----------------------------------------------------------
+
+    /// Creates an anonymous group nested in `parent` (`CreateGroup`).
+    pub fn create_group(&mut self, parent: LayerHandle) -> LayerHandle {
         let parent_id = parent.0;
-        let osb_layer = self.segments[parent_id].osb_layer();
-        let id = self.segments.len();
-        self.segments.push(Layer::child(parent_id, osb_layer));
-        self.segments[parent_id].push_child(id);
+        let osb_layer = self.layers[parent_id].osb_layer();
+        let id = self.layers.len();
+        self.layers.push(Layer::group_child(parent_id, osb_layer));
+        self.layers[parent_id].push_child(id);
         LayerHandle(id)
     }
 
-    /// Borrows a segment by handle.
-    pub fn segment(&self, handle: LayerHandle) -> &Layer {
-        &self.segments[handle.0]
+    /// Borrows a group by handle.
+    pub fn group(&self, handle: LayerHandle) -> &Layer {
+        &self.layers[handle.0]
     }
 
-    /// Mutably borrows a segment by handle.
-    pub fn segment_mut(&mut self, handle: LayerHandle) -> &mut Layer {
-        &mut self.segments[handle.0]
+    /// Mutably borrows a group by handle.
+    pub fn group_mut(&mut self, handle: LayerHandle) -> &mut Layer {
+        &mut self.layers[handle.0]
     }
 
-    /// Moves a segment to a different osu! layer (`ChangePosition`).
+    /// Moves a group to a different osu! layer (`ChangePosition`).
     pub fn change_position(&mut self, handle: LayerHandle, osb_layer: OsbLayer) {
-        self.segments[handle.0].set_osb_layer(osb_layer);
+        self.layers[handle.0].set_osb_layer(osb_layer);
     }
 
-    /// Moves a segment last among its siblings so it draws on top (`MoveToTop`).
+    /// Moves a group last among its siblings so it draws on top (`MoveToTop`).
     pub fn move_to_top(&mut self, handle: LayerHandle) {
         self.reorder(handle.0, true);
     }
 
-    /// Moves a segment first among its siblings so it draws below (`MoveToBottom`).
+    /// Moves a group first among its siblings so it draws below (`MoveToBottom`).
     pub fn move_to_bottom(&mut self, handle: LayerHandle) {
         self.reorder(handle.0, false);
     }
 
     fn reorder(&mut self, id: usize, top: bool) {
-        let parent = self.segments[id].parent();
+        let parent = self.layers[id].parent();
         let list = match parent {
-            Some(parent) => self.segments[parent].children_mut(),
+            Some(parent) => self.layers[parent].children_mut(),
             None => &mut self.roots,
         };
         if let Some(position) = list.iter().position(|&entry| entry == id) {
@@ -162,31 +229,265 @@ impl Storyboard {
         }
     }
 
-    /// Removes a segment (and its contents) from the storyboard (`Discard`),
+    /// Removes a group (and its contents) from the storyboard (`Discard`),
     /// returning the number of remaining top-level layers.
     pub fn discard(&mut self, handle: LayerHandle) -> usize {
         let id = handle.0;
-        let parent = self.segments[id].parent();
+        let parent = self.layers[id].parent();
         let list = match parent {
-            Some(parent) => self.segments[parent].children_mut(),
+            Some(parent) => self.layers[parent].children_mut(),
             None => &mut self.roots,
         };
         if let Some(position) = list.iter().position(|&entry| entry == id) {
             list.remove(position);
         }
         self.layer_index.retain(|_, &mut value| value != id);
-        self.segments[id] = Layer::default();
+        self.layers[id] = Layer::default();
         self.roots.len()
     }
 
     /// Removes a sprite from output (`DiscardSprite`), returning whether it existed.
     pub fn discard_sprite(&mut self, handle: SpriteHandle) -> bool {
-        self.segments[handle.layer].discard_sprite(handle.sprite)
+        self.layers[handle.layer].discard_sprite(handle.sprite)
     }
 
-    /// Removes zero-duration sprites from a segment (`Clean`), returning the count.
+    /// Removes zero-duration sprites from a group (`Clean`), returning the count.
     pub fn clean(&mut self, handle: LayerHandle) -> usize {
-        self.segments[handle.0].clean()
+        self.layers[handle.0].clean()
+    }
+
+    // -- group transform resolution ----------------------------------------
+
+    fn group_chain(&self, layer_id: usize) -> Vec<usize> {
+        let mut chain = Vec::new();
+        let mut current = Some(layer_id);
+        while let Some(id) = current {
+            if self.layers[id].transform().is_some() {
+                chain.push(id);
+            }
+            current = self.layers[id].parent();
+        }
+        chain.reverse();
+        chain
+    }
+
+    /// Samples a group's own transform at `time`.
+    pub fn group_state(&self, handle: LayerHandle, time: f64) -> Option<ResolvedSpriteState> {
+        self.layers
+            .get(handle.0)?
+            .transform()
+            .map(|transform| ResolvedSpriteState::from_sprite(transform, time))
+    }
+
+    /// Samples a sprite's effective transform at `time`, incorporating every
+    /// ancestor group's vector transform, opacity and tint.
+    pub fn sprite_state(&self, handle: SpriteHandle, time: f64) -> ResolvedSpriteState {
+        let mut world = VectorTransform2d::identity();
+        let mut group_opacity = 1.0;
+        let mut group_color = Color4::WHITE;
+        let mut group_additive = false;
+        let mut group_flip_h = false;
+        let mut group_flip_v = false;
+        for id in self.group_chain(handle.layer) {
+            if let Some(transform) = self.layers[id].transform() {
+                let state = ResolvedSpriteState::from_sprite(transform, time);
+                world = world.compose(state.local_transform());
+                group_opacity *= state.opacity;
+                group_color = multiply_color(group_color, state.color);
+                group_additive |= state.additive;
+                group_flip_h ^= state.flip_h;
+                group_flip_v ^= state.flip_v;
+            }
+        }
+        let sprite = self.sprite(handle);
+        let local = ResolvedSpriteState::from_sprite(sprite, time);
+        let local_transform = VectorTransform2d::translation(local.position)
+            .compose(VectorTransform2d::rotation(local.rotation))
+            .compose(VectorTransform2d::scaling(local.scale));
+        let composed = world.compose(local_transform);
+        let (rotation, scale) = composed.decompose();
+        ResolvedSpriteState {
+            position: composed.translation,
+            scale,
+            rotation,
+            opacity: (group_opacity * local.opacity).clamp(0.0, 1.0),
+            color: multiply_color(group_color, local.color),
+            anchor: world.apply_vector(local.anchor),
+            additive: local.additive || group_additive,
+            flip_h: local.flip_h ^ group_flip_h,
+            flip_v: local.flip_v ^ group_flip_v,
+        }
+    }
+
+    /// Returns a sprite with all ancestor group transforms baked into its
+    /// initial state and command timelines. Sprites outside transformed groups
+    /// are returned unchanged so existing exact command exports are preserved.
+    pub fn resolve_sprite(&self, handle: SpriteHandle) -> OsbSprite {
+        let source = self.sprite(handle);
+        let chain = self.group_chain(handle.layer);
+        let active = chain.iter().any(|&id| {
+            self.layers[id]
+                .transform()
+                .is_some_and(|transform| !is_identity_transform(transform))
+        });
+        if !active {
+            return source.clone();
+        }
+
+        let mut times = Vec::new();
+        times.push(0.0);
+        collect_sprite_times(source, &mut times);
+        for &id in &chain {
+            if let Some(transform) = self.layers[id].transform() {
+                collect_sprite_times(transform, &mut times);
+            }
+        }
+        times.sort_by(|a, b| a.total_cmp(b));
+        times.dedup_by(|a, b| (*a - *b).abs() <= 1e-9);
+        let start = times.iter().copied().fold(0.0_f64, f64::min);
+        let end = times.iter().copied().fold(0.0_f64, f64::max);
+        if end > start {
+            let mut cursor = start + 16.0;
+            while cursor < end {
+                times.push(cursor);
+                cursor += 16.0;
+            }
+            times.push(end);
+        } else if times.is_empty() {
+            times.push(0.0);
+        }
+        times.sort_by(|a, b| a.total_cmp(b));
+        times.dedup_by(|a, b| (*a - *b).abs() <= 1e-9);
+
+        let states: Vec<(f64, ResolvedSpriteState)> = times
+            .iter()
+            .map(|&time| (time, self.sprite_state(handle, time)))
+            .collect();
+        let first = states
+            .first()
+            .map(|(_, state)| *state)
+            .unwrap_or_else(|| self.sprite_state(handle, 0.0));
+
+        let mut baked = source.clone();
+        baked.clear_commands(None, None, None, true);
+        baked.initial_position = first.position;
+        baked.initial_scale = first.scale;
+        baked.initial_rotation = first.rotation;
+        baked.initial_opacity = first.opacity;
+        baked.initial_color = first.color;
+        baked.anchor_point = first.anchor;
+        baked.additive = first.additive;
+        baked.flip_h = first.flip_h;
+        baked.flip_v = first.flip_v;
+
+        for pair in states.windows(2) {
+            let (t0, a) = pair[0];
+            let (t1, b) = pair[1];
+            if t1 <= t0 {
+                continue;
+            }
+            let push = |sprite: &mut OsbSprite,
+                        kind: CommandType,
+                        start: CommandValue,
+                        end: CommandValue| {
+                let mut command = Command::new(t0, t1, Easing::None, start, end);
+                command.cubic_bezier = None;
+                sprite.push_command(kind, command);
+            };
+            if !close_vec(a.position, b.position) {
+                push(
+                    &mut baked,
+                    CommandType::Move,
+                    CommandValue::Vector2(a.position),
+                    CommandValue::Vector2(b.position),
+                );
+            }
+            if !close_vec(a.scale, b.scale) {
+                push(
+                    &mut baked,
+                    CommandType::ScaleVec,
+                    CommandValue::Vector2(a.scale),
+                    CommandValue::Vector2(b.scale),
+                );
+            }
+            if !close(a.rotation, b.rotation) {
+                push(
+                    &mut baked,
+                    CommandType::Rotate,
+                    CommandValue::Scalar(a.rotation),
+                    CommandValue::Scalar(b.rotation),
+                );
+            }
+            if !close(a.opacity, b.opacity) {
+                push(
+                    &mut baked,
+                    CommandType::Fade,
+                    CommandValue::Scalar(a.opacity),
+                    CommandValue::Scalar(b.opacity),
+                );
+            }
+            if !close(a.color.r, b.color.r)
+                || !close(a.color.g, b.color.g)
+                || !close(a.color.b, b.color.b)
+                || !close(a.color.a, b.color.a)
+            {
+                push(
+                    &mut baked,
+                    CommandType::Color,
+                    CommandValue::Color(a.color),
+                    CommandValue::Color(b.color),
+                );
+            }
+            if a.additive != b.additive {
+                push(
+                    &mut baked,
+                    CommandType::Parameter,
+                    CommandValue::Parameter(ParameterTypeValue::Additive(if a.additive {
+                        1.0
+                    } else {
+                        0.0
+                    })),
+                    CommandValue::Parameter(ParameterTypeValue::Additive(if b.additive {
+                        1.0
+                    } else {
+                        0.0
+                    })),
+                );
+            }
+            if a.flip_h != b.flip_h {
+                push(
+                    &mut baked,
+                    CommandType::Parameter,
+                    CommandValue::Parameter(ParameterTypeValue::FlipHorizontal(if a.flip_h {
+                        1.0
+                    } else {
+                        0.0
+                    })),
+                    CommandValue::Parameter(ParameterTypeValue::FlipHorizontal(if b.flip_h {
+                        1.0
+                    } else {
+                        0.0
+                    })),
+                );
+            }
+            if a.flip_v != b.flip_v {
+                push(
+                    &mut baked,
+                    CommandType::Parameter,
+                    CommandValue::Parameter(ParameterTypeValue::FlipVertical(if a.flip_v {
+                        1.0
+                    } else {
+                        0.0
+                    })),
+                    CommandValue::Parameter(ParameterTypeValue::FlipVertical(if b.flip_v {
+                        1.0
+                    } else {
+                        0.0
+                    })),
+                );
+            }
+        }
+        baked
     }
 
     // -- creation forwarders ------------------------------------------------
@@ -199,8 +500,8 @@ impl Storyboard {
         origin: OsbOrigin,
     ) -> SpriteHandle {
         let layer = target.resolve(self);
-        let sprite = self.segments[layer].len();
-        self.segments[layer].create_sprite(texture_path, origin);
+        let sprite = self.layers[layer].len();
+        self.layers[layer].create_sprite(texture_path, origin);
         SpriteHandle { layer, sprite }
     }
 
@@ -213,8 +514,8 @@ impl Storyboard {
         position: crate::math::Vec2,
     ) -> SpriteHandle {
         let layer = target.resolve(self);
-        let sprite = self.segments[layer].len();
-        self.segments[layer].create_sprite_at(texture_path, origin, position);
+        let sprite = self.layers[layer].len();
+        self.layers[layer].create_sprite_at(texture_path, origin, position);
         SpriteHandle { layer, sprite }
     }
 
@@ -231,8 +532,8 @@ impl Storyboard {
         position: crate::math::Vec2,
     ) -> SpriteHandle {
         let layer = target.resolve(self);
-        let sprite = self.segments[layer].len();
-        self.segments[layer].create_animation(
+        let sprite = self.layers[layer].len();
+        self.layers[layer].create_animation(
             texture_path,
             frame_count,
             frame_delay,
@@ -252,22 +553,19 @@ impl Storyboard {
         volume: f64,
     ) -> SampleHandle {
         let layer = target.resolve(self);
-        let sample = self.segments[layer].samples().len();
-        self.segments[layer].create_sample(path, time, volume);
+        let sample = self.layers[layer].samples().len();
+        self.layers[layer].create_sample(path, time, volume);
         SampleHandle { layer, sample }
     }
 
     /// Borrows a sound sample by handle, or `None` when the handle is stale.
     pub fn sample(&self, handle: SampleHandle) -> Option<&OsbSample> {
-        self.segments
-            .get(handle.layer)?
-            .samples()
-            .get(handle.sample)
+        self.layers.get(handle.layer)?.samples().get(handle.sample)
     }
 
     /// Mutably borrows a sound sample by handle, or `None` when stale.
     pub fn sample_mut(&mut self, handle: SampleHandle) -> Option<&mut OsbSample> {
-        self.segments
+        self.layers
             .get_mut(handle.layer)?
             .samples_mut()
             .get_mut(handle.sample)
@@ -287,21 +585,19 @@ impl Storyboard {
 
     /// Borrows a sprite by handle.
     pub fn sprite(&self, handle: SpriteHandle) -> &OsbSprite {
-        &self.segments[handle.layer].sprites()[handle.sprite]
+        &self.layers[handle.layer].sprites()[handle.sprite]
     }
 
     /// Mutably borrows a sprite by handle.
     pub fn sprite_mut(&mut self, handle: SpriteHandle) -> &mut OsbSprite {
-        self.segments[handle.layer]
+        self.layers[handle.layer]
             .sprite_mut(handle.sprite)
             .expect("sprite handle is valid for the storyboard that produced it")
     }
 
     /// Mutably borrows a sprite by handle, or `None` when the handle is stale.
     pub fn sprite_mut_opt(&mut self, handle: SpriteHandle) -> Option<&mut OsbSprite> {
-        self.segments
-            .get_mut(handle.layer)?
-            .sprite_mut(handle.sprite)
+        self.layers.get_mut(handle.layer)?.sprite_mut(handle.sprite)
     }
 
     // Command forwarders used by generated code for a sprite held as a
@@ -481,27 +777,27 @@ impl Storyboard {
 
     // -- iteration ----------------------------------------------------------
 
-    /// The segments in draw order (each top-level layer followed by its nested
-    /// segments).
+    /// The layers in draw order (each top-level layer followed by its nested
+    /// layers).
     pub fn layers(&self) -> impl Iterator<Item = &Layer> {
-        let segments = &self.segments;
-        self.draw_order().into_iter().map(move |id| &segments[id])
+        let layers = &self.layers;
+        self.draw_order().into_iter().map(move |id| &layers[id])
     }
 
-    /// The storyboard's segments with their osu! layer name, in z-order.
+    /// The storyboard's layers with their osu! layer name, in z-order.
     pub fn named_layers(&self) -> impl Iterator<Item = (&'static str, &Layer)> {
-        let segments = &self.segments;
+        let layers = &self.layers;
         self.draw_order()
             .into_iter()
-            .map(move |id| (segments[id].osb_layer().name(), &segments[id]))
+            .map(move |id| (layers[id].osb_layer().name(), &layers[id]))
     }
 
-    /// Visits the storyboard's segments with their osu! layer name, in z-order,
+    /// Visits the storyboard's layers with their osu! layer name, in z-order,
     /// mutably.
     pub fn for_each_layer_mut<F: FnMut(&'static str, &mut Layer)>(&mut self, mut visit: F) {
         for id in self.draw_order() {
-            let name = self.segments[id].osb_layer().name();
-            visit(name, &mut self.segments[id]);
+            let name = self.layers[id].osb_layer().name();
+            visit(name, &mut self.layers[id]);
         }
     }
 
@@ -516,28 +812,69 @@ impl Storyboard {
     }
 
     fn collect_export<'a>(&'a self, id: usize, out: &mut Vec<ExportItem<'a>>) {
-        let segment = &self.segments[id];
-        for entry in segment.ordered_entries() {
+        let group = &self.layers[id];
+        for entry in group.ordered_entries() {
             match entry {
                 Entry::Sprite(index) => {
-                    let sprite = &segment.sprites()[index];
+                    let sprite = &group.sprites()[index];
                     if !sprite.exclude {
                         out.push(ExportItem::Sprite {
-                            layer: segment.osb_layer(),
+                            layer: group.osb_layer(),
                             sprite,
                         });
                     }
                 }
                 Entry::Sample(index) => {
-                    let sample = &segment.samples()[index];
+                    let sample = &group.samples()[index];
                     if !sample.exclude {
                         out.push(ExportItem::Sample {
-                            layer: segment.osb_layer(),
+                            layer: group.osb_layer(),
                             sample,
                         });
                     }
                 }
-                Entry::Segment(child) => self.collect_export(child, out),
+                Entry::Group(child) => self.collect_export(child, out),
+            }
+        }
+    }
+
+    /// The export units with group transforms resolved into owned sprite
+    /// timelines, in draw order.
+    pub fn resolved_export_items(&self) -> Vec<ExportItemOwned> {
+        let mut out = Vec::new();
+        for &root in &self.roots {
+            self.collect_resolved_export(root, &mut out);
+        }
+        out
+    }
+
+    fn collect_resolved_export(&self, id: usize, out: &mut Vec<ExportItemOwned>) {
+        let container = &self.layers[id];
+        for entry in container.ordered_entries() {
+            match entry {
+                Entry::Sprite(index) => {
+                    let sprite = &container.sprites()[index];
+                    if !sprite.exclude {
+                        let handle = SpriteHandle {
+                            layer: id,
+                            sprite: index,
+                        };
+                        out.push(ExportItemOwned::Sprite {
+                            layer: container.osb_layer(),
+                            sprite: self.resolve_sprite(handle),
+                        });
+                    }
+                }
+                Entry::Sample(index) => {
+                    let sample = &container.samples()[index];
+                    if !sample.exclude {
+                        out.push(ExportItemOwned::Sample {
+                            layer: container.osb_layer(),
+                            sample: sample.clone(),
+                        });
+                    }
+                }
+                Entry::Group(child) => self.collect_resolved_export(child, out),
             }
         }
     }
@@ -552,11 +889,11 @@ impl Storyboard {
 
     fn collect_order(&self, id: usize, out: &mut Vec<usize>) {
         out.push(id);
-        let segment = &self.segments[id];
-        let children: Vec<usize> = if segment.reverse_depth() {
-            segment.children().iter().rev().copied().collect()
+        let group = &self.layers[id];
+        let children: Vec<usize> = if group.reverse_depth() {
+            group.children().iter().rev().copied().collect()
         } else {
-            segment.children().to_vec()
+            group.children().to_vec()
         };
         for child in children {
             self.collect_order(child, out);
@@ -565,7 +902,7 @@ impl Storyboard {
 
     /// The number of sprites on the storyboard (excluding discarded sprites).
     pub fn sprite_count(&self) -> usize {
-        self.segments
+        self.layers
             .iter()
             .flat_map(Layer::sprites)
             .filter(|sprite| !sprite.exclude)
@@ -581,6 +918,47 @@ impl Storyboard {
 impl Default for Storyboard {
     fn default() -> Self {
         Storyboard::new()
+    }
+}
+
+fn close(a: f64, b: f64) -> bool {
+    (a - b).abs() <= 1e-9
+}
+
+fn close_vec(a: Vec2, b: Vec2) -> bool {
+    (a.x - b.x).abs() <= 1e-9 && (a.y - b.y).abs() <= 1e-9
+}
+
+fn collect_sprite_times(sprite: &OsbSprite, times: &mut Vec<f64>) {
+    if let Some((start, end)) = sprite.command_time_span() {
+        times.push(start);
+        times.push(end);
+    }
+    for commands in sprite.commands().values() {
+        for command in commands {
+            times.push(command.start_time);
+            times.push(command.end_time);
+        }
+    }
+    for loop_group in sprite.loops() {
+        times.push(loop_group.start_time);
+        times.push(loop_group.end_time);
+        for commands in loop_group.commands().values() {
+            for command in commands {
+                times.push(loop_group.start_time + command.start_time);
+                times.push(loop_group.start_time + command.end_time);
+            }
+        }
+    }
+    for trigger in sprite.triggers() {
+        times.push(trigger.start_time);
+        times.push(trigger.end_time);
+        for commands in trigger.commands().values() {
+            for command in commands {
+                times.push(trigger.start_time + command.start_time);
+                times.push(trigger.start_time + command.end_time);
+            }
+        }
     }
 }
 
@@ -642,6 +1020,15 @@ impl<'a> Runtime<'a> {
 
     pub fn layer<L: LayerKey>(&mut self, key: L) -> &mut Layer {
         self.storyboard.layer(key)
+    }
+
+    /// Creates a named layer assigned to an osu! layer, failing on duplicates.
+    pub fn create_layer(
+        &mut self,
+        name: impl Into<String>,
+        osb_layer: impl Into<Option<OsbLayer>>,
+    ) -> Result<LayerHandle, RuntimeError> {
+        self.storyboard.create_layer(name, osb_layer)
     }
 
     pub fn layers(&self) -> impl Iterator<Item = &Layer> {
@@ -800,13 +1187,42 @@ mod tests {
     }
 
     #[test]
-    fn segments_nest_and_reorder() {
+    fn create_layer_assigns_osb_layer_and_rejects_duplicates() {
+        let (mut storyboard, mut context) = runtime(1920.0, 1080.0);
+        let mut rt = Runtime::new(&mut storyboard, &mut context);
+        let lyrics = rt
+            .create_layer("Lyrics", OsbLayer::Overlay)
+            .expect("custom layer");
+        assert_eq!(rt.storyboard.group(lyrics).identifier(), "Lyrics");
+        assert_eq!(rt.storyboard.group(lyrics).osb_layer(), OsbLayer::Overlay);
+
+        let duplicate = rt.create_layer("Lyrics", OsbLayer::Background).unwrap_err();
+        assert!(matches!(
+            duplicate,
+            RuntimeError::LayerAlreadyExists(ref name) if name == "Lyrics"
+        ));
+        assert!(duplicate.to_string().contains("already exists"));
+        assert!(rt.create_layer("Foreground", None).is_err());
+
+        assert_eq!(
+            rt.storyboard.layer_handle_with("Lyrics", OsbLayer::Overlay),
+            lyrics
+        );
+        let hud = rt.storyboard.layer_handle_with("Hud", OsbLayer::Pass);
+        assert_eq!(rt.storyboard.group(hud).identifier(), "Hud");
+        assert_eq!(rt.storyboard.group(hud).osb_layer(), OsbLayer::Pass);
+        assert_eq!(rt.storyboard.layer_handle_with("Hud", OsbLayer::Fail), hud);
+        assert_eq!(rt.storyboard.group(hud).osb_layer(), OsbLayer::Pass);
+    }
+
+    #[test]
+    fn layers_nest_and_reorder() {
         let (mut storyboard, mut context) = runtime(1920.0, 1080.0);
         let rt = Runtime::new(&mut storyboard, &mut context);
         let group = rt.storyboard.layer_handle("Group");
         rt.storyboard
             .create_sprite(group, "sb/group.png", OsbOrigin::Centre);
-        let child = rt.storyboard.create_segment(group);
+        let child = rt.storyboard.create_group(group);
         rt.storyboard
             .create_sprite(child, "sb/child.png", OsbOrigin::Centre);
         assert_eq!(rt.storyboard.sprite_count(), 2);
@@ -829,8 +1245,8 @@ mod tests {
         );
         assert_eq!(ids.len(), 7);
 
-        rt.storyboard.segment_mut(group).set_reverse_depth(true);
-        assert!(rt.storyboard.segment(group).reverse_depth());
+        rt.storyboard.group_mut(group).set_reverse_depth(true);
+        assert!(rt.storyboard.group(group).reverse_depth());
         rt.storyboard.move_to_top(LayerHandle(0));
         assert_eq!(rt.storyboard.layer_count(), 6);
     }
@@ -848,7 +1264,7 @@ mod tests {
         rt.storyboard
             .create_sprite(layer, "sb/b.png", OsbOrigin::Centre);
         assert_eq!(rt.storyboard.clean(layer), 1);
-        assert_eq!(rt.storyboard.segment(layer).len(), 1);
+        assert_eq!(rt.storyboard.group(layer).len(), 1);
         assert_eq!(rt.storyboard.sprite_count(), 1);
 
         let discard = rt
@@ -858,7 +1274,7 @@ mod tests {
         assert!(rt.storyboard.discard_sprite(discard));
         assert_eq!(rt.storyboard.sprite_count(), 1);
 
-        let child = rt.storyboard.create_segment(layer);
+        let child = rt.storyboard.create_group(layer);
         rt.storyboard
             .create_sprite(child, "sb/d.png", OsbOrigin::Centre);
         assert_eq!(rt.storyboard.sprite_count(), 2);
@@ -870,14 +1286,60 @@ mod tests {
     fn layers_and_indexes() {
         let (mut storyboard, mut context) = runtime(1920.0, 1080.0);
         let rt = Runtime::new(&mut storyboard, &mut context);
-        let group = rt.storyboard.layer_handle("Group");
-        rt.storyboard.segment_mut(group).add_index(4.0);
-        rt.storyboard.segment_mut(group).add_index(-1.0);
-        let segment = rt.storyboard.segment(group);
-        assert_eq!(segment.lowest_index(), -1.0);
-        assert_eq!(segment.highest_index(), 4.0);
-        assert_eq!(segment.indexes(), &[4.0, -1.0][..]);
-        rt.storyboard.change_position(group, OsbLayer::Overlay);
-        assert_eq!(rt.storyboard.segment(group).osb_layer(), OsbLayer::Overlay);
+        let group_handle = rt.storyboard.layer_handle("Group");
+        rt.storyboard.group_mut(group_handle).add_index(4.0);
+        rt.storyboard.group_mut(group_handle).add_index(-1.0);
+        let group = rt.storyboard.group(group_handle);
+        assert_eq!(group.lowest_index(), -1.0);
+        assert_eq!(group.highest_index(), 4.0);
+        assert_eq!(group.indexes(), &[4.0, -1.0][..]);
+        rt.storyboard
+            .change_position(group_handle, OsbLayer::Overlay);
+        assert_eq!(
+            rt.storyboard.group(group_handle).osb_layer(),
+            OsbLayer::Overlay
+        );
+    }
+
+    #[test]
+    fn group_transforms_resolve_vector_math_into_children() {
+        let (mut storyboard, mut context) = runtime(1920.0, 1080.0);
+        let rt = Runtime::new(&mut storyboard, &mut context);
+        let layer = rt.storyboard.layer_handle("Foreground");
+        let group = rt.storyboard.create_group(layer);
+        let dot = rt.storyboard.create_sprite_at(
+            group,
+            "sb/dot.png",
+            OsbOrigin::Centre,
+            Vec2::new(10.0, 0.0),
+        );
+        {
+            let transform = rt.storyboard.group_mut(group).transform_mut().unwrap();
+            transform.move_(
+                0.0,
+                1000.0,
+                Vec2::new(0.0, 0.0),
+                Vec2::new(100.0, 0.0),
+                Easing::None,
+            );
+            transform.rotate(0.0, 1000.0, 0.0, std::f64::consts::FRAC_PI_2, Easing::None);
+            transform.scale(0.0, 1000.0, 1.0, 2.0, Easing::None);
+            transform.fade(0.0, 1000.0, 1.0, 0.5, Easing::None);
+        }
+        let mid = rt.storyboard.sprite_state(dot, 500.0);
+        let quarter_turn = std::f64::consts::FRAC_PI_4;
+        assert!((mid.position.x - (50.0 + 15.0 * quarter_turn.cos())).abs() < 1e-6);
+        assert!((mid.position.y - 15.0 * quarter_turn.sin()).abs() < 1e-6);
+        assert!((mid.rotation - quarter_turn).abs() < 1e-6);
+        assert!((mid.scale.x - 1.5).abs() < 1e-6);
+        assert!((mid.opacity - 0.75).abs() < 1e-6);
+
+        let exported = rt.storyboard.resolved_export_items();
+        assert_eq!(exported.len(), 1);
+        let ExportItemOwned::Sprite { sprite, .. } = &exported[0] else {
+            panic!("expected sprite");
+        };
+        assert!((sprite.initial_position.x - 10.0).abs() < 1e-6);
+        assert!(!sprite.commands().is_empty());
     }
 }

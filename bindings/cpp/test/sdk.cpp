@@ -233,19 +233,19 @@ int main() {
 
     osbtk::sdk::Layer group = effect.get_layer("Group");
     group.create_sprite("sb/group.png");
-    osbtk::sdk::Layer child = group.create_segment();
+    osbtk::sdk::Layer child = group.create_group();
     child.create_sprite("sb/child.png");
     if (effect.sprite_count() != before + 2) {
-        return fail("segment sprite count");
+        return fail("group sprite count");
     }
     child.set_reverse_depth(true).add_index(3).add_index(-1);
     auto indexes = child.indexes();
     if (indexes.at("highest").number() != 3.0 || indexes.at("lowest").number() != -1.0) {
-        return fail("segment indexes");
+        return fail("group indexes");
     }
     child.discard();
     if (effect.sprite_count() != before + 1) {
-        return fail("segment discard count");
+        return fail("group discard count");
     }
 
     if (std::abs(client.get_origin_vector(osbtk::sdk::OsbOrigin::Centre, 100.0, 100.0).x - 50.0) > 1e-6) {

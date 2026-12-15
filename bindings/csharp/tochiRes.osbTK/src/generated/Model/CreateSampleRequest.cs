@@ -43,7 +43,7 @@ namespace tochiRes.osbTK.Model
         /// Initializes a new instance of the <see cref="CreateSampleRequest" /> class.
         /// </summary>
         /// <param name="layer">The target layer name (omitted when &#x60;layerHandle&#x60; is set)..</param>
-        /// <param name="layerHandle">The target segment handle (takes precedence over &#x60;layer&#x60;)..</param>
+        /// <param name="layerHandle">The target group handle (takes precedence over &#x60;layer&#x60;)..</param>
         /// <param name="path">The sample path (relative to the mapset). (required).</param>
         /// <param name="time">The sample time in milliseconds. (required).</param>
         /// <param name="volume">The sample volume (&#x60;0..&#x3D;100&#x60;)..</param>
@@ -69,9 +69,9 @@ namespace tochiRes.osbTK.Model
         public string Layer { get; set; }
 
         /// <summary>
-        /// The target segment handle (takes precedence over &#x60;layer&#x60;).
+        /// The target group handle (takes precedence over &#x60;layer&#x60;).
         /// </summary>
-        /// <value>The target segment handle (takes precedence over &#x60;layer&#x60;).</value>
+        /// <value>The target group handle (takes precedence over &#x60;layer&#x60;).</value>
         [DataMember(Name = "layerHandle", EmitDefaultValue = true)]
         public int? LayerHandle { get; set; }
 

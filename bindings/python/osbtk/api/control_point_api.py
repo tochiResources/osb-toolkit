@@ -54,8 +54,9 @@ class ControlPointAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ScalarResult:
-        """The BPM for the control point
+        """Return the control point's effective beats per minute.
 
+        Return the control point's effective beats per minute.
 
         :param control_point_value_request: (required)
         :type control_point_value_request: ControlPointValueRequest
@@ -120,8 +121,9 @@ class ControlPointAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ScalarResult]:
-        """The BPM for the control point
+        """Return the control point's effective beats per minute.
 
+        Return the control point's effective beats per minute.
 
         :param control_point_value_request: (required)
         :type control_point_value_request: ControlPointValueRequest
@@ -186,8 +188,9 @@ class ControlPointAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The BPM for the control point
+        """Return the control point's effective beats per minute.
 
+        Return the control point's effective beats per minute.
 
         :param control_point_value_request: (required)
         :type control_point_value_request: ControlPointValueRequest
@@ -324,8 +327,9 @@ class ControlPointAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> BoolResult:
-        """Whether the control point is inherited
+        """Return whether the control point is inherited rather than a red timing point.
 
+        Return whether the control point is inherited rather than a red timing point.
 
         :param control_point_value_request: (required)
         :type control_point_value_request: ControlPointValueRequest
@@ -390,8 +394,9 @@ class ControlPointAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[BoolResult]:
-        """Whether the control point is inherited
+        """Return whether the control point is inherited rather than a red timing point.
 
+        Return whether the control point is inherited rather than a red timing point.
 
         :param control_point_value_request: (required)
         :type control_point_value_request: ControlPointValueRequest
@@ -456,8 +461,9 @@ class ControlPointAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Whether the control point is inherited
+        """Return whether the control point is inherited rather than a red timing point.
 
+        Return whether the control point is inherited rather than a red timing point.
 
         :param control_point_value_request: (required)
         :type control_point_value_request: ControlPointValueRequest

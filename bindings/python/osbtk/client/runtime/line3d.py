@@ -23,7 +23,7 @@ class Line3d:
 
     @overload
     def create(self, texturePath: str) -> Node3dInput:
-        """A new 3D line node
+        """Create a 3D line node referencing a line texture with optional origin and bitmap size.
 
         Args:
             texturePath: The line texture path.
@@ -35,7 +35,7 @@ class Line3d:
 
     @overload
     def create(self, texturePath: str, bitmapSize: Optional[List[float]]) -> Node3dInput:
-        """A new 3D line node
+        """Create a 3D line node referencing a line texture with optional origin and bitmap size.
 
         Args:
             texturePath: The line texture path.
@@ -48,7 +48,7 @@ class Line3d:
 
     @overload
     def create(self, texturePath: str, bitmapSize: Optional[List[float]], origin: Optional[int]) -> Node3dInput:
-        """A new 3D line node
+        """Create a 3D line node referencing a line texture with optional origin and bitmap size.
 
         Args:
             texturePath: The line texture path.
@@ -62,7 +62,7 @@ class Line3d:
 
     @overload
     def create(self, options: Line3dCreateOptions) -> Node3dInput:
-        """A new 3D line node
+        """Create a 3D line node referencing a line texture with optional origin and bitmap size.
 
         Args:
             options: A `Line3d.create` request.
@@ -73,7 +73,7 @@ class Line3d:
         ...
 
     def create(self, *args: object, **kwargs: object) -> Node3dInput:
-        """A new 3D line node
+        """Create a 3D line node referencing a line texture with optional origin and bitmap size.
 
         Returns:
             A new 3D line node
@@ -83,7 +83,7 @@ class Line3d:
 
     @overload
     def create_ex(self, texturePath: str) -> Node3dInput:
-        """A new extended 3D line node
+        """Create an extended 3D line node with separate cap, edge and thickness settings.
 
         Args:
             texturePath: The body texture path.
@@ -95,7 +95,7 @@ class Line3d:
 
     @overload
     def create_ex(self, texturePath: str, bitmapSize: Optional[List[float]]) -> Node3dInput:
-        """A new extended 3D line node
+        """Create an extended 3D line node with separate cap, edge and thickness settings.
 
         Args:
             texturePath: The body texture path.
@@ -108,7 +108,7 @@ class Line3d:
 
     @overload
     def create_ex(self, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float]) -> Node3dInput:
-        """A new extended 3D line node
+        """Create an extended 3D line node with separate cap, edge and thickness settings.
 
         Args:
             texturePath: The body texture path.
@@ -122,7 +122,7 @@ class Line3d:
 
     @overload
     def create_ex(self, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float], capSprite: Optional[str]) -> Node3dInput:
-        """A new extended 3D line node
+        """Create an extended 3D line node with separate cap, edge and thickness settings.
 
         Args:
             texturePath: The body texture path.
@@ -137,7 +137,7 @@ class Line3d:
 
     @overload
     def create_ex(self, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float], capSprite: Optional[str], edgeOverlap: Optional[float]) -> Node3dInput:
-        """A new extended 3D line node
+        """Create an extended 3D line node with separate cap, edge and thickness settings.
 
         Args:
             texturePath: The body texture path.
@@ -153,7 +153,7 @@ class Line3d:
 
     @overload
     def create_ex(self, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float], capSprite: Optional[str], edgeOverlap: Optional[float], edgeSprite: Optional[str]) -> Node3dInput:
-        """A new extended 3D line node
+        """Create an extended 3D line node with separate cap, edge and thickness settings.
 
         Args:
             texturePath: The body texture path.
@@ -170,7 +170,7 @@ class Line3d:
 
     @overload
     def create_ex(self, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float], capSprite: Optional[str], edgeOverlap: Optional[float], edgeSprite: Optional[str], enableEndCap: Optional[bool]) -> Node3dInput:
-        """A new extended 3D line node
+        """Create an extended 3D line node with separate cap, edge and thickness settings.
 
         Args:
             texturePath: The body texture path.
@@ -188,7 +188,7 @@ class Line3d:
 
     @overload
     def create_ex(self, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float], capSprite: Optional[str], edgeOverlap: Optional[float], edgeSprite: Optional[str], enableEndCap: Optional[bool], enableStartCap: Optional[bool]) -> Node3dInput:
-        """A new extended 3D line node
+        """Create an extended 3D line node with separate cap, edge and thickness settings.
 
         Args:
             texturePath: The body texture path.
@@ -207,7 +207,7 @@ class Line3d:
 
     @overload
     def create_ex(self, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float], capSprite: Optional[str], edgeOverlap: Optional[float], edgeSprite: Optional[str], enableEndCap: Optional[bool], enableStartCap: Optional[bool], endThickness: Optional[float]) -> Node3dInput:
-        """A new extended 3D line node
+        """Create an extended 3D line node with separate cap, edge and thickness settings.
 
         Args:
             texturePath: The body texture path.
@@ -227,7 +227,7 @@ class Line3d:
 
     @overload
     def create_ex(self, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float], capSprite: Optional[str], edgeOverlap: Optional[float], edgeSprite: Optional[str], enableEndCap: Optional[bool], enableStartCap: Optional[bool], endThickness: Optional[float], orientedCaps: Optional[bool]) -> Node3dInput:
-        """A new extended 3D line node
+        """Create an extended 3D line node with separate cap, edge and thickness settings.
 
         Args:
             texturePath: The body texture path.
@@ -248,7 +248,7 @@ class Line3d:
 
     @overload
     def create_ex(self, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float], capSprite: Optional[str], edgeOverlap: Optional[float], edgeSprite: Optional[str], enableEndCap: Optional[bool], enableStartCap: Optional[bool], endThickness: Optional[float], orientedCaps: Optional[bool], origin: Optional[int]) -> Node3dInput:
-        """A new extended 3D line node
+        """Create an extended 3D line node with separate cap, edge and thickness settings.
 
         Args:
             texturePath: The body texture path.
@@ -270,7 +270,7 @@ class Line3d:
 
     @overload
     def create_ex(self, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float], capSprite: Optional[str], edgeOverlap: Optional[float], edgeSprite: Optional[str], enableEndCap: Optional[bool], enableStartCap: Optional[bool], endThickness: Optional[float], orientedCaps: Optional[bool], origin: Optional[int], startThickness: Optional[float]) -> Node3dInput:
-        """A new extended 3D line node
+        """Create an extended 3D line node with separate cap, edge and thickness settings.
 
         Args:
             texturePath: The body texture path.
@@ -293,7 +293,7 @@ class Line3d:
 
     @overload
     def create_ex(self, options: Line3dExCreateOptions) -> Node3dInput:
-        """A new extended 3D line node
+        """Create an extended 3D line node with separate cap, edge and thickness settings.
 
         Args:
             options: A `Line3d.createEx` request (extended line with separate start/end thickness).
@@ -304,7 +304,7 @@ class Line3d:
         ...
 
     def create_ex(self, *args: object, **kwargs: object) -> Node3dInput:
-        """A new extended 3D line node
+        """Create an extended 3D line node with separate cap, edge and thickness settings.
 
         Returns:
             A new extended 3D line node

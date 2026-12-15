@@ -19,13 +19,13 @@ import (
 // checks if the StoryboardLayer type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &StoryboardLayer{}
 
-// StoryboardLayer A layer/segment with its sprites and samples.
+// StoryboardLayer A layer or group with its sprites and samples.
 type StoryboardLayer struct {
-	// The layer/segment identifier (`\"\"` for an anonymous segment).
+	// The layer/group identifier (`\"\"` for an anonymous group).
 	Identifier string `json:"identifier"`
-	// The osu! layer this segment belongs to.
+	// The osu! layer this layer or group belongs to.
 	OsbLayer OsbLayer `json:"osbLayer"`
-	// Whether the segment's children are emitted in reverse order.
+	// Whether the group's children are emitted in reverse order.
 	ReverseDepth bool `json:"reverseDepth"`
 	// The layer's sound samples.
 	Samples []StoryboardSample `json:"samples"`

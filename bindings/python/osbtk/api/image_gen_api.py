@@ -55,8 +55,9 @@ class ImageGenAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> AtlasResult:
-        """The packed atlas
+        """Pack frame images into a sprite atlas and return its frames and output metadata.
 
+        Pack frame images into a sprite atlas and return its frames and output metadata.
 
         :param atlas_request: (required)
         :type atlas_request: AtlasRequest
@@ -121,8 +122,9 @@ class ImageGenAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[AtlasResult]:
-        """The packed atlas
+        """Pack frame images into a sprite atlas and return its frames and output metadata.
 
+        Pack frame images into a sprite atlas and return its frames and output metadata.
 
         :param atlas_request: (required)
         :type atlas_request: AtlasRequest
@@ -187,8 +189,9 @@ class ImageGenAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The packed atlas
+        """Pack frame images into a sprite atlas and return its frames and output metadata.
 
+        Pack frame images into a sprite atlas and return its frames and output metadata.
 
         :param atlas_request: (required)
         :type atlas_request: AtlasRequest
@@ -325,8 +328,9 @@ class ImageGenAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ImageInfo:
-        """The rendered image's metadata
+        """Render vector shapes into an image and return its dimensions and metadata.
 
+        Render vector shapes into an image and return its dimensions and metadata.
 
         :param render_shapes_request: (required)
         :type render_shapes_request: RenderShapesRequest
@@ -391,8 +395,9 @@ class ImageGenAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ImageInfo]:
-        """The rendered image's metadata
+        """Render vector shapes into an image and return its dimensions and metadata.
 
+        Render vector shapes into an image and return its dimensions and metadata.
 
         :param render_shapes_request: (required)
         :type render_shapes_request: RenderShapesRequest
@@ -457,8 +462,9 @@ class ImageGenAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The rendered image's metadata
+        """Render vector shapes into an image and return its dimensions and metadata.
 
+        Render vector shapes into an image and return its dimensions and metadata.
 
         :param render_shapes_request: (required)
         :type render_shapes_request: RenderShapesRequest

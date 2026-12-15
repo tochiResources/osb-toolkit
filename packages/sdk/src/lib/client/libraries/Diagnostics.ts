@@ -22,7 +22,7 @@ export class Diagnostics {
     }
 
     /**
-     * Diagnostics for the beatmap model
+     * Diagnose a beatmap model for timing, structure and metadata issues.
      *
      * @param beatmap The beatmap model.
      *
@@ -30,7 +30,7 @@ export class Diagnostics {
      */
     async diagnoseBeatmap(beatmap: Beatmap): Promise<DiagnosticReport>;
     /**
-     * Diagnostics for the beatmap model
+     * Diagnose a beatmap model for timing, structure and metadata issues.
      *
      * @param options A diagnostics request for the beatmap model.
      *
@@ -38,7 +38,7 @@ export class Diagnostics {
      */
     async diagnoseBeatmap(options: DiagnoseBeatmapOptions): Promise<DiagnosticReport>;
     /**
-     * Diagnostics for the beatmap model
+     * Diagnose a beatmap model for timing, structure and metadata issues.
      *
      * @param options A diagnostics request for the beatmap model.
      *
@@ -52,7 +52,7 @@ export class Diagnostics {
     }
 
     /**
-     * Diagnostics for an `.osb` storyboard
+     * Diagnose .osb storyboard text for parse and authoring issues.
      *
      * @param text The text payload.
      *
@@ -60,7 +60,7 @@ export class Diagnostics {
      */
     async diagnoseOsb(text: string): Promise<DiagnosticReport>;
     /**
-     * Diagnostics for an `.osb` storyboard
+     * Diagnose .osb storyboard text for parse and authoring issues.
      *
      * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
      *
@@ -68,7 +68,7 @@ export class Diagnostics {
      */
     async diagnoseOsb(options: TextOptions): Promise<DiagnosticReport>;
     /**
-     * Diagnostics for an `.osb` storyboard
+     * Diagnose .osb storyboard text for parse and authoring issues.
      *
      * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
      *
@@ -82,7 +82,7 @@ export class Diagnostics {
     }
 
     /**
-     * Diagnostics for an `.osu` beatmap
+     * Diagnose .osu beatmap text for timing and structure issues.
      *
      * @param text The text payload.
      *
@@ -90,7 +90,7 @@ export class Diagnostics {
      */
     async diagnoseOsu(text: string): Promise<DiagnosticReport>;
     /**
-     * Diagnostics for an `.osu` beatmap
+     * Diagnose .osu beatmap text for timing and structure issues.
      *
      * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
      *
@@ -98,7 +98,7 @@ export class Diagnostics {
      */
     async diagnoseOsu(options: TextOptions): Promise<DiagnosticReport>;
     /**
-     * Diagnostics for an `.osu` beatmap
+     * Diagnose .osu beatmap text for timing and structure issues.
      *
      * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
      *
@@ -112,7 +112,7 @@ export class Diagnostics {
     }
 
     /**
-     * Diagnostics for the storyboard model
+     * Diagnose a storyboard model for command, timing and overlap issues.
      *
      * @param storyboard The storyboard model.
      *
@@ -120,7 +120,7 @@ export class Diagnostics {
      */
     async diagnoseStoryboard(storyboard: Storyboard): Promise<DiagnosticReport>;
     /**
-     * Diagnostics for the storyboard model
+     * Diagnose a storyboard model for command, timing and overlap issues.
      *
      * @param options A diagnostics request for the storyboard model.
      *
@@ -128,7 +128,7 @@ export class Diagnostics {
      */
     async diagnoseStoryboard(options: DiagnoseStoryboardOptions): Promise<DiagnosticReport>;
     /**
-     * Diagnostics for the storyboard model
+     * Diagnose a storyboard model for command, timing and overlap issues.
      *
      * @param options A diagnostics request for the storyboard model.
      *

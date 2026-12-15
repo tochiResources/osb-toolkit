@@ -106,19 +106,33 @@ public static partial class osb
             /// <summary>A deterministic random value in <c>[min, max)</c>.</summary>
             public double Random(double min, double max) => _generator.Random(max, min);
 
-            /// <summary>Returns (creating on first use) the generated OsbClient layer by name.</summary>
-            public Client.Runtime.Layer Layer(string name)
+            /// <summary>
+            /// Returns (creating on first use) the generated OsbClient layer by
+            /// name, optionally assigning the osu! layer used on first creation.
+            /// </summary>
+            public Client.Runtime.Layer Layer(string name, OsbLayer? osbLayer = null)
             {
                 ArgumentException.ThrowIfNullOrEmpty(name);
-                int handle = _generator.LayerHandle(name);
+                int handle = osbLayer is null ? _generator.LayerHandle(name) : _generator.LayerHandle(name, osbLayer);
                 return new Client.Runtime.Layer(_layer, _sprite, _animation, _sample, handle);
             }
 
             /// <summary>Returns a standard osu! layer.</summary>
             public Client.Runtime.Layer Layer(OsbLayer layer) => Layer(layer.ToString());
 
+            /// <summary>
+            /// Creates a new layer assigned to the given osu! layer. Throws when a
+            /// layer with the same name already exists.
+            /// </summary>
+            public Client.Runtime.Layer CreateLayer(string name, OsbLayer? osbLayer = null)
+            {
+                ArgumentException.ThrowIfNullOrEmpty(name);
+                int handle = osbLayer is null ? _generator.CreateLayer(name) : _generator.CreateLayer(name, osbLayer);
+                return new Client.Runtime.Layer(_layer, _sprite, _animation, _sample, handle);
+            }
+
             /// <summary>Returns (creating on first use) the generated OsbClient layer by name.</summary>
-            public Client.Runtime.Layer GetLayer(string name) => Layer(name);
+            public Client.Runtime.Layer GetLayer(string name, OsbLayer? osbLayer = null) => Layer(name, osbLayer);
 
             /// <summary>Returns a standard osu! layer.</summary>
             public Client.Runtime.Layer GetLayer(OsbLayer layer) => Layer(layer);

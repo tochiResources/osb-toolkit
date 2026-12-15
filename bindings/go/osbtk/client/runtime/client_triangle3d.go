@@ -24,7 +24,7 @@ func IsTriangle3d(value any) bool {
 	return ok
 }
 
-// Create: A new 3D triangle node
+// Create: Create a 3D triangle node with optional texture, origin and bitmap size.
 //
 // ctx: The request context.
 // options: A `Triangle3d.create` request.

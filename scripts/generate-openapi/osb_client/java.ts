@@ -207,6 +207,8 @@ function javaResult(tag: string, name: string, op: Operation): string {
       return 'Sample';
     case 'layerObject':
       return 'Layer';
+    case 'groupObject':
+      return 'Group';
     case 'void':
       return 'void';
     case 'bool':
@@ -237,7 +239,8 @@ function javaRequest(tag: string, source: string, contract: Contract): string {
       let value: string;
       if (isBindingProperty(property.name, property.property)) {
         const spriteBound = tag === 'Sprite' || tag === 'Animation';
-        if (property.name === 'layerHandle') value = tag === 'Layer' ? 'this.handle' : 'null';
+        if (property.name === 'layerHandle')
+          value = tag === 'Layer' || tag === 'Group' ? 'this.handle' : 'null';
         else if (tag === 'Sample') {
           if (property.name === 'layer') value = 'this.layer';
           else if (property.name === 'sample') value = 'this.sample';
@@ -340,12 +343,17 @@ ${doc(`Sets the \`${parameter}\` parameter at a single time.`)}
   ].join('\n\n');
 }
 
+/** The typed command helpers on the OsbClient `Group` client. */
+function javaGroupExtras(): string {
+  return javaSpriteExtras().replaceAll('sprite', 'group');
+}
+
 function emitJava(contract: Contract): void {
   const dir = join(targets.java, 'moe', 'tochi', 'osbtk', 'client');
   clear(dir);
   emitJavaOptions(dir, contract);
   for (const [tag, operations] of [...contract.operations].sort()) {
-    const isLayer = tag === 'Layer';
+    const isLayer = tag === 'Layer' || tag === 'Group';
     const isSprite = tag === 'Sprite';
     const isSample = tag === 'Sample';
     const bound = isLayer || isSprite || tag === 'Animation' || isSample;
@@ -364,7 +372,7 @@ function emitJava(contract: Contract): void {
       }
       if (isLayer && op.name === 'createSample') models.add('SampleHandle');
       if (isSample && op.name === 'create') models.add('SampleHandle');
-      if (isLayer && op.name === 'createSegment') models.add('LayerHandle');
+      if (isLayer && op.name === 'createGroup') models.add('LayerHandle');
       const option = optionFor(contract, op);
       if (option) {
         if (option.properties.length > 0) optionNames.add(option.name);
@@ -386,6 +394,7 @@ function emitJava(contract: Contract): void {
             'import moe.tochi.osbtk.api.AnimationAPI;',
             'import moe.tochi.osbtk.api.SampleAPI;',
             'import moe.tochi.osbtk.api.SpriteAPI;',
+            ...(tag === 'Layer' ? ['import moe.tochi.osbtk.api.GroupAPI;'] : []),
           ]
         : []),
       ...(tag === 'Sprite'
@@ -415,8 +424,9 @@ function emitJava(contract: Contract): void {
           text = `    public ${result} ${javaMethodName(op.name)}(${args}) throws ApiException {\n        Handle handle = api.${javaApiMethodName(op.name)}(${call});\n        return new Animation(this.animations, handle.getLayer(), handle.getSprite());\n    }`;
         } else if (isLayer && op.name === 'createSample') {
           text = `    public ${result} ${javaMethodName(op.name)}(${args}) throws ApiException {\n        SampleHandle handle = api.${javaApiMethodName(op.name)}(${call});\n        return new Sample(this.samples, handle.getLayer(), handle.getSample());\n    }`;
-        } else if (isLayer && op.name === 'createSegment') {
-          text = `    public ${result} ${javaMethodName(op.name)}(${args}) throws ApiException {\n        LayerHandle handle = api.${javaApiMethodName(op.name)}(${call});\n        return new Layer(this.api, this.sprites, this.animations, this.samples, handle.getLayer());\n    }`;
+        } else if (isLayer && op.name === 'createGroup') {
+          const groupApi = tag === 'Layer' ? 'new GroupAPI(this.api.getApiClient())' : 'this.api';
+          text = `    public ${result} ${javaMethodName(op.name)}(${args}) throws ApiException {\n        LayerHandle handle = api.${javaApiMethodName(op.name)}(${call});\n        return new Group(${groupApi}, this.sprites, this.animations, this.samples, handle.getLayer());\n    }`;
         } else if (isSample && op.name === 'create') {
           text = `    public ${result} ${javaMethodName(op.name)}(${args}) throws ApiException {\n        SampleHandle handle = api.${javaApiMethodName(op.name)}(${call});\n        return new Sample(this.api, handle.getLayer(), handle.getSample());\n    }`;
         } else {
@@ -479,13 +489,13 @@ function emitJava(contract: Contract): void {
       })
       .join('\n\n');
     const member = isLayer
-      ? `    private final LayerAPI api;\n    private final SpriteAPI sprites;\n    private final AnimationAPI animations;\n    private final SampleAPI samples;\n    private final int handle;\n\n    /**\n     * Creates a layer client bound to a layer handle.\n     *\n     * @param api the layer API\n     * @param sprites the sprite API\n     * @param handle the layer handle\n     */\n    public Layer(LayerAPI api, SpriteAPI sprites, int handle) {\n        this(api, sprites, new AnimationAPI(api.getApiClient()), new SampleAPI(api.getApiClient()), handle);\n    }\n\n    /**\n     * Creates a layer client bound to a layer handle with explicit animation and sample APIs.\n     *\n     * @param api the layer API\n     * @param sprites the sprite API\n     * @param animations the animation API\n     * @param samples the sample API\n     * @param handle the layer handle\n     */\n    public Layer(LayerAPI api, SpriteAPI sprites, AnimationAPI animations, SampleAPI samples, int handle) {\n        this.api = api;\n        this.sprites = sprites;\n        this.animations = animations;\n        this.samples = samples;\n        this.handle = handle;\n    }`
+      ? `    private final ${tag}API api;\n    private final SpriteAPI sprites;\n    private final AnimationAPI animations;\n    private final SampleAPI samples;\n    private final int handle;\n\n    /**\n     * Creates a ${tag.toLowerCase()} client bound to a ${tag.toLowerCase()} handle.\n     *\n     * @param api the ${tag.toLowerCase()} API\n     * @param sprites the sprite API\n     * @param handle the ${tag.toLowerCase()} handle\n     */\n    public ${tag}(${tag}API api, SpriteAPI sprites, int handle) {\n        this(api, sprites, new AnimationAPI(api.getApiClient()), new SampleAPI(api.getApiClient()), handle);\n    }\n\n    /**\n     * Creates a ${tag.toLowerCase()} client bound to a ${tag.toLowerCase()} handle with explicit animation and sample APIs.\n     *\n     * @param api the ${tag.toLowerCase()} API\n     * @param sprites the sprite API\n     * @param animations the animation API\n     * @param samples the sample API\n     * @param handle the ${tag.toLowerCase()} handle\n     */\n    public ${tag}(${tag}API api, SpriteAPI sprites, AnimationAPI animations, SampleAPI samples, int handle) {\n        this.api = api;\n        this.sprites = sprites;\n        this.animations = animations;\n        this.samples = samples;\n        this.handle = handle;\n    }`
       : isSample
         ? `    private final SampleAPI api;\n    private final int layer;\n    private final int sample;\n\n    /**\n     * Creates an unbound sample client.\n     *\n     * @param api the sample API\n     */\n    public Sample(SampleAPI api) {\n        this(api, 0, 0);\n    }\n\n    /**\n     * Creates a sample client bound to a layer/sample handle pair.\n     *\n     * @param api the sample API\n     * @param layer the layer handle\n     * @param sample the sample handle\n     */\n    public Sample(SampleAPI api, int layer, int sample) {\n        this.api = api;\n        this.layer = layer;\n        this.sample = sample;\n    }`
         : bound
           ? `    private final ${tag}API api;\n    private final int layer;\n    private final int sprite;\n\n    /**\n     * Creates a ${tag} client bound to a layer/sprite handle pair.\n     *\n     * @param api the ${tag} API\n     * @param layer the layer handle\n     * @param sprite the sprite handle\n     */\n    public ${tag}(${tag}API api, int layer, int sprite) {\n        this.api = api;\n        this.layer = layer;\n        this.sprite = sprite;\n    }`
           : `    private final ${tag}API api;\n\n    /**\n     * Creates a ${tag} OsbClient.\n     *\n     * @param api the ${tag} API\n     */\n    public ${tag}(${tag}API api) {\n        this.api = api;\n    }`;
-    const text = `package moe.tochi.osbtk.client.${section};\n\n${imports.join('\n')}\nimport java.util.List;\n\n${javaDoc(`The OsbClient \`${tag}\` client.`)}public final class ${tag} {\n${member}\n\n    /**\n     * Whether \`value\` is a \`${tag}\` client.\n     *\n     * @param value the value to test\n     * @return true when the value is a \`${tag}\` client\n     */\n    public static boolean instanceOf(Object value) {\n        return value instanceof ${tag};\n    }\n\n${methods}${tag === 'Sprite' ? `\n\n${javaSpriteExtras()}` : ''}\n}\n`;
+    const text = `package moe.tochi.osbtk.client.${section};\n\n${imports.join('\n')}\nimport java.util.List;\n\n${javaDoc(`The OsbClient \`${tag}\` client.`)}public final class ${tag} {\n${member}\n\n    /**\n     * Whether \`value\` is a \`${tag}\` client.\n     *\n     * @param value the value to test\n     * @return true when the value is a \`${tag}\` client\n     */\n    public static boolean instanceOf(Object value) {\n        return value instanceof ${tag};\n    }\n\n${methods}${tag === 'Sprite' ? `\n\n${javaSpriteExtras()}` : tag === 'Group' ? `\n\n${javaGroupExtras()}` : ''}\n}\n`;
     writeFileSync(join(outDir, `${tag}.java`), text, 'utf8');
   }
 }

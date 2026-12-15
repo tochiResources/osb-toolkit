@@ -30,18 +30,21 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// The detected loop period, if any
+        /// Detect a repeating loop period in a channel or sample sequence.
         /// </summary>
+        /// <remarks>
+        /// Detect a repeating loop period in a channel or sample sequence.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="loopDetectRequest"></param>
         /// <returns>LoopDetectResult</returns>
         LoopDetectResult Detect(LoopDetectRequest loopDetectRequest);
 
         /// <summary>
-        /// The detected loop period, if any
+        /// Detect a repeating loop period in a channel or sample sequence.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Detect a repeating loop period in a channel or sample sequence.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="loopDetectRequest"></param>
@@ -56,10 +59,10 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// The detected loop period, if any
+        /// Detect a repeating loop period in a channel or sample sequence.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Detect a repeating loop period in a channel or sample sequence.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="loopDetectRequest"></param>
@@ -68,10 +71,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<LoopDetectResult> DetectAsync(LoopDetectRequest loopDetectRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The detected loop period, if any
+        /// Detect a repeating loop period in a channel or sample sequence.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Detect a repeating loop period in a channel or sample sequence.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="loopDetectRequest"></param>
@@ -291,7 +294,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The detected loop period, if any 
+        /// Detect a repeating loop period in a channel or sample sequence. Detect a repeating loop period in a channel or sample sequence.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="loopDetectRequest"></param>
@@ -303,7 +306,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The detected loop period, if any 
+        /// Detect a repeating loop period in a channel or sample sequence. Detect a repeating loop period in a channel or sample sequence.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="loopDetectRequest"></param>
@@ -347,7 +350,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The detected loop period, if any 
+        /// Detect a repeating loop period in a channel or sample sequence. Detect a repeating loop period in a channel or sample sequence.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="loopDetectRequest"></param>
@@ -360,7 +363,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The detected loop period, if any 
+        /// Detect a repeating loop period in a channel or sample sequence. Detect a repeating loop period in a channel or sample sequence.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="loopDetectRequest"></param>

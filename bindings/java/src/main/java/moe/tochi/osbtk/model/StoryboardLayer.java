@@ -52,7 +52,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A layer/segment with its sprites and samples.
+ * A layer or group with its sprites and samples.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class StoryboardLayer {
@@ -90,7 +90,7 @@ public class StoryboardLayer {
   }
 
   /**
-   * The layer/segment identifier (&#x60;\&quot;\&quot;&#x60; for an anonymous segment).
+   * The layer/group identifier (&#x60;\&quot;\&quot;&#x60; for an anonymous group).
    * @return identifier
    */
   @javax.annotation.Nonnull
@@ -109,7 +109,7 @@ public class StoryboardLayer {
   }
 
   /**
-   * The osu! layer this segment belongs to.
+   * The osu! layer this layer or group belongs to.
    * @return osbLayer
    */
   @javax.annotation.Nonnull
@@ -128,7 +128,7 @@ public class StoryboardLayer {
   }
 
   /**
-   * Whether the segment&#39;s children are emitted in reverse order.
+   * Whether the group&#39;s children are emitted in reverse order.
    * @return reverseDepth
    */
   @javax.annotation.Nonnull

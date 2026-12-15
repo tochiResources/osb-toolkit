@@ -137,8 +137,8 @@ public class Camera2dAPI {
     }
 
     /**
-     * A new 2D camera value
-     * 
+     * Create an empty 2D camera value to keyframe in a scene.
+     * Create an empty 2D camera value to keyframe in a scene.
      * @return Camera2dInput
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -154,8 +154,8 @@ public class Camera2dAPI {
     }
 
     /**
-     * A new 2D camera value
-     * 
+     * Create an empty 2D camera value to keyframe in a scene.
+     * Create an empty 2D camera value to keyframe in a scene.
      * @return ApiResponse&lt;Camera2dInput&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -172,8 +172,8 @@ public class Camera2dAPI {
     }
 
     /**
-     * A new 2D camera value (asynchronously)
-     * 
+     * Create an empty 2D camera value to keyframe in a scene. (asynchronously)
+     * Create an empty 2D camera value to keyframe in a scene.
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -261,8 +261,8 @@ public class Camera2dAPI {
     }
 
     /**
-     * The sampled 2D camera
-     * 
+     * Sample a 2D camera&#39;s position, zoom and rotation at a time.
+     * Sample a 2D camera&#39;s position, zoom and rotation at a time.
      * @param camera2dStateRequest  (required)
      * @return Camera2dState
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -279,8 +279,8 @@ public class Camera2dAPI {
     }
 
     /**
-     * The sampled 2D camera
-     * 
+     * Sample a 2D camera&#39;s position, zoom and rotation at a time.
+     * Sample a 2D camera&#39;s position, zoom and rotation at a time.
      * @param camera2dStateRequest  (required)
      * @return ApiResponse&lt;Camera2dState&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -298,8 +298,8 @@ public class Camera2dAPI {
     }
 
     /**
-     * The sampled 2D camera (asynchronously)
-     * 
+     * Sample a 2D camera&#39;s position, zoom and rotation at a time. (asynchronously)
+     * Sample a 2D camera&#39;s position, zoom and rotation at a time.
      * @param camera2dStateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

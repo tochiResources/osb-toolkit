@@ -30,18 +30,21 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// The resolved screen rotation and scale
+        /// Resolve a sprite&#39;s screen-space rotation and scale from its orientation mode and projection context.
         /// </summary>
+        /// <remarks>
+        /// Resolve a sprite&#39;s screen-space rotation and scale from its orientation mode and projection context.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orientationResolveRequest"></param>
         /// <returns>ResolvedSpriteOutput</returns>
         ResolvedSpriteOutput Resolve(OrientationResolveRequest orientationResolveRequest);
 
         /// <summary>
-        /// The resolved screen rotation and scale
+        /// Resolve a sprite&#39;s screen-space rotation and scale from its orientation mode and projection context.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Resolve a sprite&#39;s screen-space rotation and scale from its orientation mode and projection context.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orientationResolveRequest"></param>
@@ -56,10 +59,10 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// The resolved screen rotation and scale
+        /// Resolve a sprite&#39;s screen-space rotation and scale from its orientation mode and projection context.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Resolve a sprite&#39;s screen-space rotation and scale from its orientation mode and projection context.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orientationResolveRequest"></param>
@@ -68,10 +71,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<ResolvedSpriteOutput> ResolveAsync(OrientationResolveRequest orientationResolveRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The resolved screen rotation and scale
+        /// Resolve a sprite&#39;s screen-space rotation and scale from its orientation mode and projection context.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Resolve a sprite&#39;s screen-space rotation and scale from its orientation mode and projection context.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orientationResolveRequest"></param>
@@ -291,7 +294,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The resolved screen rotation and scale 
+        /// Resolve a sprite&#39;s screen-space rotation and scale from its orientation mode and projection context. Resolve a sprite&#39;s screen-space rotation and scale from its orientation mode and projection context.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orientationResolveRequest"></param>
@@ -303,7 +306,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The resolved screen rotation and scale 
+        /// Resolve a sprite&#39;s screen-space rotation and scale from its orientation mode and projection context. Resolve a sprite&#39;s screen-space rotation and scale from its orientation mode and projection context.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orientationResolveRequest"></param>
@@ -347,7 +350,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The resolved screen rotation and scale 
+        /// Resolve a sprite&#39;s screen-space rotation and scale from its orientation mode and projection context. Resolve a sprite&#39;s screen-space rotation and scale from its orientation mode and projection context.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orientationResolveRequest"></param>
@@ -360,7 +363,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The resolved screen rotation and scale 
+        /// Resolve a sprite&#39;s screen-space rotation and scale from its orientation mode and projection context. Resolve a sprite&#39;s screen-space rotation and scale from its orientation mode and projection context.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="orientationResolveRequest"></param>

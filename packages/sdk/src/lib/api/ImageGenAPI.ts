@@ -83,7 +83,8 @@ export class ImageGenAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The packed atlas
+     * Pack frame images into a sprite atlas and return its frames and output metadata.
+     * Pack frame images into a sprite atlas and return its frames and output metadata.
      */
     protected async _packAtlasRaw(requestParameters: ApiImageGenAPIPackAtlasRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AtlasResult>> {
         const requestOptions = await this._packAtlasRequestOpts(requestParameters);
@@ -93,7 +94,8 @@ export class ImageGenAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The packed atlas
+     * Pack frame images into a sprite atlas and return its frames and output metadata.
+     * Pack frame images into a sprite atlas and return its frames and output metadata.
      */
     async packAtlas(atlasRequest: AtlasRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AtlasResult> {
         const response = await this._packAtlasRaw({ atlasRequest: atlasRequest }, initOverrides);
@@ -130,7 +132,8 @@ export class ImageGenAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The rendered image\'s metadata
+     * Render vector shapes into an image and return its dimensions and metadata.
+     * Render vector shapes into an image and return its dimensions and metadata.
      */
     protected async _renderShapesRaw(requestParameters: ApiImageGenAPIRenderShapesOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImageInfo>> {
         const requestOptions = await this._renderShapesRequestOpts(requestParameters);
@@ -140,7 +143,8 @@ export class ImageGenAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The rendered image\'s metadata
+     * Render vector shapes into an image and return its dimensions and metadata.
+     * Render vector shapes into an image and return its dimensions and metadata.
      */
     async renderShapes(renderShapesRequest: RenderShapesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImageInfo> {
         const response = await this._renderShapesRaw({ renderShapesRequest: renderShapesRequest }, initOverrides);

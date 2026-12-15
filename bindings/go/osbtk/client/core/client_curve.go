@@ -24,7 +24,7 @@ func IsCurve(value any) bool {
 	return ok
 }
 
-// Arc: Points along a circular arc
+// Arc: Sample points along a circular arc defined by center, radius and sweep angle.
 //
 // ctx: The request context.
 // options: A circular-arc sampling request.
@@ -38,7 +38,7 @@ func (c *Curve) Arc(ctx context.Context, options osbClient.ArcOptions) (*osbtk.P
 	return c.api.Arc(ctx).ArcRequest(*body).Execute()
 }
 
-// Boolean: The resulting contours
+// Boolean: Combine two closed contours with a boolean polygon operation.
 //
 // ctx: The request context.
 // options: A polygon boolean request.
@@ -49,7 +49,7 @@ func (c *Curve) Boolean(ctx context.Context, options osbClient.BooleanOptions) (
 	return c.api.Boolean(ctx).BooleanRequest(*body).Execute()
 }
 
-// BoundingBox: The curve's axis-aligned bounding box
+// BoundingBox: Return the axis-aligned bounding box of a curve or polyline.
 //
 // ctx: The request context.
 // options: A curve query.
@@ -60,7 +60,7 @@ func (c *Curve) BoundingBox(ctx context.Context, options osbClient.CurveOptions)
 	return c.api.BoundingBox(ctx).CurveRequest(*body).Execute()
 }
 
-// Curvature: The curvature at `t`
+// Curvature: Return the signed curvature of the curve at parameter t.
 //
 // ctx: The request context.
 // options: A curve query at a parametric or arc-length position.
@@ -78,7 +78,7 @@ func (c *Curve) Curvature(ctx context.Context, options osbClient.CurvePointOptio
 	return value.Value, resp, nil
 }
 
-// DistanceTo: The distance from a point to the curve
+// DistanceTo: Return the shortest distance from a point to the curve.
 //
 // ctx: The request context.
 // options: A curve hit-test request.
@@ -93,7 +93,7 @@ func (c *Curve) DistanceTo(ctx context.Context, options osbClient.CurveDistanceO
 	return value.Value, resp, nil
 }
 
-// Ellipse: Points around an ellipse
+// Ellipse: Sample points around an ellipse defined by center and radii.
 //
 // ctx: The request context.
 // options: An ellipse sampling request.
@@ -107,7 +107,7 @@ func (c *Curve) Ellipse(ctx context.Context, options osbClient.EllipseOptions) (
 	return c.api.Ellipse(ctx).EllipseRequest(*body).Execute()
 }
 
-// Fit: The fitted cubic Bézier segments
+// Fit: Fit cubic Bezier segments to a polyline within a tolerance.
 //
 // ctx: The request context.
 // options: A curve-fitting request: approximate a polyline with cubic Béziers.
@@ -118,7 +118,7 @@ func (c *Curve) Fit(ctx context.Context, options osbClient.FitOptions) (*osbtk.F
 	return c.api.Fit(ctx).FitRequest(*body).Execute()
 }
 
-// Flatten: The flattened polyline
+// Flatten: Flatten a curve into a polyline of points.
 //
 // ctx: The request context.
 // options: A curve query.
@@ -129,7 +129,7 @@ func (c *Curve) Flatten(ctx context.Context, options osbClient.CurveOptions) (*o
 	return c.api.Flatten(ctx).CurveRequest(*body).Execute()
 }
 
-// Length: The curve's arc length
+// Length: Return the arc length of the curve.
 //
 // ctx: The request context.
 // options: A curve query.
@@ -144,7 +144,7 @@ func (c *Curve) Length(ctx context.Context, options osbClient.CurveOptions) (flo
 	return value.Value, resp, nil
 }
 
-// LineIntersect: The intersection point, or null
+// LineIntersect: Return the intersection of two line segments, or null when they do not cross.
 //
 // ctx: The request context.
 // options: A line-segment intersection request.
@@ -159,7 +159,7 @@ func (c *Curve) LineIntersect(ctx context.Context, options osbClient.LineInterse
 	return value.Point.Get(), resp, nil
 }
 
-// Normal: The unit normal at `t`
+// Normal: Return the unit normal vector at parameter t.
 //
 // ctx: The request context.
 // options: A curve query at a parametric or arc-length position.
@@ -173,7 +173,7 @@ func (c *Curve) Normal(ctx context.Context, options osbClient.CurvePointOptions)
 	return c.api.Normal(ctx).CurvePointRequest(*body).Execute()
 }
 
-// Offset: The polyline offset along the curve's normal
+// Offset: Offset a curve along its normal by a distance.
 //
 // ctx: The request context.
 // options: A curve offset request.
@@ -184,7 +184,7 @@ func (c *Curve) Offset(ctx context.Context, options osbClient.CurveOffsetOptions
 	return c.api.Offset(ctx).CurveOffsetRequest(*body).Execute()
 }
 
-// Point: The point at `t`, parametrically or by arc length
+// Point: Evaluate the curve at t parametrically or by arc length.
 //
 // ctx: The request context.
 // options: A curve query at a parametric or arc-length position.
@@ -198,7 +198,7 @@ func (c *Curve) Point(ctx context.Context, options osbClient.CurvePointOptions) 
 	return c.api.Point(ctx).CurvePointRequest(*body).Execute()
 }
 
-// Sample: `count` points along the curve
+// Sample: Sample evenly spaced points along the curve.
 //
 // ctx: The request context.
 // options: A curve sampling request.
@@ -212,7 +212,7 @@ func (c *Curve) Sample(ctx context.Context, options osbClient.CurveSampleOptions
 	return c.api.Sample(ctx).CurveSampleRequest(*body).Execute()
 }
 
-// Stroke: The closed stroke outline
+// Stroke: Build the closed outline of a stroked polyline with the given width.
 //
 // ctx: The request context.
 // options: A polyline stroking request.
@@ -226,7 +226,7 @@ func (c *Curve) Stroke(ctx context.Context, options osbClient.StrokeOptions) (*o
 	return c.api.Stroke(ctx).StrokeRequest(*body).Execute()
 }
 
-// Tangent: The unit tangent at `t`
+// Tangent: Return the unit tangent vector at parameter t.
 //
 // ctx: The request context.
 // options: A curve query at a parametric or arc-length position.

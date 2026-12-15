@@ -144,8 +144,8 @@ public class Line3dAPI {
     }
 
     /**
-     * A new 3D line node
-     * 
+     * Create a 3D line node referencing a line texture with optional origin and bitmap size.
+     * Create a 3D line node referencing a line texture with optional origin and bitmap size.
      * @param line3dCreateRequest  (required)
      * @return Node3dInput
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -162,8 +162,8 @@ public class Line3dAPI {
     }
 
     /**
-     * A new 3D line node
-     * 
+     * Create a 3D line node referencing a line texture with optional origin and bitmap size.
+     * Create a 3D line node referencing a line texture with optional origin and bitmap size.
      * @param line3dCreateRequest  (required)
      * @return ApiResponse&lt;Node3dInput&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -181,8 +181,8 @@ public class Line3dAPI {
     }
 
     /**
-     * A new 3D line node (asynchronously)
-     * 
+     * Create a 3D line node referencing a line texture with optional origin and bitmap size. (asynchronously)
+     * Create a 3D line node referencing a line texture with optional origin and bitmap size.
      * @param line3dCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -271,8 +271,8 @@ public class Line3dAPI {
     }
 
     /**
-     * A new extended 3D line node
-     * 
+     * Create an extended 3D line node with separate cap, edge and thickness settings.
+     * Create an extended 3D line node with separate cap, edge and thickness settings.
      * @param line3dExCreateRequest  (required)
      * @return Node3dInput
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -289,8 +289,8 @@ public class Line3dAPI {
     }
 
     /**
-     * A new extended 3D line node
-     * 
+     * Create an extended 3D line node with separate cap, edge and thickness settings.
+     * Create an extended 3D line node with separate cap, edge and thickness settings.
      * @param line3dExCreateRequest  (required)
      * @return ApiResponse&lt;Node3dInput&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -308,8 +308,8 @@ public class Line3dAPI {
     }
 
     /**
-     * A new extended 3D line node (asynchronously)
-     * 
+     * Create an extended 3D line node with separate cap, edge and thickness settings. (asynchronously)
+     * Create an extended 3D line node with separate cap, edge and thickness settings.
      * @param line3dExCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

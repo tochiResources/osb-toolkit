@@ -32,7 +32,7 @@ public final class Helpers {
     }
 
     /**
-     * The shared motion-graphics helper's result
+     * Dispatch a shared motion-graphics helper by name with a raw input object.
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
@@ -43,7 +43,7 @@ public final class Helpers {
     }
 
     /**
-     * The shared motion-graphics helper's result
+     * Dispatch a shared motion-graphics helper by name with a raw input object.
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
@@ -55,7 +55,7 @@ public final class Helpers {
     }
 
     /**
-     * The shared motion-graphics helper's result
+     * Dispatch a shared motion-graphics helper by name with a raw input object.
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
@@ -68,7 +68,7 @@ public final class Helpers {
     }
 
     /**
-     * The helper's result (a command list or scalar)
+     * Dispatch a storyboard command helper such as select, shift or merge by name.
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
@@ -79,7 +79,7 @@ public final class Helpers {
     }
 
     /**
-     * The helper's result (a command list or scalar)
+     * Dispatch a storyboard command helper such as select, shift or merge by name.
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
@@ -91,7 +91,7 @@ public final class Helpers {
     }
 
     /**
-     * The helper's result (a command list or scalar)
+     * Dispatch a storyboard command helper such as select, shift or merge by name.
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
@@ -104,7 +104,7 @@ public final class Helpers {
     }
 
     /**
-     * The helper's result (a keyframe channel or vectors)
+     * Dispatch a keyframe channel helper such as flatten, scale or align by name.
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
@@ -115,7 +115,7 @@ public final class Helpers {
     }
 
     /**
-     * The helper's result (a keyframe channel or vectors)
+     * Dispatch a keyframe channel helper such as flatten, scale or align by name.
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
@@ -127,7 +127,7 @@ public final class Helpers {
     }
 
     /**
-     * The helper's result (a keyframe channel or vectors)
+     * Dispatch a keyframe channel helper such as flatten, scale or align by name.
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *

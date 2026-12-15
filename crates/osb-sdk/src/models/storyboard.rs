@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 /// Storyboard : The whole storyboard, in draw order.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Storyboard {
-    /// The layers/segments in draw order.
+    /// The layers and groups in draw order.
     #[serde(rename = "layers")]
     pub layers: Vec<models::StoryboardLayer>,
 }

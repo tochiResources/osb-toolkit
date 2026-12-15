@@ -37,7 +37,9 @@ func (r Sprite3dAPICreateRequest) Execute() (*Node3dInput, *http.Response, error
 }
 
 /*
-Create A new 3D sprite node
+Create Create a 3D sprite node with a texture path, origin and optional additive flag.
+
+Create a 3D sprite node with a texture path, origin and optional additive flag.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Sprite3dAPICreateRequest

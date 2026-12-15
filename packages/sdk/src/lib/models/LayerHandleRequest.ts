@@ -13,8 +13,16 @@
  */
 
 import { mapValues } from '../runtime';
+import type { OsbLayer } from './OsbLayer';
+import {
+    OsbLayerFromJSON,
+    OsbLayerFromJSONTyped,
+    OsbLayerToJSON,
+    OsbLayerToJSONTyped,
+} from './OsbLayer';
+
 /**
- * Resolve (or create) a layer by name.
+ * Create or resolve a layer by name.
  * @export
  * @interface LayerHandleRequest
  */
@@ -23,7 +31,15 @@ export interface LayerHandleRequest {
      * The layer name.
      */
     name: string;
+    /**
+     * The standard osu! layer to assign when creating a custom layer. When
+     * omitted, standard layer names keep their matching layer and custom
+     * names default to `Foreground`.
+     */
+    osbLayer?: OsbLayer | null;
 }
+
+
 
 /**
  * Check if a given object implements the LayerHandleRequest interface.
@@ -50,6 +66,7 @@ export function LayerHandleRequestFromJSONTyped(json: any, ignoreDiscriminator: 
     return {
         
         'name': json['name'],
+        'osbLayer': json['osbLayer'] === undefined ? undefined : json['osbLayer'] === null ? null : OsbLayerFromJSON(json['osbLayer']),
     };
 }
 
@@ -71,6 +88,7 @@ export function LayerHandleRequestToJSONTyped(value?: LayerHandleRequest | null,
     return {
         
         'name': value['name'],
+        'osbLayer': OsbLayerToJSON(value['osbLayer']),
     };
 }
 

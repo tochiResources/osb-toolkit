@@ -24,7 +24,7 @@ func IsTriangle2d(value any) bool {
 	return ok
 }
 
-// Create: A new 2D triangle node
+// Create: Create a 2D triangle node with optional texture, origin and bitmap size.
 //
 // ctx: The request context.
 // options: A `Triangle2d.create` request.

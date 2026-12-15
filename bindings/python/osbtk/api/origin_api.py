@@ -54,8 +54,9 @@ class OriginAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The origin helper result
+        """Dispatch a raw origin helper by name.
 
+        Dispatch a raw origin helper by name.
 
         :param helper_request: (required)
         :type helper_request: HelperRequest
@@ -120,8 +121,9 @@ class OriginAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The origin helper result
+        """Dispatch a raw origin helper by name.
 
+        Dispatch a raw origin helper by name.
 
         :param helper_request: (required)
         :type helper_request: HelperRequest
@@ -186,8 +188,9 @@ class OriginAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The origin helper result
+        """Dispatch a raw origin helper by name.
 
+        Dispatch a raw origin helper by name.
 
         :param helper_request: (required)
         :type helper_request: HelperRequest
@@ -324,8 +327,9 @@ class OriginAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The Origin.getOriginVector helper result
+        """Return an anchor origin's offset vector for an image size.
 
+        Return an anchor origin's offset vector for an image size.
 
         :param origin_helper_request: (required)
         :type origin_helper_request: OriginHelperRequest
@@ -390,8 +394,9 @@ class OriginAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The Origin.getOriginVector helper result
+        """Return an anchor origin's offset vector for an image size.
 
+        Return an anchor origin's offset vector for an image size.
 
         :param origin_helper_request: (required)
         :type origin_helper_request: OriginHelperRequest
@@ -456,8 +461,9 @@ class OriginAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The Origin.getOriginVector helper result
+        """Return an anchor origin's offset vector for an image size.
 
+        Return an anchor origin's offset vector for an image size.
 
         :param origin_helper_request: (required)
         :type origin_helper_request: OriginHelperRequest
@@ -594,8 +600,9 @@ class OriginAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The Origin.inScreenBounds helper result
+        """Check whether a rotated sprite's bounds intersect the screen.
 
+        Check whether a rotated sprite's bounds intersect the screen.
 
         :param origin_helper_request: (required)
         :type origin_helper_request: OriginHelperRequest
@@ -660,8 +667,9 @@ class OriginAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The Origin.inScreenBounds helper result
+        """Check whether a rotated sprite's bounds intersect the screen.
 
+        Check whether a rotated sprite's bounds intersect the screen.
 
         :param origin_helper_request: (required)
         :type origin_helper_request: OriginHelperRequest
@@ -726,8 +734,9 @@ class OriginAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The Origin.inScreenBounds helper result
+        """Check whether a rotated sprite's bounds intersect the screen.
 
+        Check whether a rotated sprite's bounds intersect the screen.
 
         :param origin_helper_request: (required)
         :type origin_helper_request: OriginHelperRequest
@@ -864,8 +873,9 @@ class OriginAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The Origin.resolveAnchor helper result
+        """Resolve a 2D anchor point relative to an image size and origin.
 
+        Resolve a 2D anchor point relative to an image size and origin.
 
         :param origin_helper_request: (required)
         :type origin_helper_request: OriginHelperRequest
@@ -930,8 +940,9 @@ class OriginAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The Origin.resolveAnchor helper result
+        """Resolve a 2D anchor point relative to an image size and origin.
 
+        Resolve a 2D anchor point relative to an image size and origin.
 
         :param origin_helper_request: (required)
         :type origin_helper_request: OriginHelperRequest
@@ -996,8 +1007,9 @@ class OriginAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The Origin.resolveAnchor helper result
+        """Resolve a 2D anchor point relative to an image size and origin.
 
+        Resolve a 2D anchor point relative to an image size and origin.
 
         :param origin_helper_request: (required)
         :type origin_helper_request: OriginHelperRequest
@@ -1134,8 +1146,9 @@ class OriginAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The Origin.resolveAnchor3d helper result
+        """Resolve a 3D anchor point relative to an image size and origin.
 
+        Resolve a 3D anchor point relative to an image size and origin.
 
         :param origin_helper_request: (required)
         :type origin_helper_request: OriginHelperRequest
@@ -1200,8 +1213,9 @@ class OriginAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The Origin.resolveAnchor3d helper result
+        """Resolve a 3D anchor point relative to an image size and origin.
 
+        Resolve a 3D anchor point relative to an image size and origin.
 
         :param origin_helper_request: (required)
         :type origin_helper_request: OriginHelperRequest
@@ -1266,8 +1280,9 @@ class OriginAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The Origin.resolveAnchor3d helper result
+        """Resolve a 3D anchor point relative to an image size and origin.
 
+        Resolve a 3D anchor point relative to an image size and origin.
 
         :param origin_helper_request: (required)
         :type origin_helper_request: OriginHelperRequest

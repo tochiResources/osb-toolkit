@@ -143,8 +143,8 @@ public class Triangle3dAPI {
     }
 
     /**
-     * A new 3D triangle node
-     * 
+     * Create a 3D triangle node with optional texture, origin and bitmap size.
+     * Create a 3D triangle node with optional texture, origin and bitmap size.
      * @param triangle3dCreateRequest  (required)
      * @return Node3dInput
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -161,8 +161,8 @@ public class Triangle3dAPI {
     }
 
     /**
-     * A new 3D triangle node
-     * 
+     * Create a 3D triangle node with optional texture, origin and bitmap size.
+     * Create a 3D triangle node with optional texture, origin and bitmap size.
      * @param triangle3dCreateRequest  (required)
      * @return ApiResponse&lt;Node3dInput&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -180,8 +180,8 @@ public class Triangle3dAPI {
     }
 
     /**
-     * A new 3D triangle node (asynchronously)
-     * 
+     * Create a 3D triangle node with optional texture, origin and bitmap size. (asynchronously)
+     * Create a 3D triangle node with optional texture, origin and bitmap size.
      * @param triangle3dCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

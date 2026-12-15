@@ -1273,6 +1273,21 @@ export function isGeneratorContextOptions(value: unknown): value is GeneratorCon
 }
 
 /**
+ * A `Generator.createGroup` request.
+ */
+export interface GeneratorGroupOptions {
+    /**
+     * The parent layer or group handle.
+     */
+    parent: LayerHandle;
+}
+
+/** Type guard for {@link GeneratorGroupOptions}. */
+export function isGeneratorGroupOptions(value: unknown): value is GeneratorGroupOptions {
+    return typeof value === 'object' && value !== null && ('parent' in value);
+}
+
+/**
  * A `Generator.createNode` request.
  */
 export interface GeneratorNodeCreateOptions {
@@ -1293,21 +1308,6 @@ export interface GeneratorNodeCreateOptions {
 /** Type guard for {@link GeneratorNodeCreateOptions}. */
 export function isGeneratorNodeCreateOptions(value: unknown): value is GeneratorNodeCreateOptions {
     return typeof value === 'object' && value !== null && ('dimension' in value);
-}
-
-/**
- * A `Generator.createSegment` request.
- */
-export interface GeneratorSegmentOptions {
-    /**
-     * The parent layer handle.
-     */
-    parent: LayerHandle;
-}
-
-/** Type guard for {@link GeneratorSegmentOptions}. */
-export function isGeneratorSegmentOptions(value: unknown): value is GeneratorSegmentOptions {
-    return typeof value === 'object' && value !== null && ('parent' in value);
 }
 
 /**
@@ -1414,6 +1414,243 @@ export interface GetOriginVectorOptions {
 /** Type guard for {@link GetOriginVectorOptions}. */
 export function isGetOriginVectorOptions(value: unknown): value is GetOriginVectorOptions {
     return typeof value === 'object' && value !== null && ('height' in value && 'origin' in value && 'width' in value);
+}
+
+/**
+ * Record a depth index on a group.
+ */
+export interface GroupAddIndexOptions {
+    /**
+     * The index to record.
+     */
+    index: number;
+}
+
+/** Type guard for {@link GroupAddIndexOptions}. */
+export function isGroupAddIndexOptions(value: unknown): value is GroupAddIndexOptions {
+    return typeof value === 'object' && value !== null && ('index' in value);
+}
+
+/**
+ * Check whether a group's sampled bounds intersect the screen.
+ */
+export interface GroupBoundsOptions {
+    /**
+     * The `bounds` value.
+     */
+    bounds?: Box2 | null;
+    /**
+     * The `originOffset` value.
+     */
+    originOffset?: Vector2 | null;
+    /**
+     * The group bitmap size in pixels.
+     */
+    size: Vector2;
+    /**
+     * The sample time in milliseconds.
+     */
+    time: number;
+}
+
+/** Type guard for {@link GroupBoundsOptions}. */
+export function isGroupBoundsOptions(value: unknown): value is GroupBoundsOptions {
+    return typeof value === 'object' && value !== null && ('size' in value && 'time' in value);
+}
+
+/**
+ * Move a group to another osu! layer (`ChangePosition`).
+ */
+export interface GroupChangePositionOptions {
+    /**
+     * The destination osu! layer.
+     */
+    osbLayer: OsbLayer;
+}
+
+/** Type guard for {@link GroupChangePositionOptions}. */
+export function isGroupChangePositionOptions(value: unknown): value is GroupChangePositionOptions {
+    return typeof value === 'object' && value !== null && ('osbLayer' in value);
+}
+
+/**
+ * Clear commands of one kind on a group, optionally within a time range.
+ */
+export interface GroupClearCommandsOptions {
+    /**
+     * Split/trim overlapping commands at the cut boundaries (default `true`).
+     */
+    cleanCut?: boolean | null;
+    /**
+     * The range start in milliseconds (unbounded when omitted).
+     */
+    fromTime?: number | null;
+    /**
+     * The command kind to clear.
+     */
+    kind: StoryboardCommandKind;
+    /**
+     * The range end in milliseconds (unbounded when omitted).
+     */
+    toTime?: number | null;
+}
+
+/** Type guard for {@link GroupClearCommandsOptions}. */
+export function isGroupClearCommandsOptions(value: unknown): value is GroupClearCommandsOptions {
+    return typeof value === 'object' && value !== null && ('kind' in value);
+}
+
+/**
+ * Clear all commands on a group, optionally within a time range.
+ */
+export interface GroupClearOptions {
+    /**
+     * Split/trim overlapping commands at the cut boundaries (default `true`).
+     */
+    cleanCut?: boolean | null;
+    /**
+     * The range start in milliseconds (unbounded when omitted).
+     */
+    fromTime?: number | null;
+    /**
+     * The range end in milliseconds (unbounded when omitted).
+     */
+    toTime?: number | null;
+}
+
+/** Type guard for {@link GroupClearOptions}. */
+export function isGroupClearOptions(value: unknown): value is GroupClearOptions {
+    return typeof value === 'object' && value !== null && ('cleanCut' in value || 'fromTime' in value || 'toTime' in value);
+}
+
+/**
+ * Append a transform command to a group.
+ */
+export interface GroupCommandOptions {
+    /**
+     * An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+     */
+    cubicBezier?: number[] | null;
+    /**
+     * The easing function.
+     */
+    easing: Easing;
+    /**
+     * The end value (scalar, point or color).
+     */
+    end?: unknown;
+    /**
+     * The command end time in milliseconds.
+     */
+    endTime: number;
+    /**
+     * The `endValue` value.
+     */
+    endValue?: CommandValue | null;
+    /**
+     * The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`,
+     * `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`,
+     * `flipV`, `additive`).
+     */
+    kind: string;
+    /**
+     * The `parameter` value.
+     */
+    parameter?: ParameterType | null;
+    /**
+     * The start value (scalar, point or color).
+     */
+    start?: unknown;
+    /**
+     * The command start time in milliseconds.
+     */
+    startTime: number;
+    /**
+     * The `startValue` value.
+     */
+    startValue?: CommandValue | null;
+}
+
+/** Type guard for {@link GroupCommandOptions}. */
+export function isGroupCommandOptions(value: unknown): value is GroupCommandOptions {
+    return typeof value === 'object' && value !== null && ('easing' in value && 'endTime' in value && 'kind' in value && 'startTime' in value);
+}
+
+/**
+ * Update a group's initial transform state.
+ */
+export interface GroupInitialStateOptions {
+    /**
+     * The new initial additive flag.
+     */
+    additive?: boolean | null;
+    /**
+     * The `anchor` value.
+     */
+    anchor?: Vector2 | null;
+    /**
+     * The `color` value.
+     */
+    color?: Color4 | null;
+    /**
+     * The new initial horizontal-flip flag.
+     */
+    flipH?: boolean | null;
+    /**
+     * The new initial vertical-flip flag.
+     */
+    flipV?: boolean | null;
+    /**
+     * The new initial opacity in `0..=1`.
+     */
+    opacity?: number | null;
+    /**
+     * The `position` value.
+     */
+    position?: Vector2 | null;
+    /**
+     * The new initial rotation in radians.
+     */
+    rotation?: number | null;
+    /**
+     * The `scale` value.
+     */
+    scale?: Vector2 | null;
+}
+
+/** Type guard for {@link GroupInitialStateOptions}. */
+export function isGroupInitialStateOptions(value: unknown): value is GroupInitialStateOptions {
+    return typeof value === 'object' && value !== null && ('additive' in value || 'anchor' in value || 'color' in value || 'flipH' in value || 'flipV' in value || 'opacity' in value || 'position' in value || 'rotation' in value || 'scale' in value);
+}
+
+/**
+ * Set a group's reverse-depth flag.
+ */
+export interface GroupReverseDepthOptions {
+    /**
+     * Whether children are emitted in reverse order.
+     */
+    value: boolean;
+}
+
+/** Type guard for {@link GroupReverseDepthOptions}. */
+export function isGroupReverseDepthOptions(value: unknown): value is GroupReverseDepthOptions {
+    return typeof value === 'object' && value !== null && ('value' in value);
+}
+
+/**
+ * Sample a group's transform at a time.
+ */
+export interface GroupTimeOptions {
+    /**
+     * The sample time in milliseconds.
+     */
+    time: number;
+}
+
+/** Type guard for {@link GroupTimeOptions}. */
+export function isGroupTimeOptions(value: unknown): value is GroupTimeOptions {
+    return typeof value === 'object' && value !== null && ('time' in value);
 }
 
 /**
@@ -1638,13 +1875,17 @@ export function isKeyframeOptions(value: unknown): value is KeyframeOptions {
 }
 
 /**
- * Resolve (or create) a layer by name.
+ * Create or resolve a layer by name.
  */
 export interface LayerHandleOptions {
     /**
      * The layer name.
      */
     name: string;
+    /**
+     * The `osbLayer` value.
+     */
+    osbLayer?: OsbLayer | null;
 }
 
 /** Type guard for {@link LayerHandleOptions}. */
@@ -2558,51 +2799,6 @@ export interface SceneGenerateOptions {
 /** Type guard for {@link SceneGenerateOptions}. */
 export function isSceneGenerateOptions(value: unknown): value is SceneGenerateOptions {
     return typeof value === 'object' && value !== null && ('scene' in value);
-}
-
-/**
- * Record a depth index on a segment.
- */
-export interface SegmentAddIndexOptions {
-    /**
-     * The index to record.
-     */
-    index: number;
-}
-
-/** Type guard for {@link SegmentAddIndexOptions}. */
-export function isSegmentAddIndexOptions(value: unknown): value is SegmentAddIndexOptions {
-    return typeof value === 'object' && value !== null && ('index' in value);
-}
-
-/**
- * Move a segment to another osu! layer (`ChangePosition`).
- */
-export interface SegmentChangePositionOptions {
-    /**
-     * The destination osu! layer.
-     */
-    osbLayer: OsbLayer;
-}
-
-/** Type guard for {@link SegmentChangePositionOptions}. */
-export function isSegmentChangePositionOptions(value: unknown): value is SegmentChangePositionOptions {
-    return typeof value === 'object' && value !== null && ('osbLayer' in value);
-}
-
-/**
- * Set a segment's reverse-depth flag.
- */
-export interface SegmentReverseDepthOptions {
-    /**
-     * Whether children are emitted in reverse order.
-     */
-    value: boolean;
-}
-
-/** Type guard for {@link SegmentReverseDepthOptions}. */
-export function isSegmentReverseDepthOptions(value: unknown): value is SegmentReverseDepthOptions {
-    return typeof value === 'object' && value !== null && ('value' in value);
 }
 
 /**

@@ -24,7 +24,7 @@ func IsObject2d(value any) bool {
 	return ok
 }
 
-// AddChild: The updated 2D node
+// AddChild: Append a child to a 2D object node and return the updated node.
 //
 // ctx: The request context.
 // options: A `Node2d.addChild` request.
@@ -35,7 +35,7 @@ func (c *Object2d) AddChild(ctx context.Context, options osbClient.Node2dAddChil
 	return c.api.AddChild(ctx).Node2dAddChildRequest(*body).Execute()
 }
 
-// StateAt: The sampled 2D object state
+// StateAt: Sample a 2D object node's transform, opacity and color state at a time.
 //
 // ctx: The request context.
 // options: A request to sample a 2D node.

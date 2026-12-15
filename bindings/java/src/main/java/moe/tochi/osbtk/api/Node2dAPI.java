@@ -146,8 +146,8 @@ public class Node2dAPI {
     }
 
     /**
-     * The updated 2D node
-     * 
+     * Append a child node to a 2D group node and return the updated node.
+     * Append a child node to a 2D group node and return the updated node.
      * @param node2dAddChildRequest  (required)
      * @return Node2dInput
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -164,8 +164,8 @@ public class Node2dAPI {
     }
 
     /**
-     * The updated 2D node
-     * 
+     * Append a child node to a 2D group node and return the updated node.
+     * Append a child node to a 2D group node and return the updated node.
      * @param node2dAddChildRequest  (required)
      * @return ApiResponse&lt;Node2dInput&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -183,8 +183,8 @@ public class Node2dAPI {
     }
 
     /**
-     * The updated 2D node (asynchronously)
-     * 
+     * Append a child node to a 2D group node and return the updated node. (asynchronously)
+     * Append a child node to a 2D group node and return the updated node.
      * @param node2dAddChildRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -273,8 +273,8 @@ public class Node2dAPI {
     }
 
     /**
-     * An empty 2D group node
-     * 
+     * Create an empty 2D group node with an optional name and layer.
+     * Create an empty 2D group node with an optional name and layer.
      * @param node2dCreateRequest  (required)
      * @return Node2dInput
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -291,8 +291,8 @@ public class Node2dAPI {
     }
 
     /**
-     * An empty 2D group node
-     * 
+     * Create an empty 2D group node with an optional name and layer.
+     * Create an empty 2D group node with an optional name and layer.
      * @param node2dCreateRequest  (required)
      * @return ApiResponse&lt;Node2dInput&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -310,8 +310,8 @@ public class Node2dAPI {
     }
 
     /**
-     * An empty 2D group node (asynchronously)
-     * 
+     * Create an empty 2D group node with an optional name and layer. (asynchronously)
+     * Create an empty 2D group node with an optional name and layer.
      * @param node2dCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -400,8 +400,8 @@ public class Node2dAPI {
     }
 
     /**
-     * The node&#39;s keyframed span
-     * 
+     * Return the 2D node subtree&#39;s keyframed time span.
+     * Return the 2D node subtree&#39;s keyframed time span.
      * @param node2dTimeRangeRequest  (required)
      * @return TimeRangeResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -418,8 +418,8 @@ public class Node2dAPI {
     }
 
     /**
-     * The node&#39;s keyframed span
-     * 
+     * Return the 2D node subtree&#39;s keyframed time span.
+     * Return the 2D node subtree&#39;s keyframed time span.
      * @param node2dTimeRangeRequest  (required)
      * @return ApiResponse&lt;TimeRangeResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -437,8 +437,8 @@ public class Node2dAPI {
     }
 
     /**
-     * The node&#39;s keyframed span (asynchronously)
-     * 
+     * Return the 2D node subtree&#39;s keyframed time span. (asynchronously)
+     * Return the 2D node subtree&#39;s keyframed time span.
      * @param node2dTimeRangeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

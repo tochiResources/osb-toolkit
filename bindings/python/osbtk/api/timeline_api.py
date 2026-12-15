@@ -54,8 +54,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The Timeline.add helper result
+        """Add a keyframe channel clip to a timeline at a start time.
 
+        Add a keyframe channel clip to a timeline at a start time.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -120,8 +121,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The Timeline.add helper result
+        """Add a keyframe channel clip to a timeline at a start time.
 
+        Add a keyframe channel clip to a timeline at a start time.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -186,8 +188,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The Timeline.add helper result
+        """Add a keyframe channel clip to a timeline at a start time.
 
+        Add a keyframe channel clip to a timeline at a start time.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -324,8 +327,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The Timeline.allClips helper result
+        """Return every clip in a timeline tree in shared time coordinates.
 
+        Return every clip in a timeline tree in shared time coordinates.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -390,8 +394,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The Timeline.allClips helper result
+        """Return every clip in a timeline tree in shared time coordinates.
 
+        Return every clip in a timeline tree in shared time coordinates.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -456,8 +461,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The Timeline.allClips helper result
+        """Return every clip in a timeline tree in shared time coordinates.
 
+        Return every clip in a timeline tree in shared time coordinates.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -594,8 +600,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The timeline helper result
+        """Dispatch a raw timeline helper by name.
 
+        Dispatch a raw timeline helper by name.
 
         :param helper_request: (required)
         :type helper_request: HelperRequest
@@ -660,8 +667,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The timeline helper result
+        """Dispatch a raw timeline helper by name.
 
+        Dispatch a raw timeline helper by name.
 
         :param helper_request: (required)
         :type helper_request: HelperRequest
@@ -726,8 +734,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The timeline helper result
+        """Dispatch a raw timeline helper by name.
 
+        Dispatch a raw timeline helper by name.
 
         :param helper_request: (required)
         :type helper_request: HelperRequest
@@ -864,8 +873,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The Timeline.childCount helper result
+        """Return the number of direct child timelines.
 
+        Return the number of direct child timelines.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -930,8 +940,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The Timeline.childCount helper result
+        """Return the number of direct child timelines.
 
+        Return the number of direct child timelines.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -996,8 +1007,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The Timeline.childCount helper result
+        """Return the number of direct child timelines.
 
+        Return the number of direct child timelines.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -1134,8 +1146,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The Timeline.clipCount helper result
+        """Return the total number of clips across a timeline tree.
 
+        Return the total number of clips across a timeline tree.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -1200,8 +1213,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The Timeline.clipCount helper result
+        """Return the total number of clips across a timeline tree.
 
+        Return the total number of clips across a timeline tree.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -1266,8 +1280,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The Timeline.clipCount helper result
+        """Return the total number of clips across a timeline tree.
 
+        Return the total number of clips across a timeline tree.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -1404,8 +1419,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The Timeline.duration helper result
+        """Return a timeline tree's latest clip end time.
 
+        Return a timeline tree's latest clip end time.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -1470,8 +1486,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The Timeline.duration helper result
+        """Return a timeline tree's latest clip end time.
 
+        Return a timeline tree's latest clip end time.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -1536,8 +1553,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The Timeline.duration helper result
+        """Return a timeline tree's latest clip end time.
 
+        Return a timeline tree's latest clip end time.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -1674,8 +1692,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The Timeline.flush helper result
+        """Flatten a timeline tree and resolve every clip to absolute time.
 
+        Flatten a timeline tree and resolve every clip to absolute time.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -1740,8 +1759,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The Timeline.flush helper result
+        """Flatten a timeline tree and resolve every clip to absolute time.
 
+        Flatten a timeline tree and resolve every clip to absolute time.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -1806,8 +1826,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The Timeline.flush helper result
+        """Flatten a timeline tree and resolve every clip to absolute time.
 
+        Flatten a timeline tree and resolve every clip to absolute time.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -1944,8 +1965,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The Timeline.group helper result
+        """Add a child timeline group and return the updated timeline.
 
+        Add a child timeline group and return the updated timeline.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -2010,8 +2032,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The Timeline.group helper result
+        """Add a child timeline group and return the updated timeline.
 
+        Add a child timeline group and return the updated timeline.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -2076,8 +2099,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The Timeline.group helper result
+        """Add a child timeline group and return the updated timeline.
 
+        Add a child timeline group and return the updated timeline.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -2214,8 +2238,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The Timeline.merge helper result
+        """Overlay another timeline's clips and children onto a timeline.
 
+        Overlay another timeline's clips and children onto a timeline.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -2280,8 +2305,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The Timeline.merge helper result
+        """Overlay another timeline's clips and children onto a timeline.
 
+        Overlay another timeline's clips and children onto a timeline.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -2346,8 +2372,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The Timeline.merge helper result
+        """Overlay another timeline's clips and children onto a timeline.
 
+        Overlay another timeline's clips and children onto a timeline.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -2484,8 +2511,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The Timeline.new helper result
+        """Create an empty timeline model.
 
+        Create an empty timeline model.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -2550,8 +2578,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The Timeline.new helper result
+        """Create an empty timeline model.
 
+        Create an empty timeline model.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -2616,8 +2645,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The Timeline.new helper result
+        """Create an empty timeline model.
 
+        Create an empty timeline model.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -2754,8 +2784,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The Timeline.repeat helper result
+        """Tile a timeline several times, optionally ping-ponging alternate copies.
 
+        Tile a timeline several times, optionally ping-ponging alternate copies.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -2820,8 +2851,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The Timeline.repeat helper result
+        """Tile a timeline several times, optionally ping-ponging alternate copies.
 
+        Tile a timeline several times, optionally ping-ponging alternate copies.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -2886,8 +2918,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The Timeline.repeat helper result
+        """Tile a timeline several times, optionally ping-ponging alternate copies.
 
+        Tile a timeline several times, optionally ping-ponging alternate copies.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -3024,8 +3057,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The Timeline.reverse helper result
+        """Reverse a timeline in time about a start and end time.
 
+        Reverse a timeline in time about a start and end time.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -3090,8 +3124,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The Timeline.reverse helper result
+        """Reverse a timeline in time about a start and end time.
 
+        Reverse a timeline in time about a start and end time.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -3156,8 +3191,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The Timeline.reverse helper result
+        """Reverse a timeline in time about a start and end time.
 
+        Reverse a timeline in time about a start and end time.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -3294,8 +3330,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The Timeline.scale helper result
+        """Scale a timeline in time about an anchor by a factor.
 
+        Scale a timeline in time about an anchor by a factor.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -3360,8 +3397,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The Timeline.scale helper result
+        """Scale a timeline in time about an anchor by a factor.
 
+        Scale a timeline in time about an anchor by a factor.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -3426,8 +3464,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The Timeline.scale helper result
+        """Scale a timeline in time about an anchor by a factor.
 
+        Scale a timeline in time about an anchor by a factor.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -3564,8 +3603,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The Timeline.shift helper result
+        """Shift a timeline and its children by a delta in milliseconds.
 
+        Shift a timeline and its children by a delta in milliseconds.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -3630,8 +3670,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The Timeline.shift helper result
+        """Shift a timeline and its children by a delta in milliseconds.
 
+        Shift a timeline and its children by a delta in milliseconds.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -3696,8 +3737,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The Timeline.shift helper result
+        """Shift a timeline and its children by a delta in milliseconds.
 
+        Shift a timeline and its children by a delta in milliseconds.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -3834,8 +3876,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The Timeline.slice helper result
+        """Extract a sub-timeline over a time range and rebase it to zero.
 
+        Extract a sub-timeline over a time range and rebase it to zero.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -3900,8 +3943,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The Timeline.slice helper result
+        """Extract a sub-timeline over a time range and rebase it to zero.
 
+        Extract a sub-timeline over a time range and rebase it to zero.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -3966,8 +4010,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The Timeline.slice helper result
+        """Extract a sub-timeline over a time range and rebase it to zero.
 
+        Extract a sub-timeline over a time range and rebase it to zero.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -4104,8 +4149,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The Timeline.stagger helper result
+        """Offset each clip in a timeline by an index times a step.
 
+        Offset each clip in a timeline by an index times a step.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -4170,8 +4216,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The Timeline.stagger helper result
+        """Offset each clip in a timeline by an index times a step.
 
+        Offset each clip in a timeline by an index times a step.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -4236,8 +4283,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The Timeline.stagger helper result
+        """Offset each clip in a timeline by an index times a step.
 
+        Offset each clip in a timeline by an index times a step.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -4374,8 +4422,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> HelperResult:
-        """The Timeline.timeRange helper result
+        """Return a timeline's occupied start and end time, or null when empty.
 
+        Return a timeline's occupied start and end time, or null when empty.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -4440,8 +4489,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[HelperResult]:
-        """The Timeline.timeRange helper result
+        """Return a timeline's occupied start and end time, or null when empty.
 
+        Return a timeline's occupied start and end time, or null when empty.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest
@@ -4506,8 +4556,9 @@ class TimelineAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The Timeline.timeRange helper result
+        """Return a timeline's occupied start and end time, or null when empty.
 
+        Return a timeline's occupied start and end time, or null when empty.
 
         :param timeline_request: (required)
         :type timeline_request: TimelineRequest

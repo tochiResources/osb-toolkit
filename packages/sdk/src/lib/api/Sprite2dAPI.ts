@@ -66,7 +66,8 @@ export class Sprite2dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * A new 2D sprite node
+     * Create a 2D sprite node with a texture path, origin and optional position.
+     * Create a 2D sprite node with a texture path, origin and optional position.
      */
     protected async _createRaw(requestParameters: ApiSprite2dAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2dInput>> {
         const requestOptions = await this._createRequestOpts(requestParameters);
@@ -76,7 +77,8 @@ export class Sprite2dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * A new 2D sprite node
+     * Create a 2D sprite node with a texture path, origin and optional position.
+     * Create a 2D sprite node with a texture path, origin and optional position.
      */
     async create(scene2dCreateSpriteRequest: Scene2dCreateSpriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2dInput> {
         const response = await this._createRaw({ scene2dCreateSpriteRequest: scene2dCreateSpriteRequest }, initOverrides);

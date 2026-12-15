@@ -131,10 +131,10 @@ pub struct BoolResult {
     pub value: bool,
 }
 
-/// A segment's depth indexes and bounds.
+/// A group's depth indexes and bounds.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct SegmentIndexesResult {
+pub struct GroupIndexesResult {
     /// The recorded indexes, in insertion order.
     pub indexes: Vec<f64>,
     /// The lowest recorded index.
@@ -143,18 +143,18 @@ pub struct SegmentIndexesResult {
     pub highest: f64,
 }
 
-/// The result of cleaning a segment.
+/// The result of cleaning a group.
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct SegmentCleanResult {
+pub struct GroupCleanResult {
     /// The number of zero-duration sprites removed.
     pub removed: usize,
 }
 
-/// The result of discarding a segment.
+/// The result of discarding a group.
 #[derive(Debug, Clone, Copy, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct SegmentDiscardResult {
+pub struct GroupDiscardResult {
     /// The number of remaining top-level layers.
     pub layer_count: usize,
 }

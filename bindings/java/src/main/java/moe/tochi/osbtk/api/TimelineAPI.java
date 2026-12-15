@@ -144,8 +144,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.add helper result
-     * 
+     * Add a keyframe channel clip to a timeline at a start time.
+     * Add a keyframe channel clip to a timeline at a start time.
      * @param timelineRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -162,8 +162,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.add helper result
-     * 
+     * Add a keyframe channel clip to a timeline at a start time.
+     * Add a keyframe channel clip to a timeline at a start time.
      * @param timelineRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -181,8 +181,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.add helper result (asynchronously)
-     * 
+     * Add a keyframe channel clip to a timeline at a start time. (asynchronously)
+     * Add a keyframe channel clip to a timeline at a start time.
      * @param timelineRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -271,8 +271,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.allClips helper result
-     * 
+     * Return every clip in a timeline tree in shared time coordinates.
+     * Return every clip in a timeline tree in shared time coordinates.
      * @param timelineRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -289,8 +289,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.allClips helper result
-     * 
+     * Return every clip in a timeline tree in shared time coordinates.
+     * Return every clip in a timeline tree in shared time coordinates.
      * @param timelineRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -308,8 +308,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.allClips helper result (asynchronously)
-     * 
+     * Return every clip in a timeline tree in shared time coordinates. (asynchronously)
+     * Return every clip in a timeline tree in shared time coordinates.
      * @param timelineRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -398,8 +398,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The timeline helper result
-     * 
+     * Dispatch a raw timeline helper by name.
+     * Dispatch a raw timeline helper by name.
      * @param helperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -416,8 +416,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The timeline helper result
-     * 
+     * Dispatch a raw timeline helper by name.
+     * Dispatch a raw timeline helper by name.
      * @param helperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -435,8 +435,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The timeline helper result (asynchronously)
-     * 
+     * Dispatch a raw timeline helper by name. (asynchronously)
+     * Dispatch a raw timeline helper by name.
      * @param helperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -525,8 +525,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.new helper result
-     * 
+     * Create an empty timeline model.
+     * Create an empty timeline model.
      * @param timelineRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -543,8 +543,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.new helper result
-     * 
+     * Create an empty timeline model.
+     * Create an empty timeline model.
      * @param timelineRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -562,8 +562,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.new helper result (asynchronously)
-     * 
+     * Create an empty timeline model. (asynchronously)
+     * Create an empty timeline model.
      * @param timelineRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -652,8 +652,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.childCount helper result
-     * 
+     * Return the number of direct child timelines.
+     * Return the number of direct child timelines.
      * @param timelineRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -670,8 +670,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.childCount helper result
-     * 
+     * Return the number of direct child timelines.
+     * Return the number of direct child timelines.
      * @param timelineRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -689,8 +689,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.childCount helper result (asynchronously)
-     * 
+     * Return the number of direct child timelines. (asynchronously)
+     * Return the number of direct child timelines.
      * @param timelineRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -779,8 +779,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.clipCount helper result
-     * 
+     * Return the total number of clips across a timeline tree.
+     * Return the total number of clips across a timeline tree.
      * @param timelineRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -797,8 +797,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.clipCount helper result
-     * 
+     * Return the total number of clips across a timeline tree.
+     * Return the total number of clips across a timeline tree.
      * @param timelineRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -816,8 +816,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.clipCount helper result (asynchronously)
-     * 
+     * Return the total number of clips across a timeline tree. (asynchronously)
+     * Return the total number of clips across a timeline tree.
      * @param timelineRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -906,8 +906,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.duration helper result
-     * 
+     * Return a timeline tree&#39;s latest clip end time.
+     * Return a timeline tree&#39;s latest clip end time.
      * @param timelineRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -924,8 +924,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.duration helper result
-     * 
+     * Return a timeline tree&#39;s latest clip end time.
+     * Return a timeline tree&#39;s latest clip end time.
      * @param timelineRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -943,8 +943,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.duration helper result (asynchronously)
-     * 
+     * Return a timeline tree&#39;s latest clip end time. (asynchronously)
+     * Return a timeline tree&#39;s latest clip end time.
      * @param timelineRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1033,8 +1033,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.flush helper result
-     * 
+     * Flatten a timeline tree and resolve every clip to absolute time.
+     * Flatten a timeline tree and resolve every clip to absolute time.
      * @param timelineRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1051,8 +1051,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.flush helper result
-     * 
+     * Flatten a timeline tree and resolve every clip to absolute time.
+     * Flatten a timeline tree and resolve every clip to absolute time.
      * @param timelineRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1070,8 +1070,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.flush helper result (asynchronously)
-     * 
+     * Flatten a timeline tree and resolve every clip to absolute time. (asynchronously)
+     * Flatten a timeline tree and resolve every clip to absolute time.
      * @param timelineRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1160,8 +1160,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.group helper result
-     * 
+     * Add a child timeline group and return the updated timeline.
+     * Add a child timeline group and return the updated timeline.
      * @param timelineRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1178,8 +1178,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.group helper result
-     * 
+     * Add a child timeline group and return the updated timeline.
+     * Add a child timeline group and return the updated timeline.
      * @param timelineRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1197,8 +1197,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.group helper result (asynchronously)
-     * 
+     * Add a child timeline group and return the updated timeline. (asynchronously)
+     * Add a child timeline group and return the updated timeline.
      * @param timelineRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1287,8 +1287,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.merge helper result
-     * 
+     * Overlay another timeline&#39;s clips and children onto a timeline.
+     * Overlay another timeline&#39;s clips and children onto a timeline.
      * @param timelineRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1305,8 +1305,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.merge helper result
-     * 
+     * Overlay another timeline&#39;s clips and children onto a timeline.
+     * Overlay another timeline&#39;s clips and children onto a timeline.
      * @param timelineRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1324,8 +1324,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.merge helper result (asynchronously)
-     * 
+     * Overlay another timeline&#39;s clips and children onto a timeline. (asynchronously)
+     * Overlay another timeline&#39;s clips and children onto a timeline.
      * @param timelineRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1414,8 +1414,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.repeat helper result
-     * 
+     * Tile a timeline several times, optionally ping-ponging alternate copies.
+     * Tile a timeline several times, optionally ping-ponging alternate copies.
      * @param timelineRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1432,8 +1432,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.repeat helper result
-     * 
+     * Tile a timeline several times, optionally ping-ponging alternate copies.
+     * Tile a timeline several times, optionally ping-ponging alternate copies.
      * @param timelineRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1451,8 +1451,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.repeat helper result (asynchronously)
-     * 
+     * Tile a timeline several times, optionally ping-ponging alternate copies. (asynchronously)
+     * Tile a timeline several times, optionally ping-ponging alternate copies.
      * @param timelineRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1541,8 +1541,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.reverse helper result
-     * 
+     * Reverse a timeline in time about a start and end time.
+     * Reverse a timeline in time about a start and end time.
      * @param timelineRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1559,8 +1559,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.reverse helper result
-     * 
+     * Reverse a timeline in time about a start and end time.
+     * Reverse a timeline in time about a start and end time.
      * @param timelineRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1578,8 +1578,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.reverse helper result (asynchronously)
-     * 
+     * Reverse a timeline in time about a start and end time. (asynchronously)
+     * Reverse a timeline in time about a start and end time.
      * @param timelineRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1668,8 +1668,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.scale helper result
-     * 
+     * Scale a timeline in time about an anchor by a factor.
+     * Scale a timeline in time about an anchor by a factor.
      * @param timelineRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1686,8 +1686,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.scale helper result
-     * 
+     * Scale a timeline in time about an anchor by a factor.
+     * Scale a timeline in time about an anchor by a factor.
      * @param timelineRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1705,8 +1705,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.scale helper result (asynchronously)
-     * 
+     * Scale a timeline in time about an anchor by a factor. (asynchronously)
+     * Scale a timeline in time about an anchor by a factor.
      * @param timelineRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1795,8 +1795,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.shift helper result
-     * 
+     * Shift a timeline and its children by a delta in milliseconds.
+     * Shift a timeline and its children by a delta in milliseconds.
      * @param timelineRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1813,8 +1813,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.shift helper result
-     * 
+     * Shift a timeline and its children by a delta in milliseconds.
+     * Shift a timeline and its children by a delta in milliseconds.
      * @param timelineRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1832,8 +1832,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.shift helper result (asynchronously)
-     * 
+     * Shift a timeline and its children by a delta in milliseconds. (asynchronously)
+     * Shift a timeline and its children by a delta in milliseconds.
      * @param timelineRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1922,8 +1922,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.slice helper result
-     * 
+     * Extract a sub-timeline over a time range and rebase it to zero.
+     * Extract a sub-timeline over a time range and rebase it to zero.
      * @param timelineRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1940,8 +1940,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.slice helper result
-     * 
+     * Extract a sub-timeline over a time range and rebase it to zero.
+     * Extract a sub-timeline over a time range and rebase it to zero.
      * @param timelineRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1959,8 +1959,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.slice helper result (asynchronously)
-     * 
+     * Extract a sub-timeline over a time range and rebase it to zero. (asynchronously)
+     * Extract a sub-timeline over a time range and rebase it to zero.
      * @param timelineRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -2049,8 +2049,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.stagger helper result
-     * 
+     * Offset each clip in a timeline by an index times a step.
+     * Offset each clip in a timeline by an index times a step.
      * @param timelineRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2067,8 +2067,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.stagger helper result
-     * 
+     * Offset each clip in a timeline by an index times a step.
+     * Offset each clip in a timeline by an index times a step.
      * @param timelineRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2086,8 +2086,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.stagger helper result (asynchronously)
-     * 
+     * Offset each clip in a timeline by an index times a step. (asynchronously)
+     * Offset each clip in a timeline by an index times a step.
      * @param timelineRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -2176,8 +2176,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.timeRange helper result
-     * 
+     * Return a timeline&#39;s occupied start and end time, or null when empty.
+     * Return a timeline&#39;s occupied start and end time, or null when empty.
      * @param timelineRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2194,8 +2194,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.timeRange helper result
-     * 
+     * Return a timeline&#39;s occupied start and end time, or null when empty.
+     * Return a timeline&#39;s occupied start and end time, or null when empty.
      * @param timelineRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2213,8 +2213,8 @@ public class TimelineAPI {
     }
 
     /**
-     * The Timeline.timeRange helper result (asynchronously)
-     * 
+     * Return a timeline&#39;s occupied start and end time, or null when empty. (asynchronously)
+     * Return a timeline&#39;s occupied start and end time, or null when empty.
      * @param timelineRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

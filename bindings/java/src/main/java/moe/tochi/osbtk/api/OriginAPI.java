@@ -144,8 +144,8 @@ public class OriginAPI {
     }
 
     /**
-     * The origin helper result
-     * 
+     * Dispatch a raw origin helper by name.
+     * Dispatch a raw origin helper by name.
      * @param helperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -162,8 +162,8 @@ public class OriginAPI {
     }
 
     /**
-     * The origin helper result
-     * 
+     * Dispatch a raw origin helper by name.
+     * Dispatch a raw origin helper by name.
      * @param helperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -181,8 +181,8 @@ public class OriginAPI {
     }
 
     /**
-     * The origin helper result (asynchronously)
-     * 
+     * Dispatch a raw origin helper by name. (asynchronously)
+     * Dispatch a raw origin helper by name.
      * @param helperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -271,8 +271,8 @@ public class OriginAPI {
     }
 
     /**
-     * The Origin.getOriginVector helper result
-     * 
+     * Return an anchor origin&#39;s offset vector for an image size.
+     * Return an anchor origin&#39;s offset vector for an image size.
      * @param originHelperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -289,8 +289,8 @@ public class OriginAPI {
     }
 
     /**
-     * The Origin.getOriginVector helper result
-     * 
+     * Return an anchor origin&#39;s offset vector for an image size.
+     * Return an anchor origin&#39;s offset vector for an image size.
      * @param originHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -308,8 +308,8 @@ public class OriginAPI {
     }
 
     /**
-     * The Origin.getOriginVector helper result (asynchronously)
-     * 
+     * Return an anchor origin&#39;s offset vector for an image size. (asynchronously)
+     * Return an anchor origin&#39;s offset vector for an image size.
      * @param originHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -398,8 +398,8 @@ public class OriginAPI {
     }
 
     /**
-     * The Origin.inScreenBounds helper result
-     * 
+     * Check whether a rotated sprite&#39;s bounds intersect the screen.
+     * Check whether a rotated sprite&#39;s bounds intersect the screen.
      * @param originHelperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -416,8 +416,8 @@ public class OriginAPI {
     }
 
     /**
-     * The Origin.inScreenBounds helper result
-     * 
+     * Check whether a rotated sprite&#39;s bounds intersect the screen.
+     * Check whether a rotated sprite&#39;s bounds intersect the screen.
      * @param originHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -435,8 +435,8 @@ public class OriginAPI {
     }
 
     /**
-     * The Origin.inScreenBounds helper result (asynchronously)
-     * 
+     * Check whether a rotated sprite&#39;s bounds intersect the screen. (asynchronously)
+     * Check whether a rotated sprite&#39;s bounds intersect the screen.
      * @param originHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -525,8 +525,8 @@ public class OriginAPI {
     }
 
     /**
-     * The Origin.resolveAnchor helper result
-     * 
+     * Resolve a 2D anchor point relative to an image size and origin.
+     * Resolve a 2D anchor point relative to an image size and origin.
      * @param originHelperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -543,8 +543,8 @@ public class OriginAPI {
     }
 
     /**
-     * The Origin.resolveAnchor helper result
-     * 
+     * Resolve a 2D anchor point relative to an image size and origin.
+     * Resolve a 2D anchor point relative to an image size and origin.
      * @param originHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -562,8 +562,8 @@ public class OriginAPI {
     }
 
     /**
-     * The Origin.resolveAnchor helper result (asynchronously)
-     * 
+     * Resolve a 2D anchor point relative to an image size and origin. (asynchronously)
+     * Resolve a 2D anchor point relative to an image size and origin.
      * @param originHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -652,8 +652,8 @@ public class OriginAPI {
     }
 
     /**
-     * The Origin.resolveAnchor3d helper result
-     * 
+     * Resolve a 3D anchor point relative to an image size and origin.
+     * Resolve a 3D anchor point relative to an image size and origin.
      * @param originHelperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -670,8 +670,8 @@ public class OriginAPI {
     }
 
     /**
-     * The Origin.resolveAnchor3d helper result
-     * 
+     * Resolve a 3D anchor point relative to an image size and origin.
+     * Resolve a 3D anchor point relative to an image size and origin.
      * @param originHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -689,8 +689,8 @@ public class OriginAPI {
     }
 
     /**
-     * The Origin.resolveAnchor3d helper result (asynchronously)
-     * 
+     * Resolve a 3D anchor point relative to an image size and origin. (asynchronously)
+     * Resolve a 3D anchor point relative to an image size and origin.
      * @param originHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

@@ -34,7 +34,7 @@ public final class Camera2d {
     }
 
     /**
-     * A new 2D camera value
+     * Create an empty 2D camera value to keyframe in a scene.
      *
      * @return A new 2D camera value
      */
@@ -43,7 +43,7 @@ public final class Camera2d {
     }
 
     /**
-     * The sampled 2D camera
+     * Sample a 2D camera's position, zoom and rotation at a time.
      *
      * @param camera The camera to sample.
      * @param time The sample time in milliseconds.
@@ -55,7 +55,7 @@ public final class Camera2d {
     }
 
     /**
-     * The sampled 2D camera
+     * Sample a 2D camera's position, zoom and rotation at a time.
      *
      * @param options A request to sample a 2D camera.
      *

@@ -27,7 +27,7 @@ public sealed class Core
     public static bool InstanceOf(object value) => value is Core;
 
     /// <summary>
-    /// The eased value
+    /// Evaluate a named easing function at a normalized time in 0..1.
     /// </summary>
     /// <param name="Easing">The easing function.</param>
     /// <param name="T">The normalized time in `0.0..=1.0`.</param>
@@ -36,14 +36,14 @@ public sealed class Core
         this.ApplyEasing(new ApplyEasingOptions { Easing = Easing, T = T });
 
     /// <summary>
-    /// The eased value
+    /// Evaluate a named easing function at a normalized time in 0..1.
     /// </summary>
     /// <param name="options">An easing evaluation request.</param>
     /// <returns>The eased value</returns>
     public double ApplyEasing(ApplyEasingOptions options) => api.ApplyEasing(new Model.ApplyEasingRequest(options.Easing, options.T)).Value;
 
     /// <summary>
-    /// The eased value (named easing or cubic-bezier)
+    /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
     /// </summary>
     /// <param name="T">The normalized time in `0.0..=1.0`.</param>
     /// <returns>The eased value (named easing or cubic-bezier)</returns>
@@ -51,7 +51,7 @@ public sealed class Core
         this.EasingValue(new EasingValueOptions { T = T });
 
     /// <summary>
-    /// The eased value (named easing or cubic-bezier)
+    /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
     /// </summary>
     /// <param name="T">The normalized time in `0.0..=1.0`.</param>
     /// <param name="Easing">The `easing` value.</param>
@@ -60,7 +60,7 @@ public sealed class Core
         this.EasingValue(new EasingValueOptions { T = T, Easing = Easing });
 
     /// <summary>
-    /// The eased value (named easing or cubic-bezier)
+    /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
     /// </summary>
     /// <param name="T">The normalized time in `0.0..=1.0`.</param>
     /// <param name="Easing">The `easing` value.</param>
@@ -70,14 +70,14 @@ public sealed class Core
         this.EasingValue(new EasingValueOptions { T = T, Easing = Easing, CubicBezier = CubicBezier });
 
     /// <summary>
-    /// The eased value (named easing or cubic-bezier)
+    /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
     /// </summary>
     /// <param name="options">A named-or-custom easing evaluation request.</param>
     /// <returns>The eased value (named easing or cubic-bezier)</returns>
     public double EasingValue(EasingValueOptions options) => api.EasingValue(new Model.EasingValueRequest(options.CubicBezier, options.Easing, options.T)).Value;
 
     /// <summary>
-    /// The anchor offset for the origin
+    /// Return the anchor offset vector for an osu! origin at the given image size.
     /// </summary>
     /// <param name="Origin">The sprite anchor origin.</param>
     /// <param name="Width">The sprite width.</param>
@@ -87,14 +87,14 @@ public sealed class Core
         this.GetOriginVector(new GetOriginVectorOptions { Origin = Origin, Width = Width, Height = Height });
 
     /// <summary>
-    /// The anchor offset for the origin
+    /// Return the anchor offset vector for an osu! origin at the given image size.
     /// </summary>
     /// <param name="options">The anchor offset for an origin.</param>
     /// <returns>The anchor offset for the origin</returns>
     public Model.Vector2 GetOriginVector(GetOriginVectorOptions options) => api.GetOriginVector(new Model.GetOriginVectorRequest(options.Height, options.Origin, options.Width));
 
     /// <summary>
-    /// Whether the sprite's bounds intersect the screen
+    /// Check whether a rotated sprite's bounds intersect the screen.
     /// </summary>
     /// <param name="Position">The sprite centre position.</param>
     /// <param name="Size">The sprite size.</param>
@@ -105,14 +105,14 @@ public sealed class Core
         this.InScreenBounds(new InScreenBoundsOptions { Position = Position, Size = Size, Rotation = Rotation, Origin = Origin });
 
     /// <summary>
-    /// Whether the sprite's bounds intersect the screen
+    /// Check whether a rotated sprite's bounds intersect the screen.
     /// </summary>
     /// <param name="options">Whether a rotated sprite's bounding box intersects the widescreen storyboard area.</param>
     /// <returns>Whether the sprite's bounds intersect the screen</returns>
     public bool InScreenBounds(InScreenBoundsOptions options) => api.InScreenBounds(new Model.InScreenBoundsRequest(options.Origin, options.Position, options.Rotation, options.Size)).Value;
 
     /// <summary>
-    /// The stateless math result
+    /// Evaluate a scalar or vector math operation through the stateless math surface.
     /// </summary>
     /// <param name="Name">The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.</param>
     /// <returns>The stateless math result</returns>
@@ -120,7 +120,7 @@ public sealed class Core
         this.Math(new MathOptions { Name = Name });
 
     /// <summary>
-    /// The stateless math result
+    /// Evaluate a scalar or vector math operation through the stateless math surface.
     /// </summary>
     /// <param name="Name">The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.</param>
     /// <param name="Args">The positional arguments (numbers, vectors, matrices, quaternions, ...).</param>
@@ -129,14 +129,14 @@ public sealed class Core
         this.Math(new MathOptions { Name = Name, Args = Args });
 
     /// <summary>
-    /// The stateless math result
+    /// Evaluate a scalar or vector math operation through the stateless math surface.
     /// </summary>
     /// <param name="options">A stateless math operation: a function name plus its positional arguments.</param>
     /// <returns>The stateless math result</returns>
     public Model.MathResult Math(MathOptions options) => api.Math(new Model.MathRequest(options.Args, options.Name));
 
     /// <summary>
-    /// The runtime version
+    /// Return the native osbTK engine version string.
     /// </summary>
     /// <returns>The runtime version</returns>
     public string Version() => api.Version().VarVersion;

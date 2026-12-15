@@ -57,8 +57,9 @@ class AnimationAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ScalarResult:
-        """The animation's effective end time in milliseconds
+        """Return the effective end time of the animation sprite in milliseconds.
 
+        Return the effective end time of the animation sprite in milliseconds.
 
         :param handle_request: (required)
         :type handle_request: HandleRequest
@@ -123,8 +124,9 @@ class AnimationAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ScalarResult]:
-        """The animation's effective end time in milliseconds
+        """Return the effective end time of the animation sprite in milliseconds.
 
+        Return the effective end time of the animation sprite in milliseconds.
 
         :param handle_request: (required)
         :type handle_request: HandleRequest
@@ -189,8 +191,9 @@ class AnimationAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The animation's effective end time in milliseconds
+        """Return the effective end time of the animation sprite in milliseconds.
 
+        Return the effective end time of the animation sprite in milliseconds.
 
         :param handle_request: (required)
         :type handle_request: HandleRequest
@@ -327,8 +330,9 @@ class AnimationAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> FrameIndexResult:
-        """The active animation frame
+        """Return the frame index active at the requested time.
 
+        Return the frame index active at the requested time.
 
         :param sprite_time_request: (required)
         :type sprite_time_request: SpriteTimeRequest
@@ -393,8 +397,9 @@ class AnimationAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[FrameIndexResult]:
-        """The active animation frame
+        """Return the frame index active at the requested time.
 
+        Return the frame index active at the requested time.
 
         :param sprite_time_request: (required)
         :type sprite_time_request: SpriteTimeRequest
@@ -459,8 +464,9 @@ class AnimationAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The active animation frame
+        """Return the frame index active at the requested time.
 
+        Return the frame index active at the requested time.
 
         :param sprite_time_request: (required)
         :type sprite_time_request: SpriteTimeRequest
@@ -597,8 +603,9 @@ class AnimationAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> SpriteInfo:
-        """The animation sprite's initial state and animation metadata
+        """Return the animation sprite's initial state and frame metadata.
 
+        Return the animation sprite's initial state and frame metadata.
 
         :param handle_request: (required)
         :type handle_request: HandleRequest
@@ -663,8 +670,9 @@ class AnimationAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[SpriteInfo]:
-        """The animation sprite's initial state and animation metadata
+        """Return the animation sprite's initial state and frame metadata.
 
+        Return the animation sprite's initial state and frame metadata.
 
         :param handle_request: (required)
         :type handle_request: HandleRequest
@@ -729,8 +737,9 @@ class AnimationAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The animation sprite's initial state and animation metadata
+        """Return the animation sprite's initial state and frame metadata.
 
+        Return the animation sprite's initial state and frame metadata.
 
         :param handle_request: (required)
         :type handle_request: HandleRequest
@@ -867,8 +876,9 @@ class AnimationAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ScalarResult:
-        """The duration of one animation loop in milliseconds
+        """Return the duration of one complete animation loop in milliseconds.
 
+        Return the duration of one complete animation loop in milliseconds.
 
         :param handle_request: (required)
         :type handle_request: HandleRequest
@@ -933,8 +943,9 @@ class AnimationAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ScalarResult]:
-        """The duration of one animation loop in milliseconds
+        """Return the duration of one complete animation loop in milliseconds.
 
+        Return the duration of one complete animation loop in milliseconds.
 
         :param handle_request: (required)
         :type handle_request: HandleRequest
@@ -999,8 +1010,9 @@ class AnimationAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The duration of one animation loop in milliseconds
+        """Return the duration of one complete animation loop in milliseconds.
 
+        Return the duration of one complete animation loop in milliseconds.
 
         :param handle_request: (required)
         :type handle_request: HandleRequest
@@ -1137,8 +1149,9 @@ class AnimationAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> StringResult:
-        """The frame-numbered texture path at the time
+        """Return the frame-numbered texture path active at the requested time.
 
+        Return the frame-numbered texture path active at the requested time.
 
         :param sprite_time_request: (required)
         :type sprite_time_request: SpriteTimeRequest
@@ -1203,8 +1216,9 @@ class AnimationAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[StringResult]:
-        """The frame-numbered texture path at the time
+        """Return the frame-numbered texture path active at the requested time.
 
+        Return the frame-numbered texture path active at the requested time.
 
         :param sprite_time_request: (required)
         :type sprite_time_request: SpriteTimeRequest
@@ -1269,8 +1283,9 @@ class AnimationAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The frame-numbered texture path at the time
+        """Return the frame-numbered texture path active at the requested time.
 
+        Return the frame-numbered texture path active at the requested time.
 
         :param sprite_time_request: (required)
         :type sprite_time_request: SpriteTimeRequest

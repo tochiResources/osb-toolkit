@@ -31,7 +31,7 @@ func IsSample(value any) bool {
 	return ok
 }
 
-// Create: The new sample handle
+// Create: Create a sound sample on a target layer and return its handle.
 //
 // ctx: The request context.
 // options: Create a sound sample on a layer.
@@ -52,7 +52,7 @@ func (c *Sample) Create(ctx context.Context, options osbClient.CreateSampleOptio
 	return NewSample(c.api, handle.Layer, handle.Sample), resp, nil
 }
 
-// Info: The sample's state and identity
+// Info: Return a sample's path, time, volume and exclusion state.
 //
 // ctx: The request context.
 //
@@ -62,7 +62,7 @@ func (c *Sample) Info(ctx context.Context) (*osbtk.SampleInfo, *http.Response, e
 	return c.api.Info(ctx).SampleHandleRequest(*body).Execute()
 }
 
-// SetExclude: Acknowledged
+// SetExclude: Set whether a sample is excluded from storyboard output.
 //
 // ctx: The request context.
 // options: Set a sample's excluded flag.
@@ -74,7 +74,7 @@ func (c *Sample) SetExclude(ctx context.Context, options osbClient.SampleExclude
 	return resp, err
 }
 
-// WriteOsb: The sample's `.osb` line
+// WriteOsb: Write a sample as its .osb line with optional export settings.
 //
 // ctx: The request context.
 // options: Write one sample to its `.osb` text line with writer settings.

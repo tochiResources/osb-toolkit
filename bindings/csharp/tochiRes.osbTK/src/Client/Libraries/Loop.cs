@@ -27,7 +27,7 @@ public sealed class Loop
     public static bool InstanceOf(object value) => value is Loop;
 
     /// <summary>
-    /// The detected loop period, if any
+    /// Detect a repeating loop period in a channel or sample sequence.
     /// </summary>
     /// <param name="MaxPeriod">Maximum candidate period.</param>
     /// <param name="MinPeriod">Minimum candidate period.</param>
@@ -38,7 +38,7 @@ public sealed class Loop
         this.Detect(new LoopDetectOptions { MaxPeriod = MaxPeriod, MinPeriod = MinPeriod, Samples = Samples, Tolerance = Tolerance });
 
     /// <summary>
-    /// The detected loop period, if any
+    /// Detect a repeating loop period in a channel or sample sequence.
     /// </summary>
     /// <param name="options">A `Loop.detect` request.</param>
     /// <returns>The detected loop period, if any</returns>

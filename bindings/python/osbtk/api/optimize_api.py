@@ -59,8 +59,9 @@ class OptimizeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> StringResult:
-        """The exported `.osb` text
+        """Re-export .osb storyboard text using the requested writer settings.
 
+        Re-export .osb storyboard text using the requested writer settings.
 
         :param export_osb_request: (required)
         :type export_osb_request: ExportOsbRequest
@@ -125,8 +126,9 @@ class OptimizeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[StringResult]:
-        """The exported `.osb` text
+        """Re-export .osb storyboard text using the requested writer settings.
 
+        Re-export .osb storyboard text using the requested writer settings.
 
         :param export_osb_request: (required)
         :type export_osb_request: ExportOsbRequest
@@ -191,8 +193,9 @@ class OptimizeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The exported `.osb` text
+        """Re-export .osb storyboard text using the requested writer settings.
 
+        Re-export .osb storyboard text using the requested writer settings.
 
         :param export_osb_request: (required)
         :type export_osb_request: ExportOsbRequest
@@ -329,8 +332,9 @@ class OptimizeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> StringResult:
-        """The exported `.osb` text
+        """Export a storyboard model to .osb text using the requested writer settings.
 
+        Export a storyboard model to .osb text using the requested writer settings.
 
         :param export_storyboard_request: (required)
         :type export_storyboard_request: ExportStoryboardRequest
@@ -395,8 +399,9 @@ class OptimizeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[StringResult]:
-        """The exported `.osb` text
+        """Export a storyboard model to .osb text using the requested writer settings.
 
+        Export a storyboard model to .osb text using the requested writer settings.
 
         :param export_storyboard_request: (required)
         :type export_storyboard_request: ExportStoryboardRequest
@@ -461,8 +466,9 @@ class OptimizeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The exported `.osb` text
+        """Export a storyboard model to .osb text using the requested writer settings.
 
+        Export a storyboard model to .osb text using the requested writer settings.
 
         :param export_storyboard_request: (required)
         :type export_storyboard_request: ExportStoryboardRequest
@@ -599,8 +605,9 @@ class OptimizeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> OptimizeResult:
-        """The optimized `.osb` text and stats
+        """Optimize .osb storyboard text and return the rewritten text with statistics.
 
+        Optimize .osb storyboard text and return the rewritten text with statistics.
 
         :param optimize_request: (required)
         :type optimize_request: OptimizeRequest
@@ -665,8 +672,9 @@ class OptimizeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[OptimizeResult]:
-        """The optimized `.osb` text and stats
+        """Optimize .osb storyboard text and return the rewritten text with statistics.
 
+        Optimize .osb storyboard text and return the rewritten text with statistics.
 
         :param optimize_request: (required)
         :type optimize_request: OptimizeRequest
@@ -731,8 +739,9 @@ class OptimizeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The optimized `.osb` text and stats
+        """Optimize .osb storyboard text and return the rewritten text with statistics.
 
+        Optimize .osb storyboard text and return the rewritten text with statistics.
 
         :param optimize_request: (required)
         :type optimize_request: OptimizeRequest
@@ -869,8 +878,9 @@ class OptimizeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> OptimizeOsuResult:
-        """The optimized `.osu` text and stats
+        """Remove duplicate or unnecessary timing points from .osu text and return statistics.
 
+        Remove duplicate or unnecessary timing points from .osu text and return statistics.
 
         :param optimize_osu_request: (required)
         :type optimize_osu_request: OptimizeOsuRequest
@@ -935,8 +945,9 @@ class OptimizeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[OptimizeOsuResult]:
-        """The optimized `.osu` text and stats
+        """Remove duplicate or unnecessary timing points from .osu text and return statistics.
 
+        Remove duplicate or unnecessary timing points from .osu text and return statistics.
 
         :param optimize_osu_request: (required)
         :type optimize_osu_request: OptimizeOsuRequest
@@ -1001,8 +1012,9 @@ class OptimizeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The optimized `.osu` text and stats
+        """Remove duplicate or unnecessary timing points from .osu text and return statistics.
 
+        Remove duplicate or unnecessary timing points from .osu text and return statistics.
 
         :param optimize_osu_request: (required)
         :type optimize_osu_request: OptimizeOsuRequest
@@ -1139,8 +1151,9 @@ class OptimizeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> OptimizeResult:
-        """The optimized `.osb` text and stats
+        """Optimize a storyboard model and return the rewritten .osb text with statistics.
 
+        Optimize a storyboard model and return the rewritten .osb text with statistics.
 
         :param optimize_storyboard_request: (required)
         :type optimize_storyboard_request: OptimizeStoryboardRequest
@@ -1205,8 +1218,9 @@ class OptimizeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[OptimizeResult]:
-        """The optimized `.osb` text and stats
+        """Optimize a storyboard model and return the rewritten .osb text with statistics.
 
+        Optimize a storyboard model and return the rewritten .osb text with statistics.
 
         :param optimize_storyboard_request: (required)
         :type optimize_storyboard_request: OptimizeStoryboardRequest
@@ -1271,8 +1285,9 @@ class OptimizeAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The optimized `.osb` text and stats
+        """Optimize a storyboard model and return the rewritten .osb text with statistics.
 
+        Optimize a storyboard model and return the rewritten .osb text with statistics.
 
         :param optimize_storyboard_request: (required)
         :type optimize_storyboard_request: OptimizeStoryboardRequest

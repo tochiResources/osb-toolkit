@@ -133,9 +133,9 @@ fn rich_storyboard_exports_cleanly_and_stably() {
         s.move_y(0.0, 2000.0, 240.0, 200.0, Easing::OutSine);
     }
 
-    // Nested segment and sample.
+    // Nested group and sample.
     let root_handle = sb.layer_handle(OsbLayer::Foreground);
-    let seg = sb.create_segment(root_handle);
+    let seg = sb.create_group(root_handle);
     let sh = sb.create_sprite_at(seg, "sb/seg.png", OsbOrigin::TopLeft, Vec2::new(10.0, 10.0));
     let seg_sprite = sb.sprite_mut(sh);
     seg_sprite.anchor(

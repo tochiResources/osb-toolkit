@@ -24,7 +24,7 @@ class Color:
 
     @overload
     def adjust_hue(self) -> Any:
-        """The Color.adjustHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Returns:
             The Color.adjustHue helper result
@@ -33,7 +33,7 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float]) -> Any:
-        """The Color.adjustHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -45,7 +45,7 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """The Color.adjustHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -58,7 +58,7 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """The Color.adjustHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -72,7 +72,7 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """The Color.adjustHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -87,7 +87,7 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """The Color.adjustHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -103,7 +103,7 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """The Color.adjustHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -120,7 +120,7 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """The Color.adjustHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -138,7 +138,7 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """The Color.adjustHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -157,7 +157,7 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """The Color.adjustHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -177,7 +177,7 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """The Color.adjustHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -198,7 +198,7 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """The Color.adjustHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -220,7 +220,7 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Color.adjustHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -243,7 +243,7 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """The Color.adjustHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -267,7 +267,7 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """The Color.adjustHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -292,7 +292,7 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """The Color.adjustHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -318,7 +318,7 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """The Color.adjustHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -345,7 +345,7 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """The Color.adjustHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -373,7 +373,7 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """The Color.adjustHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -402,7 +402,7 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """The Color.adjustHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -432,7 +432,7 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """The Color.adjustHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -463,7 +463,7 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """The Color.adjustHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -495,7 +495,7 @@ class Color:
 
     @overload
     def adjust_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """The Color.adjustHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -528,7 +528,7 @@ class Color:
 
     @overload
     def adjust_hue(self, options: ColorOptions) -> Any:
-        """The Color.adjustHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             options: A color helper's typed input.
@@ -539,7 +539,7 @@ class Color:
         ...
 
     def adjust_hue(self, *args: object, **kwargs: object) -> Any:
-        """The Color.adjustHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Returns:
             The Color.adjustHue helper result
@@ -549,7 +549,7 @@ class Color:
 
     @overload
     def apply(self) -> Any:
-        """The Color.apply helper result
+        """Apply a named color operation to a single color.
 
         Returns:
             The Color.apply helper result
@@ -558,7 +558,7 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float]) -> Any:
-        """The Color.apply helper result
+        """Apply a named color operation to a single color.
 
         Args:
             alpha: The target alpha.
@@ -570,7 +570,7 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """The Color.apply helper result
+        """Apply a named color operation to a single color.
 
         Args:
             alpha: The target alpha.
@@ -583,7 +583,7 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """The Color.apply helper result
+        """Apply a named color operation to a single color.
 
         Args:
             alpha: The target alpha.
@@ -597,7 +597,7 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """The Color.apply helper result
+        """Apply a named color operation to a single color.
 
         Args:
             alpha: The target alpha.
@@ -612,7 +612,7 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """The Color.apply helper result
+        """Apply a named color operation to a single color.
 
         Args:
             alpha: The target alpha.
@@ -628,7 +628,7 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """The Color.apply helper result
+        """Apply a named color operation to a single color.
 
         Args:
             alpha: The target alpha.
@@ -645,7 +645,7 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """The Color.apply helper result
+        """Apply a named color operation to a single color.
 
         Args:
             alpha: The target alpha.
@@ -663,7 +663,7 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """The Color.apply helper result
+        """Apply a named color operation to a single color.
 
         Args:
             alpha: The target alpha.
@@ -682,7 +682,7 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """The Color.apply helper result
+        """Apply a named color operation to a single color.
 
         Args:
             alpha: The target alpha.
@@ -702,7 +702,7 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """The Color.apply helper result
+        """Apply a named color operation to a single color.
 
         Args:
             alpha: The target alpha.
@@ -723,7 +723,7 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """The Color.apply helper result
+        """Apply a named color operation to a single color.
 
         Args:
             alpha: The target alpha.
@@ -745,7 +745,7 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Color.apply helper result
+        """Apply a named color operation to a single color.
 
         Args:
             alpha: The target alpha.
@@ -768,7 +768,7 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """The Color.apply helper result
+        """Apply a named color operation to a single color.
 
         Args:
             alpha: The target alpha.
@@ -792,7 +792,7 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """The Color.apply helper result
+        """Apply a named color operation to a single color.
 
         Args:
             alpha: The target alpha.
@@ -817,7 +817,7 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """The Color.apply helper result
+        """Apply a named color operation to a single color.
 
         Args:
             alpha: The target alpha.
@@ -843,7 +843,7 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """The Color.apply helper result
+        """Apply a named color operation to a single color.
 
         Args:
             alpha: The target alpha.
@@ -870,7 +870,7 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """The Color.apply helper result
+        """Apply a named color operation to a single color.
 
         Args:
             alpha: The target alpha.
@@ -898,7 +898,7 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """The Color.apply helper result
+        """Apply a named color operation to a single color.
 
         Args:
             alpha: The target alpha.
@@ -927,7 +927,7 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """The Color.apply helper result
+        """Apply a named color operation to a single color.
 
         Args:
             alpha: The target alpha.
@@ -957,7 +957,7 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """The Color.apply helper result
+        """Apply a named color operation to a single color.
 
         Args:
             alpha: The target alpha.
@@ -988,7 +988,7 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """The Color.apply helper result
+        """Apply a named color operation to a single color.
 
         Args:
             alpha: The target alpha.
@@ -1020,7 +1020,7 @@ class Color:
 
     @overload
     def apply(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """The Color.apply helper result
+        """Apply a named color operation to a single color.
 
         Args:
             alpha: The target alpha.
@@ -1053,7 +1053,7 @@ class Color:
 
     @overload
     def apply(self, options: ColorOptions) -> Any:
-        """The Color.apply helper result
+        """Apply a named color operation to a single color.
 
         Args:
             options: A color helper's typed input.
@@ -1064,7 +1064,7 @@ class Color:
         ...
 
     def apply(self, *args: object, **kwargs: object) -> Any:
-        """The Color.apply helper result
+        """Apply a named color operation to a single color.
 
         Returns:
             The Color.apply helper result
@@ -1074,7 +1074,7 @@ class Color:
 
     @overload
     def apply_channel(self) -> Any:
-        """The Color.applyChannel helper result
+        """Apply a named color operation to every keyframe in a color channel.
 
         Returns:
             The Color.applyChannel helper result
@@ -1083,7 +1083,7 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float]) -> Any:
-        """The Color.applyChannel helper result
+        """Apply a named color operation to every keyframe in a color channel.
 
         Args:
             alpha: The target alpha.
@@ -1095,7 +1095,7 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """The Color.applyChannel helper result
+        """Apply a named color operation to every keyframe in a color channel.
 
         Args:
             alpha: The target alpha.
@@ -1108,7 +1108,7 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """The Color.applyChannel helper result
+        """Apply a named color operation to every keyframe in a color channel.
 
         Args:
             alpha: The target alpha.
@@ -1122,7 +1122,7 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """The Color.applyChannel helper result
+        """Apply a named color operation to every keyframe in a color channel.
 
         Args:
             alpha: The target alpha.
@@ -1137,7 +1137,7 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """The Color.applyChannel helper result
+        """Apply a named color operation to every keyframe in a color channel.
 
         Args:
             alpha: The target alpha.
@@ -1153,7 +1153,7 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """The Color.applyChannel helper result
+        """Apply a named color operation to every keyframe in a color channel.
 
         Args:
             alpha: The target alpha.
@@ -1170,7 +1170,7 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """The Color.applyChannel helper result
+        """Apply a named color operation to every keyframe in a color channel.
 
         Args:
             alpha: The target alpha.
@@ -1188,7 +1188,7 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """The Color.applyChannel helper result
+        """Apply a named color operation to every keyframe in a color channel.
 
         Args:
             alpha: The target alpha.
@@ -1207,7 +1207,7 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """The Color.applyChannel helper result
+        """Apply a named color operation to every keyframe in a color channel.
 
         Args:
             alpha: The target alpha.
@@ -1227,7 +1227,7 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """The Color.applyChannel helper result
+        """Apply a named color operation to every keyframe in a color channel.
 
         Args:
             alpha: The target alpha.
@@ -1248,7 +1248,7 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """The Color.applyChannel helper result
+        """Apply a named color operation to every keyframe in a color channel.
 
         Args:
             alpha: The target alpha.
@@ -1270,7 +1270,7 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Color.applyChannel helper result
+        """Apply a named color operation to every keyframe in a color channel.
 
         Args:
             alpha: The target alpha.
@@ -1293,7 +1293,7 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """The Color.applyChannel helper result
+        """Apply a named color operation to every keyframe in a color channel.
 
         Args:
             alpha: The target alpha.
@@ -1317,7 +1317,7 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """The Color.applyChannel helper result
+        """Apply a named color operation to every keyframe in a color channel.
 
         Args:
             alpha: The target alpha.
@@ -1342,7 +1342,7 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """The Color.applyChannel helper result
+        """Apply a named color operation to every keyframe in a color channel.
 
         Args:
             alpha: The target alpha.
@@ -1368,7 +1368,7 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """The Color.applyChannel helper result
+        """Apply a named color operation to every keyframe in a color channel.
 
         Args:
             alpha: The target alpha.
@@ -1395,7 +1395,7 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """The Color.applyChannel helper result
+        """Apply a named color operation to every keyframe in a color channel.
 
         Args:
             alpha: The target alpha.
@@ -1423,7 +1423,7 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """The Color.applyChannel helper result
+        """Apply a named color operation to every keyframe in a color channel.
 
         Args:
             alpha: The target alpha.
@@ -1452,7 +1452,7 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """The Color.applyChannel helper result
+        """Apply a named color operation to every keyframe in a color channel.
 
         Args:
             alpha: The target alpha.
@@ -1482,7 +1482,7 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """The Color.applyChannel helper result
+        """Apply a named color operation to every keyframe in a color channel.
 
         Args:
             alpha: The target alpha.
@@ -1513,7 +1513,7 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """The Color.applyChannel helper result
+        """Apply a named color operation to every keyframe in a color channel.
 
         Args:
             alpha: The target alpha.
@@ -1545,7 +1545,7 @@ class Color:
 
     @overload
     def apply_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """The Color.applyChannel helper result
+        """Apply a named color operation to every keyframe in a color channel.
 
         Args:
             alpha: The target alpha.
@@ -1578,7 +1578,7 @@ class Color:
 
     @overload
     def apply_channel(self, options: ColorOptions) -> Any:
-        """The Color.applyChannel helper result
+        """Apply a named color operation to every keyframe in a color channel.
 
         Args:
             options: A color helper's typed input.
@@ -1589,7 +1589,7 @@ class Color:
         ...
 
     def apply_channel(self, *args: object, **kwargs: object) -> Any:
-        """The Color.applyChannel helper result
+        """Apply a named color operation to every keyframe in a color channel.
 
         Returns:
             The Color.applyChannel helper result
@@ -1599,7 +1599,7 @@ class Color:
 
     @overload
     def call(self, name: str) -> Any:
-        """The color helper result
+        """Dispatch a raw color helper by name.
 
         Args:
             name: The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
@@ -1611,7 +1611,7 @@ class Color:
 
     @overload
     def call(self, name: str, input: Optional[Any]) -> Any:
-        """The color helper result
+        """Dispatch a raw color helper by name.
 
         Args:
             name: The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
@@ -1624,7 +1624,7 @@ class Color:
 
     @overload
     def call(self, options: HelperOptions) -> Any:
-        """The color helper result
+        """Dispatch a raw color helper by name.
 
         Args:
             options: A motion-graphics helper call: a helper `name` plus its input.
@@ -1635,7 +1635,7 @@ class Color:
         ...
 
     def call(self, *args: object, **kwargs: object) -> Any:
-        """The color helper result
+        """Dispatch a raw color helper by name.
 
         Returns:
             The color helper result
@@ -1645,7 +1645,7 @@ class Color:
 
     @overload
     def complement(self) -> Any:
-        """The Color.complement helper result
+        """Return the color with its HSL hue rotated by 180 degrees.
 
         Returns:
             The Color.complement helper result
@@ -1654,7 +1654,7 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float]) -> Any:
-        """The Color.complement helper result
+        """Return the color with its HSL hue rotated by 180 degrees.
 
         Args:
             alpha: The target alpha.
@@ -1666,7 +1666,7 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """The Color.complement helper result
+        """Return the color with its HSL hue rotated by 180 degrees.
 
         Args:
             alpha: The target alpha.
@@ -1679,7 +1679,7 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """The Color.complement helper result
+        """Return the color with its HSL hue rotated by 180 degrees.
 
         Args:
             alpha: The target alpha.
@@ -1693,7 +1693,7 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """The Color.complement helper result
+        """Return the color with its HSL hue rotated by 180 degrees.
 
         Args:
             alpha: The target alpha.
@@ -1708,7 +1708,7 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """The Color.complement helper result
+        """Return the color with its HSL hue rotated by 180 degrees.
 
         Args:
             alpha: The target alpha.
@@ -1724,7 +1724,7 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """The Color.complement helper result
+        """Return the color with its HSL hue rotated by 180 degrees.
 
         Args:
             alpha: The target alpha.
@@ -1741,7 +1741,7 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """The Color.complement helper result
+        """Return the color with its HSL hue rotated by 180 degrees.
 
         Args:
             alpha: The target alpha.
@@ -1759,7 +1759,7 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """The Color.complement helper result
+        """Return the color with its HSL hue rotated by 180 degrees.
 
         Args:
             alpha: The target alpha.
@@ -1778,7 +1778,7 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """The Color.complement helper result
+        """Return the color with its HSL hue rotated by 180 degrees.
 
         Args:
             alpha: The target alpha.
@@ -1798,7 +1798,7 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """The Color.complement helper result
+        """Return the color with its HSL hue rotated by 180 degrees.
 
         Args:
             alpha: The target alpha.
@@ -1819,7 +1819,7 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """The Color.complement helper result
+        """Return the color with its HSL hue rotated by 180 degrees.
 
         Args:
             alpha: The target alpha.
@@ -1841,7 +1841,7 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Color.complement helper result
+        """Return the color with its HSL hue rotated by 180 degrees.
 
         Args:
             alpha: The target alpha.
@@ -1864,7 +1864,7 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """The Color.complement helper result
+        """Return the color with its HSL hue rotated by 180 degrees.
 
         Args:
             alpha: The target alpha.
@@ -1888,7 +1888,7 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """The Color.complement helper result
+        """Return the color with its HSL hue rotated by 180 degrees.
 
         Args:
             alpha: The target alpha.
@@ -1913,7 +1913,7 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """The Color.complement helper result
+        """Return the color with its HSL hue rotated by 180 degrees.
 
         Args:
             alpha: The target alpha.
@@ -1939,7 +1939,7 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """The Color.complement helper result
+        """Return the color with its HSL hue rotated by 180 degrees.
 
         Args:
             alpha: The target alpha.
@@ -1966,7 +1966,7 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """The Color.complement helper result
+        """Return the color with its HSL hue rotated by 180 degrees.
 
         Args:
             alpha: The target alpha.
@@ -1994,7 +1994,7 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """The Color.complement helper result
+        """Return the color with its HSL hue rotated by 180 degrees.
 
         Args:
             alpha: The target alpha.
@@ -2023,7 +2023,7 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """The Color.complement helper result
+        """Return the color with its HSL hue rotated by 180 degrees.
 
         Args:
             alpha: The target alpha.
@@ -2053,7 +2053,7 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """The Color.complement helper result
+        """Return the color with its HSL hue rotated by 180 degrees.
 
         Args:
             alpha: The target alpha.
@@ -2084,7 +2084,7 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """The Color.complement helper result
+        """Return the color with its HSL hue rotated by 180 degrees.
 
         Args:
             alpha: The target alpha.
@@ -2116,7 +2116,7 @@ class Color:
 
     @overload
     def complement(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """The Color.complement helper result
+        """Return the color with its HSL hue rotated by 180 degrees.
 
         Args:
             alpha: The target alpha.
@@ -2149,7 +2149,7 @@ class Color:
 
     @overload
     def complement(self, options: ColorOptions) -> Any:
-        """The Color.complement helper result
+        """Return the color with its HSL hue rotated by 180 degrees.
 
         Args:
             options: A color helper's typed input.
@@ -2160,7 +2160,7 @@ class Color:
         ...
 
     def complement(self, *args: object, **kwargs: object) -> Any:
-        """The Color.complement helper result
+        """Return the color with its HSL hue rotated by 180 degrees.
 
         Returns:
             The Color.complement helper result
@@ -2170,7 +2170,7 @@ class Color:
 
     @overload
     def darken(self) -> Any:
-        """The Color.darken helper result
+        """Reduce a color's HSL lightness by the given amount.
 
         Returns:
             The Color.darken helper result
@@ -2179,7 +2179,7 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float]) -> Any:
-        """The Color.darken helper result
+        """Reduce a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -2191,7 +2191,7 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """The Color.darken helper result
+        """Reduce a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -2204,7 +2204,7 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """The Color.darken helper result
+        """Reduce a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -2218,7 +2218,7 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """The Color.darken helper result
+        """Reduce a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -2233,7 +2233,7 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """The Color.darken helper result
+        """Reduce a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -2249,7 +2249,7 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """The Color.darken helper result
+        """Reduce a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -2266,7 +2266,7 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """The Color.darken helper result
+        """Reduce a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -2284,7 +2284,7 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """The Color.darken helper result
+        """Reduce a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -2303,7 +2303,7 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """The Color.darken helper result
+        """Reduce a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -2323,7 +2323,7 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """The Color.darken helper result
+        """Reduce a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -2344,7 +2344,7 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """The Color.darken helper result
+        """Reduce a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -2366,7 +2366,7 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Color.darken helper result
+        """Reduce a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -2389,7 +2389,7 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """The Color.darken helper result
+        """Reduce a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -2413,7 +2413,7 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """The Color.darken helper result
+        """Reduce a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -2438,7 +2438,7 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """The Color.darken helper result
+        """Reduce a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -2464,7 +2464,7 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """The Color.darken helper result
+        """Reduce a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -2491,7 +2491,7 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """The Color.darken helper result
+        """Reduce a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -2519,7 +2519,7 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """The Color.darken helper result
+        """Reduce a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -2548,7 +2548,7 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """The Color.darken helper result
+        """Reduce a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -2578,7 +2578,7 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """The Color.darken helper result
+        """Reduce a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -2609,7 +2609,7 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """The Color.darken helper result
+        """Reduce a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -2641,7 +2641,7 @@ class Color:
 
     @overload
     def darken(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """The Color.darken helper result
+        """Reduce a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -2674,7 +2674,7 @@ class Color:
 
     @overload
     def darken(self, options: ColorOptions) -> Any:
-        """The Color.darken helper result
+        """Reduce a color's HSL lightness by the given amount.
 
         Args:
             options: A color helper's typed input.
@@ -2685,7 +2685,7 @@ class Color:
         ...
 
     def darken(self, *args: object, **kwargs: object) -> Any:
-        """The Color.darken helper result
+        """Reduce a color's HSL lightness by the given amount.
 
         Returns:
             The Color.darken helper result
@@ -2695,7 +2695,7 @@ class Color:
 
     @overload
     def desaturate(self) -> Any:
-        """The Color.desaturate helper result
+        """Reduce a color's HSL saturation by the given amount.
 
         Returns:
             The Color.desaturate helper result
@@ -2704,7 +2704,7 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float]) -> Any:
-        """The Color.desaturate helper result
+        """Reduce a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -2716,7 +2716,7 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """The Color.desaturate helper result
+        """Reduce a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -2729,7 +2729,7 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """The Color.desaturate helper result
+        """Reduce a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -2743,7 +2743,7 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """The Color.desaturate helper result
+        """Reduce a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -2758,7 +2758,7 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """The Color.desaturate helper result
+        """Reduce a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -2774,7 +2774,7 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """The Color.desaturate helper result
+        """Reduce a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -2791,7 +2791,7 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """The Color.desaturate helper result
+        """Reduce a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -2809,7 +2809,7 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """The Color.desaturate helper result
+        """Reduce a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -2828,7 +2828,7 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """The Color.desaturate helper result
+        """Reduce a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -2848,7 +2848,7 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """The Color.desaturate helper result
+        """Reduce a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -2869,7 +2869,7 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """The Color.desaturate helper result
+        """Reduce a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -2891,7 +2891,7 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Color.desaturate helper result
+        """Reduce a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -2914,7 +2914,7 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """The Color.desaturate helper result
+        """Reduce a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -2938,7 +2938,7 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """The Color.desaturate helper result
+        """Reduce a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -2963,7 +2963,7 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """The Color.desaturate helper result
+        """Reduce a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -2989,7 +2989,7 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """The Color.desaturate helper result
+        """Reduce a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -3016,7 +3016,7 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """The Color.desaturate helper result
+        """Reduce a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -3044,7 +3044,7 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """The Color.desaturate helper result
+        """Reduce a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -3073,7 +3073,7 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """The Color.desaturate helper result
+        """Reduce a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -3103,7 +3103,7 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """The Color.desaturate helper result
+        """Reduce a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -3134,7 +3134,7 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """The Color.desaturate helper result
+        """Reduce a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -3166,7 +3166,7 @@ class Color:
 
     @overload
     def desaturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """The Color.desaturate helper result
+        """Reduce a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -3199,7 +3199,7 @@ class Color:
 
     @overload
     def desaturate(self, options: ColorOptions) -> Any:
-        """The Color.desaturate helper result
+        """Reduce a color's HSL saturation by the given amount.
 
         Args:
             options: A color helper's typed input.
@@ -3210,7 +3210,7 @@ class Color:
         ...
 
     def desaturate(self, *args: object, **kwargs: object) -> Any:
-        """The Color.desaturate helper result
+        """Reduce a color's HSL saturation by the given amount.
 
         Returns:
             The Color.desaturate helper result
@@ -3220,7 +3220,7 @@ class Color:
 
     @overload
     def fade(self) -> Any:
-        """The Color.fade helper result
+        """Set a color's alpha channel to the given alpha value.
 
         Returns:
             The Color.fade helper result
@@ -3229,7 +3229,7 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float]) -> Any:
-        """The Color.fade helper result
+        """Set a color's alpha channel to the given alpha value.
 
         Args:
             alpha: The target alpha.
@@ -3241,7 +3241,7 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """The Color.fade helper result
+        """Set a color's alpha channel to the given alpha value.
 
         Args:
             alpha: The target alpha.
@@ -3254,7 +3254,7 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """The Color.fade helper result
+        """Set a color's alpha channel to the given alpha value.
 
         Args:
             alpha: The target alpha.
@@ -3268,7 +3268,7 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """The Color.fade helper result
+        """Set a color's alpha channel to the given alpha value.
 
         Args:
             alpha: The target alpha.
@@ -3283,7 +3283,7 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """The Color.fade helper result
+        """Set a color's alpha channel to the given alpha value.
 
         Args:
             alpha: The target alpha.
@@ -3299,7 +3299,7 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """The Color.fade helper result
+        """Set a color's alpha channel to the given alpha value.
 
         Args:
             alpha: The target alpha.
@@ -3316,7 +3316,7 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """The Color.fade helper result
+        """Set a color's alpha channel to the given alpha value.
 
         Args:
             alpha: The target alpha.
@@ -3334,7 +3334,7 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """The Color.fade helper result
+        """Set a color's alpha channel to the given alpha value.
 
         Args:
             alpha: The target alpha.
@@ -3353,7 +3353,7 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """The Color.fade helper result
+        """Set a color's alpha channel to the given alpha value.
 
         Args:
             alpha: The target alpha.
@@ -3373,7 +3373,7 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """The Color.fade helper result
+        """Set a color's alpha channel to the given alpha value.
 
         Args:
             alpha: The target alpha.
@@ -3394,7 +3394,7 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """The Color.fade helper result
+        """Set a color's alpha channel to the given alpha value.
 
         Args:
             alpha: The target alpha.
@@ -3416,7 +3416,7 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Color.fade helper result
+        """Set a color's alpha channel to the given alpha value.
 
         Args:
             alpha: The target alpha.
@@ -3439,7 +3439,7 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """The Color.fade helper result
+        """Set a color's alpha channel to the given alpha value.
 
         Args:
             alpha: The target alpha.
@@ -3463,7 +3463,7 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """The Color.fade helper result
+        """Set a color's alpha channel to the given alpha value.
 
         Args:
             alpha: The target alpha.
@@ -3488,7 +3488,7 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """The Color.fade helper result
+        """Set a color's alpha channel to the given alpha value.
 
         Args:
             alpha: The target alpha.
@@ -3514,7 +3514,7 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """The Color.fade helper result
+        """Set a color's alpha channel to the given alpha value.
 
         Args:
             alpha: The target alpha.
@@ -3541,7 +3541,7 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """The Color.fade helper result
+        """Set a color's alpha channel to the given alpha value.
 
         Args:
             alpha: The target alpha.
@@ -3569,7 +3569,7 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """The Color.fade helper result
+        """Set a color's alpha channel to the given alpha value.
 
         Args:
             alpha: The target alpha.
@@ -3598,7 +3598,7 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """The Color.fade helper result
+        """Set a color's alpha channel to the given alpha value.
 
         Args:
             alpha: The target alpha.
@@ -3628,7 +3628,7 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """The Color.fade helper result
+        """Set a color's alpha channel to the given alpha value.
 
         Args:
             alpha: The target alpha.
@@ -3659,7 +3659,7 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """The Color.fade helper result
+        """Set a color's alpha channel to the given alpha value.
 
         Args:
             alpha: The target alpha.
@@ -3691,7 +3691,7 @@ class Color:
 
     @overload
     def fade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """The Color.fade helper result
+        """Set a color's alpha channel to the given alpha value.
 
         Args:
             alpha: The target alpha.
@@ -3724,7 +3724,7 @@ class Color:
 
     @overload
     def fade(self, options: ColorOptions) -> Any:
-        """The Color.fade helper result
+        """Set a color's alpha channel to the given alpha value.
 
         Args:
             options: A color helper's typed input.
@@ -3735,7 +3735,7 @@ class Color:
         ...
 
     def fade(self, *args: object, **kwargs: object) -> Any:
-        """The Color.fade helper result
+        """Set a color's alpha channel to the given alpha value.
 
         Returns:
             The Color.fade helper result
@@ -3745,7 +3745,7 @@ class Color:
 
     @overload
     def fade_in(self) -> Any:
-        """The Color.fadeIn helper result
+        """Raise a color's alpha channel by the given amount.
 
         Returns:
             The Color.fadeIn helper result
@@ -3754,7 +3754,7 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float]) -> Any:
-        """The Color.fadeIn helper result
+        """Raise a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -3766,7 +3766,7 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """The Color.fadeIn helper result
+        """Raise a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -3779,7 +3779,7 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """The Color.fadeIn helper result
+        """Raise a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -3793,7 +3793,7 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """The Color.fadeIn helper result
+        """Raise a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -3808,7 +3808,7 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """The Color.fadeIn helper result
+        """Raise a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -3824,7 +3824,7 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """The Color.fadeIn helper result
+        """Raise a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -3841,7 +3841,7 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """The Color.fadeIn helper result
+        """Raise a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -3859,7 +3859,7 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """The Color.fadeIn helper result
+        """Raise a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -3878,7 +3878,7 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """The Color.fadeIn helper result
+        """Raise a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -3898,7 +3898,7 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """The Color.fadeIn helper result
+        """Raise a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -3919,7 +3919,7 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """The Color.fadeIn helper result
+        """Raise a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -3941,7 +3941,7 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Color.fadeIn helper result
+        """Raise a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -3964,7 +3964,7 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """The Color.fadeIn helper result
+        """Raise a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -3988,7 +3988,7 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """The Color.fadeIn helper result
+        """Raise a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -4013,7 +4013,7 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """The Color.fadeIn helper result
+        """Raise a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -4039,7 +4039,7 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """The Color.fadeIn helper result
+        """Raise a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -4066,7 +4066,7 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """The Color.fadeIn helper result
+        """Raise a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -4094,7 +4094,7 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """The Color.fadeIn helper result
+        """Raise a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -4123,7 +4123,7 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """The Color.fadeIn helper result
+        """Raise a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -4153,7 +4153,7 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """The Color.fadeIn helper result
+        """Raise a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -4184,7 +4184,7 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """The Color.fadeIn helper result
+        """Raise a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -4216,7 +4216,7 @@ class Color:
 
     @overload
     def fade_in(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """The Color.fadeIn helper result
+        """Raise a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -4249,7 +4249,7 @@ class Color:
 
     @overload
     def fade_in(self, options: ColorOptions) -> Any:
-        """The Color.fadeIn helper result
+        """Raise a color's alpha channel by the given amount.
 
         Args:
             options: A color helper's typed input.
@@ -4260,7 +4260,7 @@ class Color:
         ...
 
     def fade_in(self, *args: object, **kwargs: object) -> Any:
-        """The Color.fadeIn helper result
+        """Raise a color's alpha channel by the given amount.
 
         Returns:
             The Color.fadeIn helper result
@@ -4270,7 +4270,7 @@ class Color:
 
     @overload
     def fade_out(self) -> Any:
-        """The Color.fadeOut helper result
+        """Lower a color's alpha channel by the given amount.
 
         Returns:
             The Color.fadeOut helper result
@@ -4279,7 +4279,7 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float]) -> Any:
-        """The Color.fadeOut helper result
+        """Lower a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -4291,7 +4291,7 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """The Color.fadeOut helper result
+        """Lower a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -4304,7 +4304,7 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """The Color.fadeOut helper result
+        """Lower a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -4318,7 +4318,7 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """The Color.fadeOut helper result
+        """Lower a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -4333,7 +4333,7 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """The Color.fadeOut helper result
+        """Lower a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -4349,7 +4349,7 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """The Color.fadeOut helper result
+        """Lower a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -4366,7 +4366,7 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """The Color.fadeOut helper result
+        """Lower a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -4384,7 +4384,7 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """The Color.fadeOut helper result
+        """Lower a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -4403,7 +4403,7 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """The Color.fadeOut helper result
+        """Lower a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -4423,7 +4423,7 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """The Color.fadeOut helper result
+        """Lower a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -4444,7 +4444,7 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """The Color.fadeOut helper result
+        """Lower a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -4466,7 +4466,7 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Color.fadeOut helper result
+        """Lower a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -4489,7 +4489,7 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """The Color.fadeOut helper result
+        """Lower a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -4513,7 +4513,7 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """The Color.fadeOut helper result
+        """Lower a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -4538,7 +4538,7 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """The Color.fadeOut helper result
+        """Lower a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -4564,7 +4564,7 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """The Color.fadeOut helper result
+        """Lower a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -4591,7 +4591,7 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """The Color.fadeOut helper result
+        """Lower a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -4619,7 +4619,7 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """The Color.fadeOut helper result
+        """Lower a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -4648,7 +4648,7 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """The Color.fadeOut helper result
+        """Lower a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -4678,7 +4678,7 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """The Color.fadeOut helper result
+        """Lower a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -4709,7 +4709,7 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """The Color.fadeOut helper result
+        """Lower a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -4741,7 +4741,7 @@ class Color:
 
     @overload
     def fade_out(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """The Color.fadeOut helper result
+        """Lower a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -4774,7 +4774,7 @@ class Color:
 
     @overload
     def fade_out(self, options: ColorOptions) -> Any:
-        """The Color.fadeOut helper result
+        """Lower a color's alpha channel by the given amount.
 
         Args:
             options: A color helper's typed input.
@@ -4785,7 +4785,7 @@ class Color:
         ...
 
     def fade_out(self, *args: object, **kwargs: object) -> Any:
-        """The Color.fadeOut helper result
+        """Lower a color's alpha channel by the given amount.
 
         Returns:
             The Color.fadeOut helper result
@@ -4795,7 +4795,7 @@ class Color:
 
     @overload
     def from_space(self) -> Any:
-        """The Color.fromSpace helper result
+        """Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
         Returns:
             The Color.fromSpace helper result
@@ -4804,7 +4804,7 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float]) -> Any:
-        """The Color.fromSpace helper result
+        """Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
         Args:
             alpha: The target alpha.
@@ -4816,7 +4816,7 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """The Color.fromSpace helper result
+        """Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
         Args:
             alpha: The target alpha.
@@ -4829,7 +4829,7 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """The Color.fromSpace helper result
+        """Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
         Args:
             alpha: The target alpha.
@@ -4843,7 +4843,7 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """The Color.fromSpace helper result
+        """Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
         Args:
             alpha: The target alpha.
@@ -4858,7 +4858,7 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """The Color.fromSpace helper result
+        """Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
         Args:
             alpha: The target alpha.
@@ -4874,7 +4874,7 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """The Color.fromSpace helper result
+        """Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
         Args:
             alpha: The target alpha.
@@ -4891,7 +4891,7 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """The Color.fromSpace helper result
+        """Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
         Args:
             alpha: The target alpha.
@@ -4909,7 +4909,7 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """The Color.fromSpace helper result
+        """Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
         Args:
             alpha: The target alpha.
@@ -4928,7 +4928,7 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """The Color.fromSpace helper result
+        """Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
         Args:
             alpha: The target alpha.
@@ -4948,7 +4948,7 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """The Color.fromSpace helper result
+        """Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
         Args:
             alpha: The target alpha.
@@ -4969,7 +4969,7 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """The Color.fromSpace helper result
+        """Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
         Args:
             alpha: The target alpha.
@@ -4991,7 +4991,7 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Color.fromSpace helper result
+        """Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
         Args:
             alpha: The target alpha.
@@ -5014,7 +5014,7 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """The Color.fromSpace helper result
+        """Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
         Args:
             alpha: The target alpha.
@@ -5038,7 +5038,7 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """The Color.fromSpace helper result
+        """Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
         Args:
             alpha: The target alpha.
@@ -5063,7 +5063,7 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """The Color.fromSpace helper result
+        """Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
         Args:
             alpha: The target alpha.
@@ -5089,7 +5089,7 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """The Color.fromSpace helper result
+        """Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
         Args:
             alpha: The target alpha.
@@ -5116,7 +5116,7 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """The Color.fromSpace helper result
+        """Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
         Args:
             alpha: The target alpha.
@@ -5144,7 +5144,7 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """The Color.fromSpace helper result
+        """Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
         Args:
             alpha: The target alpha.
@@ -5173,7 +5173,7 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """The Color.fromSpace helper result
+        """Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
         Args:
             alpha: The target alpha.
@@ -5203,7 +5203,7 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """The Color.fromSpace helper result
+        """Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
         Args:
             alpha: The target alpha.
@@ -5234,7 +5234,7 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """The Color.fromSpace helper result
+        """Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
         Args:
             alpha: The target alpha.
@@ -5266,7 +5266,7 @@ class Color:
 
     @overload
     def from_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """The Color.fromSpace helper result
+        """Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
         Args:
             alpha: The target alpha.
@@ -5299,7 +5299,7 @@ class Color:
 
     @overload
     def from_space(self, options: ColorOptions) -> Any:
-        """The Color.fromSpace helper result
+        """Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
         Args:
             options: A color helper's typed input.
@@ -5310,7 +5310,7 @@ class Color:
         ...
 
     def from_space(self, *args: object, **kwargs: object) -> Any:
-        """The Color.fromSpace helper result
+        """Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
         Returns:
             The Color.fromSpace helper result
@@ -5320,7 +5320,7 @@ class Color:
 
     @overload
     def gradient(self) -> Any:
-        """The Color.gradient helper result
+        """Sample a multi-stop gradient at a normalized time in the chosen color space.
 
         Returns:
             The Color.gradient helper result
@@ -5329,7 +5329,7 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float]) -> Any:
-        """The Color.gradient helper result
+        """Sample a multi-stop gradient at a normalized time in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -5341,7 +5341,7 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """The Color.gradient helper result
+        """Sample a multi-stop gradient at a normalized time in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -5354,7 +5354,7 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """The Color.gradient helper result
+        """Sample a multi-stop gradient at a normalized time in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -5368,7 +5368,7 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """The Color.gradient helper result
+        """Sample a multi-stop gradient at a normalized time in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -5383,7 +5383,7 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """The Color.gradient helper result
+        """Sample a multi-stop gradient at a normalized time in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -5399,7 +5399,7 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """The Color.gradient helper result
+        """Sample a multi-stop gradient at a normalized time in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -5416,7 +5416,7 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """The Color.gradient helper result
+        """Sample a multi-stop gradient at a normalized time in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -5434,7 +5434,7 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """The Color.gradient helper result
+        """Sample a multi-stop gradient at a normalized time in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -5453,7 +5453,7 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """The Color.gradient helper result
+        """Sample a multi-stop gradient at a normalized time in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -5473,7 +5473,7 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """The Color.gradient helper result
+        """Sample a multi-stop gradient at a normalized time in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -5494,7 +5494,7 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """The Color.gradient helper result
+        """Sample a multi-stop gradient at a normalized time in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -5516,7 +5516,7 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Color.gradient helper result
+        """Sample a multi-stop gradient at a normalized time in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -5539,7 +5539,7 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """The Color.gradient helper result
+        """Sample a multi-stop gradient at a normalized time in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -5563,7 +5563,7 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """The Color.gradient helper result
+        """Sample a multi-stop gradient at a normalized time in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -5588,7 +5588,7 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """The Color.gradient helper result
+        """Sample a multi-stop gradient at a normalized time in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -5614,7 +5614,7 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """The Color.gradient helper result
+        """Sample a multi-stop gradient at a normalized time in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -5641,7 +5641,7 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """The Color.gradient helper result
+        """Sample a multi-stop gradient at a normalized time in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -5669,7 +5669,7 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """The Color.gradient helper result
+        """Sample a multi-stop gradient at a normalized time in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -5698,7 +5698,7 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """The Color.gradient helper result
+        """Sample a multi-stop gradient at a normalized time in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -5728,7 +5728,7 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """The Color.gradient helper result
+        """Sample a multi-stop gradient at a normalized time in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -5759,7 +5759,7 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """The Color.gradient helper result
+        """Sample a multi-stop gradient at a normalized time in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -5791,7 +5791,7 @@ class Color:
 
     @overload
     def gradient(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """The Color.gradient helper result
+        """Sample a multi-stop gradient at a normalized time in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -5824,7 +5824,7 @@ class Color:
 
     @overload
     def gradient(self, options: ColorOptions) -> Any:
-        """The Color.gradient helper result
+        """Sample a multi-stop gradient at a normalized time in the chosen color space.
 
         Args:
             options: A color helper's typed input.
@@ -5835,7 +5835,7 @@ class Color:
         ...
 
     def gradient(self, *args: object, **kwargs: object) -> Any:
-        """The Color.gradient helper result
+        """Sample a multi-stop gradient at a normalized time in the chosen color space.
 
         Returns:
             The Color.gradient helper result
@@ -5845,7 +5845,7 @@ class Color:
 
     @overload
     def gradient_channel(self) -> Any:
-        """The Color.gradientChannel helper result
+        """Build a color keyframe channel by sampling a gradient across a time range.
 
         Returns:
             The Color.gradientChannel helper result
@@ -5854,7 +5854,7 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float]) -> Any:
-        """The Color.gradientChannel helper result
+        """Build a color keyframe channel by sampling a gradient across a time range.
 
         Args:
             alpha: The target alpha.
@@ -5866,7 +5866,7 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """The Color.gradientChannel helper result
+        """Build a color keyframe channel by sampling a gradient across a time range.
 
         Args:
             alpha: The target alpha.
@@ -5879,7 +5879,7 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """The Color.gradientChannel helper result
+        """Build a color keyframe channel by sampling a gradient across a time range.
 
         Args:
             alpha: The target alpha.
@@ -5893,7 +5893,7 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """The Color.gradientChannel helper result
+        """Build a color keyframe channel by sampling a gradient across a time range.
 
         Args:
             alpha: The target alpha.
@@ -5908,7 +5908,7 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """The Color.gradientChannel helper result
+        """Build a color keyframe channel by sampling a gradient across a time range.
 
         Args:
             alpha: The target alpha.
@@ -5924,7 +5924,7 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """The Color.gradientChannel helper result
+        """Build a color keyframe channel by sampling a gradient across a time range.
 
         Args:
             alpha: The target alpha.
@@ -5941,7 +5941,7 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """The Color.gradientChannel helper result
+        """Build a color keyframe channel by sampling a gradient across a time range.
 
         Args:
             alpha: The target alpha.
@@ -5959,7 +5959,7 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """The Color.gradientChannel helper result
+        """Build a color keyframe channel by sampling a gradient across a time range.
 
         Args:
             alpha: The target alpha.
@@ -5978,7 +5978,7 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """The Color.gradientChannel helper result
+        """Build a color keyframe channel by sampling a gradient across a time range.
 
         Args:
             alpha: The target alpha.
@@ -5998,7 +5998,7 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """The Color.gradientChannel helper result
+        """Build a color keyframe channel by sampling a gradient across a time range.
 
         Args:
             alpha: The target alpha.
@@ -6019,7 +6019,7 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """The Color.gradientChannel helper result
+        """Build a color keyframe channel by sampling a gradient across a time range.
 
         Args:
             alpha: The target alpha.
@@ -6041,7 +6041,7 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Color.gradientChannel helper result
+        """Build a color keyframe channel by sampling a gradient across a time range.
 
         Args:
             alpha: The target alpha.
@@ -6064,7 +6064,7 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """The Color.gradientChannel helper result
+        """Build a color keyframe channel by sampling a gradient across a time range.
 
         Args:
             alpha: The target alpha.
@@ -6088,7 +6088,7 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """The Color.gradientChannel helper result
+        """Build a color keyframe channel by sampling a gradient across a time range.
 
         Args:
             alpha: The target alpha.
@@ -6113,7 +6113,7 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """The Color.gradientChannel helper result
+        """Build a color keyframe channel by sampling a gradient across a time range.
 
         Args:
             alpha: The target alpha.
@@ -6139,7 +6139,7 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """The Color.gradientChannel helper result
+        """Build a color keyframe channel by sampling a gradient across a time range.
 
         Args:
             alpha: The target alpha.
@@ -6166,7 +6166,7 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """The Color.gradientChannel helper result
+        """Build a color keyframe channel by sampling a gradient across a time range.
 
         Args:
             alpha: The target alpha.
@@ -6194,7 +6194,7 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """The Color.gradientChannel helper result
+        """Build a color keyframe channel by sampling a gradient across a time range.
 
         Args:
             alpha: The target alpha.
@@ -6223,7 +6223,7 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """The Color.gradientChannel helper result
+        """Build a color keyframe channel by sampling a gradient across a time range.
 
         Args:
             alpha: The target alpha.
@@ -6253,7 +6253,7 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """The Color.gradientChannel helper result
+        """Build a color keyframe channel by sampling a gradient across a time range.
 
         Args:
             alpha: The target alpha.
@@ -6284,7 +6284,7 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """The Color.gradientChannel helper result
+        """Build a color keyframe channel by sampling a gradient across a time range.
 
         Args:
             alpha: The target alpha.
@@ -6316,7 +6316,7 @@ class Color:
 
     @overload
     def gradient_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """The Color.gradientChannel helper result
+        """Build a color keyframe channel by sampling a gradient across a time range.
 
         Args:
             alpha: The target alpha.
@@ -6349,7 +6349,7 @@ class Color:
 
     @overload
     def gradient_channel(self, options: ColorOptions) -> Any:
-        """The Color.gradientChannel helper result
+        """Build a color keyframe channel by sampling a gradient across a time range.
 
         Args:
             options: A color helper's typed input.
@@ -6360,7 +6360,7 @@ class Color:
         ...
 
     def gradient_channel(self, *args: object, **kwargs: object) -> Any:
-        """The Color.gradientChannel helper result
+        """Build a color keyframe channel by sampling a gradient across a time range.
 
         Returns:
             The Color.gradientChannel helper result
@@ -6370,7 +6370,7 @@ class Color:
 
     @overload
     def grayscale(self) -> Any:
-        """The Color.grayscale helper result
+        """Drop HSL saturation to zero while preserving lightness and alpha.
 
         Returns:
             The Color.grayscale helper result
@@ -6379,7 +6379,7 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float]) -> Any:
-        """The Color.grayscale helper result
+        """Drop HSL saturation to zero while preserving lightness and alpha.
 
         Args:
             alpha: The target alpha.
@@ -6391,7 +6391,7 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """The Color.grayscale helper result
+        """Drop HSL saturation to zero while preserving lightness and alpha.
 
         Args:
             alpha: The target alpha.
@@ -6404,7 +6404,7 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """The Color.grayscale helper result
+        """Drop HSL saturation to zero while preserving lightness and alpha.
 
         Args:
             alpha: The target alpha.
@@ -6418,7 +6418,7 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """The Color.grayscale helper result
+        """Drop HSL saturation to zero while preserving lightness and alpha.
 
         Args:
             alpha: The target alpha.
@@ -6433,7 +6433,7 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """The Color.grayscale helper result
+        """Drop HSL saturation to zero while preserving lightness and alpha.
 
         Args:
             alpha: The target alpha.
@@ -6449,7 +6449,7 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """The Color.grayscale helper result
+        """Drop HSL saturation to zero while preserving lightness and alpha.
 
         Args:
             alpha: The target alpha.
@@ -6466,7 +6466,7 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """The Color.grayscale helper result
+        """Drop HSL saturation to zero while preserving lightness and alpha.
 
         Args:
             alpha: The target alpha.
@@ -6484,7 +6484,7 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """The Color.grayscale helper result
+        """Drop HSL saturation to zero while preserving lightness and alpha.
 
         Args:
             alpha: The target alpha.
@@ -6503,7 +6503,7 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """The Color.grayscale helper result
+        """Drop HSL saturation to zero while preserving lightness and alpha.
 
         Args:
             alpha: The target alpha.
@@ -6523,7 +6523,7 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """The Color.grayscale helper result
+        """Drop HSL saturation to zero while preserving lightness and alpha.
 
         Args:
             alpha: The target alpha.
@@ -6544,7 +6544,7 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """The Color.grayscale helper result
+        """Drop HSL saturation to zero while preserving lightness and alpha.
 
         Args:
             alpha: The target alpha.
@@ -6566,7 +6566,7 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Color.grayscale helper result
+        """Drop HSL saturation to zero while preserving lightness and alpha.
 
         Args:
             alpha: The target alpha.
@@ -6589,7 +6589,7 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """The Color.grayscale helper result
+        """Drop HSL saturation to zero while preserving lightness and alpha.
 
         Args:
             alpha: The target alpha.
@@ -6613,7 +6613,7 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """The Color.grayscale helper result
+        """Drop HSL saturation to zero while preserving lightness and alpha.
 
         Args:
             alpha: The target alpha.
@@ -6638,7 +6638,7 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """The Color.grayscale helper result
+        """Drop HSL saturation to zero while preserving lightness and alpha.
 
         Args:
             alpha: The target alpha.
@@ -6664,7 +6664,7 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """The Color.grayscale helper result
+        """Drop HSL saturation to zero while preserving lightness and alpha.
 
         Args:
             alpha: The target alpha.
@@ -6691,7 +6691,7 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """The Color.grayscale helper result
+        """Drop HSL saturation to zero while preserving lightness and alpha.
 
         Args:
             alpha: The target alpha.
@@ -6719,7 +6719,7 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """The Color.grayscale helper result
+        """Drop HSL saturation to zero while preserving lightness and alpha.
 
         Args:
             alpha: The target alpha.
@@ -6748,7 +6748,7 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """The Color.grayscale helper result
+        """Drop HSL saturation to zero while preserving lightness and alpha.
 
         Args:
             alpha: The target alpha.
@@ -6778,7 +6778,7 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """The Color.grayscale helper result
+        """Drop HSL saturation to zero while preserving lightness and alpha.
 
         Args:
             alpha: The target alpha.
@@ -6809,7 +6809,7 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """The Color.grayscale helper result
+        """Drop HSL saturation to zero while preserving lightness and alpha.
 
         Args:
             alpha: The target alpha.
@@ -6841,7 +6841,7 @@ class Color:
 
     @overload
     def grayscale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """The Color.grayscale helper result
+        """Drop HSL saturation to zero while preserving lightness and alpha.
 
         Args:
             alpha: The target alpha.
@@ -6874,7 +6874,7 @@ class Color:
 
     @overload
     def grayscale(self, options: ColorOptions) -> Any:
-        """The Color.grayscale helper result
+        """Drop HSL saturation to zero while preserving lightness and alpha.
 
         Args:
             options: A color helper's typed input.
@@ -6885,7 +6885,7 @@ class Color:
         ...
 
     def grayscale(self, *args: object, **kwargs: object) -> Any:
-        """The Color.grayscale helper result
+        """Drop HSL saturation to zero while preserving lightness and alpha.
 
         Returns:
             The Color.grayscale helper result
@@ -6895,7 +6895,7 @@ class Color:
 
     @overload
     def invert(self) -> Any:
-        """The Color.invert helper result
+        """Invert RGB channels while keeping alpha unchanged.
 
         Returns:
             The Color.invert helper result
@@ -6904,7 +6904,7 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float]) -> Any:
-        """The Color.invert helper result
+        """Invert RGB channels while keeping alpha unchanged.
 
         Args:
             alpha: The target alpha.
@@ -6916,7 +6916,7 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """The Color.invert helper result
+        """Invert RGB channels while keeping alpha unchanged.
 
         Args:
             alpha: The target alpha.
@@ -6929,7 +6929,7 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """The Color.invert helper result
+        """Invert RGB channels while keeping alpha unchanged.
 
         Args:
             alpha: The target alpha.
@@ -6943,7 +6943,7 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """The Color.invert helper result
+        """Invert RGB channels while keeping alpha unchanged.
 
         Args:
             alpha: The target alpha.
@@ -6958,7 +6958,7 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """The Color.invert helper result
+        """Invert RGB channels while keeping alpha unchanged.
 
         Args:
             alpha: The target alpha.
@@ -6974,7 +6974,7 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """The Color.invert helper result
+        """Invert RGB channels while keeping alpha unchanged.
 
         Args:
             alpha: The target alpha.
@@ -6991,7 +6991,7 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """The Color.invert helper result
+        """Invert RGB channels while keeping alpha unchanged.
 
         Args:
             alpha: The target alpha.
@@ -7009,7 +7009,7 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """The Color.invert helper result
+        """Invert RGB channels while keeping alpha unchanged.
 
         Args:
             alpha: The target alpha.
@@ -7028,7 +7028,7 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """The Color.invert helper result
+        """Invert RGB channels while keeping alpha unchanged.
 
         Args:
             alpha: The target alpha.
@@ -7048,7 +7048,7 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """The Color.invert helper result
+        """Invert RGB channels while keeping alpha unchanged.
 
         Args:
             alpha: The target alpha.
@@ -7069,7 +7069,7 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """The Color.invert helper result
+        """Invert RGB channels while keeping alpha unchanged.
 
         Args:
             alpha: The target alpha.
@@ -7091,7 +7091,7 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Color.invert helper result
+        """Invert RGB channels while keeping alpha unchanged.
 
         Args:
             alpha: The target alpha.
@@ -7114,7 +7114,7 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """The Color.invert helper result
+        """Invert RGB channels while keeping alpha unchanged.
 
         Args:
             alpha: The target alpha.
@@ -7138,7 +7138,7 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """The Color.invert helper result
+        """Invert RGB channels while keeping alpha unchanged.
 
         Args:
             alpha: The target alpha.
@@ -7163,7 +7163,7 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """The Color.invert helper result
+        """Invert RGB channels while keeping alpha unchanged.
 
         Args:
             alpha: The target alpha.
@@ -7189,7 +7189,7 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """The Color.invert helper result
+        """Invert RGB channels while keeping alpha unchanged.
 
         Args:
             alpha: The target alpha.
@@ -7216,7 +7216,7 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """The Color.invert helper result
+        """Invert RGB channels while keeping alpha unchanged.
 
         Args:
             alpha: The target alpha.
@@ -7244,7 +7244,7 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """The Color.invert helper result
+        """Invert RGB channels while keeping alpha unchanged.
 
         Args:
             alpha: The target alpha.
@@ -7273,7 +7273,7 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """The Color.invert helper result
+        """Invert RGB channels while keeping alpha unchanged.
 
         Args:
             alpha: The target alpha.
@@ -7303,7 +7303,7 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """The Color.invert helper result
+        """Invert RGB channels while keeping alpha unchanged.
 
         Args:
             alpha: The target alpha.
@@ -7334,7 +7334,7 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """The Color.invert helper result
+        """Invert RGB channels while keeping alpha unchanged.
 
         Args:
             alpha: The target alpha.
@@ -7366,7 +7366,7 @@ class Color:
 
     @overload
     def invert(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """The Color.invert helper result
+        """Invert RGB channels while keeping alpha unchanged.
 
         Args:
             alpha: The target alpha.
@@ -7399,7 +7399,7 @@ class Color:
 
     @overload
     def invert(self, options: ColorOptions) -> Any:
-        """The Color.invert helper result
+        """Invert RGB channels while keeping alpha unchanged.
 
         Args:
             options: A color helper's typed input.
@@ -7410,7 +7410,7 @@ class Color:
         ...
 
     def invert(self, *args: object, **kwargs: object) -> Any:
-        """The Color.invert helper result
+        """Invert RGB channels while keeping alpha unchanged.
 
         Returns:
             The Color.invert helper result
@@ -7420,7 +7420,7 @@ class Color:
 
     @overload
     def lighten(self) -> Any:
-        """The Color.lighten helper result
+        """Raise a color's HSL lightness by the given amount.
 
         Returns:
             The Color.lighten helper result
@@ -7429,7 +7429,7 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float]) -> Any:
-        """The Color.lighten helper result
+        """Raise a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -7441,7 +7441,7 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """The Color.lighten helper result
+        """Raise a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -7454,7 +7454,7 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """The Color.lighten helper result
+        """Raise a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -7468,7 +7468,7 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """The Color.lighten helper result
+        """Raise a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -7483,7 +7483,7 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """The Color.lighten helper result
+        """Raise a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -7499,7 +7499,7 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """The Color.lighten helper result
+        """Raise a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -7516,7 +7516,7 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """The Color.lighten helper result
+        """Raise a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -7534,7 +7534,7 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """The Color.lighten helper result
+        """Raise a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -7553,7 +7553,7 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """The Color.lighten helper result
+        """Raise a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -7573,7 +7573,7 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """The Color.lighten helper result
+        """Raise a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -7594,7 +7594,7 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """The Color.lighten helper result
+        """Raise a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -7616,7 +7616,7 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Color.lighten helper result
+        """Raise a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -7639,7 +7639,7 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """The Color.lighten helper result
+        """Raise a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -7663,7 +7663,7 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """The Color.lighten helper result
+        """Raise a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -7688,7 +7688,7 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """The Color.lighten helper result
+        """Raise a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -7714,7 +7714,7 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """The Color.lighten helper result
+        """Raise a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -7741,7 +7741,7 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """The Color.lighten helper result
+        """Raise a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -7769,7 +7769,7 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """The Color.lighten helper result
+        """Raise a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -7798,7 +7798,7 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """The Color.lighten helper result
+        """Raise a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -7828,7 +7828,7 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """The Color.lighten helper result
+        """Raise a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -7859,7 +7859,7 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """The Color.lighten helper result
+        """Raise a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -7891,7 +7891,7 @@ class Color:
 
     @overload
     def lighten(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """The Color.lighten helper result
+        """Raise a color's HSL lightness by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -7924,7 +7924,7 @@ class Color:
 
     @overload
     def lighten(self, options: ColorOptions) -> Any:
-        """The Color.lighten helper result
+        """Raise a color's HSL lightness by the given amount.
 
         Args:
             options: A color helper's typed input.
@@ -7935,7 +7935,7 @@ class Color:
         ...
 
     def lighten(self, *args: object, **kwargs: object) -> Any:
-        """The Color.lighten helper result
+        """Raise a color's HSL lightness by the given amount.
 
         Returns:
             The Color.lighten helper result
@@ -7945,7 +7945,7 @@ class Color:
 
     @overload
     def mix(self) -> Any:
-        """The Color.mix helper result
+        """Blend two colors using a weighted mix that accounts for alpha.
 
         Returns:
             The Color.mix helper result
@@ -7954,7 +7954,7 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float]) -> Any:
-        """The Color.mix helper result
+        """Blend two colors using a weighted mix that accounts for alpha.
 
         Args:
             alpha: The target alpha.
@@ -7966,7 +7966,7 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """The Color.mix helper result
+        """Blend two colors using a weighted mix that accounts for alpha.
 
         Args:
             alpha: The target alpha.
@@ -7979,7 +7979,7 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """The Color.mix helper result
+        """Blend two colors using a weighted mix that accounts for alpha.
 
         Args:
             alpha: The target alpha.
@@ -7993,7 +7993,7 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """The Color.mix helper result
+        """Blend two colors using a weighted mix that accounts for alpha.
 
         Args:
             alpha: The target alpha.
@@ -8008,7 +8008,7 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """The Color.mix helper result
+        """Blend two colors using a weighted mix that accounts for alpha.
 
         Args:
             alpha: The target alpha.
@@ -8024,7 +8024,7 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """The Color.mix helper result
+        """Blend two colors using a weighted mix that accounts for alpha.
 
         Args:
             alpha: The target alpha.
@@ -8041,7 +8041,7 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """The Color.mix helper result
+        """Blend two colors using a weighted mix that accounts for alpha.
 
         Args:
             alpha: The target alpha.
@@ -8059,7 +8059,7 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """The Color.mix helper result
+        """Blend two colors using a weighted mix that accounts for alpha.
 
         Args:
             alpha: The target alpha.
@@ -8078,7 +8078,7 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """The Color.mix helper result
+        """Blend two colors using a weighted mix that accounts for alpha.
 
         Args:
             alpha: The target alpha.
@@ -8098,7 +8098,7 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """The Color.mix helper result
+        """Blend two colors using a weighted mix that accounts for alpha.
 
         Args:
             alpha: The target alpha.
@@ -8119,7 +8119,7 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """The Color.mix helper result
+        """Blend two colors using a weighted mix that accounts for alpha.
 
         Args:
             alpha: The target alpha.
@@ -8141,7 +8141,7 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Color.mix helper result
+        """Blend two colors using a weighted mix that accounts for alpha.
 
         Args:
             alpha: The target alpha.
@@ -8164,7 +8164,7 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """The Color.mix helper result
+        """Blend two colors using a weighted mix that accounts for alpha.
 
         Args:
             alpha: The target alpha.
@@ -8188,7 +8188,7 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """The Color.mix helper result
+        """Blend two colors using a weighted mix that accounts for alpha.
 
         Args:
             alpha: The target alpha.
@@ -8213,7 +8213,7 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """The Color.mix helper result
+        """Blend two colors using a weighted mix that accounts for alpha.
 
         Args:
             alpha: The target alpha.
@@ -8239,7 +8239,7 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """The Color.mix helper result
+        """Blend two colors using a weighted mix that accounts for alpha.
 
         Args:
             alpha: The target alpha.
@@ -8266,7 +8266,7 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """The Color.mix helper result
+        """Blend two colors using a weighted mix that accounts for alpha.
 
         Args:
             alpha: The target alpha.
@@ -8294,7 +8294,7 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """The Color.mix helper result
+        """Blend two colors using a weighted mix that accounts for alpha.
 
         Args:
             alpha: The target alpha.
@@ -8323,7 +8323,7 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """The Color.mix helper result
+        """Blend two colors using a weighted mix that accounts for alpha.
 
         Args:
             alpha: The target alpha.
@@ -8353,7 +8353,7 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """The Color.mix helper result
+        """Blend two colors using a weighted mix that accounts for alpha.
 
         Args:
             alpha: The target alpha.
@@ -8384,7 +8384,7 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """The Color.mix helper result
+        """Blend two colors using a weighted mix that accounts for alpha.
 
         Args:
             alpha: The target alpha.
@@ -8416,7 +8416,7 @@ class Color:
 
     @overload
     def mix(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """The Color.mix helper result
+        """Blend two colors using a weighted mix that accounts for alpha.
 
         Args:
             alpha: The target alpha.
@@ -8449,7 +8449,7 @@ class Color:
 
     @overload
     def mix(self, options: ColorOptions) -> Any:
-        """The Color.mix helper result
+        """Blend two colors using a weighted mix that accounts for alpha.
 
         Args:
             options: A color helper's typed input.
@@ -8460,7 +8460,7 @@ class Color:
         ...
 
     def mix(self, *args: object, **kwargs: object) -> Any:
-        """The Color.mix helper result
+        """Blend two colors using a weighted mix that accounts for alpha.
 
         Returns:
             The Color.mix helper result
@@ -8470,7 +8470,7 @@ class Color:
 
     @overload
     def offset(self) -> Any:
-        """The Color.offset helper result
+        """Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
         Returns:
             The Color.offset helper result
@@ -8479,7 +8479,7 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float]) -> Any:
-        """The Color.offset helper result
+        """Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -8491,7 +8491,7 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """The Color.offset helper result
+        """Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -8504,7 +8504,7 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """The Color.offset helper result
+        """Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -8518,7 +8518,7 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """The Color.offset helper result
+        """Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -8533,7 +8533,7 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """The Color.offset helper result
+        """Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -8549,7 +8549,7 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """The Color.offset helper result
+        """Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -8566,7 +8566,7 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """The Color.offset helper result
+        """Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -8584,7 +8584,7 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """The Color.offset helper result
+        """Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -8603,7 +8603,7 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """The Color.offset helper result
+        """Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -8623,7 +8623,7 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """The Color.offset helper result
+        """Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -8644,7 +8644,7 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """The Color.offset helper result
+        """Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -8666,7 +8666,7 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Color.offset helper result
+        """Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -8689,7 +8689,7 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """The Color.offset helper result
+        """Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -8713,7 +8713,7 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """The Color.offset helper result
+        """Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -8738,7 +8738,7 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """The Color.offset helper result
+        """Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -8764,7 +8764,7 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """The Color.offset helper result
+        """Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -8791,7 +8791,7 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """The Color.offset helper result
+        """Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -8819,7 +8819,7 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """The Color.offset helper result
+        """Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -8848,7 +8848,7 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """The Color.offset helper result
+        """Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -8878,7 +8878,7 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """The Color.offset helper result
+        """Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -8909,7 +8909,7 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """The Color.offset helper result
+        """Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -8941,7 +8941,7 @@ class Color:
 
     @overload
     def offset(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """The Color.offset helper result
+        """Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -8974,7 +8974,7 @@ class Color:
 
     @overload
     def offset(self, options: ColorOptions) -> Any:
-        """The Color.offset helper result
+        """Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
         Args:
             options: A color helper's typed input.
@@ -8985,7 +8985,7 @@ class Color:
         ...
 
     def offset(self, *args: object, **kwargs: object) -> Any:
-        """The Color.offset helper result
+        """Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
         Returns:
             The Color.offset helper result
@@ -8995,7 +8995,7 @@ class Color:
 
     @overload
     def offset_channel(self) -> Any:
-        """The Color.offsetChannel helper result
+        """Offset every keyframe in a color channel by a per-component delta.
 
         Returns:
             The Color.offsetChannel helper result
@@ -9004,7 +9004,7 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float]) -> Any:
-        """The Color.offsetChannel helper result
+        """Offset every keyframe in a color channel by a per-component delta.
 
         Args:
             alpha: The target alpha.
@@ -9016,7 +9016,7 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """The Color.offsetChannel helper result
+        """Offset every keyframe in a color channel by a per-component delta.
 
         Args:
             alpha: The target alpha.
@@ -9029,7 +9029,7 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """The Color.offsetChannel helper result
+        """Offset every keyframe in a color channel by a per-component delta.
 
         Args:
             alpha: The target alpha.
@@ -9043,7 +9043,7 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """The Color.offsetChannel helper result
+        """Offset every keyframe in a color channel by a per-component delta.
 
         Args:
             alpha: The target alpha.
@@ -9058,7 +9058,7 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """The Color.offsetChannel helper result
+        """Offset every keyframe in a color channel by a per-component delta.
 
         Args:
             alpha: The target alpha.
@@ -9074,7 +9074,7 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """The Color.offsetChannel helper result
+        """Offset every keyframe in a color channel by a per-component delta.
 
         Args:
             alpha: The target alpha.
@@ -9091,7 +9091,7 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """The Color.offsetChannel helper result
+        """Offset every keyframe in a color channel by a per-component delta.
 
         Args:
             alpha: The target alpha.
@@ -9109,7 +9109,7 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """The Color.offsetChannel helper result
+        """Offset every keyframe in a color channel by a per-component delta.
 
         Args:
             alpha: The target alpha.
@@ -9128,7 +9128,7 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """The Color.offsetChannel helper result
+        """Offset every keyframe in a color channel by a per-component delta.
 
         Args:
             alpha: The target alpha.
@@ -9148,7 +9148,7 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """The Color.offsetChannel helper result
+        """Offset every keyframe in a color channel by a per-component delta.
 
         Args:
             alpha: The target alpha.
@@ -9169,7 +9169,7 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """The Color.offsetChannel helper result
+        """Offset every keyframe in a color channel by a per-component delta.
 
         Args:
             alpha: The target alpha.
@@ -9191,7 +9191,7 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Color.offsetChannel helper result
+        """Offset every keyframe in a color channel by a per-component delta.
 
         Args:
             alpha: The target alpha.
@@ -9214,7 +9214,7 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """The Color.offsetChannel helper result
+        """Offset every keyframe in a color channel by a per-component delta.
 
         Args:
             alpha: The target alpha.
@@ -9238,7 +9238,7 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """The Color.offsetChannel helper result
+        """Offset every keyframe in a color channel by a per-component delta.
 
         Args:
             alpha: The target alpha.
@@ -9263,7 +9263,7 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """The Color.offsetChannel helper result
+        """Offset every keyframe in a color channel by a per-component delta.
 
         Args:
             alpha: The target alpha.
@@ -9289,7 +9289,7 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """The Color.offsetChannel helper result
+        """Offset every keyframe in a color channel by a per-component delta.
 
         Args:
             alpha: The target alpha.
@@ -9316,7 +9316,7 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """The Color.offsetChannel helper result
+        """Offset every keyframe in a color channel by a per-component delta.
 
         Args:
             alpha: The target alpha.
@@ -9344,7 +9344,7 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """The Color.offsetChannel helper result
+        """Offset every keyframe in a color channel by a per-component delta.
 
         Args:
             alpha: The target alpha.
@@ -9373,7 +9373,7 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """The Color.offsetChannel helper result
+        """Offset every keyframe in a color channel by a per-component delta.
 
         Args:
             alpha: The target alpha.
@@ -9403,7 +9403,7 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """The Color.offsetChannel helper result
+        """Offset every keyframe in a color channel by a per-component delta.
 
         Args:
             alpha: The target alpha.
@@ -9434,7 +9434,7 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """The Color.offsetChannel helper result
+        """Offset every keyframe in a color channel by a per-component delta.
 
         Args:
             alpha: The target alpha.
@@ -9466,7 +9466,7 @@ class Color:
 
     @overload
     def offset_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """The Color.offsetChannel helper result
+        """Offset every keyframe in a color channel by a per-component delta.
 
         Args:
             alpha: The target alpha.
@@ -9499,7 +9499,7 @@ class Color:
 
     @overload
     def offset_channel(self, options: ColorOptions) -> Any:
-        """The Color.offsetChannel helper result
+        """Offset every keyframe in a color channel by a per-component delta.
 
         Args:
             options: A color helper's typed input.
@@ -9510,7 +9510,7 @@ class Color:
         ...
 
     def offset_channel(self, *args: object, **kwargs: object) -> Any:
-        """The Color.offsetChannel helper result
+        """Offset every keyframe in a color channel by a per-component delta.
 
         Returns:
             The Color.offsetChannel helper result
@@ -9520,7 +9520,7 @@ class Color:
 
     @overload
     def opacify(self) -> Any:
-        """The Color.opacify helper result
+        """Increase a color's alpha channel by the given amount.
 
         Returns:
             The Color.opacify helper result
@@ -9529,7 +9529,7 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float]) -> Any:
-        """The Color.opacify helper result
+        """Increase a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -9541,7 +9541,7 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """The Color.opacify helper result
+        """Increase a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -9554,7 +9554,7 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """The Color.opacify helper result
+        """Increase a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -9568,7 +9568,7 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """The Color.opacify helper result
+        """Increase a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -9583,7 +9583,7 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """The Color.opacify helper result
+        """Increase a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -9599,7 +9599,7 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """The Color.opacify helper result
+        """Increase a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -9616,7 +9616,7 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """The Color.opacify helper result
+        """Increase a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -9634,7 +9634,7 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """The Color.opacify helper result
+        """Increase a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -9653,7 +9653,7 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """The Color.opacify helper result
+        """Increase a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -9673,7 +9673,7 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """The Color.opacify helper result
+        """Increase a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -9694,7 +9694,7 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """The Color.opacify helper result
+        """Increase a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -9716,7 +9716,7 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Color.opacify helper result
+        """Increase a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -9739,7 +9739,7 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """The Color.opacify helper result
+        """Increase a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -9763,7 +9763,7 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """The Color.opacify helper result
+        """Increase a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -9788,7 +9788,7 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """The Color.opacify helper result
+        """Increase a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -9814,7 +9814,7 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """The Color.opacify helper result
+        """Increase a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -9841,7 +9841,7 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """The Color.opacify helper result
+        """Increase a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -9869,7 +9869,7 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """The Color.opacify helper result
+        """Increase a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -9898,7 +9898,7 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """The Color.opacify helper result
+        """Increase a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -9928,7 +9928,7 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """The Color.opacify helper result
+        """Increase a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -9959,7 +9959,7 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """The Color.opacify helper result
+        """Increase a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -9991,7 +9991,7 @@ class Color:
 
     @overload
     def opacify(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """The Color.opacify helper result
+        """Increase a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -10024,7 +10024,7 @@ class Color:
 
     @overload
     def opacify(self, options: ColorOptions) -> Any:
-        """The Color.opacify helper result
+        """Increase a color's alpha channel by the given amount.
 
         Args:
             options: A color helper's typed input.
@@ -10035,7 +10035,7 @@ class Color:
         ...
 
     def opacify(self, *args: object, **kwargs: object) -> Any:
-        """The Color.opacify helper result
+        """Increase a color's alpha channel by the given amount.
 
         Returns:
             The Color.opacify helper result
@@ -10045,7 +10045,7 @@ class Color:
 
     @overload
     def randomize(self) -> Any:
-        """The Color.randomize helper result
+        """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Returns:
             The Color.randomize helper result
@@ -10054,7 +10054,7 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float]) -> Any:
-        """The Color.randomize helper result
+        """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Args:
             alpha: The target alpha.
@@ -10066,7 +10066,7 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """The Color.randomize helper result
+        """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Args:
             alpha: The target alpha.
@@ -10079,7 +10079,7 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """The Color.randomize helper result
+        """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Args:
             alpha: The target alpha.
@@ -10093,7 +10093,7 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """The Color.randomize helper result
+        """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Args:
             alpha: The target alpha.
@@ -10108,7 +10108,7 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """The Color.randomize helper result
+        """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Args:
             alpha: The target alpha.
@@ -10124,7 +10124,7 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """The Color.randomize helper result
+        """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Args:
             alpha: The target alpha.
@@ -10141,7 +10141,7 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """The Color.randomize helper result
+        """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Args:
             alpha: The target alpha.
@@ -10159,7 +10159,7 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """The Color.randomize helper result
+        """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Args:
             alpha: The target alpha.
@@ -10178,7 +10178,7 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """The Color.randomize helper result
+        """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Args:
             alpha: The target alpha.
@@ -10198,7 +10198,7 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """The Color.randomize helper result
+        """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Args:
             alpha: The target alpha.
@@ -10219,7 +10219,7 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """The Color.randomize helper result
+        """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Args:
             alpha: The target alpha.
@@ -10241,7 +10241,7 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Color.randomize helper result
+        """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Args:
             alpha: The target alpha.
@@ -10264,7 +10264,7 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """The Color.randomize helper result
+        """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Args:
             alpha: The target alpha.
@@ -10288,7 +10288,7 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """The Color.randomize helper result
+        """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Args:
             alpha: The target alpha.
@@ -10313,7 +10313,7 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """The Color.randomize helper result
+        """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Args:
             alpha: The target alpha.
@@ -10339,7 +10339,7 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """The Color.randomize helper result
+        """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Args:
             alpha: The target alpha.
@@ -10366,7 +10366,7 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """The Color.randomize helper result
+        """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Args:
             alpha: The target alpha.
@@ -10394,7 +10394,7 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """The Color.randomize helper result
+        """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Args:
             alpha: The target alpha.
@@ -10423,7 +10423,7 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """The Color.randomize helper result
+        """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Args:
             alpha: The target alpha.
@@ -10453,7 +10453,7 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """The Color.randomize helper result
+        """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Args:
             alpha: The target alpha.
@@ -10484,7 +10484,7 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """The Color.randomize helper result
+        """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Args:
             alpha: The target alpha.
@@ -10516,7 +10516,7 @@ class Color:
 
     @overload
     def randomize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """The Color.randomize helper result
+        """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Args:
             alpha: The target alpha.
@@ -10549,7 +10549,7 @@ class Color:
 
     @overload
     def randomize(self, options: ColorOptions) -> Any:
-        """The Color.randomize helper result
+        """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Args:
             options: A color helper's typed input.
@@ -10560,7 +10560,7 @@ class Color:
         ...
 
     def randomize(self, *args: object, **kwargs: object) -> Any:
-        """The Color.randomize helper result
+        """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Returns:
             The Color.randomize helper result
@@ -10570,7 +10570,7 @@ class Color:
 
     @overload
     def randomize_channel(self) -> Any:
-        """The Color.randomizeChannel helper result
+        """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Returns:
             The Color.randomizeChannel helper result
@@ -10579,7 +10579,7 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float]) -> Any:
-        """The Color.randomizeChannel helper result
+        """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Args:
             alpha: The target alpha.
@@ -10591,7 +10591,7 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """The Color.randomizeChannel helper result
+        """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Args:
             alpha: The target alpha.
@@ -10604,7 +10604,7 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """The Color.randomizeChannel helper result
+        """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Args:
             alpha: The target alpha.
@@ -10618,7 +10618,7 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """The Color.randomizeChannel helper result
+        """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Args:
             alpha: The target alpha.
@@ -10633,7 +10633,7 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """The Color.randomizeChannel helper result
+        """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Args:
             alpha: The target alpha.
@@ -10649,7 +10649,7 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """The Color.randomizeChannel helper result
+        """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Args:
             alpha: The target alpha.
@@ -10666,7 +10666,7 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """The Color.randomizeChannel helper result
+        """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Args:
             alpha: The target alpha.
@@ -10684,7 +10684,7 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """The Color.randomizeChannel helper result
+        """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Args:
             alpha: The target alpha.
@@ -10703,7 +10703,7 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """The Color.randomizeChannel helper result
+        """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Args:
             alpha: The target alpha.
@@ -10723,7 +10723,7 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """The Color.randomizeChannel helper result
+        """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Args:
             alpha: The target alpha.
@@ -10744,7 +10744,7 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """The Color.randomizeChannel helper result
+        """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Args:
             alpha: The target alpha.
@@ -10766,7 +10766,7 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Color.randomizeChannel helper result
+        """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Args:
             alpha: The target alpha.
@@ -10789,7 +10789,7 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """The Color.randomizeChannel helper result
+        """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Args:
             alpha: The target alpha.
@@ -10813,7 +10813,7 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """The Color.randomizeChannel helper result
+        """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Args:
             alpha: The target alpha.
@@ -10838,7 +10838,7 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """The Color.randomizeChannel helper result
+        """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Args:
             alpha: The target alpha.
@@ -10864,7 +10864,7 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """The Color.randomizeChannel helper result
+        """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Args:
             alpha: The target alpha.
@@ -10891,7 +10891,7 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """The Color.randomizeChannel helper result
+        """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Args:
             alpha: The target alpha.
@@ -10919,7 +10919,7 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """The Color.randomizeChannel helper result
+        """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Args:
             alpha: The target alpha.
@@ -10948,7 +10948,7 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """The Color.randomizeChannel helper result
+        """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Args:
             alpha: The target alpha.
@@ -10978,7 +10978,7 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """The Color.randomizeChannel helper result
+        """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Args:
             alpha: The target alpha.
@@ -11009,7 +11009,7 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """The Color.randomizeChannel helper result
+        """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Args:
             alpha: The target alpha.
@@ -11041,7 +11041,7 @@ class Color:
 
     @overload
     def randomize_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """The Color.randomizeChannel helper result
+        """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Args:
             alpha: The target alpha.
@@ -11074,7 +11074,7 @@ class Color:
 
     @overload
     def randomize_channel(self, options: ColorOptions) -> Any:
-        """The Color.randomizeChannel helper result
+        """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Args:
             options: A color helper's typed input.
@@ -11085,7 +11085,7 @@ class Color:
         ...
 
     def randomize_channel(self, *args: object, **kwargs: object) -> Any:
-        """The Color.randomizeChannel helper result
+        """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Returns:
             The Color.randomizeChannel helper result
@@ -11095,7 +11095,7 @@ class Color:
 
     @overload
     def rotate_hue(self) -> Any:
-        """The Color.rotateHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Returns:
             The Color.rotateHue helper result
@@ -11104,7 +11104,7 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float]) -> Any:
-        """The Color.rotateHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -11116,7 +11116,7 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """The Color.rotateHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -11129,7 +11129,7 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """The Color.rotateHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -11143,7 +11143,7 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """The Color.rotateHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -11158,7 +11158,7 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """The Color.rotateHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -11174,7 +11174,7 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """The Color.rotateHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -11191,7 +11191,7 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """The Color.rotateHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -11209,7 +11209,7 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """The Color.rotateHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -11228,7 +11228,7 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """The Color.rotateHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -11248,7 +11248,7 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """The Color.rotateHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -11269,7 +11269,7 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """The Color.rotateHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -11291,7 +11291,7 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Color.rotateHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -11314,7 +11314,7 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """The Color.rotateHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -11338,7 +11338,7 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """The Color.rotateHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -11363,7 +11363,7 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """The Color.rotateHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -11389,7 +11389,7 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """The Color.rotateHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -11416,7 +11416,7 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """The Color.rotateHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -11444,7 +11444,7 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """The Color.rotateHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -11473,7 +11473,7 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """The Color.rotateHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -11503,7 +11503,7 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """The Color.rotateHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -11534,7 +11534,7 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """The Color.rotateHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -11566,7 +11566,7 @@ class Color:
 
     @overload
     def rotate_hue(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """The Color.rotateHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             alpha: The target alpha.
@@ -11599,7 +11599,7 @@ class Color:
 
     @overload
     def rotate_hue(self, options: ColorOptions) -> Any:
-        """The Color.rotateHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
             options: A color helper's typed input.
@@ -11610,7 +11610,7 @@ class Color:
         ...
 
     def rotate_hue(self, *args: object, **kwargs: object) -> Any:
-        """The Color.rotateHue helper result
+        """Rotate a color's HSL hue by the given angle in degrees.
 
         Returns:
             The Color.rotateHue helper result
@@ -11620,7 +11620,7 @@ class Color:
 
     @overload
     def saturate(self) -> Any:
-        """The Color.saturate helper result
+        """Raise a color's HSL saturation by the given amount.
 
         Returns:
             The Color.saturate helper result
@@ -11629,7 +11629,7 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float]) -> Any:
-        """The Color.saturate helper result
+        """Raise a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -11641,7 +11641,7 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """The Color.saturate helper result
+        """Raise a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -11654,7 +11654,7 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """The Color.saturate helper result
+        """Raise a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -11668,7 +11668,7 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """The Color.saturate helper result
+        """Raise a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -11683,7 +11683,7 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """The Color.saturate helper result
+        """Raise a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -11699,7 +11699,7 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """The Color.saturate helper result
+        """Raise a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -11716,7 +11716,7 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """The Color.saturate helper result
+        """Raise a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -11734,7 +11734,7 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """The Color.saturate helper result
+        """Raise a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -11753,7 +11753,7 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """The Color.saturate helper result
+        """Raise a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -11773,7 +11773,7 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """The Color.saturate helper result
+        """Raise a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -11794,7 +11794,7 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """The Color.saturate helper result
+        """Raise a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -11816,7 +11816,7 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Color.saturate helper result
+        """Raise a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -11839,7 +11839,7 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """The Color.saturate helper result
+        """Raise a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -11863,7 +11863,7 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """The Color.saturate helper result
+        """Raise a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -11888,7 +11888,7 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """The Color.saturate helper result
+        """Raise a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -11914,7 +11914,7 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """The Color.saturate helper result
+        """Raise a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -11941,7 +11941,7 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """The Color.saturate helper result
+        """Raise a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -11969,7 +11969,7 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """The Color.saturate helper result
+        """Raise a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -11998,7 +11998,7 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """The Color.saturate helper result
+        """Raise a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -12028,7 +12028,7 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """The Color.saturate helper result
+        """Raise a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -12059,7 +12059,7 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """The Color.saturate helper result
+        """Raise a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -12091,7 +12091,7 @@ class Color:
 
     @overload
     def saturate(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """The Color.saturate helper result
+        """Raise a color's HSL saturation by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -12124,7 +12124,7 @@ class Color:
 
     @overload
     def saturate(self, options: ColorOptions) -> Any:
-        """The Color.saturate helper result
+        """Raise a color's HSL saturation by the given amount.
 
         Args:
             options: A color helper's typed input.
@@ -12135,7 +12135,7 @@ class Color:
         ...
 
     def saturate(self, *args: object, **kwargs: object) -> Any:
-        """The Color.saturate helper result
+        """Raise a color's HSL saturation by the given amount.
 
         Returns:
             The Color.saturate helper result
@@ -12145,7 +12145,7 @@ class Color:
 
     @overload
     def scale(self) -> Any:
-        """The Color.scale helper result
+        """Multiply a color's components by a per-component factor in the chosen color space.
 
         Returns:
             The Color.scale helper result
@@ -12154,7 +12154,7 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float]) -> Any:
-        """The Color.scale helper result
+        """Multiply a color's components by a per-component factor in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -12166,7 +12166,7 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """The Color.scale helper result
+        """Multiply a color's components by a per-component factor in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -12179,7 +12179,7 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """The Color.scale helper result
+        """Multiply a color's components by a per-component factor in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -12193,7 +12193,7 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """The Color.scale helper result
+        """Multiply a color's components by a per-component factor in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -12208,7 +12208,7 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """The Color.scale helper result
+        """Multiply a color's components by a per-component factor in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -12224,7 +12224,7 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """The Color.scale helper result
+        """Multiply a color's components by a per-component factor in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -12241,7 +12241,7 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """The Color.scale helper result
+        """Multiply a color's components by a per-component factor in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -12259,7 +12259,7 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """The Color.scale helper result
+        """Multiply a color's components by a per-component factor in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -12278,7 +12278,7 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """The Color.scale helper result
+        """Multiply a color's components by a per-component factor in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -12298,7 +12298,7 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """The Color.scale helper result
+        """Multiply a color's components by a per-component factor in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -12319,7 +12319,7 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """The Color.scale helper result
+        """Multiply a color's components by a per-component factor in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -12341,7 +12341,7 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Color.scale helper result
+        """Multiply a color's components by a per-component factor in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -12364,7 +12364,7 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """The Color.scale helper result
+        """Multiply a color's components by a per-component factor in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -12388,7 +12388,7 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """The Color.scale helper result
+        """Multiply a color's components by a per-component factor in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -12413,7 +12413,7 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """The Color.scale helper result
+        """Multiply a color's components by a per-component factor in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -12439,7 +12439,7 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """The Color.scale helper result
+        """Multiply a color's components by a per-component factor in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -12466,7 +12466,7 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """The Color.scale helper result
+        """Multiply a color's components by a per-component factor in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -12494,7 +12494,7 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """The Color.scale helper result
+        """Multiply a color's components by a per-component factor in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -12523,7 +12523,7 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """The Color.scale helper result
+        """Multiply a color's components by a per-component factor in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -12553,7 +12553,7 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """The Color.scale helper result
+        """Multiply a color's components by a per-component factor in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -12584,7 +12584,7 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """The Color.scale helper result
+        """Multiply a color's components by a per-component factor in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -12616,7 +12616,7 @@ class Color:
 
     @overload
     def scale(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """The Color.scale helper result
+        """Multiply a color's components by a per-component factor in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -12649,7 +12649,7 @@ class Color:
 
     @overload
     def scale(self, options: ColorOptions) -> Any:
-        """The Color.scale helper result
+        """Multiply a color's components by a per-component factor in the chosen color space.
 
         Args:
             options: A color helper's typed input.
@@ -12660,7 +12660,7 @@ class Color:
         ...
 
     def scale(self, *args: object, **kwargs: object) -> Any:
-        """The Color.scale helper result
+        """Multiply a color's components by a per-component factor in the chosen color space.
 
         Returns:
             The Color.scale helper result
@@ -12670,7 +12670,7 @@ class Color:
 
     @overload
     def scale_channel(self) -> Any:
-        """The Color.scaleChannel helper result
+        """Multiply every keyframe of a color channel by a per-component factor.
 
         Returns:
             The Color.scaleChannel helper result
@@ -12679,7 +12679,7 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float]) -> Any:
-        """The Color.scaleChannel helper result
+        """Multiply every keyframe of a color channel by a per-component factor.
 
         Args:
             alpha: The target alpha.
@@ -12691,7 +12691,7 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """The Color.scaleChannel helper result
+        """Multiply every keyframe of a color channel by a per-component factor.
 
         Args:
             alpha: The target alpha.
@@ -12704,7 +12704,7 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """The Color.scaleChannel helper result
+        """Multiply every keyframe of a color channel by a per-component factor.
 
         Args:
             alpha: The target alpha.
@@ -12718,7 +12718,7 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """The Color.scaleChannel helper result
+        """Multiply every keyframe of a color channel by a per-component factor.
 
         Args:
             alpha: The target alpha.
@@ -12733,7 +12733,7 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """The Color.scaleChannel helper result
+        """Multiply every keyframe of a color channel by a per-component factor.
 
         Args:
             alpha: The target alpha.
@@ -12749,7 +12749,7 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """The Color.scaleChannel helper result
+        """Multiply every keyframe of a color channel by a per-component factor.
 
         Args:
             alpha: The target alpha.
@@ -12766,7 +12766,7 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """The Color.scaleChannel helper result
+        """Multiply every keyframe of a color channel by a per-component factor.
 
         Args:
             alpha: The target alpha.
@@ -12784,7 +12784,7 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """The Color.scaleChannel helper result
+        """Multiply every keyframe of a color channel by a per-component factor.
 
         Args:
             alpha: The target alpha.
@@ -12803,7 +12803,7 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """The Color.scaleChannel helper result
+        """Multiply every keyframe of a color channel by a per-component factor.
 
         Args:
             alpha: The target alpha.
@@ -12823,7 +12823,7 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """The Color.scaleChannel helper result
+        """Multiply every keyframe of a color channel by a per-component factor.
 
         Args:
             alpha: The target alpha.
@@ -12844,7 +12844,7 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """The Color.scaleChannel helper result
+        """Multiply every keyframe of a color channel by a per-component factor.
 
         Args:
             alpha: The target alpha.
@@ -12866,7 +12866,7 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Color.scaleChannel helper result
+        """Multiply every keyframe of a color channel by a per-component factor.
 
         Args:
             alpha: The target alpha.
@@ -12889,7 +12889,7 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """The Color.scaleChannel helper result
+        """Multiply every keyframe of a color channel by a per-component factor.
 
         Args:
             alpha: The target alpha.
@@ -12913,7 +12913,7 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """The Color.scaleChannel helper result
+        """Multiply every keyframe of a color channel by a per-component factor.
 
         Args:
             alpha: The target alpha.
@@ -12938,7 +12938,7 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """The Color.scaleChannel helper result
+        """Multiply every keyframe of a color channel by a per-component factor.
 
         Args:
             alpha: The target alpha.
@@ -12964,7 +12964,7 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """The Color.scaleChannel helper result
+        """Multiply every keyframe of a color channel by a per-component factor.
 
         Args:
             alpha: The target alpha.
@@ -12991,7 +12991,7 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """The Color.scaleChannel helper result
+        """Multiply every keyframe of a color channel by a per-component factor.
 
         Args:
             alpha: The target alpha.
@@ -13019,7 +13019,7 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """The Color.scaleChannel helper result
+        """Multiply every keyframe of a color channel by a per-component factor.
 
         Args:
             alpha: The target alpha.
@@ -13048,7 +13048,7 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """The Color.scaleChannel helper result
+        """Multiply every keyframe of a color channel by a per-component factor.
 
         Args:
             alpha: The target alpha.
@@ -13078,7 +13078,7 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """The Color.scaleChannel helper result
+        """Multiply every keyframe of a color channel by a per-component factor.
 
         Args:
             alpha: The target alpha.
@@ -13109,7 +13109,7 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """The Color.scaleChannel helper result
+        """Multiply every keyframe of a color channel by a per-component factor.
 
         Args:
             alpha: The target alpha.
@@ -13141,7 +13141,7 @@ class Color:
 
     @overload
     def scale_channel(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """The Color.scaleChannel helper result
+        """Multiply every keyframe of a color channel by a per-component factor.
 
         Args:
             alpha: The target alpha.
@@ -13174,7 +13174,7 @@ class Color:
 
     @overload
     def scale_channel(self, options: ColorOptions) -> Any:
-        """The Color.scaleChannel helper result
+        """Multiply every keyframe of a color channel by a per-component factor.
 
         Args:
             options: A color helper's typed input.
@@ -13185,7 +13185,7 @@ class Color:
         ...
 
     def scale_channel(self, *args: object, **kwargs: object) -> Any:
-        """The Color.scaleChannel helper result
+        """Multiply every keyframe of a color channel by a per-component factor.
 
         Returns:
             The Color.scaleChannel helper result
@@ -13195,7 +13195,7 @@ class Color:
 
     @overload
     def set_component(self) -> Any:
-        """The Color.setComponent helper result
+        """Replace one component of a color in the chosen color space.
 
         Returns:
             The Color.setComponent helper result
@@ -13204,7 +13204,7 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float]) -> Any:
-        """The Color.setComponent helper result
+        """Replace one component of a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -13216,7 +13216,7 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """The Color.setComponent helper result
+        """Replace one component of a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -13229,7 +13229,7 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """The Color.setComponent helper result
+        """Replace one component of a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -13243,7 +13243,7 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """The Color.setComponent helper result
+        """Replace one component of a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -13258,7 +13258,7 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """The Color.setComponent helper result
+        """Replace one component of a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -13274,7 +13274,7 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """The Color.setComponent helper result
+        """Replace one component of a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -13291,7 +13291,7 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """The Color.setComponent helper result
+        """Replace one component of a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -13309,7 +13309,7 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """The Color.setComponent helper result
+        """Replace one component of a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -13328,7 +13328,7 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """The Color.setComponent helper result
+        """Replace one component of a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -13348,7 +13348,7 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """The Color.setComponent helper result
+        """Replace one component of a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -13369,7 +13369,7 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """The Color.setComponent helper result
+        """Replace one component of a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -13391,7 +13391,7 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Color.setComponent helper result
+        """Replace one component of a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -13414,7 +13414,7 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """The Color.setComponent helper result
+        """Replace one component of a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -13438,7 +13438,7 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """The Color.setComponent helper result
+        """Replace one component of a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -13463,7 +13463,7 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """The Color.setComponent helper result
+        """Replace one component of a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -13489,7 +13489,7 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """The Color.setComponent helper result
+        """Replace one component of a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -13516,7 +13516,7 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """The Color.setComponent helper result
+        """Replace one component of a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -13544,7 +13544,7 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """The Color.setComponent helper result
+        """Replace one component of a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -13573,7 +13573,7 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """The Color.setComponent helper result
+        """Replace one component of a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -13603,7 +13603,7 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """The Color.setComponent helper result
+        """Replace one component of a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -13634,7 +13634,7 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """The Color.setComponent helper result
+        """Replace one component of a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -13666,7 +13666,7 @@ class Color:
 
     @overload
     def set_component(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """The Color.setComponent helper result
+        """Replace one component of a color in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -13699,7 +13699,7 @@ class Color:
 
     @overload
     def set_component(self, options: ColorOptions) -> Any:
-        """The Color.setComponent helper result
+        """Replace one component of a color in the chosen color space.
 
         Args:
             options: A color helper's typed input.
@@ -13710,7 +13710,7 @@ class Color:
         ...
 
     def set_component(self, *args: object, **kwargs: object) -> Any:
-        """The Color.setComponent helper result
+        """Replace one component of a color in the chosen color space.
 
         Returns:
             The Color.setComponent helper result
@@ -13720,7 +13720,7 @@ class Color:
 
     @overload
     def shade(self) -> Any:
-        """The Color.shade helper result
+        """Mix a color toward black by the given weight.
 
         Returns:
             The Color.shade helper result
@@ -13729,7 +13729,7 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float]) -> Any:
-        """The Color.shade helper result
+        """Mix a color toward black by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -13741,7 +13741,7 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """The Color.shade helper result
+        """Mix a color toward black by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -13754,7 +13754,7 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """The Color.shade helper result
+        """Mix a color toward black by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -13768,7 +13768,7 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """The Color.shade helper result
+        """Mix a color toward black by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -13783,7 +13783,7 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """The Color.shade helper result
+        """Mix a color toward black by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -13799,7 +13799,7 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """The Color.shade helper result
+        """Mix a color toward black by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -13816,7 +13816,7 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """The Color.shade helper result
+        """Mix a color toward black by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -13834,7 +13834,7 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """The Color.shade helper result
+        """Mix a color toward black by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -13853,7 +13853,7 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """The Color.shade helper result
+        """Mix a color toward black by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -13873,7 +13873,7 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """The Color.shade helper result
+        """Mix a color toward black by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -13894,7 +13894,7 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """The Color.shade helper result
+        """Mix a color toward black by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -13916,7 +13916,7 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Color.shade helper result
+        """Mix a color toward black by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -13939,7 +13939,7 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """The Color.shade helper result
+        """Mix a color toward black by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -13963,7 +13963,7 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """The Color.shade helper result
+        """Mix a color toward black by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -13988,7 +13988,7 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """The Color.shade helper result
+        """Mix a color toward black by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -14014,7 +14014,7 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """The Color.shade helper result
+        """Mix a color toward black by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -14041,7 +14041,7 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """The Color.shade helper result
+        """Mix a color toward black by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -14069,7 +14069,7 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """The Color.shade helper result
+        """Mix a color toward black by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -14098,7 +14098,7 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """The Color.shade helper result
+        """Mix a color toward black by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -14128,7 +14128,7 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """The Color.shade helper result
+        """Mix a color toward black by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -14159,7 +14159,7 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """The Color.shade helper result
+        """Mix a color toward black by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -14191,7 +14191,7 @@ class Color:
 
     @overload
     def shade(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """The Color.shade helper result
+        """Mix a color toward black by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -14224,7 +14224,7 @@ class Color:
 
     @overload
     def shade(self, options: ColorOptions) -> Any:
-        """The Color.shade helper result
+        """Mix a color toward black by the given weight.
 
         Args:
             options: A color helper's typed input.
@@ -14235,7 +14235,7 @@ class Color:
         ...
 
     def shade(self, *args: object, **kwargs: object) -> Any:
-        """The Color.shade helper result
+        """Mix a color toward black by the given weight.
 
         Returns:
             The Color.shade helper result
@@ -14245,7 +14245,7 @@ class Color:
 
     @overload
     def tint(self) -> Any:
-        """The Color.tint helper result
+        """Mix a color toward white by the given weight.
 
         Returns:
             The Color.tint helper result
@@ -14254,7 +14254,7 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float]) -> Any:
-        """The Color.tint helper result
+        """Mix a color toward white by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -14266,7 +14266,7 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """The Color.tint helper result
+        """Mix a color toward white by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -14279,7 +14279,7 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """The Color.tint helper result
+        """Mix a color toward white by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -14293,7 +14293,7 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """The Color.tint helper result
+        """Mix a color toward white by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -14308,7 +14308,7 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """The Color.tint helper result
+        """Mix a color toward white by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -14324,7 +14324,7 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """The Color.tint helper result
+        """Mix a color toward white by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -14341,7 +14341,7 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """The Color.tint helper result
+        """Mix a color toward white by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -14359,7 +14359,7 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """The Color.tint helper result
+        """Mix a color toward white by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -14378,7 +14378,7 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """The Color.tint helper result
+        """Mix a color toward white by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -14398,7 +14398,7 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """The Color.tint helper result
+        """Mix a color toward white by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -14419,7 +14419,7 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """The Color.tint helper result
+        """Mix a color toward white by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -14441,7 +14441,7 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Color.tint helper result
+        """Mix a color toward white by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -14464,7 +14464,7 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """The Color.tint helper result
+        """Mix a color toward white by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -14488,7 +14488,7 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """The Color.tint helper result
+        """Mix a color toward white by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -14513,7 +14513,7 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """The Color.tint helper result
+        """Mix a color toward white by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -14539,7 +14539,7 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """The Color.tint helper result
+        """Mix a color toward white by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -14566,7 +14566,7 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """The Color.tint helper result
+        """Mix a color toward white by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -14594,7 +14594,7 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """The Color.tint helper result
+        """Mix a color toward white by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -14623,7 +14623,7 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """The Color.tint helper result
+        """Mix a color toward white by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -14653,7 +14653,7 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """The Color.tint helper result
+        """Mix a color toward white by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -14684,7 +14684,7 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """The Color.tint helper result
+        """Mix a color toward white by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -14716,7 +14716,7 @@ class Color:
 
     @overload
     def tint(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """The Color.tint helper result
+        """Mix a color toward white by the given weight.
 
         Args:
             alpha: The target alpha.
@@ -14749,7 +14749,7 @@ class Color:
 
     @overload
     def tint(self, options: ColorOptions) -> Any:
-        """The Color.tint helper result
+        """Mix a color toward white by the given weight.
 
         Args:
             options: A color helper's typed input.
@@ -14760,7 +14760,7 @@ class Color:
         ...
 
     def tint(self, *args: object, **kwargs: object) -> Any:
-        """The Color.tint helper result
+        """Mix a color toward white by the given weight.
 
         Returns:
             The Color.tint helper result
@@ -14770,7 +14770,7 @@ class Color:
 
     @overload
     def to_space(self) -> Any:
-        """The Color.toSpace helper result
+        """Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
         Returns:
             The Color.toSpace helper result
@@ -14779,7 +14779,7 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float]) -> Any:
-        """The Color.toSpace helper result
+        """Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -14791,7 +14791,7 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """The Color.toSpace helper result
+        """Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -14804,7 +14804,7 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """The Color.toSpace helper result
+        """Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -14818,7 +14818,7 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """The Color.toSpace helper result
+        """Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -14833,7 +14833,7 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """The Color.toSpace helper result
+        """Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -14849,7 +14849,7 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """The Color.toSpace helper result
+        """Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -14866,7 +14866,7 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """The Color.toSpace helper result
+        """Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -14884,7 +14884,7 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """The Color.toSpace helper result
+        """Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -14903,7 +14903,7 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """The Color.toSpace helper result
+        """Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -14923,7 +14923,7 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """The Color.toSpace helper result
+        """Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -14944,7 +14944,7 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """The Color.toSpace helper result
+        """Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -14966,7 +14966,7 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Color.toSpace helper result
+        """Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -14989,7 +14989,7 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """The Color.toSpace helper result
+        """Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -15013,7 +15013,7 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """The Color.toSpace helper result
+        """Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -15038,7 +15038,7 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """The Color.toSpace helper result
+        """Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -15064,7 +15064,7 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """The Color.toSpace helper result
+        """Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -15091,7 +15091,7 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """The Color.toSpace helper result
+        """Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -15119,7 +15119,7 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """The Color.toSpace helper result
+        """Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -15148,7 +15148,7 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """The Color.toSpace helper result
+        """Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -15178,7 +15178,7 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """The Color.toSpace helper result
+        """Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -15209,7 +15209,7 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """The Color.toSpace helper result
+        """Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -15241,7 +15241,7 @@ class Color:
 
     @overload
     def to_space(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """The Color.toSpace helper result
+        """Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
         Args:
             alpha: The target alpha.
@@ -15274,7 +15274,7 @@ class Color:
 
     @overload
     def to_space(self, options: ColorOptions) -> Any:
-        """The Color.toSpace helper result
+        """Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
         Args:
             options: A color helper's typed input.
@@ -15285,7 +15285,7 @@ class Color:
         ...
 
     def to_space(self, *args: object, **kwargs: object) -> Any:
-        """The Color.toSpace helper result
+        """Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
         Returns:
             The Color.toSpace helper result
@@ -15295,7 +15295,7 @@ class Color:
 
     @overload
     def transparentize(self) -> Any:
-        """The Color.transparentize helper result
+        """Decrease a color's alpha channel by the given amount.
 
         Returns:
             The Color.transparentize helper result
@@ -15304,7 +15304,7 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float]) -> Any:
-        """The Color.transparentize helper result
+        """Decrease a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -15316,7 +15316,7 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """The Color.transparentize helper result
+        """Decrease a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -15329,7 +15329,7 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """The Color.transparentize helper result
+        """Decrease a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -15343,7 +15343,7 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """The Color.transparentize helper result
+        """Decrease a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -15358,7 +15358,7 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """The Color.transparentize helper result
+        """Decrease a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -15374,7 +15374,7 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """The Color.transparentize helper result
+        """Decrease a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -15391,7 +15391,7 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """The Color.transparentize helper result
+        """Decrease a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -15409,7 +15409,7 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """The Color.transparentize helper result
+        """Decrease a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -15428,7 +15428,7 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """The Color.transparentize helper result
+        """Decrease a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -15448,7 +15448,7 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """The Color.transparentize helper result
+        """Decrease a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -15469,7 +15469,7 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """The Color.transparentize helper result
+        """Decrease a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -15491,7 +15491,7 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Color.transparentize helper result
+        """Decrease a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -15514,7 +15514,7 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """The Color.transparentize helper result
+        """Decrease a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -15538,7 +15538,7 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """The Color.transparentize helper result
+        """Decrease a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -15563,7 +15563,7 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """The Color.transparentize helper result
+        """Decrease a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -15589,7 +15589,7 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """The Color.transparentize helper result
+        """Decrease a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -15616,7 +15616,7 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """The Color.transparentize helper result
+        """Decrease a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -15644,7 +15644,7 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """The Color.transparentize helper result
+        """Decrease a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -15673,7 +15673,7 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """The Color.transparentize helper result
+        """Decrease a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -15703,7 +15703,7 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """The Color.transparentize helper result
+        """Decrease a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -15734,7 +15734,7 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """The Color.transparentize helper result
+        """Decrease a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -15766,7 +15766,7 @@ class Color:
 
     @overload
     def transparentize(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """The Color.transparentize helper result
+        """Decrease a color's alpha channel by the given amount.
 
         Args:
             alpha: The target alpha.
@@ -15799,7 +15799,7 @@ class Color:
 
     @overload
     def transparentize(self, options: ColorOptions) -> Any:
-        """The Color.transparentize helper result
+        """Decrease a color's alpha channel by the given amount.
 
         Args:
             options: A color helper's typed input.
@@ -15810,7 +15810,7 @@ class Color:
         ...
 
     def transparentize(self, *args: object, **kwargs: object) -> Any:
-        """The Color.transparentize helper result
+        """Decrease a color's alpha channel by the given amount.
 
         Returns:
             The Color.transparentize helper result
@@ -15820,7 +15820,7 @@ class Color:
 
     @overload
     def with_alpha(self) -> Any:
-        """The Color.withAlpha helper result
+        """Return a color with its alpha channel set to the given value.
 
         Returns:
             The Color.withAlpha helper result
@@ -15829,7 +15829,7 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float]) -> Any:
-        """The Color.withAlpha helper result
+        """Return a color with its alpha channel set to the given value.
 
         Args:
             alpha: The target alpha.
@@ -15841,7 +15841,7 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float]) -> Any:
-        """The Color.withAlpha helper result
+        """Return a color with its alpha channel set to the given value.
 
         Args:
             alpha: The target alpha.
@@ -15854,7 +15854,7 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any]) -> Any:
-        """The Color.withAlpha helper result
+        """Return a color with its alpha channel set to the given value.
 
         Args:
             alpha: The target alpha.
@@ -15868,7 +15868,7 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4]) -> Any:
-        """The Color.withAlpha helper result
+        """Return a color with its alpha channel set to the given value.
 
         Args:
             alpha: The target alpha.
@@ -15883,7 +15883,7 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int]) -> Any:
-        """The Color.withAlpha helper result
+        """Return a color with its alpha channel set to the given value.
 
         Args:
             alpha: The target alpha.
@@ -15899,7 +15899,7 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int]) -> Any:
-        """The Color.withAlpha helper result
+        """Return a color with its alpha channel set to the given value.
 
         Args:
             alpha: The target alpha.
@@ -15916,7 +15916,7 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float]) -> Any:
-        """The Color.withAlpha helper result
+        """Return a color with its alpha channel set to the given value.
 
         Args:
             alpha: The target alpha.
@@ -15934,7 +15934,7 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any]) -> Any:
-        """The Color.withAlpha helper result
+        """Return a color with its alpha channel set to the given value.
 
         Args:
             alpha: The target alpha.
@@ -15953,7 +15953,7 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float]) -> Any:
-        """The Color.withAlpha helper result
+        """Return a color with its alpha channel set to the given value.
 
         Args:
             alpha: The target alpha.
@@ -15973,7 +15973,7 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any]) -> Any:
-        """The Color.withAlpha helper result
+        """Return a color with its alpha channel set to the given value.
 
         Args:
             alpha: The target alpha.
@@ -15994,7 +15994,7 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any]) -> Any:
-        """The Color.withAlpha helper result
+        """Return a color with its alpha channel set to the given value.
 
         Args:
             alpha: The target alpha.
@@ -16016,7 +16016,7 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Color.withAlpha helper result
+        """Return a color with its alpha channel set to the given value.
 
         Args:
             alpha: The target alpha.
@@ -16039,7 +16039,7 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str]) -> Any:
-        """The Color.withAlpha helper result
+        """Return a color with its alpha channel set to the given value.
 
         Args:
             alpha: The target alpha.
@@ -16063,7 +16063,7 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4]) -> Any:
-        """The Color.withAlpha helper result
+        """Return a color with its alpha channel set to the given value.
 
         Args:
             alpha: The target alpha.
@@ -16088,7 +16088,7 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool]) -> Any:
-        """The Color.withAlpha helper result
+        """Return a color with its alpha channel set to the given value.
 
         Args:
             alpha: The target alpha.
@@ -16114,7 +16114,7 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int]) -> Any:
-        """The Color.withAlpha helper result
+        """Return a color with its alpha channel set to the given value.
 
         Args:
             alpha: The target alpha.
@@ -16141,7 +16141,7 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str]) -> Any:
-        """The Color.withAlpha helper result
+        """Return a color with its alpha channel set to the given value.
 
         Args:
             alpha: The target alpha.
@@ -16169,7 +16169,7 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float]) -> Any:
-        """The Color.withAlpha helper result
+        """Return a color with its alpha channel set to the given value.
 
         Args:
             alpha: The target alpha.
@@ -16198,7 +16198,7 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]]) -> Any:
-        """The Color.withAlpha helper result
+        """Return a color with its alpha channel set to the given value.
 
         Args:
             alpha: The target alpha.
@@ -16228,7 +16228,7 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float]) -> Any:
-        """The Color.withAlpha helper result
+        """Return a color with its alpha channel set to the given value.
 
         Args:
             alpha: The target alpha.
@@ -16259,7 +16259,7 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any]) -> Any:
-        """The Color.withAlpha helper result
+        """Return a color with its alpha channel set to the given value.
 
         Args:
             alpha: The target alpha.
@@ -16291,7 +16291,7 @@ class Color:
 
     @overload
     def with_alpha(self, alpha: Optional[float], amount: Optional[float], channel: Optional[Any], color: Optional[Color4], component: Optional[int], count: Optional[int], degrees: Optional[float], delta: Optional[Any], end: Optional[float], factor: Optional[Any], max: Optional[Any], min: Optional[Any], op: Optional[str], other: Optional[Color4], repeat: Optional[bool], seed: Optional[int], space: Optional[str], start: Optional[float], stops: Optional[List[ColorStopInput]], t: Optional[float], value: Optional[Any], weight: Optional[float]) -> Any:
-        """The Color.withAlpha helper result
+        """Return a color with its alpha channel set to the given value.
 
         Args:
             alpha: The target alpha.
@@ -16324,7 +16324,7 @@ class Color:
 
     @overload
     def with_alpha(self, options: ColorOptions) -> Any:
-        """The Color.withAlpha helper result
+        """Return a color with its alpha channel set to the given value.
 
         Args:
             options: A color helper's typed input.
@@ -16335,7 +16335,7 @@ class Color:
         ...
 
     def with_alpha(self, *args: object, **kwargs: object) -> Any:
-        """The Color.withAlpha helper result
+        """Return a color with its alpha channel set to the given value.
 
         Returns:
             The Color.withAlpha helper result

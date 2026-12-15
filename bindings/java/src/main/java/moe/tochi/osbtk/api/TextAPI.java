@@ -144,8 +144,8 @@ public class TextAPI {
     }
 
     /**
-     * The laid-out glyphs
-     * 
+     * Lay out text against a bitmap glyph atlas and return positioned glyphs.
+     * Lay out text against a bitmap glyph atlas and return positioned glyphs.
      * @param textLayoutRequest  (required)
      * @return TextLayoutResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -162,8 +162,8 @@ public class TextAPI {
     }
 
     /**
-     * The laid-out glyphs
-     * 
+     * Lay out text against a bitmap glyph atlas and return positioned glyphs.
+     * Lay out text against a bitmap glyph atlas and return positioned glyphs.
      * @param textLayoutRequest  (required)
      * @return ApiResponse&lt;TextLayoutResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -181,8 +181,8 @@ public class TextAPI {
     }
 
     /**
-     * The laid-out glyphs (asynchronously)
-     * 
+     * Lay out text against a bitmap glyph atlas and return positioned glyphs. (asynchronously)
+     * Lay out text against a bitmap glyph atlas and return positioned glyphs.
      * @param textLayoutRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -271,8 +271,8 @@ public class TextAPI {
     }
 
     /**
-     * A text node ready for a scene
-     * 
+     * Create a 3D text node ready to add to a scene from laid-out glyphs.
+     * Create a 3D text node ready to add to a scene from laid-out glyphs.
      * @param textLayoutRequest  (required)
      * @return Node3dInput
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -289,8 +289,8 @@ public class TextAPI {
     }
 
     /**
-     * A text node ready for a scene
-     * 
+     * Create a 3D text node ready to add to a scene from laid-out glyphs.
+     * Create a 3D text node ready to add to a scene from laid-out glyphs.
      * @param textLayoutRequest  (required)
      * @return ApiResponse&lt;Node3dInput&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -308,8 +308,8 @@ public class TextAPI {
     }
 
     /**
-     * A text node ready for a scene (asynchronously)
-     * 
+     * Create a 3D text node ready to add to a scene from laid-out glyphs. (asynchronously)
+     * Create a 3D text node ready to add to a scene from laid-out glyphs.
      * @param textLayoutRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

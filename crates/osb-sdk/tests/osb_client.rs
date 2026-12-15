@@ -421,7 +421,7 @@ fn drives_the_osb_client_runtime_clients() {
                 layer: None,
             })
             .unwrap();
-        let mut child = layer.create_segment().unwrap();
+        let mut child = layer.create_group().unwrap();
         child
             .create_sprite(CreateSpriteOptions {
                 path: "sb/child.png".to_string(),
@@ -434,6 +434,73 @@ fn drives_the_osb_client_runtime_clients() {
     let mut generator = runtime.generator();
     assert_eq!(generator.sprite_count().unwrap(), 2);
     assert!(!generator.storyboard().unwrap().layers.is_empty());
+}
+
+#[test]
+fn creates_layers_with_osb_layer_and_rejects_duplicates() {
+    let mut runtime = Runtime::new(640.0, 480.0);
+    let created = {
+        let mut generator = runtime.generator();
+        let created = generator
+            .create_layer(LayerHandleOptions {
+                name: "Lyrics".to_string(),
+                osb_layer: Some(models::OsbLayer::Overlay),
+            })
+            .unwrap();
+        let duplicate = generator.create_layer(LayerHandleOptions {
+            name: "Lyrics".to_string(),
+            osb_layer: Some(models::OsbLayer::Pass),
+        });
+        assert!(duplicate
+            .unwrap_err()
+            .to_string()
+            .contains("already exists"));
+        assert!(generator
+            .create_layer(LayerHandleOptions {
+                name: "Foreground".to_string(),
+                osb_layer: None,
+            })
+            .is_err());
+        let hud = generator
+            .layer_handle(LayerHandleOptions {
+                name: "Hud".to_string(),
+                osb_layer: Some(models::OsbLayer::Pass),
+            })
+            .unwrap();
+        let hud_again = generator
+            .get_layer(LayerHandleOptions {
+                name: "Hud".to_string(),
+                osb_layer: Some(models::OsbLayer::Fail),
+            })
+            .unwrap();
+        assert_eq!(hud_again, hud);
+        created
+    };
+
+    let _custom = runtime
+        .create_layer("Custom", Some(models::OsbLayer::Background))
+        .unwrap();
+
+    let storyboard = runtime.generator().storyboard().unwrap();
+    let lyrics = storyboard
+        .layers
+        .iter()
+        .find(|layer| layer.identifier == "Lyrics")
+        .unwrap();
+    assert_eq!(lyrics.osb_layer, models::OsbLayer::Overlay);
+    let hud = storyboard
+        .layers
+        .iter()
+        .find(|layer| layer.identifier == "Hud")
+        .unwrap();
+    assert_eq!(hud.osb_layer, models::OsbLayer::Pass);
+    let custom = storyboard
+        .layers
+        .iter()
+        .find(|layer| layer.identifier == "Custom")
+        .unwrap();
+    assert_eq!(custom.osb_layer, models::OsbLayer::Background);
+    assert!(created >= 0);
 }
 
 #[test]

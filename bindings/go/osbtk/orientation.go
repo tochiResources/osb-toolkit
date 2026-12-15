@@ -37,7 +37,9 @@ func (r OrientationAPIResolveRequest) Execute() (*ResolvedSpriteOutput, *http.Re
 }
 
 /*
-Resolve The resolved screen rotation and scale
+Resolve Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
+
+Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OrientationAPIResolveRequest

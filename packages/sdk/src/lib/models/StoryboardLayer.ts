@@ -36,21 +36,21 @@ import {
 } from './StoryboardSample';
 
 /**
- * A layer/segment with its sprites and samples.
+ * A layer or group with its sprites and samples.
  * @export
  * @interface StoryboardLayer
  */
 export interface StoryboardLayer {
     /**
-     * The layer/segment identifier (`""` for an anonymous segment).
+     * The layer/group identifier (`""` for an anonymous group).
      */
     identifier: string;
     /**
-     * The osu! layer this segment belongs to.
+     * The osu! layer this layer or group belongs to.
      */
     osbLayer: OsbLayer;
     /**
-     * Whether the segment's children are emitted in reverse order.
+     * Whether the group's children are emitted in reverse order.
      */
     reverseDepth: boolean;
     /**

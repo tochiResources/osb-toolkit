@@ -24,7 +24,7 @@ func IsLine3d(value any) bool {
 	return ok
 }
 
-// Create: A new 3D line node
+// Create: Create a 3D line node referencing a line texture with optional origin and bitmap size.
 //
 // ctx: The request context.
 // options: A `Line3d.create` request.
@@ -41,7 +41,7 @@ func (c *Line3d) Create(ctx context.Context, options osbClient.Line3dCreateOptio
 	return c.api.Create(ctx).Line3dCreateRequest(*body).Execute()
 }
 
-// CreateEx: A new extended 3D line node
+// CreateEx: Create an extended 3D line node with separate cap, edge and thickness settings.
 //
 // ctx: The request context.
 // options: A `Line3d.createEx` request (extended line with separate start/end thickness).

@@ -24,7 +24,7 @@ func IsColor(value any) bool {
 	return ok
 }
 
-// AdjustHue: The Color.adjustHue helper result
+// AdjustHue: Rotate a color's HSL hue by the given angle in degrees.
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -105,7 +105,7 @@ func (c *Color) AdjustHue(ctx context.Context, options osbClient.ColorOptions) (
 	return value.Value, resp, nil
 }
 
-// Apply: The Color.apply helper result
+// Apply: Apply a named color operation to a single color.
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -186,7 +186,7 @@ func (c *Color) Apply(ctx context.Context, options osbClient.ColorOptions) (any,
 	return value.Value, resp, nil
 }
 
-// ApplyChannel: The Color.applyChannel helper result
+// ApplyChannel: Apply a named color operation to every keyframe in a color channel.
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -267,7 +267,7 @@ func (c *Color) ApplyChannel(ctx context.Context, options osbClient.ColorOptions
 	return value.Value, resp, nil
 }
 
-// Call: The color helper result
+// Call: Dispatch a raw color helper by name.
 //
 // ctx: The request context.
 // options: A motion-graphics helper call: a helper `name` plus its input.
@@ -285,7 +285,7 @@ func (c *Color) Call(ctx context.Context, options osbClient.HelperOptions) (any,
 	return value.Value, resp, nil
 }
 
-// Complement: The Color.complement helper result
+// Complement: Return the color with its HSL hue rotated by 180 degrees.
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -366,7 +366,7 @@ func (c *Color) Complement(ctx context.Context, options osbClient.ColorOptions) 
 	return value.Value, resp, nil
 }
 
-// Darken: The Color.darken helper result
+// Darken: Reduce a color's HSL lightness by the given amount.
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -447,7 +447,7 @@ func (c *Color) Darken(ctx context.Context, options osbClient.ColorOptions) (any
 	return value.Value, resp, nil
 }
 
-// Desaturate: The Color.desaturate helper result
+// Desaturate: Reduce a color's HSL saturation by the given amount.
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -528,7 +528,7 @@ func (c *Color) Desaturate(ctx context.Context, options osbClient.ColorOptions) 
 	return value.Value, resp, nil
 }
 
-// Fade: The Color.fade helper result
+// Fade: Set a color's alpha channel to the given alpha value.
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -609,7 +609,7 @@ func (c *Color) Fade(ctx context.Context, options osbClient.ColorOptions) (any, 
 	return value.Value, resp, nil
 }
 
-// FadeIn: The Color.fadeIn helper result
+// FadeIn: Raise a color's alpha channel by the given amount.
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -690,7 +690,7 @@ func (c *Color) FadeIn(ctx context.Context, options osbClient.ColorOptions) (any
 	return value.Value, resp, nil
 }
 
-// FadeOut: The Color.fadeOut helper result
+// FadeOut: Lower a color's alpha channel by the given amount.
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -771,7 +771,7 @@ func (c *Color) FadeOut(ctx context.Context, options osbClient.ColorOptions) (an
 	return value.Value, resp, nil
 }
 
-// FromSpace: The Color.fromSpace helper result
+// FromSpace: Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -852,7 +852,7 @@ func (c *Color) FromSpace(ctx context.Context, options osbClient.ColorOptions) (
 	return value.Value, resp, nil
 }
 
-// Gradient: The Color.gradient helper result
+// Gradient: Sample a multi-stop gradient at a normalized time in the chosen color space.
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -933,7 +933,7 @@ func (c *Color) Gradient(ctx context.Context, options osbClient.ColorOptions) (a
 	return value.Value, resp, nil
 }
 
-// GradientChannel: The Color.gradientChannel helper result
+// GradientChannel: Build a color keyframe channel by sampling a gradient across a time range.
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -1014,7 +1014,7 @@ func (c *Color) GradientChannel(ctx context.Context, options osbClient.ColorOpti
 	return value.Value, resp, nil
 }
 
-// Grayscale: The Color.grayscale helper result
+// Grayscale: Drop HSL saturation to zero while preserving lightness and alpha.
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -1095,7 +1095,7 @@ func (c *Color) Grayscale(ctx context.Context, options osbClient.ColorOptions) (
 	return value.Value, resp, nil
 }
 
-// Invert: The Color.invert helper result
+// Invert: Invert RGB channels while keeping alpha unchanged.
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -1176,7 +1176,7 @@ func (c *Color) Invert(ctx context.Context, options osbClient.ColorOptions) (any
 	return value.Value, resp, nil
 }
 
-// Lighten: The Color.lighten helper result
+// Lighten: Raise a color's HSL lightness by the given amount.
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -1257,7 +1257,7 @@ func (c *Color) Lighten(ctx context.Context, options osbClient.ColorOptions) (an
 	return value.Value, resp, nil
 }
 
-// Mix: The Color.mix helper result
+// Mix: Blend two colors using a weighted mix that accounts for alpha.
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -1338,7 +1338,7 @@ func (c *Color) Mix(ctx context.Context, options osbClient.ColorOptions) (any, *
 	return value.Value, resp, nil
 }
 
-// Offset: The Color.offset helper result
+// Offset: Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -1419,7 +1419,7 @@ func (c *Color) Offset(ctx context.Context, options osbClient.ColorOptions) (any
 	return value.Value, resp, nil
 }
 
-// OffsetChannel: The Color.offsetChannel helper result
+// OffsetChannel: Offset every keyframe in a color channel by a per-component delta.
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -1500,7 +1500,7 @@ func (c *Color) OffsetChannel(ctx context.Context, options osbClient.ColorOption
 	return value.Value, resp, nil
 }
 
-// Opacify: The Color.opacify helper result
+// Opacify: Increase a color's alpha channel by the given amount.
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -1581,7 +1581,7 @@ func (c *Color) Opacify(ctx context.Context, options osbClient.ColorOptions) (an
 	return value.Value, resp, nil
 }
 
-// Randomize: The Color.randomize helper result
+// Randomize: Jitter a color's components within seeded per-component ranges in the chosen space.
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -1662,7 +1662,7 @@ func (c *Color) Randomize(ctx context.Context, options osbClient.ColorOptions) (
 	return value.Value, resp, nil
 }
 
-// RandomizeChannel: The Color.randomizeChannel helper result
+// RandomizeChannel: Jitter every keyframe of a color channel within seeded per-component ranges.
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -1743,7 +1743,7 @@ func (c *Color) RandomizeChannel(ctx context.Context, options osbClient.ColorOpt
 	return value.Value, resp, nil
 }
 
-// RotateHue: The Color.rotateHue helper result
+// RotateHue: Rotate a color's HSL hue by the given angle in degrees.
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -1824,7 +1824,7 @@ func (c *Color) RotateHue(ctx context.Context, options osbClient.ColorOptions) (
 	return value.Value, resp, nil
 }
 
-// Saturate: The Color.saturate helper result
+// Saturate: Raise a color's HSL saturation by the given amount.
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -1905,7 +1905,7 @@ func (c *Color) Saturate(ctx context.Context, options osbClient.ColorOptions) (a
 	return value.Value, resp, nil
 }
 
-// Scale: The Color.scale helper result
+// Scale: Multiply a color's components by a per-component factor in the chosen color space.
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -1986,7 +1986,7 @@ func (c *Color) Scale(ctx context.Context, options osbClient.ColorOptions) (any,
 	return value.Value, resp, nil
 }
 
-// ScaleChannel: The Color.scaleChannel helper result
+// ScaleChannel: Multiply every keyframe of a color channel by a per-component factor.
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -2067,7 +2067,7 @@ func (c *Color) ScaleChannel(ctx context.Context, options osbClient.ColorOptions
 	return value.Value, resp, nil
 }
 
-// SetComponent: The Color.setComponent helper result
+// SetComponent: Replace one component of a color in the chosen color space.
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -2148,7 +2148,7 @@ func (c *Color) SetComponent(ctx context.Context, options osbClient.ColorOptions
 	return value.Value, resp, nil
 }
 
-// Shade: The Color.shade helper result
+// Shade: Mix a color toward black by the given weight.
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -2229,7 +2229,7 @@ func (c *Color) Shade(ctx context.Context, options osbClient.ColorOptions) (any,
 	return value.Value, resp, nil
 }
 
-// Tint: The Color.tint helper result
+// Tint: Mix a color toward white by the given weight.
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -2310,7 +2310,7 @@ func (c *Color) Tint(ctx context.Context, options osbClient.ColorOptions) (any, 
 	return value.Value, resp, nil
 }
 
-// ToSpace: The Color.toSpace helper result
+// ToSpace: Convert a color to an (x, y, z, w) tuple in the chosen color space.
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -2391,7 +2391,7 @@ func (c *Color) ToSpace(ctx context.Context, options osbClient.ColorOptions) (an
 	return value.Value, resp, nil
 }
 
-// Transparentize: The Color.transparentize helper result
+// Transparentize: Decrease a color's alpha channel by the given amount.
 //
 // ctx: The request context.
 // options: A color helper's typed input.
@@ -2472,7 +2472,7 @@ func (c *Color) Transparentize(ctx context.Context, options osbClient.ColorOptio
 	return value.Value, resp, nil
 }
 
-// WithAlpha: The Color.withAlpha helper result
+// WithAlpha: Return a color with its alpha channel set to the given value.
 //
 // ctx: The request context.
 // options: A color helper's typed input.

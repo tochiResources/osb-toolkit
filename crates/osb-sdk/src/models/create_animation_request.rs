@@ -28,7 +28,7 @@ pub struct CreateAnimationRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub layer: Option<Option<String>>,
-    /// The target segment handle (takes precedence over `layer`).
+    /// The target group handle (takes precedence over `layer`).
     #[serde(
         rename = "layerHandle",
         default,

@@ -37,7 +37,9 @@ func (r ControlPointAPIBpmRequest) Execute() (*ScalarResult, *http.Response, err
 }
 
 /*
-Bpm The BPM for the control point
+Bpm Return the control point's effective beats per minute.
+
+Return the control point's effective beats per minute.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ControlPointAPIBpmRequest
@@ -146,7 +148,9 @@ func (r ControlPointAPIIsInheritedRequest) Execute() (*BoolResult, *http.Respons
 }
 
 /*
-IsInherited Whether the control point is inherited
+IsInherited Return whether the control point is inherited rather than a red timing point.
+
+Return whether the control point is inherited rather than a red timing point.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ControlPointAPIIsInheritedRequest

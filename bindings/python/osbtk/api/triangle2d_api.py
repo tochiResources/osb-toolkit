@@ -53,8 +53,9 @@ class Triangle2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Node2dInput:
-        """A new 2D triangle node
+        """Create a 2D triangle node with optional texture, origin and bitmap size.
 
+        Create a 2D triangle node with optional texture, origin and bitmap size.
 
         :param triangle2d_create_request: (required)
         :type triangle2d_create_request: Triangle2dCreateRequest
@@ -119,8 +120,9 @@ class Triangle2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Node2dInput]:
-        """A new 2D triangle node
+        """Create a 2D triangle node with optional texture, origin and bitmap size.
 
+        Create a 2D triangle node with optional texture, origin and bitmap size.
 
         :param triangle2d_create_request: (required)
         :type triangle2d_create_request: Triangle2dCreateRequest
@@ -185,8 +187,9 @@ class Triangle2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """A new 2D triangle node
+        """Create a 2D triangle node with optional texture, origin and bitmap size.
 
+        Create a 2D triangle node with optional texture, origin and bitmap size.
 
         :param triangle2d_create_request: (required)
         :type triangle2d_create_request: Triangle2dCreateRequest

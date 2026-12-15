@@ -30,18 +30,21 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// A new 2D sprite node
+        /// Create a 2D sprite node with a texture path, origin and optional position.
         /// </summary>
+        /// <remarks>
+        /// Create a 2D sprite node with a texture path, origin and optional position.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dCreateSpriteRequest"></param>
         /// <returns>Node2dInput</returns>
         Node2dInput Create(Scene2dCreateSpriteRequest scene2dCreateSpriteRequest);
 
         /// <summary>
-        /// A new 2D sprite node
+        /// Create a 2D sprite node with a texture path, origin and optional position.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create a 2D sprite node with a texture path, origin and optional position.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dCreateSpriteRequest"></param>
@@ -56,10 +59,10 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// A new 2D sprite node
+        /// Create a 2D sprite node with a texture path, origin and optional position.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create a 2D sprite node with a texture path, origin and optional position.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dCreateSpriteRequest"></param>
@@ -68,10 +71,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Node2dInput> CreateAsync(Scene2dCreateSpriteRequest scene2dCreateSpriteRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// A new 2D sprite node
+        /// Create a 2D sprite node with a texture path, origin and optional position.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create a 2D sprite node with a texture path, origin and optional position.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dCreateSpriteRequest"></param>
@@ -291,7 +294,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// A new 2D sprite node 
+        /// Create a 2D sprite node with a texture path, origin and optional position. Create a 2D sprite node with a texture path, origin and optional position.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dCreateSpriteRequest"></param>
@@ -303,7 +306,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// A new 2D sprite node 
+        /// Create a 2D sprite node with a texture path, origin and optional position. Create a 2D sprite node with a texture path, origin and optional position.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dCreateSpriteRequest"></param>
@@ -347,7 +350,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// A new 2D sprite node 
+        /// Create a 2D sprite node with a texture path, origin and optional position. Create a 2D sprite node with a texture path, origin and optional position.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dCreateSpriteRequest"></param>
@@ -360,7 +363,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// A new 2D sprite node 
+        /// Create a 2D sprite node with a texture path, origin and optional position. Create a 2D sprite node with a texture path, origin and optional position.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dCreateSpriteRequest"></param>

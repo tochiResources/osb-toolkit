@@ -39,7 +39,7 @@ public final class Diagnostics {
     }
 
     /**
-     * Diagnostics for the beatmap model
+     * Diagnose a beatmap model for timing, structure and metadata issues.
      *
      * @param beatmap The beatmap model.
      *
@@ -50,7 +50,7 @@ public final class Diagnostics {
     }
 
     /**
-     * Diagnostics for the beatmap model
+     * Diagnose a beatmap model for timing, structure and metadata issues.
      *
      * @param options A diagnostics request for the beatmap model.
      *
@@ -62,7 +62,7 @@ public final class Diagnostics {
     }
 
     /**
-     * Diagnostics for an `.osb` storyboard
+     * Diagnose .osb storyboard text for parse and authoring issues.
      *
      * @param text The text payload.
      *
@@ -73,7 +73,7 @@ public final class Diagnostics {
     }
 
     /**
-     * Diagnostics for an `.osb` storyboard
+     * Diagnose .osb storyboard text for parse and authoring issues.
      *
      * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
      *
@@ -85,7 +85,7 @@ public final class Diagnostics {
     }
 
     /**
-     * Diagnostics for an `.osu` beatmap
+     * Diagnose .osu beatmap text for timing and structure issues.
      *
      * @param text The text payload.
      *
@@ -96,7 +96,7 @@ public final class Diagnostics {
     }
 
     /**
-     * Diagnostics for an `.osu` beatmap
+     * Diagnose .osu beatmap text for timing and structure issues.
      *
      * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
      *
@@ -108,7 +108,7 @@ public final class Diagnostics {
     }
 
     /**
-     * Diagnostics for the storyboard model
+     * Diagnose a storyboard model for command, timing and overlap issues.
      *
      * @param storyboard The storyboard model.
      *
@@ -119,7 +119,7 @@ public final class Diagnostics {
     }
 
     /**
-     * Diagnostics for the storyboard model
+     * Diagnose a storyboard model for command, timing and overlap issues.
      *
      * @param options A diagnostics request for the storyboard model.
      *

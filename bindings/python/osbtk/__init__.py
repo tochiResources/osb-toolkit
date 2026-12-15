@@ -53,12 +53,13 @@ from osbtk.libraries import Helpers, Storyboarding, Storyboarding3d
 from osbtk.libraries._client import STATELESS
 from osbtk.models.create_sample_request import CreateSampleRequest
 from osbtk.models.create_sprite_request import CreateSpriteRequest
-from osbtk.facade import Layer, Sprite
+from osbtk.facade import Group, Layer, Sprite
 
 __all__ = [
     "osb",
     "Runtime",
     "Generator",
+    "Group",
     "Layer",
     "Sprite",
     "run",
@@ -161,10 +162,35 @@ class Generator:
             CreateSpriteRequest(layer=layer, path=path, origin=origin)
         )
 
-    def get_layer(self, name: str) -> Layer:
-        """Returns a layer that creates sprites/animations/samples."""
-        handle = self.runtime.generator.layer_handle(name)
+    def get_layer(self, name: str, osb_layer: Any = None) -> Layer:
+        """Returns a layer that creates sprites/animations/samples.
+
+        When the layer is created on first use, ``osb_layer`` assigns its osu!
+        layer. Existing layers keep their current assignment.
+        """
+        if osb_layer is None:
+            handle = self.runtime.generator.layer_handle(name)
+        else:
+            handle = self.runtime.generator.layer_handle(name, osb_layer)
         return Layer(self.runtime.bridge, name, handle)
+
+    def create_layer(self, name: str, osb_layer: Any = None) -> Layer:
+        """Creates a new layer assigned to an osu! layer.
+
+        Raises when a layer with the same name already exists.
+        """
+        if osb_layer is None:
+            handle = self.runtime.generator.create_layer(name)
+        else:
+            handle = self.runtime.generator.create_layer(name, osb_layer)
+        return Layer(self.runtime.bridge, name, handle)
+
+    def create_group(self, parent: int) -> Group:
+        """Creates an anonymous group nested in the given parent handle."""
+        response = self.runtime.bridge(
+            {"op": "Generator.createGroup", "parent": {"layer": parent}}
+        )
+        return Group(self.runtime.bridge, "", response["layer"])
 
     def create_animation(self, request: Any) -> Any:
         return self.runtime.layer.create_animation(request)

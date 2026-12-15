@@ -78,7 +78,8 @@ export class ImageAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The image\'s metadata
+     * Read an image\'s dimensions and format metadata from a file path.
+     * Read an image\'s dimensions and format metadata from a file path.
      */
     protected async _infoRaw(requestParameters: ApiImageAPIInfoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImageInfo>> {
         const requestOptions = await this._infoRequestOpts(requestParameters);
@@ -88,7 +89,8 @@ export class ImageAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The image\'s metadata
+     * Read an image\'s dimensions and format metadata from a file path.
+     * Read an image\'s dimensions and format metadata from a file path.
      */
     async info(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImageInfo> {
         const response = await this._infoRaw({ pathRequest: pathRequest }, initOverrides);
@@ -125,7 +127,8 @@ export class ImageAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The processed image\'s metadata
+     * Apply image filters, transforms and effects and write the result to an output path.
+     * Apply image filters, transforms and effects and write the result to an output path.
      */
     protected async _processRaw(requestParameters: ApiImageAPIProcessRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImageInfo>> {
         const requestOptions = await this._processRequestOpts(requestParameters);
@@ -135,7 +138,8 @@ export class ImageAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The processed image\'s metadata
+     * Apply image filters, transforms and effects and write the result to an output path.
+     * Apply image filters, transforms and effects and write the result to an output path.
      */
     async process(imageProcessRequest: ImageProcessRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImageInfo> {
         const response = await this._processRaw({ imageProcessRequest: imageProcessRequest }, initOverrides);

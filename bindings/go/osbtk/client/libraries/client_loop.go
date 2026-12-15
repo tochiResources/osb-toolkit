@@ -24,7 +24,7 @@ func IsLoop(value any) bool {
 	return ok
 }
 
-// Detect: The detected loop period, if any
+// Detect: Detect a repeating loop period in a channel or sample sequence.
 //
 // ctx: The request context.
 // options: A `Loop.detect` request.

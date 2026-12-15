@@ -30,18 +30,21 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// The subdivision cells
+        /// Subdivide a sprite into cells across a grid for rendering or spatial indexing.
         /// </summary>
+        /// <remarks>
+        /// Subdivide a sprite into cells across a grid for rendering or spatial indexing.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="subdivisionRequest"></param>
         /// <returns>SubdivisionResult</returns>
         SubdivisionResult Sprite(SubdivisionRequest subdivisionRequest);
 
         /// <summary>
-        /// The subdivision cells
+        /// Subdivide a sprite into cells across a grid for rendering or spatial indexing.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Subdivide a sprite into cells across a grid for rendering or spatial indexing.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="subdivisionRequest"></param>
@@ -56,10 +59,10 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// The subdivision cells
+        /// Subdivide a sprite into cells across a grid for rendering or spatial indexing.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Subdivide a sprite into cells across a grid for rendering or spatial indexing.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="subdivisionRequest"></param>
@@ -68,10 +71,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<SubdivisionResult> SpriteAsync(SubdivisionRequest subdivisionRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The subdivision cells
+        /// Subdivide a sprite into cells across a grid for rendering or spatial indexing.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Subdivide a sprite into cells across a grid for rendering or spatial indexing.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="subdivisionRequest"></param>
@@ -291,7 +294,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The subdivision cells 
+        /// Subdivide a sprite into cells across a grid for rendering or spatial indexing. Subdivide a sprite into cells across a grid for rendering or spatial indexing.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="subdivisionRequest"></param>
@@ -303,7 +306,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The subdivision cells 
+        /// Subdivide a sprite into cells across a grid for rendering or spatial indexing. Subdivide a sprite into cells across a grid for rendering or spatial indexing.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="subdivisionRequest"></param>
@@ -347,7 +350,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The subdivision cells 
+        /// Subdivide a sprite into cells across a grid for rendering or spatial indexing. Subdivide a sprite into cells across a grid for rendering or spatial indexing.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="subdivisionRequest"></param>
@@ -360,7 +363,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The subdivision cells 
+        /// Subdivide a sprite into cells across a grid for rendering or spatial indexing. Subdivide a sprite into cells across a grid for rendering or spatial indexing.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="subdivisionRequest"></param>

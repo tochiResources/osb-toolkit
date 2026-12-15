@@ -24,7 +24,7 @@ func IsKeyframe(value any) bool {
 	return ok
 }
 
-// AlignKeyframes: The Keyframe.alignKeyframes helper result
+// AlignKeyframes: Snap keyframe times to a beat grid with optional offset and subdivision.
 //
 // ctx: The request context.
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -144,7 +144,7 @@ func (c *Keyframe) AlignKeyframes(ctx context.Context, options osbClient.Keyfram
 	return value.Value, resp, nil
 }
 
-// Call: The keyframe helper result
+// Call: Dispatch a raw keyframe helper by name.
 //
 // ctx: The request context.
 // options: A motion-graphics helper call: a helper `name` plus its input.
@@ -162,7 +162,7 @@ func (c *Keyframe) Call(ctx context.Context, options osbClient.HelperOptions) (a
 	return value.Value, resp, nil
 }
 
-// EaseKeyframes: The Keyframe.easeKeyframes helper result
+// EaseKeyframes: Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 //
 // ctx: The request context.
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -282,7 +282,7 @@ func (c *Keyframe) EaseKeyframes(ctx context.Context, options osbClient.Keyframe
 	return value.Value, resp, nil
 }
 
-// Flatten: The Keyframe.flatten helper result
+// Flatten: Collapse a keyframe channel to a constant value using the chosen mode.
 //
 // ctx: The request context.
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -402,7 +402,7 @@ func (c *Keyframe) Flatten(ctx context.Context, options osbClient.KeyframeOption
 	return value.Value, resp, nil
 }
 
-// LoopKeyframes: The Keyframe.loopKeyframes helper result
+// LoopKeyframes: Repeat a keyframe channel several times, optionally ping-ponging copies.
 //
 // ctx: The request context.
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -522,7 +522,7 @@ func (c *Keyframe) LoopKeyframes(ctx context.Context, options osbClient.Keyframe
 	return value.Value, resp, nil
 }
 
-// MergeKeyframes: The Keyframe.mergeKeyframes helper result
+// MergeKeyframes: Blend a second keyframe channel into the first by the requested amount.
 //
 // ctx: The request context.
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -642,7 +642,7 @@ func (c *Keyframe) MergeKeyframes(ctx context.Context, options osbClient.Keyfram
 	return value.Value, resp, nil
 }
 
-// Mirror: The Keyframe.mirror helper result
+// Mirror: Reflect keyframe values about a pivot value.
 //
 // ctx: The request context.
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -762,7 +762,7 @@ func (c *Keyframe) Mirror(ctx context.Context, options osbClient.KeyframeOptions
 	return value.Value, resp, nil
 }
 
-// OffsetKeyframes: The Keyframe.offsetKeyframes helper result
+// OffsetKeyframes: Offset keyframe values by a scalar delta or a delta channel.
 //
 // ctx: The request context.
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -882,7 +882,7 @@ func (c *Keyframe) OffsetKeyframes(ctx context.Context, options osbClient.Keyfra
 	return value.Value, resp, nil
 }
 
-// Pulse: The Keyframe.pulse helper result
+// Pulse: Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 //
 // ctx: The request context.
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -1002,7 +1002,7 @@ func (c *Keyframe) Pulse(ctx context.Context, options osbClient.KeyframeOptions)
 	return value.Value, resp, nil
 }
 
-// Randomize: The Keyframe.randomize helper result
+// Randomize: Add seeded jitter to keyframe values within the requested range and step.
 //
 // ctx: The request context.
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -1122,7 +1122,7 @@ func (c *Keyframe) Randomize(ctx context.Context, options osbClient.KeyframeOpti
 	return value.Value, resp, nil
 }
 
-// RepeatKeyframes: The Keyframe.repeatKeyframes helper result
+// RepeatKeyframes: Repeat a keyframe channel several times across a time span.
 //
 // ctx: The request context.
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -1242,7 +1242,7 @@ func (c *Keyframe) RepeatKeyframes(ctx context.Context, options osbClient.Keyfra
 	return value.Value, resp, nil
 }
 
-// ResampleKeyframes: The Keyframe.resampleKeyframes helper result
+// ResampleKeyframes: Resample a keyframe channel to a fixed time step or sample count.
 //
 // ctx: The request context.
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -1362,7 +1362,7 @@ func (c *Keyframe) ResampleKeyframes(ctx context.Context, options osbClient.Keyf
 	return value.Value, resp, nil
 }
 
-// ReverseKeyframes: The Keyframe.reverseKeyframes helper result
+// ReverseKeyframes: Reverse keyframe timing within a time range while preserving values.
 //
 // ctx: The request context.
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -1482,7 +1482,7 @@ func (c *Keyframe) ReverseKeyframes(ctx context.Context, options osbClient.Keyfr
 	return value.Value, resp, nil
 }
 
-// ScaleKeyframes: The Keyframe.scaleKeyframes helper result
+// ScaleKeyframes: Multiply keyframe values by a scaling factor.
 //
 // ctx: The request context.
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -1602,7 +1602,7 @@ func (c *Keyframe) ScaleKeyframes(ctx context.Context, options osbClient.Keyfram
 	return value.Value, resp, nil
 }
 
-// Scatter: The Keyframe.scatter helper result
+// Scatter: Generate seeded scattered 3D points around a center with a spread.
 //
 // ctx: The request context.
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -1722,7 +1722,7 @@ func (c *Keyframe) Scatter(ctx context.Context, options osbClient.KeyframeOption
 	return value.Value, resp, nil
 }
 
-// SimplifyKeyframes: The Keyframe.simplifyKeyframes helper result
+// SimplifyKeyframes: Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 //
 // ctx: The request context.
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -1842,7 +1842,7 @@ func (c *Keyframe) SimplifyKeyframes(ctx context.Context, options osbClient.Keyf
 	return value.Value, resp, nil
 }
 
-// SmoothKeyframes: The Keyframe.smoothKeyframes helper result
+// SmoothKeyframes: Smooth keyframe values with a moving-average window.
 //
 // ctx: The request context.
 // options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -1962,7 +1962,7 @@ func (c *Keyframe) SmoothKeyframes(ctx context.Context, options osbClient.Keyfra
 	return value.Value, resp, nil
 }
 
-// Stagger: The Keyframe.stagger helper result
+// Stagger: Return the stagger offset for an element index and step.
 //
 // ctx: The request context.
 // options: A keyframe helper's typed input (channel/command transforms and constructors).

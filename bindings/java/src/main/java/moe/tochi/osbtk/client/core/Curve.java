@@ -59,7 +59,7 @@ public final class Curve {
     }
 
     /**
-     * Points along a circular arc
+     * Sample points along a circular arc defined by center, radius and sweep angle.
      *
      * @param center The arc centre.
      * @param radius The radius.
@@ -73,7 +73,7 @@ public final class Curve {
     }
 
     /**
-     * Points along a circular arc
+     * Sample points along a circular arc defined by center, radius and sweep angle.
      *
      * @param center The arc centre.
      * @param radius The radius.
@@ -88,7 +88,7 @@ public final class Curve {
     }
 
     /**
-     * Points along a circular arc
+     * Sample points along a circular arc defined by center, radius and sweep angle.
      *
      * @param options A circular-arc sampling request.
      *
@@ -104,7 +104,7 @@ public final class Curve {
     }
 
     /**
-     * The resulting contours
+     * Combine two closed contours with a boolean polygon operation.
      *
      * @param clip The clip polygon.
      * @param operation The operation to apply.
@@ -117,7 +117,7 @@ public final class Curve {
     }
 
     /**
-     * The resulting contours
+     * Combine two closed contours with a boolean polygon operation.
      *
      * @param options A polygon boolean request.
      *
@@ -131,7 +131,7 @@ public final class Curve {
     }
 
     /**
-     * The curve's axis-aligned bounding box
+     * Return the axis-aligned bounding box of a curve or polyline.
      *
      * @param curve The curve.
      *
@@ -142,7 +142,7 @@ public final class Curve {
     }
 
     /**
-     * The curve's axis-aligned bounding box
+     * Return the axis-aligned bounding box of a curve or polyline.
      *
      * @param options A curve query.
      *
@@ -154,7 +154,7 @@ public final class Curve {
     }
 
     /**
-     * The curvature at `t`
+     * Return the signed curvature of the curve at parameter t.
      *
      * @param curve The curve.
      * @param t The position in `0.0..=1.0`.
@@ -166,7 +166,7 @@ public final class Curve {
     }
 
     /**
-     * The curvature at `t`
+     * Return the signed curvature of the curve at parameter t.
      *
      * @param curve The curve.
      * @param t The position in `0.0..=1.0`.
@@ -179,7 +179,7 @@ public final class Curve {
     }
 
     /**
-     * The curvature at `t`
+     * Return the signed curvature of the curve at parameter t.
      *
      * @param options A curve query at a parametric or arc-length position.
      *
@@ -193,7 +193,7 @@ public final class Curve {
     }
 
     /**
-     * The distance from a point to the curve
+     * Return the shortest distance from a point to the curve.
      *
      * @param curve The curve.
      * @param point The query point.
@@ -205,7 +205,7 @@ public final class Curve {
     }
 
     /**
-     * The distance from a point to the curve
+     * Return the shortest distance from a point to the curve.
      *
      * @param options A curve hit-test request.
      *
@@ -218,7 +218,7 @@ public final class Curve {
     }
 
     /**
-     * Points around an ellipse
+     * Sample points around an ellipse defined by center and radii.
      *
      * @param center The ellipse centre.
      * @param radiusX The horizontal radius.
@@ -231,7 +231,7 @@ public final class Curve {
     }
 
     /**
-     * Points around an ellipse
+     * Sample points around an ellipse defined by center and radii.
      *
      * @param center The ellipse centre.
      * @param radiusX The horizontal radius.
@@ -245,7 +245,7 @@ public final class Curve {
     }
 
     /**
-     * Points around an ellipse
+     * Sample points around an ellipse defined by center and radii.
      *
      * @param options An ellipse sampling request.
      *
@@ -260,7 +260,7 @@ public final class Curve {
     }
 
     /**
-     * The fitted cubic Bézier segments
+     * Fit cubic Bezier segments to a polyline within a tolerance.
      *
      * @param points The points to fit.
      * @param tolerance The maximum allowed deviation.
@@ -272,7 +272,7 @@ public final class Curve {
     }
 
     /**
-     * The fitted cubic Bézier segments
+     * Fit cubic Bezier segments to a polyline within a tolerance.
      *
      * @param options A curve-fitting request: approximate a polyline with cubic Béziers.
      *
@@ -285,7 +285,7 @@ public final class Curve {
     }
 
     /**
-     * The flattened polyline
+     * Flatten a curve into a polyline of points.
      *
      * @param curve The curve.
      *
@@ -296,7 +296,7 @@ public final class Curve {
     }
 
     /**
-     * The flattened polyline
+     * Flatten a curve into a polyline of points.
      *
      * @param options A curve query.
      *
@@ -308,7 +308,7 @@ public final class Curve {
     }
 
     /**
-     * The curve's arc length
+     * Return the arc length of the curve.
      *
      * @param curve The curve.
      *
@@ -319,7 +319,7 @@ public final class Curve {
     }
 
     /**
-     * The curve's arc length
+     * Return the arc length of the curve.
      *
      * @param options A curve query.
      *
@@ -331,7 +331,7 @@ public final class Curve {
     }
 
     /**
-     * The intersection point, or null
+     * Return the intersection of two line segments, or null when they do not cross.
      *
      * @param a1 The first segment's start.
      * @param a2 The first segment's end.
@@ -345,7 +345,7 @@ public final class Curve {
     }
 
     /**
-     * The intersection point, or null
+     * Return the intersection of two line segments, or null when they do not cross.
      *
      * @param options A line-segment intersection request.
      *
@@ -360,7 +360,7 @@ public final class Curve {
     }
 
     /**
-     * The unit normal at `t`
+     * Return the unit normal vector at parameter t.
      *
      * @param curve The curve.
      * @param t The position in `0.0..=1.0`.
@@ -372,7 +372,7 @@ public final class Curve {
     }
 
     /**
-     * The unit normal at `t`
+     * Return the unit normal vector at parameter t.
      *
      * @param curve The curve.
      * @param t The position in `0.0..=1.0`.
@@ -385,7 +385,7 @@ public final class Curve {
     }
 
     /**
-     * The unit normal at `t`
+     * Return the unit normal vector at parameter t.
      *
      * @param options A curve query at a parametric or arc-length position.
      *
@@ -399,7 +399,7 @@ public final class Curve {
     }
 
     /**
-     * The polyline offset along the curve's normal
+     * Offset a curve along its normal by a distance.
      *
      * @param curve The curve.
      * @param distance The signed offset along the curve's local normal.
@@ -411,7 +411,7 @@ public final class Curve {
     }
 
     /**
-     * The polyline offset along the curve's normal
+     * Offset a curve along its normal by a distance.
      *
      * @param options A curve offset request.
      *
@@ -424,7 +424,7 @@ public final class Curve {
     }
 
     /**
-     * The point at `t`, parametrically or by arc length
+     * Evaluate the curve at t parametrically or by arc length.
      *
      * @param curve The curve.
      * @param t The position in `0.0..=1.0`.
@@ -436,7 +436,7 @@ public final class Curve {
     }
 
     /**
-     * The point at `t`, parametrically or by arc length
+     * Evaluate the curve at t parametrically or by arc length.
      *
      * @param curve The curve.
      * @param t The position in `0.0..=1.0`.
@@ -449,7 +449,7 @@ public final class Curve {
     }
 
     /**
-     * The point at `t`, parametrically or by arc length
+     * Evaluate the curve at t parametrically or by arc length.
      *
      * @param options A curve query at a parametric or arc-length position.
      *
@@ -463,7 +463,7 @@ public final class Curve {
     }
 
     /**
-     * `count` points along the curve
+     * Sample evenly spaced points along the curve.
      *
      * @param count The number of points to sample.
      * @param curve The curve.
@@ -475,7 +475,7 @@ public final class Curve {
     }
 
     /**
-     * `count` points along the curve
+     * Sample evenly spaced points along the curve.
      *
      * @param count The number of points to sample.
      * @param curve The curve.
@@ -488,7 +488,7 @@ public final class Curve {
     }
 
     /**
-     * `count` points along the curve
+     * Sample evenly spaced points along the curve.
      *
      * @param options A curve sampling request.
      *
@@ -502,7 +502,7 @@ public final class Curve {
     }
 
     /**
-     * The closed stroke outline
+     * Build the closed outline of a stroked polyline with the given width.
      *
      * @param points The centreline points.
      * @param width The total stroke width.
@@ -514,7 +514,7 @@ public final class Curve {
     }
 
     /**
-     * The closed stroke outline
+     * Build the closed outline of a stroked polyline with the given width.
      *
      * @param points The centreline points.
      * @param width The total stroke width.
@@ -527,7 +527,7 @@ public final class Curve {
     }
 
     /**
-     * The closed stroke outline
+     * Build the closed outline of a stroked polyline with the given width.
      *
      * @param options A polyline stroking request.
      *
@@ -541,7 +541,7 @@ public final class Curve {
     }
 
     /**
-     * The unit tangent at `t`
+     * Return the unit tangent vector at parameter t.
      *
      * @param curve The curve.
      * @param t The position in `0.0..=1.0`.
@@ -553,7 +553,7 @@ public final class Curve {
     }
 
     /**
-     * The unit tangent at `t`
+     * Return the unit tangent vector at parameter t.
      *
      * @param curve The curve.
      * @param t The position in `0.0..=1.0`.
@@ -566,7 +566,7 @@ public final class Curve {
     }
 
     /**
-     * The unit tangent at `t`
+     * Return the unit tangent vector at parameter t.
      *
      * @param options A curve query at a parametric or arc-length position.
      *

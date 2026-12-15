@@ -24,7 +24,7 @@ func IsCamera2d(value any) bool {
 	return ok
 }
 
-// Create: A new 2D camera value
+// Create: Create an empty 2D camera value to keyframe in a scene.
 //
 // ctx: The request context.
 //
@@ -33,7 +33,7 @@ func (c *Camera2d) Create(ctx context.Context) (*osbtk.Camera2dInput, *http.Resp
 	return c.api.Create(ctx).Execute()
 }
 
-// StateAt: The sampled 2D camera
+// StateAt: Sample a 2D camera's position, zoom and rotation at a time.
 //
 // ctx: The request context.
 // options: A request to sample a 2D camera.

@@ -144,8 +144,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.alignCommands helper result
-     * 
+     * Snap command times to a beat grid and quantize scalar values to a step.
+     * Snap command times to a beat grid and quantize scalar values to a step.
      * @param commandHelperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -162,8 +162,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.alignCommands helper result
-     * 
+     * Snap command times to a beat grid and quantize scalar values to a step.
+     * Snap command times to a beat grid and quantize scalar values to a step.
      * @param commandHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -181,8 +181,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.alignCommands helper result (asynchronously)
-     * 
+     * Snap command times to a beat grid and quantize scalar values to a step. (asynchronously)
+     * Snap command times to a beat grid and quantize scalar values to a step.
      * @param commandHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -271,8 +271,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.applyBezier helper result
-     * 
+     * Re-ease command spans using a cubic-bezier control curve.
+     * Re-ease command spans using a cubic-bezier control curve.
      * @param commandHelperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -289,8 +289,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.applyBezier helper result
-     * 
+     * Re-ease command spans using a cubic-bezier control curve.
+     * Re-ease command spans using a cubic-bezier control curve.
      * @param commandHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -308,8 +308,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.applyBezier helper result (asynchronously)
-     * 
+     * Re-ease command spans using a cubic-bezier control curve. (asynchronously)
+     * Re-ease command spans using a cubic-bezier control curve.
      * @param commandHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -398,8 +398,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.applyEasing helper result
-     * 
+     * Re-ease command spans using the requested easing function.
+     * Re-ease command spans using the requested easing function.
      * @param commandHelperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -416,8 +416,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.applyEasing helper result
-     * 
+     * Re-ease command spans using the requested easing function.
+     * Re-ease command spans using the requested easing function.
      * @param commandHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -435,8 +435,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.applyEasing helper result (asynchronously)
-     * 
+     * Re-ease command spans using the requested easing function. (asynchronously)
+     * Re-ease command spans using the requested easing function.
      * @param commandHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -525,8 +525,8 @@ public class CommandAPI {
     }
 
     /**
-     * The command helper result
-     * 
+     * Dispatch a raw storyboard command helper by name.
+     * Dispatch a raw storyboard command helper by name.
      * @param helperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -543,8 +543,8 @@ public class CommandAPI {
     }
 
     /**
-     * The command helper result
-     * 
+     * Dispatch a raw storyboard command helper by name.
+     * Dispatch a raw storyboard command helper by name.
      * @param helperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -562,8 +562,8 @@ public class CommandAPI {
     }
 
     /**
-     * The command helper result (asynchronously)
-     * 
+     * Dispatch a raw storyboard command helper by name. (asynchronously)
+     * Dispatch a raw storyboard command helper by name.
      * @param helperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -652,8 +652,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.duplicateCommands helper result
-     * 
+     * Clone a command set several times, shifting each copy by an offset in milliseconds.
+     * Clone a command set several times, shifting each copy by an offset in milliseconds.
      * @param commandHelperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -670,8 +670,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.duplicateCommands helper result
-     * 
+     * Clone a command set several times, shifting each copy by an offset in milliseconds.
+     * Clone a command set several times, shifting each copy by an offset in milliseconds.
      * @param commandHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -689,8 +689,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.duplicateCommands helper result (asynchronously)
-     * 
+     * Clone a command set several times, shifting each copy by an offset in milliseconds. (asynchronously)
+     * Clone a command set several times, shifting each copy by an offset in milliseconds.
      * @param commandHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -779,8 +779,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.filterCommands helper result
-     * 
+     * Keep only commands matching the kind or time range.
+     * Keep only commands matching the kind or time range.
      * @param commandHelperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -797,8 +797,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.filterCommands helper result
-     * 
+     * Keep only commands matching the kind or time range.
+     * Keep only commands matching the kind or time range.
      * @param commandHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -816,8 +816,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.filterCommands helper result (asynchronously)
-     * 
+     * Keep only commands matching the kind or time range. (asynchronously)
+     * Keep only commands matching the kind or time range.
      * @param commandHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -906,8 +906,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.flattenCommands helper result
-     * 
+     * Collapse commands to a single constant span using the chosen flatten mode.
+     * Collapse commands to a single constant span using the chosen flatten mode.
      * @param commandHelperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -924,8 +924,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.flattenCommands helper result
-     * 
+     * Collapse commands to a single constant span using the chosen flatten mode.
+     * Collapse commands to a single constant span using the chosen flatten mode.
      * @param commandHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -943,8 +943,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.flattenCommands helper result (asynchronously)
-     * 
+     * Collapse commands to a single constant span using the chosen flatten mode. (asynchronously)
+     * Collapse commands to a single constant span using the chosen flatten mode.
      * @param commandHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1033,8 +1033,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.mapCommands helper result
-     * 
+     * Map scalar command values through a scale and offset transform.
+     * Map scalar command values through a scale and offset transform.
      * @param commandHelperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1051,8 +1051,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.mapCommands helper result
-     * 
+     * Map scalar command values through a scale and offset transform.
+     * Map scalar command values through a scale and offset transform.
      * @param commandHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1070,8 +1070,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.mapCommands helper result (asynchronously)
-     * 
+     * Map scalar command values through a scale and offset transform. (asynchronously)
+     * Map scalar command values through a scale and offset transform.
      * @param commandHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1160,8 +1160,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.mergeCommands helper result
-     * 
+     * Merge adjacent continuous commands of the same kind within a tolerance.
+     * Merge adjacent continuous commands of the same kind within a tolerance.
      * @param commandHelperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1178,8 +1178,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.mergeCommands helper result
-     * 
+     * Merge adjacent continuous commands of the same kind within a tolerance.
+     * Merge adjacent continuous commands of the same kind within a tolerance.
      * @param commandHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1197,8 +1197,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.mergeCommands helper result (asynchronously)
-     * 
+     * Merge adjacent continuous commands of the same kind within a tolerance. (asynchronously)
+     * Merge adjacent continuous commands of the same kind within a tolerance.
      * @param commandHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1287,8 +1287,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.quantizeCommands helper result
-     * 
+     * Round command times and scalar values to the requested steps.
+     * Round command times and scalar values to the requested steps.
      * @param commandHelperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1305,8 +1305,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.quantizeCommands helper result
-     * 
+     * Round command times and scalar values to the requested steps.
+     * Round command times and scalar values to the requested steps.
      * @param commandHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1324,8 +1324,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.quantizeCommands helper result (asynchronously)
-     * 
+     * Round command times and scalar values to the requested steps. (asynchronously)
+     * Round command times and scalar values to the requested steps.
      * @param commandHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1414,8 +1414,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.randomizeCommands helper result
-     * 
+     * Add seeded jitter to command endpoint values within a range.
+     * Add seeded jitter to command endpoint values within a range.
      * @param commandHelperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1432,8 +1432,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.randomizeCommands helper result
-     * 
+     * Add seeded jitter to command endpoint values within a range.
+     * Add seeded jitter to command endpoint values within a range.
      * @param commandHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1451,8 +1451,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.randomizeCommands helper result (asynchronously)
-     * 
+     * Add seeded jitter to command endpoint values within a range. (asynchronously)
+     * Add seeded jitter to command endpoint values within a range.
      * @param commandHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1541,8 +1541,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.removeCommands helper result
-     * 
+     * Remove commands matching the kind or time range.
+     * Remove commands matching the kind or time range.
      * @param commandHelperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1559,8 +1559,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.removeCommands helper result
-     * 
+     * Remove commands matching the kind or time range.
+     * Remove commands matching the kind or time range.
      * @param commandHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1578,8 +1578,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.removeCommands helper result (asynchronously)
-     * 
+     * Remove commands matching the kind or time range. (asynchronously)
+     * Remove commands matching the kind or time range.
      * @param commandHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1668,8 +1668,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.reverseCommands helper result
-     * 
+     * Reverse command order and values in time about a span.
+     * Reverse command order and values in time about a span.
      * @param commandHelperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1686,8 +1686,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.reverseCommands helper result
-     * 
+     * Reverse command order and values in time about a span.
+     * Reverse command order and values in time about a span.
      * @param commandHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1705,8 +1705,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.reverseCommands helper result (asynchronously)
-     * 
+     * Reverse command order and values in time about a span. (asynchronously)
+     * Reverse command order and values in time about a span.
      * @param commandHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1795,8 +1795,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.scaleCommands helper result
-     * 
+     * Scale command times about an anchor by a factor.
+     * Scale command times about an anchor by a factor.
      * @param commandHelperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1813,8 +1813,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.scaleCommands helper result
-     * 
+     * Scale command times about an anchor by a factor.
+     * Scale command times about an anchor by a factor.
      * @param commandHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1832,8 +1832,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.scaleCommands helper result (asynchronously)
-     * 
+     * Scale command times about an anchor by a factor. (asynchronously)
+     * Scale command times about an anchor by a factor.
      * @param commandHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1922,8 +1922,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.selectCommands helper result
-     * 
+     * Select commands matching a kind and/or time range without mutating the input.
+     * Select commands matching a kind and/or time range without mutating the input.
      * @param commandHelperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1940,8 +1940,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.selectCommands helper result
-     * 
+     * Select commands matching a kind and/or time range without mutating the input.
+     * Select commands matching a kind and/or time range without mutating the input.
      * @param commandHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1959,8 +1959,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.selectCommands helper result (asynchronously)
-     * 
+     * Select commands matching a kind and/or time range without mutating the input. (asynchronously)
+     * Select commands matching a kind and/or time range without mutating the input.
      * @param commandHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -2049,8 +2049,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.setEasing helper result
-     * 
+     * Set the easing function on every command in the set.
+     * Set the easing function on every command in the set.
      * @param commandHelperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2067,8 +2067,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.setEasing helper result
-     * 
+     * Set the easing function on every command in the set.
+     * Set the easing function on every command in the set.
      * @param commandHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2086,8 +2086,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.setEasing helper result (asynchronously)
-     * 
+     * Set the easing function on every command in the set. (asynchronously)
+     * Set the easing function on every command in the set.
      * @param commandHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -2176,8 +2176,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.shiftCommands helper result
-     * 
+     * Shift every command&#39;s start and end time by a delta in milliseconds.
+     * Shift every command&#39;s start and end time by a delta in milliseconds.
      * @param commandHelperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2194,8 +2194,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.shiftCommands helper result
-     * 
+     * Shift every command&#39;s start and end time by a delta in milliseconds.
+     * Shift every command&#39;s start and end time by a delta in milliseconds.
      * @param commandHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2213,8 +2213,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.shiftCommands helper result (asynchronously)
-     * 
+     * Shift every command&#39;s start and end time by a delta in milliseconds. (asynchronously)
+     * Shift every command&#39;s start and end time by a delta in milliseconds.
      * @param commandHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -2303,8 +2303,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.splitCommands helper result
-     * 
+     * Split commands spanning a time into two linear pieces.
+     * Split commands spanning a time into two linear pieces.
      * @param commandHelperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2321,8 +2321,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.splitCommands helper result
-     * 
+     * Split commands spanning a time into two linear pieces.
+     * Split commands spanning a time into two linear pieces.
      * @param commandHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2340,8 +2340,8 @@ public class CommandAPI {
     }
 
     /**
-     * The Command.splitCommands helper result (asynchronously)
-     * 
+     * Split commands spanning a time into two linear pieces. (asynchronously)
+     * Split commands spanning a time into two linear pieces.
      * @param commandHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

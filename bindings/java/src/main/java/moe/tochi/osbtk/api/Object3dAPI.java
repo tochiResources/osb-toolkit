@@ -148,8 +148,8 @@ public class Object3dAPI {
     }
 
     /**
-     * The updated 3D node
-     * 
+     * Append a child to a 3D object node and return the updated node.
+     * Append a child to a 3D object node and return the updated node.
      * @param node3dAddChildRequest  (required)
      * @return Node3dInput
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -166,8 +166,8 @@ public class Object3dAPI {
     }
 
     /**
-     * The updated 3D node
-     * 
+     * Append a child to a 3D object node and return the updated node.
+     * Append a child to a 3D object node and return the updated node.
      * @param node3dAddChildRequest  (required)
      * @return ApiResponse&lt;Node3dInput&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -185,8 +185,8 @@ public class Object3dAPI {
     }
 
     /**
-     * The updated 3D node (asynchronously)
-     * 
+     * Append a child to a 3D object node and return the updated node. (asynchronously)
+     * Append a child to a 3D object node and return the updated node.
      * @param node3dAddChildRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -275,8 +275,8 @@ public class Object3dAPI {
     }
 
     /**
-     * The parsed mesh node
-     * 
+     * Parse a glTF binary or text mesh into a 3D mesh node.
+     * Parse a glTF binary or text mesh into a 3D mesh node.
      * @param parseBytesRequest  (required)
      * @return Node3dInput
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -293,8 +293,8 @@ public class Object3dAPI {
     }
 
     /**
-     * The parsed mesh node
-     * 
+     * Parse a glTF binary or text mesh into a 3D mesh node.
+     * Parse a glTF binary or text mesh into a 3D mesh node.
      * @param parseBytesRequest  (required)
      * @return ApiResponse&lt;Node3dInput&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -312,8 +312,8 @@ public class Object3dAPI {
     }
 
     /**
-     * The parsed mesh node (asynchronously)
-     * 
+     * Parse a glTF binary or text mesh into a 3D mesh node. (asynchronously)
+     * Parse a glTF binary or text mesh into a 3D mesh node.
      * @param parseBytesRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -402,8 +402,8 @@ public class Object3dAPI {
     }
 
     /**
-     * The parsed mesh node
-     * 
+     * Parse Wavefront OBJ text into a 3D mesh node.
+     * Parse Wavefront OBJ text into a 3D mesh node.
      * @param parseObjRequest  (required)
      * @return Node3dInput
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -420,8 +420,8 @@ public class Object3dAPI {
     }
 
     /**
-     * The parsed mesh node
-     * 
+     * Parse Wavefront OBJ text into a 3D mesh node.
+     * Parse Wavefront OBJ text into a 3D mesh node.
      * @param parseObjRequest  (required)
      * @return ApiResponse&lt;Node3dInput&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -439,8 +439,8 @@ public class Object3dAPI {
     }
 
     /**
-     * The parsed mesh node (asynchronously)
-     * 
+     * Parse Wavefront OBJ text into a 3D mesh node. (asynchronously)
+     * Parse Wavefront OBJ text into a 3D mesh node.
      * @param parseObjRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -529,8 +529,8 @@ public class Object3dAPI {
     }
 
     /**
-     * The parsed mesh node
-     * 
+     * Parse binary or text STL mesh data into a 3D mesh node.
+     * Parse binary or text STL mesh data into a 3D mesh node.
      * @param parseBytesRequest  (required)
      * @return Node3dInput
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -547,8 +547,8 @@ public class Object3dAPI {
     }
 
     /**
-     * The parsed mesh node
-     * 
+     * Parse binary or text STL mesh data into a 3D mesh node.
+     * Parse binary or text STL mesh data into a 3D mesh node.
      * @param parseBytesRequest  (required)
      * @return ApiResponse&lt;Node3dInput&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -566,8 +566,8 @@ public class Object3dAPI {
     }
 
     /**
-     * The parsed mesh node (asynchronously)
-     * 
+     * Parse binary or text STL mesh data into a 3D mesh node. (asynchronously)
+     * Parse binary or text STL mesh data into a 3D mesh node.
      * @param parseBytesRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -656,8 +656,8 @@ public class Object3dAPI {
     }
 
     /**
-     * The updated 3D object state
-     * 
+     * Apply a rotation-flip operation to a sampled 3D object state.
+     * Apply a rotation-flip operation to a sampled 3D object state.
      * @param object3dRotationFlipRequest  (required)
      * @return Object3dState
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -674,8 +674,8 @@ public class Object3dAPI {
     }
 
     /**
-     * The updated 3D object state
-     * 
+     * Apply a rotation-flip operation to a sampled 3D object state.
+     * Apply a rotation-flip operation to a sampled 3D object state.
      * @param object3dRotationFlipRequest  (required)
      * @return ApiResponse&lt;Object3dState&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -693,8 +693,8 @@ public class Object3dAPI {
     }
 
     /**
-     * The updated 3D object state (asynchronously)
-     * 
+     * Apply a rotation-flip operation to a sampled 3D object state. (asynchronously)
+     * Apply a rotation-flip operation to a sampled 3D object state.
      * @param object3dRotationFlipRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -783,8 +783,8 @@ public class Object3dAPI {
     }
 
     /**
-     * The sampled 3D object state
-     * 
+     * Sample a 3D object node&#39;s world transform, opacity and depth state at a time.
+     * Sample a 3D object node&#39;s world transform, opacity and depth state at a time.
      * @param object3dStateRequest  (required)
      * @return Object3dState
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -801,8 +801,8 @@ public class Object3dAPI {
     }
 
     /**
-     * The sampled 3D object state
-     * 
+     * Sample a 3D object node&#39;s world transform, opacity and depth state at a time.
+     * Sample a 3D object node&#39;s world transform, opacity and depth state at a time.
      * @param object3dStateRequest  (required)
      * @return ApiResponse&lt;Object3dState&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -820,8 +820,8 @@ public class Object3dAPI {
     }
 
     /**
-     * The sampled 3D object state (asynchronously)
-     * 
+     * Sample a 3D object node&#39;s world transform, opacity and depth state at a time. (asynchronously)
+     * Sample a 3D object node&#39;s world transform, opacity and depth state at a time.
      * @param object3dStateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

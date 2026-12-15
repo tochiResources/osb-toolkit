@@ -24,7 +24,7 @@ func IsCore(value any) bool {
 	return ok
 }
 
-// ApplyEasing: The eased value
+// ApplyEasing: Evaluate a named easing function at a normalized time in 0..1.
 //
 // ctx: The request context.
 // options: An easing evaluation request.
@@ -39,7 +39,7 @@ func (c *Core) ApplyEasing(ctx context.Context, options osbClient.ApplyEasingOpt
 	return value.Value, resp, nil
 }
 
-// EasingValue: The eased value (named easing or cubic-bezier)
+// EasingValue: Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
 //
 // ctx: The request context.
 // options: A named-or-custom easing evaluation request.
@@ -60,7 +60,7 @@ func (c *Core) EasingValue(ctx context.Context, options osbClient.EasingValueOpt
 	return value.Value, resp, nil
 }
 
-// GetOriginVector: The anchor offset for the origin
+// GetOriginVector: Return the anchor offset vector for an osu! origin at the given image size.
 //
 // ctx: The request context.
 // options: The anchor offset for an origin.
@@ -71,7 +71,7 @@ func (c *Core) GetOriginVector(ctx context.Context, options osbClient.GetOriginV
 	return c.api.GetOriginVector(ctx).GetOriginVectorRequest(*body).Execute()
 }
 
-// InScreenBounds: Whether the sprite's bounds intersect the screen
+// InScreenBounds: Check whether a rotated sprite's bounds intersect the screen.
 //
 // ctx: The request context.
 // options: Whether a rotated sprite's bounding box intersects the widescreen storyboard area.
@@ -86,7 +86,7 @@ func (c *Core) InScreenBounds(ctx context.Context, options osbClient.InScreenBou
 	return value.Value, resp, nil
 }
 
-// Math: The stateless math result
+// Math: Evaluate a scalar or vector math operation through the stateless math surface.
 //
 // ctx: The request context.
 // options: A stateless math operation: a function name plus its positional arguments.
@@ -100,7 +100,7 @@ func (c *Core) Math(ctx context.Context, options osbClient.MathOptions) (*osbtk.
 	return c.api.Math(ctx).MathRequest(*body).Execute()
 }
 
-// Version: The runtime version
+// Version: Return the native osbTK engine version string.
 //
 // ctx: The request context.
 //

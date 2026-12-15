@@ -30,86 +30,101 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// The encoded video&#39;s metadata
+        /// Encode an image sequence into a video file and return its media metadata.
         /// </summary>
+        /// <remarks>
+        /// Encode an image sequence into a video file and return its media metadata.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="encodeVideoRequest"></param>
         /// <returns>MediaInfo</returns>
         MediaInfo EncodeVideo(EncodeVideoRequest encodeVideoRequest);
 
         /// <summary>
-        /// The encoded video&#39;s metadata
+        /// Encode an image sequence into a video file and return its media metadata.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Encode an image sequence into a video file and return its media metadata.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="encodeVideoRequest"></param>
         /// <returns>ApiResponse of MediaInfo</returns>
         /// <summary>
-        /// The exported video&#39;s metadata
+        /// Render storyboard text or a model into a video file and return its media metadata.
         /// </summary>
+        /// <remarks>
+        /// Render storyboard text or a model into a video file and return its media metadata.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storyboardVideoRequest"></param>
         /// <returns>MediaInfo</returns>
         MediaInfo ExportStoryboard(StoryboardVideoRequest storyboardVideoRequest);
 
         /// <summary>
-        /// The exported video&#39;s metadata
+        /// Render storyboard text or a model into a video file and return its media metadata.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Render storyboard text or a model into a video file and return its media metadata.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storyboardVideoRequest"></param>
         /// <returns>ApiResponse of MediaInfo</returns>
         /// <summary>
-        /// Acknowledged
+        /// Extract the audio track from a media file to the requested output path.
         /// </summary>
+        /// <remarks>
+        /// Extract the audio track from a media file to the requested output path.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="extractAudioRequest"></param>
         /// <returns>OkResult</returns>
         OkResult ExtractAudio(ExtractAudioRequest extractAudioRequest);
 
         /// <summary>
-        /// Acknowledged
+        /// Extract the audio track from a media file to the requested output path.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Extract the audio track from a media file to the requested output path.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="extractAudioRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
-        /// The extracted frame count
+        /// Extract image frames from a video file and return the frame count.
         /// </summary>
+        /// <remarks>
+        /// Extract image frames from a video file and return the frame count.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="extractFramesRequest"></param>
         /// <returns>FrameResult</returns>
         FrameResult ExtractFrames(ExtractFramesRequest extractFramesRequest);
 
         /// <summary>
-        /// The extracted frame count
+        /// Extract image frames from a video file and return the frame count.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Extract image frames from a video file and return the frame count.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="extractFramesRequest"></param>
         /// <returns>ApiResponse of FrameResult</returns>
         /// <summary>
-        /// The media metadata
+        /// Read a media file&#39;s container, stream and duration metadata.
         /// </summary>
+        /// <remarks>
+        /// Read a media file&#39;s container, stream and duration metadata.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
         /// <returns>MediaInfo</returns>
         MediaInfo Info(PathRequest pathRequest);
 
         /// <summary>
-        /// The media metadata
+        /// Read a media file&#39;s container, stream and duration metadata.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Read a media file&#39;s container, stream and duration metadata.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -124,10 +139,10 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// The encoded video&#39;s metadata
+        /// Encode an image sequence into a video file and return its media metadata.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Encode an image sequence into a video file and return its media metadata.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="encodeVideoRequest"></param>
@@ -136,20 +151,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<MediaInfo> EncodeVideoAsync(EncodeVideoRequest encodeVideoRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The encoded video&#39;s metadata
+        /// Encode an image sequence into a video file and return its media metadata.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Encode an image sequence into a video file and return its media metadata.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="encodeVideoRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (MediaInfo)</returns>
         /// <summary>
-        /// The exported video&#39;s metadata
+        /// Render storyboard text or a model into a video file and return its media metadata.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Render storyboard text or a model into a video file and return its media metadata.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storyboardVideoRequest"></param>
@@ -158,20 +173,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<MediaInfo> ExportStoryboardAsync(StoryboardVideoRequest storyboardVideoRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The exported video&#39;s metadata
+        /// Render storyboard text or a model into a video file and return its media metadata.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Render storyboard text or a model into a video file and return its media metadata.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storyboardVideoRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (MediaInfo)</returns>
         /// <summary>
-        /// Acknowledged
+        /// Extract the audio track from a media file to the requested output path.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Extract the audio track from a media file to the requested output path.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="extractAudioRequest"></param>
@@ -180,20 +195,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<OkResult> ExtractAudioAsync(ExtractAudioRequest extractAudioRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Acknowledged
+        /// Extract the audio track from a media file to the requested output path.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Extract the audio track from a media file to the requested output path.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="extractAudioRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
-        /// The extracted frame count
+        /// Extract image frames from a video file and return the frame count.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Extract image frames from a video file and return the frame count.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="extractFramesRequest"></param>
@@ -202,20 +217,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<FrameResult> ExtractFramesAsync(ExtractFramesRequest extractFramesRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The extracted frame count
+        /// Extract image frames from a video file and return the frame count.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Extract image frames from a video file and return the frame count.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="extractFramesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (FrameResult)</returns>
         /// <summary>
-        /// The media metadata
+        /// Read a media file&#39;s container, stream and duration metadata.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Read a media file&#39;s container, stream and duration metadata.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -224,10 +239,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<MediaInfo> InfoAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The media metadata
+        /// Read a media file&#39;s container, stream and duration metadata.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Read a media file&#39;s container, stream and duration metadata.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -447,7 +462,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The encoded video&#39;s metadata 
+        /// Encode an image sequence into a video file and return its media metadata. Encode an image sequence into a video file and return its media metadata.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="encodeVideoRequest"></param>
@@ -459,7 +474,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The encoded video&#39;s metadata 
+        /// Encode an image sequence into a video file and return its media metadata. Encode an image sequence into a video file and return its media metadata.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="encodeVideoRequest"></param>
@@ -503,7 +518,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The encoded video&#39;s metadata 
+        /// Encode an image sequence into a video file and return its media metadata. Encode an image sequence into a video file and return its media metadata.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="encodeVideoRequest"></param>
@@ -516,7 +531,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The encoded video&#39;s metadata 
+        /// Encode an image sequence into a video file and return its media metadata. Encode an image sequence into a video file and return its media metadata.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="encodeVideoRequest"></param>
@@ -564,7 +579,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The exported video&#39;s metadata 
+        /// Render storyboard text or a model into a video file and return its media metadata. Render storyboard text or a model into a video file and return its media metadata.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storyboardVideoRequest"></param>
@@ -576,7 +591,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The exported video&#39;s metadata 
+        /// Render storyboard text or a model into a video file and return its media metadata. Render storyboard text or a model into a video file and return its media metadata.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storyboardVideoRequest"></param>
@@ -620,7 +635,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The exported video&#39;s metadata 
+        /// Render storyboard text or a model into a video file and return its media metadata. Render storyboard text or a model into a video file and return its media metadata.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storyboardVideoRequest"></param>
@@ -633,7 +648,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The exported video&#39;s metadata 
+        /// Render storyboard text or a model into a video file and return its media metadata. Render storyboard text or a model into a video file and return its media metadata.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="storyboardVideoRequest"></param>
@@ -681,7 +696,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Acknowledged 
+        /// Extract the audio track from a media file to the requested output path. Extract the audio track from a media file to the requested output path.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="extractAudioRequest"></param>
@@ -693,7 +708,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Acknowledged 
+        /// Extract the audio track from a media file to the requested output path. Extract the audio track from a media file to the requested output path.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="extractAudioRequest"></param>
@@ -737,7 +752,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Acknowledged 
+        /// Extract the audio track from a media file to the requested output path. Extract the audio track from a media file to the requested output path.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="extractAudioRequest"></param>
@@ -750,7 +765,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Acknowledged 
+        /// Extract the audio track from a media file to the requested output path. Extract the audio track from a media file to the requested output path.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="extractAudioRequest"></param>
@@ -798,7 +813,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The extracted frame count 
+        /// Extract image frames from a video file and return the frame count. Extract image frames from a video file and return the frame count.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="extractFramesRequest"></param>
@@ -810,7 +825,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The extracted frame count 
+        /// Extract image frames from a video file and return the frame count. Extract image frames from a video file and return the frame count.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="extractFramesRequest"></param>
@@ -854,7 +869,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The extracted frame count 
+        /// Extract image frames from a video file and return the frame count. Extract image frames from a video file and return the frame count.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="extractFramesRequest"></param>
@@ -867,7 +882,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The extracted frame count 
+        /// Extract image frames from a video file and return the frame count. Extract image frames from a video file and return the frame count.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="extractFramesRequest"></param>
@@ -915,7 +930,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The media metadata 
+        /// Read a media file&#39;s container, stream and duration metadata. Read a media file&#39;s container, stream and duration metadata.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -927,7 +942,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The media metadata 
+        /// Read a media file&#39;s container, stream and duration metadata. Read a media file&#39;s container, stream and duration metadata.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -971,7 +986,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The media metadata 
+        /// Read a media file&#39;s container, stream and duration metadata. Read a media file&#39;s container, stream and duration metadata.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -984,7 +999,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The media metadata 
+        /// Read a media file&#39;s container, stream and duration metadata. Read a media file&#39;s container, stream and duration metadata.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>

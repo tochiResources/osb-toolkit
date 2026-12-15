@@ -53,8 +53,9 @@ class Line2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Node2dInput:
-        """A new 2D line node
+        """Create a 2D line node referencing a line texture with optional origin and bitmap size.
 
+        Create a 2D line node referencing a line texture with optional origin and bitmap size.
 
         :param line2d_create_request: (required)
         :type line2d_create_request: Line2dCreateRequest
@@ -119,8 +120,9 @@ class Line2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Node2dInput]:
-        """A new 2D line node
+        """Create a 2D line node referencing a line texture with optional origin and bitmap size.
 
+        Create a 2D line node referencing a line texture with optional origin and bitmap size.
 
         :param line2d_create_request: (required)
         :type line2d_create_request: Line2dCreateRequest
@@ -185,8 +187,9 @@ class Line2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """A new 2D line node
+        """Create a 2D line node referencing a line texture with optional origin and bitmap size.
 
+        Create a 2D line node referencing a line texture with optional origin and bitmap size.
 
         :param line2d_create_request: (required)
         :type line2d_create_request: Line2dCreateRequest

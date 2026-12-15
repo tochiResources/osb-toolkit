@@ -183,7 +183,8 @@ export class TimelineAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Timeline.new helper result
+     * Create an empty timeline model.
+     * Create an empty timeline model.
      */
     protected async __newRaw(requestParameters: ApiTimelineAPINewRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this.__newRequestOpts(requestParameters);
@@ -193,7 +194,8 @@ export class TimelineAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Timeline.new helper result
+     * Create an empty timeline model.
+     * Create an empty timeline model.
      */
     async _new(timelineRequest: TimelineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this.__newRaw({ timelineRequest: timelineRequest }, initOverrides);
@@ -230,7 +232,8 @@ export class TimelineAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Timeline.add helper result
+     * Add a keyframe channel clip to a timeline at a start time.
+     * Add a keyframe channel clip to a timeline at a start time.
      */
     protected async _addRaw(requestParameters: ApiTimelineAPIAddRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._addRequestOpts(requestParameters);
@@ -240,7 +243,8 @@ export class TimelineAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Timeline.add helper result
+     * Add a keyframe channel clip to a timeline at a start time.
+     * Add a keyframe channel clip to a timeline at a start time.
      */
     async add(timelineRequest: TimelineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._addRaw({ timelineRequest: timelineRequest }, initOverrides);
@@ -277,7 +281,8 @@ export class TimelineAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Timeline.allClips helper result
+     * Return every clip in a timeline tree in shared time coordinates.
+     * Return every clip in a timeline tree in shared time coordinates.
      */
     protected async _allClipsRaw(requestParameters: ApiTimelineAPIAllClipsRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._allClipsRequestOpts(requestParameters);
@@ -287,7 +292,8 @@ export class TimelineAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Timeline.allClips helper result
+     * Return every clip in a timeline tree in shared time coordinates.
+     * Return every clip in a timeline tree in shared time coordinates.
      */
     async allClips(timelineRequest: TimelineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._allClipsRaw({ timelineRequest: timelineRequest }, initOverrides);
@@ -324,7 +330,8 @@ export class TimelineAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The timeline helper result
+     * Dispatch a raw timeline helper by name.
+     * Dispatch a raw timeline helper by name.
      */
     protected async _callRaw(requestParameters: ApiTimelineAPICallRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._callRequestOpts(requestParameters);
@@ -334,7 +341,8 @@ export class TimelineAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The timeline helper result
+     * Dispatch a raw timeline helper by name.
+     * Dispatch a raw timeline helper by name.
      */
     async call(helperRequest: HelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._callRaw({ helperRequest: helperRequest }, initOverrides);
@@ -371,7 +379,8 @@ export class TimelineAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Timeline.childCount helper result
+     * Return the number of direct child timelines.
+     * Return the number of direct child timelines.
      */
     protected async _childCountRaw(requestParameters: ApiTimelineAPIChildCountRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._childCountRequestOpts(requestParameters);
@@ -381,7 +390,8 @@ export class TimelineAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Timeline.childCount helper result
+     * Return the number of direct child timelines.
+     * Return the number of direct child timelines.
      */
     async childCount(timelineRequest: TimelineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._childCountRaw({ timelineRequest: timelineRequest }, initOverrides);
@@ -418,7 +428,8 @@ export class TimelineAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Timeline.clipCount helper result
+     * Return the total number of clips across a timeline tree.
+     * Return the total number of clips across a timeline tree.
      */
     protected async _clipCountRaw(requestParameters: ApiTimelineAPIClipCountRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._clipCountRequestOpts(requestParameters);
@@ -428,7 +439,8 @@ export class TimelineAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Timeline.clipCount helper result
+     * Return the total number of clips across a timeline tree.
+     * Return the total number of clips across a timeline tree.
      */
     async clipCount(timelineRequest: TimelineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._clipCountRaw({ timelineRequest: timelineRequest }, initOverrides);
@@ -465,7 +477,8 @@ export class TimelineAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Timeline.duration helper result
+     * Return a timeline tree\'s latest clip end time.
+     * Return a timeline tree\'s latest clip end time.
      */
     protected async _durationRaw(requestParameters: ApiTimelineAPIDurationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._durationRequestOpts(requestParameters);
@@ -475,7 +488,8 @@ export class TimelineAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Timeline.duration helper result
+     * Return a timeline tree\'s latest clip end time.
+     * Return a timeline tree\'s latest clip end time.
      */
     async duration(timelineRequest: TimelineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._durationRaw({ timelineRequest: timelineRequest }, initOverrides);
@@ -512,7 +526,8 @@ export class TimelineAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Timeline.flush helper result
+     * Flatten a timeline tree and resolve every clip to absolute time.
+     * Flatten a timeline tree and resolve every clip to absolute time.
      */
     protected async _flushRaw(requestParameters: ApiTimelineAPIFlushRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._flushRequestOpts(requestParameters);
@@ -522,7 +537,8 @@ export class TimelineAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Timeline.flush helper result
+     * Flatten a timeline tree and resolve every clip to absolute time.
+     * Flatten a timeline tree and resolve every clip to absolute time.
      */
     async flush(timelineRequest: TimelineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._flushRaw({ timelineRequest: timelineRequest }, initOverrides);
@@ -559,7 +575,8 @@ export class TimelineAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Timeline.group helper result
+     * Add a child timeline group and return the updated timeline.
+     * Add a child timeline group and return the updated timeline.
      */
     protected async _groupRaw(requestParameters: ApiTimelineAPIGroupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._groupRequestOpts(requestParameters);
@@ -569,7 +586,8 @@ export class TimelineAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Timeline.group helper result
+     * Add a child timeline group and return the updated timeline.
+     * Add a child timeline group and return the updated timeline.
      */
     async group(timelineRequest: TimelineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._groupRaw({ timelineRequest: timelineRequest }, initOverrides);
@@ -606,7 +624,8 @@ export class TimelineAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Timeline.merge helper result
+     * Overlay another timeline\'s clips and children onto a timeline.
+     * Overlay another timeline\'s clips and children onto a timeline.
      */
     protected async _mergeRaw(requestParameters: ApiTimelineAPIMergeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._mergeRequestOpts(requestParameters);
@@ -616,7 +635,8 @@ export class TimelineAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Timeline.merge helper result
+     * Overlay another timeline\'s clips and children onto a timeline.
+     * Overlay another timeline\'s clips and children onto a timeline.
      */
     async merge(timelineRequest: TimelineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._mergeRaw({ timelineRequest: timelineRequest }, initOverrides);
@@ -653,7 +673,8 @@ export class TimelineAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Timeline.repeat helper result
+     * Tile a timeline several times, optionally ping-ponging alternate copies.
+     * Tile a timeline several times, optionally ping-ponging alternate copies.
      */
     protected async _repeatRaw(requestParameters: ApiTimelineAPIRepeatRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._repeatRequestOpts(requestParameters);
@@ -663,7 +684,8 @@ export class TimelineAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Timeline.repeat helper result
+     * Tile a timeline several times, optionally ping-ponging alternate copies.
+     * Tile a timeline several times, optionally ping-ponging alternate copies.
      */
     async repeat(timelineRequest: TimelineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._repeatRaw({ timelineRequest: timelineRequest }, initOverrides);
@@ -700,7 +722,8 @@ export class TimelineAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Timeline.reverse helper result
+     * Reverse a timeline in time about a start and end time.
+     * Reverse a timeline in time about a start and end time.
      */
     protected async _reverseRaw(requestParameters: ApiTimelineAPIReverseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._reverseRequestOpts(requestParameters);
@@ -710,7 +733,8 @@ export class TimelineAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Timeline.reverse helper result
+     * Reverse a timeline in time about a start and end time.
+     * Reverse a timeline in time about a start and end time.
      */
     async reverse(timelineRequest: TimelineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._reverseRaw({ timelineRequest: timelineRequest }, initOverrides);
@@ -747,7 +771,8 @@ export class TimelineAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Timeline.scale helper result
+     * Scale a timeline in time about an anchor by a factor.
+     * Scale a timeline in time about an anchor by a factor.
      */
     protected async _scaleRaw(requestParameters: ApiTimelineAPIScaleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._scaleRequestOpts(requestParameters);
@@ -757,7 +782,8 @@ export class TimelineAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Timeline.scale helper result
+     * Scale a timeline in time about an anchor by a factor.
+     * Scale a timeline in time about an anchor by a factor.
      */
     async scale(timelineRequest: TimelineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._scaleRaw({ timelineRequest: timelineRequest }, initOverrides);
@@ -794,7 +820,8 @@ export class TimelineAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Timeline.shift helper result
+     * Shift a timeline and its children by a delta in milliseconds.
+     * Shift a timeline and its children by a delta in milliseconds.
      */
     protected async _shiftRaw(requestParameters: ApiTimelineAPIShiftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._shiftRequestOpts(requestParameters);
@@ -804,7 +831,8 @@ export class TimelineAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Timeline.shift helper result
+     * Shift a timeline and its children by a delta in milliseconds.
+     * Shift a timeline and its children by a delta in milliseconds.
      */
     async shift(timelineRequest: TimelineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._shiftRaw({ timelineRequest: timelineRequest }, initOverrides);
@@ -841,7 +869,8 @@ export class TimelineAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Timeline.slice helper result
+     * Extract a sub-timeline over a time range and rebase it to zero.
+     * Extract a sub-timeline over a time range and rebase it to zero.
      */
     protected async _sliceRaw(requestParameters: ApiTimelineAPISliceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._sliceRequestOpts(requestParameters);
@@ -851,7 +880,8 @@ export class TimelineAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Timeline.slice helper result
+     * Extract a sub-timeline over a time range and rebase it to zero.
+     * Extract a sub-timeline over a time range and rebase it to zero.
      */
     async slice(timelineRequest: TimelineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._sliceRaw({ timelineRequest: timelineRequest }, initOverrides);
@@ -888,7 +918,8 @@ export class TimelineAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Timeline.stagger helper result
+     * Offset each clip in a timeline by an index times a step.
+     * Offset each clip in a timeline by an index times a step.
      */
     protected async _staggerRaw(requestParameters: ApiTimelineAPIStaggerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._staggerRequestOpts(requestParameters);
@@ -898,7 +929,8 @@ export class TimelineAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Timeline.stagger helper result
+     * Offset each clip in a timeline by an index times a step.
+     * Offset each clip in a timeline by an index times a step.
      */
     async stagger(timelineRequest: TimelineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._staggerRaw({ timelineRequest: timelineRequest }, initOverrides);
@@ -935,7 +967,8 @@ export class TimelineAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Timeline.timeRange helper result
+     * Return a timeline\'s occupied start and end time, or null when empty.
+     * Return a timeline\'s occupied start and end time, or null when empty.
      */
     protected async _timeRangeRaw(requestParameters: ApiTimelineAPITimeRangeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._timeRangeRequestOpts(requestParameters);
@@ -945,7 +978,8 @@ export class TimelineAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Timeline.timeRange helper result
+     * Return a timeline\'s occupied start and end time, or null when empty.
+     * Return a timeline\'s occupied start and end time, or null when empty.
      */
     async timeRange(timelineRequest: TimelineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._timeRangeRaw({ timelineRequest: timelineRequest }, initOverrides);

@@ -37,13 +37,13 @@ export class Sprite {
     }
 
     /**
-     * Whether any commands were cleared
+     * Remove all commands from the sprite and report whether any were cleared.
      *
      * @returns Whether any commands were cleared
      */
     async clearAllCommands(): Promise<boolean>;
     /**
-     * Whether any commands were cleared
+     * Remove all commands from the sprite and report whether any were cleared.
      *
      * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
      *
@@ -51,7 +51,7 @@ export class Sprite {
      */
     async clearAllCommands(cleanCut: boolean | null): Promise<boolean>;
     /**
-     * Whether any commands were cleared
+     * Remove all commands from the sprite and report whether any were cleared.
      *
      * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
      * @param fromTime The range start in milliseconds (unbounded when omitted).
@@ -60,7 +60,7 @@ export class Sprite {
      */
     async clearAllCommands(cleanCut: boolean | null, fromTime: number | null): Promise<boolean>;
     /**
-     * Whether any commands were cleared
+     * Remove all commands from the sprite and report whether any were cleared.
      *
      * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
      * @param fromTime The range start in milliseconds (unbounded when omitted).
@@ -70,7 +70,7 @@ export class Sprite {
      */
     async clearAllCommands(cleanCut: boolean | null, fromTime: number | null, toTime: number | null): Promise<boolean>;
     /**
-     * Whether any commands were cleared
+     * Remove all commands from the sprite and report whether any were cleared.
      *
      * @param options Clear all commands on a sprite, optionally within a time range.
      *
@@ -78,7 +78,7 @@ export class Sprite {
      */
     async clearAllCommands(options: SpriteClearOptions): Promise<boolean>;
     /**
-     * Whether any commands were cleared
+     * Remove all commands from the sprite and report whether any were cleared.
      *
      * @param options Clear all commands on a sprite, optionally within a time range.
      *
@@ -92,7 +92,7 @@ export class Sprite {
     }
 
     /**
-     * Whether any commands were cleared
+     * Clear sprite commands matching a kind, time range or selector.
      *
      * @param kind The command kind to clear.
      *
@@ -100,7 +100,7 @@ export class Sprite {
      */
     async clearCommands(kind: StoryboardCommandKind): Promise<boolean>;
     /**
-     * Whether any commands were cleared
+     * Clear sprite commands matching a kind, time range or selector.
      *
      * @param kind The command kind to clear.
      * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
@@ -109,7 +109,7 @@ export class Sprite {
      */
     async clearCommands(kind: StoryboardCommandKind, cleanCut: boolean | null): Promise<boolean>;
     /**
-     * Whether any commands were cleared
+     * Clear sprite commands matching a kind, time range or selector.
      *
      * @param kind The command kind to clear.
      * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
@@ -119,7 +119,7 @@ export class Sprite {
      */
     async clearCommands(kind: StoryboardCommandKind, cleanCut: boolean | null, fromTime: number | null): Promise<boolean>;
     /**
-     * Whether any commands were cleared
+     * Clear sprite commands matching a kind, time range or selector.
      *
      * @param kind The command kind to clear.
      * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
@@ -130,7 +130,7 @@ export class Sprite {
      */
     async clearCommands(kind: StoryboardCommandKind, cleanCut: boolean | null, fromTime: number | null, toTime: number | null): Promise<boolean>;
     /**
-     * Whether any commands were cleared
+     * Clear sprite commands matching a kind, time range or selector.
      *
      * @param options Clear commands of one kind on a sprite, optionally within a time range.
      *
@@ -138,7 +138,7 @@ export class Sprite {
      */
     async clearCommands(options: SpriteClearCommandsOptions): Promise<boolean>;
     /**
-     * Whether any commands were cleared
+     * Clear sprite commands matching a kind, time range or selector.
      *
      * @param options Clear commands of one kind on a sprite, optionally within a time range.
      *
@@ -152,7 +152,7 @@ export class Sprite {
     }
 
     /**
-     * Acknowledged
+     * Append a typed sprite command such as move, scale, fade or parameter.
      *
      * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
      * @param startTime The command start time in milliseconds.
@@ -163,7 +163,7 @@ export class Sprite {
      */
     async command(kind: string, startTime: number, endTime: number, easing: Easing): Promise<void>;
     /**
-     * Acknowledged
+     * Append a typed sprite command such as move, scale, fade or parameter.
      *
      * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
      * @param startTime The command start time in milliseconds.
@@ -175,7 +175,7 @@ export class Sprite {
      */
     async command(kind: string, startTime: number, endTime: number, easing: Easing, start: unknown): Promise<void>;
     /**
-     * Acknowledged
+     * Append a typed sprite command such as move, scale, fade or parameter.
      *
      * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
      * @param startTime The command start time in milliseconds.
@@ -188,7 +188,7 @@ export class Sprite {
      */
     async command(kind: string, startTime: number, endTime: number, easing: Easing, start: unknown, end: unknown): Promise<void>;
     /**
-     * Acknowledged
+     * Append a typed sprite command such as move, scale, fade or parameter.
      *
      * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
      * @param startTime The command start time in milliseconds.
@@ -202,7 +202,7 @@ export class Sprite {
      */
     async command(kind: string, startTime: number, endTime: number, easing: Easing, start: unknown, end: unknown, parameter: ParameterType | null): Promise<void>;
     /**
-     * Acknowledged
+     * Append a typed sprite command such as move, scale, fade or parameter.
      *
      * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
      * @param startTime The command start time in milliseconds.
@@ -217,7 +217,7 @@ export class Sprite {
      */
     async command(kind: string, startTime: number, endTime: number, easing: Easing, start: unknown, end: unknown, parameter: ParameterType | null, cubicBezier: number[] | null): Promise<void>;
     /**
-     * Acknowledged
+     * Append a typed sprite command such as move, scale, fade or parameter.
      *
      * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
      * @param startTime The command start time in milliseconds.
@@ -233,7 +233,7 @@ export class Sprite {
      */
     async command(kind: string, startTime: number, endTime: number, easing: Easing, start: unknown, end: unknown, parameter: ParameterType | null, cubicBezier: number[] | null, endValue: CommandValue | null): Promise<void>;
     /**
-     * Acknowledged
+     * Append a typed sprite command such as move, scale, fade or parameter.
      *
      * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
      * @param startTime The command start time in milliseconds.
@@ -250,7 +250,7 @@ export class Sprite {
      */
     async command(kind: string, startTime: number, endTime: number, easing: Easing, start: unknown, end: unknown, parameter: ParameterType | null, cubicBezier: number[] | null, endValue: CommandValue | null, startValue: CommandValue | null): Promise<void>;
     /**
-     * Acknowledged
+     * Append a typed sprite command such as move, scale, fade or parameter.
      *
      * @param options A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.
      *
@@ -258,7 +258,7 @@ export class Sprite {
      */
     async command(options: CommandOptions): Promise<void>;
     /**
-     * Acknowledged
+     * Append a typed sprite command such as move, scale, fade or parameter.
      *
      * @param options A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.
      *
@@ -272,7 +272,7 @@ export class Sprite {
     }
 
     /**
-     * The sprite's command counts, costs, bounds and diagnostics
+     * Return command counts, costs, bounds and diagnostics for the sprite.
      *
      * @returns The sprite's command counts, costs, bounds and diagnostics
      */
@@ -281,7 +281,7 @@ export class Sprite {
     }
 
     /**
-     * The sprite's commands, loops and triggers
+     * Return the sprite's top-level commands, loop groups and trigger groups.
      *
      * @returns The sprite's commands, loops and triggers
      */
@@ -290,7 +290,7 @@ export class Sprite {
     }
 
     /**
-     * Acknowledged
+     * Close the most recent loop or trigger command group on the sprite.
      *
      * @returns Acknowledged
      */
@@ -299,7 +299,7 @@ export class Sprite {
     }
 
     /**
-     * Whether the sprite's sampled bounds intersect the screen
+     * Check whether the sprite's sampled bounds intersect the screen at a time.
      *
      * @param size The sprite's bitmap size in pixels.
      * @param time The sample time in milliseconds.
@@ -308,7 +308,7 @@ export class Sprite {
      */
     async inScreenBounds(size: Vector2, time: number): Promise<boolean>;
     /**
-     * Whether the sprite's sampled bounds intersect the screen
+     * Check whether the sprite's sampled bounds intersect the screen at a time.
      *
      * @param size The sprite's bitmap size in pixels.
      * @param time The sample time in milliseconds.
@@ -318,7 +318,7 @@ export class Sprite {
      */
     async inScreenBounds(size: Vector2, time: number, bounds: Box2 | null): Promise<boolean>;
     /**
-     * Whether the sprite's sampled bounds intersect the screen
+     * Check whether the sprite's sampled bounds intersect the screen at a time.
      *
      * @param size The sprite's bitmap size in pixels.
      * @param time The sample time in milliseconds.
@@ -329,7 +329,7 @@ export class Sprite {
      */
     async inScreenBounds(size: Vector2, time: number, bounds: Box2 | null, originOffset: Vector2 | null): Promise<boolean>;
     /**
-     * Whether the sprite's sampled bounds intersect the screen
+     * Check whether the sprite's sampled bounds intersect the screen at a time.
      *
      * @param options An instance screen-bounds query.
      *
@@ -337,7 +337,7 @@ export class Sprite {
      */
     async inScreenBounds(options: SpriteBoundsOptions): Promise<boolean>;
     /**
-     * Whether the sprite's sampled bounds intersect the screen
+     * Check whether the sprite's sampled bounds intersect the screen at a time.
      *
      * @param options An instance screen-bounds query.
      *
@@ -351,7 +351,7 @@ export class Sprite {
     }
 
     /**
-     * The sprite's initial state
+     * Return the sprite's identifier, texture, origin and initial state.
      *
      * @returns The sprite's initial state
      */
@@ -360,7 +360,7 @@ export class Sprite {
     }
 
     /**
-     * Whether any command is active at the time
+     * Return whether any sprite command is active at the requested time.
      *
      * @param time The sample time in milliseconds.
      *
@@ -368,7 +368,7 @@ export class Sprite {
      */
     async isActive(time: number): Promise<boolean>;
     /**
-     * Whether any command is active at the time
+     * Return whether any sprite command is active at the requested time.
      *
      * @param options A sprite handle pair plus a sample time.
      *
@@ -376,7 +376,7 @@ export class Sprite {
      */
     async isActive(options: SpriteTimeOptions): Promise<boolean>;
     /**
-     * Whether any command is active at the time
+     * Return whether any sprite command is active at the requested time.
      *
      * @param options A sprite handle pair plus a sample time.
      *
@@ -390,7 +390,7 @@ export class Sprite {
     }
 
     /**
-     * Acknowledged
+     * Set whether the sprite is excluded from storyboard output.
      *
      * @param exclude Whether the sprite is excluded from output.
      *
@@ -398,7 +398,7 @@ export class Sprite {
      */
     async setExclude(exclude: boolean): Promise<void>;
     /**
-     * Acknowledged
+     * Set whether the sprite is excluded from storyboard output.
      *
      * @param options Set a sprite's excluded flag.
      *
@@ -406,7 +406,7 @@ export class Sprite {
      */
     async setExclude(options: SpriteExcludeOptions): Promise<void>;
     /**
-     * Acknowledged
+     * Set whether the sprite is excluded from storyboard output.
      *
      * @param options Set a sprite's excluded flag.
      *
@@ -420,13 +420,13 @@ export class Sprite {
     }
 
     /**
-     * The updated sprite state
+     * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @returns The updated sprite state
      */
     async setInitialState(): Promise<SpriteInfo>;
     /**
-     * The updated sprite state
+     * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
      *
@@ -434,7 +434,7 @@ export class Sprite {
      */
     async setInitialState(additive: boolean | null): Promise<SpriteInfo>;
     /**
-     * The updated sprite state
+     * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
      * @param color The `color` value.
@@ -443,7 +443,7 @@ export class Sprite {
      */
     async setInitialState(additive: boolean | null, color: Color4 | null): Promise<SpriteInfo>;
     /**
-     * The updated sprite state
+     * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
      * @param color The `color` value.
@@ -453,7 +453,7 @@ export class Sprite {
      */
     async setInitialState(additive: boolean | null, color: Color4 | null, commandSplitThreshold: number | null): Promise<SpriteInfo>;
     /**
-     * The updated sprite state
+     * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
      * @param color The `color` value.
@@ -464,7 +464,7 @@ export class Sprite {
      */
     async setInitialState(additive: boolean | null, color: Color4 | null, commandSplitThreshold: number | null, exclude: boolean | null): Promise<SpriteInfo>;
     /**
-     * The updated sprite state
+     * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
      * @param color The `color` value.
@@ -476,7 +476,7 @@ export class Sprite {
      */
     async setInitialState(additive: boolean | null, color: Color4 | null, commandSplitThreshold: number | null, exclude: boolean | null, flipH: boolean | null): Promise<SpriteInfo>;
     /**
-     * The updated sprite state
+     * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
      * @param color The `color` value.
@@ -489,7 +489,7 @@ export class Sprite {
      */
     async setInitialState(additive: boolean | null, color: Color4 | null, commandSplitThreshold: number | null, exclude: boolean | null, flipH: boolean | null, flipV: boolean | null): Promise<SpriteInfo>;
     /**
-     * The updated sprite state
+     * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
      * @param color The `color` value.
@@ -503,7 +503,7 @@ export class Sprite {
      */
     async setInitialState(additive: boolean | null, color: Color4 | null, commandSplitThreshold: number | null, exclude: boolean | null, flipH: boolean | null, flipV: boolean | null, name: string | null): Promise<SpriteInfo>;
     /**
-     * The updated sprite state
+     * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
      * @param color The `color` value.
@@ -518,7 +518,7 @@ export class Sprite {
      */
     async setInitialState(additive: boolean | null, color: Color4 | null, commandSplitThreshold: number | null, exclude: boolean | null, flipH: boolean | null, flipV: boolean | null, name: string | null, opacity: number | null): Promise<SpriteInfo>;
     /**
-     * The updated sprite state
+     * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
      * @param color The `color` value.
@@ -534,7 +534,7 @@ export class Sprite {
      */
     async setInitialState(additive: boolean | null, color: Color4 | null, commandSplitThreshold: number | null, exclude: boolean | null, flipH: boolean | null, flipV: boolean | null, name: string | null, opacity: number | null, origin: OsbOrigin | null): Promise<SpriteInfo>;
     /**
-     * The updated sprite state
+     * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
      * @param color The `color` value.
@@ -551,7 +551,7 @@ export class Sprite {
      */
     async setInitialState(additive: boolean | null, color: Color4 | null, commandSplitThreshold: number | null, exclude: boolean | null, flipH: boolean | null, flipV: boolean | null, name: string | null, opacity: number | null, origin: OsbOrigin | null, position: Vector2 | null): Promise<SpriteInfo>;
     /**
-     * The updated sprite state
+     * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
      * @param color The `color` value.
@@ -569,7 +569,7 @@ export class Sprite {
      */
     async setInitialState(additive: boolean | null, color: Color4 | null, commandSplitThreshold: number | null, exclude: boolean | null, flipH: boolean | null, flipV: boolean | null, name: string | null, opacity: number | null, origin: OsbOrigin | null, position: Vector2 | null, rotation: number | null): Promise<SpriteInfo>;
     /**
-     * The updated sprite state
+     * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
      * @param color The `color` value.
@@ -588,7 +588,7 @@ export class Sprite {
      */
     async setInitialState(additive: boolean | null, color: Color4 | null, commandSplitThreshold: number | null, exclude: boolean | null, flipH: boolean | null, flipV: boolean | null, name: string | null, opacity: number | null, origin: OsbOrigin | null, position: Vector2 | null, rotation: number | null, scale: Vector2 | null): Promise<SpriteInfo>;
     /**
-     * The updated sprite state
+     * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
      * @param color The `color` value.
@@ -608,7 +608,7 @@ export class Sprite {
      */
     async setInitialState(additive: boolean | null, color: Color4 | null, commandSplitThreshold: number | null, exclude: boolean | null, flipH: boolean | null, flipV: boolean | null, name: string | null, opacity: number | null, origin: OsbOrigin | null, position: Vector2 | null, rotation: number | null, scale: Vector2 | null, texturePath: string | null): Promise<SpriteInfo>;
     /**
-     * The updated sprite state
+     * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param options Update a sprite's initial state, name or exclusion flag.
      *
@@ -616,7 +616,7 @@ export class Sprite {
      */
     async setInitialState(options: SpriteInitialStateOptions): Promise<SpriteInfo>;
     /**
-     * The updated sprite state
+     * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param options Update a sprite's initial state, name or exclusion flag.
      *
@@ -630,7 +630,7 @@ export class Sprite {
     }
 
     /**
-     * Acknowledged
+     * Set the sprite's display name.
      *
      * @param name The new sprite name.
      *
@@ -638,7 +638,7 @@ export class Sprite {
      */
     async setName(name: string): Promise<void>;
     /**
-     * Acknowledged
+     * Set the sprite's display name.
      *
      * @param options Set a sprite's name.
      *
@@ -646,7 +646,7 @@ export class Sprite {
      */
     async setName(options: SpriteNameOptions): Promise<void>;
     /**
-     * Acknowledged
+     * Set the sprite's display name.
      *
      * @param options Set a sprite's name.
      *
@@ -660,7 +660,7 @@ export class Sprite {
     }
 
     /**
-     * Acknowledged
+     * Start a loop command group on the sprite with a count and start time.
      *
      * @param startTime The loop start time in milliseconds.
      * @param count The number of iterations.
@@ -669,7 +669,7 @@ export class Sprite {
      */
     async startLoopGroup(startTime: number, count: number): Promise<void>;
     /**
-     * Acknowledged
+     * Start a loop command group on the sprite with a count and start time.
      *
      * @param options Start a loop group.
      *
@@ -677,7 +677,7 @@ export class Sprite {
      */
     async startLoopGroup(options: StartLoopGroupOptions): Promise<void>;
     /**
-     * Acknowledged
+     * Start a loop command group on the sprite with a count and start time.
      *
      * @param options Start a loop group.
      *
@@ -691,7 +691,7 @@ export class Sprite {
     }
 
     /**
-     * Acknowledged
+     * Start a trigger command group on the sprite with a name, time span and group id.
      *
      * @param name The trigger name (matches a hit object).
      * @param startTime The trigger start time in milliseconds.
@@ -702,7 +702,7 @@ export class Sprite {
      */
     async startTriggerGroup(name: string, startTime: number, endTime: number, group: number): Promise<void>;
     /**
-     * Acknowledged
+     * Start a trigger command group on the sprite with a name, time span and group id.
      *
      * @param options Start a trigger group.
      *
@@ -710,7 +710,7 @@ export class Sprite {
      */
     async startTriggerGroup(options: StartTriggerGroupOptions): Promise<void>;
     /**
-     * Acknowledged
+     * Start a trigger command group on the sprite with a name, time span and group id.
      *
      * @param options Start a trigger group.
      *
@@ -724,7 +724,7 @@ export class Sprite {
     }
 
     /**
-     * The sampled sprite state
+     * Sample the sprite's position, scale, rotation, opacity, color and flags at a time.
      *
      * @param time The sample time in milliseconds.
      *
@@ -732,7 +732,7 @@ export class Sprite {
      */
     async stateAt(time: number): Promise<SpriteState>;
     /**
-     * The sampled sprite state
+     * Sample the sprite's position, scale, rotation, opacity, color and flags at a time.
      *
      * @param options A sprite handle pair plus a sample time.
      *
@@ -740,7 +740,7 @@ export class Sprite {
      */
     async stateAt(options: SpriteTimeOptions): Promise<SpriteState>;
     /**
-     * The sampled sprite state
+     * Sample the sprite's position, scale, rotation, opacity, color and flags at a time.
      *
      * @param options A sprite handle pair plus a sample time.
      *
@@ -754,7 +754,7 @@ export class Sprite {
     }
 
     /**
-     * The sprite's command time span
+     * Return the sprite's effective command time span.
      *
      * @returns The sprite's command time span
      */
@@ -763,13 +763,13 @@ export class Sprite {
     }
 
     /**
-     * The sprite's `.osb` text
+     * Write the sprite as .osb text using optional writer settings.
      *
      * @returns The sprite's `.osb` text
      */
     async writeOsb(): Promise<string>;
     /**
-     * The sprite's `.osb` text
+     * Write the sprite as .osb text using optional writer settings.
      *
      * @param exportSettings The `exportSettings` value.
      *
@@ -777,7 +777,7 @@ export class Sprite {
      */
     async writeOsb(exportSettings: ExportSettingsInput | null): Promise<string>;
     /**
-     * The sprite's `.osb` text
+     * Write the sprite as .osb text using optional writer settings.
      *
      * @param options Write one sprite to its `.osb` text form with writer settings.
      *
@@ -785,7 +785,7 @@ export class Sprite {
      */
     async writeOsb(options: SpriteWriteOsbOptions): Promise<string>;
     /**
-     * The sprite's `.osb` text
+     * Write the sprite as .osb text using optional writer settings.
      *
      * @param options Write one sprite to its `.osb` text form with writer settings.
      *

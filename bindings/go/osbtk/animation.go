@@ -37,7 +37,9 @@ func (r AnimationAPIEndTimeRequest) Execute() (*ScalarResult, *http.Response, er
 }
 
 /*
-EndTime The animation's effective end time in milliseconds
+EndTime Return the effective end time of the animation sprite in milliseconds.
+
+Return the effective end time of the animation sprite in milliseconds.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return AnimationAPIEndTimeRequest
@@ -146,7 +148,9 @@ func (r AnimationAPIFrameAtRequest) Execute() (*FrameIndexResult, *http.Response
 }
 
 /*
-FrameAt The active animation frame
+FrameAt Return the frame index active at the requested time.
+
+Return the frame index active at the requested time.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return AnimationAPIFrameAtRequest
@@ -255,7 +259,9 @@ func (r AnimationAPIInfoRequest) Execute() (*SpriteInfo, *http.Response, error) 
 }
 
 /*
-Info The animation sprite's initial state and animation metadata
+Info Return the animation sprite's initial state and frame metadata.
+
+Return the animation sprite's initial state and frame metadata.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return AnimationAPIInfoRequest
@@ -364,7 +370,9 @@ func (r AnimationAPILoopDurationRequest) Execute() (*ScalarResult, *http.Respons
 }
 
 /*
-LoopDuration The duration of one animation loop in milliseconds
+LoopDuration Return the duration of one complete animation loop in milliseconds.
+
+Return the duration of one complete animation loop in milliseconds.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return AnimationAPILoopDurationRequest
@@ -473,7 +481,9 @@ func (r AnimationAPITexturePathAtRequest) Execute() (*StringResult, *http.Respon
 }
 
 /*
-TexturePathAt The frame-numbered texture path at the time
+TexturePathAt Return the frame-numbered texture path active at the requested time.
+
+Return the frame-numbered texture path active at the requested time.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return AnimationAPITexturePathAtRequest

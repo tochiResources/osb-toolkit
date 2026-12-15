@@ -19,7 +19,7 @@ export class Timeline {
     }
 
     /**
-     * The Timeline.add helper result
+     * Add a keyframe channel clip to a timeline at a start time.
      *
      * @returns The Timeline.add helper result
      */
@@ -28,7 +28,7 @@ export class Timeline {
     }
 
     /**
-     * The Timeline.allClips helper result
+     * Return every clip in a timeline tree in shared time coordinates.
      *
      * @returns The Timeline.allClips helper result
      */
@@ -37,7 +37,7 @@ export class Timeline {
     }
 
     /**
-     * The timeline helper result
+     * Dispatch a raw timeline helper by name.
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
@@ -45,7 +45,7 @@ export class Timeline {
      */
     async call(name: string): Promise<unknown>;
     /**
-     * The timeline helper result
+     * Dispatch a raw timeline helper by name.
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
@@ -54,7 +54,7 @@ export class Timeline {
      */
     async call(name: string, input: unknown): Promise<unknown>;
     /**
-     * The timeline helper result
+     * Dispatch a raw timeline helper by name.
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
@@ -62,7 +62,7 @@ export class Timeline {
      */
     async call(options: HelperOptions): Promise<unknown>;
     /**
-     * The timeline helper result
+     * Dispatch a raw timeline helper by name.
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
@@ -76,7 +76,7 @@ export class Timeline {
     }
 
     /**
-     * The Timeline.childCount helper result
+     * Return the number of direct child timelines.
      *
      * @returns The Timeline.childCount helper result
      */
@@ -85,7 +85,7 @@ export class Timeline {
     }
 
     /**
-     * The Timeline.clipCount helper result
+     * Return the total number of clips across a timeline tree.
      *
      * @returns The Timeline.clipCount helper result
      */
@@ -94,7 +94,7 @@ export class Timeline {
     }
 
     /**
-     * The Timeline.duration helper result
+     * Return a timeline tree's latest clip end time.
      *
      * @returns The Timeline.duration helper result
      */
@@ -103,7 +103,7 @@ export class Timeline {
     }
 
     /**
-     * The Timeline.flush helper result
+     * Flatten a timeline tree and resolve every clip to absolute time.
      *
      * @returns The Timeline.flush helper result
      */
@@ -112,7 +112,7 @@ export class Timeline {
     }
 
     /**
-     * The Timeline.group helper result
+     * Add a child timeline group and return the updated timeline.
      *
      * @returns The Timeline.group helper result
      */
@@ -121,7 +121,7 @@ export class Timeline {
     }
 
     /**
-     * The Timeline.merge helper result
+     * Overlay another timeline's clips and children onto a timeline.
      *
      * @returns The Timeline.merge helper result
      */
@@ -130,7 +130,7 @@ export class Timeline {
     }
 
     /**
-     * The Timeline.new helper result
+     * Create an empty timeline model.
      *
      * @returns The Timeline.new helper result
      */
@@ -139,7 +139,7 @@ export class Timeline {
     }
 
     /**
-     * The Timeline.repeat helper result
+     * Tile a timeline several times, optionally ping-ponging alternate copies.
      *
      * @returns The Timeline.repeat helper result
      */
@@ -148,7 +148,7 @@ export class Timeline {
     }
 
     /**
-     * The Timeline.reverse helper result
+     * Reverse a timeline in time about a start and end time.
      *
      * @returns The Timeline.reverse helper result
      */
@@ -157,7 +157,7 @@ export class Timeline {
     }
 
     /**
-     * The Timeline.scale helper result
+     * Scale a timeline in time about an anchor by a factor.
      *
      * @returns The Timeline.scale helper result
      */
@@ -166,7 +166,7 @@ export class Timeline {
     }
 
     /**
-     * The Timeline.shift helper result
+     * Shift a timeline and its children by a delta in milliseconds.
      *
      * @returns The Timeline.shift helper result
      */
@@ -175,7 +175,7 @@ export class Timeline {
     }
 
     /**
-     * The Timeline.slice helper result
+     * Extract a sub-timeline over a time range and rebase it to zero.
      *
      * @returns The Timeline.slice helper result
      */
@@ -184,7 +184,7 @@ export class Timeline {
     }
 
     /**
-     * The Timeline.stagger helper result
+     * Offset each clip in a timeline by an index times a step.
      *
      * @returns The Timeline.stagger helper result
      */
@@ -193,7 +193,7 @@ export class Timeline {
     }
 
     /**
-     * The Timeline.timeRange helper result
+     * Return a timeline's occupied start and end time, or null when empty.
      *
      * @returns The Timeline.timeRange helper result
      */

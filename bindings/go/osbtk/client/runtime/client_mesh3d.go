@@ -24,7 +24,7 @@ func IsMesh3d(value any) bool {
 	return ok
 }
 
-// Create: A new 3D mesh node
+// Create: Create a 3D mesh node with optional name, texture, origin and bitmap size.
 //
 // ctx: The request context.
 // options: A `Mesh3d.create` request.

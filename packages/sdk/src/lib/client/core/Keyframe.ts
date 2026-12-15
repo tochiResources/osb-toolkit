@@ -19,7 +19,7 @@ export class Keyframe {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      *
      * @returns The Keyframe.alignKeyframes helper result
      */
@@ -28,7 +28,7 @@ export class Keyframe {
     }
 
     /**
-     * The keyframe helper result
+     * Dispatch a raw keyframe helper by name.
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
@@ -36,7 +36,7 @@ export class Keyframe {
      */
     async call(name: string): Promise<unknown>;
     /**
-     * The keyframe helper result
+     * Dispatch a raw keyframe helper by name.
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
@@ -45,7 +45,7 @@ export class Keyframe {
      */
     async call(name: string, input: unknown): Promise<unknown>;
     /**
-     * The keyframe helper result
+     * Dispatch a raw keyframe helper by name.
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
@@ -53,7 +53,7 @@ export class Keyframe {
      */
     async call(options: HelperOptions): Promise<unknown>;
     /**
-     * The keyframe helper result
+     * Dispatch a raw keyframe helper by name.
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
@@ -67,7 +67,7 @@ export class Keyframe {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      *
      * @returns The Keyframe.easeKeyframes helper result
      */
@@ -76,7 +76,7 @@ export class Keyframe {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      *
      * @returns The Keyframe.flatten helper result
      */
@@ -85,7 +85,7 @@ export class Keyframe {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      *
      * @returns The Keyframe.loopKeyframes helper result
      */
@@ -94,7 +94,7 @@ export class Keyframe {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
      *
      * @returns The Keyframe.mergeKeyframes helper result
      */
@@ -103,7 +103,7 @@ export class Keyframe {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
      *
      * @returns The Keyframe.mirror helper result
      */
@@ -112,7 +112,7 @@ export class Keyframe {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
      *
      * @returns The Keyframe.offsetKeyframes helper result
      */
@@ -121,7 +121,7 @@ export class Keyframe {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      *
      * @returns The Keyframe.pulse helper result
      */
@@ -130,7 +130,7 @@ export class Keyframe {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
      *
      * @returns The Keyframe.randomize helper result
      */
@@ -139,7 +139,7 @@ export class Keyframe {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
      *
      * @returns The Keyframe.repeatKeyframes helper result
      */
@@ -148,7 +148,7 @@ export class Keyframe {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
      *
      * @returns The Keyframe.resampleKeyframes helper result
      */
@@ -157,7 +157,7 @@ export class Keyframe {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
      *
      * @returns The Keyframe.reverseKeyframes helper result
      */
@@ -166,7 +166,7 @@ export class Keyframe {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
      *
      * @returns The Keyframe.scaleKeyframes helper result
      */
@@ -175,7 +175,7 @@ export class Keyframe {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
      *
      * @returns The Keyframe.scatter helper result
      */
@@ -184,7 +184,7 @@ export class Keyframe {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      *
      * @returns The Keyframe.simplifyKeyframes helper result
      */
@@ -193,7 +193,7 @@ export class Keyframe {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
      *
      * @returns The Keyframe.smoothKeyframes helper result
      */
@@ -202,7 +202,7 @@ export class Keyframe {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
      *
      * @returns The Keyframe.stagger helper result
      */

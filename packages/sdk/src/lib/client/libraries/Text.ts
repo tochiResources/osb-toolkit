@@ -23,7 +23,7 @@ export class Text {
     }
 
     /**
-     * The laid-out glyphs
+     * Lay out text against a bitmap glyph atlas and return positioned glyphs.
      *
      * @param atlas The glyph atlas.
      * @param text The text.
@@ -32,7 +32,7 @@ export class Text {
      */
     async layout(atlas: GlyphAtlasInput, text: string): Promise<TextLayoutResult>;
     /**
-     * The laid-out glyphs
+     * Lay out text against a bitmap glyph atlas and return positioned glyphs.
      *
      * @param atlas The glyph atlas.
      * @param text The text.
@@ -42,7 +42,7 @@ export class Text {
      */
     async layout(atlas: GlyphAtlasInput, text: string, layoutOptions: TextOptionsInput): Promise<TextLayoutResult>;
     /**
-     * The laid-out glyphs
+     * Lay out text against a bitmap glyph atlas and return positioned glyphs.
      *
      * @param options A text layout/plane request.
      *
@@ -50,7 +50,7 @@ export class Text {
      */
     async layout(options: TextLayoutOptions): Promise<TextLayoutResult>;
     /**
-     * The laid-out glyphs
+     * Lay out text against a bitmap glyph atlas and return positioned glyphs.
      *
      * @param options A text layout/plane request.
      *
@@ -64,7 +64,7 @@ export class Text {
     }
 
     /**
-     * A text node ready for a scene
+     * Create a 3D text node ready to add to a scene from laid-out glyphs.
      *
      * @param atlas The glyph atlas.
      * @param text The text.
@@ -73,7 +73,7 @@ export class Text {
      */
     async plane(atlas: GlyphAtlasInput, text: string): Promise<Node3dInput>;
     /**
-     * A text node ready for a scene
+     * Create a 3D text node ready to add to a scene from laid-out glyphs.
      *
      * @param atlas The glyph atlas.
      * @param text The text.
@@ -83,7 +83,7 @@ export class Text {
      */
     async plane(atlas: GlyphAtlasInput, text: string, layoutOptions: TextOptionsInput): Promise<Node3dInput>;
     /**
-     * A text node ready for a scene
+     * Create a 3D text node ready to add to a scene from laid-out glyphs.
      *
      * @param options A text layout/plane request.
      *
@@ -91,7 +91,7 @@ export class Text {
      */
     async plane(options: TextLayoutOptions): Promise<Node3dInput>;
     /**
-     * A text node ready for a scene
+     * Create a 3D text node ready to add to a scene from laid-out glyphs.
      *
      * @param options A text layout/plane request.
      *

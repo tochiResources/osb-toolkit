@@ -190,7 +190,8 @@ export class KeyframeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      */
     protected async _alignKeyframesRaw(requestParameters: ApiKeyframeAPIAlignKeyframesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._alignKeyframesRequestOpts(requestParameters);
@@ -200,7 +201,8 @@ export class KeyframeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      */
     async alignKeyframes(keyframeRequest: KeyframeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._alignKeyframesRaw({ keyframeRequest: keyframeRequest }, initOverrides);
@@ -237,7 +239,8 @@ export class KeyframeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The keyframe helper result
+     * Dispatch a raw keyframe helper by name.
+     * Dispatch a raw keyframe helper by name.
      */
     protected async _callRaw(requestParameters: ApiKeyframeAPICallRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._callRequestOpts(requestParameters);
@@ -247,7 +250,8 @@ export class KeyframeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The keyframe helper result
+     * Dispatch a raw keyframe helper by name.
+     * Dispatch a raw keyframe helper by name.
      */
     async call(helperRequest: HelperRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._callRaw({ helperRequest: helperRequest }, initOverrides);
@@ -284,7 +288,8 @@ export class KeyframeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      */
     protected async _easeKeyframesRaw(requestParameters: ApiKeyframeAPIEaseKeyframesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._easeKeyframesRequestOpts(requestParameters);
@@ -294,7 +299,8 @@ export class KeyframeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      */
     async easeKeyframes(keyframeRequest: KeyframeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._easeKeyframesRaw({ keyframeRequest: keyframeRequest }, initOverrides);
@@ -331,7 +337,8 @@ export class KeyframeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      */
     protected async _flattenRaw(requestParameters: ApiKeyframeAPIFlattenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._flattenRequestOpts(requestParameters);
@@ -341,7 +348,8 @@ export class KeyframeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Keyframe.flatten helper result
+     * Collapse a keyframe channel to a constant value using the chosen mode.
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      */
     async flatten(keyframeRequest: KeyframeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._flattenRaw({ keyframeRequest: keyframeRequest }, initOverrides);
@@ -378,7 +386,8 @@ export class KeyframeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      */
     protected async _loopKeyframesRaw(requestParameters: ApiKeyframeAPILoopKeyframesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._loopKeyframesRequestOpts(requestParameters);
@@ -388,7 +397,8 @@ export class KeyframeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      */
     async loopKeyframes(keyframeRequest: KeyframeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._loopKeyframesRaw({ keyframeRequest: keyframeRequest }, initOverrides);
@@ -425,7 +435,8 @@ export class KeyframeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
+     * Blend a second keyframe channel into the first by the requested amount.
      */
     protected async _mergeKeyframesRaw(requestParameters: ApiKeyframeAPIMergeKeyframesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._mergeKeyframesRequestOpts(requestParameters);
@@ -435,7 +446,8 @@ export class KeyframeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
+     * Blend a second keyframe channel into the first by the requested amount.
+     * Blend a second keyframe channel into the first by the requested amount.
      */
     async mergeKeyframes(keyframeRequest: KeyframeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._mergeKeyframesRaw({ keyframeRequest: keyframeRequest }, initOverrides);
@@ -472,7 +484,8 @@ export class KeyframeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
+     * Reflect keyframe values about a pivot value.
      */
     protected async _mirrorRaw(requestParameters: ApiKeyframeAPIMirrorRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._mirrorRequestOpts(requestParameters);
@@ -482,7 +495,8 @@ export class KeyframeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Keyframe.mirror helper result
+     * Reflect keyframe values about a pivot value.
+     * Reflect keyframe values about a pivot value.
      */
     async mirror(keyframeRequest: KeyframeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._mirrorRaw({ keyframeRequest: keyframeRequest }, initOverrides);
@@ -519,7 +533,8 @@ export class KeyframeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
+     * Offset keyframe values by a scalar delta or a delta channel.
      */
     protected async _offsetKeyframesRaw(requestParameters: ApiKeyframeAPIOffsetKeyframesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._offsetKeyframesRequestOpts(requestParameters);
@@ -529,7 +544,8 @@ export class KeyframeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
+     * Offset keyframe values by a scalar delta or a delta channel.
+     * Offset keyframe values by a scalar delta or a delta channel.
      */
     async offsetKeyframes(keyframeRequest: KeyframeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._offsetKeyframesRaw({ keyframeRequest: keyframeRequest }, initOverrides);
@@ -566,7 +582,8 @@ export class KeyframeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      */
     protected async _pulseRaw(requestParameters: ApiKeyframeAPIPulseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._pulseRequestOpts(requestParameters);
@@ -576,7 +593,8 @@ export class KeyframeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Keyframe.pulse helper result
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      */
     async pulse(keyframeRequest: KeyframeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._pulseRaw({ keyframeRequest: keyframeRequest }, initOverrides);
@@ -613,7 +631,8 @@ export class KeyframeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
+     * Add seeded jitter to keyframe values within the requested range and step.
      */
     protected async _randomizeRaw(requestParameters: ApiKeyframeAPIRandomizeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._randomizeRequestOpts(requestParameters);
@@ -623,7 +642,8 @@ export class KeyframeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Keyframe.randomize helper result
+     * Add seeded jitter to keyframe values within the requested range and step.
+     * Add seeded jitter to keyframe values within the requested range and step.
      */
     async randomize(keyframeRequest: KeyframeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._randomizeRaw({ keyframeRequest: keyframeRequest }, initOverrides);
@@ -660,7 +680,8 @@ export class KeyframeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
+     * Repeat a keyframe channel several times across a time span.
      */
     protected async _repeatKeyframesRaw(requestParameters: ApiKeyframeAPIRepeatKeyframesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._repeatKeyframesRequestOpts(requestParameters);
@@ -670,7 +691,8 @@ export class KeyframeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
+     * Repeat a keyframe channel several times across a time span.
+     * Repeat a keyframe channel several times across a time span.
      */
     async repeatKeyframes(keyframeRequest: KeyframeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._repeatKeyframesRaw({ keyframeRequest: keyframeRequest }, initOverrides);
@@ -707,7 +729,8 @@ export class KeyframeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
+     * Resample a keyframe channel to a fixed time step or sample count.
      */
     protected async _resampleKeyframesRaw(requestParameters: ApiKeyframeAPIResampleKeyframesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._resampleKeyframesRequestOpts(requestParameters);
@@ -717,7 +740,8 @@ export class KeyframeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
+     * Resample a keyframe channel to a fixed time step or sample count.
+     * Resample a keyframe channel to a fixed time step or sample count.
      */
     async resampleKeyframes(keyframeRequest: KeyframeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._resampleKeyframesRaw({ keyframeRequest: keyframeRequest }, initOverrides);
@@ -754,7 +778,8 @@ export class KeyframeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
+     * Reverse keyframe timing within a time range while preserving values.
      */
     protected async _reverseKeyframesRaw(requestParameters: ApiKeyframeAPIReverseKeyframesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._reverseKeyframesRequestOpts(requestParameters);
@@ -764,7 +789,8 @@ export class KeyframeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
+     * Reverse keyframe timing within a time range while preserving values.
+     * Reverse keyframe timing within a time range while preserving values.
      */
     async reverseKeyframes(keyframeRequest: KeyframeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._reverseKeyframesRaw({ keyframeRequest: keyframeRequest }, initOverrides);
@@ -801,7 +827,8 @@ export class KeyframeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
+     * Multiply keyframe values by a scaling factor.
      */
     protected async _scaleKeyframesRaw(requestParameters: ApiKeyframeAPIScaleKeyframesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._scaleKeyframesRequestOpts(requestParameters);
@@ -811,7 +838,8 @@ export class KeyframeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
+     * Multiply keyframe values by a scaling factor.
+     * Multiply keyframe values by a scaling factor.
      */
     async scaleKeyframes(keyframeRequest: KeyframeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._scaleKeyframesRaw({ keyframeRequest: keyframeRequest }, initOverrides);
@@ -848,7 +876,8 @@ export class KeyframeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
+     * Generate seeded scattered 3D points around a center with a spread.
      */
     protected async _scatterRaw(requestParameters: ApiKeyframeAPIScatterRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._scatterRequestOpts(requestParameters);
@@ -858,7 +887,8 @@ export class KeyframeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Keyframe.scatter helper result
+     * Generate seeded scattered 3D points around a center with a spread.
+     * Generate seeded scattered 3D points around a center with a spread.
      */
     async scatter(keyframeRequest: KeyframeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._scatterRaw({ keyframeRequest: keyframeRequest }, initOverrides);
@@ -895,7 +925,8 @@ export class KeyframeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      */
     protected async _simplifyKeyframesRaw(requestParameters: ApiKeyframeAPISimplifyKeyframesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._simplifyKeyframesRequestOpts(requestParameters);
@@ -905,7 +936,8 @@ export class KeyframeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      */
     async simplifyKeyframes(keyframeRequest: KeyframeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._simplifyKeyframesRaw({ keyframeRequest: keyframeRequest }, initOverrides);
@@ -942,7 +974,8 @@ export class KeyframeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
+     * Smooth keyframe values with a moving-average window.
      */
     protected async _smoothKeyframesRaw(requestParameters: ApiKeyframeAPISmoothKeyframesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._smoothKeyframesRequestOpts(requestParameters);
@@ -952,7 +985,8 @@ export class KeyframeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
+     * Smooth keyframe values with a moving-average window.
+     * Smooth keyframe values with a moving-average window.
      */
     async smoothKeyframes(keyframeRequest: KeyframeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._smoothKeyframesRaw({ keyframeRequest: keyframeRequest }, initOverrides);
@@ -989,7 +1023,8 @@ export class KeyframeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
+     * Return the stagger offset for an element index and step.
      */
     protected async _staggerRaw(requestParameters: ApiKeyframeAPIStaggerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HelperResult>> {
         const requestOptions = await this._staggerRequestOpts(requestParameters);
@@ -999,7 +1034,8 @@ export class KeyframeAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The Keyframe.stagger helper result
+     * Return the stagger offset for an element index and step.
+     * Return the stagger offset for an element index and step.
      */
     async stagger(keyframeRequest: KeyframeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HelperResult> {
         const response = await this._staggerRaw({ keyframeRequest: keyframeRequest }, initOverrides);

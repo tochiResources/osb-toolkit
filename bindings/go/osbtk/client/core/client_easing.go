@@ -24,7 +24,7 @@ func IsEasing(value any) bool {
 	return ok
 }
 
-// AmplifyBezier: The Easing.amplifyBezier helper result
+// AmplifyBezier: Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 //
 // ctx: The request context.
 // options: An easing helper's typed input.
@@ -90,7 +90,7 @@ func (c *Easing) AmplifyBezier(ctx context.Context, options osbClient.EasingHelp
 	return value.Value, resp, nil
 }
 
-// AmplifyEasing: The Easing.amplifyEasing helper result
+// AmplifyEasing: Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 //
 // ctx: The request context.
 // options: An easing helper's typed input.
@@ -156,7 +156,7 @@ func (c *Easing) AmplifyEasing(ctx context.Context, options osbClient.EasingHelp
 	return value.Value, resp, nil
 }
 
-// BezierValue: The Easing.bezierValue helper result
+// BezierValue: Evaluate a cubic-bezier easing curve at normalized time t.
 //
 // ctx: The request context.
 // options: An easing helper's typed input.
@@ -222,7 +222,7 @@ func (c *Easing) BezierValue(ctx context.Context, options osbClient.EasingHelper
 	return value.Value, resp, nil
 }
 
-// BlendEasing: The Easing.blendEasing helper result
+// BlendEasing: Blend the outputs of two easing functions by an amount in 0..1.
 //
 // ctx: The request context.
 // options: An easing helper's typed input.
@@ -288,7 +288,7 @@ func (c *Easing) BlendEasing(ctx context.Context, options osbClient.EasingHelper
 	return value.Value, resp, nil
 }
 
-// Call: The easing helper result
+// Call: Dispatch a raw easing helper by name.
 //
 // ctx: The request context.
 // options: A motion-graphics helper call: a helper `name` plus its input.
@@ -306,7 +306,7 @@ func (c *Easing) Call(ctx context.Context, options osbClient.HelperOptions) (any
 	return value.Value, resp, nil
 }
 
-// ComposeEasing: The Easing.composeEasing helper result
+// ComposeEasing: Compose two easing functions as outer(inner(t)).
 //
 // ctx: The request context.
 // options: An easing helper's typed input.
@@ -372,7 +372,7 @@ func (c *Easing) ComposeEasing(ctx context.Context, options osbClient.EasingHelp
 	return value.Value, resp, nil
 }
 
-// MirrorEasing: The Easing.mirrorEasing helper result
+// MirrorEasing: Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 //
 // ctx: The request context.
 // options: An easing helper's typed input.
@@ -438,7 +438,7 @@ func (c *Easing) MirrorEasing(ctx context.Context, options osbClient.EasingHelpe
 	return value.Value, resp, nil
 }
 
-// PingPongEasing: The Easing.pingPongEasing helper result
+// PingPongEasing: Run an easing forward over the first half and backward over the second.
 //
 // ctx: The request context.
 // options: An easing helper's typed input.
@@ -504,7 +504,7 @@ func (c *Easing) PingPongEasing(ctx context.Context, options osbClient.EasingHel
 	return value.Value, resp, nil
 }
 
-// RemapEasing: The Easing.remapEasing helper result
+// RemapEasing: Evaluate a piecewise easing remap defined by segments.
 //
 // ctx: The request context.
 // options: An easing helper's typed input.
@@ -570,7 +570,7 @@ func (c *Easing) RemapEasing(ctx context.Context, options osbClient.EasingHelper
 	return value.Value, resp, nil
 }
 
-// RepeatEasing: The Easing.repeatEasing helper result
+// RepeatEasing: Tile an easing function a number of times across normalized time.
 //
 // ctx: The request context.
 // options: An easing helper's typed input.
@@ -636,7 +636,7 @@ func (c *Easing) RepeatEasing(ctx context.Context, options osbClient.EasingHelpe
 	return value.Value, resp, nil
 }
 
-// ReverseEasing: The Easing.reverseEasing helper result
+// ReverseEasing: Time-reverse an easing function while keeping the endpoints fixed.
 //
 // ctx: The request context.
 // options: An easing helper's typed input.
@@ -702,7 +702,7 @@ func (c *Easing) ReverseEasing(ctx context.Context, options osbClient.EasingHelp
 	return value.Value, resp, nil
 }
 
-// SampleBezier: The Easing.sampleBezier helper result
+// SampleBezier: Sample a cubic-bezier easing curve into a list of values.
 //
 // ctx: The request context.
 // options: An easing helper's typed input.
@@ -768,7 +768,7 @@ func (c *Easing) SampleBezier(ctx context.Context, options osbClient.EasingHelpe
 	return value.Value, resp, nil
 }
 
-// SampleEasing: The Easing.sampleEasing helper result
+// SampleEasing: Sample a named easing function into a list of evenly spaced values.
 //
 // ctx: The request context.
 // options: An easing helper's typed input.
@@ -834,7 +834,7 @@ func (c *Easing) SampleEasing(ctx context.Context, options osbClient.EasingHelpe
 	return value.Value, resp, nil
 }
 
-// StaggerEasing: The Easing.staggerEasing helper result
+// StaggerEasing: Return the stagger offset for an element index and step.
 //
 // ctx: The request context.
 // options: An easing helper's typed input.
@@ -900,7 +900,7 @@ func (c *Easing) StaggerEasing(ctx context.Context, options osbClient.EasingHelp
 	return value.Value, resp, nil
 }
 
-// StretchEasing: The Easing.stretchEasing helper result
+// StretchEasing: Evaluate an easing over a subrange by remapping normalized time before applying it.
 //
 // ctx: The request context.
 // options: An easing helper's typed input.

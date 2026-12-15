@@ -143,8 +143,8 @@ public class Mesh3dAPI {
     }
 
     /**
-     * A new 3D mesh node
-     * 
+     * Create a 3D mesh node with optional name, texture, origin and bitmap size.
+     * Create a 3D mesh node with optional name, texture, origin and bitmap size.
      * @param mesh3dCreateRequest  (required)
      * @return Node3dInput
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -161,8 +161,8 @@ public class Mesh3dAPI {
     }
 
     /**
-     * A new 3D mesh node
-     * 
+     * Create a 3D mesh node with optional name, texture, origin and bitmap size.
+     * Create a 3D mesh node with optional name, texture, origin and bitmap size.
      * @param mesh3dCreateRequest  (required)
      * @return ApiResponse&lt;Node3dInput&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -180,8 +180,8 @@ public class Mesh3dAPI {
     }
 
     /**
-     * A new 3D mesh node (asynchronously)
-     * 
+     * Create a 3D mesh node with optional name, texture, origin and bitmap size. (asynchronously)
+     * Create a 3D mesh node with optional name, texture, origin and bitmap size.
      * @param mesh3dCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

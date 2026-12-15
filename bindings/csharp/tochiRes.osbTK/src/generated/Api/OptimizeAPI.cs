@@ -30,86 +30,101 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// The exported &#x60;.osb&#x60; text
+        /// Re-export .osb storyboard text using the requested writer settings.
         /// </summary>
+        /// <remarks>
+        /// Re-export .osb storyboard text using the requested writer settings.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="exportOsbRequest"></param>
         /// <returns>StringResult</returns>
         StringResult ExportOsb(ExportOsbRequest exportOsbRequest);
 
         /// <summary>
-        /// The exported &#x60;.osb&#x60; text
+        /// Re-export .osb storyboard text using the requested writer settings.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Re-export .osb storyboard text using the requested writer settings.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="exportOsbRequest"></param>
         /// <returns>ApiResponse of StringResult</returns>
         /// <summary>
-        /// The exported &#x60;.osb&#x60; text
+        /// Export a storyboard model to .osb text using the requested writer settings.
         /// </summary>
+        /// <remarks>
+        /// Export a storyboard model to .osb text using the requested writer settings.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="exportStoryboardRequest"></param>
         /// <returns>StringResult</returns>
         StringResult ExportStoryboard(ExportStoryboardRequest exportStoryboardRequest);
 
         /// <summary>
-        /// The exported &#x60;.osb&#x60; text
+        /// Export a storyboard model to .osb text using the requested writer settings.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Export a storyboard model to .osb text using the requested writer settings.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="exportStoryboardRequest"></param>
         /// <returns>ApiResponse of StringResult</returns>
         /// <summary>
-        /// The optimized &#x60;.osb&#x60; text and stats
+        /// Optimize .osb storyboard text and return the rewritten text with statistics.
         /// </summary>
+        /// <remarks>
+        /// Optimize .osb storyboard text and return the rewritten text with statistics.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="optimizeRequest"></param>
         /// <returns>OptimizeResult</returns>
         OptimizeResult OptimizeOsb(OptimizeRequest optimizeRequest);
 
         /// <summary>
-        /// The optimized &#x60;.osb&#x60; text and stats
+        /// Optimize .osb storyboard text and return the rewritten text with statistics.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Optimize .osb storyboard text and return the rewritten text with statistics.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="optimizeRequest"></param>
         /// <returns>ApiResponse of OptimizeResult</returns>
         /// <summary>
-        /// The optimized &#x60;.osu&#x60; text and stats
+        /// Remove duplicate or unnecessary timing points from .osu text and return statistics.
         /// </summary>
+        /// <remarks>
+        /// Remove duplicate or unnecessary timing points from .osu text and return statistics.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="optimizeOsuRequest"></param>
         /// <returns>OptimizeOsuResult</returns>
         OptimizeOsuResult OptimizeOsu(OptimizeOsuRequest optimizeOsuRequest);
 
         /// <summary>
-        /// The optimized &#x60;.osu&#x60; text and stats
+        /// Remove duplicate or unnecessary timing points from .osu text and return statistics.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Remove duplicate or unnecessary timing points from .osu text and return statistics.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="optimizeOsuRequest"></param>
         /// <returns>ApiResponse of OptimizeOsuResult</returns>
         /// <summary>
-        /// The optimized &#x60;.osb&#x60; text and stats
+        /// Optimize a storyboard model and return the rewritten .osb text with statistics.
         /// </summary>
+        /// <remarks>
+        /// Optimize a storyboard model and return the rewritten .osb text with statistics.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="optimizeStoryboardRequest"></param>
         /// <returns>OptimizeResult</returns>
         OptimizeResult OptimizeStoryboard(OptimizeStoryboardRequest optimizeStoryboardRequest);
 
         /// <summary>
-        /// The optimized &#x60;.osb&#x60; text and stats
+        /// Optimize a storyboard model and return the rewritten .osb text with statistics.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Optimize a storyboard model and return the rewritten .osb text with statistics.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="optimizeStoryboardRequest"></param>
@@ -124,10 +139,10 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// The exported &#x60;.osb&#x60; text
+        /// Re-export .osb storyboard text using the requested writer settings.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Re-export .osb storyboard text using the requested writer settings.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="exportOsbRequest"></param>
@@ -136,20 +151,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<StringResult> ExportOsbAsync(ExportOsbRequest exportOsbRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The exported &#x60;.osb&#x60; text
+        /// Re-export .osb storyboard text using the requested writer settings.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Re-export .osb storyboard text using the requested writer settings.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="exportOsbRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (StringResult)</returns>
         /// <summary>
-        /// The exported &#x60;.osb&#x60; text
+        /// Export a storyboard model to .osb text using the requested writer settings.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Export a storyboard model to .osb text using the requested writer settings.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="exportStoryboardRequest"></param>
@@ -158,20 +173,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<StringResult> ExportStoryboardAsync(ExportStoryboardRequest exportStoryboardRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The exported &#x60;.osb&#x60; text
+        /// Export a storyboard model to .osb text using the requested writer settings.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Export a storyboard model to .osb text using the requested writer settings.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="exportStoryboardRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (StringResult)</returns>
         /// <summary>
-        /// The optimized &#x60;.osb&#x60; text and stats
+        /// Optimize .osb storyboard text and return the rewritten text with statistics.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Optimize .osb storyboard text and return the rewritten text with statistics.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="optimizeRequest"></param>
@@ -180,20 +195,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<OptimizeResult> OptimizeOsbAsync(OptimizeRequest optimizeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The optimized &#x60;.osb&#x60; text and stats
+        /// Optimize .osb storyboard text and return the rewritten text with statistics.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Optimize .osb storyboard text and return the rewritten text with statistics.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="optimizeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OptimizeResult)</returns>
         /// <summary>
-        /// The optimized &#x60;.osu&#x60; text and stats
+        /// Remove duplicate or unnecessary timing points from .osu text and return statistics.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Remove duplicate or unnecessary timing points from .osu text and return statistics.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="optimizeOsuRequest"></param>
@@ -202,20 +217,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<OptimizeOsuResult> OptimizeOsuAsync(OptimizeOsuRequest optimizeOsuRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The optimized &#x60;.osu&#x60; text and stats
+        /// Remove duplicate or unnecessary timing points from .osu text and return statistics.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Remove duplicate or unnecessary timing points from .osu text and return statistics.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="optimizeOsuRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OptimizeOsuResult)</returns>
         /// <summary>
-        /// The optimized &#x60;.osb&#x60; text and stats
+        /// Optimize a storyboard model and return the rewritten .osb text with statistics.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Optimize a storyboard model and return the rewritten .osb text with statistics.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="optimizeStoryboardRequest"></param>
@@ -224,10 +239,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<OptimizeResult> OptimizeStoryboardAsync(OptimizeStoryboardRequest optimizeStoryboardRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The optimized &#x60;.osb&#x60; text and stats
+        /// Optimize a storyboard model and return the rewritten .osb text with statistics.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Optimize a storyboard model and return the rewritten .osb text with statistics.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="optimizeStoryboardRequest"></param>
@@ -447,7 +462,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The exported &#x60;.osb&#x60; text 
+        /// Re-export .osb storyboard text using the requested writer settings. Re-export .osb storyboard text using the requested writer settings.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="exportOsbRequest"></param>
@@ -459,7 +474,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The exported &#x60;.osb&#x60; text 
+        /// Re-export .osb storyboard text using the requested writer settings. Re-export .osb storyboard text using the requested writer settings.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="exportOsbRequest"></param>
@@ -503,7 +518,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The exported &#x60;.osb&#x60; text 
+        /// Re-export .osb storyboard text using the requested writer settings. Re-export .osb storyboard text using the requested writer settings.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="exportOsbRequest"></param>
@@ -516,7 +531,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The exported &#x60;.osb&#x60; text 
+        /// Re-export .osb storyboard text using the requested writer settings. Re-export .osb storyboard text using the requested writer settings.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="exportOsbRequest"></param>
@@ -564,7 +579,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The exported &#x60;.osb&#x60; text 
+        /// Export a storyboard model to .osb text using the requested writer settings. Export a storyboard model to .osb text using the requested writer settings.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="exportStoryboardRequest"></param>
@@ -576,7 +591,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The exported &#x60;.osb&#x60; text 
+        /// Export a storyboard model to .osb text using the requested writer settings. Export a storyboard model to .osb text using the requested writer settings.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="exportStoryboardRequest"></param>
@@ -620,7 +635,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The exported &#x60;.osb&#x60; text 
+        /// Export a storyboard model to .osb text using the requested writer settings. Export a storyboard model to .osb text using the requested writer settings.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="exportStoryboardRequest"></param>
@@ -633,7 +648,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The exported &#x60;.osb&#x60; text 
+        /// Export a storyboard model to .osb text using the requested writer settings. Export a storyboard model to .osb text using the requested writer settings.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="exportStoryboardRequest"></param>
@@ -681,7 +696,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The optimized &#x60;.osb&#x60; text and stats 
+        /// Optimize .osb storyboard text and return the rewritten text with statistics. Optimize .osb storyboard text and return the rewritten text with statistics.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="optimizeRequest"></param>
@@ -693,7 +708,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The optimized &#x60;.osb&#x60; text and stats 
+        /// Optimize .osb storyboard text and return the rewritten text with statistics. Optimize .osb storyboard text and return the rewritten text with statistics.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="optimizeRequest"></param>
@@ -737,7 +752,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The optimized &#x60;.osb&#x60; text and stats 
+        /// Optimize .osb storyboard text and return the rewritten text with statistics. Optimize .osb storyboard text and return the rewritten text with statistics.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="optimizeRequest"></param>
@@ -750,7 +765,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The optimized &#x60;.osb&#x60; text and stats 
+        /// Optimize .osb storyboard text and return the rewritten text with statistics. Optimize .osb storyboard text and return the rewritten text with statistics.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="optimizeRequest"></param>
@@ -798,7 +813,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The optimized &#x60;.osu&#x60; text and stats 
+        /// Remove duplicate or unnecessary timing points from .osu text and return statistics. Remove duplicate or unnecessary timing points from .osu text and return statistics.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="optimizeOsuRequest"></param>
@@ -810,7 +825,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The optimized &#x60;.osu&#x60; text and stats 
+        /// Remove duplicate or unnecessary timing points from .osu text and return statistics. Remove duplicate or unnecessary timing points from .osu text and return statistics.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="optimizeOsuRequest"></param>
@@ -854,7 +869,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The optimized &#x60;.osu&#x60; text and stats 
+        /// Remove duplicate or unnecessary timing points from .osu text and return statistics. Remove duplicate or unnecessary timing points from .osu text and return statistics.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="optimizeOsuRequest"></param>
@@ -867,7 +882,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The optimized &#x60;.osu&#x60; text and stats 
+        /// Remove duplicate or unnecessary timing points from .osu text and return statistics. Remove duplicate or unnecessary timing points from .osu text and return statistics.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="optimizeOsuRequest"></param>
@@ -915,7 +930,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The optimized &#x60;.osb&#x60; text and stats 
+        /// Optimize a storyboard model and return the rewritten .osb text with statistics. Optimize a storyboard model and return the rewritten .osb text with statistics.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="optimizeStoryboardRequest"></param>
@@ -927,7 +942,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The optimized &#x60;.osb&#x60; text and stats 
+        /// Optimize a storyboard model and return the rewritten .osb text with statistics. Optimize a storyboard model and return the rewritten .osb text with statistics.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="optimizeStoryboardRequest"></param>
@@ -971,7 +986,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The optimized &#x60;.osb&#x60; text and stats 
+        /// Optimize a storyboard model and return the rewritten .osb text with statistics. Optimize a storyboard model and return the rewritten .osb text with statistics.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="optimizeStoryboardRequest"></param>
@@ -984,7 +999,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The optimized &#x60;.osb&#x60; text and stats 
+        /// Optimize a storyboard model and return the rewritten .osb text with statistics. Optimize a storyboard model and return the rewritten .osb text with statistics.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="optimizeStoryboardRequest"></param>

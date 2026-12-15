@@ -25,7 +25,7 @@ class Origin:
 
     @overload
     def call(self, name: str) -> Any:
-        """The origin helper result
+        """Dispatch a raw origin helper by name.
 
         Args:
             name: The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
@@ -37,7 +37,7 @@ class Origin:
 
     @overload
     def call(self, name: str, input: Optional[Any]) -> Any:
-        """The origin helper result
+        """Dispatch a raw origin helper by name.
 
         Args:
             name: The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
@@ -50,7 +50,7 @@ class Origin:
 
     @overload
     def call(self, options: HelperOptions) -> Any:
-        """The origin helper result
+        """Dispatch a raw origin helper by name.
 
         Args:
             options: A motion-graphics helper call: a helper `name` plus its input.
@@ -61,7 +61,7 @@ class Origin:
         ...
 
     def call(self, *args: object, **kwargs: object) -> Any:
-        """The origin helper result
+        """Dispatch a raw origin helper by name.
 
         Returns:
             The origin helper result
@@ -71,7 +71,7 @@ class Origin:
 
     @overload
     def get_origin_vector(self) -> Any:
-        """The Origin.getOriginVector helper result
+        """Return an anchor origin's offset vector for an image size.
 
         Returns:
             The Origin.getOriginVector helper result
@@ -80,7 +80,7 @@ class Origin:
 
     @overload
     def get_origin_vector(self, anchor: Optional[Vector3]) -> Any:
-        """The Origin.getOriginVector helper result
+        """Return an anchor origin's offset vector for an image size.
 
         Args:
             anchor: The `anchor` value.
@@ -92,7 +92,7 @@ class Origin:
 
     @overload
     def get_origin_vector(self, anchor: Optional[Vector3], height: Optional[float]) -> Any:
-        """The Origin.getOriginVector helper result
+        """Return an anchor origin's offset vector for an image size.
 
         Args:
             anchor: The `anchor` value.
@@ -105,7 +105,7 @@ class Origin:
 
     @overload
     def get_origin_vector(self, anchor: Optional[Vector3], height: Optional[float], origin: Optional[OsbOrigin]) -> Any:
-        """The Origin.getOriginVector helper result
+        """Return an anchor origin's offset vector for an image size.
 
         Args:
             anchor: The `anchor` value.
@@ -119,7 +119,7 @@ class Origin:
 
     @overload
     def get_origin_vector(self, anchor: Optional[Vector3], height: Optional[float], origin: Optional[OsbOrigin], originOffset: Optional[Vector2]) -> Any:
-        """The Origin.getOriginVector helper result
+        """Return an anchor origin's offset vector for an image size.
 
         Args:
             anchor: The `anchor` value.
@@ -134,7 +134,7 @@ class Origin:
 
     @overload
     def get_origin_vector(self, anchor: Optional[Vector3], height: Optional[float], origin: Optional[OsbOrigin], originOffset: Optional[Vector2], position: Optional[Vector2]) -> Any:
-        """The Origin.getOriginVector helper result
+        """Return an anchor origin's offset vector for an image size.
 
         Args:
             anchor: The `anchor` value.
@@ -150,7 +150,7 @@ class Origin:
 
     @overload
     def get_origin_vector(self, anchor: Optional[Vector3], height: Optional[float], origin: Optional[OsbOrigin], originOffset: Optional[Vector2], position: Optional[Vector2], rotation: Optional[float]) -> Any:
-        """The Origin.getOriginVector helper result
+        """Return an anchor origin's offset vector for an image size.
 
         Args:
             anchor: The `anchor` value.
@@ -167,7 +167,7 @@ class Origin:
 
     @overload
     def get_origin_vector(self, anchor: Optional[Vector3], height: Optional[float], origin: Optional[OsbOrigin], originOffset: Optional[Vector2], position: Optional[Vector2], rotation: Optional[float], size: Optional[Vector2]) -> Any:
-        """The Origin.getOriginVector helper result
+        """Return an anchor origin's offset vector for an image size.
 
         Args:
             anchor: The `anchor` value.
@@ -185,7 +185,7 @@ class Origin:
 
     @overload
     def get_origin_vector(self, anchor: Optional[Vector3], height: Optional[float], origin: Optional[OsbOrigin], originOffset: Optional[Vector2], position: Optional[Vector2], rotation: Optional[float], size: Optional[Vector2], width: Optional[float]) -> Any:
-        """The Origin.getOriginVector helper result
+        """Return an anchor origin's offset vector for an image size.
 
         Args:
             anchor: The `anchor` value.
@@ -204,7 +204,7 @@ class Origin:
 
     @overload
     def get_origin_vector(self, options: OriginHelperOptions) -> Any:
-        """The Origin.getOriginVector helper result
+        """Return an anchor origin's offset vector for an image size.
 
         Args:
             options: An origin helper's typed input.
@@ -215,7 +215,7 @@ class Origin:
         ...
 
     def get_origin_vector(self, *args: object, **kwargs: object) -> Any:
-        """The Origin.getOriginVector helper result
+        """Return an anchor origin's offset vector for an image size.
 
         Returns:
             The Origin.getOriginVector helper result
@@ -225,7 +225,7 @@ class Origin:
 
     @overload
     def in_screen_bounds(self) -> Any:
-        """The Origin.inScreenBounds helper result
+        """Check whether a rotated sprite's bounds intersect the screen.
 
         Returns:
             The Origin.inScreenBounds helper result
@@ -234,7 +234,7 @@ class Origin:
 
     @overload
     def in_screen_bounds(self, anchor: Optional[Vector3]) -> Any:
-        """The Origin.inScreenBounds helper result
+        """Check whether a rotated sprite's bounds intersect the screen.
 
         Args:
             anchor: The `anchor` value.
@@ -246,7 +246,7 @@ class Origin:
 
     @overload
     def in_screen_bounds(self, anchor: Optional[Vector3], height: Optional[float]) -> Any:
-        """The Origin.inScreenBounds helper result
+        """Check whether a rotated sprite's bounds intersect the screen.
 
         Args:
             anchor: The `anchor` value.
@@ -259,7 +259,7 @@ class Origin:
 
     @overload
     def in_screen_bounds(self, anchor: Optional[Vector3], height: Optional[float], origin: Optional[OsbOrigin]) -> Any:
-        """The Origin.inScreenBounds helper result
+        """Check whether a rotated sprite's bounds intersect the screen.
 
         Args:
             anchor: The `anchor` value.
@@ -273,7 +273,7 @@ class Origin:
 
     @overload
     def in_screen_bounds(self, anchor: Optional[Vector3], height: Optional[float], origin: Optional[OsbOrigin], originOffset: Optional[Vector2]) -> Any:
-        """The Origin.inScreenBounds helper result
+        """Check whether a rotated sprite's bounds intersect the screen.
 
         Args:
             anchor: The `anchor` value.
@@ -288,7 +288,7 @@ class Origin:
 
     @overload
     def in_screen_bounds(self, anchor: Optional[Vector3], height: Optional[float], origin: Optional[OsbOrigin], originOffset: Optional[Vector2], position: Optional[Vector2]) -> Any:
-        """The Origin.inScreenBounds helper result
+        """Check whether a rotated sprite's bounds intersect the screen.
 
         Args:
             anchor: The `anchor` value.
@@ -304,7 +304,7 @@ class Origin:
 
     @overload
     def in_screen_bounds(self, anchor: Optional[Vector3], height: Optional[float], origin: Optional[OsbOrigin], originOffset: Optional[Vector2], position: Optional[Vector2], rotation: Optional[float]) -> Any:
-        """The Origin.inScreenBounds helper result
+        """Check whether a rotated sprite's bounds intersect the screen.
 
         Args:
             anchor: The `anchor` value.
@@ -321,7 +321,7 @@ class Origin:
 
     @overload
     def in_screen_bounds(self, anchor: Optional[Vector3], height: Optional[float], origin: Optional[OsbOrigin], originOffset: Optional[Vector2], position: Optional[Vector2], rotation: Optional[float], size: Optional[Vector2]) -> Any:
-        """The Origin.inScreenBounds helper result
+        """Check whether a rotated sprite's bounds intersect the screen.
 
         Args:
             anchor: The `anchor` value.
@@ -339,7 +339,7 @@ class Origin:
 
     @overload
     def in_screen_bounds(self, anchor: Optional[Vector3], height: Optional[float], origin: Optional[OsbOrigin], originOffset: Optional[Vector2], position: Optional[Vector2], rotation: Optional[float], size: Optional[Vector2], width: Optional[float]) -> Any:
-        """The Origin.inScreenBounds helper result
+        """Check whether a rotated sprite's bounds intersect the screen.
 
         Args:
             anchor: The `anchor` value.
@@ -358,7 +358,7 @@ class Origin:
 
     @overload
     def in_screen_bounds(self, options: OriginHelperOptions) -> Any:
-        """The Origin.inScreenBounds helper result
+        """Check whether a rotated sprite's bounds intersect the screen.
 
         Args:
             options: An origin helper's typed input.
@@ -369,7 +369,7 @@ class Origin:
         ...
 
     def in_screen_bounds(self, *args: object, **kwargs: object) -> Any:
-        """The Origin.inScreenBounds helper result
+        """Check whether a rotated sprite's bounds intersect the screen.
 
         Returns:
             The Origin.inScreenBounds helper result
@@ -379,7 +379,7 @@ class Origin:
 
     @overload
     def resolve_anchor(self) -> Any:
-        """The Origin.resolveAnchor helper result
+        """Resolve a 2D anchor point relative to an image size and origin.
 
         Returns:
             The Origin.resolveAnchor helper result
@@ -388,7 +388,7 @@ class Origin:
 
     @overload
     def resolve_anchor(self, anchor: Optional[Vector3]) -> Any:
-        """The Origin.resolveAnchor helper result
+        """Resolve a 2D anchor point relative to an image size and origin.
 
         Args:
             anchor: The `anchor` value.
@@ -400,7 +400,7 @@ class Origin:
 
     @overload
     def resolve_anchor(self, anchor: Optional[Vector3], height: Optional[float]) -> Any:
-        """The Origin.resolveAnchor helper result
+        """Resolve a 2D anchor point relative to an image size and origin.
 
         Args:
             anchor: The `anchor` value.
@@ -413,7 +413,7 @@ class Origin:
 
     @overload
     def resolve_anchor(self, anchor: Optional[Vector3], height: Optional[float], origin: Optional[OsbOrigin]) -> Any:
-        """The Origin.resolveAnchor helper result
+        """Resolve a 2D anchor point relative to an image size and origin.
 
         Args:
             anchor: The `anchor` value.
@@ -427,7 +427,7 @@ class Origin:
 
     @overload
     def resolve_anchor(self, anchor: Optional[Vector3], height: Optional[float], origin: Optional[OsbOrigin], originOffset: Optional[Vector2]) -> Any:
-        """The Origin.resolveAnchor helper result
+        """Resolve a 2D anchor point relative to an image size and origin.
 
         Args:
             anchor: The `anchor` value.
@@ -442,7 +442,7 @@ class Origin:
 
     @overload
     def resolve_anchor(self, anchor: Optional[Vector3], height: Optional[float], origin: Optional[OsbOrigin], originOffset: Optional[Vector2], position: Optional[Vector2]) -> Any:
-        """The Origin.resolveAnchor helper result
+        """Resolve a 2D anchor point relative to an image size and origin.
 
         Args:
             anchor: The `anchor` value.
@@ -458,7 +458,7 @@ class Origin:
 
     @overload
     def resolve_anchor(self, anchor: Optional[Vector3], height: Optional[float], origin: Optional[OsbOrigin], originOffset: Optional[Vector2], position: Optional[Vector2], rotation: Optional[float]) -> Any:
-        """The Origin.resolveAnchor helper result
+        """Resolve a 2D anchor point relative to an image size and origin.
 
         Args:
             anchor: The `anchor` value.
@@ -475,7 +475,7 @@ class Origin:
 
     @overload
     def resolve_anchor(self, anchor: Optional[Vector3], height: Optional[float], origin: Optional[OsbOrigin], originOffset: Optional[Vector2], position: Optional[Vector2], rotation: Optional[float], size: Optional[Vector2]) -> Any:
-        """The Origin.resolveAnchor helper result
+        """Resolve a 2D anchor point relative to an image size and origin.
 
         Args:
             anchor: The `anchor` value.
@@ -493,7 +493,7 @@ class Origin:
 
     @overload
     def resolve_anchor(self, anchor: Optional[Vector3], height: Optional[float], origin: Optional[OsbOrigin], originOffset: Optional[Vector2], position: Optional[Vector2], rotation: Optional[float], size: Optional[Vector2], width: Optional[float]) -> Any:
-        """The Origin.resolveAnchor helper result
+        """Resolve a 2D anchor point relative to an image size and origin.
 
         Args:
             anchor: The `anchor` value.
@@ -512,7 +512,7 @@ class Origin:
 
     @overload
     def resolve_anchor(self, options: OriginHelperOptions) -> Any:
-        """The Origin.resolveAnchor helper result
+        """Resolve a 2D anchor point relative to an image size and origin.
 
         Args:
             options: An origin helper's typed input.
@@ -523,7 +523,7 @@ class Origin:
         ...
 
     def resolve_anchor(self, *args: object, **kwargs: object) -> Any:
-        """The Origin.resolveAnchor helper result
+        """Resolve a 2D anchor point relative to an image size and origin.
 
         Returns:
             The Origin.resolveAnchor helper result
@@ -533,7 +533,7 @@ class Origin:
 
     @overload
     def resolve_anchor3d(self) -> Any:
-        """The Origin.resolveAnchor3d helper result
+        """Resolve a 3D anchor point relative to an image size and origin.
 
         Returns:
             The Origin.resolveAnchor3d helper result
@@ -542,7 +542,7 @@ class Origin:
 
     @overload
     def resolve_anchor3d(self, anchor: Optional[Vector3]) -> Any:
-        """The Origin.resolveAnchor3d helper result
+        """Resolve a 3D anchor point relative to an image size and origin.
 
         Args:
             anchor: The `anchor` value.
@@ -554,7 +554,7 @@ class Origin:
 
     @overload
     def resolve_anchor3d(self, anchor: Optional[Vector3], height: Optional[float]) -> Any:
-        """The Origin.resolveAnchor3d helper result
+        """Resolve a 3D anchor point relative to an image size and origin.
 
         Args:
             anchor: The `anchor` value.
@@ -567,7 +567,7 @@ class Origin:
 
     @overload
     def resolve_anchor3d(self, anchor: Optional[Vector3], height: Optional[float], origin: Optional[OsbOrigin]) -> Any:
-        """The Origin.resolveAnchor3d helper result
+        """Resolve a 3D anchor point relative to an image size and origin.
 
         Args:
             anchor: The `anchor` value.
@@ -581,7 +581,7 @@ class Origin:
 
     @overload
     def resolve_anchor3d(self, anchor: Optional[Vector3], height: Optional[float], origin: Optional[OsbOrigin], originOffset: Optional[Vector2]) -> Any:
-        """The Origin.resolveAnchor3d helper result
+        """Resolve a 3D anchor point relative to an image size and origin.
 
         Args:
             anchor: The `anchor` value.
@@ -596,7 +596,7 @@ class Origin:
 
     @overload
     def resolve_anchor3d(self, anchor: Optional[Vector3], height: Optional[float], origin: Optional[OsbOrigin], originOffset: Optional[Vector2], position: Optional[Vector2]) -> Any:
-        """The Origin.resolveAnchor3d helper result
+        """Resolve a 3D anchor point relative to an image size and origin.
 
         Args:
             anchor: The `anchor` value.
@@ -612,7 +612,7 @@ class Origin:
 
     @overload
     def resolve_anchor3d(self, anchor: Optional[Vector3], height: Optional[float], origin: Optional[OsbOrigin], originOffset: Optional[Vector2], position: Optional[Vector2], rotation: Optional[float]) -> Any:
-        """The Origin.resolveAnchor3d helper result
+        """Resolve a 3D anchor point relative to an image size and origin.
 
         Args:
             anchor: The `anchor` value.
@@ -629,7 +629,7 @@ class Origin:
 
     @overload
     def resolve_anchor3d(self, anchor: Optional[Vector3], height: Optional[float], origin: Optional[OsbOrigin], originOffset: Optional[Vector2], position: Optional[Vector2], rotation: Optional[float], size: Optional[Vector2]) -> Any:
-        """The Origin.resolveAnchor3d helper result
+        """Resolve a 3D anchor point relative to an image size and origin.
 
         Args:
             anchor: The `anchor` value.
@@ -647,7 +647,7 @@ class Origin:
 
     @overload
     def resolve_anchor3d(self, anchor: Optional[Vector3], height: Optional[float], origin: Optional[OsbOrigin], originOffset: Optional[Vector2], position: Optional[Vector2], rotation: Optional[float], size: Optional[Vector2], width: Optional[float]) -> Any:
-        """The Origin.resolveAnchor3d helper result
+        """Resolve a 3D anchor point relative to an image size and origin.
 
         Args:
             anchor: The `anchor` value.
@@ -666,7 +666,7 @@ class Origin:
 
     @overload
     def resolve_anchor3d(self, options: OriginHelperOptions) -> Any:
-        """The Origin.resolveAnchor3d helper result
+        """Resolve a 3D anchor point relative to an image size and origin.
 
         Args:
             options: An origin helper's typed input.
@@ -677,7 +677,7 @@ class Origin:
         ...
 
     def resolve_anchor3d(self, *args: object, **kwargs: object) -> Any:
-        """The Origin.resolveAnchor3d helper result
+        """Resolve a 3D anchor point relative to an image size and origin.
 
         Returns:
             The Origin.resolveAnchor3d helper result

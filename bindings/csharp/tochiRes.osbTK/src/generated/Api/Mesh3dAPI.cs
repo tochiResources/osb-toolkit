@@ -30,18 +30,21 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// A new 3D mesh node
+        /// Create a 3D mesh node with optional name, texture, origin and bitmap size.
         /// </summary>
+        /// <remarks>
+        /// Create a 3D mesh node with optional name, texture, origin and bitmap size.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mesh3dCreateRequest"></param>
         /// <returns>Node3dInput</returns>
         Node3dInput Create(Mesh3dCreateRequest mesh3dCreateRequest);
 
         /// <summary>
-        /// A new 3D mesh node
+        /// Create a 3D mesh node with optional name, texture, origin and bitmap size.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create a 3D mesh node with optional name, texture, origin and bitmap size.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mesh3dCreateRequest"></param>
@@ -56,10 +59,10 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// A new 3D mesh node
+        /// Create a 3D mesh node with optional name, texture, origin and bitmap size.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create a 3D mesh node with optional name, texture, origin and bitmap size.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mesh3dCreateRequest"></param>
@@ -68,10 +71,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Node3dInput> CreateAsync(Mesh3dCreateRequest mesh3dCreateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// A new 3D mesh node
+        /// Create a 3D mesh node with optional name, texture, origin and bitmap size.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create a 3D mesh node with optional name, texture, origin and bitmap size.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mesh3dCreateRequest"></param>
@@ -291,7 +294,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// A new 3D mesh node 
+        /// Create a 3D mesh node with optional name, texture, origin and bitmap size. Create a 3D mesh node with optional name, texture, origin and bitmap size.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mesh3dCreateRequest"></param>
@@ -303,7 +306,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// A new 3D mesh node 
+        /// Create a 3D mesh node with optional name, texture, origin and bitmap size. Create a 3D mesh node with optional name, texture, origin and bitmap size.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mesh3dCreateRequest"></param>
@@ -347,7 +350,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// A new 3D mesh node 
+        /// Create a 3D mesh node with optional name, texture, origin and bitmap size. Create a 3D mesh node with optional name, texture, origin and bitmap size.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mesh3dCreateRequest"></param>
@@ -360,7 +363,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// A new 3D mesh node 
+        /// Create a 3D mesh node with optional name, texture, origin and bitmap size. Create a 3D mesh node with optional name, texture, origin and bitmap size.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mesh3dCreateRequest"></param>

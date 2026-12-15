@@ -150,8 +150,8 @@ public class Camera3dAPI {
     }
 
     /**
-     * A new 3D camera value
-     * 
+     * Create an empty 3D camera value of the requested kind.
+     * Create an empty 3D camera value of the requested kind.
      * @param camera3dCreateRequest  (required)
      * @return Camera3dInput
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -168,8 +168,8 @@ public class Camera3dAPI {
     }
 
     /**
-     * A new 3D camera value
-     * 
+     * Create an empty 3D camera value of the requested kind.
+     * Create an empty 3D camera value of the requested kind.
      * @param camera3dCreateRequest  (required)
      * @return ApiResponse&lt;Camera3dInput&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -187,8 +187,8 @@ public class Camera3dAPI {
     }
 
     /**
-     * A new 3D camera value (asynchronously)
-     * 
+     * Create an empty 3D camera value of the requested kind. (asynchronously)
+     * Create an empty 3D camera value of the requested kind.
      * @param camera3dCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -277,8 +277,8 @@ public class Camera3dAPI {
     }
 
     /**
-     * The linearized depth
-     * 
+     * Linearize a normalized device depth value through the camera&#39;s clip planes.
+     * Linearize a normalized device depth value through the camera&#39;s clip planes.
      * @param camera3dLinearizeZRequest  (required)
      * @return ScalarResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -295,8 +295,8 @@ public class Camera3dAPI {
     }
 
     /**
-     * The linearized depth
-     * 
+     * Linearize a normalized device depth value through the camera&#39;s clip planes.
+     * Linearize a normalized device depth value through the camera&#39;s clip planes.
      * @param camera3dLinearizeZRequest  (required)
      * @return ApiResponse&lt;ScalarResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -314,8 +314,8 @@ public class Camera3dAPI {
     }
 
     /**
-     * The linearized depth (asynchronously)
-     * 
+     * Linearize a normalized device depth value through the camera&#39;s clip planes. (asynchronously)
+     * Linearize a normalized device depth value through the camera&#39;s clip planes.
      * @param camera3dLinearizeZRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -404,8 +404,8 @@ public class Camera3dAPI {
     }
 
     /**
-     * The distance fade opacity
-     * 
+     * Evaluate the camera&#39;s near/far distance fade opacity at a depth.
+     * Evaluate the camera&#39;s near/far distance fade opacity at a depth.
      * @param camera3dOpacityAtRequest  (required)
      * @return ScalarResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -422,8 +422,8 @@ public class Camera3dAPI {
     }
 
     /**
-     * The distance fade opacity
-     * 
+     * Evaluate the camera&#39;s near/far distance fade opacity at a depth.
+     * Evaluate the camera&#39;s near/far distance fade opacity at a depth.
      * @param camera3dOpacityAtRequest  (required)
      * @return ApiResponse&lt;ScalarResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -441,8 +441,8 @@ public class Camera3dAPI {
     }
 
     /**
-     * The distance fade opacity (asynchronously)
-     * 
+     * Evaluate the camera&#39;s near/far distance fade opacity at a depth. (asynchronously)
+     * Evaluate the camera&#39;s near/far distance fade opacity at a depth.
      * @param camera3dOpacityAtRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -531,8 +531,8 @@ public class Camera3dAPI {
     }
 
     /**
-     * The sampled 3D camera
-     * 
+     * Sample a 3D camera&#39;s projection and view state at a time.
+     * Sample a 3D camera&#39;s projection and view state at a time.
      * @param camera3dStateRequest  (required)
      * @return Camera3dState
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -549,8 +549,8 @@ public class Camera3dAPI {
     }
 
     /**
-     * The sampled 3D camera
-     * 
+     * Sample a 3D camera&#39;s projection and view state at a time.
+     * Sample a 3D camera&#39;s projection and view state at a time.
      * @param camera3dStateRequest  (required)
      * @return ApiResponse&lt;Camera3dState&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -568,8 +568,8 @@ public class Camera3dAPI {
     }
 
     /**
-     * The sampled 3D camera (asynchronously)
-     * 
+     * Sample a 3D camera&#39;s projection and view state at a time. (asynchronously)
+     * Sample a 3D camera&#39;s projection and view state at a time.
      * @param camera3dStateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -658,8 +658,8 @@ public class Camera3dAPI {
     }
 
     /**
-     * The projected screen-space point &#x60;(x, y, depth, w)&#x60;
-     * 
+     * Project a 3D point through the camera into screen-space x, y, depth and w.
+     * Project a 3D point through the camera into screen-space x, y, depth and w.
      * @param camera3dToScreenSpaceRequest  (required)
      * @return Vector4
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -676,8 +676,8 @@ public class Camera3dAPI {
     }
 
     /**
-     * The projected screen-space point &#x60;(x, y, depth, w)&#x60;
-     * 
+     * Project a 3D point through the camera into screen-space x, y, depth and w.
+     * Project a 3D point through the camera into screen-space x, y, depth and w.
      * @param camera3dToScreenSpaceRequest  (required)
      * @return ApiResponse&lt;Vector4&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -695,8 +695,8 @@ public class Camera3dAPI {
     }
 
     /**
-     * The projected screen-space point &#x60;(x, y, depth, w)&#x60; (asynchronously)
-     * 
+     * Project a 3D point through the camera into screen-space x, y, depth and w. (asynchronously)
+     * Project a 3D point through the camera into screen-space x, y, depth and w.
      * @param camera3dToScreenSpaceRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

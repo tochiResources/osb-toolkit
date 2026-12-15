@@ -54,8 +54,9 @@ class TextAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> TextLayoutResult:
-        """The laid-out glyphs
+        """Lay out text against a bitmap glyph atlas and return positioned glyphs.
 
+        Lay out text against a bitmap glyph atlas and return positioned glyphs.
 
         :param text_layout_request: (required)
         :type text_layout_request: TextLayoutRequest
@@ -120,8 +121,9 @@ class TextAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[TextLayoutResult]:
-        """The laid-out glyphs
+        """Lay out text against a bitmap glyph atlas and return positioned glyphs.
 
+        Lay out text against a bitmap glyph atlas and return positioned glyphs.
 
         :param text_layout_request: (required)
         :type text_layout_request: TextLayoutRequest
@@ -186,8 +188,9 @@ class TextAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The laid-out glyphs
+        """Lay out text against a bitmap glyph atlas and return positioned glyphs.
 
+        Lay out text against a bitmap glyph atlas and return positioned glyphs.
 
         :param text_layout_request: (required)
         :type text_layout_request: TextLayoutRequest
@@ -324,8 +327,9 @@ class TextAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Node3dInput:
-        """A text node ready for a scene
+        """Create a 3D text node ready to add to a scene from laid-out glyphs.
 
+        Create a 3D text node ready to add to a scene from laid-out glyphs.
 
         :param text_layout_request: (required)
         :type text_layout_request: TextLayoutRequest
@@ -390,8 +394,9 @@ class TextAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Node3dInput]:
-        """A text node ready for a scene
+        """Create a 3D text node ready to add to a scene from laid-out glyphs.
 
+        Create a 3D text node ready to add to a scene from laid-out glyphs.
 
         :param text_layout_request: (required)
         :type text_layout_request: TextLayoutRequest
@@ -456,8 +461,9 @@ class TextAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """A text node ready for a scene
+        """Create a 3D text node ready to add to a scene from laid-out glyphs.
 
+        Create a 3D text node ready to add to a scene from laid-out glyphs.
 
         :param text_layout_request: (required)
         :type text_layout_request: TextLayoutRequest

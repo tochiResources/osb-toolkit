@@ -37,7 +37,9 @@ func (r SampleAPICreateRequest) Execute() (*SampleHandle, *http.Response, error)
 }
 
 /*
-Create The new sample handle
+Create Create a sound sample on a target layer and return its handle.
+
+Create a sound sample on a target layer and return its handle.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return SampleAPICreateRequest
@@ -146,7 +148,9 @@ func (r SampleAPIInfoRequest) Execute() (*SampleInfo, *http.Response, error) {
 }
 
 /*
-Info The sample's state and identity
+Info Return a sample's path, time, volume and exclusion state.
+
+Return a sample's path, time, volume and exclusion state.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return SampleAPIInfoRequest
@@ -255,7 +259,9 @@ func (r SampleAPISetExcludeRequest) Execute() (*OkResult, *http.Response, error)
 }
 
 /*
-SetExclude Acknowledged
+SetExclude Set whether a sample is excluded from storyboard output.
+
+Set whether a sample is excluded from storyboard output.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return SampleAPISetExcludeRequest
@@ -364,7 +370,9 @@ func (r SampleAPIWriteOsbRequest) Execute() (*StringResult, *http.Response, erro
 }
 
 /*
-WriteOsb The sample's `.osb` line
+WriteOsb Write a sample as its .osb line with optional export settings.
+
+Write a sample as its .osb line with optional export settings.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return SampleAPIWriteOsbRequest

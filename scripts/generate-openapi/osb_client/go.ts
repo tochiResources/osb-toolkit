@@ -117,7 +117,7 @@ function emitGoOptions(dir: string, contract: Contract): void {
 
 function goBinding(tag: string, name: string): string {
   const spriteBound = tag === 'Sprite' || tag === 'Animation';
-  if (name === 'layerHandle') return tag === 'Layer' ? 'c.handle' : 'nil';
+  if (name === 'layerHandle') return tag === 'Layer' || tag === 'Group' ? 'c.handle' : 'nil';
   if (tag === 'Sample') {
     if (name === 'layer') return 'c.layer';
     if (name === 'sample') return 'c.sample';
@@ -139,7 +139,7 @@ function goRequest(tag: string, source: string, contract: Contract): string[] {
   const lines = [`body := osbtk.New${source}(${args.join(', ')})`];
   for (const property of optional) {
     if (isBindingProperty(property.name, property.property)) {
-      if (property.name === 'layerHandle' && tag !== 'Layer') continue;
+      if (property.name === 'layerHandle' && tag !== 'Layer' && tag !== 'Group') continue;
       lines.push(`body.Set${pascal(property.name)}(${goBinding(tag, property.name)})`);
       continue;
     }
@@ -169,6 +169,8 @@ function goResult(tag: string, name: string, op: Operation): string {
       return '*Sample';
     case 'layerObject':
       return '*Layer';
+    case 'groupObject':
+      return '*Group';
     case 'void':
       return '';
     case 'bool':
@@ -371,7 +373,7 @@ function emitGo(contract: Contract): void {
   clear(dir);
   emitGoOptions(dir, contract);
   for (const [tag, operations] of [...contract.operations].sort()) {
-    const isLayer = tag === 'Layer';
+    const isLayer = tag === 'Layer' || tag === 'Group';
     const isSprite = tag === 'Sprite';
     const isSample = tag === 'Sample';
     const isBound = isSprite || tag === 'Animation' || isSample;
@@ -409,6 +411,11 @@ function emitGo(contract: Contract): void {
           statements.push(
             `handle, resp, err := ${call}\n\tif err != nil {\n\t\treturn nil, resp, err\n\t}\n\treturn NewLayerWithServices(c.api, c.sprites, handle.Layer, c.animations, c.samples), resp, nil`
           );
+        } else if (info.kind === 'groupObject') {
+          const groupApi = tag === 'Layer' ? 'c.api.Group()' : 'c.api';
+          statements.push(
+            `handle, resp, err := ${call}\n\tif err != nil {\n\t\treturn nil, resp, err\n\t}\n\treturn NewGroupWithServices(${groupApi}, c.sprites, handle.Layer, c.animations, c.samples), resp, nil`
+          );
         } else if (info.kind === 'animation') {
           statements.push(
             `handle, resp, err := ${call}\n\tif err != nil {\n\t\treturn nil, resp, err\n\t}\n\treturn NewAnimation(c.animations, handle.Layer, handle.Sprite), resp, nil`
@@ -442,7 +449,7 @@ function emitGo(contract: Contract): void {
       })
       .join('\n\n');
     const member = isLayer
-      ? `// Layer is the handle-bound OsbClient layer.\ntype Layer struct {\n\tapi        *osbtk.LayerService\n\tsprites    *osbtk.SpriteService\n\tanimations *osbtk.AnimationService\n\tsamples    *osbtk.SampleService\n\thandle     int32\n}\n\n// NewLayer creates a layer client bound to the given handle.\nfunc NewLayer(api *osbtk.LayerService, sprites *osbtk.SpriteService, handle int32) *Layer {\n\treturn &Layer{api: api, sprites: sprites, handle: handle}\n}\n\n// NewLayerWithServices creates a layer client bound to the given handle with animation and sample services.\nfunc NewLayerWithServices(api *osbtk.LayerService, sprites *osbtk.SpriteService, handle int32, animations *osbtk.AnimationService, samples *osbtk.SampleService) *Layer {\n\treturn &Layer{api: api, sprites: sprites, animations: animations, samples: samples, handle: handle}\n}`
+      ? `// ${tag} is the handle-bound OsbClient ${tag === 'Group' ? 'group' : 'layer'}.\ntype ${tag} struct {\n\tapi        *osbtk.${tag}Service\n\tsprites    *osbtk.SpriteService\n\tanimations *osbtk.AnimationService\n\tsamples    *osbtk.SampleService\n\thandle     int32\n}\n\n// New${tag} creates a ${tag === 'Group' ? 'group' : 'layer'} client bound to the given handle.\nfunc New${tag}(api *osbtk.${tag}Service, sprites *osbtk.SpriteService, handle int32) *${tag} {\n\treturn &${tag}{api: api, sprites: sprites, handle: handle}\n}\n\n// New${tag}WithServices creates a ${tag === 'Group' ? 'group' : 'layer'} client bound to the given handle with animation and sample services.\nfunc New${tag}WithServices(api *osbtk.${tag}Service, sprites *osbtk.SpriteService, handle int32, animations *osbtk.AnimationService, samples *osbtk.SampleService) *${tag} {\n\treturn &${tag}{api: api, sprites: sprites, animations: animations, samples: samples, handle: handle}\n}`
       : isSample
         ? `// Sample is the handle-bound OsbClient.\ntype Sample struct {\n\tapi    *osbtk.SampleService\n\tlayer  int32\n\tsample int32\n}\n\n// NewSample creates a sample client, optionally bound to a layer/sample handle pair.\nfunc NewSample(api *osbtk.SampleService, handles ...int32) *Sample {\n\tvalue := &Sample{api: api}\n\tif len(handles) >= 2 {\n\t\tvalue.layer = handles[0]\n\t\tvalue.sample = handles[1]\n\t}\n\treturn value\n}`
         : isBound
@@ -462,6 +469,7 @@ func Is${tag}(value any) bool {\n\t_, ok := value.(*${tag})\n\treturn ok\n}\n\n$
 const clientkitRuntime = new Set([
   'Audio',
   'Generator',
+  'Group',
   'Helpers',
   'Scene2d',
   'Scene3d',
@@ -507,7 +515,11 @@ function emitGoClientkit(contract: Contract): void {
   const hasCore = coreTags.includes('Core');
   const libraries = tags.filter(
     tag =>
-      !coreTags.includes(tag) && !clientkitRuntime.has(tag) && tag !== 'Layer' && tag !== 'Sprite'
+      !coreTags.includes(tag) &&
+      !clientkitRuntime.has(tag) &&
+      tag !== 'Layer' &&
+      tag !== 'Group' &&
+      tag !== 'Sprite'
   );
 
   const fields: string[] = [
@@ -535,6 +547,8 @@ function emitGoClientkit(contract: Contract): void {
   for (const tag of runtime) {
     if (tag === 'Animation') {
       inits.push('\t\tAnimation: osbClientRuntime.NewAnimation(api.AnimationAPI, 0, 0),');
+    } else if (tag === 'Group') {
+      inits.push('\t\tGroup: osbClientRuntime.NewGroup(api.GroupAPI, api.SpriteAPI, 0),');
     } else {
       inits.push(`\t\t${tag}: osbClientRuntime.New${tag}(api.${tag}API),`);
     }
@@ -594,6 +608,7 @@ type Runtime struct {
 ${live.map(tag => `\t// ${tag} is the runtime-bound ${tag} OsbClient.\n\t${tag} *osbClientRuntime.${tag}`).join('\n')}
 
 	layers     *osbtk.LayerService
+	groups     *osbtk.GroupService
 	sprites    *osbtk.SpriteService
 	animations *osbtk.AnimationService
 	samples    *osbtk.SampleService
@@ -609,6 +624,7 @@ func NewRuntime(width, height float64) (*Runtime, error) {
 		Runtime: instance,
 ${live.map(tag => `\t\t${tag}: osbClientRuntime.New${tag}(instance.${tag}()),`).join('\n')}
 		layers:     instance.Layer(),
+		groups:     instance.Group(),
 		sprites:    instance.Sprite(),
 		animations: instance.Animation(),
 		samples:    instance.Sample(),
@@ -617,17 +633,45 @@ ${live.map(tag => `\t\t${tag}: osbClientRuntime.New${tag}(instance.${tag}()),`).
 
 // Layer resolves (creating on first use) a layer by name and binds its handle.
 func (r *Runtime) Layer(name string) (*osbClientRuntime.Layer, error) {
+	return r.layerWithOptions(osbClient.LayerHandleOptions{Name: name})
+}
+
+// LayerWithOsbLayer resolves (creating on first use) a layer by name with an
+// osu! layer assignment applied when the layer is created.
+func (r *Runtime) LayerWithOsbLayer(name string, osbLayer osbtk.OsbLayer) (*osbClientRuntime.Layer, error) {
+	return r.layerWithOptions(osbClient.LayerHandleOptions{Name: name, OsbLayer: &osbLayer})
+}
+
+// CreateLayer creates a new named layer assigned to an osu! layer, failing on
+// duplicate layer names.
+func (r *Runtime) CreateLayer(name string, osbLayer *osbtk.OsbLayer) (*osbClientRuntime.Layer, error) {
 	if name == "" {
 		return nil, errors.New("osbtk: layer name is required")
 	}
-	handle, _, err := r.Generator.LayerHandle(
+	handle, _, err := r.Generator.CreateLayer(
 		context.Background(),
-		osbClient.LayerHandleOptions{Name: name},
+		osbClient.LayerHandleOptions{Name: name, OsbLayer: osbLayer},
 	)
 	if err != nil {
 		return nil, err
 	}
 	return osbClientRuntime.NewLayerWithServices(r.layers, r.sprites, handle, r.animations, r.samples), nil
+}
+
+func (r *Runtime) layerWithOptions(options osbClient.LayerHandleOptions) (*osbClientRuntime.Layer, error) {
+	if options.Name == "" {
+		return nil, errors.New("osbtk: layer name is required")
+	}
+	handle, _, err := r.Generator.LayerHandle(context.Background(), options)
+	if err != nil {
+		return nil, err
+	}
+	return osbClientRuntime.NewLayerWithServices(r.layers, r.sprites, handle, r.animations, r.samples), nil
+}
+
+// Group binds an existing group handle.
+func (r *Runtime) Group(handle int32) *osbClientRuntime.Group {
+	return osbClientRuntime.NewGroupWithServices(r.groups, r.sprites, handle, r.animations, r.samples)
 }
 
 // Sprite binds an existing layer/sprite handle pair.

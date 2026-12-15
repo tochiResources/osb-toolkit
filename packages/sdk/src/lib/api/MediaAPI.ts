@@ -124,7 +124,8 @@ export class MediaAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The encoded video\'s metadata
+     * Encode an image sequence into a video file and return its media metadata.
+     * Encode an image sequence into a video file and return its media metadata.
      */
     protected async _encodeVideoRaw(requestParameters: ApiMediaAPIEncodeVideoOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MediaInfo>> {
         const requestOptions = await this._encodeVideoRequestOpts(requestParameters);
@@ -134,7 +135,8 @@ export class MediaAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The encoded video\'s metadata
+     * Encode an image sequence into a video file and return its media metadata.
+     * Encode an image sequence into a video file and return its media metadata.
      */
     async encodeVideo(encodeVideoRequest: EncodeVideoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MediaInfo> {
         const response = await this._encodeVideoRaw({ encodeVideoRequest: encodeVideoRequest }, initOverrides);
@@ -171,7 +173,8 @@ export class MediaAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The exported video\'s metadata
+     * Render storyboard text or a model into a video file and return its media metadata.
+     * Render storyboard text or a model into a video file and return its media metadata.
      */
     protected async _exportStoryboardRaw(requestParameters: ApiMediaAPIExportStoryboardRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MediaInfo>> {
         const requestOptions = await this._exportStoryboardRequestOpts(requestParameters);
@@ -181,7 +184,8 @@ export class MediaAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The exported video\'s metadata
+     * Render storyboard text or a model into a video file and return its media metadata.
+     * Render storyboard text or a model into a video file and return its media metadata.
      */
     async exportStoryboard(storyboardVideoRequest: StoryboardVideoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MediaInfo> {
         const response = await this._exportStoryboardRaw({ storyboardVideoRequest: storyboardVideoRequest }, initOverrides);
@@ -218,7 +222,8 @@ export class MediaAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Acknowledged
+     * Extract the audio track from a media file to the requested output path.
+     * Extract the audio track from a media file to the requested output path.
      */
     protected async _extractAudioRaw(requestParameters: ApiMediaAPIExtractAudioOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
         const requestOptions = await this._extractAudioRequestOpts(requestParameters);
@@ -228,7 +233,8 @@ export class MediaAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Acknowledged
+     * Extract the audio track from a media file to the requested output path.
+     * Extract the audio track from a media file to the requested output path.
      */
     async extractAudio(extractAudioRequest: ExtractAudioRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._extractAudioRaw({ extractAudioRequest: extractAudioRequest }, initOverrides);
@@ -265,7 +271,8 @@ export class MediaAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The extracted frame count
+     * Extract image frames from a video file and return the frame count.
+     * Extract image frames from a video file and return the frame count.
      */
     protected async _extractFramesRaw(requestParameters: ApiMediaAPIExtractFramesOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FrameResult>> {
         const requestOptions = await this._extractFramesRequestOpts(requestParameters);
@@ -275,7 +282,8 @@ export class MediaAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The extracted frame count
+     * Extract image frames from a video file and return the frame count.
+     * Extract image frames from a video file and return the frame count.
      */
     async extractFrames(extractFramesRequest: ExtractFramesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FrameResult> {
         const response = await this._extractFramesRaw({ extractFramesRequest: extractFramesRequest }, initOverrides);
@@ -312,7 +320,8 @@ export class MediaAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The media metadata
+     * Read a media file\'s container, stream and duration metadata.
+     * Read a media file\'s container, stream and duration metadata.
      */
     protected async _infoRaw(requestParameters: ApiMediaAPIInfoRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<MediaInfo>> {
         const requestOptions = await this._infoRequestOpts(requestParameters);
@@ -322,7 +331,8 @@ export class MediaAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The media metadata
+     * Read a media file\'s container, stream and duration metadata.
+     * Read a media file\'s container, stream and duration metadata.
      */
     async info(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<MediaInfo> {
         const response = await this._infoRaw({ pathRequest: pathRequest }, initOverrides);

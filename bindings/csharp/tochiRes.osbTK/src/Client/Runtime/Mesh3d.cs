@@ -27,14 +27,14 @@ public sealed class Mesh3d
     public static bool InstanceOf(object value) => value is Mesh3d;
 
     /// <summary>
-    /// A new 3D mesh node
+    /// Create a 3D mesh node with optional name, texture, origin and bitmap size.
     /// </summary>
     /// <returns>A new 3D mesh node</returns>
     public Model.Node3dInput Create() =>
         this.Create(new Mesh3dCreateOptions {  });
 
     /// <summary>
-    /// A new 3D mesh node
+    /// Create a 3D mesh node with optional name, texture, origin and bitmap size.
     /// </summary>
     /// <param name="Name">A label for debugging.</param>
     /// <returns>A new 3D mesh node</returns>
@@ -42,7 +42,7 @@ public sealed class Mesh3d
         this.Create(new Mesh3dCreateOptions { Name = Name });
 
     /// <summary>
-    /// A new 3D mesh node
+    /// Create a 3D mesh node with optional name, texture, origin and bitmap size.
     /// </summary>
     /// <param name="options">A `Mesh3d.create` request.</param>
     /// <returns>A new 3D mesh node</returns>

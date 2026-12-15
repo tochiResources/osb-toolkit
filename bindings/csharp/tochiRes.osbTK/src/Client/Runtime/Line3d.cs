@@ -27,7 +27,7 @@ public sealed class Line3d
     public static bool InstanceOf(object value) => value is Line3d;
 
     /// <summary>
-    /// A new 3D line node
+    /// Create a 3D line node referencing a line texture with optional origin and bitmap size.
     /// </summary>
     /// <param name="TexturePath">The line texture path.</param>
     /// <returns>A new 3D line node</returns>
@@ -35,7 +35,7 @@ public sealed class Line3d
         this.Create(new Line3dCreateOptions { TexturePath = TexturePath });
 
     /// <summary>
-    /// A new 3D line node
+    /// Create a 3D line node referencing a line texture with optional origin and bitmap size.
     /// </summary>
     /// <param name="TexturePath">The line texture path.</param>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
@@ -44,7 +44,7 @@ public sealed class Line3d
         this.Create(new Line3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize });
 
     /// <summary>
-    /// A new 3D line node
+    /// Create a 3D line node referencing a line texture with optional origin and bitmap size.
     /// </summary>
     /// <param name="TexturePath">The line texture path.</param>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
@@ -54,14 +54,14 @@ public sealed class Line3d
         this.Create(new Line3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Origin = Origin });
 
     /// <summary>
-    /// A new 3D line node
+    /// Create a 3D line node referencing a line texture with optional origin and bitmap size.
     /// </summary>
     /// <param name="options">A `Line3d.create` request.</param>
     /// <returns>A new 3D line node</returns>
     public Model.Node3dInput Create(Line3dCreateOptions options) => api.Create(new Model.Line3dCreateRequest(options.BitmapSize, options.Origin, options.TexturePath));
 
     /// <summary>
-    /// A new extended 3D line node
+    /// Create an extended 3D line node with separate cap, edge and thickness settings.
     /// </summary>
     /// <param name="TexturePath">The body texture path.</param>
     /// <returns>A new extended 3D line node</returns>
@@ -69,7 +69,7 @@ public sealed class Line3d
         this.CreateEx(new Line3dExCreateOptions { TexturePath = TexturePath });
 
     /// <summary>
-    /// A new extended 3D line node
+    /// Create an extended 3D line node with separate cap, edge and thickness settings.
     /// </summary>
     /// <param name="TexturePath">The body texture path.</param>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
@@ -78,7 +78,7 @@ public sealed class Line3d
         this.CreateEx(new Line3dExCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize });
 
     /// <summary>
-    /// A new extended 3D line node
+    /// Create an extended 3D line node with separate cap, edge and thickness settings.
     /// </summary>
     /// <param name="TexturePath">The body texture path.</param>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
@@ -88,7 +88,7 @@ public sealed class Line3d
         this.CreateEx(new Line3dExCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, CapOverlap = CapOverlap });
 
     /// <summary>
-    /// A new extended 3D line node
+    /// Create an extended 3D line node with separate cap, edge and thickness settings.
     /// </summary>
     /// <param name="TexturePath">The body texture path.</param>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
@@ -99,7 +99,7 @@ public sealed class Line3d
         this.CreateEx(new Line3dExCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, CapOverlap = CapOverlap, CapSprite = CapSprite });
 
     /// <summary>
-    /// A new extended 3D line node
+    /// Create an extended 3D line node with separate cap, edge and thickness settings.
     /// </summary>
     /// <param name="TexturePath">The body texture path.</param>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
@@ -111,7 +111,7 @@ public sealed class Line3d
         this.CreateEx(new Line3dExCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, CapOverlap = CapOverlap, CapSprite = CapSprite, EdgeOverlap = EdgeOverlap });
 
     /// <summary>
-    /// A new extended 3D line node
+    /// Create an extended 3D line node with separate cap, edge and thickness settings.
     /// </summary>
     /// <param name="TexturePath">The body texture path.</param>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
@@ -124,7 +124,7 @@ public sealed class Line3d
         this.CreateEx(new Line3dExCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, CapOverlap = CapOverlap, CapSprite = CapSprite, EdgeOverlap = EdgeOverlap, EdgeSprite = EdgeSprite });
 
     /// <summary>
-    /// A new extended 3D line node
+    /// Create an extended 3D line node with separate cap, edge and thickness settings.
     /// </summary>
     /// <param name="TexturePath">The body texture path.</param>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
@@ -138,7 +138,7 @@ public sealed class Line3d
         this.CreateEx(new Line3dExCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, CapOverlap = CapOverlap, CapSprite = CapSprite, EdgeOverlap = EdgeOverlap, EdgeSprite = EdgeSprite, EnableEndCap = EnableEndCap });
 
     /// <summary>
-    /// A new extended 3D line node
+    /// Create an extended 3D line node with separate cap, edge and thickness settings.
     /// </summary>
     /// <param name="TexturePath">The body texture path.</param>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
@@ -153,7 +153,7 @@ public sealed class Line3d
         this.CreateEx(new Line3dExCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, CapOverlap = CapOverlap, CapSprite = CapSprite, EdgeOverlap = EdgeOverlap, EdgeSprite = EdgeSprite, EnableEndCap = EnableEndCap, EnableStartCap = EnableStartCap });
 
     /// <summary>
-    /// A new extended 3D line node
+    /// Create an extended 3D line node with separate cap, edge and thickness settings.
     /// </summary>
     /// <param name="TexturePath">The body texture path.</param>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
@@ -169,7 +169,7 @@ public sealed class Line3d
         this.CreateEx(new Line3dExCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, CapOverlap = CapOverlap, CapSprite = CapSprite, EdgeOverlap = EdgeOverlap, EdgeSprite = EdgeSprite, EnableEndCap = EnableEndCap, EnableStartCap = EnableStartCap, EndThickness = EndThickness });
 
     /// <summary>
-    /// A new extended 3D line node
+    /// Create an extended 3D line node with separate cap, edge and thickness settings.
     /// </summary>
     /// <param name="TexturePath">The body texture path.</param>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
@@ -186,7 +186,7 @@ public sealed class Line3d
         this.CreateEx(new Line3dExCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, CapOverlap = CapOverlap, CapSprite = CapSprite, EdgeOverlap = EdgeOverlap, EdgeSprite = EdgeSprite, EnableEndCap = EnableEndCap, EnableStartCap = EnableStartCap, EndThickness = EndThickness, OrientedCaps = OrientedCaps });
 
     /// <summary>
-    /// A new extended 3D line node
+    /// Create an extended 3D line node with separate cap, edge and thickness settings.
     /// </summary>
     /// <param name="TexturePath">The body texture path.</param>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
@@ -204,7 +204,7 @@ public sealed class Line3d
         this.CreateEx(new Line3dExCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, CapOverlap = CapOverlap, CapSprite = CapSprite, EdgeOverlap = EdgeOverlap, EdgeSprite = EdgeSprite, EnableEndCap = EnableEndCap, EnableStartCap = EnableStartCap, EndThickness = EndThickness, OrientedCaps = OrientedCaps, Origin = Origin });
 
     /// <summary>
-    /// A new extended 3D line node
+    /// Create an extended 3D line node with separate cap, edge and thickness settings.
     /// </summary>
     /// <param name="TexturePath">The body texture path.</param>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
@@ -223,7 +223,7 @@ public sealed class Line3d
         this.CreateEx(new Line3dExCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, CapOverlap = CapOverlap, CapSprite = CapSprite, EdgeOverlap = EdgeOverlap, EdgeSprite = EdgeSprite, EnableEndCap = EnableEndCap, EnableStartCap = EnableStartCap, EndThickness = EndThickness, OrientedCaps = OrientedCaps, Origin = Origin, StartThickness = StartThickness });
 
     /// <summary>
-    /// A new extended 3D line node
+    /// Create an extended 3D line node with separate cap, edge and thickness settings.
     /// </summary>
     /// <param name="options">A `Line3d.createEx` request (extended line with separate start/end thickness).</param>
     /// <returns>A new extended 3D line node</returns>

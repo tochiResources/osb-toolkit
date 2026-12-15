@@ -130,7 +130,8 @@ function csharpRequest(tag: string, source: string, contract: Contract): string 
   const spriteBound = tag === 'Sprite' || tag === 'Animation';
   const properties = allRequestProperties(source, contract).map(property => {
     if (isBindingProperty(property.name, property.property)) {
-      if (property.name === 'layerHandle') return tag === 'Layer' ? 'this.handle' : 'null';
+      if (property.name === 'layerHandle')
+        return tag === 'Layer' || tag === 'Group' ? 'this.handle' : 'null';
       if (property.name === 'sprite') return spriteBound ? 'this.sprite' : 'sprite';
       if (property.name === 'sample') return tag === 'Sample' ? 'this.sample' : 'sample';
       return spriteBound || tag === 'Sample' ? 'this.layer' : 'this.handle';
@@ -270,12 +271,17 @@ ${d}    public Sprite ${name}(double time) =>
   ].join('\n\n');
 }
 
+/** The typed command helpers on the OsbClient `Group` client. */
+function csharpGroupExtras(): string {
+  return csharpSpriteExtras().replaceAll('Sprite', 'Group').replaceAll('sprite', 'group');
+}
+
 function emitCSharp(contract: Contract): void {
   const dir = join(targets.csharp, '..', 'Client');
   clear(dir);
   emitCSharpOptions(dir, contract);
   for (const [tag, operations] of [...contract.operations].sort()) {
-    const isLayer = tag === 'Layer';
+    const isLayer = tag === 'Layer' || tag === 'Group';
     const isSprite = tag === 'Sprite';
     const isSample = tag === 'Sample';
     const bound = isLayer || isSprite || tag === 'Animation' || isSample;
@@ -310,15 +316,19 @@ function emitCSharp(contract: Contract): void {
           text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${apiField}.${apiMethod}(${call});\n        return new Sample(this.samples, handle.Layer, handle.Sample);\n    }`;
         } else if (isSample && op.name === 'create') {
           text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${apiField}.${apiMethod}(${call});\n        return new Sample(this.api, handle.Layer, handle.Sample);\n    }`;
-        } else if (isLayer && op.name === 'createSegment') {
-          text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${apiField}.${apiMethod}(${call});\n        return new Layer(this.api, this.sprites, this.animations, this.samples, handle.Layer);\n    }`;
+        } else if (isLayer && op.name === 'createGroup') {
+          const groupApi =
+            tag === 'Layer'
+              ? 'new GroupAPI(this.api.Client, this.api.AsynchronousClient, this.api.Configuration)'
+              : 'this.api';
+          text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${apiField}.${apiMethod}(${call});\n        return new Group(${groupApi}, this.sprites, this.animations, this.samples, handle.Layer);\n    }`;
         } else {
           const info = osbClientResultInfo(tag, op);
           const hide = tag === 'Animation' && op.name === 'info' ? 'new ' : '';
           if (info.kind === 'void' && isSprite) {
             text = `    public Sprite ${method}(${args})\n    {\n        ${apiField}.${apiMethod}(${call});\n        return this;\n    }`;
           } else if (info.kind === 'void' && isLayer) {
-            text = `    public Layer ${method}(${args})\n    {\n        ${apiField}.${apiMethod}(${call});\n        return this;\n    }`;
+            text = `    public ${tag} ${method}(${args})\n    {\n        ${apiField}.${apiMethod}(${call});\n        return this;\n    }`;
           } else if (info.kind === 'void') {
             text = `    public void ${method}(${args})\n    {\n        ${apiField}.${apiMethod}(${call});\n    }`;
           } else {
@@ -341,11 +351,7 @@ function emitCSharp(contract: Contract): void {
         const overload =
           option && option.properties.length > 0 && !helperOption ? orderedProperties(option) : [];
         const overloadResult =
-          result === 'void' && isSprite
-            ? 'Sprite'
-            : result === 'void' && isLayer
-              ? 'Layer'
-              : result;
+          result === 'void' && isSprite ? 'Sprite' : result === 'void' && isLayer ? tag : result;
         const overloads: string[] = [];
         if (overload.length) {
           const requiredCount = overload.filter(property => property.required).length;
@@ -397,7 +403,7 @@ function emitCSharp(contract: Contract): void {
     const ctorDoc = `    /// <summary>\n    /// Creates a new \`${tag}\` client.\n    /// </summary>\n`;
     const instanceDoc = `    /// <summary>\n    /// Returns whether \`value\` is a \`${tag}\` instance.\n    /// </summary>\n`;
     const member = isLayer
-      ? `    private readonly LayerAPI api;\n    private readonly SpriteAPI sprites;\n    private readonly AnimationAPI animations;\n    private readonly SampleAPI samples;\n    private readonly int handle;\n\n${ctorDoc}    public Layer(LayerAPI api, SpriteAPI sprites, AnimationAPI animations, SampleAPI samples, int handle)\n    {\n        this.api = api;\n        this.sprites = sprites;\n        this.animations = animations;\n        this.samples = samples;\n        this.handle = handle;\n    }`
+      ? `    private readonly ${tag}API api;\n    private readonly SpriteAPI sprites;\n    private readonly AnimationAPI animations;\n    private readonly SampleAPI samples;\n    private readonly int handle;\n\n${ctorDoc}    public ${tag}(${tag}API api, SpriteAPI sprites, AnimationAPI animations, SampleAPI samples, int handle)\n    {\n        this.api = api;\n        this.sprites = sprites;\n        this.animations = animations;\n        this.samples = samples;\n        this.handle = handle;\n    }`
       : tag === 'Animation'
         ? `    private readonly AnimationAPI animationApi;\n\n${ctorDoc}    public Animation(AnimationAPI animationApi, SpriteAPI sprites, int layer, int sprite) : base(sprites, layer, sprite)\n    {\n        this.animationApi = animationApi;\n    }`
         : tag === 'Sample'
@@ -407,7 +413,7 @@ function emitCSharp(contract: Contract): void {
             : `    private readonly ${tag}API api;\n\n${ctorDoc}    public ${tag}(${tag}API api)\n    {\n        this.api = api;\n    }`;
     const modifiers = tag === 'Sprite' || tag === 'Animation' ? '' : ' sealed';
     const inheritance = tag === 'Animation' ? ' : Sprite' : '';
-    const text = `#nullable disable\nusing tochiRes.osbTK.Api;\nusing tochiRes.osbTK.Client;\nusing tochiRes.osbTK.Model;\nusing Model = tochiRes.osbTK.Model;\n\nnamespace tochiRes.osbTK.Client.${pascal(section)};\n\n${xml(`The OsbClient \`${tag}\` client.`, '')}public${modifiers} class ${tag}${inheritance}\n{\n${member}\n\n${instanceDoc}    ${tag === 'Animation' ? 'new ' : ''}public static bool InstanceOf(object value) => value is ${tag};\n\n${methods}${tag === 'Sprite' ? `\n\n${csharpSpriteExtras()}` : ''}\n}\n`;
+    const text = `#nullable disable\nusing tochiRes.osbTK.Api;\nusing tochiRes.osbTK.Client;\nusing tochiRes.osbTK.Model;\nusing Model = tochiRes.osbTK.Model;\n\nnamespace tochiRes.osbTK.Client.${pascal(section)};\n\n${xml(`The OsbClient \`${tag}\` client.`, '')}public${modifiers} class ${tag}${inheritance}\n{\n${member}\n\n${instanceDoc}    ${tag === 'Animation' ? 'new ' : ''}public static bool InstanceOf(object value) => value is ${tag};\n\n${methods}${tag === 'Sprite' ? `\n\n${csharpSpriteExtras()}` : tag === 'Group' ? `\n\n${csharpGroupExtras()}` : ''}\n}\n`;
     writeFileSync(join(outDir, `${tag}.cs`), text, 'utf8');
   }
 }
@@ -423,6 +429,8 @@ function csharpResult(tag: string, name: string, op: Operation): string {
       return 'Sample';
     case 'layerObject':
       return 'Layer';
+    case 'groupObject':
+      return 'Group';
     case 'void':
       return 'void';
     case 'bool':

@@ -151,8 +151,8 @@ public class CoreAPI {
     }
 
     /**
-     * The eased value
-     * 
+     * Evaluate a named easing function at a normalized time in 0..1.
+     * Evaluate a named easing function at a normalized time in 0..1.
      * @param applyEasingRequest  (required)
      * @return EasingResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -169,8 +169,8 @@ public class CoreAPI {
     }
 
     /**
-     * The eased value
-     * 
+     * Evaluate a named easing function at a normalized time in 0..1.
+     * Evaluate a named easing function at a normalized time in 0..1.
      * @param applyEasingRequest  (required)
      * @return ApiResponse&lt;EasingResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -188,8 +188,8 @@ public class CoreAPI {
     }
 
     /**
-     * The eased value (asynchronously)
-     * 
+     * Evaluate a named easing function at a normalized time in 0..1. (asynchronously)
+     * Evaluate a named easing function at a normalized time in 0..1.
      * @param applyEasingRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -278,8 +278,8 @@ public class CoreAPI {
     }
 
     /**
-     * The eased value (named easing or cubic-bezier)
-     * 
+     * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+     * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
      * @param easingValueRequest  (required)
      * @return EasingResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -296,8 +296,8 @@ public class CoreAPI {
     }
 
     /**
-     * The eased value (named easing or cubic-bezier)
-     * 
+     * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+     * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
      * @param easingValueRequest  (required)
      * @return ApiResponse&lt;EasingResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -315,8 +315,8 @@ public class CoreAPI {
     }
 
     /**
-     * The eased value (named easing or cubic-bezier) (asynchronously)
-     * 
+     * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1. (asynchronously)
+     * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
      * @param easingValueRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -405,8 +405,8 @@ public class CoreAPI {
     }
 
     /**
-     * The anchor offset for the origin
-     * 
+     * Return the anchor offset vector for an osu! origin at the given image size.
+     * Return the anchor offset vector for an osu! origin at the given image size.
      * @param getOriginVectorRequest  (required)
      * @return Vector2
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -423,8 +423,8 @@ public class CoreAPI {
     }
 
     /**
-     * The anchor offset for the origin
-     * 
+     * Return the anchor offset vector for an osu! origin at the given image size.
+     * Return the anchor offset vector for an osu! origin at the given image size.
      * @param getOriginVectorRequest  (required)
      * @return ApiResponse&lt;Vector2&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -442,8 +442,8 @@ public class CoreAPI {
     }
 
     /**
-     * The anchor offset for the origin (asynchronously)
-     * 
+     * Return the anchor offset vector for an osu! origin at the given image size. (asynchronously)
+     * Return the anchor offset vector for an osu! origin at the given image size.
      * @param getOriginVectorRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -532,8 +532,8 @@ public class CoreAPI {
     }
 
     /**
-     * Whether the sprite&#39;s bounds intersect the screen
-     * 
+     * Check whether a rotated sprite&#39;s bounds intersect the screen.
+     * Check whether a rotated sprite&#39;s bounds intersect the screen.
      * @param inScreenBoundsRequest  (required)
      * @return BoolResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -550,8 +550,8 @@ public class CoreAPI {
     }
 
     /**
-     * Whether the sprite&#39;s bounds intersect the screen
-     * 
+     * Check whether a rotated sprite&#39;s bounds intersect the screen.
+     * Check whether a rotated sprite&#39;s bounds intersect the screen.
      * @param inScreenBoundsRequest  (required)
      * @return ApiResponse&lt;BoolResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -569,8 +569,8 @@ public class CoreAPI {
     }
 
     /**
-     * Whether the sprite&#39;s bounds intersect the screen (asynchronously)
-     * 
+     * Check whether a rotated sprite&#39;s bounds intersect the screen. (asynchronously)
+     * Check whether a rotated sprite&#39;s bounds intersect the screen.
      * @param inScreenBoundsRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -659,8 +659,8 @@ public class CoreAPI {
     }
 
     /**
-     * The stateless math result
-     * 
+     * Evaluate a scalar or vector math operation through the stateless math surface.
+     * Evaluate a scalar or vector math operation through the stateless math surface.
      * @param mathRequest  (required)
      * @return MathResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -677,8 +677,8 @@ public class CoreAPI {
     }
 
     /**
-     * The stateless math result
-     * 
+     * Evaluate a scalar or vector math operation through the stateless math surface.
+     * Evaluate a scalar or vector math operation through the stateless math surface.
      * @param mathRequest  (required)
      * @return ApiResponse&lt;MathResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -696,8 +696,8 @@ public class CoreAPI {
     }
 
     /**
-     * The stateless math result (asynchronously)
-     * 
+     * Evaluate a scalar or vector math operation through the stateless math surface. (asynchronously)
+     * Evaluate a scalar or vector math operation through the stateless math surface.
      * @param mathRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -779,8 +779,8 @@ public class CoreAPI {
     }
 
     /**
-     * The runtime version
-     * 
+     * Return the native osbTK engine version string.
+     * Return the native osbTK engine version string.
      * @return VersionResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -796,8 +796,8 @@ public class CoreAPI {
     }
 
     /**
-     * The runtime version
-     * 
+     * Return the native osbTK engine version string.
+     * Return the native osbTK engine version string.
      * @return ApiResponse&lt;VersionResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -814,8 +814,8 @@ public class CoreAPI {
     }
 
     /**
-     * The runtime version (asynchronously)
-     * 
+     * Return the native osbTK engine version string. (asynchronously)
+     * Return the native osbTK engine version string.
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object

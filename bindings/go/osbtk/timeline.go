@@ -37,7 +37,9 @@ func (r TimelineAPIAddRequest) Execute() (*HelperResult, *http.Response, error) 
 }
 
 /*
-Add The Timeline.add helper result
+Add Add a keyframe channel clip to a timeline at a start time.
+
+Add a keyframe channel clip to a timeline at a start time.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return TimelineAPIAddRequest
@@ -146,7 +148,9 @@ func (r TimelineAPIAllClipsRequest) Execute() (*HelperResult, *http.Response, er
 }
 
 /*
-AllClips The Timeline.allClips helper result
+AllClips Return every clip in a timeline tree in shared time coordinates.
+
+Return every clip in a timeline tree in shared time coordinates.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return TimelineAPIAllClipsRequest
@@ -255,7 +259,9 @@ func (r TimelineAPICallRequest) Execute() (*HelperResult, *http.Response, error)
 }
 
 /*
-Call The timeline helper result
+Call Dispatch a raw timeline helper by name.
+
+Dispatch a raw timeline helper by name.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return TimelineAPICallRequest
@@ -364,7 +370,9 @@ func (r TimelineAPIChildCountRequest) Execute() (*HelperResult, *http.Response, 
 }
 
 /*
-ChildCount The Timeline.childCount helper result
+ChildCount Return the number of direct child timelines.
+
+Return the number of direct child timelines.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return TimelineAPIChildCountRequest
@@ -473,7 +481,9 @@ func (r TimelineAPIClipCountRequest) Execute() (*HelperResult, *http.Response, e
 }
 
 /*
-ClipCount The Timeline.clipCount helper result
+ClipCount Return the total number of clips across a timeline tree.
+
+Return the total number of clips across a timeline tree.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return TimelineAPIClipCountRequest
@@ -582,7 +592,9 @@ func (r TimelineAPIDurationRequest) Execute() (*HelperResult, *http.Response, er
 }
 
 /*
-Duration The Timeline.duration helper result
+Duration Return a timeline tree's latest clip end time.
+
+Return a timeline tree's latest clip end time.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return TimelineAPIDurationRequest
@@ -691,7 +703,9 @@ func (r TimelineAPIFlushRequest) Execute() (*HelperResult, *http.Response, error
 }
 
 /*
-Flush The Timeline.flush helper result
+Flush Flatten a timeline tree and resolve every clip to absolute time.
+
+Flatten a timeline tree and resolve every clip to absolute time.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return TimelineAPIFlushRequest
@@ -800,7 +814,9 @@ func (r TimelineAPIGroupRequest) Execute() (*HelperResult, *http.Response, error
 }
 
 /*
-Group The Timeline.group helper result
+Group Add a child timeline group and return the updated timeline.
+
+Add a child timeline group and return the updated timeline.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return TimelineAPIGroupRequest
@@ -909,7 +925,9 @@ func (r TimelineAPIMergeRequest) Execute() (*HelperResult, *http.Response, error
 }
 
 /*
-Merge The Timeline.merge helper result
+Merge Overlay another timeline's clips and children onto a timeline.
+
+Overlay another timeline's clips and children onto a timeline.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return TimelineAPIMergeRequest
@@ -1018,7 +1036,9 @@ func (r TimelineAPINewRequest) Execute() (*HelperResult, *http.Response, error) 
 }
 
 /*
-New The Timeline.new helper result
+New Create an empty timeline model.
+
+Create an empty timeline model.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return TimelineAPINewRequest
@@ -1127,7 +1147,9 @@ func (r TimelineAPIRepeatRequest) Execute() (*HelperResult, *http.Response, erro
 }
 
 /*
-Repeat The Timeline.repeat helper result
+Repeat Tile a timeline several times, optionally ping-ponging alternate copies.
+
+Tile a timeline several times, optionally ping-ponging alternate copies.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return TimelineAPIRepeatRequest
@@ -1236,7 +1258,9 @@ func (r TimelineAPIReverseRequest) Execute() (*HelperResult, *http.Response, err
 }
 
 /*
-Reverse The Timeline.reverse helper result
+Reverse Reverse a timeline in time about a start and end time.
+
+Reverse a timeline in time about a start and end time.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return TimelineAPIReverseRequest
@@ -1345,7 +1369,9 @@ func (r TimelineAPIScaleRequest) Execute() (*HelperResult, *http.Response, error
 }
 
 /*
-Scale The Timeline.scale helper result
+Scale Scale a timeline in time about an anchor by a factor.
+
+Scale a timeline in time about an anchor by a factor.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return TimelineAPIScaleRequest
@@ -1454,7 +1480,9 @@ func (r TimelineAPIShiftRequest) Execute() (*HelperResult, *http.Response, error
 }
 
 /*
-Shift The Timeline.shift helper result
+Shift Shift a timeline and its children by a delta in milliseconds.
+
+Shift a timeline and its children by a delta in milliseconds.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return TimelineAPIShiftRequest
@@ -1563,7 +1591,9 @@ func (r TimelineAPISliceRequest) Execute() (*HelperResult, *http.Response, error
 }
 
 /*
-Slice The Timeline.slice helper result
+Slice Extract a sub-timeline over a time range and rebase it to zero.
+
+Extract a sub-timeline over a time range and rebase it to zero.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return TimelineAPISliceRequest
@@ -1672,7 +1702,9 @@ func (r TimelineAPIStaggerRequest) Execute() (*HelperResult, *http.Response, err
 }
 
 /*
-Stagger The Timeline.stagger helper result
+Stagger Offset each clip in a timeline by an index times a step.
+
+Offset each clip in a timeline by an index times a step.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return TimelineAPIStaggerRequest
@@ -1781,7 +1813,9 @@ func (r TimelineAPITimeRangeRequest) Execute() (*HelperResult, *http.Response, e
 }
 
 /*
-TimeRange The Timeline.timeRange helper result
+TimeRange Return a timeline's occupied start and end time, or null when empty.
+
+Return a timeline's occupied start and end time, or null when empty.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return TimelineAPITimeRangeRequest

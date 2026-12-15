@@ -143,8 +143,8 @@ public class Sprite3dAPI {
     }
 
     /**
-     * A new 3D sprite node
-     * 
+     * Create a 3D sprite node with a texture path, origin and optional additive flag.
+     * Create a 3D sprite node with a texture path, origin and optional additive flag.
      * @param sprite3dCreateRequest  (required)
      * @return Node3dInput
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -161,8 +161,8 @@ public class Sprite3dAPI {
     }
 
     /**
-     * A new 3D sprite node
-     * 
+     * Create a 3D sprite node with a texture path, origin and optional additive flag.
+     * Create a 3D sprite node with a texture path, origin and optional additive flag.
      * @param sprite3dCreateRequest  (required)
      * @return ApiResponse&lt;Node3dInput&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -180,8 +180,8 @@ public class Sprite3dAPI {
     }
 
     /**
-     * A new 3D sprite node (asynchronously)
-     * 
+     * Create a 3D sprite node with a texture path, origin and optional additive flag. (asynchronously)
+     * Create a 3D sprite node with a texture path, origin and optional additive flag.
      * @param sprite3dCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

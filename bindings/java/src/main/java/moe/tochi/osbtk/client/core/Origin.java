@@ -37,7 +37,7 @@ public final class Origin {
     }
 
     /**
-     * The origin helper result
+     * Dispatch a raw origin helper by name.
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
@@ -48,7 +48,7 @@ public final class Origin {
     }
 
     /**
-     * The origin helper result
+     * Dispatch a raw origin helper by name.
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
@@ -60,7 +60,7 @@ public final class Origin {
     }
 
     /**
-     * The origin helper result
+     * Dispatch a raw origin helper by name.
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
@@ -73,7 +73,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.getOriginVector helper result
+     * Return an anchor origin's offset vector for an image size.
      *
      * @return The Origin.getOriginVector helper result
      */
@@ -82,7 +82,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.getOriginVector helper result
+     * Return an anchor origin's offset vector for an image size.
      *
      * @param anchor The `anchor` value.
      *
@@ -93,7 +93,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.getOriginVector helper result
+     * Return an anchor origin's offset vector for an image size.
      *
      * @param anchor The `anchor` value.
      * @param height The image height.
@@ -105,7 +105,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.getOriginVector helper result
+     * Return an anchor origin's offset vector for an image size.
      *
      * @param anchor The `anchor` value.
      * @param height The image height.
@@ -118,7 +118,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.getOriginVector helper result
+     * Return an anchor origin's offset vector for an image size.
      *
      * @param anchor The `anchor` value.
      * @param height The image height.
@@ -132,7 +132,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.getOriginVector helper result
+     * Return an anchor origin's offset vector for an image size.
      *
      * @param anchor The `anchor` value.
      * @param height The image height.
@@ -147,7 +147,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.getOriginVector helper result
+     * Return an anchor origin's offset vector for an image size.
      *
      * @param anchor The `anchor` value.
      * @param height The image height.
@@ -163,7 +163,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.getOriginVector helper result
+     * Return an anchor origin's offset vector for an image size.
      *
      * @param anchor The `anchor` value.
      * @param height The image height.
@@ -180,7 +180,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.getOriginVector helper result
+     * Return an anchor origin's offset vector for an image size.
      *
      * @param anchor The `anchor` value.
      * @param height The image height.
@@ -198,7 +198,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.getOriginVector helper result
+     * Return an anchor origin's offset vector for an image size.
      *
      * @param options An origin helper's typed input.
      *
@@ -217,7 +217,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.inScreenBounds helper result
+     * Check whether a rotated sprite's bounds intersect the screen.
      *
      * @return The Origin.inScreenBounds helper result
      */
@@ -226,7 +226,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.inScreenBounds helper result
+     * Check whether a rotated sprite's bounds intersect the screen.
      *
      * @param anchor The `anchor` value.
      *
@@ -237,7 +237,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.inScreenBounds helper result
+     * Check whether a rotated sprite's bounds intersect the screen.
      *
      * @param anchor The `anchor` value.
      * @param height The image height.
@@ -249,7 +249,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.inScreenBounds helper result
+     * Check whether a rotated sprite's bounds intersect the screen.
      *
      * @param anchor The `anchor` value.
      * @param height The image height.
@@ -262,7 +262,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.inScreenBounds helper result
+     * Check whether a rotated sprite's bounds intersect the screen.
      *
      * @param anchor The `anchor` value.
      * @param height The image height.
@@ -276,7 +276,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.inScreenBounds helper result
+     * Check whether a rotated sprite's bounds intersect the screen.
      *
      * @param anchor The `anchor` value.
      * @param height The image height.
@@ -291,7 +291,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.inScreenBounds helper result
+     * Check whether a rotated sprite's bounds intersect the screen.
      *
      * @param anchor The `anchor` value.
      * @param height The image height.
@@ -307,7 +307,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.inScreenBounds helper result
+     * Check whether a rotated sprite's bounds intersect the screen.
      *
      * @param anchor The `anchor` value.
      * @param height The image height.
@@ -324,7 +324,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.inScreenBounds helper result
+     * Check whether a rotated sprite's bounds intersect the screen.
      *
      * @param anchor The `anchor` value.
      * @param height The image height.
@@ -342,7 +342,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.inScreenBounds helper result
+     * Check whether a rotated sprite's bounds intersect the screen.
      *
      * @param options An origin helper's typed input.
      *
@@ -361,7 +361,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.resolveAnchor helper result
+     * Resolve a 2D anchor point relative to an image size and origin.
      *
      * @return The Origin.resolveAnchor helper result
      */
@@ -370,7 +370,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.resolveAnchor helper result
+     * Resolve a 2D anchor point relative to an image size and origin.
      *
      * @param anchor The `anchor` value.
      *
@@ -381,7 +381,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.resolveAnchor helper result
+     * Resolve a 2D anchor point relative to an image size and origin.
      *
      * @param anchor The `anchor` value.
      * @param height The image height.
@@ -393,7 +393,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.resolveAnchor helper result
+     * Resolve a 2D anchor point relative to an image size and origin.
      *
      * @param anchor The `anchor` value.
      * @param height The image height.
@@ -406,7 +406,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.resolveAnchor helper result
+     * Resolve a 2D anchor point relative to an image size and origin.
      *
      * @param anchor The `anchor` value.
      * @param height The image height.
@@ -420,7 +420,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.resolveAnchor helper result
+     * Resolve a 2D anchor point relative to an image size and origin.
      *
      * @param anchor The `anchor` value.
      * @param height The image height.
@@ -435,7 +435,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.resolveAnchor helper result
+     * Resolve a 2D anchor point relative to an image size and origin.
      *
      * @param anchor The `anchor` value.
      * @param height The image height.
@@ -451,7 +451,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.resolveAnchor helper result
+     * Resolve a 2D anchor point relative to an image size and origin.
      *
      * @param anchor The `anchor` value.
      * @param height The image height.
@@ -468,7 +468,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.resolveAnchor helper result
+     * Resolve a 2D anchor point relative to an image size and origin.
      *
      * @param anchor The `anchor` value.
      * @param height The image height.
@@ -486,7 +486,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.resolveAnchor helper result
+     * Resolve a 2D anchor point relative to an image size and origin.
      *
      * @param options An origin helper's typed input.
      *
@@ -505,7 +505,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.resolveAnchor3d helper result
+     * Resolve a 3D anchor point relative to an image size and origin.
      *
      * @return The Origin.resolveAnchor3d helper result
      */
@@ -514,7 +514,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.resolveAnchor3d helper result
+     * Resolve a 3D anchor point relative to an image size and origin.
      *
      * @param anchor The `anchor` value.
      *
@@ -525,7 +525,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.resolveAnchor3d helper result
+     * Resolve a 3D anchor point relative to an image size and origin.
      *
      * @param anchor The `anchor` value.
      * @param height The image height.
@@ -537,7 +537,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.resolveAnchor3d helper result
+     * Resolve a 3D anchor point relative to an image size and origin.
      *
      * @param anchor The `anchor` value.
      * @param height The image height.
@@ -550,7 +550,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.resolveAnchor3d helper result
+     * Resolve a 3D anchor point relative to an image size and origin.
      *
      * @param anchor The `anchor` value.
      * @param height The image height.
@@ -564,7 +564,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.resolveAnchor3d helper result
+     * Resolve a 3D anchor point relative to an image size and origin.
      *
      * @param anchor The `anchor` value.
      * @param height The image height.
@@ -579,7 +579,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.resolveAnchor3d helper result
+     * Resolve a 3D anchor point relative to an image size and origin.
      *
      * @param anchor The `anchor` value.
      * @param height The image height.
@@ -595,7 +595,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.resolveAnchor3d helper result
+     * Resolve a 3D anchor point relative to an image size and origin.
      *
      * @param anchor The `anchor` value.
      * @param height The image height.
@@ -612,7 +612,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.resolveAnchor3d helper result
+     * Resolve a 3D anchor point relative to an image size and origin.
      *
      * @param anchor The `anchor` value.
      * @param height The image height.
@@ -630,7 +630,7 @@ public final class Origin {
     }
 
     /**
-     * The Origin.resolveAnchor3d helper result
+     * Resolve a 3D anchor point relative to an image size and origin.
      *
      * @param options An origin helper's typed input.
      *

@@ -30,102 +30,120 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// The eased value
+        /// Evaluate a named easing function at a normalized time in 0..1.
         /// </summary>
+        /// <remarks>
+        /// Evaluate a named easing function at a normalized time in 0..1.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="applyEasingRequest"></param>
         /// <returns>EasingResult</returns>
         EasingResult ApplyEasing(ApplyEasingRequest applyEasingRequest);
 
         /// <summary>
-        /// The eased value
+        /// Evaluate a named easing function at a normalized time in 0..1.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Evaluate a named easing function at a normalized time in 0..1.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="applyEasingRequest"></param>
         /// <returns>ApiResponse of EasingResult</returns>
         /// <summary>
-        /// The eased value (named easing or cubic-bezier)
+        /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
         /// </summary>
+        /// <remarks>
+        /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingValueRequest"></param>
         /// <returns>EasingResult</returns>
         EasingResult EasingValue(EasingValueRequest easingValueRequest);
 
         /// <summary>
-        /// The eased value (named easing or cubic-bezier)
+        /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingValueRequest"></param>
         /// <returns>ApiResponse of EasingResult</returns>
         /// <summary>
-        /// The anchor offset for the origin
+        /// Return the anchor offset vector for an osu! origin at the given image size.
         /// </summary>
+        /// <remarks>
+        /// Return the anchor offset vector for an osu! origin at the given image size.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="getOriginVectorRequest"></param>
         /// <returns>Vector2</returns>
         Vector2 GetOriginVector(GetOriginVectorRequest getOriginVectorRequest);
 
         /// <summary>
-        /// The anchor offset for the origin
+        /// Return the anchor offset vector for an osu! origin at the given image size.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return the anchor offset vector for an osu! origin at the given image size.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="getOriginVectorRequest"></param>
         /// <returns>ApiResponse of Vector2</returns>
         /// <summary>
-        /// Whether the sprite&#39;s bounds intersect the screen
+        /// Check whether a rotated sprite&#39;s bounds intersect the screen.
         /// </summary>
+        /// <remarks>
+        /// Check whether a rotated sprite&#39;s bounds intersect the screen.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="inScreenBoundsRequest"></param>
         /// <returns>BoolResult</returns>
         BoolResult InScreenBounds(InScreenBoundsRequest inScreenBoundsRequest);
 
         /// <summary>
-        /// Whether the sprite&#39;s bounds intersect the screen
+        /// Check whether a rotated sprite&#39;s bounds intersect the screen.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Check whether a rotated sprite&#39;s bounds intersect the screen.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="inScreenBoundsRequest"></param>
         /// <returns>ApiResponse of BoolResult</returns>
         /// <summary>
-        /// The stateless math result
+        /// Evaluate a scalar or vector math operation through the stateless math surface.
         /// </summary>
+        /// <remarks>
+        /// Evaluate a scalar or vector math operation through the stateless math surface.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mathRequest"></param>
         /// <returns>MathResult</returns>
         MathResult Math(MathRequest mathRequest);
 
         /// <summary>
-        /// The stateless math result
+        /// Evaluate a scalar or vector math operation through the stateless math surface.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Evaluate a scalar or vector math operation through the stateless math surface.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mathRequest"></param>
         /// <returns>ApiResponse of MathResult</returns>
         /// <summary>
-        /// The runtime version
+        /// Return the native osbTK engine version string.
         /// </summary>
+        /// <remarks>
+        /// Return the native osbTK engine version string.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>VersionResult</returns>
         VersionResult Version();
 
         /// <summary>
-        /// The runtime version
+        /// Return the native osbTK engine version string.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return the native osbTK engine version string.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of VersionResult</returns>
@@ -139,10 +157,10 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// The eased value
+        /// Evaluate a named easing function at a normalized time in 0..1.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Evaluate a named easing function at a normalized time in 0..1.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="applyEasingRequest"></param>
@@ -151,20 +169,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<EasingResult> ApplyEasingAsync(ApplyEasingRequest applyEasingRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The eased value
+        /// Evaluate a named easing function at a normalized time in 0..1.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Evaluate a named easing function at a normalized time in 0..1.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="applyEasingRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (EasingResult)</returns>
         /// <summary>
-        /// The eased value (named easing or cubic-bezier)
+        /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingValueRequest"></param>
@@ -173,20 +191,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<EasingResult> EasingValueAsync(EasingValueRequest easingValueRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The eased value (named easing or cubic-bezier)
+        /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingValueRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (EasingResult)</returns>
         /// <summary>
-        /// The anchor offset for the origin
+        /// Return the anchor offset vector for an osu! origin at the given image size.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return the anchor offset vector for an osu! origin at the given image size.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="getOriginVectorRequest"></param>
@@ -195,20 +213,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Vector2> GetOriginVectorAsync(GetOriginVectorRequest getOriginVectorRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The anchor offset for the origin
+        /// Return the anchor offset vector for an osu! origin at the given image size.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return the anchor offset vector for an osu! origin at the given image size.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="getOriginVectorRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Vector2)</returns>
         /// <summary>
-        /// Whether the sprite&#39;s bounds intersect the screen
+        /// Check whether a rotated sprite&#39;s bounds intersect the screen.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Check whether a rotated sprite&#39;s bounds intersect the screen.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="inScreenBoundsRequest"></param>
@@ -217,20 +235,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<BoolResult> InScreenBoundsAsync(InScreenBoundsRequest inScreenBoundsRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Whether the sprite&#39;s bounds intersect the screen
+        /// Check whether a rotated sprite&#39;s bounds intersect the screen.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Check whether a rotated sprite&#39;s bounds intersect the screen.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="inScreenBoundsRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BoolResult)</returns>
         /// <summary>
-        /// The stateless math result
+        /// Evaluate a scalar or vector math operation through the stateless math surface.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Evaluate a scalar or vector math operation through the stateless math surface.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mathRequest"></param>
@@ -239,20 +257,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<MathResult> MathAsync(MathRequest mathRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The stateless math result
+        /// Evaluate a scalar or vector math operation through the stateless math surface.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Evaluate a scalar or vector math operation through the stateless math surface.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mathRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (MathResult)</returns>
         /// <summary>
-        /// The runtime version
+        /// Return the native osbTK engine version string.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return the native osbTK engine version string.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -260,10 +278,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<VersionResult> VersionAsync(System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The runtime version
+        /// Return the native osbTK engine version string.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return the native osbTK engine version string.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -482,7 +500,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The eased value 
+        /// Evaluate a named easing function at a normalized time in 0..1. Evaluate a named easing function at a normalized time in 0..1.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="applyEasingRequest"></param>
@@ -494,7 +512,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The eased value 
+        /// Evaluate a named easing function at a normalized time in 0..1. Evaluate a named easing function at a normalized time in 0..1.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="applyEasingRequest"></param>
@@ -538,7 +556,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The eased value 
+        /// Evaluate a named easing function at a normalized time in 0..1. Evaluate a named easing function at a normalized time in 0..1.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="applyEasingRequest"></param>
@@ -551,7 +569,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The eased value 
+        /// Evaluate a named easing function at a normalized time in 0..1. Evaluate a named easing function at a normalized time in 0..1.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="applyEasingRequest"></param>
@@ -599,7 +617,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The eased value (named easing or cubic-bezier) 
+        /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1. Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingValueRequest"></param>
@@ -611,7 +629,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The eased value (named easing or cubic-bezier) 
+        /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1. Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingValueRequest"></param>
@@ -655,7 +673,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The eased value (named easing or cubic-bezier) 
+        /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1. Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingValueRequest"></param>
@@ -668,7 +686,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The eased value (named easing or cubic-bezier) 
+        /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1. Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="easingValueRequest"></param>
@@ -716,7 +734,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The anchor offset for the origin 
+        /// Return the anchor offset vector for an osu! origin at the given image size. Return the anchor offset vector for an osu! origin at the given image size.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="getOriginVectorRequest"></param>
@@ -728,7 +746,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The anchor offset for the origin 
+        /// Return the anchor offset vector for an osu! origin at the given image size. Return the anchor offset vector for an osu! origin at the given image size.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="getOriginVectorRequest"></param>
@@ -772,7 +790,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The anchor offset for the origin 
+        /// Return the anchor offset vector for an osu! origin at the given image size. Return the anchor offset vector for an osu! origin at the given image size.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="getOriginVectorRequest"></param>
@@ -785,7 +803,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The anchor offset for the origin 
+        /// Return the anchor offset vector for an osu! origin at the given image size. Return the anchor offset vector for an osu! origin at the given image size.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="getOriginVectorRequest"></param>
@@ -833,7 +851,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Whether the sprite&#39;s bounds intersect the screen 
+        /// Check whether a rotated sprite&#39;s bounds intersect the screen. Check whether a rotated sprite&#39;s bounds intersect the screen.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="inScreenBoundsRequest"></param>
@@ -845,7 +863,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Whether the sprite&#39;s bounds intersect the screen 
+        /// Check whether a rotated sprite&#39;s bounds intersect the screen. Check whether a rotated sprite&#39;s bounds intersect the screen.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="inScreenBoundsRequest"></param>
@@ -889,7 +907,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Whether the sprite&#39;s bounds intersect the screen 
+        /// Check whether a rotated sprite&#39;s bounds intersect the screen. Check whether a rotated sprite&#39;s bounds intersect the screen.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="inScreenBoundsRequest"></param>
@@ -902,7 +920,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Whether the sprite&#39;s bounds intersect the screen 
+        /// Check whether a rotated sprite&#39;s bounds intersect the screen. Check whether a rotated sprite&#39;s bounds intersect the screen.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="inScreenBoundsRequest"></param>
@@ -950,7 +968,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The stateless math result 
+        /// Evaluate a scalar or vector math operation through the stateless math surface. Evaluate a scalar or vector math operation through the stateless math surface.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mathRequest"></param>
@@ -962,7 +980,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The stateless math result 
+        /// Evaluate a scalar or vector math operation through the stateless math surface. Evaluate a scalar or vector math operation through the stateless math surface.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mathRequest"></param>
@@ -1006,7 +1024,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The stateless math result 
+        /// Evaluate a scalar or vector math operation through the stateless math surface. Evaluate a scalar or vector math operation through the stateless math surface.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mathRequest"></param>
@@ -1019,7 +1037,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The stateless math result 
+        /// Evaluate a scalar or vector math operation through the stateless math surface. Evaluate a scalar or vector math operation through the stateless math surface.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mathRequest"></param>
@@ -1067,7 +1085,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The runtime version 
+        /// Return the native osbTK engine version string. Return the native osbTK engine version string.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>VersionResult</returns>
@@ -1078,7 +1096,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The runtime version 
+        /// Return the native osbTK engine version string. Return the native osbTK engine version string.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of VersionResult</returns>
@@ -1115,7 +1133,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The runtime version 
+        /// Return the native osbTK engine version string. Return the native osbTK engine version string.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -1127,7 +1145,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The runtime version 
+        /// Return the native osbTK engine version string. Return the native osbTK engine version string.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>

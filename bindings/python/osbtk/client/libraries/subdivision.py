@@ -25,7 +25,7 @@ class Subdivision:
 
     @overload
     def sprite(self, anchor: List[float], bitmapSize: Vector2, context: ProjectionContextInput, projection: SpriteProjectionInput) -> SubdivisionResult:
-        """The subdivision cells
+        """Subdivide a sprite into cells across a grid for rendering or spatial indexing.
 
         Args:
             anchor: The sprite anchor in local `0..1` space.
@@ -40,7 +40,7 @@ class Subdivision:
 
     @overload
     def sprite(self, options: SubdivisionOptions) -> SubdivisionResult:
-        """The subdivision cells
+        """Subdivide a sprite into cells across a grid for rendering or spatial indexing.
 
         Args:
             options: A `Subdivision.sprite` request.
@@ -51,7 +51,7 @@ class Subdivision:
         ...
 
     def sprite(self, *args: object, **kwargs: object) -> SubdivisionResult:
-        """The subdivision cells
+        """Subdivide a sprite into cells across a grid for rendering or spatial indexing.
 
         Returns:
             The subdivision cells

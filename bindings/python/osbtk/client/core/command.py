@@ -25,7 +25,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand]) -> Any:
-        """The Command.alignCommands helper result
+        """Snap command times to a beat grid and quantize scalar values to a step.
 
         Args:
             commands: The input commands.
@@ -37,7 +37,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float]) -> Any:
-        """The Command.alignCommands helper result
+        """Snap command times to a beat grid and quantize scalar values to a step.
 
         Args:
             commands: The input commands.
@@ -50,7 +50,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float]) -> Any:
-        """The Command.alignCommands helper result
+        """Snap command times to a beat grid and quantize scalar values to a step.
 
         Args:
             commands: The input commands.
@@ -64,7 +64,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float]) -> Any:
-        """The Command.alignCommands helper result
+        """Snap command times to a beat grid and quantize scalar values to a step.
 
         Args:
             commands: The input commands.
@@ -79,7 +79,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int]) -> Any:
-        """The Command.alignCommands helper result
+        """Snap command times to a beat grid and quantize scalar values to a step.
 
         Args:
             commands: The input commands.
@@ -95,7 +95,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float]) -> Any:
-        """The Command.alignCommands helper result
+        """Snap command times to a beat grid and quantize scalar values to a step.
 
         Args:
             commands: The input commands.
@@ -112,7 +112,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing]) -> Any:
-        """The Command.alignCommands helper result
+        """Snap command times to a beat grid and quantize scalar values to a step.
 
         Args:
             commands: The input commands.
@@ -130,7 +130,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """The Command.alignCommands helper result
+        """Snap command times to a beat grid and quantize scalar values to a step.
 
         Args:
             commands: The input commands.
@@ -149,7 +149,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """The Command.alignCommands helper result
+        """Snap command times to a beat grid and quantize scalar values to a step.
 
         Args:
             commands: The input commands.
@@ -169,7 +169,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind]) -> Any:
-        """The Command.alignCommands helper result
+        """Snap command times to a beat grid and quantize scalar values to a step.
 
         Args:
             commands: The input commands.
@@ -190,7 +190,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float]) -> Any:
-        """The Command.alignCommands helper result
+        """Snap command times to a beat grid and quantize scalar values to a step.
 
         Args:
             commands: The input commands.
@@ -212,7 +212,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float]) -> Any:
-        """The Command.alignCommands helper result
+        """Snap command times to a beat grid and quantize scalar values to a step.
 
         Args:
             commands: The input commands.
@@ -235,7 +235,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str]) -> Any:
-        """The Command.alignCommands helper result
+        """Snap command times to a beat grid and quantize scalar values to a step.
 
         Args:
             commands: The input commands.
@@ -259,7 +259,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float]) -> Any:
-        """The Command.alignCommands helper result
+        """Snap command times to a beat grid and quantize scalar values to a step.
 
         Args:
             commands: The input commands.
@@ -284,7 +284,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int]) -> Any:
-        """The Command.alignCommands helper result
+        """Snap command times to a beat grid and quantize scalar values to a step.
 
         Args:
             commands: The input commands.
@@ -310,7 +310,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """The Command.alignCommands helper result
+        """Snap command times to a beat grid and quantize scalar values to a step.
 
         Args:
             commands: The input commands.
@@ -337,7 +337,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float]) -> Any:
-        """The Command.alignCommands helper result
+        """Snap command times to a beat grid and quantize scalar values to a step.
 
         Args:
             commands: The input commands.
@@ -365,7 +365,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int]) -> Any:
-        """The Command.alignCommands helper result
+        """Snap command times to a beat grid and quantize scalar values to a step.
 
         Args:
             commands: The input commands.
@@ -394,7 +394,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float]) -> Any:
-        """The Command.alignCommands helper result
+        """Snap command times to a beat grid and quantize scalar values to a step.
 
         Args:
             commands: The input commands.
@@ -424,7 +424,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float]) -> Any:
-        """The Command.alignCommands helper result
+        """Snap command times to a beat grid and quantize scalar values to a step.
 
         Args:
             commands: The input commands.
@@ -455,7 +455,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float]) -> Any:
-        """The Command.alignCommands helper result
+        """Snap command times to a beat grid and quantize scalar values to a step.
 
         Args:
             commands: The input commands.
@@ -487,7 +487,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float]) -> Any:
-        """The Command.alignCommands helper result
+        """Snap command times to a beat grid and quantize scalar values to a step.
 
         Args:
             commands: The input commands.
@@ -520,7 +520,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float]) -> Any:
-        """The Command.alignCommands helper result
+        """Snap command times to a beat grid and quantize scalar values to a step.
 
         Args:
             commands: The input commands.
@@ -554,7 +554,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float]) -> Any:
-        """The Command.alignCommands helper result
+        """Snap command times to a beat grid and quantize scalar values to a step.
 
         Args:
             commands: The input commands.
@@ -589,7 +589,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """The Command.alignCommands helper result
+        """Snap command times to a beat grid and quantize scalar values to a step.
 
         Args:
             commands: The input commands.
@@ -625,7 +625,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """The Command.alignCommands helper result
+        """Snap command times to a beat grid and quantize scalar values to a step.
 
         Args:
             commands: The input commands.
@@ -662,7 +662,7 @@ class Command:
 
     @overload
     def align_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """The Command.alignCommands helper result
+        """Snap command times to a beat grid and quantize scalar values to a step.
 
         Args:
             commands: The input commands.
@@ -700,7 +700,7 @@ class Command:
 
     @overload
     def align_commands(self, options: CommandHelperOptions) -> Any:
-        """The Command.alignCommands helper result
+        """Snap command times to a beat grid and quantize scalar values to a step.
 
         Args:
             options: A 2D command helper's typed input.
@@ -711,7 +711,7 @@ class Command:
         ...
 
     def align_commands(self, *args: object, **kwargs: object) -> Any:
-        """The Command.alignCommands helper result
+        """Snap command times to a beat grid and quantize scalar values to a step.
 
         Returns:
             The Command.alignCommands helper result
@@ -721,7 +721,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand]) -> Any:
-        """The Command.applyBezier helper result
+        """Re-ease command spans using a cubic-bezier control curve.
 
         Args:
             commands: The input commands.
@@ -733,7 +733,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float]) -> Any:
-        """The Command.applyBezier helper result
+        """Re-ease command spans using a cubic-bezier control curve.
 
         Args:
             commands: The input commands.
@@ -746,7 +746,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float]) -> Any:
-        """The Command.applyBezier helper result
+        """Re-ease command spans using a cubic-bezier control curve.
 
         Args:
             commands: The input commands.
@@ -760,7 +760,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float]) -> Any:
-        """The Command.applyBezier helper result
+        """Re-ease command spans using a cubic-bezier control curve.
 
         Args:
             commands: The input commands.
@@ -775,7 +775,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int]) -> Any:
-        """The Command.applyBezier helper result
+        """Re-ease command spans using a cubic-bezier control curve.
 
         Args:
             commands: The input commands.
@@ -791,7 +791,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float]) -> Any:
-        """The Command.applyBezier helper result
+        """Re-ease command spans using a cubic-bezier control curve.
 
         Args:
             commands: The input commands.
@@ -808,7 +808,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing]) -> Any:
-        """The Command.applyBezier helper result
+        """Re-ease command spans using a cubic-bezier control curve.
 
         Args:
             commands: The input commands.
@@ -826,7 +826,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """The Command.applyBezier helper result
+        """Re-ease command spans using a cubic-bezier control curve.
 
         Args:
             commands: The input commands.
@@ -845,7 +845,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """The Command.applyBezier helper result
+        """Re-ease command spans using a cubic-bezier control curve.
 
         Args:
             commands: The input commands.
@@ -865,7 +865,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind]) -> Any:
-        """The Command.applyBezier helper result
+        """Re-ease command spans using a cubic-bezier control curve.
 
         Args:
             commands: The input commands.
@@ -886,7 +886,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float]) -> Any:
-        """The Command.applyBezier helper result
+        """Re-ease command spans using a cubic-bezier control curve.
 
         Args:
             commands: The input commands.
@@ -908,7 +908,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float]) -> Any:
-        """The Command.applyBezier helper result
+        """Re-ease command spans using a cubic-bezier control curve.
 
         Args:
             commands: The input commands.
@@ -931,7 +931,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str]) -> Any:
-        """The Command.applyBezier helper result
+        """Re-ease command spans using a cubic-bezier control curve.
 
         Args:
             commands: The input commands.
@@ -955,7 +955,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float]) -> Any:
-        """The Command.applyBezier helper result
+        """Re-ease command spans using a cubic-bezier control curve.
 
         Args:
             commands: The input commands.
@@ -980,7 +980,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int]) -> Any:
-        """The Command.applyBezier helper result
+        """Re-ease command spans using a cubic-bezier control curve.
 
         Args:
             commands: The input commands.
@@ -1006,7 +1006,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """The Command.applyBezier helper result
+        """Re-ease command spans using a cubic-bezier control curve.
 
         Args:
             commands: The input commands.
@@ -1033,7 +1033,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float]) -> Any:
-        """The Command.applyBezier helper result
+        """Re-ease command spans using a cubic-bezier control curve.
 
         Args:
             commands: The input commands.
@@ -1061,7 +1061,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int]) -> Any:
-        """The Command.applyBezier helper result
+        """Re-ease command spans using a cubic-bezier control curve.
 
         Args:
             commands: The input commands.
@@ -1090,7 +1090,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float]) -> Any:
-        """The Command.applyBezier helper result
+        """Re-ease command spans using a cubic-bezier control curve.
 
         Args:
             commands: The input commands.
@@ -1120,7 +1120,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float]) -> Any:
-        """The Command.applyBezier helper result
+        """Re-ease command spans using a cubic-bezier control curve.
 
         Args:
             commands: The input commands.
@@ -1151,7 +1151,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float]) -> Any:
-        """The Command.applyBezier helper result
+        """Re-ease command spans using a cubic-bezier control curve.
 
         Args:
             commands: The input commands.
@@ -1183,7 +1183,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float]) -> Any:
-        """The Command.applyBezier helper result
+        """Re-ease command spans using a cubic-bezier control curve.
 
         Args:
             commands: The input commands.
@@ -1216,7 +1216,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float]) -> Any:
-        """The Command.applyBezier helper result
+        """Re-ease command spans using a cubic-bezier control curve.
 
         Args:
             commands: The input commands.
@@ -1250,7 +1250,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float]) -> Any:
-        """The Command.applyBezier helper result
+        """Re-ease command spans using a cubic-bezier control curve.
 
         Args:
             commands: The input commands.
@@ -1285,7 +1285,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """The Command.applyBezier helper result
+        """Re-ease command spans using a cubic-bezier control curve.
 
         Args:
             commands: The input commands.
@@ -1321,7 +1321,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """The Command.applyBezier helper result
+        """Re-ease command spans using a cubic-bezier control curve.
 
         Args:
             commands: The input commands.
@@ -1358,7 +1358,7 @@ class Command:
 
     @overload
     def apply_bezier(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """The Command.applyBezier helper result
+        """Re-ease command spans using a cubic-bezier control curve.
 
         Args:
             commands: The input commands.
@@ -1396,7 +1396,7 @@ class Command:
 
     @overload
     def apply_bezier(self, options: CommandHelperOptions) -> Any:
-        """The Command.applyBezier helper result
+        """Re-ease command spans using a cubic-bezier control curve.
 
         Args:
             options: A 2D command helper's typed input.
@@ -1407,7 +1407,7 @@ class Command:
         ...
 
     def apply_bezier(self, *args: object, **kwargs: object) -> Any:
-        """The Command.applyBezier helper result
+        """Re-ease command spans using a cubic-bezier control curve.
 
         Returns:
             The Command.applyBezier helper result
@@ -1417,7 +1417,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand]) -> Any:
-        """The Command.applyEasing helper result
+        """Re-ease command spans using the requested easing function.
 
         Args:
             commands: The input commands.
@@ -1429,7 +1429,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float]) -> Any:
-        """The Command.applyEasing helper result
+        """Re-ease command spans using the requested easing function.
 
         Args:
             commands: The input commands.
@@ -1442,7 +1442,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float]) -> Any:
-        """The Command.applyEasing helper result
+        """Re-ease command spans using the requested easing function.
 
         Args:
             commands: The input commands.
@@ -1456,7 +1456,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float]) -> Any:
-        """The Command.applyEasing helper result
+        """Re-ease command spans using the requested easing function.
 
         Args:
             commands: The input commands.
@@ -1471,7 +1471,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int]) -> Any:
-        """The Command.applyEasing helper result
+        """Re-ease command spans using the requested easing function.
 
         Args:
             commands: The input commands.
@@ -1487,7 +1487,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float]) -> Any:
-        """The Command.applyEasing helper result
+        """Re-ease command spans using the requested easing function.
 
         Args:
             commands: The input commands.
@@ -1504,7 +1504,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing]) -> Any:
-        """The Command.applyEasing helper result
+        """Re-ease command spans using the requested easing function.
 
         Args:
             commands: The input commands.
@@ -1522,7 +1522,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """The Command.applyEasing helper result
+        """Re-ease command spans using the requested easing function.
 
         Args:
             commands: The input commands.
@@ -1541,7 +1541,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """The Command.applyEasing helper result
+        """Re-ease command spans using the requested easing function.
 
         Args:
             commands: The input commands.
@@ -1561,7 +1561,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind]) -> Any:
-        """The Command.applyEasing helper result
+        """Re-ease command spans using the requested easing function.
 
         Args:
             commands: The input commands.
@@ -1582,7 +1582,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float]) -> Any:
-        """The Command.applyEasing helper result
+        """Re-ease command spans using the requested easing function.
 
         Args:
             commands: The input commands.
@@ -1604,7 +1604,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float]) -> Any:
-        """The Command.applyEasing helper result
+        """Re-ease command spans using the requested easing function.
 
         Args:
             commands: The input commands.
@@ -1627,7 +1627,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str]) -> Any:
-        """The Command.applyEasing helper result
+        """Re-ease command spans using the requested easing function.
 
         Args:
             commands: The input commands.
@@ -1651,7 +1651,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float]) -> Any:
-        """The Command.applyEasing helper result
+        """Re-ease command spans using the requested easing function.
 
         Args:
             commands: The input commands.
@@ -1676,7 +1676,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int]) -> Any:
-        """The Command.applyEasing helper result
+        """Re-ease command spans using the requested easing function.
 
         Args:
             commands: The input commands.
@@ -1702,7 +1702,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """The Command.applyEasing helper result
+        """Re-ease command spans using the requested easing function.
 
         Args:
             commands: The input commands.
@@ -1729,7 +1729,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float]) -> Any:
-        """The Command.applyEasing helper result
+        """Re-ease command spans using the requested easing function.
 
         Args:
             commands: The input commands.
@@ -1757,7 +1757,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int]) -> Any:
-        """The Command.applyEasing helper result
+        """Re-ease command spans using the requested easing function.
 
         Args:
             commands: The input commands.
@@ -1786,7 +1786,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float]) -> Any:
-        """The Command.applyEasing helper result
+        """Re-ease command spans using the requested easing function.
 
         Args:
             commands: The input commands.
@@ -1816,7 +1816,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float]) -> Any:
-        """The Command.applyEasing helper result
+        """Re-ease command spans using the requested easing function.
 
         Args:
             commands: The input commands.
@@ -1847,7 +1847,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float]) -> Any:
-        """The Command.applyEasing helper result
+        """Re-ease command spans using the requested easing function.
 
         Args:
             commands: The input commands.
@@ -1879,7 +1879,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float]) -> Any:
-        """The Command.applyEasing helper result
+        """Re-ease command spans using the requested easing function.
 
         Args:
             commands: The input commands.
@@ -1912,7 +1912,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float]) -> Any:
-        """The Command.applyEasing helper result
+        """Re-ease command spans using the requested easing function.
 
         Args:
             commands: The input commands.
@@ -1946,7 +1946,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float]) -> Any:
-        """The Command.applyEasing helper result
+        """Re-ease command spans using the requested easing function.
 
         Args:
             commands: The input commands.
@@ -1981,7 +1981,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """The Command.applyEasing helper result
+        """Re-ease command spans using the requested easing function.
 
         Args:
             commands: The input commands.
@@ -2017,7 +2017,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """The Command.applyEasing helper result
+        """Re-ease command spans using the requested easing function.
 
         Args:
             commands: The input commands.
@@ -2054,7 +2054,7 @@ class Command:
 
     @overload
     def apply_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """The Command.applyEasing helper result
+        """Re-ease command spans using the requested easing function.
 
         Args:
             commands: The input commands.
@@ -2092,7 +2092,7 @@ class Command:
 
     @overload
     def apply_easing(self, options: CommandHelperOptions) -> Any:
-        """The Command.applyEasing helper result
+        """Re-ease command spans using the requested easing function.
 
         Args:
             options: A 2D command helper's typed input.
@@ -2103,7 +2103,7 @@ class Command:
         ...
 
     def apply_easing(self, *args: object, **kwargs: object) -> Any:
-        """The Command.applyEasing helper result
+        """Re-ease command spans using the requested easing function.
 
         Returns:
             The Command.applyEasing helper result
@@ -2113,7 +2113,7 @@ class Command:
 
     @overload
     def call(self, name: str) -> Any:
-        """The command helper result
+        """Dispatch a raw storyboard command helper by name.
 
         Args:
             name: The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
@@ -2125,7 +2125,7 @@ class Command:
 
     @overload
     def call(self, name: str, input: Optional[Any]) -> Any:
-        """The command helper result
+        """Dispatch a raw storyboard command helper by name.
 
         Args:
             name: The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
@@ -2138,7 +2138,7 @@ class Command:
 
     @overload
     def call(self, options: HelperOptions) -> Any:
-        """The command helper result
+        """Dispatch a raw storyboard command helper by name.
 
         Args:
             options: A motion-graphics helper call: a helper `name` plus its input.
@@ -2149,7 +2149,7 @@ class Command:
         ...
 
     def call(self, *args: object, **kwargs: object) -> Any:
-        """The command helper result
+        """Dispatch a raw storyboard command helper by name.
 
         Returns:
             The command helper result
@@ -2159,7 +2159,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand]) -> Any:
-        """The Command.duplicateCommands helper result
+        """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         Args:
             commands: The input commands.
@@ -2171,7 +2171,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float]) -> Any:
-        """The Command.duplicateCommands helper result
+        """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         Args:
             commands: The input commands.
@@ -2184,7 +2184,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float]) -> Any:
-        """The Command.duplicateCommands helper result
+        """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         Args:
             commands: The input commands.
@@ -2198,7 +2198,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float]) -> Any:
-        """The Command.duplicateCommands helper result
+        """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         Args:
             commands: The input commands.
@@ -2213,7 +2213,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int]) -> Any:
-        """The Command.duplicateCommands helper result
+        """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         Args:
             commands: The input commands.
@@ -2229,7 +2229,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float]) -> Any:
-        """The Command.duplicateCommands helper result
+        """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         Args:
             commands: The input commands.
@@ -2246,7 +2246,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing]) -> Any:
-        """The Command.duplicateCommands helper result
+        """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         Args:
             commands: The input commands.
@@ -2264,7 +2264,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """The Command.duplicateCommands helper result
+        """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         Args:
             commands: The input commands.
@@ -2283,7 +2283,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """The Command.duplicateCommands helper result
+        """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         Args:
             commands: The input commands.
@@ -2303,7 +2303,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind]) -> Any:
-        """The Command.duplicateCommands helper result
+        """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         Args:
             commands: The input commands.
@@ -2324,7 +2324,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float]) -> Any:
-        """The Command.duplicateCommands helper result
+        """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         Args:
             commands: The input commands.
@@ -2346,7 +2346,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float]) -> Any:
-        """The Command.duplicateCommands helper result
+        """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         Args:
             commands: The input commands.
@@ -2369,7 +2369,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str]) -> Any:
-        """The Command.duplicateCommands helper result
+        """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         Args:
             commands: The input commands.
@@ -2393,7 +2393,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float]) -> Any:
-        """The Command.duplicateCommands helper result
+        """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         Args:
             commands: The input commands.
@@ -2418,7 +2418,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int]) -> Any:
-        """The Command.duplicateCommands helper result
+        """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         Args:
             commands: The input commands.
@@ -2444,7 +2444,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """The Command.duplicateCommands helper result
+        """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         Args:
             commands: The input commands.
@@ -2471,7 +2471,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float]) -> Any:
-        """The Command.duplicateCommands helper result
+        """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         Args:
             commands: The input commands.
@@ -2499,7 +2499,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int]) -> Any:
-        """The Command.duplicateCommands helper result
+        """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         Args:
             commands: The input commands.
@@ -2528,7 +2528,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float]) -> Any:
-        """The Command.duplicateCommands helper result
+        """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         Args:
             commands: The input commands.
@@ -2558,7 +2558,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float]) -> Any:
-        """The Command.duplicateCommands helper result
+        """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         Args:
             commands: The input commands.
@@ -2589,7 +2589,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float]) -> Any:
-        """The Command.duplicateCommands helper result
+        """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         Args:
             commands: The input commands.
@@ -2621,7 +2621,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float]) -> Any:
-        """The Command.duplicateCommands helper result
+        """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         Args:
             commands: The input commands.
@@ -2654,7 +2654,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float]) -> Any:
-        """The Command.duplicateCommands helper result
+        """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         Args:
             commands: The input commands.
@@ -2688,7 +2688,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float]) -> Any:
-        """The Command.duplicateCommands helper result
+        """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         Args:
             commands: The input commands.
@@ -2723,7 +2723,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """The Command.duplicateCommands helper result
+        """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         Args:
             commands: The input commands.
@@ -2759,7 +2759,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """The Command.duplicateCommands helper result
+        """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         Args:
             commands: The input commands.
@@ -2796,7 +2796,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """The Command.duplicateCommands helper result
+        """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         Args:
             commands: The input commands.
@@ -2834,7 +2834,7 @@ class Command:
 
     @overload
     def duplicate_commands(self, options: CommandHelperOptions) -> Any:
-        """The Command.duplicateCommands helper result
+        """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         Args:
             options: A 2D command helper's typed input.
@@ -2845,7 +2845,7 @@ class Command:
         ...
 
     def duplicate_commands(self, *args: object, **kwargs: object) -> Any:
-        """The Command.duplicateCommands helper result
+        """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         Returns:
             The Command.duplicateCommands helper result
@@ -2855,7 +2855,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand]) -> Any:
-        """The Command.filterCommands helper result
+        """Keep only commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -2867,7 +2867,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float]) -> Any:
-        """The Command.filterCommands helper result
+        """Keep only commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -2880,7 +2880,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float]) -> Any:
-        """The Command.filterCommands helper result
+        """Keep only commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -2894,7 +2894,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float]) -> Any:
-        """The Command.filterCommands helper result
+        """Keep only commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -2909,7 +2909,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int]) -> Any:
-        """The Command.filterCommands helper result
+        """Keep only commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -2925,7 +2925,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float]) -> Any:
-        """The Command.filterCommands helper result
+        """Keep only commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -2942,7 +2942,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing]) -> Any:
-        """The Command.filterCommands helper result
+        """Keep only commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -2960,7 +2960,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """The Command.filterCommands helper result
+        """Keep only commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -2979,7 +2979,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """The Command.filterCommands helper result
+        """Keep only commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -2999,7 +2999,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind]) -> Any:
-        """The Command.filterCommands helper result
+        """Keep only commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -3020,7 +3020,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float]) -> Any:
-        """The Command.filterCommands helper result
+        """Keep only commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -3042,7 +3042,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float]) -> Any:
-        """The Command.filterCommands helper result
+        """Keep only commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -3065,7 +3065,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str]) -> Any:
-        """The Command.filterCommands helper result
+        """Keep only commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -3089,7 +3089,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float]) -> Any:
-        """The Command.filterCommands helper result
+        """Keep only commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -3114,7 +3114,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int]) -> Any:
-        """The Command.filterCommands helper result
+        """Keep only commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -3140,7 +3140,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """The Command.filterCommands helper result
+        """Keep only commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -3167,7 +3167,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float]) -> Any:
-        """The Command.filterCommands helper result
+        """Keep only commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -3195,7 +3195,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int]) -> Any:
-        """The Command.filterCommands helper result
+        """Keep only commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -3224,7 +3224,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float]) -> Any:
-        """The Command.filterCommands helper result
+        """Keep only commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -3254,7 +3254,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float]) -> Any:
-        """The Command.filterCommands helper result
+        """Keep only commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -3285,7 +3285,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float]) -> Any:
-        """The Command.filterCommands helper result
+        """Keep only commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -3317,7 +3317,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float]) -> Any:
-        """The Command.filterCommands helper result
+        """Keep only commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -3350,7 +3350,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float]) -> Any:
-        """The Command.filterCommands helper result
+        """Keep only commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -3384,7 +3384,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float]) -> Any:
-        """The Command.filterCommands helper result
+        """Keep only commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -3419,7 +3419,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """The Command.filterCommands helper result
+        """Keep only commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -3455,7 +3455,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """The Command.filterCommands helper result
+        """Keep only commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -3492,7 +3492,7 @@ class Command:
 
     @overload
     def filter_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """The Command.filterCommands helper result
+        """Keep only commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -3530,7 +3530,7 @@ class Command:
 
     @overload
     def filter_commands(self, options: CommandHelperOptions) -> Any:
-        """The Command.filterCommands helper result
+        """Keep only commands matching the kind or time range.
 
         Args:
             options: A 2D command helper's typed input.
@@ -3541,7 +3541,7 @@ class Command:
         ...
 
     def filter_commands(self, *args: object, **kwargs: object) -> Any:
-        """The Command.filterCommands helper result
+        """Keep only commands matching the kind or time range.
 
         Returns:
             The Command.filterCommands helper result
@@ -3551,7 +3551,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand]) -> Any:
-        """The Command.flattenCommands helper result
+        """Collapse commands to a single constant span using the chosen flatten mode.
 
         Args:
             commands: The input commands.
@@ -3563,7 +3563,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float]) -> Any:
-        """The Command.flattenCommands helper result
+        """Collapse commands to a single constant span using the chosen flatten mode.
 
         Args:
             commands: The input commands.
@@ -3576,7 +3576,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float]) -> Any:
-        """The Command.flattenCommands helper result
+        """Collapse commands to a single constant span using the chosen flatten mode.
 
         Args:
             commands: The input commands.
@@ -3590,7 +3590,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float]) -> Any:
-        """The Command.flattenCommands helper result
+        """Collapse commands to a single constant span using the chosen flatten mode.
 
         Args:
             commands: The input commands.
@@ -3605,7 +3605,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int]) -> Any:
-        """The Command.flattenCommands helper result
+        """Collapse commands to a single constant span using the chosen flatten mode.
 
         Args:
             commands: The input commands.
@@ -3621,7 +3621,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float]) -> Any:
-        """The Command.flattenCommands helper result
+        """Collapse commands to a single constant span using the chosen flatten mode.
 
         Args:
             commands: The input commands.
@@ -3638,7 +3638,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing]) -> Any:
-        """The Command.flattenCommands helper result
+        """Collapse commands to a single constant span using the chosen flatten mode.
 
         Args:
             commands: The input commands.
@@ -3656,7 +3656,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """The Command.flattenCommands helper result
+        """Collapse commands to a single constant span using the chosen flatten mode.
 
         Args:
             commands: The input commands.
@@ -3675,7 +3675,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """The Command.flattenCommands helper result
+        """Collapse commands to a single constant span using the chosen flatten mode.
 
         Args:
             commands: The input commands.
@@ -3695,7 +3695,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind]) -> Any:
-        """The Command.flattenCommands helper result
+        """Collapse commands to a single constant span using the chosen flatten mode.
 
         Args:
             commands: The input commands.
@@ -3716,7 +3716,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float]) -> Any:
-        """The Command.flattenCommands helper result
+        """Collapse commands to a single constant span using the chosen flatten mode.
 
         Args:
             commands: The input commands.
@@ -3738,7 +3738,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float]) -> Any:
-        """The Command.flattenCommands helper result
+        """Collapse commands to a single constant span using the chosen flatten mode.
 
         Args:
             commands: The input commands.
@@ -3761,7 +3761,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str]) -> Any:
-        """The Command.flattenCommands helper result
+        """Collapse commands to a single constant span using the chosen flatten mode.
 
         Args:
             commands: The input commands.
@@ -3785,7 +3785,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float]) -> Any:
-        """The Command.flattenCommands helper result
+        """Collapse commands to a single constant span using the chosen flatten mode.
 
         Args:
             commands: The input commands.
@@ -3810,7 +3810,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int]) -> Any:
-        """The Command.flattenCommands helper result
+        """Collapse commands to a single constant span using the chosen flatten mode.
 
         Args:
             commands: The input commands.
@@ -3836,7 +3836,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """The Command.flattenCommands helper result
+        """Collapse commands to a single constant span using the chosen flatten mode.
 
         Args:
             commands: The input commands.
@@ -3863,7 +3863,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float]) -> Any:
-        """The Command.flattenCommands helper result
+        """Collapse commands to a single constant span using the chosen flatten mode.
 
         Args:
             commands: The input commands.
@@ -3891,7 +3891,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int]) -> Any:
-        """The Command.flattenCommands helper result
+        """Collapse commands to a single constant span using the chosen flatten mode.
 
         Args:
             commands: The input commands.
@@ -3920,7 +3920,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float]) -> Any:
-        """The Command.flattenCommands helper result
+        """Collapse commands to a single constant span using the chosen flatten mode.
 
         Args:
             commands: The input commands.
@@ -3950,7 +3950,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float]) -> Any:
-        """The Command.flattenCommands helper result
+        """Collapse commands to a single constant span using the chosen flatten mode.
 
         Args:
             commands: The input commands.
@@ -3981,7 +3981,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float]) -> Any:
-        """The Command.flattenCommands helper result
+        """Collapse commands to a single constant span using the chosen flatten mode.
 
         Args:
             commands: The input commands.
@@ -4013,7 +4013,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float]) -> Any:
-        """The Command.flattenCommands helper result
+        """Collapse commands to a single constant span using the chosen flatten mode.
 
         Args:
             commands: The input commands.
@@ -4046,7 +4046,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float]) -> Any:
-        """The Command.flattenCommands helper result
+        """Collapse commands to a single constant span using the chosen flatten mode.
 
         Args:
             commands: The input commands.
@@ -4080,7 +4080,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float]) -> Any:
-        """The Command.flattenCommands helper result
+        """Collapse commands to a single constant span using the chosen flatten mode.
 
         Args:
             commands: The input commands.
@@ -4115,7 +4115,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """The Command.flattenCommands helper result
+        """Collapse commands to a single constant span using the chosen flatten mode.
 
         Args:
             commands: The input commands.
@@ -4151,7 +4151,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """The Command.flattenCommands helper result
+        """Collapse commands to a single constant span using the chosen flatten mode.
 
         Args:
             commands: The input commands.
@@ -4188,7 +4188,7 @@ class Command:
 
     @overload
     def flatten_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """The Command.flattenCommands helper result
+        """Collapse commands to a single constant span using the chosen flatten mode.
 
         Args:
             commands: The input commands.
@@ -4226,7 +4226,7 @@ class Command:
 
     @overload
     def flatten_commands(self, options: CommandHelperOptions) -> Any:
-        """The Command.flattenCommands helper result
+        """Collapse commands to a single constant span using the chosen flatten mode.
 
         Args:
             options: A 2D command helper's typed input.
@@ -4237,7 +4237,7 @@ class Command:
         ...
 
     def flatten_commands(self, *args: object, **kwargs: object) -> Any:
-        """The Command.flattenCommands helper result
+        """Collapse commands to a single constant span using the chosen flatten mode.
 
         Returns:
             The Command.flattenCommands helper result
@@ -4247,7 +4247,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand]) -> Any:
-        """The Command.mapCommands helper result
+        """Map scalar command values through a scale and offset transform.
 
         Args:
             commands: The input commands.
@@ -4259,7 +4259,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float]) -> Any:
-        """The Command.mapCommands helper result
+        """Map scalar command values through a scale and offset transform.
 
         Args:
             commands: The input commands.
@@ -4272,7 +4272,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float]) -> Any:
-        """The Command.mapCommands helper result
+        """Map scalar command values through a scale and offset transform.
 
         Args:
             commands: The input commands.
@@ -4286,7 +4286,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float]) -> Any:
-        """The Command.mapCommands helper result
+        """Map scalar command values through a scale and offset transform.
 
         Args:
             commands: The input commands.
@@ -4301,7 +4301,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int]) -> Any:
-        """The Command.mapCommands helper result
+        """Map scalar command values through a scale and offset transform.
 
         Args:
             commands: The input commands.
@@ -4317,7 +4317,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float]) -> Any:
-        """The Command.mapCommands helper result
+        """Map scalar command values through a scale and offset transform.
 
         Args:
             commands: The input commands.
@@ -4334,7 +4334,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing]) -> Any:
-        """The Command.mapCommands helper result
+        """Map scalar command values through a scale and offset transform.
 
         Args:
             commands: The input commands.
@@ -4352,7 +4352,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """The Command.mapCommands helper result
+        """Map scalar command values through a scale and offset transform.
 
         Args:
             commands: The input commands.
@@ -4371,7 +4371,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """The Command.mapCommands helper result
+        """Map scalar command values through a scale and offset transform.
 
         Args:
             commands: The input commands.
@@ -4391,7 +4391,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind]) -> Any:
-        """The Command.mapCommands helper result
+        """Map scalar command values through a scale and offset transform.
 
         Args:
             commands: The input commands.
@@ -4412,7 +4412,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float]) -> Any:
-        """The Command.mapCommands helper result
+        """Map scalar command values through a scale and offset transform.
 
         Args:
             commands: The input commands.
@@ -4434,7 +4434,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float]) -> Any:
-        """The Command.mapCommands helper result
+        """Map scalar command values through a scale and offset transform.
 
         Args:
             commands: The input commands.
@@ -4457,7 +4457,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str]) -> Any:
-        """The Command.mapCommands helper result
+        """Map scalar command values through a scale and offset transform.
 
         Args:
             commands: The input commands.
@@ -4481,7 +4481,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float]) -> Any:
-        """The Command.mapCommands helper result
+        """Map scalar command values through a scale and offset transform.
 
         Args:
             commands: The input commands.
@@ -4506,7 +4506,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int]) -> Any:
-        """The Command.mapCommands helper result
+        """Map scalar command values through a scale and offset transform.
 
         Args:
             commands: The input commands.
@@ -4532,7 +4532,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """The Command.mapCommands helper result
+        """Map scalar command values through a scale and offset transform.
 
         Args:
             commands: The input commands.
@@ -4559,7 +4559,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float]) -> Any:
-        """The Command.mapCommands helper result
+        """Map scalar command values through a scale and offset transform.
 
         Args:
             commands: The input commands.
@@ -4587,7 +4587,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int]) -> Any:
-        """The Command.mapCommands helper result
+        """Map scalar command values through a scale and offset transform.
 
         Args:
             commands: The input commands.
@@ -4616,7 +4616,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float]) -> Any:
-        """The Command.mapCommands helper result
+        """Map scalar command values through a scale and offset transform.
 
         Args:
             commands: The input commands.
@@ -4646,7 +4646,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float]) -> Any:
-        """The Command.mapCommands helper result
+        """Map scalar command values through a scale and offset transform.
 
         Args:
             commands: The input commands.
@@ -4677,7 +4677,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float]) -> Any:
-        """The Command.mapCommands helper result
+        """Map scalar command values through a scale and offset transform.
 
         Args:
             commands: The input commands.
@@ -4709,7 +4709,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float]) -> Any:
-        """The Command.mapCommands helper result
+        """Map scalar command values through a scale and offset transform.
 
         Args:
             commands: The input commands.
@@ -4742,7 +4742,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float]) -> Any:
-        """The Command.mapCommands helper result
+        """Map scalar command values through a scale and offset transform.
 
         Args:
             commands: The input commands.
@@ -4776,7 +4776,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float]) -> Any:
-        """The Command.mapCommands helper result
+        """Map scalar command values through a scale and offset transform.
 
         Args:
             commands: The input commands.
@@ -4811,7 +4811,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """The Command.mapCommands helper result
+        """Map scalar command values through a scale and offset transform.
 
         Args:
             commands: The input commands.
@@ -4847,7 +4847,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """The Command.mapCommands helper result
+        """Map scalar command values through a scale and offset transform.
 
         Args:
             commands: The input commands.
@@ -4884,7 +4884,7 @@ class Command:
 
     @overload
     def map_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """The Command.mapCommands helper result
+        """Map scalar command values through a scale and offset transform.
 
         Args:
             commands: The input commands.
@@ -4922,7 +4922,7 @@ class Command:
 
     @overload
     def map_commands(self, options: CommandHelperOptions) -> Any:
-        """The Command.mapCommands helper result
+        """Map scalar command values through a scale and offset transform.
 
         Args:
             options: A 2D command helper's typed input.
@@ -4933,7 +4933,7 @@ class Command:
         ...
 
     def map_commands(self, *args: object, **kwargs: object) -> Any:
-        """The Command.mapCommands helper result
+        """Map scalar command values through a scale and offset transform.
 
         Returns:
             The Command.mapCommands helper result
@@ -4943,7 +4943,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand]) -> Any:
-        """The Command.mergeCommands helper result
+        """Merge adjacent continuous commands of the same kind within a tolerance.
 
         Args:
             commands: The input commands.
@@ -4955,7 +4955,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float]) -> Any:
-        """The Command.mergeCommands helper result
+        """Merge adjacent continuous commands of the same kind within a tolerance.
 
         Args:
             commands: The input commands.
@@ -4968,7 +4968,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float]) -> Any:
-        """The Command.mergeCommands helper result
+        """Merge adjacent continuous commands of the same kind within a tolerance.
 
         Args:
             commands: The input commands.
@@ -4982,7 +4982,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float]) -> Any:
-        """The Command.mergeCommands helper result
+        """Merge adjacent continuous commands of the same kind within a tolerance.
 
         Args:
             commands: The input commands.
@@ -4997,7 +4997,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int]) -> Any:
-        """The Command.mergeCommands helper result
+        """Merge adjacent continuous commands of the same kind within a tolerance.
 
         Args:
             commands: The input commands.
@@ -5013,7 +5013,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float]) -> Any:
-        """The Command.mergeCommands helper result
+        """Merge adjacent continuous commands of the same kind within a tolerance.
 
         Args:
             commands: The input commands.
@@ -5030,7 +5030,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing]) -> Any:
-        """The Command.mergeCommands helper result
+        """Merge adjacent continuous commands of the same kind within a tolerance.
 
         Args:
             commands: The input commands.
@@ -5048,7 +5048,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """The Command.mergeCommands helper result
+        """Merge adjacent continuous commands of the same kind within a tolerance.
 
         Args:
             commands: The input commands.
@@ -5067,7 +5067,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """The Command.mergeCommands helper result
+        """Merge adjacent continuous commands of the same kind within a tolerance.
 
         Args:
             commands: The input commands.
@@ -5087,7 +5087,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind]) -> Any:
-        """The Command.mergeCommands helper result
+        """Merge adjacent continuous commands of the same kind within a tolerance.
 
         Args:
             commands: The input commands.
@@ -5108,7 +5108,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float]) -> Any:
-        """The Command.mergeCommands helper result
+        """Merge adjacent continuous commands of the same kind within a tolerance.
 
         Args:
             commands: The input commands.
@@ -5130,7 +5130,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float]) -> Any:
-        """The Command.mergeCommands helper result
+        """Merge adjacent continuous commands of the same kind within a tolerance.
 
         Args:
             commands: The input commands.
@@ -5153,7 +5153,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str]) -> Any:
-        """The Command.mergeCommands helper result
+        """Merge adjacent continuous commands of the same kind within a tolerance.
 
         Args:
             commands: The input commands.
@@ -5177,7 +5177,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float]) -> Any:
-        """The Command.mergeCommands helper result
+        """Merge adjacent continuous commands of the same kind within a tolerance.
 
         Args:
             commands: The input commands.
@@ -5202,7 +5202,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int]) -> Any:
-        """The Command.mergeCommands helper result
+        """Merge adjacent continuous commands of the same kind within a tolerance.
 
         Args:
             commands: The input commands.
@@ -5228,7 +5228,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """The Command.mergeCommands helper result
+        """Merge adjacent continuous commands of the same kind within a tolerance.
 
         Args:
             commands: The input commands.
@@ -5255,7 +5255,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float]) -> Any:
-        """The Command.mergeCommands helper result
+        """Merge adjacent continuous commands of the same kind within a tolerance.
 
         Args:
             commands: The input commands.
@@ -5283,7 +5283,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int]) -> Any:
-        """The Command.mergeCommands helper result
+        """Merge adjacent continuous commands of the same kind within a tolerance.
 
         Args:
             commands: The input commands.
@@ -5312,7 +5312,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float]) -> Any:
-        """The Command.mergeCommands helper result
+        """Merge adjacent continuous commands of the same kind within a tolerance.
 
         Args:
             commands: The input commands.
@@ -5342,7 +5342,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float]) -> Any:
-        """The Command.mergeCommands helper result
+        """Merge adjacent continuous commands of the same kind within a tolerance.
 
         Args:
             commands: The input commands.
@@ -5373,7 +5373,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float]) -> Any:
-        """The Command.mergeCommands helper result
+        """Merge adjacent continuous commands of the same kind within a tolerance.
 
         Args:
             commands: The input commands.
@@ -5405,7 +5405,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float]) -> Any:
-        """The Command.mergeCommands helper result
+        """Merge adjacent continuous commands of the same kind within a tolerance.
 
         Args:
             commands: The input commands.
@@ -5438,7 +5438,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float]) -> Any:
-        """The Command.mergeCommands helper result
+        """Merge adjacent continuous commands of the same kind within a tolerance.
 
         Args:
             commands: The input commands.
@@ -5472,7 +5472,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float]) -> Any:
-        """The Command.mergeCommands helper result
+        """Merge adjacent continuous commands of the same kind within a tolerance.
 
         Args:
             commands: The input commands.
@@ -5507,7 +5507,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """The Command.mergeCommands helper result
+        """Merge adjacent continuous commands of the same kind within a tolerance.
 
         Args:
             commands: The input commands.
@@ -5543,7 +5543,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """The Command.mergeCommands helper result
+        """Merge adjacent continuous commands of the same kind within a tolerance.
 
         Args:
             commands: The input commands.
@@ -5580,7 +5580,7 @@ class Command:
 
     @overload
     def merge_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """The Command.mergeCommands helper result
+        """Merge adjacent continuous commands of the same kind within a tolerance.
 
         Args:
             commands: The input commands.
@@ -5618,7 +5618,7 @@ class Command:
 
     @overload
     def merge_commands(self, options: CommandHelperOptions) -> Any:
-        """The Command.mergeCommands helper result
+        """Merge adjacent continuous commands of the same kind within a tolerance.
 
         Args:
             options: A 2D command helper's typed input.
@@ -5629,7 +5629,7 @@ class Command:
         ...
 
     def merge_commands(self, *args: object, **kwargs: object) -> Any:
-        """The Command.mergeCommands helper result
+        """Merge adjacent continuous commands of the same kind within a tolerance.
 
         Returns:
             The Command.mergeCommands helper result
@@ -5639,7 +5639,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand]) -> Any:
-        """The Command.quantizeCommands helper result
+        """Round command times and scalar values to the requested steps.
 
         Args:
             commands: The input commands.
@@ -5651,7 +5651,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float]) -> Any:
-        """The Command.quantizeCommands helper result
+        """Round command times and scalar values to the requested steps.
 
         Args:
             commands: The input commands.
@@ -5664,7 +5664,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float]) -> Any:
-        """The Command.quantizeCommands helper result
+        """Round command times and scalar values to the requested steps.
 
         Args:
             commands: The input commands.
@@ -5678,7 +5678,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float]) -> Any:
-        """The Command.quantizeCommands helper result
+        """Round command times and scalar values to the requested steps.
 
         Args:
             commands: The input commands.
@@ -5693,7 +5693,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int]) -> Any:
-        """The Command.quantizeCommands helper result
+        """Round command times and scalar values to the requested steps.
 
         Args:
             commands: The input commands.
@@ -5709,7 +5709,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float]) -> Any:
-        """The Command.quantizeCommands helper result
+        """Round command times and scalar values to the requested steps.
 
         Args:
             commands: The input commands.
@@ -5726,7 +5726,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing]) -> Any:
-        """The Command.quantizeCommands helper result
+        """Round command times and scalar values to the requested steps.
 
         Args:
             commands: The input commands.
@@ -5744,7 +5744,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """The Command.quantizeCommands helper result
+        """Round command times and scalar values to the requested steps.
 
         Args:
             commands: The input commands.
@@ -5763,7 +5763,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """The Command.quantizeCommands helper result
+        """Round command times and scalar values to the requested steps.
 
         Args:
             commands: The input commands.
@@ -5783,7 +5783,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind]) -> Any:
-        """The Command.quantizeCommands helper result
+        """Round command times and scalar values to the requested steps.
 
         Args:
             commands: The input commands.
@@ -5804,7 +5804,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float]) -> Any:
-        """The Command.quantizeCommands helper result
+        """Round command times and scalar values to the requested steps.
 
         Args:
             commands: The input commands.
@@ -5826,7 +5826,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float]) -> Any:
-        """The Command.quantizeCommands helper result
+        """Round command times and scalar values to the requested steps.
 
         Args:
             commands: The input commands.
@@ -5849,7 +5849,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str]) -> Any:
-        """The Command.quantizeCommands helper result
+        """Round command times and scalar values to the requested steps.
 
         Args:
             commands: The input commands.
@@ -5873,7 +5873,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float]) -> Any:
-        """The Command.quantizeCommands helper result
+        """Round command times and scalar values to the requested steps.
 
         Args:
             commands: The input commands.
@@ -5898,7 +5898,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int]) -> Any:
-        """The Command.quantizeCommands helper result
+        """Round command times and scalar values to the requested steps.
 
         Args:
             commands: The input commands.
@@ -5924,7 +5924,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """The Command.quantizeCommands helper result
+        """Round command times and scalar values to the requested steps.
 
         Args:
             commands: The input commands.
@@ -5951,7 +5951,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float]) -> Any:
-        """The Command.quantizeCommands helper result
+        """Round command times and scalar values to the requested steps.
 
         Args:
             commands: The input commands.
@@ -5979,7 +5979,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int]) -> Any:
-        """The Command.quantizeCommands helper result
+        """Round command times and scalar values to the requested steps.
 
         Args:
             commands: The input commands.
@@ -6008,7 +6008,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float]) -> Any:
-        """The Command.quantizeCommands helper result
+        """Round command times and scalar values to the requested steps.
 
         Args:
             commands: The input commands.
@@ -6038,7 +6038,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float]) -> Any:
-        """The Command.quantizeCommands helper result
+        """Round command times and scalar values to the requested steps.
 
         Args:
             commands: The input commands.
@@ -6069,7 +6069,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float]) -> Any:
-        """The Command.quantizeCommands helper result
+        """Round command times and scalar values to the requested steps.
 
         Args:
             commands: The input commands.
@@ -6101,7 +6101,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float]) -> Any:
-        """The Command.quantizeCommands helper result
+        """Round command times and scalar values to the requested steps.
 
         Args:
             commands: The input commands.
@@ -6134,7 +6134,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float]) -> Any:
-        """The Command.quantizeCommands helper result
+        """Round command times and scalar values to the requested steps.
 
         Args:
             commands: The input commands.
@@ -6168,7 +6168,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float]) -> Any:
-        """The Command.quantizeCommands helper result
+        """Round command times and scalar values to the requested steps.
 
         Args:
             commands: The input commands.
@@ -6203,7 +6203,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """The Command.quantizeCommands helper result
+        """Round command times and scalar values to the requested steps.
 
         Args:
             commands: The input commands.
@@ -6239,7 +6239,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """The Command.quantizeCommands helper result
+        """Round command times and scalar values to the requested steps.
 
         Args:
             commands: The input commands.
@@ -6276,7 +6276,7 @@ class Command:
 
     @overload
     def quantize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """The Command.quantizeCommands helper result
+        """Round command times and scalar values to the requested steps.
 
         Args:
             commands: The input commands.
@@ -6314,7 +6314,7 @@ class Command:
 
     @overload
     def quantize_commands(self, options: CommandHelperOptions) -> Any:
-        """The Command.quantizeCommands helper result
+        """Round command times and scalar values to the requested steps.
 
         Args:
             options: A 2D command helper's typed input.
@@ -6325,7 +6325,7 @@ class Command:
         ...
 
     def quantize_commands(self, *args: object, **kwargs: object) -> Any:
-        """The Command.quantizeCommands helper result
+        """Round command times and scalar values to the requested steps.
 
         Returns:
             The Command.quantizeCommands helper result
@@ -6335,7 +6335,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand]) -> Any:
-        """The Command.randomizeCommands helper result
+        """Add seeded jitter to command endpoint values within a range.
 
         Args:
             commands: The input commands.
@@ -6347,7 +6347,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float]) -> Any:
-        """The Command.randomizeCommands helper result
+        """Add seeded jitter to command endpoint values within a range.
 
         Args:
             commands: The input commands.
@@ -6360,7 +6360,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float]) -> Any:
-        """The Command.randomizeCommands helper result
+        """Add seeded jitter to command endpoint values within a range.
 
         Args:
             commands: The input commands.
@@ -6374,7 +6374,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float]) -> Any:
-        """The Command.randomizeCommands helper result
+        """Add seeded jitter to command endpoint values within a range.
 
         Args:
             commands: The input commands.
@@ -6389,7 +6389,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int]) -> Any:
-        """The Command.randomizeCommands helper result
+        """Add seeded jitter to command endpoint values within a range.
 
         Args:
             commands: The input commands.
@@ -6405,7 +6405,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float]) -> Any:
-        """The Command.randomizeCommands helper result
+        """Add seeded jitter to command endpoint values within a range.
 
         Args:
             commands: The input commands.
@@ -6422,7 +6422,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing]) -> Any:
-        """The Command.randomizeCommands helper result
+        """Add seeded jitter to command endpoint values within a range.
 
         Args:
             commands: The input commands.
@@ -6440,7 +6440,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """The Command.randomizeCommands helper result
+        """Add seeded jitter to command endpoint values within a range.
 
         Args:
             commands: The input commands.
@@ -6459,7 +6459,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """The Command.randomizeCommands helper result
+        """Add seeded jitter to command endpoint values within a range.
 
         Args:
             commands: The input commands.
@@ -6479,7 +6479,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind]) -> Any:
-        """The Command.randomizeCommands helper result
+        """Add seeded jitter to command endpoint values within a range.
 
         Args:
             commands: The input commands.
@@ -6500,7 +6500,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float]) -> Any:
-        """The Command.randomizeCommands helper result
+        """Add seeded jitter to command endpoint values within a range.
 
         Args:
             commands: The input commands.
@@ -6522,7 +6522,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float]) -> Any:
-        """The Command.randomizeCommands helper result
+        """Add seeded jitter to command endpoint values within a range.
 
         Args:
             commands: The input commands.
@@ -6545,7 +6545,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str]) -> Any:
-        """The Command.randomizeCommands helper result
+        """Add seeded jitter to command endpoint values within a range.
 
         Args:
             commands: The input commands.
@@ -6569,7 +6569,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float]) -> Any:
-        """The Command.randomizeCommands helper result
+        """Add seeded jitter to command endpoint values within a range.
 
         Args:
             commands: The input commands.
@@ -6594,7 +6594,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int]) -> Any:
-        """The Command.randomizeCommands helper result
+        """Add seeded jitter to command endpoint values within a range.
 
         Args:
             commands: The input commands.
@@ -6620,7 +6620,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """The Command.randomizeCommands helper result
+        """Add seeded jitter to command endpoint values within a range.
 
         Args:
             commands: The input commands.
@@ -6647,7 +6647,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float]) -> Any:
-        """The Command.randomizeCommands helper result
+        """Add seeded jitter to command endpoint values within a range.
 
         Args:
             commands: The input commands.
@@ -6675,7 +6675,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int]) -> Any:
-        """The Command.randomizeCommands helper result
+        """Add seeded jitter to command endpoint values within a range.
 
         Args:
             commands: The input commands.
@@ -6704,7 +6704,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float]) -> Any:
-        """The Command.randomizeCommands helper result
+        """Add seeded jitter to command endpoint values within a range.
 
         Args:
             commands: The input commands.
@@ -6734,7 +6734,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float]) -> Any:
-        """The Command.randomizeCommands helper result
+        """Add seeded jitter to command endpoint values within a range.
 
         Args:
             commands: The input commands.
@@ -6765,7 +6765,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float]) -> Any:
-        """The Command.randomizeCommands helper result
+        """Add seeded jitter to command endpoint values within a range.
 
         Args:
             commands: The input commands.
@@ -6797,7 +6797,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float]) -> Any:
-        """The Command.randomizeCommands helper result
+        """Add seeded jitter to command endpoint values within a range.
 
         Args:
             commands: The input commands.
@@ -6830,7 +6830,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float]) -> Any:
-        """The Command.randomizeCommands helper result
+        """Add seeded jitter to command endpoint values within a range.
 
         Args:
             commands: The input commands.
@@ -6864,7 +6864,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float]) -> Any:
-        """The Command.randomizeCommands helper result
+        """Add seeded jitter to command endpoint values within a range.
 
         Args:
             commands: The input commands.
@@ -6899,7 +6899,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """The Command.randomizeCommands helper result
+        """Add seeded jitter to command endpoint values within a range.
 
         Args:
             commands: The input commands.
@@ -6935,7 +6935,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """The Command.randomizeCommands helper result
+        """Add seeded jitter to command endpoint values within a range.
 
         Args:
             commands: The input commands.
@@ -6972,7 +6972,7 @@ class Command:
 
     @overload
     def randomize_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """The Command.randomizeCommands helper result
+        """Add seeded jitter to command endpoint values within a range.
 
         Args:
             commands: The input commands.
@@ -7010,7 +7010,7 @@ class Command:
 
     @overload
     def randomize_commands(self, options: CommandHelperOptions) -> Any:
-        """The Command.randomizeCommands helper result
+        """Add seeded jitter to command endpoint values within a range.
 
         Args:
             options: A 2D command helper's typed input.
@@ -7021,7 +7021,7 @@ class Command:
         ...
 
     def randomize_commands(self, *args: object, **kwargs: object) -> Any:
-        """The Command.randomizeCommands helper result
+        """Add seeded jitter to command endpoint values within a range.
 
         Returns:
             The Command.randomizeCommands helper result
@@ -7031,7 +7031,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand]) -> Any:
-        """The Command.removeCommands helper result
+        """Remove commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -7043,7 +7043,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float]) -> Any:
-        """The Command.removeCommands helper result
+        """Remove commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -7056,7 +7056,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float]) -> Any:
-        """The Command.removeCommands helper result
+        """Remove commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -7070,7 +7070,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float]) -> Any:
-        """The Command.removeCommands helper result
+        """Remove commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -7085,7 +7085,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int]) -> Any:
-        """The Command.removeCommands helper result
+        """Remove commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -7101,7 +7101,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float]) -> Any:
-        """The Command.removeCommands helper result
+        """Remove commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -7118,7 +7118,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing]) -> Any:
-        """The Command.removeCommands helper result
+        """Remove commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -7136,7 +7136,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """The Command.removeCommands helper result
+        """Remove commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -7155,7 +7155,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """The Command.removeCommands helper result
+        """Remove commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -7175,7 +7175,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind]) -> Any:
-        """The Command.removeCommands helper result
+        """Remove commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -7196,7 +7196,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float]) -> Any:
-        """The Command.removeCommands helper result
+        """Remove commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -7218,7 +7218,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float]) -> Any:
-        """The Command.removeCommands helper result
+        """Remove commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -7241,7 +7241,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str]) -> Any:
-        """The Command.removeCommands helper result
+        """Remove commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -7265,7 +7265,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float]) -> Any:
-        """The Command.removeCommands helper result
+        """Remove commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -7290,7 +7290,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int]) -> Any:
-        """The Command.removeCommands helper result
+        """Remove commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -7316,7 +7316,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """The Command.removeCommands helper result
+        """Remove commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -7343,7 +7343,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float]) -> Any:
-        """The Command.removeCommands helper result
+        """Remove commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -7371,7 +7371,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int]) -> Any:
-        """The Command.removeCommands helper result
+        """Remove commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -7400,7 +7400,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float]) -> Any:
-        """The Command.removeCommands helper result
+        """Remove commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -7430,7 +7430,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float]) -> Any:
-        """The Command.removeCommands helper result
+        """Remove commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -7461,7 +7461,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float]) -> Any:
-        """The Command.removeCommands helper result
+        """Remove commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -7493,7 +7493,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float]) -> Any:
-        """The Command.removeCommands helper result
+        """Remove commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -7526,7 +7526,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float]) -> Any:
-        """The Command.removeCommands helper result
+        """Remove commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -7560,7 +7560,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float]) -> Any:
-        """The Command.removeCommands helper result
+        """Remove commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -7595,7 +7595,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """The Command.removeCommands helper result
+        """Remove commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -7631,7 +7631,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """The Command.removeCommands helper result
+        """Remove commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -7668,7 +7668,7 @@ class Command:
 
     @overload
     def remove_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """The Command.removeCommands helper result
+        """Remove commands matching the kind or time range.
 
         Args:
             commands: The input commands.
@@ -7706,7 +7706,7 @@ class Command:
 
     @overload
     def remove_commands(self, options: CommandHelperOptions) -> Any:
-        """The Command.removeCommands helper result
+        """Remove commands matching the kind or time range.
 
         Args:
             options: A 2D command helper's typed input.
@@ -7717,7 +7717,7 @@ class Command:
         ...
 
     def remove_commands(self, *args: object, **kwargs: object) -> Any:
-        """The Command.removeCommands helper result
+        """Remove commands matching the kind or time range.
 
         Returns:
             The Command.removeCommands helper result
@@ -7727,7 +7727,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand]) -> Any:
-        """The Command.reverseCommands helper result
+        """Reverse command order and values in time about a span.
 
         Args:
             commands: The input commands.
@@ -7739,7 +7739,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float]) -> Any:
-        """The Command.reverseCommands helper result
+        """Reverse command order and values in time about a span.
 
         Args:
             commands: The input commands.
@@ -7752,7 +7752,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float]) -> Any:
-        """The Command.reverseCommands helper result
+        """Reverse command order and values in time about a span.
 
         Args:
             commands: The input commands.
@@ -7766,7 +7766,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float]) -> Any:
-        """The Command.reverseCommands helper result
+        """Reverse command order and values in time about a span.
 
         Args:
             commands: The input commands.
@@ -7781,7 +7781,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int]) -> Any:
-        """The Command.reverseCommands helper result
+        """Reverse command order and values in time about a span.
 
         Args:
             commands: The input commands.
@@ -7797,7 +7797,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float]) -> Any:
-        """The Command.reverseCommands helper result
+        """Reverse command order and values in time about a span.
 
         Args:
             commands: The input commands.
@@ -7814,7 +7814,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing]) -> Any:
-        """The Command.reverseCommands helper result
+        """Reverse command order and values in time about a span.
 
         Args:
             commands: The input commands.
@@ -7832,7 +7832,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """The Command.reverseCommands helper result
+        """Reverse command order and values in time about a span.
 
         Args:
             commands: The input commands.
@@ -7851,7 +7851,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """The Command.reverseCommands helper result
+        """Reverse command order and values in time about a span.
 
         Args:
             commands: The input commands.
@@ -7871,7 +7871,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind]) -> Any:
-        """The Command.reverseCommands helper result
+        """Reverse command order and values in time about a span.
 
         Args:
             commands: The input commands.
@@ -7892,7 +7892,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float]) -> Any:
-        """The Command.reverseCommands helper result
+        """Reverse command order and values in time about a span.
 
         Args:
             commands: The input commands.
@@ -7914,7 +7914,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float]) -> Any:
-        """The Command.reverseCommands helper result
+        """Reverse command order and values in time about a span.
 
         Args:
             commands: The input commands.
@@ -7937,7 +7937,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str]) -> Any:
-        """The Command.reverseCommands helper result
+        """Reverse command order and values in time about a span.
 
         Args:
             commands: The input commands.
@@ -7961,7 +7961,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float]) -> Any:
-        """The Command.reverseCommands helper result
+        """Reverse command order and values in time about a span.
 
         Args:
             commands: The input commands.
@@ -7986,7 +7986,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int]) -> Any:
-        """The Command.reverseCommands helper result
+        """Reverse command order and values in time about a span.
 
         Args:
             commands: The input commands.
@@ -8012,7 +8012,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """The Command.reverseCommands helper result
+        """Reverse command order and values in time about a span.
 
         Args:
             commands: The input commands.
@@ -8039,7 +8039,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float]) -> Any:
-        """The Command.reverseCommands helper result
+        """Reverse command order and values in time about a span.
 
         Args:
             commands: The input commands.
@@ -8067,7 +8067,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int]) -> Any:
-        """The Command.reverseCommands helper result
+        """Reverse command order and values in time about a span.
 
         Args:
             commands: The input commands.
@@ -8096,7 +8096,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float]) -> Any:
-        """The Command.reverseCommands helper result
+        """Reverse command order and values in time about a span.
 
         Args:
             commands: The input commands.
@@ -8126,7 +8126,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float]) -> Any:
-        """The Command.reverseCommands helper result
+        """Reverse command order and values in time about a span.
 
         Args:
             commands: The input commands.
@@ -8157,7 +8157,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float]) -> Any:
-        """The Command.reverseCommands helper result
+        """Reverse command order and values in time about a span.
 
         Args:
             commands: The input commands.
@@ -8189,7 +8189,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float]) -> Any:
-        """The Command.reverseCommands helper result
+        """Reverse command order and values in time about a span.
 
         Args:
             commands: The input commands.
@@ -8222,7 +8222,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float]) -> Any:
-        """The Command.reverseCommands helper result
+        """Reverse command order and values in time about a span.
 
         Args:
             commands: The input commands.
@@ -8256,7 +8256,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float]) -> Any:
-        """The Command.reverseCommands helper result
+        """Reverse command order and values in time about a span.
 
         Args:
             commands: The input commands.
@@ -8291,7 +8291,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """The Command.reverseCommands helper result
+        """Reverse command order and values in time about a span.
 
         Args:
             commands: The input commands.
@@ -8327,7 +8327,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """The Command.reverseCommands helper result
+        """Reverse command order and values in time about a span.
 
         Args:
             commands: The input commands.
@@ -8364,7 +8364,7 @@ class Command:
 
     @overload
     def reverse_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """The Command.reverseCommands helper result
+        """Reverse command order and values in time about a span.
 
         Args:
             commands: The input commands.
@@ -8402,7 +8402,7 @@ class Command:
 
     @overload
     def reverse_commands(self, options: CommandHelperOptions) -> Any:
-        """The Command.reverseCommands helper result
+        """Reverse command order and values in time about a span.
 
         Args:
             options: A 2D command helper's typed input.
@@ -8413,7 +8413,7 @@ class Command:
         ...
 
     def reverse_commands(self, *args: object, **kwargs: object) -> Any:
-        """The Command.reverseCommands helper result
+        """Reverse command order and values in time about a span.
 
         Returns:
             The Command.reverseCommands helper result
@@ -8423,7 +8423,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand]) -> Any:
-        """The Command.scaleCommands helper result
+        """Scale command times about an anchor by a factor.
 
         Args:
             commands: The input commands.
@@ -8435,7 +8435,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float]) -> Any:
-        """The Command.scaleCommands helper result
+        """Scale command times about an anchor by a factor.
 
         Args:
             commands: The input commands.
@@ -8448,7 +8448,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float]) -> Any:
-        """The Command.scaleCommands helper result
+        """Scale command times about an anchor by a factor.
 
         Args:
             commands: The input commands.
@@ -8462,7 +8462,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float]) -> Any:
-        """The Command.scaleCommands helper result
+        """Scale command times about an anchor by a factor.
 
         Args:
             commands: The input commands.
@@ -8477,7 +8477,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int]) -> Any:
-        """The Command.scaleCommands helper result
+        """Scale command times about an anchor by a factor.
 
         Args:
             commands: The input commands.
@@ -8493,7 +8493,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float]) -> Any:
-        """The Command.scaleCommands helper result
+        """Scale command times about an anchor by a factor.
 
         Args:
             commands: The input commands.
@@ -8510,7 +8510,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing]) -> Any:
-        """The Command.scaleCommands helper result
+        """Scale command times about an anchor by a factor.
 
         Args:
             commands: The input commands.
@@ -8528,7 +8528,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """The Command.scaleCommands helper result
+        """Scale command times about an anchor by a factor.
 
         Args:
             commands: The input commands.
@@ -8547,7 +8547,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """The Command.scaleCommands helper result
+        """Scale command times about an anchor by a factor.
 
         Args:
             commands: The input commands.
@@ -8567,7 +8567,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind]) -> Any:
-        """The Command.scaleCommands helper result
+        """Scale command times about an anchor by a factor.
 
         Args:
             commands: The input commands.
@@ -8588,7 +8588,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float]) -> Any:
-        """The Command.scaleCommands helper result
+        """Scale command times about an anchor by a factor.
 
         Args:
             commands: The input commands.
@@ -8610,7 +8610,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float]) -> Any:
-        """The Command.scaleCommands helper result
+        """Scale command times about an anchor by a factor.
 
         Args:
             commands: The input commands.
@@ -8633,7 +8633,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str]) -> Any:
-        """The Command.scaleCommands helper result
+        """Scale command times about an anchor by a factor.
 
         Args:
             commands: The input commands.
@@ -8657,7 +8657,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float]) -> Any:
-        """The Command.scaleCommands helper result
+        """Scale command times about an anchor by a factor.
 
         Args:
             commands: The input commands.
@@ -8682,7 +8682,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int]) -> Any:
-        """The Command.scaleCommands helper result
+        """Scale command times about an anchor by a factor.
 
         Args:
             commands: The input commands.
@@ -8708,7 +8708,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """The Command.scaleCommands helper result
+        """Scale command times about an anchor by a factor.
 
         Args:
             commands: The input commands.
@@ -8735,7 +8735,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float]) -> Any:
-        """The Command.scaleCommands helper result
+        """Scale command times about an anchor by a factor.
 
         Args:
             commands: The input commands.
@@ -8763,7 +8763,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int]) -> Any:
-        """The Command.scaleCommands helper result
+        """Scale command times about an anchor by a factor.
 
         Args:
             commands: The input commands.
@@ -8792,7 +8792,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float]) -> Any:
-        """The Command.scaleCommands helper result
+        """Scale command times about an anchor by a factor.
 
         Args:
             commands: The input commands.
@@ -8822,7 +8822,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float]) -> Any:
-        """The Command.scaleCommands helper result
+        """Scale command times about an anchor by a factor.
 
         Args:
             commands: The input commands.
@@ -8853,7 +8853,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float]) -> Any:
-        """The Command.scaleCommands helper result
+        """Scale command times about an anchor by a factor.
 
         Args:
             commands: The input commands.
@@ -8885,7 +8885,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float]) -> Any:
-        """The Command.scaleCommands helper result
+        """Scale command times about an anchor by a factor.
 
         Args:
             commands: The input commands.
@@ -8918,7 +8918,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float]) -> Any:
-        """The Command.scaleCommands helper result
+        """Scale command times about an anchor by a factor.
 
         Args:
             commands: The input commands.
@@ -8952,7 +8952,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float]) -> Any:
-        """The Command.scaleCommands helper result
+        """Scale command times about an anchor by a factor.
 
         Args:
             commands: The input commands.
@@ -8987,7 +8987,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """The Command.scaleCommands helper result
+        """Scale command times about an anchor by a factor.
 
         Args:
             commands: The input commands.
@@ -9023,7 +9023,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """The Command.scaleCommands helper result
+        """Scale command times about an anchor by a factor.
 
         Args:
             commands: The input commands.
@@ -9060,7 +9060,7 @@ class Command:
 
     @overload
     def scale_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """The Command.scaleCommands helper result
+        """Scale command times about an anchor by a factor.
 
         Args:
             commands: The input commands.
@@ -9098,7 +9098,7 @@ class Command:
 
     @overload
     def scale_commands(self, options: CommandHelperOptions) -> Any:
-        """The Command.scaleCommands helper result
+        """Scale command times about an anchor by a factor.
 
         Args:
             options: A 2D command helper's typed input.
@@ -9109,7 +9109,7 @@ class Command:
         ...
 
     def scale_commands(self, *args: object, **kwargs: object) -> Any:
-        """The Command.scaleCommands helper result
+        """Scale command times about an anchor by a factor.
 
         Returns:
             The Command.scaleCommands helper result
@@ -9119,7 +9119,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand]) -> Any:
-        """The Command.selectCommands helper result
+        """Select commands matching a kind and/or time range without mutating the input.
 
         Args:
             commands: The input commands.
@@ -9131,7 +9131,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float]) -> Any:
-        """The Command.selectCommands helper result
+        """Select commands matching a kind and/or time range without mutating the input.
 
         Args:
             commands: The input commands.
@@ -9144,7 +9144,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float]) -> Any:
-        """The Command.selectCommands helper result
+        """Select commands matching a kind and/or time range without mutating the input.
 
         Args:
             commands: The input commands.
@@ -9158,7 +9158,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float]) -> Any:
-        """The Command.selectCommands helper result
+        """Select commands matching a kind and/or time range without mutating the input.
 
         Args:
             commands: The input commands.
@@ -9173,7 +9173,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int]) -> Any:
-        """The Command.selectCommands helper result
+        """Select commands matching a kind and/or time range without mutating the input.
 
         Args:
             commands: The input commands.
@@ -9189,7 +9189,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float]) -> Any:
-        """The Command.selectCommands helper result
+        """Select commands matching a kind and/or time range without mutating the input.
 
         Args:
             commands: The input commands.
@@ -9206,7 +9206,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing]) -> Any:
-        """The Command.selectCommands helper result
+        """Select commands matching a kind and/or time range without mutating the input.
 
         Args:
             commands: The input commands.
@@ -9224,7 +9224,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """The Command.selectCommands helper result
+        """Select commands matching a kind and/or time range without mutating the input.
 
         Args:
             commands: The input commands.
@@ -9243,7 +9243,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """The Command.selectCommands helper result
+        """Select commands matching a kind and/or time range without mutating the input.
 
         Args:
             commands: The input commands.
@@ -9263,7 +9263,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind]) -> Any:
-        """The Command.selectCommands helper result
+        """Select commands matching a kind and/or time range without mutating the input.
 
         Args:
             commands: The input commands.
@@ -9284,7 +9284,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float]) -> Any:
-        """The Command.selectCommands helper result
+        """Select commands matching a kind and/or time range without mutating the input.
 
         Args:
             commands: The input commands.
@@ -9306,7 +9306,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float]) -> Any:
-        """The Command.selectCommands helper result
+        """Select commands matching a kind and/or time range without mutating the input.
 
         Args:
             commands: The input commands.
@@ -9329,7 +9329,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str]) -> Any:
-        """The Command.selectCommands helper result
+        """Select commands matching a kind and/or time range without mutating the input.
 
         Args:
             commands: The input commands.
@@ -9353,7 +9353,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float]) -> Any:
-        """The Command.selectCommands helper result
+        """Select commands matching a kind and/or time range without mutating the input.
 
         Args:
             commands: The input commands.
@@ -9378,7 +9378,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int]) -> Any:
-        """The Command.selectCommands helper result
+        """Select commands matching a kind and/or time range without mutating the input.
 
         Args:
             commands: The input commands.
@@ -9404,7 +9404,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """The Command.selectCommands helper result
+        """Select commands matching a kind and/or time range without mutating the input.
 
         Args:
             commands: The input commands.
@@ -9431,7 +9431,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float]) -> Any:
-        """The Command.selectCommands helper result
+        """Select commands matching a kind and/or time range without mutating the input.
 
         Args:
             commands: The input commands.
@@ -9459,7 +9459,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int]) -> Any:
-        """The Command.selectCommands helper result
+        """Select commands matching a kind and/or time range without mutating the input.
 
         Args:
             commands: The input commands.
@@ -9488,7 +9488,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float]) -> Any:
-        """The Command.selectCommands helper result
+        """Select commands matching a kind and/or time range without mutating the input.
 
         Args:
             commands: The input commands.
@@ -9518,7 +9518,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float]) -> Any:
-        """The Command.selectCommands helper result
+        """Select commands matching a kind and/or time range without mutating the input.
 
         Args:
             commands: The input commands.
@@ -9549,7 +9549,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float]) -> Any:
-        """The Command.selectCommands helper result
+        """Select commands matching a kind and/or time range without mutating the input.
 
         Args:
             commands: The input commands.
@@ -9581,7 +9581,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float]) -> Any:
-        """The Command.selectCommands helper result
+        """Select commands matching a kind and/or time range without mutating the input.
 
         Args:
             commands: The input commands.
@@ -9614,7 +9614,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float]) -> Any:
-        """The Command.selectCommands helper result
+        """Select commands matching a kind and/or time range without mutating the input.
 
         Args:
             commands: The input commands.
@@ -9648,7 +9648,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float]) -> Any:
-        """The Command.selectCommands helper result
+        """Select commands matching a kind and/or time range without mutating the input.
 
         Args:
             commands: The input commands.
@@ -9683,7 +9683,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """The Command.selectCommands helper result
+        """Select commands matching a kind and/or time range without mutating the input.
 
         Args:
             commands: The input commands.
@@ -9719,7 +9719,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """The Command.selectCommands helper result
+        """Select commands matching a kind and/or time range without mutating the input.
 
         Args:
             commands: The input commands.
@@ -9756,7 +9756,7 @@ class Command:
 
     @overload
     def select_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """The Command.selectCommands helper result
+        """Select commands matching a kind and/or time range without mutating the input.
 
         Args:
             commands: The input commands.
@@ -9794,7 +9794,7 @@ class Command:
 
     @overload
     def select_commands(self, options: CommandHelperOptions) -> Any:
-        """The Command.selectCommands helper result
+        """Select commands matching a kind and/or time range without mutating the input.
 
         Args:
             options: A 2D command helper's typed input.
@@ -9805,7 +9805,7 @@ class Command:
         ...
 
     def select_commands(self, *args: object, **kwargs: object) -> Any:
-        """The Command.selectCommands helper result
+        """Select commands matching a kind and/or time range without mutating the input.
 
         Returns:
             The Command.selectCommands helper result
@@ -9815,7 +9815,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand]) -> Any:
-        """The Command.setEasing helper result
+        """Set the easing function on every command in the set.
 
         Args:
             commands: The input commands.
@@ -9827,7 +9827,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float]) -> Any:
-        """The Command.setEasing helper result
+        """Set the easing function on every command in the set.
 
         Args:
             commands: The input commands.
@@ -9840,7 +9840,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float]) -> Any:
-        """The Command.setEasing helper result
+        """Set the easing function on every command in the set.
 
         Args:
             commands: The input commands.
@@ -9854,7 +9854,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float]) -> Any:
-        """The Command.setEasing helper result
+        """Set the easing function on every command in the set.
 
         Args:
             commands: The input commands.
@@ -9869,7 +9869,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int]) -> Any:
-        """The Command.setEasing helper result
+        """Set the easing function on every command in the set.
 
         Args:
             commands: The input commands.
@@ -9885,7 +9885,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float]) -> Any:
-        """The Command.setEasing helper result
+        """Set the easing function on every command in the set.
 
         Args:
             commands: The input commands.
@@ -9902,7 +9902,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing]) -> Any:
-        """The Command.setEasing helper result
+        """Set the easing function on every command in the set.
 
         Args:
             commands: The input commands.
@@ -9920,7 +9920,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """The Command.setEasing helper result
+        """Set the easing function on every command in the set.
 
         Args:
             commands: The input commands.
@@ -9939,7 +9939,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """The Command.setEasing helper result
+        """Set the easing function on every command in the set.
 
         Args:
             commands: The input commands.
@@ -9959,7 +9959,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind]) -> Any:
-        """The Command.setEasing helper result
+        """Set the easing function on every command in the set.
 
         Args:
             commands: The input commands.
@@ -9980,7 +9980,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float]) -> Any:
-        """The Command.setEasing helper result
+        """Set the easing function on every command in the set.
 
         Args:
             commands: The input commands.
@@ -10002,7 +10002,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float]) -> Any:
-        """The Command.setEasing helper result
+        """Set the easing function on every command in the set.
 
         Args:
             commands: The input commands.
@@ -10025,7 +10025,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str]) -> Any:
-        """The Command.setEasing helper result
+        """Set the easing function on every command in the set.
 
         Args:
             commands: The input commands.
@@ -10049,7 +10049,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float]) -> Any:
-        """The Command.setEasing helper result
+        """Set the easing function on every command in the set.
 
         Args:
             commands: The input commands.
@@ -10074,7 +10074,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int]) -> Any:
-        """The Command.setEasing helper result
+        """Set the easing function on every command in the set.
 
         Args:
             commands: The input commands.
@@ -10100,7 +10100,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """The Command.setEasing helper result
+        """Set the easing function on every command in the set.
 
         Args:
             commands: The input commands.
@@ -10127,7 +10127,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float]) -> Any:
-        """The Command.setEasing helper result
+        """Set the easing function on every command in the set.
 
         Args:
             commands: The input commands.
@@ -10155,7 +10155,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int]) -> Any:
-        """The Command.setEasing helper result
+        """Set the easing function on every command in the set.
 
         Args:
             commands: The input commands.
@@ -10184,7 +10184,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float]) -> Any:
-        """The Command.setEasing helper result
+        """Set the easing function on every command in the set.
 
         Args:
             commands: The input commands.
@@ -10214,7 +10214,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float]) -> Any:
-        """The Command.setEasing helper result
+        """Set the easing function on every command in the set.
 
         Args:
             commands: The input commands.
@@ -10245,7 +10245,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float]) -> Any:
-        """The Command.setEasing helper result
+        """Set the easing function on every command in the set.
 
         Args:
             commands: The input commands.
@@ -10277,7 +10277,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float]) -> Any:
-        """The Command.setEasing helper result
+        """Set the easing function on every command in the set.
 
         Args:
             commands: The input commands.
@@ -10310,7 +10310,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float]) -> Any:
-        """The Command.setEasing helper result
+        """Set the easing function on every command in the set.
 
         Args:
             commands: The input commands.
@@ -10344,7 +10344,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float]) -> Any:
-        """The Command.setEasing helper result
+        """Set the easing function on every command in the set.
 
         Args:
             commands: The input commands.
@@ -10379,7 +10379,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """The Command.setEasing helper result
+        """Set the easing function on every command in the set.
 
         Args:
             commands: The input commands.
@@ -10415,7 +10415,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """The Command.setEasing helper result
+        """Set the easing function on every command in the set.
 
         Args:
             commands: The input commands.
@@ -10452,7 +10452,7 @@ class Command:
 
     @overload
     def set_easing(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """The Command.setEasing helper result
+        """Set the easing function on every command in the set.
 
         Args:
             commands: The input commands.
@@ -10490,7 +10490,7 @@ class Command:
 
     @overload
     def set_easing(self, options: CommandHelperOptions) -> Any:
-        """The Command.setEasing helper result
+        """Set the easing function on every command in the set.
 
         Args:
             options: A 2D command helper's typed input.
@@ -10501,7 +10501,7 @@ class Command:
         ...
 
     def set_easing(self, *args: object, **kwargs: object) -> Any:
-        """The Command.setEasing helper result
+        """Set the easing function on every command in the set.
 
         Returns:
             The Command.setEasing helper result
@@ -10511,7 +10511,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand]) -> Any:
-        """The Command.shiftCommands helper result
+        """Shift every command's start and end time by a delta in milliseconds.
 
         Args:
             commands: The input commands.
@@ -10523,7 +10523,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float]) -> Any:
-        """The Command.shiftCommands helper result
+        """Shift every command's start and end time by a delta in milliseconds.
 
         Args:
             commands: The input commands.
@@ -10536,7 +10536,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float]) -> Any:
-        """The Command.shiftCommands helper result
+        """Shift every command's start and end time by a delta in milliseconds.
 
         Args:
             commands: The input commands.
@@ -10550,7 +10550,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float]) -> Any:
-        """The Command.shiftCommands helper result
+        """Shift every command's start and end time by a delta in milliseconds.
 
         Args:
             commands: The input commands.
@@ -10565,7 +10565,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int]) -> Any:
-        """The Command.shiftCommands helper result
+        """Shift every command's start and end time by a delta in milliseconds.
 
         Args:
             commands: The input commands.
@@ -10581,7 +10581,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float]) -> Any:
-        """The Command.shiftCommands helper result
+        """Shift every command's start and end time by a delta in milliseconds.
 
         Args:
             commands: The input commands.
@@ -10598,7 +10598,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing]) -> Any:
-        """The Command.shiftCommands helper result
+        """Shift every command's start and end time by a delta in milliseconds.
 
         Args:
             commands: The input commands.
@@ -10616,7 +10616,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """The Command.shiftCommands helper result
+        """Shift every command's start and end time by a delta in milliseconds.
 
         Args:
             commands: The input commands.
@@ -10635,7 +10635,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """The Command.shiftCommands helper result
+        """Shift every command's start and end time by a delta in milliseconds.
 
         Args:
             commands: The input commands.
@@ -10655,7 +10655,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind]) -> Any:
-        """The Command.shiftCommands helper result
+        """Shift every command's start and end time by a delta in milliseconds.
 
         Args:
             commands: The input commands.
@@ -10676,7 +10676,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float]) -> Any:
-        """The Command.shiftCommands helper result
+        """Shift every command's start and end time by a delta in milliseconds.
 
         Args:
             commands: The input commands.
@@ -10698,7 +10698,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float]) -> Any:
-        """The Command.shiftCommands helper result
+        """Shift every command's start and end time by a delta in milliseconds.
 
         Args:
             commands: The input commands.
@@ -10721,7 +10721,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str]) -> Any:
-        """The Command.shiftCommands helper result
+        """Shift every command's start and end time by a delta in milliseconds.
 
         Args:
             commands: The input commands.
@@ -10745,7 +10745,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float]) -> Any:
-        """The Command.shiftCommands helper result
+        """Shift every command's start and end time by a delta in milliseconds.
 
         Args:
             commands: The input commands.
@@ -10770,7 +10770,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int]) -> Any:
-        """The Command.shiftCommands helper result
+        """Shift every command's start and end time by a delta in milliseconds.
 
         Args:
             commands: The input commands.
@@ -10796,7 +10796,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """The Command.shiftCommands helper result
+        """Shift every command's start and end time by a delta in milliseconds.
 
         Args:
             commands: The input commands.
@@ -10823,7 +10823,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float]) -> Any:
-        """The Command.shiftCommands helper result
+        """Shift every command's start and end time by a delta in milliseconds.
 
         Args:
             commands: The input commands.
@@ -10851,7 +10851,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int]) -> Any:
-        """The Command.shiftCommands helper result
+        """Shift every command's start and end time by a delta in milliseconds.
 
         Args:
             commands: The input commands.
@@ -10880,7 +10880,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float]) -> Any:
-        """The Command.shiftCommands helper result
+        """Shift every command's start and end time by a delta in milliseconds.
 
         Args:
             commands: The input commands.
@@ -10910,7 +10910,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float]) -> Any:
-        """The Command.shiftCommands helper result
+        """Shift every command's start and end time by a delta in milliseconds.
 
         Args:
             commands: The input commands.
@@ -10941,7 +10941,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float]) -> Any:
-        """The Command.shiftCommands helper result
+        """Shift every command's start and end time by a delta in milliseconds.
 
         Args:
             commands: The input commands.
@@ -10973,7 +10973,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float]) -> Any:
-        """The Command.shiftCommands helper result
+        """Shift every command's start and end time by a delta in milliseconds.
 
         Args:
             commands: The input commands.
@@ -11006,7 +11006,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float]) -> Any:
-        """The Command.shiftCommands helper result
+        """Shift every command's start and end time by a delta in milliseconds.
 
         Args:
             commands: The input commands.
@@ -11040,7 +11040,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float]) -> Any:
-        """The Command.shiftCommands helper result
+        """Shift every command's start and end time by a delta in milliseconds.
 
         Args:
             commands: The input commands.
@@ -11075,7 +11075,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """The Command.shiftCommands helper result
+        """Shift every command's start and end time by a delta in milliseconds.
 
         Args:
             commands: The input commands.
@@ -11111,7 +11111,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """The Command.shiftCommands helper result
+        """Shift every command's start and end time by a delta in milliseconds.
 
         Args:
             commands: The input commands.
@@ -11148,7 +11148,7 @@ class Command:
 
     @overload
     def shift_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """The Command.shiftCommands helper result
+        """Shift every command's start and end time by a delta in milliseconds.
 
         Args:
             commands: The input commands.
@@ -11186,7 +11186,7 @@ class Command:
 
     @overload
     def shift_commands(self, options: CommandHelperOptions) -> Any:
-        """The Command.shiftCommands helper result
+        """Shift every command's start and end time by a delta in milliseconds.
 
         Args:
             options: A 2D command helper's typed input.
@@ -11197,7 +11197,7 @@ class Command:
         ...
 
     def shift_commands(self, *args: object, **kwargs: object) -> Any:
-        """The Command.shiftCommands helper result
+        """Shift every command's start and end time by a delta in milliseconds.
 
         Returns:
             The Command.shiftCommands helper result
@@ -11207,7 +11207,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand]) -> Any:
-        """The Command.splitCommands helper result
+        """Split commands spanning a time into two linear pieces.
 
         Args:
             commands: The input commands.
@@ -11219,7 +11219,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float]) -> Any:
-        """The Command.splitCommands helper result
+        """Split commands spanning a time into two linear pieces.
 
         Args:
             commands: The input commands.
@@ -11232,7 +11232,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float]) -> Any:
-        """The Command.splitCommands helper result
+        """Split commands spanning a time into two linear pieces.
 
         Args:
             commands: The input commands.
@@ -11246,7 +11246,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float]) -> Any:
-        """The Command.splitCommands helper result
+        """Split commands spanning a time into two linear pieces.
 
         Args:
             commands: The input commands.
@@ -11261,7 +11261,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int]) -> Any:
-        """The Command.splitCommands helper result
+        """Split commands spanning a time into two linear pieces.
 
         Args:
             commands: The input commands.
@@ -11277,7 +11277,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float]) -> Any:
-        """The Command.splitCommands helper result
+        """Split commands spanning a time into two linear pieces.
 
         Args:
             commands: The input commands.
@@ -11294,7 +11294,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing]) -> Any:
-        """The Command.splitCommands helper result
+        """Split commands spanning a time into two linear pieces.
 
         Args:
             commands: The input commands.
@@ -11312,7 +11312,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """The Command.splitCommands helper result
+        """Split commands spanning a time into two linear pieces.
 
         Args:
             commands: The input commands.
@@ -11331,7 +11331,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """The Command.splitCommands helper result
+        """Split commands spanning a time into two linear pieces.
 
         Args:
             commands: The input commands.
@@ -11351,7 +11351,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind]) -> Any:
-        """The Command.splitCommands helper result
+        """Split commands spanning a time into two linear pieces.
 
         Args:
             commands: The input commands.
@@ -11372,7 +11372,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float]) -> Any:
-        """The Command.splitCommands helper result
+        """Split commands spanning a time into two linear pieces.
 
         Args:
             commands: The input commands.
@@ -11394,7 +11394,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float]) -> Any:
-        """The Command.splitCommands helper result
+        """Split commands spanning a time into two linear pieces.
 
         Args:
             commands: The input commands.
@@ -11417,7 +11417,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str]) -> Any:
-        """The Command.splitCommands helper result
+        """Split commands spanning a time into two linear pieces.
 
         Args:
             commands: The input commands.
@@ -11441,7 +11441,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float]) -> Any:
-        """The Command.splitCommands helper result
+        """Split commands spanning a time into two linear pieces.
 
         Args:
             commands: The input commands.
@@ -11466,7 +11466,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int]) -> Any:
-        """The Command.splitCommands helper result
+        """Split commands spanning a time into two linear pieces.
 
         Args:
             commands: The input commands.
@@ -11492,7 +11492,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """The Command.splitCommands helper result
+        """Split commands spanning a time into two linear pieces.
 
         Args:
             commands: The input commands.
@@ -11519,7 +11519,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float]) -> Any:
-        """The Command.splitCommands helper result
+        """Split commands spanning a time into two linear pieces.
 
         Args:
             commands: The input commands.
@@ -11547,7 +11547,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int]) -> Any:
-        """The Command.splitCommands helper result
+        """Split commands spanning a time into two linear pieces.
 
         Args:
             commands: The input commands.
@@ -11576,7 +11576,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float]) -> Any:
-        """The Command.splitCommands helper result
+        """Split commands spanning a time into two linear pieces.
 
         Args:
             commands: The input commands.
@@ -11606,7 +11606,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float]) -> Any:
-        """The Command.splitCommands helper result
+        """Split commands spanning a time into two linear pieces.
 
         Args:
             commands: The input commands.
@@ -11637,7 +11637,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float]) -> Any:
-        """The Command.splitCommands helper result
+        """Split commands spanning a time into two linear pieces.
 
         Args:
             commands: The input commands.
@@ -11669,7 +11669,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float]) -> Any:
-        """The Command.splitCommands helper result
+        """Split commands spanning a time into two linear pieces.
 
         Args:
             commands: The input commands.
@@ -11702,7 +11702,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float]) -> Any:
-        """The Command.splitCommands helper result
+        """Split commands spanning a time into two linear pieces.
 
         Args:
             commands: The input commands.
@@ -11736,7 +11736,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float]) -> Any:
-        """The Command.splitCommands helper result
+        """Split commands spanning a time into two linear pieces.
 
         Args:
             commands: The input commands.
@@ -11771,7 +11771,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """The Command.splitCommands helper result
+        """Split commands spanning a time into two linear pieces.
 
         Args:
             commands: The input commands.
@@ -11807,7 +11807,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """The Command.splitCommands helper result
+        """Split commands spanning a time into two linear pieces.
 
         Args:
             commands: The input commands.
@@ -11844,7 +11844,7 @@ class Command:
 
     @overload
     def split_commands(self, commands: List[StoryboardCommand], anchor: Optional[float], at: Optional[float], beat: Optional[float], count: Optional[int], delta: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], mode: Optional[str], offset: Optional[float], samples: Optional[int], seed: Optional[int], start: Optional[float], subdivision: Optional[int], timeStep: Optional[float], tolerance: Optional[float], valueOffset: Optional[float], valueScale: Optional[float], valueStep: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """The Command.splitCommands helper result
+        """Split commands spanning a time into two linear pieces.
 
         Args:
             commands: The input commands.
@@ -11882,7 +11882,7 @@ class Command:
 
     @overload
     def split_commands(self, options: CommandHelperOptions) -> Any:
-        """The Command.splitCommands helper result
+        """Split commands spanning a time into two linear pieces.
 
         Args:
             options: A 2D command helper's typed input.
@@ -11893,7 +11893,7 @@ class Command:
         ...
 
     def split_commands(self, *args: object, **kwargs: object) -> Any:
-        """The Command.splitCommands helper result
+        """Split commands spanning a time into two linear pieces.
 
         Returns:
             The Command.splitCommands helper result

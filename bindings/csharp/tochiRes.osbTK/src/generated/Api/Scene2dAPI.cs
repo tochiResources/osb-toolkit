@@ -30,101 +30,119 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// The updated scene
+        /// Append a child node to a 2D scene and return the updated scene.
         /// </summary>
+        /// <remarks>
+        /// Append a child node to a 2D scene and return the updated scene.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddChildRequest"></param>
         /// <returns>Scene2dInput</returns>
         Scene2dInput AddChild(Scene2dAddChildRequest scene2dAddChildRequest);
 
         /// <summary>
-        /// The updated scene
+        /// Append a child node to a 2D scene and return the updated scene.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Append a child node to a 2D scene and return the updated scene.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddChildRequest"></param>
         /// <returns>ApiResponse of Scene2dInput</returns>
         /// <summary>
-        /// A new 2D camera value
+        /// Create an empty 2D camera value for a 2D scene.
         /// </summary>
+        /// <remarks>
+        /// Create an empty 2D camera value for a 2D scene.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Camera2dInput</returns>
         Camera2dInput CreateCamera();
 
         /// <summary>
-        /// A new 2D camera value
+        /// Create an empty 2D camera value for a 2D scene.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create an empty 2D camera value for a 2D scene.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of Camera2dInput</returns>
         /// <summary>
-        /// A new group node
+        /// Create a 2D group node for a scene with an optional layer and name.
         /// </summary>
+        /// <remarks>
+        /// Create a 2D group node for a scene with an optional layer and name.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dCreateNodeRequest"></param>
         /// <returns>Node2dInput</returns>
         Node2dInput CreateNode(Scene2dCreateNodeRequest scene2dCreateNodeRequest);
 
         /// <summary>
-        /// A new group node
+        /// Create a 2D group node for a scene with an optional layer and name.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create a 2D group node for a scene with an optional layer and name.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dCreateNodeRequest"></param>
         /// <returns>ApiResponse of Node2dInput</returns>
         /// <summary>
-        /// A new sprite node
+        /// Create a 2D sprite node for a scene with a texture path, origin and optional position.
         /// </summary>
+        /// <remarks>
+        /// Create a 2D sprite node for a scene with a texture path, origin and optional position.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dCreateSpriteRequest"></param>
         /// <returns>Node2dInput</returns>
         Node2dInput CreateSprite(Scene2dCreateSpriteRequest scene2dCreateSpriteRequest);
 
         /// <summary>
-        /// A new sprite node
+        /// Create a 2D sprite node for a scene with a texture path, origin and optional position.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create a 2D sprite node for a scene with a texture path, origin and optional position.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dCreateSpriteRequest"></param>
         /// <returns>ApiResponse of Node2dInput</returns>
         /// <summary>
-        /// The baked 2D storyboard
+        /// Bake a 2D scene of animated nodes into a storyboard model.
         /// </summary>
+        /// <remarks>
+        /// Bake a 2D scene of animated nodes into a storyboard model.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dGenerateRequest"></param>
         /// <returns>Storyboard</returns>
         Storyboard Generate(Scene2dGenerateRequest scene2dGenerateRequest);
 
         /// <summary>
-        /// The baked 2D storyboard
+        /// Bake a 2D scene of animated nodes into a storyboard model.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Bake a 2D scene of animated nodes into a storyboard model.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dGenerateRequest"></param>
         /// <returns>ApiResponse of Storyboard</returns>
         /// <summary>
-        /// The scene&#39;s keyframed span
+        /// Return the 2D scene&#39;s keyframed time span.
         /// </summary>
+        /// <remarks>
+        /// Return the 2D scene&#39;s keyframed time span.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dTimeRangeRequest"></param>
         /// <returns>Scene2dTimeRangeResult</returns>
         Scene2dTimeRangeResult TimeRange(Scene2dTimeRangeRequest scene2dTimeRangeRequest);
 
         /// <summary>
-        /// The scene&#39;s keyframed span
+        /// Return the 2D scene&#39;s keyframed time span.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return the 2D scene&#39;s keyframed time span.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dTimeRangeRequest"></param>
@@ -139,10 +157,10 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// The updated scene
+        /// Append a child node to a 2D scene and return the updated scene.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Append a child node to a 2D scene and return the updated scene.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddChildRequest"></param>
@@ -151,20 +169,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Scene2dInput> AddChildAsync(Scene2dAddChildRequest scene2dAddChildRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The updated scene
+        /// Append a child node to a 2D scene and return the updated scene.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Append a child node to a 2D scene and return the updated scene.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddChildRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Scene2dInput)</returns>
         /// <summary>
-        /// A new 2D camera value
+        /// Create an empty 2D camera value for a 2D scene.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create an empty 2D camera value for a 2D scene.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -172,19 +190,19 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Camera2dInput> CreateCameraAsync(System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// A new 2D camera value
+        /// Create an empty 2D camera value for a 2D scene.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create an empty 2D camera value for a 2D scene.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Camera2dInput)</returns>
         /// <summary>
-        /// A new group node
+        /// Create a 2D group node for a scene with an optional layer and name.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create a 2D group node for a scene with an optional layer and name.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dCreateNodeRequest"></param>
@@ -193,20 +211,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Node2dInput> CreateNodeAsync(Scene2dCreateNodeRequest scene2dCreateNodeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// A new group node
+        /// Create a 2D group node for a scene with an optional layer and name.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create a 2D group node for a scene with an optional layer and name.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dCreateNodeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Node2dInput)</returns>
         /// <summary>
-        /// A new sprite node
+        /// Create a 2D sprite node for a scene with a texture path, origin and optional position.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create a 2D sprite node for a scene with a texture path, origin and optional position.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dCreateSpriteRequest"></param>
@@ -215,20 +233,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Node2dInput> CreateSpriteAsync(Scene2dCreateSpriteRequest scene2dCreateSpriteRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// A new sprite node
+        /// Create a 2D sprite node for a scene with a texture path, origin and optional position.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create a 2D sprite node for a scene with a texture path, origin and optional position.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dCreateSpriteRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Node2dInput)</returns>
         /// <summary>
-        /// The baked 2D storyboard
+        /// Bake a 2D scene of animated nodes into a storyboard model.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Bake a 2D scene of animated nodes into a storyboard model.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dGenerateRequest"></param>
@@ -237,20 +255,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Storyboard> GenerateAsync(Scene2dGenerateRequest scene2dGenerateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The baked 2D storyboard
+        /// Bake a 2D scene of animated nodes into a storyboard model.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Bake a 2D scene of animated nodes into a storyboard model.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dGenerateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Storyboard)</returns>
         /// <summary>
-        /// The scene&#39;s keyframed span
+        /// Return the 2D scene&#39;s keyframed time span.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return the 2D scene&#39;s keyframed time span.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dTimeRangeRequest"></param>
@@ -259,10 +277,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Scene2dTimeRangeResult> TimeRangeAsync(Scene2dTimeRangeRequest scene2dTimeRangeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The scene&#39;s keyframed span
+        /// Return the 2D scene&#39;s keyframed time span.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return the 2D scene&#39;s keyframed time span.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dTimeRangeRequest"></param>
@@ -482,7 +500,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The updated scene 
+        /// Append a child node to a 2D scene and return the updated scene. Append a child node to a 2D scene and return the updated scene.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddChildRequest"></param>
@@ -494,7 +512,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The updated scene 
+        /// Append a child node to a 2D scene and return the updated scene. Append a child node to a 2D scene and return the updated scene.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddChildRequest"></param>
@@ -538,7 +556,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The updated scene 
+        /// Append a child node to a 2D scene and return the updated scene. Append a child node to a 2D scene and return the updated scene.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddChildRequest"></param>
@@ -551,7 +569,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The updated scene 
+        /// Append a child node to a 2D scene and return the updated scene. Append a child node to a 2D scene and return the updated scene.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddChildRequest"></param>
@@ -599,7 +617,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// A new 2D camera value 
+        /// Create an empty 2D camera value for a 2D scene. Create an empty 2D camera value for a 2D scene.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Camera2dInput</returns>
@@ -610,7 +628,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// A new 2D camera value 
+        /// Create an empty 2D camera value for a 2D scene. Create an empty 2D camera value for a 2D scene.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of Camera2dInput</returns>
@@ -647,7 +665,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// A new 2D camera value 
+        /// Create an empty 2D camera value for a 2D scene. Create an empty 2D camera value for a 2D scene.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -659,7 +677,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// A new 2D camera value 
+        /// Create an empty 2D camera value for a 2D scene. Create an empty 2D camera value for a 2D scene.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -700,7 +718,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// A new group node 
+        /// Create a 2D group node for a scene with an optional layer and name. Create a 2D group node for a scene with an optional layer and name.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dCreateNodeRequest"></param>
@@ -712,7 +730,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// A new group node 
+        /// Create a 2D group node for a scene with an optional layer and name. Create a 2D group node for a scene with an optional layer and name.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dCreateNodeRequest"></param>
@@ -756,7 +774,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// A new group node 
+        /// Create a 2D group node for a scene with an optional layer and name. Create a 2D group node for a scene with an optional layer and name.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dCreateNodeRequest"></param>
@@ -769,7 +787,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// A new group node 
+        /// Create a 2D group node for a scene with an optional layer and name. Create a 2D group node for a scene with an optional layer and name.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dCreateNodeRequest"></param>
@@ -817,7 +835,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// A new sprite node 
+        /// Create a 2D sprite node for a scene with a texture path, origin and optional position. Create a 2D sprite node for a scene with a texture path, origin and optional position.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dCreateSpriteRequest"></param>
@@ -829,7 +847,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// A new sprite node 
+        /// Create a 2D sprite node for a scene with a texture path, origin and optional position. Create a 2D sprite node for a scene with a texture path, origin and optional position.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dCreateSpriteRequest"></param>
@@ -873,7 +891,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// A new sprite node 
+        /// Create a 2D sprite node for a scene with a texture path, origin and optional position. Create a 2D sprite node for a scene with a texture path, origin and optional position.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dCreateSpriteRequest"></param>
@@ -886,7 +904,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// A new sprite node 
+        /// Create a 2D sprite node for a scene with a texture path, origin and optional position. Create a 2D sprite node for a scene with a texture path, origin and optional position.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dCreateSpriteRequest"></param>
@@ -934,7 +952,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The baked 2D storyboard 
+        /// Bake a 2D scene of animated nodes into a storyboard model. Bake a 2D scene of animated nodes into a storyboard model.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dGenerateRequest"></param>
@@ -946,7 +964,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The baked 2D storyboard 
+        /// Bake a 2D scene of animated nodes into a storyboard model. Bake a 2D scene of animated nodes into a storyboard model.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dGenerateRequest"></param>
@@ -990,7 +1008,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The baked 2D storyboard 
+        /// Bake a 2D scene of animated nodes into a storyboard model. Bake a 2D scene of animated nodes into a storyboard model.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dGenerateRequest"></param>
@@ -1003,7 +1021,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The baked 2D storyboard 
+        /// Bake a 2D scene of animated nodes into a storyboard model. Bake a 2D scene of animated nodes into a storyboard model.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dGenerateRequest"></param>
@@ -1051,7 +1069,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The scene&#39;s keyframed span 
+        /// Return the 2D scene&#39;s keyframed time span. Return the 2D scene&#39;s keyframed time span.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dTimeRangeRequest"></param>
@@ -1063,7 +1081,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The scene&#39;s keyframed span 
+        /// Return the 2D scene&#39;s keyframed time span. Return the 2D scene&#39;s keyframed time span.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dTimeRangeRequest"></param>
@@ -1107,7 +1125,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The scene&#39;s keyframed span 
+        /// Return the 2D scene&#39;s keyframed time span. Return the 2D scene&#39;s keyframed time span.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dTimeRangeRequest"></param>
@@ -1120,7 +1138,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The scene&#39;s keyframed span 
+        /// Return the 2D scene&#39;s keyframed time span. Return the 2D scene&#39;s keyframed time span.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dTimeRangeRequest"></param>

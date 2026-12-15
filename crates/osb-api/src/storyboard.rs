@@ -184,15 +184,15 @@ pub struct StoryboardSample {
     pub exclude: bool,
 }
 
-/// A layer/segment with its sprites and samples.
+/// A layer or group with its sprites and samples.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct StoryboardLayer {
-    /// The layer/segment identifier (`""` for an anonymous segment).
+    /// The layer/group identifier (`""` for an anonymous group).
     pub identifier: String,
-    /// The osu! layer this segment belongs to.
+    /// The osu! layer this layer or group belongs to.
     pub osb_layer: OsbLayer,
-    /// Whether the segment's children are emitted in reverse order.
+    /// Whether the group's children are emitted in reverse order.
     pub reverse_depth: bool,
     /// The layer's sprites, in creation order.
     pub sprites: Vec<StoryboardSprite>,
@@ -272,7 +272,7 @@ pub struct SpriteCommandStats {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct Storyboard {
-    /// The layers/segments in draw order.
+    /// The layers and groups in draw order.
     pub layers: Vec<StoryboardLayer>,
 }
 

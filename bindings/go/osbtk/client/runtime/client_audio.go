@@ -24,7 +24,7 @@ func IsAudio(value any) bool {
 	return ok
 }
 
-// AudioDuration: The loaded audio duration
+// AudioDuration: Return the duration of the runtime's loaded audio in milliseconds.
 //
 // ctx: The request context.
 //
@@ -37,7 +37,7 @@ func (c *Audio) AudioDuration(ctx context.Context) (float64, *http.Response, err
 	return value.AudioDuration, resp, nil
 }
 
-// Fft: The FFT magnitudes
+// Fft: Sample FFT magnitudes from a WAV file at a time with the requested bin count.
 //
 // ctx: The request context.
 // options: An FFT request against a `.wav` file.
@@ -75,7 +75,7 @@ func (c *Audio) Fft(ctx context.Context, options osbClient.FftOptions) (*osbtk.F
 	return c.api.Fft(ctx).FftRequest(*body).Execute()
 }
 
-// GetFft: The FFT magnitudes
+// GetFft: Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
 //
 // ctx: The request context.
 // options: An FFT request against the runtime's loaded audio.
@@ -110,7 +110,7 @@ func (c *Audio) GetFft(ctx context.Context, options osbClient.GetFftOptions) (*o
 	return c.api.GetFft(ctx).GetFftRequest(*body).Execute()
 }
 
-// GetFftFrequency: The FFT frequency in hertz
+// GetFftFrequency: Return the dominant or custom FFT frequency in hertz.
 //
 // ctx: The request context.
 // options: Query the FFT frequency for an audio path or custom override.

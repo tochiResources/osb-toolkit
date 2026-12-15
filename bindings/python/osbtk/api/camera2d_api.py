@@ -53,8 +53,9 @@ class Camera2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Camera2dInput:
-        """A new 2D camera value
+        """Create an empty 2D camera value to keyframe in a scene.
 
+        Create an empty 2D camera value to keyframe in a scene.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -115,8 +116,9 @@ class Camera2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Camera2dInput]:
-        """A new 2D camera value
+        """Create an empty 2D camera value to keyframe in a scene.
 
+        Create an empty 2D camera value to keyframe in a scene.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -177,8 +179,9 @@ class Camera2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """A new 2D camera value
+        """Create an empty 2D camera value to keyframe in a scene.
 
+        Create an empty 2D camera value to keyframe in a scene.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -296,8 +299,9 @@ class Camera2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Camera2dState:
-        """The sampled 2D camera
+        """Sample a 2D camera's position, zoom and rotation at a time.
 
+        Sample a 2D camera's position, zoom and rotation at a time.
 
         :param camera2d_state_request: (required)
         :type camera2d_state_request: Camera2dStateRequest
@@ -362,8 +366,9 @@ class Camera2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Camera2dState]:
-        """The sampled 2D camera
+        """Sample a 2D camera's position, zoom and rotation at a time.
 
+        Sample a 2D camera's position, zoom and rotation at a time.
 
         :param camera2d_state_request: (required)
         :type camera2d_state_request: Camera2dStateRequest
@@ -428,8 +433,9 @@ class Camera2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The sampled 2D camera
+        """Sample a 2D camera's position, zoom and rotation at a time.
 
+        Sample a 2D camera's position, zoom and rotation at a time.
 
         :param camera2d_state_request: (required)
         :type camera2d_state_request: Camera2dStateRequest

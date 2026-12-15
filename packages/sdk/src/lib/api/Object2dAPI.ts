@@ -83,7 +83,8 @@ export class Object2dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The updated 2D node
+     * Append a child to a 2D object node and return the updated node.
+     * Append a child to a 2D object node and return the updated node.
      */
     protected async _addChildRaw(requestParameters: ApiObject2dAPIAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2dInput>> {
         const requestOptions = await this._addChildRequestOpts(requestParameters);
@@ -93,7 +94,8 @@ export class Object2dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The updated 2D node
+     * Append a child to a 2D object node and return the updated node.
+     * Append a child to a 2D object node and return the updated node.
      */
     async addChild(node2dAddChildRequest: Node2dAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2dInput> {
         const response = await this._addChildRaw({ node2dAddChildRequest: node2dAddChildRequest }, initOverrides);
@@ -130,7 +132,8 @@ export class Object2dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The sampled 2D object state
+     * Sample a 2D object node\'s transform, opacity and color state at a time.
+     * Sample a 2D object node\'s transform, opacity and color state at a time.
      */
     protected async _stateAtRaw(requestParameters: ApiObject2dAPIStateAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object2dState>> {
         const requestOptions = await this._stateAtRequestOpts(requestParameters);
@@ -140,7 +143,8 @@ export class Object2dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The sampled 2D object state
+     * Sample a 2D object node\'s transform, opacity and color state at a time.
+     * Sample a 2D object node\'s transform, opacity and color state at a time.
      */
     async stateAt(object2dStateRequest: Object2dStateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object2dState> {
         const response = await this._stateAtRaw({ object2dStateRequest: object2dStateRequest }, initOverrides);

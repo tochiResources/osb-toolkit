@@ -37,7 +37,9 @@ func (r CoreAPIApplyEasingRequest) Execute() (*EasingResult, *http.Response, err
 }
 
 /*
-ApplyEasing The eased value
+ApplyEasing Evaluate a named easing function at a normalized time in 0..1.
+
+Evaluate a named easing function at a normalized time in 0..1.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CoreAPIApplyEasingRequest
@@ -146,7 +148,9 @@ func (r CoreAPIEasingValueRequest) Execute() (*EasingResult, *http.Response, err
 }
 
 /*
-EasingValue The eased value (named easing or cubic-bezier)
+EasingValue Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
+
+Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CoreAPIEasingValueRequest
@@ -255,7 +259,9 @@ func (r CoreAPIGetOriginVectorRequest) Execute() (*Vector2, *http.Response, erro
 }
 
 /*
-GetOriginVector The anchor offset for the origin
+GetOriginVector Return the anchor offset vector for an osu! origin at the given image size.
+
+Return the anchor offset vector for an osu! origin at the given image size.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CoreAPIGetOriginVectorRequest
@@ -364,7 +370,9 @@ func (r CoreAPIInScreenBoundsRequest) Execute() (*BoolResult, *http.Response, er
 }
 
 /*
-InScreenBounds Whether the sprite's bounds intersect the screen
+InScreenBounds Check whether a rotated sprite's bounds intersect the screen.
+
+Check whether a rotated sprite's bounds intersect the screen.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CoreAPIInScreenBoundsRequest
@@ -473,7 +481,9 @@ func (r CoreAPIMathRequest) Execute() (*MathResult, *http.Response, error) {
 }
 
 /*
-Math The stateless math result
+Math Evaluate a scalar or vector math operation through the stateless math surface.
+
+Evaluate a scalar or vector math operation through the stateless math surface.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CoreAPIMathRequest
@@ -576,7 +586,9 @@ func (r CoreAPIVersionRequest) Execute() (*VersionResult, *http.Response, error)
 }
 
 /*
-Version The runtime version
+Version Return the native osbTK engine version string.
+
+Return the native osbTK engine version string.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CoreAPIVersionRequest

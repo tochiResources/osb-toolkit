@@ -28,7 +28,7 @@ class Sample:
 
     @overload
     def create(self, path: str, time: float) -> Sample:
-        """The new sample handle
+        """Create a sound sample on a target layer and return its handle.
 
         Args:
             path: The sample path (relative to the mapset).
@@ -41,7 +41,7 @@ class Sample:
 
     @overload
     def create(self, path: str, time: float, volume: Optional[float]) -> Sample:
-        """The new sample handle
+        """Create a sound sample on a target layer and return its handle.
 
         Args:
             path: The sample path (relative to the mapset).
@@ -55,7 +55,7 @@ class Sample:
 
     @overload
     def create(self, path: str, time: float, volume: Optional[float], layer: Optional[str]) -> Sample:
-        """The new sample handle
+        """Create a sound sample on a target layer and return its handle.
 
         Args:
             path: The sample path (relative to the mapset).
@@ -70,7 +70,7 @@ class Sample:
 
     @overload
     def create(self, options: CreateSampleOptions) -> Sample:
-        """The new sample handle
+        """Create a sound sample on a target layer and return its handle.
 
         Args:
             options: Create a sound sample on a layer.
@@ -81,7 +81,7 @@ class Sample:
         ...
 
     def create(self, *args: object, **kwargs: object) -> Sample:
-        """The new sample handle
+        """Create a sound sample on a target layer and return its handle.
 
         Returns:
             The new sample handle
@@ -91,7 +91,7 @@ class Sample:
         return Sample(self._api, handle.layer, handle.sample)
 
     def info(self) -> SampleInfo:
-        """The sample's state and identity
+        """Return a sample's path, time, volume and exclusion state.
 
         Returns:
             The sample's state and identity
@@ -100,7 +100,7 @@ class Sample:
 
     @overload
     def set_exclude(self, exclude: bool) -> None:
-        """Acknowledged
+        """Set whether a sample is excluded from storyboard output.
 
         Args:
             exclude: Whether the sample is excluded from output.
@@ -112,7 +112,7 @@ class Sample:
 
     @overload
     def set_exclude(self, options: SampleExcludeOptions) -> None:
-        """Acknowledged
+        """Set whether a sample is excluded from storyboard output.
 
         Args:
             options: Set a sample's excluded flag.
@@ -123,7 +123,7 @@ class Sample:
         ...
 
     def set_exclude(self, *args: object, **kwargs: object) -> None:
-        """Acknowledged
+        """Set whether a sample is excluded from storyboard output.
 
         Returns:
             Acknowledged
@@ -133,7 +133,7 @@ class Sample:
 
     @overload
     def write_osb(self) -> str:
-        """The sample's `.osb` line
+        """Write a sample as its .osb line with optional export settings.
 
         Returns:
             The sample's `.osb` line
@@ -142,7 +142,7 @@ class Sample:
 
     @overload
     def write_osb(self, exportSettings: Optional[ExportSettingsInput]) -> str:
-        """The sample's `.osb` line
+        """Write a sample as its .osb line with optional export settings.
 
         Args:
             exportSettings: The `exportSettings` value.
@@ -154,7 +154,7 @@ class Sample:
 
     @overload
     def write_osb(self, options: SampleWriteOsbOptions) -> str:
-        """The sample's `.osb` line
+        """Write a sample as its .osb line with optional export settings.
 
         Args:
             options: Write one sample to its `.osb` text line with writer settings.
@@ -165,7 +165,7 @@ class Sample:
         ...
 
     def write_osb(self, *args: object, **kwargs: object) -> str:
-        """The sample's `.osb` line
+        """Write a sample as its .osb line with optional export settings.
 
         Returns:
             The sample's `.osb` line

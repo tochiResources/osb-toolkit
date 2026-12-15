@@ -27,7 +27,7 @@ public sealed class Object3d
     public static bool InstanceOf(object value) => value is Object3d;
 
     /// <summary>
-    /// The updated 3D node
+    /// Append a child to a 3D object node and return the updated node.
     /// </summary>
     /// <param name="Child">The child to append.</param>
     /// <param name="Node">The node to update.</param>
@@ -36,14 +36,14 @@ public sealed class Object3d
         this.AddChild(new Node3dAddChildOptions { Child = Child, Node = Node });
 
     /// <summary>
-    /// The updated 3D node
+    /// Append a child to a 3D object node and return the updated node.
     /// </summary>
     /// <param name="options">A `Node3d.addChild` request.</param>
     /// <returns>The updated 3D node</returns>
     public Model.Node3dInput AddChild(Node3dAddChildOptions options) => api.AddChild(new Model.Node3dAddChildRequest(options.Child, options.Node));
 
     /// <summary>
-    /// The parsed mesh node
+    /// Parse a glTF binary or text mesh into a 3D mesh node.
     /// </summary>
     /// <param name="Bytes">The file bytes.</param>
     /// <returns>The parsed mesh node</returns>
@@ -51,7 +51,7 @@ public sealed class Object3d
         this.ParseGltf(new ParseBytesOptions { Bytes = Bytes });
 
     /// <summary>
-    /// The parsed mesh node
+    /// Parse a glTF binary or text mesh into a 3D mesh node.
     /// </summary>
     /// <param name="Bytes">The file bytes.</param>
     /// <param name="ParseOptions">Parsing/material options.</param>
@@ -60,14 +60,14 @@ public sealed class Object3d
         this.ParseGltf(new ParseBytesOptions { Bytes = Bytes, ParseOptions = ParseOptions });
 
     /// <summary>
-    /// The parsed mesh node
+    /// Parse a glTF binary or text mesh into a 3D mesh node.
     /// </summary>
     /// <param name="options">A binary STL/GLB parsing request.</param>
     /// <returns>The parsed mesh node</returns>
     public Model.Node3dInput ParseGltf(ParseBytesOptions options) => api.ParseGltf(new Model.ParseBytesRequest(options.Bytes, options.ParseOptions));
 
     /// <summary>
-    /// The parsed mesh node
+    /// Parse Wavefront OBJ text into a 3D mesh node.
     /// </summary>
     /// <param name="Text">The OBJ text.</param>
     /// <returns>The parsed mesh node</returns>
@@ -75,7 +75,7 @@ public sealed class Object3d
         this.ParseObj(new ParseObjOptions { Text = Text });
 
     /// <summary>
-    /// The parsed mesh node
+    /// Parse Wavefront OBJ text into a 3D mesh node.
     /// </summary>
     /// <param name="Text">The OBJ text.</param>
     /// <param name="ParseOptions">Parsing/material options.</param>
@@ -84,14 +84,14 @@ public sealed class Object3d
         this.ParseObj(new ParseObjOptions { Text = Text, ParseOptions = ParseOptions });
 
     /// <summary>
-    /// The parsed mesh node
+    /// Parse Wavefront OBJ text into a 3D mesh node.
     /// </summary>
     /// <param name="options">A text-based OBJ parsing request.</param>
     /// <returns>The parsed mesh node</returns>
     public Model.Node3dInput ParseObj(ParseObjOptions options) => api.ParseObj(new Model.ParseObjRequest(options.ParseOptions, options.Text));
 
     /// <summary>
-    /// The parsed mesh node
+    /// Parse binary or text STL mesh data into a 3D mesh node.
     /// </summary>
     /// <param name="Bytes">The file bytes.</param>
     /// <returns>The parsed mesh node</returns>
@@ -99,7 +99,7 @@ public sealed class Object3d
         this.ParseStl(new ParseBytesOptions { Bytes = Bytes });
 
     /// <summary>
-    /// The parsed mesh node
+    /// Parse binary or text STL mesh data into a 3D mesh node.
     /// </summary>
     /// <param name="Bytes">The file bytes.</param>
     /// <param name="ParseOptions">Parsing/material options.</param>
@@ -108,14 +108,14 @@ public sealed class Object3d
         this.ParseStl(new ParseBytesOptions { Bytes = Bytes, ParseOptions = ParseOptions });
 
     /// <summary>
-    /// The parsed mesh node
+    /// Parse binary or text STL mesh data into a 3D mesh node.
     /// </summary>
     /// <param name="options">A binary STL/GLB parsing request.</param>
     /// <returns>The parsed mesh node</returns>
     public Model.Node3dInput ParseStl(ParseBytesOptions options) => api.ParseStl(new Model.ParseBytesRequest(options.Bytes, options.ParseOptions));
 
     /// <summary>
-    /// The updated 3D object state
+    /// Apply a rotation-flip operation to a sampled 3D object state.
     /// </summary>
     /// <param name="State">The state to update.</param>
     /// <returns>The updated 3D object state</returns>
@@ -123,7 +123,7 @@ public sealed class Object3d
         this.RotationFlip(new Object3dRotationFlipOptions { State = State });
 
     /// <summary>
-    /// The updated 3D object state
+    /// Apply a rotation-flip operation to a sampled 3D object state.
     /// </summary>
     /// <param name="State">The state to update.</param>
     /// <param name="Flip">Whether to negate the rotation.</param>
@@ -132,14 +132,14 @@ public sealed class Object3d
         this.RotationFlip(new Object3dRotationFlipOptions { State = State, Flip = Flip });
 
     /// <summary>
-    /// The updated 3D object state
+    /// Apply a rotation-flip operation to a sampled 3D object state.
     /// </summary>
     /// <param name="options">An `Object3d.rotationFlip` request: optionally negates a state's rotation.</param>
     /// <returns>The updated 3D object state</returns>
     public Model.Object3dState RotationFlip(Object3dRotationFlipOptions options) => api.RotationFlip(new Model.Object3dRotationFlipRequest(options.Flip, options.State));
 
     /// <summary>
-    /// The sampled 3D object state
+    /// Sample a 3D object node's world transform, opacity and depth state at a time.
     /// </summary>
     /// <param name="Node">The node to sample.</param>
     /// <param name="Time">The sample time in milliseconds.</param>
@@ -148,7 +148,7 @@ public sealed class Object3d
         this.StateAt(new Object3dStateOptions { Node = Node, Time = Time });
 
     /// <summary>
-    /// The sampled 3D object state
+    /// Sample a 3D object node's world transform, opacity and depth state at a time.
     /// </summary>
     /// <param name="options">A request to sample a 3D node.</param>
     /// <returns>The sampled 3D object state</returns>

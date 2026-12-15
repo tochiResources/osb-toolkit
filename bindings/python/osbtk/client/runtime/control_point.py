@@ -22,7 +22,7 @@ class ControlPoint:
 
     @overload
     def bpm(self, controlPoint: ControlPoint) -> float:
-        """The BPM for the control point
+        """Return the control point's effective beats per minute.
 
         Args:
             controlPoint: The control point value.
@@ -34,7 +34,7 @@ class ControlPoint:
 
     @overload
     def bpm(self, options: ControlPointValueOptions) -> float:
-        """The BPM for the control point
+        """Return the control point's effective beats per minute.
 
         Args:
             options: A `ControlPoint.*` value query.
@@ -45,7 +45,7 @@ class ControlPoint:
         ...
 
     def bpm(self, *args: object, **kwargs: object) -> float:
-        """The BPM for the control point
+        """Return the control point's effective beats per minute.
 
         Returns:
             The BPM for the control point
@@ -55,7 +55,7 @@ class ControlPoint:
 
     @overload
     def is_inherited(self, controlPoint: ControlPoint) -> bool:
-        """Whether the control point is inherited
+        """Return whether the control point is inherited rather than a red timing point.
 
         Args:
             controlPoint: The control point value.
@@ -67,7 +67,7 @@ class ControlPoint:
 
     @overload
     def is_inherited(self, options: ControlPointValueOptions) -> bool:
-        """Whether the control point is inherited
+        """Return whether the control point is inherited rather than a red timing point.
 
         Args:
             options: A `ControlPoint.*` value query.
@@ -78,7 +78,7 @@ class ControlPoint:
         ...
 
     def is_inherited(self, *args: object, **kwargs: object) -> bool:
-        """Whether the control point is inherited
+        """Return whether the control point is inherited rather than a red timing point.
 
         Returns:
             Whether the control point is inherited

@@ -38,7 +38,7 @@ public final class ImageGen {
     }
 
     /**
-     * The packed atlas
+     * Pack frame images into a sprite atlas and return its frames and output metadata.
      *
      * @param maxWidth The maximum atlas width in pixels.
      * @param output The atlas output path.
@@ -51,7 +51,7 @@ public final class ImageGen {
     }
 
     /**
-     * The packed atlas
+     * Pack frame images into a sprite atlas and return its frames and output metadata.
      *
      * @param maxWidth The maximum atlas width in pixels.
      * @param output The atlas output path.
@@ -65,7 +65,7 @@ public final class ImageGen {
     }
 
     /**
-     * The packed atlas
+     * Pack frame images into a sprite atlas and return its frames and output metadata.
      *
      * @param options A sprite-atlas packing request.
      *
@@ -80,7 +80,7 @@ public final class ImageGen {
     }
 
     /**
-     * The rendered image's metadata
+     * Render vector shapes into an image and return its dimensions and metadata.
      *
      * @param width The canvas width in pixels.
      * @param height The canvas height in pixels.
@@ -94,7 +94,7 @@ public final class ImageGen {
     }
 
     /**
-     * The rendered image's metadata
+     * Render vector shapes into an image and return its dimensions and metadata.
      *
      * @param width The canvas width in pixels.
      * @param height The canvas height in pixels.
@@ -109,7 +109,7 @@ public final class ImageGen {
     }
 
     /**
-     * The rendered image's metadata
+     * Render vector shapes into an image and return its dimensions and metadata.
      *
      * @param width The canvas width in pixels.
      * @param height The canvas height in pixels.
@@ -125,7 +125,7 @@ public final class ImageGen {
     }
 
     /**
-     * The rendered image's metadata
+     * Render vector shapes into an image and return its dimensions and metadata.
      *
      * @param options A shape-rendering request: a canvas, a background and a shape list.
      *

@@ -27,7 +27,7 @@ public sealed class Parsing
     public static bool InstanceOf(object value) => value is Parsing;
 
     /// <summary>
-    /// The serialized .osu text
+    /// Serialize a beatmap model back to .osu text.
     /// </summary>
     /// <param name="Beatmap">The beatmap to serialize.</param>
     /// <returns>The serialized .osu text</returns>
@@ -35,14 +35,14 @@ public sealed class Parsing
         this.ExportOsu(new ExportOsuOptions { Beatmap = Beatmap });
 
     /// <summary>
-    /// The serialized .osu text
+    /// Serialize a beatmap model back to .osu text.
     /// </summary>
     /// <param name="options">A request to export a beatmap as `.osu` text.</param>
     /// <returns>The serialized .osu text</returns>
     public Model.ExportOsuResult ExportOsu(ExportOsuOptions options) => api.ExportOsu(new Model.ExportOsuRequest(options.Beatmap));
 
     /// <summary>
-    /// The written archive manifest
+    /// Pack the listed files into an .osz archive and return its manifest.
     /// </summary>
     /// <param name="Files">The files to pack (they are stored under their base names).</param>
     /// <param name="Output">The output `.osz` path.</param>
@@ -51,14 +51,14 @@ public sealed class Parsing
         this.ExportOsz(new OszExportOptions { Files = Files, Output = Output });
 
     /// <summary>
-    /// The written archive manifest
+    /// Pack the listed files into an .osz archive and return its manifest.
     /// </summary>
     /// <param name="options">An `.osz` export request.</param>
     /// <returns>The written archive manifest</returns>
     public Model.OszManifest ExportOsz(OszExportOptions options) => api.ExportOsz(new Model.OszExportRequest(options.Files, options.Output));
 
     /// <summary>
-    /// The extracted archive manifest
+    /// Extract an .osz archive into a directory and return its manifest.
     /// </summary>
     /// <param name="OutputDir">The directory to extract into.</param>
     /// <param name="Path">The `.osz` path.</param>
@@ -67,14 +67,14 @@ public sealed class Parsing
         this.ImportOsz(new OszImportOptions { OutputDir = OutputDir, Path = Path });
 
     /// <summary>
-    /// The extracted archive manifest
+    /// Extract an .osz archive into a directory and return its manifest.
     /// </summary>
     /// <param name="options">An `.osz` import request.</param>
     /// <returns>The extracted archive manifest</returns>
     public Model.OszManifest ImportOsz(OszImportOptions options) => api.ImportOsz(new Model.OszImportRequest(options.OutputDir, options.Path));
 
     /// <summary>
-    /// The storyboard summary
+    /// Parse .osb storyboard text into a sprite-count summary.
     /// </summary>
     /// <param name="Text">The text payload.</param>
     /// <returns>The storyboard summary</returns>
@@ -82,14 +82,14 @@ public sealed class Parsing
         this.ParseOsb(new TextOptions { Text = Text });
 
     /// <summary>
-    /// The storyboard summary
+    /// Parse .osb storyboard text into a sprite-count summary.
     /// </summary>
     /// <param name="options">A request carrying a block of text (an effect script, `.osu` or `.osb`).</param>
     /// <returns>The storyboard summary</returns>
     public Model.ParseOsbResult ParseOsb(TextOptions options) => api.ParseOsb(new Model.TextRequest(options.Text));
 
     /// <summary>
-    /// The parsed beatmap
+    /// Parse .osu beatmap text into the typed beatmap model.
     /// </summary>
     /// <param name="Text">The text payload.</param>
     /// <returns>The parsed beatmap</returns>
@@ -97,14 +97,14 @@ public sealed class Parsing
         this.ParseOsu(new TextOptions { Text = Text });
 
     /// <summary>
-    /// The parsed beatmap
+    /// Parse .osu beatmap text into the typed beatmap model.
     /// </summary>
     /// <param name="options">A request carrying a block of text (an effect script, `.osu` or `.osb`).</param>
     /// <returns>The parsed beatmap</returns>
     public Model.Beatmap ParseOsu(TextOptions options) => api.ParseOsu(new Model.TextRequest(options.Text));
 
     /// <summary>
-    /// The parsed beatmap
+    /// Parse a .osu beatmap file into the typed beatmap model.
     /// </summary>
     /// <param name="Path">The input file path.</param>
     /// <returns>The parsed beatmap</returns>
@@ -112,14 +112,14 @@ public sealed class Parsing
         this.ParseOsuFile(new PathOptions { Path = Path });
 
     /// <summary>
-    /// The parsed beatmap
+    /// Parse a .osu beatmap file into the typed beatmap model.
     /// </summary>
     /// <param name="options">A request carrying a single file path.</param>
     /// <returns>The parsed beatmap</returns>
     public Model.Beatmap ParseOsuFile(PathOptions options) => api.ParseOsuFile(new Model.PathRequest(options.Path));
 
     /// <summary>
-    /// The simplified polyline
+    /// Simplify a polyline with Douglas-Peucker tolerance.
     /// </summary>
     /// <param name="Points">The polyline to simplify.</param>
     /// <param name="Tolerance">The maximum deviation to allow.</param>
@@ -128,7 +128,7 @@ public sealed class Parsing
         this.Simplify(new SimplifyOptions { Points = Points, Tolerance = Tolerance });
 
     /// <summary>
-    /// The simplified polyline
+    /// Simplify a polyline with Douglas-Peucker tolerance.
     /// </summary>
     /// <param name="options">A Douglas-Peucker simplification request.</param>
     /// <returns>The simplified polyline</returns>

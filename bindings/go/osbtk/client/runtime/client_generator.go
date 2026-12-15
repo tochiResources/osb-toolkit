@@ -24,7 +24,7 @@ func IsGenerator(value any) bool {
 	return ok
 }
 
-// AddDependency: Acknowledged
+// AddDependency: Register a project-relative path as a generator dependency for host watching.
 //
 // ctx: The request context.
 // options: A request carrying a single file path.
@@ -36,7 +36,7 @@ func (c *Generator) AddDependency(ctx context.Context, options osbClient.PathOpt
 	return resp, err
 }
 
-// AudioDuration: The loaded audio duration in milliseconds
+// AudioDuration: Return the duration of the runtime's loaded audio in milliseconds.
 //
 // ctx: The request context.
 //
@@ -49,7 +49,7 @@ func (c *Generator) AudioDuration(ctx context.Context) (float64, *http.Response,
 	return value.AudioDuration, resp, nil
 }
 
-// Beatmap: The loaded beatmap, or null
+// Beatmap: Return the currently selected beatmap, or null when none is loaded.
 //
 // ctx: The request context.
 //
@@ -58,7 +58,7 @@ func (c *Generator) Beatmap(ctx context.Context) (*osbtk.Beatmap, *http.Response
 	return c.api.Beatmap(ctx).Execute()
 }
 
-// BeatmapCount: The number of loaded beatmaps
+// BeatmapCount: Return the number of beatmaps loaded into the generator context.
 //
 // ctx: The request context.
 //
@@ -71,7 +71,7 @@ func (c *Generator) BeatmapCount(ctx context.Context) (float64, *http.Response, 
 	return value.Value, resp, nil
 }
 
-// Beatmaps: The loaded beatmaps
+// Beatmaps: Return every beatmap loaded into the generator context.
 //
 // ctx: The request context.
 //
@@ -80,7 +80,7 @@ func (c *Generator) Beatmaps(ctx context.Context) (*osbtk.BeatmapsResult, *http.
 	return c.api.Beatmaps(ctx).Execute()
 }
 
-// BeginTransaction: Acknowledged
+// BeginTransaction: Snapshot the current storyboard so later changes can be rolled back.
 //
 // ctx: The request context.
 //
@@ -90,7 +90,7 @@ func (c *Generator) BeginTransaction(ctx context.Context) (*http.Response, error
 	return resp, err
 }
 
-// CommitTransaction: Whether a transaction was committed
+// CommitTransaction: Accept the most recent transaction snapshot and keep its changes.
 //
 // ctx: The request context.
 //
@@ -103,7 +103,7 @@ func (c *Generator) CommitTransaction(ctx context.Context) (bool, *http.Response
 	return value.Value, resp, nil
 }
 
-// ConfigureContext: The updated generator context metadata
+// ConfigureContext: Update the generator context paths, name, storyboard folder and RNG seed.
 //
 // ctx: The request context.
 // options: Configure generator context paths and metadata.
@@ -135,7 +135,7 @@ func (c *Generator) ConfigureContext(ctx context.Context, options osbClient.Gene
 	return c.api.ConfigureContext(ctx).GeneratorContextRequest(*body).Execute()
 }
 
-// ContextInfo: The generator context metadata
+// ContextInfo: Return the generator context metadata, log and tracked dependencies.
 //
 // ctx: The request context.
 //
@@ -144,7 +144,7 @@ func (c *Generator) ContextInfo(ctx context.Context) (*osbtk.GeneratorContextInf
 	return c.api.ContextInfo(ctx).Execute()
 }
 
-// ControlPointAt: The active control point, or null
+// ControlPointAt: Return the control point active in the loaded beatmap at a time.
 //
 // ctx: The request context.
 // options: A time query.
@@ -155,7 +155,7 @@ func (c *Generator) ControlPointAt(ctx context.Context, options osbClient.TimeOp
 	return c.api.ControlPointAt(ctx).TimeRequest(*body).Execute()
 }
 
-// ControlPoints: The active beatmap's control points
+// ControlPoints: Return all control points from the loaded beatmap.
 //
 // ctx: The request context.
 //
@@ -164,7 +164,7 @@ func (c *Generator) ControlPoints(ctx context.Context) (*osbtk.ControlPointsResu
 	return c.api.ControlPoints(ctx).Execute()
 }
 
-// CreateCamera: A new 2D or 3D camera value
+// CreateCamera: Create a 2D or 3D camera reference value for use in a scene.
 //
 // ctx: The request context.
 // options: A `Generator.createCamera` request.
@@ -178,14 +178,32 @@ func (c *Generator) CreateCamera(ctx context.Context, options osbClient.Generato
 	return c.api.CreateCamera(ctx).GeneratorCameraCreateRequest(*body).Execute()
 }
 
-// CreateLayer: The layer handle
+// CreateGroup: Create an anonymous nested child group beneath the specified parent layer or group.
 //
 // ctx: The request context.
-// options: Resolve (or create) a layer by name.
+// options: A `Generator.createGroup` request.
+//
+// returns: The new group handle
+func (c *Generator) CreateGroup(ctx context.Context, options osbClient.GeneratorGroupOptions) (int32, *http.Response, error) {
+	body := osbtk.NewGeneratorGroupRequest(options.Parent)
+	value, resp, err := c.api.CreateGroup(ctx).GeneratorGroupRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Layer, resp, nil
+}
+
+// CreateLayer: Create a named layer with an optional osu! layer assignment and reject duplicate names.
+//
+// ctx: The request context.
+// options: Create or resolve a layer by name.
 //
 // returns: The layer handle
 func (c *Generator) CreateLayer(ctx context.Context, options osbClient.LayerHandleOptions) (int32, *http.Response, error) {
 	body := osbtk.NewLayerHandleRequest(options.Name)
+	if options.OsbLayer != nil {
+		body.SetOsbLayer(*options.OsbLayer)
+	}
 	value, resp, err := c.api.CreateLayer(ctx).LayerHandleRequest(*body).Execute()
 	if err != nil {
 		return 0, resp, err
@@ -193,7 +211,7 @@ func (c *Generator) CreateLayer(ctx context.Context, options osbClient.LayerHand
 	return value.Layer, resp, nil
 }
 
-// CreateLine: A new 3D line node
+// CreateLine: Create a 3D line node referencing a line texture and optional thickness metadata.
 //
 // ctx: The request context.
 // options: A `Line3d.create` request.
@@ -210,7 +228,7 @@ func (c *Generator) CreateLine(ctx context.Context, options osbClient.Line3dCrea
 	return c.api.CreateLine(ctx).Line3dCreateRequest(*body).Execute()
 }
 
-// CreateMesh: A new 3D mesh node
+// CreateMesh: Create a 3D mesh node referencing a mesh texture and optional bitmap size.
 //
 // ctx: The request context.
 // options: A `Mesh3d.create` request.
@@ -224,7 +242,7 @@ func (c *Generator) CreateMesh(ctx context.Context, options osbClient.Mesh3dCrea
 	return c.api.CreateMesh(ctx).Mesh3dCreateRequest(*body).Execute()
 }
 
-// CreateNode: A new 2D or 3D node value
+// CreateNode: Create a 2D or 3D scene node value of the requested dimension.
 //
 // ctx: The request context.
 // options: A `Generator.createNode` request.
@@ -241,7 +259,7 @@ func (c *Generator) CreateNode(ctx context.Context, options osbClient.GeneratorN
 	return c.api.CreateNode(ctx).GeneratorNodeCreateRequest(*body).Execute()
 }
 
-// CreateScene: An empty scene value
+// CreateScene: Create an empty 2D or 3D scene value for building a baked storyboard.
 //
 // ctx: The request context.
 // options: A `Generator.createScene` request: the scene dimension.
@@ -252,22 +270,7 @@ func (c *Generator) CreateScene(ctx context.Context, options osbClient.SceneCrea
 	return c.api.CreateScene(ctx).SceneCreateRequest(*body).Execute()
 }
 
-// CreateSegment: The new segment handle
-//
-// ctx: The request context.
-// options: A `Generator.createSegment` request.
-//
-// returns: The new segment handle
-func (c *Generator) CreateSegment(ctx context.Context, options osbClient.GeneratorSegmentOptions) (int32, *http.Response, error) {
-	body := osbtk.NewGeneratorSegmentRequest(options.Parent)
-	value, resp, err := c.api.CreateSegment(ctx).GeneratorSegmentRequest(*body).Execute()
-	if err != nil {
-		return 0, resp, err
-	}
-	return value.Layer, resp, nil
-}
-
-// CreateSprite: A new 2D or 3D sprite node value
+// CreateSprite: Create a 2D or 3D sprite node value of the requested dimension.
 //
 // ctx: The request context.
 // options: A `Generator.createSprite` request.
@@ -287,7 +290,7 @@ func (c *Generator) CreateSprite(ctx context.Context, options osbClient.Generato
 	return c.api.CreateSprite(ctx).GeneratorSpriteCreateRequest(*body).Execute()
 }
 
-// CreateTriangle: A new 3D triangle node
+// CreateTriangle: Create a 3D triangle node referencing a triangle texture.
 //
 // ctx: The request context.
 // options: A `Triangle3d.create` request.
@@ -304,7 +307,7 @@ func (c *Generator) CreateTriangle(ctx context.Context, options osbClient.Triang
 	return c.api.CreateTriangle(ctx).Triangle3dCreateRequest(*body).Execute()
 }
 
-// CreateWorld: An empty world value
+// CreateWorld: Create an empty world value for composing scene geometry.
 //
 // ctx: The request context.
 // options: A `Generator.createScene` request: the scene dimension.
@@ -315,7 +318,7 @@ func (c *Generator) CreateWorld(ctx context.Context, options osbClient.SceneCrea
 	return c.api.CreateWorld(ctx).SceneCreateRequest(*body).Execute()
 }
 
-// Generate: The built storyboard model
+// Generate: Build and return the storyboard model authored through the generator runtime.
 //
 // ctx: The request context.
 //
@@ -324,7 +327,7 @@ func (c *Generator) Generate(ctx context.Context) (*osbtk.Storyboard, *http.Resp
 	return c.api.Generate(ctx).Execute()
 }
 
-// GenerateScene: The baked storyboard model
+// GenerateScene: Bake a 2D or 3D scene into a storyboard model.
 //
 // ctx: The request context.
 // options: A `Generator.generateScene` request: the scene to bake.
@@ -335,7 +338,7 @@ func (c *Generator) GenerateScene(ctx context.Context, options osbClient.SceneGe
 	return c.api.GenerateScene(ctx).SceneGenerateRequest(*body).Execute()
 }
 
-// GetBeatmap: The named beatmap, or null
+// GetBeatmap: Return a loaded beatmap by difficulty name, or null when it is missing.
 //
 // ctx: The request context.
 // options: A request naming a beatmap difficulty.
@@ -346,7 +349,7 @@ func (c *Generator) GetBeatmap(ctx context.Context, options osbClient.BeatmapNam
 	return c.api.GetBeatmap(ctx).BeatmapNameRequest(*body).Execute()
 }
 
-// GetBitmap: The image dimensions at an arbitrary path
+// GetBitmap: Read image dimensions and metadata from an arbitrary file path.
 //
 // ctx: The request context.
 // options: A request carrying a single file path.
@@ -357,7 +360,7 @@ func (c *Generator) GetBitmap(ctx context.Context, options osbClient.PathOptions
 	return c.api.GetBitmap(ctx).PathRequest(*body).Execute()
 }
 
-// GetFft: The FFT magnitudes
+// GetFft: Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
 //
 // ctx: The request context.
 // options: An FFT request against the runtime's loaded audio.
@@ -392,7 +395,7 @@ func (c *Generator) GetFft(ctx context.Context, options osbClient.GetFftOptions)
 	return c.api.GetFft(ctx).GetFftRequest(*body).Execute()
 }
 
-// GetFftFrequency: The FFT frequency in hertz
+// GetFftFrequency: Return the dominant or custom FFT frequency for the loaded audio.
 //
 // ctx: The request context.
 // options: Query the FFT frequency for an audio path or custom override.
@@ -413,14 +416,17 @@ func (c *Generator) GetFftFrequency(ctx context.Context, options osbClient.FftFr
 	return value.Value, resp, nil
 }
 
-// GetLayer: The layer handle
+// GetLayer: Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
 //
 // ctx: The request context.
-// options: Resolve (or create) a layer by name.
+// options: Create or resolve a layer by name.
 //
 // returns: The layer handle
 func (c *Generator) GetLayer(ctx context.Context, options osbClient.LayerHandleOptions) (int32, *http.Response, error) {
 	body := osbtk.NewLayerHandleRequest(options.Name)
+	if options.OsbLayer != nil {
+		body.SetOsbLayer(*options.OsbLayer)
+	}
 	value, resp, err := c.api.GetLayer(ctx).LayerHandleRequest(*body).Execute()
 	if err != nil {
 		return 0, resp, err
@@ -428,7 +434,7 @@ func (c *Generator) GetLayer(ctx context.Context, options osbClient.LayerHandleO
 	return value.Layer, resp, nil
 }
 
-// GetMapsetBitmap: The mapset image dimensions
+// GetMapsetBitmap: Read image dimensions from a path relative to the mapset root.
 //
 // ctx: The request context.
 // options: A request carrying a single file path.
@@ -439,7 +445,7 @@ func (c *Generator) GetMapsetBitmap(ctx context.Context, options osbClient.PathO
 	return c.api.GetMapsetBitmap(ctx).PathRequest(*body).Execute()
 }
 
-// GetProjectBitmap: The project image dimensions
+// GetProjectBitmap: Read image dimensions from a path relative to the project root.
 //
 // ctx: The request context.
 // options: A request carrying a single file path.
@@ -450,7 +456,7 @@ func (c *Generator) GetProjectBitmap(ctx context.Context, options osbClient.Path
 	return c.api.GetProjectBitmap(ctx).PathRequest(*body).Execute()
 }
 
-// HitObjects: The active beatmap's hit objects
+// HitObjects: Return the hit objects from the loaded beatmap.
 //
 // ctx: The request context.
 //
@@ -459,7 +465,7 @@ func (c *Generator) HitObjects(ctx context.Context) (*osbtk.HitObjectsResult, *h
 	return c.api.HitObjects(ctx).Execute()
 }
 
-// ImportOsb: The sprite count after import
+// ImportOsb: Import .osb storyboard text into the active storyboard and return its sprite count.
 //
 // ctx: The request context.
 // options: A request carrying a block of text (an effect script, `.osu` or `.osb`).
@@ -474,7 +480,7 @@ func (c *Generator) ImportOsb(ctx context.Context, options osbClient.TextOptions
 	return value.SpriteCount, resp, nil
 }
 
-// IsWatched: Whether the path is a registered dependency
+// IsWatched: Return whether a path is registered as a generator dependency.
 //
 // ctx: The request context.
 // options: A request carrying a single file path.
@@ -489,14 +495,17 @@ func (c *Generator) IsWatched(ctx context.Context, options osbClient.PathOptions
 	return value.Value, resp, nil
 }
 
-// LayerHandle: The layer handle
+// LayerHandle: Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
 //
 // ctx: The request context.
-// options: Resolve (or create) a layer by name.
+// options: Create or resolve a layer by name.
 //
 // returns: The layer handle
 func (c *Generator) LayerHandle(ctx context.Context, options osbClient.LayerHandleOptions) (int32, *http.Response, error) {
 	body := osbtk.NewLayerHandleRequest(options.Name)
+	if options.OsbLayer != nil {
+		body.SetOsbLayer(*options.OsbLayer)
+	}
 	value, resp, err := c.api.LayerHandle(ctx).LayerHandleRequest(*body).Execute()
 	if err != nil {
 		return 0, resp, err
@@ -504,7 +513,7 @@ func (c *Generator) LayerHandle(ctx context.Context, options osbClient.LayerHand
 	return value.Layer, resp, nil
 }
 
-// LoadAudio: The loaded audio duration in milliseconds
+// LoadAudio: Load a WAV audio file into the generator context and return its duration.
 //
 // ctx: The request context.
 // options: A request carrying a single file path.
@@ -519,7 +528,7 @@ func (c *Generator) LoadAudio(ctx context.Context, options osbClient.PathOptions
 	return value.AudioDuration, resp, nil
 }
 
-// LoadBeatmap: A summary of the loaded beatmap
+// LoadBeatmap: Parse .osu text and make it the active beatmap.
 //
 // ctx: The request context.
 // options: A request carrying a block of text (an effect script, `.osu` or `.osb`).
@@ -530,7 +539,7 @@ func (c *Generator) LoadBeatmap(ctx context.Context, options osbClient.TextOptio
 	return c.api.LoadBeatmap(ctx).TextRequest(*body).Execute()
 }
 
-// LoadBeatmapFile: A summary of the loaded beatmap
+// LoadBeatmapFile: Parse a .osu file and make it the active beatmap.
 //
 // ctx: The request context.
 // options: A request carrying a single file path.
@@ -541,7 +550,7 @@ func (c *Generator) LoadBeatmapFile(ctx context.Context, options osbClient.PathO
 	return c.api.LoadBeatmapFile(ctx).PathRequest(*body).Execute()
 }
 
-// LoadMapset: The beatmaps loaded from the mapset directory
+// LoadMapset: Load every .osu file from a mapset directory into the context.
 //
 // ctx: The request context.
 // options: A request carrying a single file path.
@@ -552,7 +561,7 @@ func (c *Generator) LoadMapset(ctx context.Context, options osbClient.PathOption
 	return c.api.LoadMapset(ctx).PathRequest(*body).Execute()
 }
 
-// Log: Acknowledged
+// Log: Append a line to the generator log.
 //
 // ctx: The request context.
 // options: A request carrying a block of text (an effect script, `.osu` or `.osb`).
@@ -564,7 +573,7 @@ func (c *Generator) Log(ctx context.Context, options osbClient.TextOptions) (*ht
 	return resp, err
 }
 
-// LogText: The generator log text
+// LogText: Return the accumulated generator log text.
 //
 // ctx: The request context.
 //
@@ -577,7 +586,7 @@ func (c *Generator) LogText(ctx context.Context) (string, *http.Response, error)
 	return value.Value, resp, nil
 }
 
-// Random: A deterministic random value
+// Random: Return a deterministic random number in the requested range.
 //
 // ctx: The request context.
 // options: A deterministic random request.
@@ -592,7 +601,7 @@ func (c *Generator) Random(ctx context.Context, options osbClient.RandomOptions)
 	return value.Value, resp, nil
 }
 
-// RandomInt: A deterministic random integer in min..max
+// RandomInt: Return a deterministic random 64-bit integer in the requested range.
 //
 // ctx: The request context.
 // options: An integer random request (`min..max` with an exclusive upper bound).
@@ -603,7 +612,7 @@ func (c *Generator) RandomInt(ctx context.Context, options osbClient.RandomIntOp
 	return c.api.RandomInt(ctx).RandomIntRequest(*body).Execute()
 }
 
-// RandomSeed: The current RNG seed
+// RandomSeed: Return the current deterministic RNG seed.
 //
 // ctx: The request context.
 //
@@ -612,7 +621,7 @@ func (c *Generator) RandomSeed(ctx context.Context) (*osbtk.SeedResult, *http.Re
 	return c.api.RandomSeed(ctx).Execute()
 }
 
-// ReadMapsetFile: The mapset file's text contents
+// ReadMapsetFile: Read a text file relative to the mapset root.
 //
 // ctx: The request context.
 // options: A request carrying a single file path.
@@ -627,7 +636,7 @@ func (c *Generator) ReadMapsetFile(ctx context.Context, options osbClient.PathOp
 	return value.Value, resp, nil
 }
 
-// ReadProjectFile: The project file's text contents
+// ReadProjectFile: Read a text file relative to the project root.
 //
 // ctx: The request context.
 // options: A request carrying a single file path.
@@ -642,7 +651,7 @@ func (c *Generator) ReadProjectFile(ctx context.Context, options osbClient.PathO
 	return value.Value, resp, nil
 }
 
-// RollbackTransaction: Whether a transaction was rolled back
+// RollbackTransaction: Restore the storyboard to the most recent transaction snapshot.
 //
 // ctx: The request context.
 //
@@ -655,7 +664,7 @@ func (c *Generator) RollbackTransaction(ctx context.Context) (bool, *http.Respon
 	return value.Value, resp, nil
 }
 
-// Seed: The applied RNG seed
+// Seed: Set the generator's deterministic RNG seed and return it.
 //
 // ctx: The request context.
 // options: Set the deterministic RNG seed.
@@ -666,7 +675,7 @@ func (c *Generator) Seed(ctx context.Context, options osbClient.RandomSeedOption
 	return c.api.Seed(ctx).RandomSeedRequest(*body).Execute()
 }
 
-// SelectBeatmap: Whether a beatmap with the name exists and is now active
+// SelectBeatmap: Select a loaded beatmap by difficulty name and report whether it exists.
 //
 // ctx: The request context.
 // options: A request naming a beatmap difficulty.
@@ -681,7 +690,7 @@ func (c *Generator) SelectBeatmap(ctx context.Context, options osbClient.Beatmap
 	return value.Value, resp, nil
 }
 
-// SetLog: Acknowledged
+// SetLog: Replace the generator log text.
 //
 // ctx: The request context.
 // options: A request carrying a block of text (an effect script, `.osu` or `.osb`).
@@ -693,7 +702,7 @@ func (c *Generator) SetLog(ctx context.Context, options osbClient.TextOptions) (
 	return resp, err
 }
 
-// SpriteCount: The storyboard sprite count
+// SpriteCount: Return the number of sprites in the generated storyboard.
 //
 // ctx: The request context.
 //
@@ -706,7 +715,7 @@ func (c *Generator) SpriteCount(ctx context.Context) (int32, *http.Response, err
 	return value.SpriteCount, resp, nil
 }
 
-// Storyboard: The built storyboard model
+// Storyboard: Return the current storyboard model built by the generator.
 //
 // ctx: The request context.
 //
@@ -715,7 +724,7 @@ func (c *Generator) Storyboard(ctx context.Context) (*osbtk.Storyboard, *http.Re
 	return c.api.Storyboard(ctx).Execute()
 }
 
-// TimingPointAt: The active red timing point
+// TimingPointAt: Return the red timing point active in the loaded beatmap at a time.
 //
 // ctx: The request context.
 // options: A time query.
@@ -726,7 +735,7 @@ func (c *Generator) TimingPointAt(ctx context.Context, options osbClient.TimeOpt
 	return c.api.TimingPointAt(ctx).TimeRequest(*body).Execute()
 }
 
-// TimingPoints: The active beatmap's red timing points
+// TimingPoints: Return the red timing points from the loaded beatmap.
 //
 // ctx: The request context.
 //
@@ -735,7 +744,7 @@ func (c *Generator) TimingPoints(ctx context.Context) (*osbtk.TimingPointsResult
 	return c.api.TimingPoints(ctx).Execute()
 }
 
-// TimingTicks: The timing ticks in the requested range
+// TimingTicks: Generate timing ticks over a span using the loaded beatmap.
 //
 // ctx: The request context.
 // options: A runtime `Generator.timingTicks` request against the active beatmap.

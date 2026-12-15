@@ -5,6 +5,7 @@ export { Camera2d } from './Camera2d';
 export { Camera3d } from './Camera3d';
 export { ControlPoint } from './ControlPoint';
 export { Generator } from './Generator';
+export { Group } from './Group';
 export { Helpers } from './Helpers';
 export { Layer } from './Layer';
 export { Line2d } from './Line2d';

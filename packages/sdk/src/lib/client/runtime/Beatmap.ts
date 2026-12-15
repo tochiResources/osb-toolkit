@@ -26,7 +26,7 @@ export class Beatmap {
     }
 
     /**
-     * The beat duration at the time
+     * Return the beat duration in milliseconds from the timing point active at a time.
      *
      * @returns The beat duration at the time
      */
@@ -35,7 +35,7 @@ export class Beatmap {
     }
 
     /**
-     * The BPM at the time
+     * Return the beats per minute from the timing point active at a time.
      *
      * @returns The BPM at the time
      */
@@ -44,7 +44,7 @@ export class Beatmap {
     }
 
     /**
-     * The active control point, if any
+     * Return the control point active at a time, or no result when none applies.
      *
      * @returns The active control point, if any
      */
@@ -53,7 +53,7 @@ export class Beatmap {
     }
 
     /**
-     * The beatmap's control points
+     * Return every timing and inherited control point in playback order.
      *
      * @returns The beatmap's control points
      */
@@ -62,7 +62,7 @@ export class Beatmap {
     }
 
     /**
-     * The scaled difficulty value
+     * Scale a difficulty setting between min, mid and max across difficulty 0..10.
      *
      * @param difficulty The difficulty setting value in `0..=10`.
      * @param max The output value at difficulty `10`.
@@ -73,7 +73,7 @@ export class Beatmap {
      */
     async difficultyRange(difficulty: number, max: number, mid: number, min: number): Promise<number>;
     /**
-     * The scaled difficulty value
+     * Scale a difficulty setting between min, mid and max across difficulty 0..10.
      *
      * @param options A `Beatmap.difficultyRange` request.
      *
@@ -81,7 +81,7 @@ export class Beatmap {
      */
     async difficultyRange(options: DifficultyRangeOptions): Promise<number>;
     /**
-     * The scaled difficulty value
+     * Scale a difficulty setting between min, mid and max across difficulty 0..10.
      *
      * @param options A `Beatmap.difficultyRange` request.
      *
@@ -95,7 +95,7 @@ export class Beatmap {
     }
 
     /**
-     * The number of hit objects
+     * Return the number of hit objects in the beatmap.
      *
      * @returns The number of hit objects
      */
@@ -104,7 +104,7 @@ export class Beatmap {
     }
 
     /**
-     * The beatmap's hit objects
+     * Return the beatmap's hit objects with their geometry, timing and sample data.
      *
      * @returns The beatmap's hit objects
      */
@@ -113,7 +113,7 @@ export class Beatmap {
     }
 
     /**
-     * The beatmap model
+     * Return the beatmap's metadata, timing points and hit objects.
      *
      * @returns The beatmap model
      */
@@ -122,7 +122,7 @@ export class Beatmap {
     }
 
     /**
-     * The active red timing point
+     * Return the red (uninherited) timing point active at a time.
      *
      * @returns The active red timing point
      */
@@ -131,7 +131,7 @@ export class Beatmap {
     }
 
     /**
-     * The beatmap's red timing points
+     * Return all red timing points in the beatmap.
      *
      * @returns The beatmap's red timing points
      */
@@ -140,7 +140,7 @@ export class Beatmap {
     }
 
     /**
-     * The timing ticks in the requested range
+     * Generate snap ticks across a time range using the beatmap's timing points.
      *
      * @returns The timing ticks in the requested range
      */

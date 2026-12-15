@@ -23,7 +23,7 @@ var _ MappedNullable = &CreateSampleRequest{}
 type CreateSampleRequest struct {
 	// The target layer name (omitted when `layerHandle` is set).
 	Layer NullableString `json:"layer,omitempty"`
-	// The target segment handle (takes precedence over `layer`).
+	// The target group handle (takes precedence over `layer`).
 	LayerHandle NullableInt32 `json:"layerHandle,omitempty"`
 	// The sample path (relative to the mapset).
 	Path string `json:"path"`

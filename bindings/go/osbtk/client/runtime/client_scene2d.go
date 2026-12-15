@@ -24,7 +24,7 @@ func IsScene2d(value any) bool {
 	return ok
 }
 
-// AddChild: The updated scene
+// AddChild: Append a child node to a 2D scene and return the updated scene.
 //
 // ctx: The request context.
 // options: A `Scene2d.addChild` request: append a node to a scene's root.
@@ -35,7 +35,7 @@ func (c *Scene2d) AddChild(ctx context.Context, options osbClient.Scene2dAddChil
 	return c.api.AddChild(ctx).Scene2dAddChildRequest(*body).Execute()
 }
 
-// CreateCamera: A new 2D camera value
+// CreateCamera: Create an empty 2D camera value for a 2D scene.
 //
 // ctx: The request context.
 //
@@ -44,7 +44,7 @@ func (c *Scene2d) CreateCamera(ctx context.Context) (*osbtk.Camera2dInput, *http
 	return c.api.CreateCamera(ctx).Execute()
 }
 
-// CreateNode: A new group node
+// CreateNode: Create a 2D group node for a scene with an optional layer and name.
 //
 // ctx: The request context.
 // options: A `Scene2d.createNode` request: an empty group node.
@@ -61,7 +61,7 @@ func (c *Scene2d) CreateNode(ctx context.Context, options osbClient.Scene2dCreat
 	return c.api.CreateNode(ctx).Scene2dCreateNodeRequest(*body).Execute()
 }
 
-// CreateSprite: A new sprite node
+// CreateSprite: Create a 2D sprite node for a scene with a texture path, origin and optional position.
 //
 // ctx: The request context.
 // options: A `Scene2d.createSprite` request: a sprite leaf.
@@ -75,7 +75,7 @@ func (c *Scene2d) CreateSprite(ctx context.Context, options osbClient.Scene2dCre
 	return c.api.CreateSprite(ctx).Scene2dCreateSpriteRequest(*body).Execute()
 }
 
-// Generate: The baked 2D storyboard
+// Generate: Bake a 2D scene of animated nodes into a storyboard model.
 //
 // ctx: The request context.
 // options: A `Scene2d.generate` request: a plain 2D scene.
@@ -86,7 +86,7 @@ func (c *Scene2d) Generate(ctx context.Context, options osbClient.Scene2dGenerat
 	return c.api.Generate(ctx).Scene2dGenerateRequest(*body).Execute()
 }
 
-// TimeRange: The scene's keyframed span
+// TimeRange: Return the 2D scene's keyframed time span.
 //
 // ctx: The request context.
 // options: A `Scene2d.timeRange` request: read a scene's keyframed span.

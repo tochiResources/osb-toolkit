@@ -37,7 +37,9 @@ func (r Line3dAPICreateRequest) Execute() (*Node3dInput, *http.Response, error) 
 }
 
 /*
-Create A new 3D line node
+Create Create a 3D line node referencing a line texture with optional origin and bitmap size.
+
+Create a 3D line node referencing a line texture with optional origin and bitmap size.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Line3dAPICreateRequest
@@ -146,7 +148,9 @@ func (r Line3dAPICreateExRequest) Execute() (*Node3dInput, *http.Response, error
 }
 
 /*
-CreateEx A new extended 3D line node
+CreateEx Create an extended 3D line node with separate cap, edge and thickness settings.
+
+Create an extended 3D line node with separate cap, edge and thickness settings.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Line3dAPICreateExRequest

@@ -59,8 +59,9 @@ class MediaAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> MediaInfo:
-        """The encoded video's metadata
+        """Encode an image sequence into a video file and return its media metadata.
 
+        Encode an image sequence into a video file and return its media metadata.
 
         :param encode_video_request: (required)
         :type encode_video_request: EncodeVideoRequest
@@ -125,8 +126,9 @@ class MediaAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[MediaInfo]:
-        """The encoded video's metadata
+        """Encode an image sequence into a video file and return its media metadata.
 
+        Encode an image sequence into a video file and return its media metadata.
 
         :param encode_video_request: (required)
         :type encode_video_request: EncodeVideoRequest
@@ -191,8 +193,9 @@ class MediaAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The encoded video's metadata
+        """Encode an image sequence into a video file and return its media metadata.
 
+        Encode an image sequence into a video file and return its media metadata.
 
         :param encode_video_request: (required)
         :type encode_video_request: EncodeVideoRequest
@@ -329,8 +332,9 @@ class MediaAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> MediaInfo:
-        """The exported video's metadata
+        """Render storyboard text or a model into a video file and return its media metadata.
 
+        Render storyboard text or a model into a video file and return its media metadata.
 
         :param storyboard_video_request: (required)
         :type storyboard_video_request: StoryboardVideoRequest
@@ -395,8 +399,9 @@ class MediaAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[MediaInfo]:
-        """The exported video's metadata
+        """Render storyboard text or a model into a video file and return its media metadata.
 
+        Render storyboard text or a model into a video file and return its media metadata.
 
         :param storyboard_video_request: (required)
         :type storyboard_video_request: StoryboardVideoRequest
@@ -461,8 +466,9 @@ class MediaAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The exported video's metadata
+        """Render storyboard text or a model into a video file and return its media metadata.
 
+        Render storyboard text or a model into a video file and return its media metadata.
 
         :param storyboard_video_request: (required)
         :type storyboard_video_request: StoryboardVideoRequest
@@ -599,8 +605,9 @@ class MediaAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> OkResult:
-        """Acknowledged
+        """Extract the audio track from a media file to the requested output path.
 
+        Extract the audio track from a media file to the requested output path.
 
         :param extract_audio_request: (required)
         :type extract_audio_request: ExtractAudioRequest
@@ -665,8 +672,9 @@ class MediaAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[OkResult]:
-        """Acknowledged
+        """Extract the audio track from a media file to the requested output path.
 
+        Extract the audio track from a media file to the requested output path.
 
         :param extract_audio_request: (required)
         :type extract_audio_request: ExtractAudioRequest
@@ -731,8 +739,9 @@ class MediaAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Acknowledged
+        """Extract the audio track from a media file to the requested output path.
 
+        Extract the audio track from a media file to the requested output path.
 
         :param extract_audio_request: (required)
         :type extract_audio_request: ExtractAudioRequest
@@ -869,8 +878,9 @@ class MediaAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> FrameResult:
-        """The extracted frame count
+        """Extract image frames from a video file and return the frame count.
 
+        Extract image frames from a video file and return the frame count.
 
         :param extract_frames_request: (required)
         :type extract_frames_request: ExtractFramesRequest
@@ -935,8 +945,9 @@ class MediaAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[FrameResult]:
-        """The extracted frame count
+        """Extract image frames from a video file and return the frame count.
 
+        Extract image frames from a video file and return the frame count.
 
         :param extract_frames_request: (required)
         :type extract_frames_request: ExtractFramesRequest
@@ -1001,8 +1012,9 @@ class MediaAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The extracted frame count
+        """Extract image frames from a video file and return the frame count.
 
+        Extract image frames from a video file and return the frame count.
 
         :param extract_frames_request: (required)
         :type extract_frames_request: ExtractFramesRequest
@@ -1139,8 +1151,9 @@ class MediaAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> MediaInfo:
-        """The media metadata
+        """Read a media file's container, stream and duration metadata.
 
+        Read a media file's container, stream and duration metadata.
 
         :param path_request: (required)
         :type path_request: PathRequest
@@ -1205,8 +1218,9 @@ class MediaAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[MediaInfo]:
-        """The media metadata
+        """Read a media file's container, stream and duration metadata.
 
+        Read a media file's container, stream and duration metadata.
 
         :param path_request: (required)
         :type path_request: PathRequest
@@ -1271,8 +1285,9 @@ class MediaAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The media metadata
+        """Read a media file's container, stream and duration metadata.
 
+        Read a media file's container, stream and duration metadata.
 
         :param path_request: (required)
         :type path_request: PathRequest

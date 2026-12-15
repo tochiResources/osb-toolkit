@@ -24,7 +24,7 @@ func IsCamera3d(value any) bool {
 	return ok
 }
 
-// Create: A new 3D camera value
+// Create: Create an empty 3D camera value of the requested kind.
 //
 // ctx: The request context.
 // options: A `Camera3d.create` request.
@@ -38,7 +38,7 @@ func (c *Camera3d) Create(ctx context.Context, options osbClient.Camera3dCreateO
 	return c.api.Create(ctx).Camera3dCreateRequest(*body).Execute()
 }
 
-// LinearizeZ: The linearized depth
+// LinearizeZ: Linearize a normalized device depth value through the camera's clip planes.
 //
 // ctx: The request context.
 // options: A `Camera3d.linearizeZ` request.
@@ -53,7 +53,7 @@ func (c *Camera3d) LinearizeZ(ctx context.Context, options osbClient.Camera3dLin
 	return value.Value, resp, nil
 }
 
-// OpacityAt: The distance fade opacity
+// OpacityAt: Evaluate the camera's near/far distance fade opacity at a depth.
 //
 // ctx: The request context.
 // options: A `Camera3d.opacityAt` request.
@@ -68,7 +68,7 @@ func (c *Camera3d) OpacityAt(ctx context.Context, options osbClient.Camera3dOpac
 	return value.Value, resp, nil
 }
 
-// StateAt: The sampled 3D camera
+// StateAt: Sample a 3D camera's projection and view state at a time.
 //
 // ctx: The request context.
 // options: A request to sample a 3D camera.
@@ -79,7 +79,7 @@ func (c *Camera3d) StateAt(ctx context.Context, options osbClient.Camera3dStateO
 	return c.api.StateAt(ctx).Camera3dStateRequest(*body).Execute()
 }
 
-// ToScreenSpace: The projected screen-space point `(x, y, depth, w)`
+// ToScreenSpace: Project a 3D point through the camera into screen-space x, y, depth and w.
 //
 // ctx: The request context.
 // options: A `Camera3d.toScreenSpace` request.

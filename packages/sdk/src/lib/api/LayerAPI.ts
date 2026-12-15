@@ -34,6 +34,41 @@ import {
     CreateSpriteRequestToJSON,
 } from '../models/CreateSpriteRequest';
 import {
+    type GroupAddIndexRequest,
+    GroupAddIndexRequestFromJSON,
+    GroupAddIndexRequestToJSON,
+} from '../models/GroupAddIndexRequest';
+import {
+    type GroupChangePositionRequest,
+    GroupChangePositionRequestFromJSON,
+    GroupChangePositionRequestToJSON,
+} from '../models/GroupChangePositionRequest';
+import {
+    type GroupCleanResult,
+    GroupCleanResultFromJSON,
+    GroupCleanResultToJSON,
+} from '../models/GroupCleanResult';
+import {
+    type GroupDiscardResult,
+    GroupDiscardResultFromJSON,
+    GroupDiscardResultToJSON,
+} from '../models/GroupDiscardResult';
+import {
+    type GroupIndexesResult,
+    GroupIndexesResultFromJSON,
+    GroupIndexesResultToJSON,
+} from '../models/GroupIndexesResult';
+import {
+    type GroupRequest,
+    GroupRequestFromJSON,
+    GroupRequestToJSON,
+} from '../models/GroupRequest';
+import {
+    type GroupReverseDepthRequest,
+    GroupReverseDepthRequestFromJSON,
+    GroupReverseDepthRequestToJSON,
+} from '../models/GroupReverseDepthRequest';
+import {
     type Handle,
     HandleFromJSON,
     HandleToJSON,
@@ -64,41 +99,6 @@ import {
     SamplesResultToJSON,
 } from '../models/SamplesResult';
 import {
-    type SegmentAddIndexRequest,
-    SegmentAddIndexRequestFromJSON,
-    SegmentAddIndexRequestToJSON,
-} from '../models/SegmentAddIndexRequest';
-import {
-    type SegmentChangePositionRequest,
-    SegmentChangePositionRequestFromJSON,
-    SegmentChangePositionRequestToJSON,
-} from '../models/SegmentChangePositionRequest';
-import {
-    type SegmentCleanResult,
-    SegmentCleanResultFromJSON,
-    SegmentCleanResultToJSON,
-} from '../models/SegmentCleanResult';
-import {
-    type SegmentDiscardResult,
-    SegmentDiscardResultFromJSON,
-    SegmentDiscardResultToJSON,
-} from '../models/SegmentDiscardResult';
-import {
-    type SegmentIndexesResult,
-    SegmentIndexesResultFromJSON,
-    SegmentIndexesResultToJSON,
-} from '../models/SegmentIndexesResult';
-import {
-    type SegmentRequest,
-    SegmentRequestFromJSON,
-    SegmentRequestToJSON,
-} from '../models/SegmentRequest';
-import {
-    type SegmentReverseDepthRequest,
-    SegmentReverseDepthRequestFromJSON,
-    SegmentReverseDepthRequestToJSON,
-} from '../models/SegmentReverseDepthRequest';
-import {
     type SpritesResult,
     SpritesResultFromJSON,
     SpritesResultToJSON,
@@ -108,21 +108,21 @@ export interface ApiLayerAPIAddIndexRequest {
     /**
      * 
      */
-    segmentAddIndexRequest: SegmentAddIndexRequest;
+    groupAddIndexRequest: GroupAddIndexRequest;
 }
 
 export interface ApiLayerAPIChangePositionRequest {
     /**
      * 
      */
-    segmentChangePositionRequest: SegmentChangePositionRequest;
+    groupChangePositionRequest: GroupChangePositionRequest;
 }
 
 export interface ApiLayerAPICleanRequest {
     /**
      * 
      */
-    segmentRequest: SegmentRequest;
+    groupRequest: GroupRequest;
 }
 
 export interface ApiLayerAPICreateAnimationOperationRequest {
@@ -132,18 +132,18 @@ export interface ApiLayerAPICreateAnimationOperationRequest {
     createAnimationRequest: CreateAnimationRequest;
 }
 
+export interface ApiLayerAPICreateGroupRequest {
+    /**
+     * 
+     */
+    groupRequest: GroupRequest;
+}
+
 export interface ApiLayerAPICreateSampleOperationRequest {
     /**
      * 
      */
     createSampleRequest: CreateSampleRequest;
-}
-
-export interface ApiLayerAPICreateSegmentRequest {
-    /**
-     * 
-     */
-    segmentRequest: SegmentRequest;
 }
 
 export interface ApiLayerAPICreateSpriteOperationRequest {
@@ -157,7 +157,7 @@ export interface ApiLayerAPIDiscardRequest {
     /**
      * 
      */
-    segmentRequest: SegmentRequest;
+    groupRequest: GroupRequest;
 }
 
 export interface ApiLayerAPIDiscardSpriteRequest {
@@ -171,42 +171,42 @@ export interface ApiLayerAPIIndexesRequest {
     /**
      * 
      */
-    segmentRequest: SegmentRequest;
+    groupRequest: GroupRequest;
 }
 
 export interface ApiLayerAPIMoveToBottomRequest {
     /**
      * 
      */
-    segmentRequest: SegmentRequest;
+    groupRequest: GroupRequest;
 }
 
 export interface ApiLayerAPIMoveToTopRequest {
     /**
      * 
      */
-    segmentRequest: SegmentRequest;
+    groupRequest: GroupRequest;
 }
 
 export interface ApiLayerAPIReverseDepthRequest {
     /**
      * 
      */
-    segmentReverseDepthRequest: SegmentReverseDepthRequest;
+    groupReverseDepthRequest: GroupReverseDepthRequest;
 }
 
 export interface ApiLayerAPISamplesRequest {
     /**
      * 
      */
-    segmentRequest: SegmentRequest;
+    groupRequest: GroupRequest;
 }
 
 export interface ApiLayerAPISpritesRequest {
     /**
      * 
      */
-    segmentRequest: SegmentRequest;
+    groupRequest: GroupRequest;
 }
 
 /**
@@ -218,10 +218,10 @@ export class LayerAPI extends runtime.BaseAPI {
      * Creates request options for addIndex without sending the request
      */
     protected async _addIndexRequestOpts(requestParameters: ApiLayerAPIAddIndexRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['segmentAddIndexRequest'] == null) {
+        if (requestParameters['groupAddIndexRequest'] == null) {
             throw new runtime.RequiredError(
-                'segmentAddIndexRequest',
-                'Required parameter "segmentAddIndexRequest" was null or undefined when calling addIndex().'
+                'groupAddIndexRequest',
+                'Required parameter "groupAddIndexRequest" was null or undefined when calling addIndex().'
             );
         }
 
@@ -239,12 +239,13 @@ export class LayerAPI extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: SegmentAddIndexRequestToJSON(requestParameters['segmentAddIndexRequest']),
+            body: GroupAddIndexRequestToJSON(requestParameters['groupAddIndexRequest']),
         };
     }
 
     /**
-     * Acknowledged
+     * Record a depth index on the layer or group for ordering diagnostics and exports.
+     * Record a depth index on the layer or group for ordering diagnostics and exports.
      */
     protected async _addIndexRaw(requestParameters: ApiLayerAPIAddIndexRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
         const requestOptions = await this._addIndexRequestOpts(requestParameters);
@@ -254,10 +255,11 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Acknowledged
+     * Record a depth index on the layer or group for ordering diagnostics and exports.
+     * Record a depth index on the layer or group for ordering diagnostics and exports.
      */
-    async addIndex(segmentAddIndexRequest: SegmentAddIndexRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._addIndexRaw({ segmentAddIndexRequest: segmentAddIndexRequest }, initOverrides);
+    async addIndex(groupAddIndexRequest: GroupAddIndexRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
+        const response = await this._addIndexRaw({ groupAddIndexRequest: groupAddIndexRequest }, initOverrides);
         return await response.value();
     }
 
@@ -265,10 +267,10 @@ export class LayerAPI extends runtime.BaseAPI {
      * Creates request options for changePosition without sending the request
      */
     protected async _changePositionRequestOpts(requestParameters: ApiLayerAPIChangePositionRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['segmentChangePositionRequest'] == null) {
+        if (requestParameters['groupChangePositionRequest'] == null) {
             throw new runtime.RequiredError(
-                'segmentChangePositionRequest',
-                'Required parameter "segmentChangePositionRequest" was null or undefined when calling changePosition().'
+                'groupChangePositionRequest',
+                'Required parameter "groupChangePositionRequest" was null or undefined when calling changePosition().'
             );
         }
 
@@ -286,12 +288,13 @@ export class LayerAPI extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: SegmentChangePositionRequestToJSON(requestParameters['segmentChangePositionRequest']),
+            body: GroupChangePositionRequestToJSON(requestParameters['groupChangePositionRequest']),
         };
     }
 
     /**
-     * Acknowledged
+     * Move the layer or group to a different standard osu! layer.
+     * Move the layer or group to a different standard osu! layer.
      */
     protected async _changePositionRaw(requestParameters: ApiLayerAPIChangePositionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
         const requestOptions = await this._changePositionRequestOpts(requestParameters);
@@ -301,10 +304,11 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Acknowledged
+     * Move the layer or group to a different standard osu! layer.
+     * Move the layer or group to a different standard osu! layer.
      */
-    async changePosition(segmentChangePositionRequest: SegmentChangePositionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._changePositionRaw({ segmentChangePositionRequest: segmentChangePositionRequest }, initOverrides);
+    async changePosition(groupChangePositionRequest: GroupChangePositionRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
+        const response = await this._changePositionRaw({ groupChangePositionRequest: groupChangePositionRequest }, initOverrides);
         return await response.value();
     }
 
@@ -312,10 +316,10 @@ export class LayerAPI extends runtime.BaseAPI {
      * Creates request options for clean without sending the request
      */
     protected async _cleanRequestOpts(requestParameters: ApiLayerAPICleanRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['segmentRequest'] == null) {
+        if (requestParameters['groupRequest'] == null) {
             throw new runtime.RequiredError(
-                'segmentRequest',
-                'Required parameter "segmentRequest" was null or undefined when calling clean().'
+                'groupRequest',
+                'Required parameter "groupRequest" was null or undefined when calling clean().'
             );
         }
 
@@ -333,25 +337,27 @@ export class LayerAPI extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: SegmentRequestToJSON(requestParameters['segmentRequest']),
+            body: GroupRequestToJSON(requestParameters['groupRequest']),
         };
     }
 
     /**
-     * The number of sprites removed
+     * Remove zero-duration sprites from the layer or group and return the removed count.
+     * Remove zero-duration sprites from the layer or group and return the removed count.
      */
-    protected async _cleanRaw(requestParameters: ApiLayerAPICleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentCleanResult>> {
+    protected async _cleanRaw(requestParameters: ApiLayerAPICleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GroupCleanResult>> {
         const requestOptions = await this._cleanRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => SegmentCleanResultFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => GroupCleanResultFromJSON(jsonValue));
     }
 
     /**
-     * The number of sprites removed
+     * Remove zero-duration sprites from the layer or group and return the removed count.
+     * Remove zero-duration sprites from the layer or group and return the removed count.
      */
-    async clean(segmentRequest: SegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentCleanResult> {
-        const response = await this._cleanRaw({ segmentRequest: segmentRequest }, initOverrides);
+    async clean(groupRequest: GroupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GroupCleanResult> {
+        const response = await this._cleanRaw({ groupRequest: groupRequest }, initOverrides);
         return await response.value();
     }
 
@@ -385,7 +391,8 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The new animation handle
+     * Create an animation sprite on a layer or group and return its layer/sprite handle.
+     * Create an animation sprite on a layer or group and return its layer/sprite handle.
      */
     protected async _createAnimationRaw(requestParameters: ApiLayerAPICreateAnimationOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Handle>> {
         const requestOptions = await this._createAnimationRequestOpts(requestParameters);
@@ -395,10 +402,60 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The new animation handle
+     * Create an animation sprite on a layer or group and return its layer/sprite handle.
+     * Create an animation sprite on a layer or group and return its layer/sprite handle.
      */
     async createAnimation(createAnimationRequest: CreateAnimationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Handle> {
         const response = await this._createAnimationRaw({ createAnimationRequest: createAnimationRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createGroup without sending the request
+     */
+    protected async _createGroupRequestOpts(requestParameters: ApiLayerAPICreateGroupRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['groupRequest'] == null) {
+            throw new runtime.RequiredError(
+                'groupRequest',
+                'Required parameter "groupRequest" was null or undefined when calling createGroup().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Layer.createGroup`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: GroupRequestToJSON(requestParameters['groupRequest']),
+        };
+    }
+
+    /**
+     * Create a nested child group under this layer or group and return its handle.
+     * Create a nested child group under this layer or group and return its handle.
+     */
+    protected async _createGroupRaw(requestParameters: ApiLayerAPICreateGroupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LayerHandle>> {
+        const requestOptions = await this._createGroupRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => LayerHandleFromJSON(jsonValue));
+    }
+
+    /**
+     * Create a nested child group under this layer or group and return its handle.
+     * Create a nested child group under this layer or group and return its handle.
+     */
+    async createGroup(groupRequest: GroupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LayerHandle> {
+        const response = await this._createGroupRaw({ groupRequest: groupRequest }, initOverrides);
         return await response.value();
     }
 
@@ -432,7 +489,8 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The new sample handle
+     * Create a sound sample on a layer or group and return its layer/sample handle.
+     * Create a sound sample on a layer or group and return its layer/sample handle.
      */
     protected async _createSampleRaw(requestParameters: ApiLayerAPICreateSampleOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SampleHandle>> {
         const requestOptions = await this._createSampleRequestOpts(requestParameters);
@@ -442,57 +500,11 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The new sample handle
+     * Create a sound sample on a layer or group and return its layer/sample handle.
+     * Create a sound sample on a layer or group and return its layer/sample handle.
      */
     async createSample(createSampleRequest: CreateSampleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SampleHandle> {
         const response = await this._createSampleRaw({ createSampleRequest: createSampleRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createSegment without sending the request
-     */
-    protected async _createSegmentRequestOpts(requestParameters: ApiLayerAPICreateSegmentRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['segmentRequest'] == null) {
-            throw new runtime.RequiredError(
-                'segmentRequest',
-                'Required parameter "segmentRequest" was null or undefined when calling createSegment().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Layer.createSegment`;
-
-        return {
-            path: urlPath,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: SegmentRequestToJSON(requestParameters['segmentRequest']),
-        };
-    }
-
-    /**
-     * The new segment handle
-     */
-    protected async _createSegmentRaw(requestParameters: ApiLayerAPICreateSegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LayerHandle>> {
-        const requestOptions = await this._createSegmentRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => LayerHandleFromJSON(jsonValue));
-    }
-
-    /**
-     * The new segment handle
-     */
-    async createSegment(segmentRequest: SegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LayerHandle> {
-        const response = await this._createSegmentRaw({ segmentRequest: segmentRequest }, initOverrides);
         return await response.value();
     }
 
@@ -526,7 +538,8 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The new sprite handle
+     * Create a sprite on a layer or group and return its layer/sprite handle.
+     * Create a sprite on a layer or group and return its layer/sprite handle.
      */
     protected async _createSpriteRaw(requestParameters: ApiLayerAPICreateSpriteOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Handle>> {
         const requestOptions = await this._createSpriteRequestOpts(requestParameters);
@@ -536,7 +549,8 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The new sprite handle
+     * Create a sprite on a layer or group and return its layer/sprite handle.
+     * Create a sprite on a layer or group and return its layer/sprite handle.
      */
     async createSprite(createSpriteRequest: CreateSpriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Handle> {
         const response = await this._createSpriteRaw({ createSpriteRequest: createSpriteRequest }, initOverrides);
@@ -547,10 +561,10 @@ export class LayerAPI extends runtime.BaseAPI {
      * Creates request options for discard without sending the request
      */
     protected async _discardRequestOpts(requestParameters: ApiLayerAPIDiscardRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['segmentRequest'] == null) {
+        if (requestParameters['groupRequest'] == null) {
             throw new runtime.RequiredError(
-                'segmentRequest',
-                'Required parameter "segmentRequest" was null or undefined when calling discard().'
+                'groupRequest',
+                'Required parameter "groupRequest" was null or undefined when calling discard().'
             );
         }
 
@@ -568,25 +582,27 @@ export class LayerAPI extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: SegmentRequestToJSON(requestParameters['segmentRequest']),
+            body: GroupRequestToJSON(requestParameters['groupRequest']),
         };
     }
 
     /**
-     * The remaining top-level layer count
+     * Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
+     * Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
      */
-    protected async _discardRaw(requestParameters: ApiLayerAPIDiscardRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentDiscardResult>> {
+    protected async _discardRaw(requestParameters: ApiLayerAPIDiscardRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GroupDiscardResult>> {
         const requestOptions = await this._discardRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => SegmentDiscardResultFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => GroupDiscardResultFromJSON(jsonValue));
     }
 
     /**
-     * The remaining top-level layer count
+     * Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
+     * Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
      */
-    async discard(segmentRequest: SegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentDiscardResult> {
-        const response = await this._discardRaw({ segmentRequest: segmentRequest }, initOverrides);
+    async discard(groupRequest: GroupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GroupDiscardResult> {
+        const response = await this._discardRaw({ groupRequest: groupRequest }, initOverrides);
         return await response.value();
     }
 
@@ -620,7 +636,8 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Whether the sprite was discarded
+     * Exclude a sprite from storyboard output and report whether it existed.
+     * Exclude a sprite from storyboard output and report whether it existed.
      */
     protected async _discardSpriteRaw(requestParameters: ApiLayerAPIDiscardSpriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BoolResult>> {
         const requestOptions = await this._discardSpriteRequestOpts(requestParameters);
@@ -630,7 +647,8 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Whether the sprite was discarded
+     * Exclude a sprite from storyboard output and report whether it existed.
+     * Exclude a sprite from storyboard output and report whether it existed.
      */
     async discardSprite(handleRequest: HandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
         const response = await this._discardSpriteRaw({ handleRequest: handleRequest }, initOverrides);
@@ -641,10 +659,10 @@ export class LayerAPI extends runtime.BaseAPI {
      * Creates request options for indexes without sending the request
      */
     protected async _indexesRequestOpts(requestParameters: ApiLayerAPIIndexesRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['segmentRequest'] == null) {
+        if (requestParameters['groupRequest'] == null) {
             throw new runtime.RequiredError(
-                'segmentRequest',
-                'Required parameter "segmentRequest" was null or undefined when calling indexes().'
+                'groupRequest',
+                'Required parameter "groupRequest" was null or undefined when calling indexes().'
             );
         }
 
@@ -662,25 +680,27 @@ export class LayerAPI extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: SegmentRequestToJSON(requestParameters['segmentRequest']),
+            body: GroupRequestToJSON(requestParameters['groupRequest']),
         };
     }
 
     /**
-     * The segment\'s indexes and bounds
+     * Return the layer or group\'s recorded depth indexes with their lowest and highest bounds.
+     * Return the layer or group\'s recorded depth indexes with their lowest and highest bounds.
      */
-    protected async _indexesRaw(requestParameters: ApiLayerAPIIndexesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SegmentIndexesResult>> {
+    protected async _indexesRaw(requestParameters: ApiLayerAPIIndexesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GroupIndexesResult>> {
         const requestOptions = await this._indexesRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => SegmentIndexesResultFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => GroupIndexesResultFromJSON(jsonValue));
     }
 
     /**
-     * The segment\'s indexes and bounds
+     * Return the layer or group\'s recorded depth indexes with their lowest and highest bounds.
+     * Return the layer or group\'s recorded depth indexes with their lowest and highest bounds.
      */
-    async indexes(segmentRequest: SegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SegmentIndexesResult> {
-        const response = await this._indexesRaw({ segmentRequest: segmentRequest }, initOverrides);
+    async indexes(groupRequest: GroupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GroupIndexesResult> {
+        const response = await this._indexesRaw({ groupRequest: groupRequest }, initOverrides);
         return await response.value();
     }
 
@@ -688,10 +708,10 @@ export class LayerAPI extends runtime.BaseAPI {
      * Creates request options for moveToBottom without sending the request
      */
     protected async _moveToBottomRequestOpts(requestParameters: ApiLayerAPIMoveToBottomRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['segmentRequest'] == null) {
+        if (requestParameters['groupRequest'] == null) {
             throw new runtime.RequiredError(
-                'segmentRequest',
-                'Required parameter "segmentRequest" was null or undefined when calling moveToBottom().'
+                'groupRequest',
+                'Required parameter "groupRequest" was null or undefined when calling moveToBottom().'
             );
         }
 
@@ -709,12 +729,13 @@ export class LayerAPI extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: SegmentRequestToJSON(requestParameters['segmentRequest']),
+            body: GroupRequestToJSON(requestParameters['groupRequest']),
         };
     }
 
     /**
-     * Acknowledged
+     * Move the layer or group first among its siblings so it draws below them.
+     * Move the layer or group first among its siblings so it draws below them.
      */
     protected async _moveToBottomRaw(requestParameters: ApiLayerAPIMoveToBottomRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
         const requestOptions = await this._moveToBottomRequestOpts(requestParameters);
@@ -724,10 +745,11 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Acknowledged
+     * Move the layer or group first among its siblings so it draws below them.
+     * Move the layer or group first among its siblings so it draws below them.
      */
-    async moveToBottom(segmentRequest: SegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._moveToBottomRaw({ segmentRequest: segmentRequest }, initOverrides);
+    async moveToBottom(groupRequest: GroupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
+        const response = await this._moveToBottomRaw({ groupRequest: groupRequest }, initOverrides);
         return await response.value();
     }
 
@@ -735,10 +757,10 @@ export class LayerAPI extends runtime.BaseAPI {
      * Creates request options for moveToTop without sending the request
      */
     protected async _moveToTopRequestOpts(requestParameters: ApiLayerAPIMoveToTopRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['segmentRequest'] == null) {
+        if (requestParameters['groupRequest'] == null) {
             throw new runtime.RequiredError(
-                'segmentRequest',
-                'Required parameter "segmentRequest" was null or undefined when calling moveToTop().'
+                'groupRequest',
+                'Required parameter "groupRequest" was null or undefined when calling moveToTop().'
             );
         }
 
@@ -756,12 +778,13 @@ export class LayerAPI extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: SegmentRequestToJSON(requestParameters['segmentRequest']),
+            body: GroupRequestToJSON(requestParameters['groupRequest']),
         };
     }
 
     /**
-     * Acknowledged
+     * Move the layer or group last among its siblings so it draws above them.
+     * Move the layer or group last among its siblings so it draws above them.
      */
     protected async _moveToTopRaw(requestParameters: ApiLayerAPIMoveToTopRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
         const requestOptions = await this._moveToTopRequestOpts(requestParameters);
@@ -771,10 +794,11 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Acknowledged
+     * Move the layer or group last among its siblings so it draws above them.
+     * Move the layer or group last among its siblings so it draws above them.
      */
-    async moveToTop(segmentRequest: SegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._moveToTopRaw({ segmentRequest: segmentRequest }, initOverrides);
+    async moveToTop(groupRequest: GroupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
+        const response = await this._moveToTopRaw({ groupRequest: groupRequest }, initOverrides);
         return await response.value();
     }
 
@@ -782,10 +806,10 @@ export class LayerAPI extends runtime.BaseAPI {
      * Creates request options for reverseDepth without sending the request
      */
     protected async _reverseDepthRequestOpts(requestParameters: ApiLayerAPIReverseDepthRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['segmentReverseDepthRequest'] == null) {
+        if (requestParameters['groupReverseDepthRequest'] == null) {
             throw new runtime.RequiredError(
-                'segmentReverseDepthRequest',
-                'Required parameter "segmentReverseDepthRequest" was null or undefined when calling reverseDepth().'
+                'groupReverseDepthRequest',
+                'Required parameter "groupReverseDepthRequest" was null or undefined when calling reverseDepth().'
             );
         }
 
@@ -803,12 +827,13 @@ export class LayerAPI extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: SegmentReverseDepthRequestToJSON(requestParameters['segmentReverseDepthRequest']),
+            body: GroupReverseDepthRequestToJSON(requestParameters['groupReverseDepthRequest']),
         };
     }
 
     /**
-     * Acknowledged
+     * Set whether the layer or group emits its children in reverse depth order.
+     * Set whether the layer or group emits its children in reverse depth order.
      */
     protected async _reverseDepthRaw(requestParameters: ApiLayerAPIReverseDepthRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
         const requestOptions = await this._reverseDepthRequestOpts(requestParameters);
@@ -818,10 +843,11 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Acknowledged
+     * Set whether the layer or group emits its children in reverse depth order.
+     * Set whether the layer or group emits its children in reverse depth order.
      */
-    async reverseDepth(segmentReverseDepthRequest: SegmentReverseDepthRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
-        const response = await this._reverseDepthRaw({ segmentReverseDepthRequest: segmentReverseDepthRequest }, initOverrides);
+    async reverseDepth(groupReverseDepthRequest: GroupReverseDepthRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
+        const response = await this._reverseDepthRaw({ groupReverseDepthRequest: groupReverseDepthRequest }, initOverrides);
         return await response.value();
     }
 
@@ -829,10 +855,10 @@ export class LayerAPI extends runtime.BaseAPI {
      * Creates request options for samples without sending the request
      */
     protected async _samplesRequestOpts(requestParameters: ApiLayerAPISamplesRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['segmentRequest'] == null) {
+        if (requestParameters['groupRequest'] == null) {
             throw new runtime.RequiredError(
-                'segmentRequest',
-                'Required parameter "segmentRequest" was null or undefined when calling samples().'
+                'groupRequest',
+                'Required parameter "groupRequest" was null or undefined when calling samples().'
             );
         }
 
@@ -850,12 +876,13 @@ export class LayerAPI extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: SegmentRequestToJSON(requestParameters['segmentRequest']),
+            body: GroupRequestToJSON(requestParameters['groupRequest']),
         };
     }
 
     /**
-     * The layer\'s sound samples
+     * Return the sound samples attached to the layer or group.
+     * Return the sound samples attached to the layer or group.
      */
     protected async _samplesRaw(requestParameters: ApiLayerAPISamplesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SamplesResult>> {
         const requestOptions = await this._samplesRequestOpts(requestParameters);
@@ -865,10 +892,11 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The layer\'s sound samples
+     * Return the sound samples attached to the layer or group.
+     * Return the sound samples attached to the layer or group.
      */
-    async samples(segmentRequest: SegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SamplesResult> {
-        const response = await this._samplesRaw({ segmentRequest: segmentRequest }, initOverrides);
+    async samples(groupRequest: GroupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SamplesResult> {
+        const response = await this._samplesRaw({ groupRequest: groupRequest }, initOverrides);
         return await response.value();
     }
 
@@ -876,10 +904,10 @@ export class LayerAPI extends runtime.BaseAPI {
      * Creates request options for sprites without sending the request
      */
     protected async _spritesRequestOpts(requestParameters: ApiLayerAPISpritesRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['segmentRequest'] == null) {
+        if (requestParameters['groupRequest'] == null) {
             throw new runtime.RequiredError(
-                'segmentRequest',
-                'Required parameter "segmentRequest" was null or undefined when calling sprites().'
+                'groupRequest',
+                'Required parameter "groupRequest" was null or undefined when calling sprites().'
             );
         }
 
@@ -897,12 +925,13 @@ export class LayerAPI extends runtime.BaseAPI {
             method: 'POST',
             headers: headerParameters,
             query: queryParameters,
-            body: SegmentRequestToJSON(requestParameters['segmentRequest']),
+            body: GroupRequestToJSON(requestParameters['groupRequest']),
         };
     }
 
     /**
-     * The layer\'s sprites
+     * Return the sprites attached to the layer or group.
+     * Return the sprites attached to the layer or group.
      */
     protected async _spritesRaw(requestParameters: ApiLayerAPISpritesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SpritesResult>> {
         const requestOptions = await this._spritesRequestOpts(requestParameters);
@@ -912,10 +941,11 @@ export class LayerAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The layer\'s sprites
+     * Return the sprites attached to the layer or group.
+     * Return the sprites attached to the layer or group.
      */
-    async sprites(segmentRequest: SegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SpritesResult> {
-        const response = await this._spritesRaw({ segmentRequest: segmentRequest }, initOverrides);
+    async sprites(groupRequest: GroupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SpritesResult> {
+        const response = await this._spritesRaw({ groupRequest: groupRequest }, initOverrides);
         return await response.value();
     }
 

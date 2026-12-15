@@ -25,7 +25,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self) -> Any:
-        """The Keyframe.alignKeyframes helper result
+        """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Returns:
             The Keyframe.alignKeyframes helper result
@@ -34,7 +34,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float]) -> Any:
-        """The Keyframe.alignKeyframes helper result
+        """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
             amount: The merge/blend amount.
@@ -46,7 +46,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float]) -> Any:
-        """The Keyframe.alignKeyframes helper result
+        """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
             amount: The merge/blend amount.
@@ -59,7 +59,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str]) -> Any:
-        """The Keyframe.alignKeyframes helper result
+        """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
             amount: The merge/blend amount.
@@ -73,7 +73,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float]) -> Any:
-        """The Keyframe.alignKeyframes helper result
+        """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
             amount: The merge/blend amount.
@@ -88,7 +88,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float]) -> Any:
-        """The Keyframe.alignKeyframes helper result
+        """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
             amount: The merge/blend amount.
@@ -104,7 +104,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any]) -> Any:
-        """The Keyframe.alignKeyframes helper result
+        """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
             amount: The merge/blend amount.
@@ -121,7 +121,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]]) -> Any:
-        """The Keyframe.alignKeyframes helper result
+        """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
             amount: The merge/blend amount.
@@ -139,7 +139,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> Any:
-        """The Keyframe.alignKeyframes helper result
+        """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
             amount: The merge/blend amount.
@@ -158,7 +158,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int]) -> Any:
-        """The Keyframe.alignKeyframes helper result
+        """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
             amount: The merge/blend amount.
@@ -178,7 +178,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float]) -> Any:
-        """The Keyframe.alignKeyframes helper result
+        """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
             amount: The merge/blend amount.
@@ -199,7 +199,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any]) -> Any:
-        """The Keyframe.alignKeyframes helper result
+        """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
             amount: The merge/blend amount.
@@ -221,7 +221,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float]) -> Any:
-        """The Keyframe.alignKeyframes helper result
+        """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
             amount: The merge/blend amount.
@@ -244,7 +244,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing]) -> Any:
-        """The Keyframe.alignKeyframes helper result
+        """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
             amount: The merge/blend amount.
@@ -268,7 +268,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """The Keyframe.alignKeyframes helper result
+        """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
             amount: The merge/blend amount.
@@ -293,7 +293,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """The Keyframe.alignKeyframes helper result
+        """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
             amount: The merge/blend amount.
@@ -319,7 +319,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float]) -> Any:
-        """The Keyframe.alignKeyframes helper result
+        """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
             amount: The merge/blend amount.
@@ -346,7 +346,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int]) -> Any:
-        """The Keyframe.alignKeyframes helper result
+        """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
             amount: The merge/blend amount.
@@ -374,7 +374,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind]) -> Any:
-        """The Keyframe.alignKeyframes helper result
+        """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
             amount: The merge/blend amount.
@@ -403,7 +403,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any]) -> Any:
-        """The Keyframe.alignKeyframes helper result
+        """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
             amount: The merge/blend amount.
@@ -433,7 +433,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Keyframe.alignKeyframes helper result
+        """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
             amount: The merge/blend amount.
@@ -464,7 +464,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str]) -> Any:
-        """The Keyframe.alignKeyframes helper result
+        """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
             amount: The merge/blend amount.
@@ -496,7 +496,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float]) -> Any:
-        """The Keyframe.alignKeyframes helper result
+        """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
             amount: The merge/blend amount.
@@ -529,7 +529,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any]) -> Any:
-        """The Keyframe.alignKeyframes helper result
+        """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
             amount: The merge/blend amount.
@@ -563,7 +563,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float]) -> Any:
-        """The Keyframe.alignKeyframes helper result
+        """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
             amount: The merge/blend amount.
@@ -598,7 +598,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool]) -> Any:
-        """The Keyframe.alignKeyframes helper result
+        """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
             amount: The merge/blend amount.
@@ -634,7 +634,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float]) -> Any:
-        """The Keyframe.alignKeyframes helper result
+        """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
             amount: The merge/blend amount.
@@ -671,7 +671,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int]) -> Any:
-        """The Keyframe.alignKeyframes helper result
+        """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
             amount: The merge/blend amount.
@@ -709,7 +709,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """The Keyframe.alignKeyframes helper result
+        """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
             amount: The merge/blend amount.
@@ -748,7 +748,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float]) -> Any:
-        """The Keyframe.alignKeyframes helper result
+        """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
             amount: The merge/blend amount.
@@ -788,7 +788,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float]) -> Any:
-        """The Keyframe.alignKeyframes helper result
+        """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
             amount: The merge/blend amount.
@@ -829,7 +829,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float]) -> Any:
-        """The Keyframe.alignKeyframes helper result
+        """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
             amount: The merge/blend amount.
@@ -871,7 +871,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int]) -> Any:
-        """The Keyframe.alignKeyframes helper result
+        """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
             amount: The merge/blend amount.
@@ -914,7 +914,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float]) -> Any:
-        """The Keyframe.alignKeyframes helper result
+        """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
             amount: The merge/blend amount.
@@ -958,7 +958,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float]) -> Any:
-        """The Keyframe.alignKeyframes helper result
+        """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
             amount: The merge/blend amount.
@@ -1003,7 +1003,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float], window: Optional[int]) -> Any:
-        """The Keyframe.alignKeyframes helper result
+        """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
             amount: The merge/blend amount.
@@ -1049,7 +1049,7 @@ class Keyframe:
 
     @overload
     def align_keyframes(self, options: KeyframeOptions) -> Any:
-        """The Keyframe.alignKeyframes helper result
+        """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
             options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -1060,7 +1060,7 @@ class Keyframe:
         ...
 
     def align_keyframes(self, *args: object, **kwargs: object) -> Any:
-        """The Keyframe.alignKeyframes helper result
+        """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Returns:
             The Keyframe.alignKeyframes helper result
@@ -1070,7 +1070,7 @@ class Keyframe:
 
     @overload
     def call(self, name: str) -> Any:
-        """The keyframe helper result
+        """Dispatch a raw keyframe helper by name.
 
         Args:
             name: The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
@@ -1082,7 +1082,7 @@ class Keyframe:
 
     @overload
     def call(self, name: str, input: Optional[Any]) -> Any:
-        """The keyframe helper result
+        """Dispatch a raw keyframe helper by name.
 
         Args:
             name: The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
@@ -1095,7 +1095,7 @@ class Keyframe:
 
     @overload
     def call(self, options: HelperOptions) -> Any:
-        """The keyframe helper result
+        """Dispatch a raw keyframe helper by name.
 
         Args:
             options: A motion-graphics helper call: a helper `name` plus its input.
@@ -1106,7 +1106,7 @@ class Keyframe:
         ...
 
     def call(self, *args: object, **kwargs: object) -> Any:
-        """The keyframe helper result
+        """Dispatch a raw keyframe helper by name.
 
         Returns:
             The keyframe helper result
@@ -1116,7 +1116,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self) -> Any:
-        """The Keyframe.easeKeyframes helper result
+        """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Returns:
             The Keyframe.easeKeyframes helper result
@@ -1125,7 +1125,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float]) -> Any:
-        """The Keyframe.easeKeyframes helper result
+        """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
             amount: The merge/blend amount.
@@ -1137,7 +1137,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float]) -> Any:
-        """The Keyframe.easeKeyframes helper result
+        """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
             amount: The merge/blend amount.
@@ -1150,7 +1150,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str]) -> Any:
-        """The Keyframe.easeKeyframes helper result
+        """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
             amount: The merge/blend amount.
@@ -1164,7 +1164,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float]) -> Any:
-        """The Keyframe.easeKeyframes helper result
+        """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
             amount: The merge/blend amount.
@@ -1179,7 +1179,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float]) -> Any:
-        """The Keyframe.easeKeyframes helper result
+        """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
             amount: The merge/blend amount.
@@ -1195,7 +1195,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any]) -> Any:
-        """The Keyframe.easeKeyframes helper result
+        """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
             amount: The merge/blend amount.
@@ -1212,7 +1212,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]]) -> Any:
-        """The Keyframe.easeKeyframes helper result
+        """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
             amount: The merge/blend amount.
@@ -1230,7 +1230,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> Any:
-        """The Keyframe.easeKeyframes helper result
+        """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
             amount: The merge/blend amount.
@@ -1249,7 +1249,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int]) -> Any:
-        """The Keyframe.easeKeyframes helper result
+        """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
             amount: The merge/blend amount.
@@ -1269,7 +1269,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float]) -> Any:
-        """The Keyframe.easeKeyframes helper result
+        """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
             amount: The merge/blend amount.
@@ -1290,7 +1290,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any]) -> Any:
-        """The Keyframe.easeKeyframes helper result
+        """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
             amount: The merge/blend amount.
@@ -1312,7 +1312,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float]) -> Any:
-        """The Keyframe.easeKeyframes helper result
+        """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
             amount: The merge/blend amount.
@@ -1335,7 +1335,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing]) -> Any:
-        """The Keyframe.easeKeyframes helper result
+        """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
             amount: The merge/blend amount.
@@ -1359,7 +1359,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """The Keyframe.easeKeyframes helper result
+        """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
             amount: The merge/blend amount.
@@ -1384,7 +1384,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """The Keyframe.easeKeyframes helper result
+        """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
             amount: The merge/blend amount.
@@ -1410,7 +1410,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float]) -> Any:
-        """The Keyframe.easeKeyframes helper result
+        """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
             amount: The merge/blend amount.
@@ -1437,7 +1437,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int]) -> Any:
-        """The Keyframe.easeKeyframes helper result
+        """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
             amount: The merge/blend amount.
@@ -1465,7 +1465,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind]) -> Any:
-        """The Keyframe.easeKeyframes helper result
+        """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
             amount: The merge/blend amount.
@@ -1494,7 +1494,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any]) -> Any:
-        """The Keyframe.easeKeyframes helper result
+        """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
             amount: The merge/blend amount.
@@ -1524,7 +1524,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Keyframe.easeKeyframes helper result
+        """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
             amount: The merge/blend amount.
@@ -1555,7 +1555,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str]) -> Any:
-        """The Keyframe.easeKeyframes helper result
+        """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
             amount: The merge/blend amount.
@@ -1587,7 +1587,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float]) -> Any:
-        """The Keyframe.easeKeyframes helper result
+        """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
             amount: The merge/blend amount.
@@ -1620,7 +1620,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any]) -> Any:
-        """The Keyframe.easeKeyframes helper result
+        """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
             amount: The merge/blend amount.
@@ -1654,7 +1654,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float]) -> Any:
-        """The Keyframe.easeKeyframes helper result
+        """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
             amount: The merge/blend amount.
@@ -1689,7 +1689,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool]) -> Any:
-        """The Keyframe.easeKeyframes helper result
+        """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
             amount: The merge/blend amount.
@@ -1725,7 +1725,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float]) -> Any:
-        """The Keyframe.easeKeyframes helper result
+        """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
             amount: The merge/blend amount.
@@ -1762,7 +1762,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int]) -> Any:
-        """The Keyframe.easeKeyframes helper result
+        """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
             amount: The merge/blend amount.
@@ -1800,7 +1800,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """The Keyframe.easeKeyframes helper result
+        """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
             amount: The merge/blend amount.
@@ -1839,7 +1839,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float]) -> Any:
-        """The Keyframe.easeKeyframes helper result
+        """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
             amount: The merge/blend amount.
@@ -1879,7 +1879,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float]) -> Any:
-        """The Keyframe.easeKeyframes helper result
+        """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
             amount: The merge/blend amount.
@@ -1920,7 +1920,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float]) -> Any:
-        """The Keyframe.easeKeyframes helper result
+        """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
             amount: The merge/blend amount.
@@ -1962,7 +1962,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int]) -> Any:
-        """The Keyframe.easeKeyframes helper result
+        """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
             amount: The merge/blend amount.
@@ -2005,7 +2005,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float]) -> Any:
-        """The Keyframe.easeKeyframes helper result
+        """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
             amount: The merge/blend amount.
@@ -2049,7 +2049,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float]) -> Any:
-        """The Keyframe.easeKeyframes helper result
+        """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
             amount: The merge/blend amount.
@@ -2094,7 +2094,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float], window: Optional[int]) -> Any:
-        """The Keyframe.easeKeyframes helper result
+        """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
             amount: The merge/blend amount.
@@ -2140,7 +2140,7 @@ class Keyframe:
 
     @overload
     def ease_keyframes(self, options: KeyframeOptions) -> Any:
-        """The Keyframe.easeKeyframes helper result
+        """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
             options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -2151,7 +2151,7 @@ class Keyframe:
         ...
 
     def ease_keyframes(self, *args: object, **kwargs: object) -> Any:
-        """The Keyframe.easeKeyframes helper result
+        """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Returns:
             The Keyframe.easeKeyframes helper result
@@ -2161,7 +2161,7 @@ class Keyframe:
 
     @overload
     def flatten(self) -> Any:
-        """The Keyframe.flatten helper result
+        """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Returns:
             The Keyframe.flatten helper result
@@ -2170,7 +2170,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float]) -> Any:
-        """The Keyframe.flatten helper result
+        """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
             amount: The merge/blend amount.
@@ -2182,7 +2182,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float]) -> Any:
-        """The Keyframe.flatten helper result
+        """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
             amount: The merge/blend amount.
@@ -2195,7 +2195,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str]) -> Any:
-        """The Keyframe.flatten helper result
+        """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
             amount: The merge/blend amount.
@@ -2209,7 +2209,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float]) -> Any:
-        """The Keyframe.flatten helper result
+        """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
             amount: The merge/blend amount.
@@ -2224,7 +2224,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float]) -> Any:
-        """The Keyframe.flatten helper result
+        """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
             amount: The merge/blend amount.
@@ -2240,7 +2240,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any]) -> Any:
-        """The Keyframe.flatten helper result
+        """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
             amount: The merge/blend amount.
@@ -2257,7 +2257,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]]) -> Any:
-        """The Keyframe.flatten helper result
+        """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
             amount: The merge/blend amount.
@@ -2275,7 +2275,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> Any:
-        """The Keyframe.flatten helper result
+        """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
             amount: The merge/blend amount.
@@ -2294,7 +2294,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int]) -> Any:
-        """The Keyframe.flatten helper result
+        """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
             amount: The merge/blend amount.
@@ -2314,7 +2314,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float]) -> Any:
-        """The Keyframe.flatten helper result
+        """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
             amount: The merge/blend amount.
@@ -2335,7 +2335,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any]) -> Any:
-        """The Keyframe.flatten helper result
+        """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
             amount: The merge/blend amount.
@@ -2357,7 +2357,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float]) -> Any:
-        """The Keyframe.flatten helper result
+        """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
             amount: The merge/blend amount.
@@ -2380,7 +2380,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing]) -> Any:
-        """The Keyframe.flatten helper result
+        """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
             amount: The merge/blend amount.
@@ -2404,7 +2404,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """The Keyframe.flatten helper result
+        """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
             amount: The merge/blend amount.
@@ -2429,7 +2429,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """The Keyframe.flatten helper result
+        """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
             amount: The merge/blend amount.
@@ -2455,7 +2455,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float]) -> Any:
-        """The Keyframe.flatten helper result
+        """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
             amount: The merge/blend amount.
@@ -2482,7 +2482,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int]) -> Any:
-        """The Keyframe.flatten helper result
+        """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
             amount: The merge/blend amount.
@@ -2510,7 +2510,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind]) -> Any:
-        """The Keyframe.flatten helper result
+        """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
             amount: The merge/blend amount.
@@ -2539,7 +2539,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any]) -> Any:
-        """The Keyframe.flatten helper result
+        """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
             amount: The merge/blend amount.
@@ -2569,7 +2569,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Keyframe.flatten helper result
+        """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
             amount: The merge/blend amount.
@@ -2600,7 +2600,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str]) -> Any:
-        """The Keyframe.flatten helper result
+        """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
             amount: The merge/blend amount.
@@ -2632,7 +2632,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float]) -> Any:
-        """The Keyframe.flatten helper result
+        """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
             amount: The merge/blend amount.
@@ -2665,7 +2665,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any]) -> Any:
-        """The Keyframe.flatten helper result
+        """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
             amount: The merge/blend amount.
@@ -2699,7 +2699,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float]) -> Any:
-        """The Keyframe.flatten helper result
+        """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
             amount: The merge/blend amount.
@@ -2734,7 +2734,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool]) -> Any:
-        """The Keyframe.flatten helper result
+        """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
             amount: The merge/blend amount.
@@ -2770,7 +2770,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float]) -> Any:
-        """The Keyframe.flatten helper result
+        """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
             amount: The merge/blend amount.
@@ -2807,7 +2807,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int]) -> Any:
-        """The Keyframe.flatten helper result
+        """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
             amount: The merge/blend amount.
@@ -2845,7 +2845,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """The Keyframe.flatten helper result
+        """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
             amount: The merge/blend amount.
@@ -2884,7 +2884,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float]) -> Any:
-        """The Keyframe.flatten helper result
+        """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
             amount: The merge/blend amount.
@@ -2924,7 +2924,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float]) -> Any:
-        """The Keyframe.flatten helper result
+        """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
             amount: The merge/blend amount.
@@ -2965,7 +2965,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float]) -> Any:
-        """The Keyframe.flatten helper result
+        """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
             amount: The merge/blend amount.
@@ -3007,7 +3007,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int]) -> Any:
-        """The Keyframe.flatten helper result
+        """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
             amount: The merge/blend amount.
@@ -3050,7 +3050,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float]) -> Any:
-        """The Keyframe.flatten helper result
+        """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
             amount: The merge/blend amount.
@@ -3094,7 +3094,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float]) -> Any:
-        """The Keyframe.flatten helper result
+        """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
             amount: The merge/blend amount.
@@ -3139,7 +3139,7 @@ class Keyframe:
 
     @overload
     def flatten(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float], window: Optional[int]) -> Any:
-        """The Keyframe.flatten helper result
+        """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
             amount: The merge/blend amount.
@@ -3185,7 +3185,7 @@ class Keyframe:
 
     @overload
     def flatten(self, options: KeyframeOptions) -> Any:
-        """The Keyframe.flatten helper result
+        """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
             options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -3196,7 +3196,7 @@ class Keyframe:
         ...
 
     def flatten(self, *args: object, **kwargs: object) -> Any:
-        """The Keyframe.flatten helper result
+        """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Returns:
             The Keyframe.flatten helper result
@@ -3206,7 +3206,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self) -> Any:
-        """The Keyframe.loopKeyframes helper result
+        """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Returns:
             The Keyframe.loopKeyframes helper result
@@ -3215,7 +3215,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float]) -> Any:
-        """The Keyframe.loopKeyframes helper result
+        """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
             amount: The merge/blend amount.
@@ -3227,7 +3227,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float]) -> Any:
-        """The Keyframe.loopKeyframes helper result
+        """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
             amount: The merge/blend amount.
@@ -3240,7 +3240,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str]) -> Any:
-        """The Keyframe.loopKeyframes helper result
+        """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
             amount: The merge/blend amount.
@@ -3254,7 +3254,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float]) -> Any:
-        """The Keyframe.loopKeyframes helper result
+        """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
             amount: The merge/blend amount.
@@ -3269,7 +3269,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float]) -> Any:
-        """The Keyframe.loopKeyframes helper result
+        """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
             amount: The merge/blend amount.
@@ -3285,7 +3285,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any]) -> Any:
-        """The Keyframe.loopKeyframes helper result
+        """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
             amount: The merge/blend amount.
@@ -3302,7 +3302,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]]) -> Any:
-        """The Keyframe.loopKeyframes helper result
+        """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
             amount: The merge/blend amount.
@@ -3320,7 +3320,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> Any:
-        """The Keyframe.loopKeyframes helper result
+        """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
             amount: The merge/blend amount.
@@ -3339,7 +3339,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int]) -> Any:
-        """The Keyframe.loopKeyframes helper result
+        """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
             amount: The merge/blend amount.
@@ -3359,7 +3359,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float]) -> Any:
-        """The Keyframe.loopKeyframes helper result
+        """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
             amount: The merge/blend amount.
@@ -3380,7 +3380,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any]) -> Any:
-        """The Keyframe.loopKeyframes helper result
+        """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
             amount: The merge/blend amount.
@@ -3402,7 +3402,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float]) -> Any:
-        """The Keyframe.loopKeyframes helper result
+        """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
             amount: The merge/blend amount.
@@ -3425,7 +3425,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing]) -> Any:
-        """The Keyframe.loopKeyframes helper result
+        """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
             amount: The merge/blend amount.
@@ -3449,7 +3449,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """The Keyframe.loopKeyframes helper result
+        """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
             amount: The merge/blend amount.
@@ -3474,7 +3474,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """The Keyframe.loopKeyframes helper result
+        """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
             amount: The merge/blend amount.
@@ -3500,7 +3500,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float]) -> Any:
-        """The Keyframe.loopKeyframes helper result
+        """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
             amount: The merge/blend amount.
@@ -3527,7 +3527,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int]) -> Any:
-        """The Keyframe.loopKeyframes helper result
+        """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
             amount: The merge/blend amount.
@@ -3555,7 +3555,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind]) -> Any:
-        """The Keyframe.loopKeyframes helper result
+        """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
             amount: The merge/blend amount.
@@ -3584,7 +3584,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any]) -> Any:
-        """The Keyframe.loopKeyframes helper result
+        """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
             amount: The merge/blend amount.
@@ -3614,7 +3614,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Keyframe.loopKeyframes helper result
+        """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
             amount: The merge/blend amount.
@@ -3645,7 +3645,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str]) -> Any:
-        """The Keyframe.loopKeyframes helper result
+        """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
             amount: The merge/blend amount.
@@ -3677,7 +3677,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float]) -> Any:
-        """The Keyframe.loopKeyframes helper result
+        """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
             amount: The merge/blend amount.
@@ -3710,7 +3710,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any]) -> Any:
-        """The Keyframe.loopKeyframes helper result
+        """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
             amount: The merge/blend amount.
@@ -3744,7 +3744,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float]) -> Any:
-        """The Keyframe.loopKeyframes helper result
+        """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
             amount: The merge/blend amount.
@@ -3779,7 +3779,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool]) -> Any:
-        """The Keyframe.loopKeyframes helper result
+        """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
             amount: The merge/blend amount.
@@ -3815,7 +3815,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float]) -> Any:
-        """The Keyframe.loopKeyframes helper result
+        """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
             amount: The merge/blend amount.
@@ -3852,7 +3852,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int]) -> Any:
-        """The Keyframe.loopKeyframes helper result
+        """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
             amount: The merge/blend amount.
@@ -3890,7 +3890,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """The Keyframe.loopKeyframes helper result
+        """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
             amount: The merge/blend amount.
@@ -3929,7 +3929,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float]) -> Any:
-        """The Keyframe.loopKeyframes helper result
+        """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
             amount: The merge/blend amount.
@@ -3969,7 +3969,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float]) -> Any:
-        """The Keyframe.loopKeyframes helper result
+        """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
             amount: The merge/blend amount.
@@ -4010,7 +4010,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float]) -> Any:
-        """The Keyframe.loopKeyframes helper result
+        """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
             amount: The merge/blend amount.
@@ -4052,7 +4052,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int]) -> Any:
-        """The Keyframe.loopKeyframes helper result
+        """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
             amount: The merge/blend amount.
@@ -4095,7 +4095,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float]) -> Any:
-        """The Keyframe.loopKeyframes helper result
+        """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
             amount: The merge/blend amount.
@@ -4139,7 +4139,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float]) -> Any:
-        """The Keyframe.loopKeyframes helper result
+        """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
             amount: The merge/blend amount.
@@ -4184,7 +4184,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float], window: Optional[int]) -> Any:
-        """The Keyframe.loopKeyframes helper result
+        """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
             amount: The merge/blend amount.
@@ -4230,7 +4230,7 @@ class Keyframe:
 
     @overload
     def loop_keyframes(self, options: KeyframeOptions) -> Any:
-        """The Keyframe.loopKeyframes helper result
+        """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
             options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -4241,7 +4241,7 @@ class Keyframe:
         ...
 
     def loop_keyframes(self, *args: object, **kwargs: object) -> Any:
-        """The Keyframe.loopKeyframes helper result
+        """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Returns:
             The Keyframe.loopKeyframes helper result
@@ -4251,7 +4251,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self) -> Any:
-        """The Keyframe.mergeKeyframes helper result
+        """Blend a second keyframe channel into the first by the requested amount.
 
         Returns:
             The Keyframe.mergeKeyframes helper result
@@ -4260,7 +4260,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float]) -> Any:
-        """The Keyframe.mergeKeyframes helper result
+        """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
             amount: The merge/blend amount.
@@ -4272,7 +4272,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float]) -> Any:
-        """The Keyframe.mergeKeyframes helper result
+        """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
             amount: The merge/blend amount.
@@ -4285,7 +4285,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str]) -> Any:
-        """The Keyframe.mergeKeyframes helper result
+        """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
             amount: The merge/blend amount.
@@ -4299,7 +4299,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float]) -> Any:
-        """The Keyframe.mergeKeyframes helper result
+        """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
             amount: The merge/blend amount.
@@ -4314,7 +4314,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float]) -> Any:
-        """The Keyframe.mergeKeyframes helper result
+        """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
             amount: The merge/blend amount.
@@ -4330,7 +4330,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any]) -> Any:
-        """The Keyframe.mergeKeyframes helper result
+        """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
             amount: The merge/blend amount.
@@ -4347,7 +4347,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]]) -> Any:
-        """The Keyframe.mergeKeyframes helper result
+        """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
             amount: The merge/blend amount.
@@ -4365,7 +4365,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> Any:
-        """The Keyframe.mergeKeyframes helper result
+        """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
             amount: The merge/blend amount.
@@ -4384,7 +4384,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int]) -> Any:
-        """The Keyframe.mergeKeyframes helper result
+        """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
             amount: The merge/blend amount.
@@ -4404,7 +4404,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float]) -> Any:
-        """The Keyframe.mergeKeyframes helper result
+        """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
             amount: The merge/blend amount.
@@ -4425,7 +4425,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any]) -> Any:
-        """The Keyframe.mergeKeyframes helper result
+        """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
             amount: The merge/blend amount.
@@ -4447,7 +4447,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float]) -> Any:
-        """The Keyframe.mergeKeyframes helper result
+        """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
             amount: The merge/blend amount.
@@ -4470,7 +4470,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing]) -> Any:
-        """The Keyframe.mergeKeyframes helper result
+        """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
             amount: The merge/blend amount.
@@ -4494,7 +4494,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """The Keyframe.mergeKeyframes helper result
+        """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
             amount: The merge/blend amount.
@@ -4519,7 +4519,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """The Keyframe.mergeKeyframes helper result
+        """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
             amount: The merge/blend amount.
@@ -4545,7 +4545,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float]) -> Any:
-        """The Keyframe.mergeKeyframes helper result
+        """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
             amount: The merge/blend amount.
@@ -4572,7 +4572,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int]) -> Any:
-        """The Keyframe.mergeKeyframes helper result
+        """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
             amount: The merge/blend amount.
@@ -4600,7 +4600,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind]) -> Any:
-        """The Keyframe.mergeKeyframes helper result
+        """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
             amount: The merge/blend amount.
@@ -4629,7 +4629,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any]) -> Any:
-        """The Keyframe.mergeKeyframes helper result
+        """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
             amount: The merge/blend amount.
@@ -4659,7 +4659,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Keyframe.mergeKeyframes helper result
+        """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
             amount: The merge/blend amount.
@@ -4690,7 +4690,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str]) -> Any:
-        """The Keyframe.mergeKeyframes helper result
+        """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
             amount: The merge/blend amount.
@@ -4722,7 +4722,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float]) -> Any:
-        """The Keyframe.mergeKeyframes helper result
+        """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
             amount: The merge/blend amount.
@@ -4755,7 +4755,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any]) -> Any:
-        """The Keyframe.mergeKeyframes helper result
+        """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
             amount: The merge/blend amount.
@@ -4789,7 +4789,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float]) -> Any:
-        """The Keyframe.mergeKeyframes helper result
+        """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
             amount: The merge/blend amount.
@@ -4824,7 +4824,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool]) -> Any:
-        """The Keyframe.mergeKeyframes helper result
+        """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
             amount: The merge/blend amount.
@@ -4860,7 +4860,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float]) -> Any:
-        """The Keyframe.mergeKeyframes helper result
+        """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
             amount: The merge/blend amount.
@@ -4897,7 +4897,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int]) -> Any:
-        """The Keyframe.mergeKeyframes helper result
+        """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
             amount: The merge/blend amount.
@@ -4935,7 +4935,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """The Keyframe.mergeKeyframes helper result
+        """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
             amount: The merge/blend amount.
@@ -4974,7 +4974,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float]) -> Any:
-        """The Keyframe.mergeKeyframes helper result
+        """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
             amount: The merge/blend amount.
@@ -5014,7 +5014,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float]) -> Any:
-        """The Keyframe.mergeKeyframes helper result
+        """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
             amount: The merge/blend amount.
@@ -5055,7 +5055,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float]) -> Any:
-        """The Keyframe.mergeKeyframes helper result
+        """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
             amount: The merge/blend amount.
@@ -5097,7 +5097,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int]) -> Any:
-        """The Keyframe.mergeKeyframes helper result
+        """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
             amount: The merge/blend amount.
@@ -5140,7 +5140,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float]) -> Any:
-        """The Keyframe.mergeKeyframes helper result
+        """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
             amount: The merge/blend amount.
@@ -5184,7 +5184,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float]) -> Any:
-        """The Keyframe.mergeKeyframes helper result
+        """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
             amount: The merge/blend amount.
@@ -5229,7 +5229,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float], window: Optional[int]) -> Any:
-        """The Keyframe.mergeKeyframes helper result
+        """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
             amount: The merge/blend amount.
@@ -5275,7 +5275,7 @@ class Keyframe:
 
     @overload
     def merge_keyframes(self, options: KeyframeOptions) -> Any:
-        """The Keyframe.mergeKeyframes helper result
+        """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
             options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -5286,7 +5286,7 @@ class Keyframe:
         ...
 
     def merge_keyframes(self, *args: object, **kwargs: object) -> Any:
-        """The Keyframe.mergeKeyframes helper result
+        """Blend a second keyframe channel into the first by the requested amount.
 
         Returns:
             The Keyframe.mergeKeyframes helper result
@@ -5296,7 +5296,7 @@ class Keyframe:
 
     @overload
     def mirror(self) -> Any:
-        """The Keyframe.mirror helper result
+        """Reflect keyframe values about a pivot value.
 
         Returns:
             The Keyframe.mirror helper result
@@ -5305,7 +5305,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float]) -> Any:
-        """The Keyframe.mirror helper result
+        """Reflect keyframe values about a pivot value.
 
         Args:
             amount: The merge/blend amount.
@@ -5317,7 +5317,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float]) -> Any:
-        """The Keyframe.mirror helper result
+        """Reflect keyframe values about a pivot value.
 
         Args:
             amount: The merge/blend amount.
@@ -5330,7 +5330,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str]) -> Any:
-        """The Keyframe.mirror helper result
+        """Reflect keyframe values about a pivot value.
 
         Args:
             amount: The merge/blend amount.
@@ -5344,7 +5344,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float]) -> Any:
-        """The Keyframe.mirror helper result
+        """Reflect keyframe values about a pivot value.
 
         Args:
             amount: The merge/blend amount.
@@ -5359,7 +5359,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float]) -> Any:
-        """The Keyframe.mirror helper result
+        """Reflect keyframe values about a pivot value.
 
         Args:
             amount: The merge/blend amount.
@@ -5375,7 +5375,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any]) -> Any:
-        """The Keyframe.mirror helper result
+        """Reflect keyframe values about a pivot value.
 
         Args:
             amount: The merge/blend amount.
@@ -5392,7 +5392,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]]) -> Any:
-        """The Keyframe.mirror helper result
+        """Reflect keyframe values about a pivot value.
 
         Args:
             amount: The merge/blend amount.
@@ -5410,7 +5410,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> Any:
-        """The Keyframe.mirror helper result
+        """Reflect keyframe values about a pivot value.
 
         Args:
             amount: The merge/blend amount.
@@ -5429,7 +5429,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int]) -> Any:
-        """The Keyframe.mirror helper result
+        """Reflect keyframe values about a pivot value.
 
         Args:
             amount: The merge/blend amount.
@@ -5449,7 +5449,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float]) -> Any:
-        """The Keyframe.mirror helper result
+        """Reflect keyframe values about a pivot value.
 
         Args:
             amount: The merge/blend amount.
@@ -5470,7 +5470,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any]) -> Any:
-        """The Keyframe.mirror helper result
+        """Reflect keyframe values about a pivot value.
 
         Args:
             amount: The merge/blend amount.
@@ -5492,7 +5492,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float]) -> Any:
-        """The Keyframe.mirror helper result
+        """Reflect keyframe values about a pivot value.
 
         Args:
             amount: The merge/blend amount.
@@ -5515,7 +5515,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing]) -> Any:
-        """The Keyframe.mirror helper result
+        """Reflect keyframe values about a pivot value.
 
         Args:
             amount: The merge/blend amount.
@@ -5539,7 +5539,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """The Keyframe.mirror helper result
+        """Reflect keyframe values about a pivot value.
 
         Args:
             amount: The merge/blend amount.
@@ -5564,7 +5564,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """The Keyframe.mirror helper result
+        """Reflect keyframe values about a pivot value.
 
         Args:
             amount: The merge/blend amount.
@@ -5590,7 +5590,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float]) -> Any:
-        """The Keyframe.mirror helper result
+        """Reflect keyframe values about a pivot value.
 
         Args:
             amount: The merge/blend amount.
@@ -5617,7 +5617,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int]) -> Any:
-        """The Keyframe.mirror helper result
+        """Reflect keyframe values about a pivot value.
 
         Args:
             amount: The merge/blend amount.
@@ -5645,7 +5645,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind]) -> Any:
-        """The Keyframe.mirror helper result
+        """Reflect keyframe values about a pivot value.
 
         Args:
             amount: The merge/blend amount.
@@ -5674,7 +5674,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any]) -> Any:
-        """The Keyframe.mirror helper result
+        """Reflect keyframe values about a pivot value.
 
         Args:
             amount: The merge/blend amount.
@@ -5704,7 +5704,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Keyframe.mirror helper result
+        """Reflect keyframe values about a pivot value.
 
         Args:
             amount: The merge/blend amount.
@@ -5735,7 +5735,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str]) -> Any:
-        """The Keyframe.mirror helper result
+        """Reflect keyframe values about a pivot value.
 
         Args:
             amount: The merge/blend amount.
@@ -5767,7 +5767,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float]) -> Any:
-        """The Keyframe.mirror helper result
+        """Reflect keyframe values about a pivot value.
 
         Args:
             amount: The merge/blend amount.
@@ -5800,7 +5800,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any]) -> Any:
-        """The Keyframe.mirror helper result
+        """Reflect keyframe values about a pivot value.
 
         Args:
             amount: The merge/blend amount.
@@ -5834,7 +5834,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float]) -> Any:
-        """The Keyframe.mirror helper result
+        """Reflect keyframe values about a pivot value.
 
         Args:
             amount: The merge/blend amount.
@@ -5869,7 +5869,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool]) -> Any:
-        """The Keyframe.mirror helper result
+        """Reflect keyframe values about a pivot value.
 
         Args:
             amount: The merge/blend amount.
@@ -5905,7 +5905,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float]) -> Any:
-        """The Keyframe.mirror helper result
+        """Reflect keyframe values about a pivot value.
 
         Args:
             amount: The merge/blend amount.
@@ -5942,7 +5942,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int]) -> Any:
-        """The Keyframe.mirror helper result
+        """Reflect keyframe values about a pivot value.
 
         Args:
             amount: The merge/blend amount.
@@ -5980,7 +5980,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """The Keyframe.mirror helper result
+        """Reflect keyframe values about a pivot value.
 
         Args:
             amount: The merge/blend amount.
@@ -6019,7 +6019,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float]) -> Any:
-        """The Keyframe.mirror helper result
+        """Reflect keyframe values about a pivot value.
 
         Args:
             amount: The merge/blend amount.
@@ -6059,7 +6059,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float]) -> Any:
-        """The Keyframe.mirror helper result
+        """Reflect keyframe values about a pivot value.
 
         Args:
             amount: The merge/blend amount.
@@ -6100,7 +6100,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float]) -> Any:
-        """The Keyframe.mirror helper result
+        """Reflect keyframe values about a pivot value.
 
         Args:
             amount: The merge/blend amount.
@@ -6142,7 +6142,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int]) -> Any:
-        """The Keyframe.mirror helper result
+        """Reflect keyframe values about a pivot value.
 
         Args:
             amount: The merge/blend amount.
@@ -6185,7 +6185,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float]) -> Any:
-        """The Keyframe.mirror helper result
+        """Reflect keyframe values about a pivot value.
 
         Args:
             amount: The merge/blend amount.
@@ -6229,7 +6229,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float]) -> Any:
-        """The Keyframe.mirror helper result
+        """Reflect keyframe values about a pivot value.
 
         Args:
             amount: The merge/blend amount.
@@ -6274,7 +6274,7 @@ class Keyframe:
 
     @overload
     def mirror(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float], window: Optional[int]) -> Any:
-        """The Keyframe.mirror helper result
+        """Reflect keyframe values about a pivot value.
 
         Args:
             amount: The merge/blend amount.
@@ -6320,7 +6320,7 @@ class Keyframe:
 
     @overload
     def mirror(self, options: KeyframeOptions) -> Any:
-        """The Keyframe.mirror helper result
+        """Reflect keyframe values about a pivot value.
 
         Args:
             options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -6331,7 +6331,7 @@ class Keyframe:
         ...
 
     def mirror(self, *args: object, **kwargs: object) -> Any:
-        """The Keyframe.mirror helper result
+        """Reflect keyframe values about a pivot value.
 
         Returns:
             The Keyframe.mirror helper result
@@ -6341,7 +6341,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self) -> Any:
-        """The Keyframe.offsetKeyframes helper result
+        """Offset keyframe values by a scalar delta or a delta channel.
 
         Returns:
             The Keyframe.offsetKeyframes helper result
@@ -6350,7 +6350,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float]) -> Any:
-        """The Keyframe.offsetKeyframes helper result
+        """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
             amount: The merge/blend amount.
@@ -6362,7 +6362,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float]) -> Any:
-        """The Keyframe.offsetKeyframes helper result
+        """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
             amount: The merge/blend amount.
@@ -6375,7 +6375,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str]) -> Any:
-        """The Keyframe.offsetKeyframes helper result
+        """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
             amount: The merge/blend amount.
@@ -6389,7 +6389,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float]) -> Any:
-        """The Keyframe.offsetKeyframes helper result
+        """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
             amount: The merge/blend amount.
@@ -6404,7 +6404,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float]) -> Any:
-        """The Keyframe.offsetKeyframes helper result
+        """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
             amount: The merge/blend amount.
@@ -6420,7 +6420,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any]) -> Any:
-        """The Keyframe.offsetKeyframes helper result
+        """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
             amount: The merge/blend amount.
@@ -6437,7 +6437,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]]) -> Any:
-        """The Keyframe.offsetKeyframes helper result
+        """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
             amount: The merge/blend amount.
@@ -6455,7 +6455,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> Any:
-        """The Keyframe.offsetKeyframes helper result
+        """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
             amount: The merge/blend amount.
@@ -6474,7 +6474,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int]) -> Any:
-        """The Keyframe.offsetKeyframes helper result
+        """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
             amount: The merge/blend amount.
@@ -6494,7 +6494,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float]) -> Any:
-        """The Keyframe.offsetKeyframes helper result
+        """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
             amount: The merge/blend amount.
@@ -6515,7 +6515,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any]) -> Any:
-        """The Keyframe.offsetKeyframes helper result
+        """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
             amount: The merge/blend amount.
@@ -6537,7 +6537,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float]) -> Any:
-        """The Keyframe.offsetKeyframes helper result
+        """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
             amount: The merge/blend amount.
@@ -6560,7 +6560,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing]) -> Any:
-        """The Keyframe.offsetKeyframes helper result
+        """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
             amount: The merge/blend amount.
@@ -6584,7 +6584,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """The Keyframe.offsetKeyframes helper result
+        """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
             amount: The merge/blend amount.
@@ -6609,7 +6609,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """The Keyframe.offsetKeyframes helper result
+        """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
             amount: The merge/blend amount.
@@ -6635,7 +6635,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float]) -> Any:
-        """The Keyframe.offsetKeyframes helper result
+        """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
             amount: The merge/blend amount.
@@ -6662,7 +6662,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int]) -> Any:
-        """The Keyframe.offsetKeyframes helper result
+        """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
             amount: The merge/blend amount.
@@ -6690,7 +6690,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind]) -> Any:
-        """The Keyframe.offsetKeyframes helper result
+        """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
             amount: The merge/blend amount.
@@ -6719,7 +6719,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any]) -> Any:
-        """The Keyframe.offsetKeyframes helper result
+        """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
             amount: The merge/blend amount.
@@ -6749,7 +6749,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Keyframe.offsetKeyframes helper result
+        """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
             amount: The merge/blend amount.
@@ -6780,7 +6780,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str]) -> Any:
-        """The Keyframe.offsetKeyframes helper result
+        """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
             amount: The merge/blend amount.
@@ -6812,7 +6812,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float]) -> Any:
-        """The Keyframe.offsetKeyframes helper result
+        """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
             amount: The merge/blend amount.
@@ -6845,7 +6845,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any]) -> Any:
-        """The Keyframe.offsetKeyframes helper result
+        """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
             amount: The merge/blend amount.
@@ -6879,7 +6879,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float]) -> Any:
-        """The Keyframe.offsetKeyframes helper result
+        """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
             amount: The merge/blend amount.
@@ -6914,7 +6914,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool]) -> Any:
-        """The Keyframe.offsetKeyframes helper result
+        """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
             amount: The merge/blend amount.
@@ -6950,7 +6950,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float]) -> Any:
-        """The Keyframe.offsetKeyframes helper result
+        """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
             amount: The merge/blend amount.
@@ -6987,7 +6987,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int]) -> Any:
-        """The Keyframe.offsetKeyframes helper result
+        """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
             amount: The merge/blend amount.
@@ -7025,7 +7025,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """The Keyframe.offsetKeyframes helper result
+        """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
             amount: The merge/blend amount.
@@ -7064,7 +7064,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float]) -> Any:
-        """The Keyframe.offsetKeyframes helper result
+        """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
             amount: The merge/blend amount.
@@ -7104,7 +7104,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float]) -> Any:
-        """The Keyframe.offsetKeyframes helper result
+        """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
             amount: The merge/blend amount.
@@ -7145,7 +7145,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float]) -> Any:
-        """The Keyframe.offsetKeyframes helper result
+        """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
             amount: The merge/blend amount.
@@ -7187,7 +7187,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int]) -> Any:
-        """The Keyframe.offsetKeyframes helper result
+        """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
             amount: The merge/blend amount.
@@ -7230,7 +7230,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float]) -> Any:
-        """The Keyframe.offsetKeyframes helper result
+        """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
             amount: The merge/blend amount.
@@ -7274,7 +7274,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float]) -> Any:
-        """The Keyframe.offsetKeyframes helper result
+        """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
             amount: The merge/blend amount.
@@ -7319,7 +7319,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float], window: Optional[int]) -> Any:
-        """The Keyframe.offsetKeyframes helper result
+        """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
             amount: The merge/blend amount.
@@ -7365,7 +7365,7 @@ class Keyframe:
 
     @overload
     def offset_keyframes(self, options: KeyframeOptions) -> Any:
-        """The Keyframe.offsetKeyframes helper result
+        """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
             options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -7376,7 +7376,7 @@ class Keyframe:
         ...
 
     def offset_keyframes(self, *args: object, **kwargs: object) -> Any:
-        """The Keyframe.offsetKeyframes helper result
+        """Offset keyframe values by a scalar delta or a delta channel.
 
         Returns:
             The Keyframe.offsetKeyframes helper result
@@ -7386,7 +7386,7 @@ class Keyframe:
 
     @overload
     def pulse(self) -> Any:
-        """The Keyframe.pulse helper result
+        """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Returns:
             The Keyframe.pulse helper result
@@ -7395,7 +7395,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float]) -> Any:
-        """The Keyframe.pulse helper result
+        """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
             amount: The merge/blend amount.
@@ -7407,7 +7407,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float]) -> Any:
-        """The Keyframe.pulse helper result
+        """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
             amount: The merge/blend amount.
@@ -7420,7 +7420,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str]) -> Any:
-        """The Keyframe.pulse helper result
+        """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
             amount: The merge/blend amount.
@@ -7434,7 +7434,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float]) -> Any:
-        """The Keyframe.pulse helper result
+        """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
             amount: The merge/blend amount.
@@ -7449,7 +7449,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float]) -> Any:
-        """The Keyframe.pulse helper result
+        """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
             amount: The merge/blend amount.
@@ -7465,7 +7465,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any]) -> Any:
-        """The Keyframe.pulse helper result
+        """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
             amount: The merge/blend amount.
@@ -7482,7 +7482,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]]) -> Any:
-        """The Keyframe.pulse helper result
+        """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
             amount: The merge/blend amount.
@@ -7500,7 +7500,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> Any:
-        """The Keyframe.pulse helper result
+        """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
             amount: The merge/blend amount.
@@ -7519,7 +7519,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int]) -> Any:
-        """The Keyframe.pulse helper result
+        """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
             amount: The merge/blend amount.
@@ -7539,7 +7539,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float]) -> Any:
-        """The Keyframe.pulse helper result
+        """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
             amount: The merge/blend amount.
@@ -7560,7 +7560,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any]) -> Any:
-        """The Keyframe.pulse helper result
+        """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
             amount: The merge/blend amount.
@@ -7582,7 +7582,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float]) -> Any:
-        """The Keyframe.pulse helper result
+        """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
             amount: The merge/blend amount.
@@ -7605,7 +7605,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing]) -> Any:
-        """The Keyframe.pulse helper result
+        """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
             amount: The merge/blend amount.
@@ -7629,7 +7629,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """The Keyframe.pulse helper result
+        """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
             amount: The merge/blend amount.
@@ -7654,7 +7654,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """The Keyframe.pulse helper result
+        """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
             amount: The merge/blend amount.
@@ -7680,7 +7680,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float]) -> Any:
-        """The Keyframe.pulse helper result
+        """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
             amount: The merge/blend amount.
@@ -7707,7 +7707,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int]) -> Any:
-        """The Keyframe.pulse helper result
+        """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
             amount: The merge/blend amount.
@@ -7735,7 +7735,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind]) -> Any:
-        """The Keyframe.pulse helper result
+        """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
             amount: The merge/blend amount.
@@ -7764,7 +7764,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any]) -> Any:
-        """The Keyframe.pulse helper result
+        """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
             amount: The merge/blend amount.
@@ -7794,7 +7794,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Keyframe.pulse helper result
+        """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
             amount: The merge/blend amount.
@@ -7825,7 +7825,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str]) -> Any:
-        """The Keyframe.pulse helper result
+        """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
             amount: The merge/blend amount.
@@ -7857,7 +7857,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float]) -> Any:
-        """The Keyframe.pulse helper result
+        """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
             amount: The merge/blend amount.
@@ -7890,7 +7890,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any]) -> Any:
-        """The Keyframe.pulse helper result
+        """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
             amount: The merge/blend amount.
@@ -7924,7 +7924,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float]) -> Any:
-        """The Keyframe.pulse helper result
+        """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
             amount: The merge/blend amount.
@@ -7959,7 +7959,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool]) -> Any:
-        """The Keyframe.pulse helper result
+        """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
             amount: The merge/blend amount.
@@ -7995,7 +7995,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float]) -> Any:
-        """The Keyframe.pulse helper result
+        """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
             amount: The merge/blend amount.
@@ -8032,7 +8032,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int]) -> Any:
-        """The Keyframe.pulse helper result
+        """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
             amount: The merge/blend amount.
@@ -8070,7 +8070,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """The Keyframe.pulse helper result
+        """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
             amount: The merge/blend amount.
@@ -8109,7 +8109,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float]) -> Any:
-        """The Keyframe.pulse helper result
+        """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
             amount: The merge/blend amount.
@@ -8149,7 +8149,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float]) -> Any:
-        """The Keyframe.pulse helper result
+        """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
             amount: The merge/blend amount.
@@ -8190,7 +8190,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float]) -> Any:
-        """The Keyframe.pulse helper result
+        """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
             amount: The merge/blend amount.
@@ -8232,7 +8232,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int]) -> Any:
-        """The Keyframe.pulse helper result
+        """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
             amount: The merge/blend amount.
@@ -8275,7 +8275,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float]) -> Any:
-        """The Keyframe.pulse helper result
+        """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
             amount: The merge/blend amount.
@@ -8319,7 +8319,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float]) -> Any:
-        """The Keyframe.pulse helper result
+        """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
             amount: The merge/blend amount.
@@ -8364,7 +8364,7 @@ class Keyframe:
 
     @overload
     def pulse(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float], window: Optional[int]) -> Any:
-        """The Keyframe.pulse helper result
+        """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
             amount: The merge/blend amount.
@@ -8410,7 +8410,7 @@ class Keyframe:
 
     @overload
     def pulse(self, options: KeyframeOptions) -> Any:
-        """The Keyframe.pulse helper result
+        """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
             options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -8421,7 +8421,7 @@ class Keyframe:
         ...
 
     def pulse(self, *args: object, **kwargs: object) -> Any:
-        """The Keyframe.pulse helper result
+        """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Returns:
             The Keyframe.pulse helper result
@@ -8431,7 +8431,7 @@ class Keyframe:
 
     @overload
     def randomize(self) -> Any:
-        """The Keyframe.randomize helper result
+        """Add seeded jitter to keyframe values within the requested range and step.
 
         Returns:
             The Keyframe.randomize helper result
@@ -8440,7 +8440,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float]) -> Any:
-        """The Keyframe.randomize helper result
+        """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
             amount: The merge/blend amount.
@@ -8452,7 +8452,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float]) -> Any:
-        """The Keyframe.randomize helper result
+        """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
             amount: The merge/blend amount.
@@ -8465,7 +8465,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str]) -> Any:
-        """The Keyframe.randomize helper result
+        """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
             amount: The merge/blend amount.
@@ -8479,7 +8479,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float]) -> Any:
-        """The Keyframe.randomize helper result
+        """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
             amount: The merge/blend amount.
@@ -8494,7 +8494,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float]) -> Any:
-        """The Keyframe.randomize helper result
+        """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
             amount: The merge/blend amount.
@@ -8510,7 +8510,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any]) -> Any:
-        """The Keyframe.randomize helper result
+        """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
             amount: The merge/blend amount.
@@ -8527,7 +8527,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]]) -> Any:
-        """The Keyframe.randomize helper result
+        """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
             amount: The merge/blend amount.
@@ -8545,7 +8545,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> Any:
-        """The Keyframe.randomize helper result
+        """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
             amount: The merge/blend amount.
@@ -8564,7 +8564,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int]) -> Any:
-        """The Keyframe.randomize helper result
+        """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
             amount: The merge/blend amount.
@@ -8584,7 +8584,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float]) -> Any:
-        """The Keyframe.randomize helper result
+        """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
             amount: The merge/blend amount.
@@ -8605,7 +8605,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any]) -> Any:
-        """The Keyframe.randomize helper result
+        """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
             amount: The merge/blend amount.
@@ -8627,7 +8627,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float]) -> Any:
-        """The Keyframe.randomize helper result
+        """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
             amount: The merge/blend amount.
@@ -8650,7 +8650,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing]) -> Any:
-        """The Keyframe.randomize helper result
+        """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
             amount: The merge/blend amount.
@@ -8674,7 +8674,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """The Keyframe.randomize helper result
+        """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
             amount: The merge/blend amount.
@@ -8699,7 +8699,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """The Keyframe.randomize helper result
+        """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
             amount: The merge/blend amount.
@@ -8725,7 +8725,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float]) -> Any:
-        """The Keyframe.randomize helper result
+        """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
             amount: The merge/blend amount.
@@ -8752,7 +8752,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int]) -> Any:
-        """The Keyframe.randomize helper result
+        """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
             amount: The merge/blend amount.
@@ -8780,7 +8780,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind]) -> Any:
-        """The Keyframe.randomize helper result
+        """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
             amount: The merge/blend amount.
@@ -8809,7 +8809,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any]) -> Any:
-        """The Keyframe.randomize helper result
+        """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
             amount: The merge/blend amount.
@@ -8839,7 +8839,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Keyframe.randomize helper result
+        """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
             amount: The merge/blend amount.
@@ -8870,7 +8870,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str]) -> Any:
-        """The Keyframe.randomize helper result
+        """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
             amount: The merge/blend amount.
@@ -8902,7 +8902,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float]) -> Any:
-        """The Keyframe.randomize helper result
+        """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
             amount: The merge/blend amount.
@@ -8935,7 +8935,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any]) -> Any:
-        """The Keyframe.randomize helper result
+        """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
             amount: The merge/blend amount.
@@ -8969,7 +8969,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float]) -> Any:
-        """The Keyframe.randomize helper result
+        """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
             amount: The merge/blend amount.
@@ -9004,7 +9004,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool]) -> Any:
-        """The Keyframe.randomize helper result
+        """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
             amount: The merge/blend amount.
@@ -9040,7 +9040,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float]) -> Any:
-        """The Keyframe.randomize helper result
+        """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
             amount: The merge/blend amount.
@@ -9077,7 +9077,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int]) -> Any:
-        """The Keyframe.randomize helper result
+        """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
             amount: The merge/blend amount.
@@ -9115,7 +9115,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """The Keyframe.randomize helper result
+        """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
             amount: The merge/blend amount.
@@ -9154,7 +9154,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float]) -> Any:
-        """The Keyframe.randomize helper result
+        """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
             amount: The merge/blend amount.
@@ -9194,7 +9194,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float]) -> Any:
-        """The Keyframe.randomize helper result
+        """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
             amount: The merge/blend amount.
@@ -9235,7 +9235,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float]) -> Any:
-        """The Keyframe.randomize helper result
+        """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
             amount: The merge/blend amount.
@@ -9277,7 +9277,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int]) -> Any:
-        """The Keyframe.randomize helper result
+        """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
             amount: The merge/blend amount.
@@ -9320,7 +9320,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float]) -> Any:
-        """The Keyframe.randomize helper result
+        """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
             amount: The merge/blend amount.
@@ -9364,7 +9364,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float]) -> Any:
-        """The Keyframe.randomize helper result
+        """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
             amount: The merge/blend amount.
@@ -9409,7 +9409,7 @@ class Keyframe:
 
     @overload
     def randomize(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float], window: Optional[int]) -> Any:
-        """The Keyframe.randomize helper result
+        """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
             amount: The merge/blend amount.
@@ -9455,7 +9455,7 @@ class Keyframe:
 
     @overload
     def randomize(self, options: KeyframeOptions) -> Any:
-        """The Keyframe.randomize helper result
+        """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
             options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -9466,7 +9466,7 @@ class Keyframe:
         ...
 
     def randomize(self, *args: object, **kwargs: object) -> Any:
-        """The Keyframe.randomize helper result
+        """Add seeded jitter to keyframe values within the requested range and step.
 
         Returns:
             The Keyframe.randomize helper result
@@ -9476,7 +9476,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self) -> Any:
-        """The Keyframe.repeatKeyframes helper result
+        """Repeat a keyframe channel several times across a time span.
 
         Returns:
             The Keyframe.repeatKeyframes helper result
@@ -9485,7 +9485,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float]) -> Any:
-        """The Keyframe.repeatKeyframes helper result
+        """Repeat a keyframe channel several times across a time span.
 
         Args:
             amount: The merge/blend amount.
@@ -9497,7 +9497,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float]) -> Any:
-        """The Keyframe.repeatKeyframes helper result
+        """Repeat a keyframe channel several times across a time span.
 
         Args:
             amount: The merge/blend amount.
@@ -9510,7 +9510,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str]) -> Any:
-        """The Keyframe.repeatKeyframes helper result
+        """Repeat a keyframe channel several times across a time span.
 
         Args:
             amount: The merge/blend amount.
@@ -9524,7 +9524,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float]) -> Any:
-        """The Keyframe.repeatKeyframes helper result
+        """Repeat a keyframe channel several times across a time span.
 
         Args:
             amount: The merge/blend amount.
@@ -9539,7 +9539,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float]) -> Any:
-        """The Keyframe.repeatKeyframes helper result
+        """Repeat a keyframe channel several times across a time span.
 
         Args:
             amount: The merge/blend amount.
@@ -9555,7 +9555,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any]) -> Any:
-        """The Keyframe.repeatKeyframes helper result
+        """Repeat a keyframe channel several times across a time span.
 
         Args:
             amount: The merge/blend amount.
@@ -9572,7 +9572,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]]) -> Any:
-        """The Keyframe.repeatKeyframes helper result
+        """Repeat a keyframe channel several times across a time span.
 
         Args:
             amount: The merge/blend amount.
@@ -9590,7 +9590,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> Any:
-        """The Keyframe.repeatKeyframes helper result
+        """Repeat a keyframe channel several times across a time span.
 
         Args:
             amount: The merge/blend amount.
@@ -9609,7 +9609,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int]) -> Any:
-        """The Keyframe.repeatKeyframes helper result
+        """Repeat a keyframe channel several times across a time span.
 
         Args:
             amount: The merge/blend amount.
@@ -9629,7 +9629,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float]) -> Any:
-        """The Keyframe.repeatKeyframes helper result
+        """Repeat a keyframe channel several times across a time span.
 
         Args:
             amount: The merge/blend amount.
@@ -9650,7 +9650,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any]) -> Any:
-        """The Keyframe.repeatKeyframes helper result
+        """Repeat a keyframe channel several times across a time span.
 
         Args:
             amount: The merge/blend amount.
@@ -9672,7 +9672,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float]) -> Any:
-        """The Keyframe.repeatKeyframes helper result
+        """Repeat a keyframe channel several times across a time span.
 
         Args:
             amount: The merge/blend amount.
@@ -9695,7 +9695,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing]) -> Any:
-        """The Keyframe.repeatKeyframes helper result
+        """Repeat a keyframe channel several times across a time span.
 
         Args:
             amount: The merge/blend amount.
@@ -9719,7 +9719,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """The Keyframe.repeatKeyframes helper result
+        """Repeat a keyframe channel several times across a time span.
 
         Args:
             amount: The merge/blend amount.
@@ -9744,7 +9744,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """The Keyframe.repeatKeyframes helper result
+        """Repeat a keyframe channel several times across a time span.
 
         Args:
             amount: The merge/blend amount.
@@ -9770,7 +9770,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float]) -> Any:
-        """The Keyframe.repeatKeyframes helper result
+        """Repeat a keyframe channel several times across a time span.
 
         Args:
             amount: The merge/blend amount.
@@ -9797,7 +9797,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int]) -> Any:
-        """The Keyframe.repeatKeyframes helper result
+        """Repeat a keyframe channel several times across a time span.
 
         Args:
             amount: The merge/blend amount.
@@ -9825,7 +9825,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind]) -> Any:
-        """The Keyframe.repeatKeyframes helper result
+        """Repeat a keyframe channel several times across a time span.
 
         Args:
             amount: The merge/blend amount.
@@ -9854,7 +9854,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any]) -> Any:
-        """The Keyframe.repeatKeyframes helper result
+        """Repeat a keyframe channel several times across a time span.
 
         Args:
             amount: The merge/blend amount.
@@ -9884,7 +9884,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Keyframe.repeatKeyframes helper result
+        """Repeat a keyframe channel several times across a time span.
 
         Args:
             amount: The merge/blend amount.
@@ -9915,7 +9915,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str]) -> Any:
-        """The Keyframe.repeatKeyframes helper result
+        """Repeat a keyframe channel several times across a time span.
 
         Args:
             amount: The merge/blend amount.
@@ -9947,7 +9947,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float]) -> Any:
-        """The Keyframe.repeatKeyframes helper result
+        """Repeat a keyframe channel several times across a time span.
 
         Args:
             amount: The merge/blend amount.
@@ -9980,7 +9980,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any]) -> Any:
-        """The Keyframe.repeatKeyframes helper result
+        """Repeat a keyframe channel several times across a time span.
 
         Args:
             amount: The merge/blend amount.
@@ -10014,7 +10014,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float]) -> Any:
-        """The Keyframe.repeatKeyframes helper result
+        """Repeat a keyframe channel several times across a time span.
 
         Args:
             amount: The merge/blend amount.
@@ -10049,7 +10049,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool]) -> Any:
-        """The Keyframe.repeatKeyframes helper result
+        """Repeat a keyframe channel several times across a time span.
 
         Args:
             amount: The merge/blend amount.
@@ -10085,7 +10085,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float]) -> Any:
-        """The Keyframe.repeatKeyframes helper result
+        """Repeat a keyframe channel several times across a time span.
 
         Args:
             amount: The merge/blend amount.
@@ -10122,7 +10122,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int]) -> Any:
-        """The Keyframe.repeatKeyframes helper result
+        """Repeat a keyframe channel several times across a time span.
 
         Args:
             amount: The merge/blend amount.
@@ -10160,7 +10160,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """The Keyframe.repeatKeyframes helper result
+        """Repeat a keyframe channel several times across a time span.
 
         Args:
             amount: The merge/blend amount.
@@ -10199,7 +10199,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float]) -> Any:
-        """The Keyframe.repeatKeyframes helper result
+        """Repeat a keyframe channel several times across a time span.
 
         Args:
             amount: The merge/blend amount.
@@ -10239,7 +10239,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float]) -> Any:
-        """The Keyframe.repeatKeyframes helper result
+        """Repeat a keyframe channel several times across a time span.
 
         Args:
             amount: The merge/blend amount.
@@ -10280,7 +10280,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float]) -> Any:
-        """The Keyframe.repeatKeyframes helper result
+        """Repeat a keyframe channel several times across a time span.
 
         Args:
             amount: The merge/blend amount.
@@ -10322,7 +10322,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int]) -> Any:
-        """The Keyframe.repeatKeyframes helper result
+        """Repeat a keyframe channel several times across a time span.
 
         Args:
             amount: The merge/blend amount.
@@ -10365,7 +10365,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float]) -> Any:
-        """The Keyframe.repeatKeyframes helper result
+        """Repeat a keyframe channel several times across a time span.
 
         Args:
             amount: The merge/blend amount.
@@ -10409,7 +10409,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float]) -> Any:
-        """The Keyframe.repeatKeyframes helper result
+        """Repeat a keyframe channel several times across a time span.
 
         Args:
             amount: The merge/blend amount.
@@ -10454,7 +10454,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float], window: Optional[int]) -> Any:
-        """The Keyframe.repeatKeyframes helper result
+        """Repeat a keyframe channel several times across a time span.
 
         Args:
             amount: The merge/blend amount.
@@ -10500,7 +10500,7 @@ class Keyframe:
 
     @overload
     def repeat_keyframes(self, options: KeyframeOptions) -> Any:
-        """The Keyframe.repeatKeyframes helper result
+        """Repeat a keyframe channel several times across a time span.
 
         Args:
             options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -10511,7 +10511,7 @@ class Keyframe:
         ...
 
     def repeat_keyframes(self, *args: object, **kwargs: object) -> Any:
-        """The Keyframe.repeatKeyframes helper result
+        """Repeat a keyframe channel several times across a time span.
 
         Returns:
             The Keyframe.repeatKeyframes helper result
@@ -10521,7 +10521,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self) -> Any:
-        """The Keyframe.resampleKeyframes helper result
+        """Resample a keyframe channel to a fixed time step or sample count.
 
         Returns:
             The Keyframe.resampleKeyframes helper result
@@ -10530,7 +10530,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float]) -> Any:
-        """The Keyframe.resampleKeyframes helper result
+        """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
             amount: The merge/blend amount.
@@ -10542,7 +10542,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float]) -> Any:
-        """The Keyframe.resampleKeyframes helper result
+        """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
             amount: The merge/blend amount.
@@ -10555,7 +10555,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str]) -> Any:
-        """The Keyframe.resampleKeyframes helper result
+        """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
             amount: The merge/blend amount.
@@ -10569,7 +10569,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float]) -> Any:
-        """The Keyframe.resampleKeyframes helper result
+        """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
             amount: The merge/blend amount.
@@ -10584,7 +10584,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float]) -> Any:
-        """The Keyframe.resampleKeyframes helper result
+        """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
             amount: The merge/blend amount.
@@ -10600,7 +10600,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any]) -> Any:
-        """The Keyframe.resampleKeyframes helper result
+        """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
             amount: The merge/blend amount.
@@ -10617,7 +10617,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]]) -> Any:
-        """The Keyframe.resampleKeyframes helper result
+        """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
             amount: The merge/blend amount.
@@ -10635,7 +10635,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> Any:
-        """The Keyframe.resampleKeyframes helper result
+        """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
             amount: The merge/blend amount.
@@ -10654,7 +10654,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int]) -> Any:
-        """The Keyframe.resampleKeyframes helper result
+        """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
             amount: The merge/blend amount.
@@ -10674,7 +10674,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float]) -> Any:
-        """The Keyframe.resampleKeyframes helper result
+        """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
             amount: The merge/blend amount.
@@ -10695,7 +10695,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any]) -> Any:
-        """The Keyframe.resampleKeyframes helper result
+        """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
             amount: The merge/blend amount.
@@ -10717,7 +10717,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float]) -> Any:
-        """The Keyframe.resampleKeyframes helper result
+        """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
             amount: The merge/blend amount.
@@ -10740,7 +10740,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing]) -> Any:
-        """The Keyframe.resampleKeyframes helper result
+        """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
             amount: The merge/blend amount.
@@ -10764,7 +10764,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """The Keyframe.resampleKeyframes helper result
+        """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
             amount: The merge/blend amount.
@@ -10789,7 +10789,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """The Keyframe.resampleKeyframes helper result
+        """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
             amount: The merge/blend amount.
@@ -10815,7 +10815,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float]) -> Any:
-        """The Keyframe.resampleKeyframes helper result
+        """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
             amount: The merge/blend amount.
@@ -10842,7 +10842,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int]) -> Any:
-        """The Keyframe.resampleKeyframes helper result
+        """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
             amount: The merge/blend amount.
@@ -10870,7 +10870,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind]) -> Any:
-        """The Keyframe.resampleKeyframes helper result
+        """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
             amount: The merge/blend amount.
@@ -10899,7 +10899,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any]) -> Any:
-        """The Keyframe.resampleKeyframes helper result
+        """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
             amount: The merge/blend amount.
@@ -10929,7 +10929,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Keyframe.resampleKeyframes helper result
+        """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
             amount: The merge/blend amount.
@@ -10960,7 +10960,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str]) -> Any:
-        """The Keyframe.resampleKeyframes helper result
+        """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
             amount: The merge/blend amount.
@@ -10992,7 +10992,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float]) -> Any:
-        """The Keyframe.resampleKeyframes helper result
+        """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
             amount: The merge/blend amount.
@@ -11025,7 +11025,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any]) -> Any:
-        """The Keyframe.resampleKeyframes helper result
+        """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
             amount: The merge/blend amount.
@@ -11059,7 +11059,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float]) -> Any:
-        """The Keyframe.resampleKeyframes helper result
+        """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
             amount: The merge/blend amount.
@@ -11094,7 +11094,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool]) -> Any:
-        """The Keyframe.resampleKeyframes helper result
+        """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
             amount: The merge/blend amount.
@@ -11130,7 +11130,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float]) -> Any:
-        """The Keyframe.resampleKeyframes helper result
+        """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
             amount: The merge/blend amount.
@@ -11167,7 +11167,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int]) -> Any:
-        """The Keyframe.resampleKeyframes helper result
+        """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
             amount: The merge/blend amount.
@@ -11205,7 +11205,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """The Keyframe.resampleKeyframes helper result
+        """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
             amount: The merge/blend amount.
@@ -11244,7 +11244,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float]) -> Any:
-        """The Keyframe.resampleKeyframes helper result
+        """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
             amount: The merge/blend amount.
@@ -11284,7 +11284,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float]) -> Any:
-        """The Keyframe.resampleKeyframes helper result
+        """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
             amount: The merge/blend amount.
@@ -11325,7 +11325,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float]) -> Any:
-        """The Keyframe.resampleKeyframes helper result
+        """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
             amount: The merge/blend amount.
@@ -11367,7 +11367,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int]) -> Any:
-        """The Keyframe.resampleKeyframes helper result
+        """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
             amount: The merge/blend amount.
@@ -11410,7 +11410,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float]) -> Any:
-        """The Keyframe.resampleKeyframes helper result
+        """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
             amount: The merge/blend amount.
@@ -11454,7 +11454,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float]) -> Any:
-        """The Keyframe.resampleKeyframes helper result
+        """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
             amount: The merge/blend amount.
@@ -11499,7 +11499,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float], window: Optional[int]) -> Any:
-        """The Keyframe.resampleKeyframes helper result
+        """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
             amount: The merge/blend amount.
@@ -11545,7 +11545,7 @@ class Keyframe:
 
     @overload
     def resample_keyframes(self, options: KeyframeOptions) -> Any:
-        """The Keyframe.resampleKeyframes helper result
+        """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
             options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -11556,7 +11556,7 @@ class Keyframe:
         ...
 
     def resample_keyframes(self, *args: object, **kwargs: object) -> Any:
-        """The Keyframe.resampleKeyframes helper result
+        """Resample a keyframe channel to a fixed time step or sample count.
 
         Returns:
             The Keyframe.resampleKeyframes helper result
@@ -11566,7 +11566,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self) -> Any:
-        """The Keyframe.reverseKeyframes helper result
+        """Reverse keyframe timing within a time range while preserving values.
 
         Returns:
             The Keyframe.reverseKeyframes helper result
@@ -11575,7 +11575,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float]) -> Any:
-        """The Keyframe.reverseKeyframes helper result
+        """Reverse keyframe timing within a time range while preserving values.
 
         Args:
             amount: The merge/blend amount.
@@ -11587,7 +11587,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float]) -> Any:
-        """The Keyframe.reverseKeyframes helper result
+        """Reverse keyframe timing within a time range while preserving values.
 
         Args:
             amount: The merge/blend amount.
@@ -11600,7 +11600,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str]) -> Any:
-        """The Keyframe.reverseKeyframes helper result
+        """Reverse keyframe timing within a time range while preserving values.
 
         Args:
             amount: The merge/blend amount.
@@ -11614,7 +11614,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float]) -> Any:
-        """The Keyframe.reverseKeyframes helper result
+        """Reverse keyframe timing within a time range while preserving values.
 
         Args:
             amount: The merge/blend amount.
@@ -11629,7 +11629,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float]) -> Any:
-        """The Keyframe.reverseKeyframes helper result
+        """Reverse keyframe timing within a time range while preserving values.
 
         Args:
             amount: The merge/blend amount.
@@ -11645,7 +11645,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any]) -> Any:
-        """The Keyframe.reverseKeyframes helper result
+        """Reverse keyframe timing within a time range while preserving values.
 
         Args:
             amount: The merge/blend amount.
@@ -11662,7 +11662,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]]) -> Any:
-        """The Keyframe.reverseKeyframes helper result
+        """Reverse keyframe timing within a time range while preserving values.
 
         Args:
             amount: The merge/blend amount.
@@ -11680,7 +11680,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> Any:
-        """The Keyframe.reverseKeyframes helper result
+        """Reverse keyframe timing within a time range while preserving values.
 
         Args:
             amount: The merge/blend amount.
@@ -11699,7 +11699,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int]) -> Any:
-        """The Keyframe.reverseKeyframes helper result
+        """Reverse keyframe timing within a time range while preserving values.
 
         Args:
             amount: The merge/blend amount.
@@ -11719,7 +11719,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float]) -> Any:
-        """The Keyframe.reverseKeyframes helper result
+        """Reverse keyframe timing within a time range while preserving values.
 
         Args:
             amount: The merge/blend amount.
@@ -11740,7 +11740,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any]) -> Any:
-        """The Keyframe.reverseKeyframes helper result
+        """Reverse keyframe timing within a time range while preserving values.
 
         Args:
             amount: The merge/blend amount.
@@ -11762,7 +11762,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float]) -> Any:
-        """The Keyframe.reverseKeyframes helper result
+        """Reverse keyframe timing within a time range while preserving values.
 
         Args:
             amount: The merge/blend amount.
@@ -11785,7 +11785,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing]) -> Any:
-        """The Keyframe.reverseKeyframes helper result
+        """Reverse keyframe timing within a time range while preserving values.
 
         Args:
             amount: The merge/blend amount.
@@ -11809,7 +11809,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """The Keyframe.reverseKeyframes helper result
+        """Reverse keyframe timing within a time range while preserving values.
 
         Args:
             amount: The merge/blend amount.
@@ -11834,7 +11834,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """The Keyframe.reverseKeyframes helper result
+        """Reverse keyframe timing within a time range while preserving values.
 
         Args:
             amount: The merge/blend amount.
@@ -11860,7 +11860,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float]) -> Any:
-        """The Keyframe.reverseKeyframes helper result
+        """Reverse keyframe timing within a time range while preserving values.
 
         Args:
             amount: The merge/blend amount.
@@ -11887,7 +11887,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int]) -> Any:
-        """The Keyframe.reverseKeyframes helper result
+        """Reverse keyframe timing within a time range while preserving values.
 
         Args:
             amount: The merge/blend amount.
@@ -11915,7 +11915,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind]) -> Any:
-        """The Keyframe.reverseKeyframes helper result
+        """Reverse keyframe timing within a time range while preserving values.
 
         Args:
             amount: The merge/blend amount.
@@ -11944,7 +11944,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any]) -> Any:
-        """The Keyframe.reverseKeyframes helper result
+        """Reverse keyframe timing within a time range while preserving values.
 
         Args:
             amount: The merge/blend amount.
@@ -11974,7 +11974,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Keyframe.reverseKeyframes helper result
+        """Reverse keyframe timing within a time range while preserving values.
 
         Args:
             amount: The merge/blend amount.
@@ -12005,7 +12005,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str]) -> Any:
-        """The Keyframe.reverseKeyframes helper result
+        """Reverse keyframe timing within a time range while preserving values.
 
         Args:
             amount: The merge/blend amount.
@@ -12037,7 +12037,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float]) -> Any:
-        """The Keyframe.reverseKeyframes helper result
+        """Reverse keyframe timing within a time range while preserving values.
 
         Args:
             amount: The merge/blend amount.
@@ -12070,7 +12070,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any]) -> Any:
-        """The Keyframe.reverseKeyframes helper result
+        """Reverse keyframe timing within a time range while preserving values.
 
         Args:
             amount: The merge/blend amount.
@@ -12104,7 +12104,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float]) -> Any:
-        """The Keyframe.reverseKeyframes helper result
+        """Reverse keyframe timing within a time range while preserving values.
 
         Args:
             amount: The merge/blend amount.
@@ -12139,7 +12139,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool]) -> Any:
-        """The Keyframe.reverseKeyframes helper result
+        """Reverse keyframe timing within a time range while preserving values.
 
         Args:
             amount: The merge/blend amount.
@@ -12175,7 +12175,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float]) -> Any:
-        """The Keyframe.reverseKeyframes helper result
+        """Reverse keyframe timing within a time range while preserving values.
 
         Args:
             amount: The merge/blend amount.
@@ -12212,7 +12212,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int]) -> Any:
-        """The Keyframe.reverseKeyframes helper result
+        """Reverse keyframe timing within a time range while preserving values.
 
         Args:
             amount: The merge/blend amount.
@@ -12250,7 +12250,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """The Keyframe.reverseKeyframes helper result
+        """Reverse keyframe timing within a time range while preserving values.
 
         Args:
             amount: The merge/blend amount.
@@ -12289,7 +12289,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float]) -> Any:
-        """The Keyframe.reverseKeyframes helper result
+        """Reverse keyframe timing within a time range while preserving values.
 
         Args:
             amount: The merge/blend amount.
@@ -12329,7 +12329,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float]) -> Any:
-        """The Keyframe.reverseKeyframes helper result
+        """Reverse keyframe timing within a time range while preserving values.
 
         Args:
             amount: The merge/blend amount.
@@ -12370,7 +12370,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float]) -> Any:
-        """The Keyframe.reverseKeyframes helper result
+        """Reverse keyframe timing within a time range while preserving values.
 
         Args:
             amount: The merge/blend amount.
@@ -12412,7 +12412,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int]) -> Any:
-        """The Keyframe.reverseKeyframes helper result
+        """Reverse keyframe timing within a time range while preserving values.
 
         Args:
             amount: The merge/blend amount.
@@ -12455,7 +12455,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float]) -> Any:
-        """The Keyframe.reverseKeyframes helper result
+        """Reverse keyframe timing within a time range while preserving values.
 
         Args:
             amount: The merge/blend amount.
@@ -12499,7 +12499,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float]) -> Any:
-        """The Keyframe.reverseKeyframes helper result
+        """Reverse keyframe timing within a time range while preserving values.
 
         Args:
             amount: The merge/blend amount.
@@ -12544,7 +12544,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float], window: Optional[int]) -> Any:
-        """The Keyframe.reverseKeyframes helper result
+        """Reverse keyframe timing within a time range while preserving values.
 
         Args:
             amount: The merge/blend amount.
@@ -12590,7 +12590,7 @@ class Keyframe:
 
     @overload
     def reverse_keyframes(self, options: KeyframeOptions) -> Any:
-        """The Keyframe.reverseKeyframes helper result
+        """Reverse keyframe timing within a time range while preserving values.
 
         Args:
             options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -12601,7 +12601,7 @@ class Keyframe:
         ...
 
     def reverse_keyframes(self, *args: object, **kwargs: object) -> Any:
-        """The Keyframe.reverseKeyframes helper result
+        """Reverse keyframe timing within a time range while preserving values.
 
         Returns:
             The Keyframe.reverseKeyframes helper result
@@ -12611,7 +12611,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self) -> Any:
-        """The Keyframe.scaleKeyframes helper result
+        """Multiply keyframe values by a scaling factor.
 
         Returns:
             The Keyframe.scaleKeyframes helper result
@@ -12620,7 +12620,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float]) -> Any:
-        """The Keyframe.scaleKeyframes helper result
+        """Multiply keyframe values by a scaling factor.
 
         Args:
             amount: The merge/blend amount.
@@ -12632,7 +12632,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float]) -> Any:
-        """The Keyframe.scaleKeyframes helper result
+        """Multiply keyframe values by a scaling factor.
 
         Args:
             amount: The merge/blend amount.
@@ -12645,7 +12645,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str]) -> Any:
-        """The Keyframe.scaleKeyframes helper result
+        """Multiply keyframe values by a scaling factor.
 
         Args:
             amount: The merge/blend amount.
@@ -12659,7 +12659,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float]) -> Any:
-        """The Keyframe.scaleKeyframes helper result
+        """Multiply keyframe values by a scaling factor.
 
         Args:
             amount: The merge/blend amount.
@@ -12674,7 +12674,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float]) -> Any:
-        """The Keyframe.scaleKeyframes helper result
+        """Multiply keyframe values by a scaling factor.
 
         Args:
             amount: The merge/blend amount.
@@ -12690,7 +12690,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any]) -> Any:
-        """The Keyframe.scaleKeyframes helper result
+        """Multiply keyframe values by a scaling factor.
 
         Args:
             amount: The merge/blend amount.
@@ -12707,7 +12707,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]]) -> Any:
-        """The Keyframe.scaleKeyframes helper result
+        """Multiply keyframe values by a scaling factor.
 
         Args:
             amount: The merge/blend amount.
@@ -12725,7 +12725,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> Any:
-        """The Keyframe.scaleKeyframes helper result
+        """Multiply keyframe values by a scaling factor.
 
         Args:
             amount: The merge/blend amount.
@@ -12744,7 +12744,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int]) -> Any:
-        """The Keyframe.scaleKeyframes helper result
+        """Multiply keyframe values by a scaling factor.
 
         Args:
             amount: The merge/blend amount.
@@ -12764,7 +12764,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float]) -> Any:
-        """The Keyframe.scaleKeyframes helper result
+        """Multiply keyframe values by a scaling factor.
 
         Args:
             amount: The merge/blend amount.
@@ -12785,7 +12785,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any]) -> Any:
-        """The Keyframe.scaleKeyframes helper result
+        """Multiply keyframe values by a scaling factor.
 
         Args:
             amount: The merge/blend amount.
@@ -12807,7 +12807,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float]) -> Any:
-        """The Keyframe.scaleKeyframes helper result
+        """Multiply keyframe values by a scaling factor.
 
         Args:
             amount: The merge/blend amount.
@@ -12830,7 +12830,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing]) -> Any:
-        """The Keyframe.scaleKeyframes helper result
+        """Multiply keyframe values by a scaling factor.
 
         Args:
             amount: The merge/blend amount.
@@ -12854,7 +12854,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """The Keyframe.scaleKeyframes helper result
+        """Multiply keyframe values by a scaling factor.
 
         Args:
             amount: The merge/blend amount.
@@ -12879,7 +12879,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """The Keyframe.scaleKeyframes helper result
+        """Multiply keyframe values by a scaling factor.
 
         Args:
             amount: The merge/blend amount.
@@ -12905,7 +12905,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float]) -> Any:
-        """The Keyframe.scaleKeyframes helper result
+        """Multiply keyframe values by a scaling factor.
 
         Args:
             amount: The merge/blend amount.
@@ -12932,7 +12932,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int]) -> Any:
-        """The Keyframe.scaleKeyframes helper result
+        """Multiply keyframe values by a scaling factor.
 
         Args:
             amount: The merge/blend amount.
@@ -12960,7 +12960,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind]) -> Any:
-        """The Keyframe.scaleKeyframes helper result
+        """Multiply keyframe values by a scaling factor.
 
         Args:
             amount: The merge/blend amount.
@@ -12989,7 +12989,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any]) -> Any:
-        """The Keyframe.scaleKeyframes helper result
+        """Multiply keyframe values by a scaling factor.
 
         Args:
             amount: The merge/blend amount.
@@ -13019,7 +13019,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Keyframe.scaleKeyframes helper result
+        """Multiply keyframe values by a scaling factor.
 
         Args:
             amount: The merge/blend amount.
@@ -13050,7 +13050,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str]) -> Any:
-        """The Keyframe.scaleKeyframes helper result
+        """Multiply keyframe values by a scaling factor.
 
         Args:
             amount: The merge/blend amount.
@@ -13082,7 +13082,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float]) -> Any:
-        """The Keyframe.scaleKeyframes helper result
+        """Multiply keyframe values by a scaling factor.
 
         Args:
             amount: The merge/blend amount.
@@ -13115,7 +13115,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any]) -> Any:
-        """The Keyframe.scaleKeyframes helper result
+        """Multiply keyframe values by a scaling factor.
 
         Args:
             amount: The merge/blend amount.
@@ -13149,7 +13149,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float]) -> Any:
-        """The Keyframe.scaleKeyframes helper result
+        """Multiply keyframe values by a scaling factor.
 
         Args:
             amount: The merge/blend amount.
@@ -13184,7 +13184,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool]) -> Any:
-        """The Keyframe.scaleKeyframes helper result
+        """Multiply keyframe values by a scaling factor.
 
         Args:
             amount: The merge/blend amount.
@@ -13220,7 +13220,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float]) -> Any:
-        """The Keyframe.scaleKeyframes helper result
+        """Multiply keyframe values by a scaling factor.
 
         Args:
             amount: The merge/blend amount.
@@ -13257,7 +13257,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int]) -> Any:
-        """The Keyframe.scaleKeyframes helper result
+        """Multiply keyframe values by a scaling factor.
 
         Args:
             amount: The merge/blend amount.
@@ -13295,7 +13295,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """The Keyframe.scaleKeyframes helper result
+        """Multiply keyframe values by a scaling factor.
 
         Args:
             amount: The merge/blend amount.
@@ -13334,7 +13334,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float]) -> Any:
-        """The Keyframe.scaleKeyframes helper result
+        """Multiply keyframe values by a scaling factor.
 
         Args:
             amount: The merge/blend amount.
@@ -13374,7 +13374,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float]) -> Any:
-        """The Keyframe.scaleKeyframes helper result
+        """Multiply keyframe values by a scaling factor.
 
         Args:
             amount: The merge/blend amount.
@@ -13415,7 +13415,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float]) -> Any:
-        """The Keyframe.scaleKeyframes helper result
+        """Multiply keyframe values by a scaling factor.
 
         Args:
             amount: The merge/blend amount.
@@ -13457,7 +13457,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int]) -> Any:
-        """The Keyframe.scaleKeyframes helper result
+        """Multiply keyframe values by a scaling factor.
 
         Args:
             amount: The merge/blend amount.
@@ -13500,7 +13500,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float]) -> Any:
-        """The Keyframe.scaleKeyframes helper result
+        """Multiply keyframe values by a scaling factor.
 
         Args:
             amount: The merge/blend amount.
@@ -13544,7 +13544,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float]) -> Any:
-        """The Keyframe.scaleKeyframes helper result
+        """Multiply keyframe values by a scaling factor.
 
         Args:
             amount: The merge/blend amount.
@@ -13589,7 +13589,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float], window: Optional[int]) -> Any:
-        """The Keyframe.scaleKeyframes helper result
+        """Multiply keyframe values by a scaling factor.
 
         Args:
             amount: The merge/blend amount.
@@ -13635,7 +13635,7 @@ class Keyframe:
 
     @overload
     def scale_keyframes(self, options: KeyframeOptions) -> Any:
-        """The Keyframe.scaleKeyframes helper result
+        """Multiply keyframe values by a scaling factor.
 
         Args:
             options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -13646,7 +13646,7 @@ class Keyframe:
         ...
 
     def scale_keyframes(self, *args: object, **kwargs: object) -> Any:
-        """The Keyframe.scaleKeyframes helper result
+        """Multiply keyframe values by a scaling factor.
 
         Returns:
             The Keyframe.scaleKeyframes helper result
@@ -13656,7 +13656,7 @@ class Keyframe:
 
     @overload
     def scatter(self) -> Any:
-        """The Keyframe.scatter helper result
+        """Generate seeded scattered 3D points around a center with a spread.
 
         Returns:
             The Keyframe.scatter helper result
@@ -13665,7 +13665,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float]) -> Any:
-        """The Keyframe.scatter helper result
+        """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
             amount: The merge/blend amount.
@@ -13677,7 +13677,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float]) -> Any:
-        """The Keyframe.scatter helper result
+        """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
             amount: The merge/blend amount.
@@ -13690,7 +13690,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str]) -> Any:
-        """The Keyframe.scatter helper result
+        """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
             amount: The merge/blend amount.
@@ -13704,7 +13704,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float]) -> Any:
-        """The Keyframe.scatter helper result
+        """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
             amount: The merge/blend amount.
@@ -13719,7 +13719,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float]) -> Any:
-        """The Keyframe.scatter helper result
+        """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
             amount: The merge/blend amount.
@@ -13735,7 +13735,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any]) -> Any:
-        """The Keyframe.scatter helper result
+        """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
             amount: The merge/blend amount.
@@ -13752,7 +13752,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]]) -> Any:
-        """The Keyframe.scatter helper result
+        """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
             amount: The merge/blend amount.
@@ -13770,7 +13770,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> Any:
-        """The Keyframe.scatter helper result
+        """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
             amount: The merge/blend amount.
@@ -13789,7 +13789,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int]) -> Any:
-        """The Keyframe.scatter helper result
+        """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
             amount: The merge/blend amount.
@@ -13809,7 +13809,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float]) -> Any:
-        """The Keyframe.scatter helper result
+        """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
             amount: The merge/blend amount.
@@ -13830,7 +13830,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any]) -> Any:
-        """The Keyframe.scatter helper result
+        """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
             amount: The merge/blend amount.
@@ -13852,7 +13852,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float]) -> Any:
-        """The Keyframe.scatter helper result
+        """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
             amount: The merge/blend amount.
@@ -13875,7 +13875,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing]) -> Any:
-        """The Keyframe.scatter helper result
+        """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
             amount: The merge/blend amount.
@@ -13899,7 +13899,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """The Keyframe.scatter helper result
+        """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
             amount: The merge/blend amount.
@@ -13924,7 +13924,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """The Keyframe.scatter helper result
+        """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
             amount: The merge/blend amount.
@@ -13950,7 +13950,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float]) -> Any:
-        """The Keyframe.scatter helper result
+        """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
             amount: The merge/blend amount.
@@ -13977,7 +13977,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int]) -> Any:
-        """The Keyframe.scatter helper result
+        """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
             amount: The merge/blend amount.
@@ -14005,7 +14005,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind]) -> Any:
-        """The Keyframe.scatter helper result
+        """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
             amount: The merge/blend amount.
@@ -14034,7 +14034,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any]) -> Any:
-        """The Keyframe.scatter helper result
+        """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
             amount: The merge/blend amount.
@@ -14064,7 +14064,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Keyframe.scatter helper result
+        """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
             amount: The merge/blend amount.
@@ -14095,7 +14095,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str]) -> Any:
-        """The Keyframe.scatter helper result
+        """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
             amount: The merge/blend amount.
@@ -14127,7 +14127,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float]) -> Any:
-        """The Keyframe.scatter helper result
+        """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
             amount: The merge/blend amount.
@@ -14160,7 +14160,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any]) -> Any:
-        """The Keyframe.scatter helper result
+        """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
             amount: The merge/blend amount.
@@ -14194,7 +14194,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float]) -> Any:
-        """The Keyframe.scatter helper result
+        """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
             amount: The merge/blend amount.
@@ -14229,7 +14229,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool]) -> Any:
-        """The Keyframe.scatter helper result
+        """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
             amount: The merge/blend amount.
@@ -14265,7 +14265,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float]) -> Any:
-        """The Keyframe.scatter helper result
+        """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
             amount: The merge/blend amount.
@@ -14302,7 +14302,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int]) -> Any:
-        """The Keyframe.scatter helper result
+        """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
             amount: The merge/blend amount.
@@ -14340,7 +14340,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """The Keyframe.scatter helper result
+        """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
             amount: The merge/blend amount.
@@ -14379,7 +14379,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float]) -> Any:
-        """The Keyframe.scatter helper result
+        """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
             amount: The merge/blend amount.
@@ -14419,7 +14419,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float]) -> Any:
-        """The Keyframe.scatter helper result
+        """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
             amount: The merge/blend amount.
@@ -14460,7 +14460,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float]) -> Any:
-        """The Keyframe.scatter helper result
+        """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
             amount: The merge/blend amount.
@@ -14502,7 +14502,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int]) -> Any:
-        """The Keyframe.scatter helper result
+        """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
             amount: The merge/blend amount.
@@ -14545,7 +14545,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float]) -> Any:
-        """The Keyframe.scatter helper result
+        """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
             amount: The merge/blend amount.
@@ -14589,7 +14589,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float]) -> Any:
-        """The Keyframe.scatter helper result
+        """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
             amount: The merge/blend amount.
@@ -14634,7 +14634,7 @@ class Keyframe:
 
     @overload
     def scatter(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float], window: Optional[int]) -> Any:
-        """The Keyframe.scatter helper result
+        """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
             amount: The merge/blend amount.
@@ -14680,7 +14680,7 @@ class Keyframe:
 
     @overload
     def scatter(self, options: KeyframeOptions) -> Any:
-        """The Keyframe.scatter helper result
+        """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
             options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -14691,7 +14691,7 @@ class Keyframe:
         ...
 
     def scatter(self, *args: object, **kwargs: object) -> Any:
-        """The Keyframe.scatter helper result
+        """Generate seeded scattered 3D points around a center with a spread.
 
         Returns:
             The Keyframe.scatter helper result
@@ -14701,7 +14701,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self) -> Any:
-        """The Keyframe.simplifyKeyframes helper result
+        """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Returns:
             The Keyframe.simplifyKeyframes helper result
@@ -14710,7 +14710,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float]) -> Any:
-        """The Keyframe.simplifyKeyframes helper result
+        """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
             amount: The merge/blend amount.
@@ -14722,7 +14722,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float]) -> Any:
-        """The Keyframe.simplifyKeyframes helper result
+        """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
             amount: The merge/blend amount.
@@ -14735,7 +14735,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str]) -> Any:
-        """The Keyframe.simplifyKeyframes helper result
+        """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
             amount: The merge/blend amount.
@@ -14749,7 +14749,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float]) -> Any:
-        """The Keyframe.simplifyKeyframes helper result
+        """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
             amount: The merge/blend amount.
@@ -14764,7 +14764,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float]) -> Any:
-        """The Keyframe.simplifyKeyframes helper result
+        """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
             amount: The merge/blend amount.
@@ -14780,7 +14780,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any]) -> Any:
-        """The Keyframe.simplifyKeyframes helper result
+        """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
             amount: The merge/blend amount.
@@ -14797,7 +14797,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]]) -> Any:
-        """The Keyframe.simplifyKeyframes helper result
+        """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
             amount: The merge/blend amount.
@@ -14815,7 +14815,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> Any:
-        """The Keyframe.simplifyKeyframes helper result
+        """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
             amount: The merge/blend amount.
@@ -14834,7 +14834,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int]) -> Any:
-        """The Keyframe.simplifyKeyframes helper result
+        """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
             amount: The merge/blend amount.
@@ -14854,7 +14854,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float]) -> Any:
-        """The Keyframe.simplifyKeyframes helper result
+        """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
             amount: The merge/blend amount.
@@ -14875,7 +14875,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any]) -> Any:
-        """The Keyframe.simplifyKeyframes helper result
+        """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
             amount: The merge/blend amount.
@@ -14897,7 +14897,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float]) -> Any:
-        """The Keyframe.simplifyKeyframes helper result
+        """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
             amount: The merge/blend amount.
@@ -14920,7 +14920,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing]) -> Any:
-        """The Keyframe.simplifyKeyframes helper result
+        """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
             amount: The merge/blend amount.
@@ -14944,7 +14944,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """The Keyframe.simplifyKeyframes helper result
+        """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
             amount: The merge/blend amount.
@@ -14969,7 +14969,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """The Keyframe.simplifyKeyframes helper result
+        """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
             amount: The merge/blend amount.
@@ -14995,7 +14995,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float]) -> Any:
-        """The Keyframe.simplifyKeyframes helper result
+        """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
             amount: The merge/blend amount.
@@ -15022,7 +15022,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int]) -> Any:
-        """The Keyframe.simplifyKeyframes helper result
+        """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
             amount: The merge/blend amount.
@@ -15050,7 +15050,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind]) -> Any:
-        """The Keyframe.simplifyKeyframes helper result
+        """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
             amount: The merge/blend amount.
@@ -15079,7 +15079,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any]) -> Any:
-        """The Keyframe.simplifyKeyframes helper result
+        """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
             amount: The merge/blend amount.
@@ -15109,7 +15109,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Keyframe.simplifyKeyframes helper result
+        """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
             amount: The merge/blend amount.
@@ -15140,7 +15140,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str]) -> Any:
-        """The Keyframe.simplifyKeyframes helper result
+        """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
             amount: The merge/blend amount.
@@ -15172,7 +15172,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float]) -> Any:
-        """The Keyframe.simplifyKeyframes helper result
+        """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
             amount: The merge/blend amount.
@@ -15205,7 +15205,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any]) -> Any:
-        """The Keyframe.simplifyKeyframes helper result
+        """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
             amount: The merge/blend amount.
@@ -15239,7 +15239,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float]) -> Any:
-        """The Keyframe.simplifyKeyframes helper result
+        """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
             amount: The merge/blend amount.
@@ -15274,7 +15274,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool]) -> Any:
-        """The Keyframe.simplifyKeyframes helper result
+        """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
             amount: The merge/blend amount.
@@ -15310,7 +15310,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float]) -> Any:
-        """The Keyframe.simplifyKeyframes helper result
+        """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
             amount: The merge/blend amount.
@@ -15347,7 +15347,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int]) -> Any:
-        """The Keyframe.simplifyKeyframes helper result
+        """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
             amount: The merge/blend amount.
@@ -15385,7 +15385,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """The Keyframe.simplifyKeyframes helper result
+        """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
             amount: The merge/blend amount.
@@ -15424,7 +15424,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float]) -> Any:
-        """The Keyframe.simplifyKeyframes helper result
+        """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
             amount: The merge/blend amount.
@@ -15464,7 +15464,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float]) -> Any:
-        """The Keyframe.simplifyKeyframes helper result
+        """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
             amount: The merge/blend amount.
@@ -15505,7 +15505,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float]) -> Any:
-        """The Keyframe.simplifyKeyframes helper result
+        """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
             amount: The merge/blend amount.
@@ -15547,7 +15547,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int]) -> Any:
-        """The Keyframe.simplifyKeyframes helper result
+        """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
             amount: The merge/blend amount.
@@ -15590,7 +15590,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float]) -> Any:
-        """The Keyframe.simplifyKeyframes helper result
+        """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
             amount: The merge/blend amount.
@@ -15634,7 +15634,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float]) -> Any:
-        """The Keyframe.simplifyKeyframes helper result
+        """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
             amount: The merge/blend amount.
@@ -15679,7 +15679,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float], window: Optional[int]) -> Any:
-        """The Keyframe.simplifyKeyframes helper result
+        """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
             amount: The merge/blend amount.
@@ -15725,7 +15725,7 @@ class Keyframe:
 
     @overload
     def simplify_keyframes(self, options: KeyframeOptions) -> Any:
-        """The Keyframe.simplifyKeyframes helper result
+        """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
             options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -15736,7 +15736,7 @@ class Keyframe:
         ...
 
     def simplify_keyframes(self, *args: object, **kwargs: object) -> Any:
-        """The Keyframe.simplifyKeyframes helper result
+        """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Returns:
             The Keyframe.simplifyKeyframes helper result
@@ -15746,7 +15746,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self) -> Any:
-        """The Keyframe.smoothKeyframes helper result
+        """Smooth keyframe values with a moving-average window.
 
         Returns:
             The Keyframe.smoothKeyframes helper result
@@ -15755,7 +15755,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float]) -> Any:
-        """The Keyframe.smoothKeyframes helper result
+        """Smooth keyframe values with a moving-average window.
 
         Args:
             amount: The merge/blend amount.
@@ -15767,7 +15767,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float]) -> Any:
-        """The Keyframe.smoothKeyframes helper result
+        """Smooth keyframe values with a moving-average window.
 
         Args:
             amount: The merge/blend amount.
@@ -15780,7 +15780,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str]) -> Any:
-        """The Keyframe.smoothKeyframes helper result
+        """Smooth keyframe values with a moving-average window.
 
         Args:
             amount: The merge/blend amount.
@@ -15794,7 +15794,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float]) -> Any:
-        """The Keyframe.smoothKeyframes helper result
+        """Smooth keyframe values with a moving-average window.
 
         Args:
             amount: The merge/blend amount.
@@ -15809,7 +15809,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float]) -> Any:
-        """The Keyframe.smoothKeyframes helper result
+        """Smooth keyframe values with a moving-average window.
 
         Args:
             amount: The merge/blend amount.
@@ -15825,7 +15825,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any]) -> Any:
-        """The Keyframe.smoothKeyframes helper result
+        """Smooth keyframe values with a moving-average window.
 
         Args:
             amount: The merge/blend amount.
@@ -15842,7 +15842,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]]) -> Any:
-        """The Keyframe.smoothKeyframes helper result
+        """Smooth keyframe values with a moving-average window.
 
         Args:
             amount: The merge/blend amount.
@@ -15860,7 +15860,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> Any:
-        """The Keyframe.smoothKeyframes helper result
+        """Smooth keyframe values with a moving-average window.
 
         Args:
             amount: The merge/blend amount.
@@ -15879,7 +15879,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int]) -> Any:
-        """The Keyframe.smoothKeyframes helper result
+        """Smooth keyframe values with a moving-average window.
 
         Args:
             amount: The merge/blend amount.
@@ -15899,7 +15899,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float]) -> Any:
-        """The Keyframe.smoothKeyframes helper result
+        """Smooth keyframe values with a moving-average window.
 
         Args:
             amount: The merge/blend amount.
@@ -15920,7 +15920,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any]) -> Any:
-        """The Keyframe.smoothKeyframes helper result
+        """Smooth keyframe values with a moving-average window.
 
         Args:
             amount: The merge/blend amount.
@@ -15942,7 +15942,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float]) -> Any:
-        """The Keyframe.smoothKeyframes helper result
+        """Smooth keyframe values with a moving-average window.
 
         Args:
             amount: The merge/blend amount.
@@ -15965,7 +15965,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing]) -> Any:
-        """The Keyframe.smoothKeyframes helper result
+        """Smooth keyframe values with a moving-average window.
 
         Args:
             amount: The merge/blend amount.
@@ -15989,7 +15989,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """The Keyframe.smoothKeyframes helper result
+        """Smooth keyframe values with a moving-average window.
 
         Args:
             amount: The merge/blend amount.
@@ -16014,7 +16014,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """The Keyframe.smoothKeyframes helper result
+        """Smooth keyframe values with a moving-average window.
 
         Args:
             amount: The merge/blend amount.
@@ -16040,7 +16040,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float]) -> Any:
-        """The Keyframe.smoothKeyframes helper result
+        """Smooth keyframe values with a moving-average window.
 
         Args:
             amount: The merge/blend amount.
@@ -16067,7 +16067,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int]) -> Any:
-        """The Keyframe.smoothKeyframes helper result
+        """Smooth keyframe values with a moving-average window.
 
         Args:
             amount: The merge/blend amount.
@@ -16095,7 +16095,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind]) -> Any:
-        """The Keyframe.smoothKeyframes helper result
+        """Smooth keyframe values with a moving-average window.
 
         Args:
             amount: The merge/blend amount.
@@ -16124,7 +16124,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any]) -> Any:
-        """The Keyframe.smoothKeyframes helper result
+        """Smooth keyframe values with a moving-average window.
 
         Args:
             amount: The merge/blend amount.
@@ -16154,7 +16154,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Keyframe.smoothKeyframes helper result
+        """Smooth keyframe values with a moving-average window.
 
         Args:
             amount: The merge/blend amount.
@@ -16185,7 +16185,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str]) -> Any:
-        """The Keyframe.smoothKeyframes helper result
+        """Smooth keyframe values with a moving-average window.
 
         Args:
             amount: The merge/blend amount.
@@ -16217,7 +16217,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float]) -> Any:
-        """The Keyframe.smoothKeyframes helper result
+        """Smooth keyframe values with a moving-average window.
 
         Args:
             amount: The merge/blend amount.
@@ -16250,7 +16250,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any]) -> Any:
-        """The Keyframe.smoothKeyframes helper result
+        """Smooth keyframe values with a moving-average window.
 
         Args:
             amount: The merge/blend amount.
@@ -16284,7 +16284,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float]) -> Any:
-        """The Keyframe.smoothKeyframes helper result
+        """Smooth keyframe values with a moving-average window.
 
         Args:
             amount: The merge/blend amount.
@@ -16319,7 +16319,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool]) -> Any:
-        """The Keyframe.smoothKeyframes helper result
+        """Smooth keyframe values with a moving-average window.
 
         Args:
             amount: The merge/blend amount.
@@ -16355,7 +16355,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float]) -> Any:
-        """The Keyframe.smoothKeyframes helper result
+        """Smooth keyframe values with a moving-average window.
 
         Args:
             amount: The merge/blend amount.
@@ -16392,7 +16392,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int]) -> Any:
-        """The Keyframe.smoothKeyframes helper result
+        """Smooth keyframe values with a moving-average window.
 
         Args:
             amount: The merge/blend amount.
@@ -16430,7 +16430,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """The Keyframe.smoothKeyframes helper result
+        """Smooth keyframe values with a moving-average window.
 
         Args:
             amount: The merge/blend amount.
@@ -16469,7 +16469,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float]) -> Any:
-        """The Keyframe.smoothKeyframes helper result
+        """Smooth keyframe values with a moving-average window.
 
         Args:
             amount: The merge/blend amount.
@@ -16509,7 +16509,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float]) -> Any:
-        """The Keyframe.smoothKeyframes helper result
+        """Smooth keyframe values with a moving-average window.
 
         Args:
             amount: The merge/blend amount.
@@ -16550,7 +16550,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float]) -> Any:
-        """The Keyframe.smoothKeyframes helper result
+        """Smooth keyframe values with a moving-average window.
 
         Args:
             amount: The merge/blend amount.
@@ -16592,7 +16592,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int]) -> Any:
-        """The Keyframe.smoothKeyframes helper result
+        """Smooth keyframe values with a moving-average window.
 
         Args:
             amount: The merge/blend amount.
@@ -16635,7 +16635,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float]) -> Any:
-        """The Keyframe.smoothKeyframes helper result
+        """Smooth keyframe values with a moving-average window.
 
         Args:
             amount: The merge/blend amount.
@@ -16679,7 +16679,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float]) -> Any:
-        """The Keyframe.smoothKeyframes helper result
+        """Smooth keyframe values with a moving-average window.
 
         Args:
             amount: The merge/blend amount.
@@ -16724,7 +16724,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float], window: Optional[int]) -> Any:
-        """The Keyframe.smoothKeyframes helper result
+        """Smooth keyframe values with a moving-average window.
 
         Args:
             amount: The merge/blend amount.
@@ -16770,7 +16770,7 @@ class Keyframe:
 
     @overload
     def smooth_keyframes(self, options: KeyframeOptions) -> Any:
-        """The Keyframe.smoothKeyframes helper result
+        """Smooth keyframe values with a moving-average window.
 
         Args:
             options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -16781,7 +16781,7 @@ class Keyframe:
         ...
 
     def smooth_keyframes(self, *args: object, **kwargs: object) -> Any:
-        """The Keyframe.smoothKeyframes helper result
+        """Smooth keyframe values with a moving-average window.
 
         Returns:
             The Keyframe.smoothKeyframes helper result
@@ -16791,7 +16791,7 @@ class Keyframe:
 
     @overload
     def stagger(self) -> Any:
-        """The Keyframe.stagger helper result
+        """Return the stagger offset for an element index and step.
 
         Returns:
             The Keyframe.stagger helper result
@@ -16800,7 +16800,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float]) -> Any:
-        """The Keyframe.stagger helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             amount: The merge/blend amount.
@@ -16812,7 +16812,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float]) -> Any:
-        """The Keyframe.stagger helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             amount: The merge/blend amount.
@@ -16825,7 +16825,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str]) -> Any:
-        """The Keyframe.stagger helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             amount: The merge/blend amount.
@@ -16839,7 +16839,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float]) -> Any:
-        """The Keyframe.stagger helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             amount: The merge/blend amount.
@@ -16854,7 +16854,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float]) -> Any:
-        """The Keyframe.stagger helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             amount: The merge/blend amount.
@@ -16870,7 +16870,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any]) -> Any:
-        """The Keyframe.stagger helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             amount: The merge/blend amount.
@@ -16887,7 +16887,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]]) -> Any:
-        """The Keyframe.stagger helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             amount: The merge/blend amount.
@@ -16905,7 +16905,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> Any:
-        """The Keyframe.stagger helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             amount: The merge/blend amount.
@@ -16924,7 +16924,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int]) -> Any:
-        """The Keyframe.stagger helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             amount: The merge/blend amount.
@@ -16944,7 +16944,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float]) -> Any:
-        """The Keyframe.stagger helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             amount: The merge/blend amount.
@@ -16965,7 +16965,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any]) -> Any:
-        """The Keyframe.stagger helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             amount: The merge/blend amount.
@@ -16987,7 +16987,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float]) -> Any:
-        """The Keyframe.stagger helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             amount: The merge/blend amount.
@@ -17010,7 +17010,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing]) -> Any:
-        """The Keyframe.stagger helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             amount: The merge/blend amount.
@@ -17034,7 +17034,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float]) -> Any:
-        """The Keyframe.stagger helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             amount: The merge/blend amount.
@@ -17059,7 +17059,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float]) -> Any:
-        """The Keyframe.stagger helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             amount: The merge/blend amount.
@@ -17085,7 +17085,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float]) -> Any:
-        """The Keyframe.stagger helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             amount: The merge/blend amount.
@@ -17112,7 +17112,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int]) -> Any:
-        """The Keyframe.stagger helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             amount: The merge/blend amount.
@@ -17140,7 +17140,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind]) -> Any:
-        """The Keyframe.stagger helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             amount: The merge/blend amount.
@@ -17169,7 +17169,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any]) -> Any:
-        """The Keyframe.stagger helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             amount: The merge/blend amount.
@@ -17199,7 +17199,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any]) -> Any:
-        """The Keyframe.stagger helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             amount: The merge/blend amount.
@@ -17230,7 +17230,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str]) -> Any:
-        """The Keyframe.stagger helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             amount: The merge/blend amount.
@@ -17262,7 +17262,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float]) -> Any:
-        """The Keyframe.stagger helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             amount: The merge/blend amount.
@@ -17295,7 +17295,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any]) -> Any:
-        """The Keyframe.stagger helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             amount: The merge/blend amount.
@@ -17329,7 +17329,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float]) -> Any:
-        """The Keyframe.stagger helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             amount: The merge/blend amount.
@@ -17364,7 +17364,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool]) -> Any:
-        """The Keyframe.stagger helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             amount: The merge/blend amount.
@@ -17400,7 +17400,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float]) -> Any:
-        """The Keyframe.stagger helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             amount: The merge/blend amount.
@@ -17437,7 +17437,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int]) -> Any:
-        """The Keyframe.stagger helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             amount: The merge/blend amount.
@@ -17475,7 +17475,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int]) -> Any:
-        """The Keyframe.stagger helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             amount: The merge/blend amount.
@@ -17514,7 +17514,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float]) -> Any:
-        """The Keyframe.stagger helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             amount: The merge/blend amount.
@@ -17554,7 +17554,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float]) -> Any:
-        """The Keyframe.stagger helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             amount: The merge/blend amount.
@@ -17595,7 +17595,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float]) -> Any:
-        """The Keyframe.stagger helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             amount: The merge/blend amount.
@@ -17637,7 +17637,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int]) -> Any:
-        """The Keyframe.stagger helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             amount: The merge/blend amount.
@@ -17680,7 +17680,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float]) -> Any:
-        """The Keyframe.stagger helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             amount: The merge/blend amount.
@@ -17724,7 +17724,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float]) -> Any:
-        """The Keyframe.stagger helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             amount: The merge/blend amount.
@@ -17769,7 +17769,7 @@ class Keyframe:
 
     @overload
     def stagger(self, amount: Optional[float], amplitude: Optional[float], axis: Optional[str], base: Optional[float], beat: Optional[float], channel: Optional[Any], commands: Optional[List[StoryboardCommand]], count: Optional[int], decimals: Optional[int], delta: Optional[float], deltaChannel: Optional[Any], duration: Optional[float], easing: Optional[Easing], end: Optional[float], factor: Optional[float], frequency: Optional[float], index: Optional[int], kind: Optional[StoryboardCommandKind], max: Optional[Any], min: Optional[Any], mode: Optional[str], offset: Optional[float], other: Optional[Any], phase: Optional[float], pingPong: Optional[bool], pivot: Optional[float], samples: Optional[int], seed: Optional[int], spread: Optional[float], start: Optional[float], step: Optional[float], subdivision: Optional[int], tolerance: Optional[float], value: Optional[float], window: Optional[int]) -> Any:
-        """The Keyframe.stagger helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             amount: The merge/blend amount.
@@ -17815,7 +17815,7 @@ class Keyframe:
 
     @overload
     def stagger(self, options: KeyframeOptions) -> Any:
-        """The Keyframe.stagger helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             options: A keyframe helper's typed input (channel/command transforms and constructors).
@@ -17826,7 +17826,7 @@ class Keyframe:
         ...
 
     def stagger(self, *args: object, **kwargs: object) -> Any:
-        """The Keyframe.stagger helper result
+        """Return the stagger offset for an element index and step.
 
         Returns:
             The Keyframe.stagger helper result

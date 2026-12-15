@@ -15,8 +15,8 @@ const unwrappedResults: Record<string, string> = {
   AudioDurationResult: '`number`',
   SpriteCountResult: '`number`',
   ImportOsbResult: '`number`',
-  SegmentCleanResult: '`number`',
-  SegmentDiscardResult: '`number`',
+  GroupCleanResult: '`number`',
+  GroupDiscardResult: '`number`',
   VersionResult: '`string`',
   OptionalPointResult: '`Vector2 | null`',
   HelperResult: '`unknown`',
@@ -91,7 +91,7 @@ function annotateModels(output: string, requests: Map<string, RequestUsage>): vo
       '',
       'Every `*Request` model is exposed to the osbClient SDKs as the matching `*Options` type.',
       'Handle properties (`layerHandle`, `sprite` and numeric `layer`) are bound by the',
-      '`Layer`/`Sprite` clients and omitted from `<X>Options`. Requests that contain only',
+      '`Layer`/`Group`/`Sprite` clients and omitted from `<X>Options`. Requests that contain only',
       'handle fields have no options type; the osbClient takes the bound handle',
       'directly (shown as `—`).',
       '',
@@ -121,7 +121,7 @@ struct per request and one client per tag.
 - Stateless tags (\`Core\`, \`Audio\`, \`Diagnostics\`, \`Helpers\`, \`Image\`,
   \`ImageGen\`, \`Media\`, \`Optimize\`, \`Scene3d\`) are fields on
   \`osb_client::Client\`.
-- The handle-bound \`Generator\`, \`Layer\` and \`Sprite\` clients live behind
+- The handle-bound \`Generator\`, \`Layer\`, \`Group\` and \`Sprite\` clients live behind
   \`osb_client::Runtime\`, which owns the hand-written \`Runtime\`.
 - \`Audio::fft\` works without a runtime; \`Runtime::audio()\` binds the same
   client to a runtime for \`get_fft\` and \`audio_duration\`.

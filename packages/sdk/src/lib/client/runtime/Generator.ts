@@ -23,8 +23,8 @@ import type { SeedResult } from '../../models/SeedResult';
 import type { Storyboard } from '../../models/Storyboard';
 import type { TimingPointsResult } from '../../models/TimingPointsResult';
 import type { TimingTicksResult } from '../../models/TimingTicksResult';
-import type { BeatmapNameOptions, FftFrequencyOptions, GeneratorCameraCreateOptions, GeneratorContextOptions, GeneratorNodeCreateOptions, GeneratorSegmentOptions, GeneratorSpriteCreateOptions, GetFftOptions, LayerHandleOptions, Line3dCreateOptions, Mesh3dCreateOptions, PathOptions, RandomIntOptions, RandomOptions, RandomSeedOptions, SceneCreateOptions, SceneGenerateOptions, TextOptions, TimeOptions, TimingTickSpanOptions, Triangle3dCreateOptions } from '../options';
-import { isBeatmapNameOptions, isFftFrequencyOptions, isGeneratorCameraCreateOptions, isGeneratorContextOptions, isGeneratorNodeCreateOptions, isGeneratorSegmentOptions, isGeneratorSpriteCreateOptions, isGetFftOptions, isLayerHandleOptions, isLine3dCreateOptions, isMesh3dCreateOptions, isPathOptions, isRandomIntOptions, isRandomOptions, isRandomSeedOptions, isSceneCreateOptions, isSceneGenerateOptions, isTextOptions, isTimeOptions, isTimingTickSpanOptions, isTriangle3dCreateOptions } from '../options';
+import type { BeatmapNameOptions, FftFrequencyOptions, GeneratorCameraCreateOptions, GeneratorContextOptions, GeneratorGroupOptions, GeneratorNodeCreateOptions, GeneratorSpriteCreateOptions, GetFftOptions, LayerHandleOptions, Line3dCreateOptions, Mesh3dCreateOptions, PathOptions, RandomIntOptions, RandomOptions, RandomSeedOptions, SceneCreateOptions, SceneGenerateOptions, TextOptions, TimeOptions, TimingTickSpanOptions, Triangle3dCreateOptions } from '../options';
+import { isBeatmapNameOptions, isFftFrequencyOptions, isGeneratorCameraCreateOptions, isGeneratorContextOptions, isGeneratorGroupOptions, isGeneratorNodeCreateOptions, isGeneratorSpriteCreateOptions, isGetFftOptions, isLayerHandleOptions, isLine3dCreateOptions, isMesh3dCreateOptions, isPathOptions, isRandomIntOptions, isRandomOptions, isRandomSeedOptions, isSceneCreateOptions, isSceneGenerateOptions, isTextOptions, isTimeOptions, isTimingTickSpanOptions, isTriangle3dCreateOptions } from '../options';
 
 /**
  * The osbClient `Generator` client.
@@ -43,7 +43,7 @@ export class Generator {
     }
 
     /**
-     * Acknowledged
+     * Register a project-relative path as a generator dependency for host watching.
      *
      * @param path The input file path.
      *
@@ -51,7 +51,7 @@ export class Generator {
      */
     async addDependency(path: string): Promise<void>;
     /**
-     * Acknowledged
+     * Register a project-relative path as a generator dependency for host watching.
      *
      * @param options A request carrying a single file path.
      *
@@ -59,7 +59,7 @@ export class Generator {
      */
     async addDependency(options: PathOptions): Promise<void>;
     /**
-     * Acknowledged
+     * Register a project-relative path as a generator dependency for host watching.
      *
      * @param options A request carrying a single file path.
      *
@@ -73,7 +73,7 @@ export class Generator {
     }
 
     /**
-     * The loaded audio duration in milliseconds
+     * Return the duration of the runtime's loaded audio in milliseconds.
      *
      * @returns The loaded audio duration in milliseconds
      */
@@ -82,7 +82,7 @@ export class Generator {
     }
 
     /**
-     * The loaded beatmap, or null
+     * Return the currently selected beatmap, or null when none is loaded.
      *
      * @returns The loaded beatmap, or null
      */
@@ -91,7 +91,7 @@ export class Generator {
     }
 
     /**
-     * The number of loaded beatmaps
+     * Return the number of beatmaps loaded into the generator context.
      *
      * @returns The number of loaded beatmaps
      */
@@ -100,7 +100,7 @@ export class Generator {
     }
 
     /**
-     * The loaded beatmaps
+     * Return every beatmap loaded into the generator context.
      *
      * @returns The loaded beatmaps
      */
@@ -109,7 +109,7 @@ export class Generator {
     }
 
     /**
-     * Acknowledged
+     * Snapshot the current storyboard so later changes can be rolled back.
      *
      * @returns Acknowledged
      */
@@ -118,7 +118,7 @@ export class Generator {
     }
 
     /**
-     * Whether a transaction was committed
+     * Accept the most recent transaction snapshot and keep its changes.
      *
      * @returns Whether a transaction was committed
      */
@@ -127,13 +127,13 @@ export class Generator {
     }
 
     /**
-     * The updated generator context metadata
+     * Update the generator context paths, name, storyboard folder and RNG seed.
      *
      * @returns The updated generator context metadata
      */
     async configureContext(): Promise<GeneratorContextInfo>;
     /**
-     * The updated generator context metadata
+     * Update the generator context paths, name, storyboard folder and RNG seed.
      *
      * @param baseName The script base identifier.
      *
@@ -141,7 +141,7 @@ export class Generator {
      */
     async configureContext(baseName: string | null): Promise<GeneratorContextInfo>;
     /**
-     * The updated generator context metadata
+     * Update the generator context paths, name, storyboard folder and RNG seed.
      *
      * @param baseName The script base identifier.
      * @param mapsetPath The mapset root directory.
@@ -150,7 +150,7 @@ export class Generator {
      */
     async configureContext(baseName: string | null, mapsetPath: string | null): Promise<GeneratorContextInfo>;
     /**
-     * The updated generator context metadata
+     * Update the generator context paths, name, storyboard folder and RNG seed.
      *
      * @param baseName The script base identifier.
      * @param mapsetPath The mapset root directory.
@@ -160,7 +160,7 @@ export class Generator {
      */
     async configureContext(baseName: string | null, mapsetPath: string | null, multithreaded: boolean | null): Promise<GeneratorContextInfo>;
     /**
-     * The updated generator context metadata
+     * Update the generator context paths, name, storyboard folder and RNG seed.
      *
      * @param baseName The script base identifier.
      * @param mapsetPath The mapset root directory.
@@ -171,7 +171,7 @@ export class Generator {
      */
     async configureContext(baseName: string | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null): Promise<GeneratorContextInfo>;
     /**
-     * The updated generator context metadata
+     * Update the generator context paths, name, storyboard folder and RNG seed.
      *
      * @param baseName The script base identifier.
      * @param mapsetPath The mapset root directory.
@@ -183,7 +183,7 @@ export class Generator {
      */
     async configureContext(baseName: string | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null): Promise<GeneratorContextInfo>;
     /**
-     * The updated generator context metadata
+     * Update the generator context paths, name, storyboard folder and RNG seed.
      *
      * @param baseName The script base identifier.
      * @param mapsetPath The mapset root directory.
@@ -196,7 +196,7 @@ export class Generator {
      */
     async configureContext(baseName: string | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null, randomSeed: number | null): Promise<GeneratorContextInfo>;
     /**
-     * The updated generator context metadata
+     * Update the generator context paths, name, storyboard folder and RNG seed.
      *
      * @param baseName The script base identifier.
      * @param mapsetPath The mapset root directory.
@@ -210,7 +210,7 @@ export class Generator {
      */
     async configureContext(baseName: string | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null, randomSeed: number | null, storyboardFolder: string | null): Promise<GeneratorContextInfo>;
     /**
-     * The updated generator context metadata
+     * Update the generator context paths, name, storyboard folder and RNG seed.
      *
      * @param options Configure generator context paths and metadata.
      *
@@ -218,7 +218,7 @@ export class Generator {
      */
     async configureContext(options: GeneratorContextOptions): Promise<GeneratorContextInfo>;
     /**
-     * The updated generator context metadata
+     * Update the generator context paths, name, storyboard folder and RNG seed.
      *
      * @param options Configure generator context paths and metadata.
      *
@@ -232,7 +232,7 @@ export class Generator {
     }
 
     /**
-     * The generator context metadata
+     * Return the generator context metadata, log and tracked dependencies.
      *
      * @returns The generator context metadata
      */
@@ -241,7 +241,7 @@ export class Generator {
     }
 
     /**
-     * The active control point, or null
+     * Return the control point active in the loaded beatmap at a time.
      *
      * @param time The time in milliseconds.
      *
@@ -249,7 +249,7 @@ export class Generator {
      */
     async controlPointAt(time: number): Promise<ControlPoint>;
     /**
-     * The active control point, or null
+     * Return the control point active in the loaded beatmap at a time.
      *
      * @param options A time query.
      *
@@ -257,7 +257,7 @@ export class Generator {
      */
     async controlPointAt(options: TimeOptions): Promise<ControlPoint>;
     /**
-     * The active control point, or null
+     * Return the control point active in the loaded beatmap at a time.
      *
      * @param options A time query.
      *
@@ -271,7 +271,7 @@ export class Generator {
     }
 
     /**
-     * The active beatmap's control points
+     * Return all control points from the loaded beatmap.
      *
      * @returns The active beatmap's control points
      */
@@ -280,7 +280,7 @@ export class Generator {
     }
 
     /**
-     * A new 2D or 3D camera value
+     * Create a 2D or 3D camera reference value for use in a scene.
      *
      * @param dimension The scene dimension.
      *
@@ -288,7 +288,7 @@ export class Generator {
      */
     async createCamera(dimension: SceneKind): Promise<SceneCameraValue>;
     /**
-     * A new 2D or 3D camera value
+     * Create a 2D or 3D camera reference value for use in a scene.
      *
      * @param dimension The scene dimension.
      * @param kind The `kind` value.
@@ -297,7 +297,7 @@ export class Generator {
      */
     async createCamera(dimension: SceneKind, kind: Camera3dKind | null): Promise<SceneCameraValue>;
     /**
-     * A new 2D or 3D camera value
+     * Create a 2D or 3D camera reference value for use in a scene.
      *
      * @param options A `Generator.createCamera` request.
      *
@@ -305,7 +305,7 @@ export class Generator {
      */
     async createCamera(options: GeneratorCameraCreateOptions): Promise<SceneCameraValue>;
     /**
-     * A new 2D or 3D camera value
+     * Create a 2D or 3D camera reference value for use in a scene.
      *
      * @param options A `Generator.createCamera` request.
      *
@@ -319,7 +319,37 @@ export class Generator {
     }
 
     /**
-     * The layer handle
+     * Create an anonymous nested child group beneath the specified parent layer or group.
+     *
+     * @param parent The parent layer or group handle.
+     *
+     * @returns The new group handle
+     */
+    async createGroup(parent: LayerHandle): Promise<number>;
+    /**
+     * Create an anonymous nested child group beneath the specified parent layer or group.
+     *
+     * @param options A `Generator.createGroup` request.
+     *
+     * @returns The new group handle
+     */
+    async createGroup(options: GeneratorGroupOptions): Promise<number>;
+    /**
+     * Create an anonymous nested child group beneath the specified parent layer or group.
+     *
+     * @param options A `Generator.createGroup` request.
+     *
+     * @returns The new group handle
+     */
+    async createGroup(optionsOrParent?: GeneratorGroupOptions | LayerHandle): Promise<number> {
+        const options: GeneratorGroupOptions = isGeneratorGroupOptions(optionsOrParent)
+            ? optionsOrParent
+            : ({ parent: optionsOrParent } as GeneratorGroupOptions);
+        return (await this.api.createGroup(options)).layer;
+    }
+
+    /**
+     * Create a named layer with an optional osu! layer assignment and reject duplicate names.
      *
      * @param name The layer name.
      *
@@ -327,29 +357,38 @@ export class Generator {
      */
     async createLayer(name: string): Promise<number>;
     /**
-     * The layer handle
+     * Create a named layer with an optional osu! layer assignment and reject duplicate names.
      *
-     * @param options Resolve (or create) a layer by name.
+     * @param name The layer name.
+     * @param osbLayer The `osbLayer` value.
+     *
+     * @returns The layer handle
+     */
+    async createLayer(name: string, osbLayer: OsbLayer | null): Promise<number>;
+    /**
+     * Create a named layer with an optional osu! layer assignment and reject duplicate names.
+     *
+     * @param options Create or resolve a layer by name.
      *
      * @returns The layer handle
      */
     async createLayer(options: LayerHandleOptions): Promise<number>;
     /**
-     * The layer handle
+     * Create a named layer with an optional osu! layer assignment and reject duplicate names.
      *
-     * @param options Resolve (or create) a layer by name.
+     * @param options Create or resolve a layer by name.
      *
      * @returns The layer handle
      */
-    async createLayer(optionsOrName?: LayerHandleOptions | string): Promise<number> {
+    async createLayer(optionsOrName?: LayerHandleOptions | string, osbLayer?: OsbLayer | null): Promise<number> {
         const options: LayerHandleOptions = isLayerHandleOptions(optionsOrName)
             ? optionsOrName
-            : ({ name: optionsOrName } as LayerHandleOptions);
+            : ({ name: optionsOrName, osbLayer: osbLayer } as LayerHandleOptions);
         return (await this.api.createLayer(options)).layer;
     }
 
     /**
-     * A new 3D line node
+     * Create a 3D line node referencing a line texture and optional thickness metadata.
      *
      * @param texturePath The line texture path.
      *
@@ -357,7 +396,7 @@ export class Generator {
      */
     async createLine(texturePath: string): Promise<Node3dInput>;
     /**
-     * A new 3D line node
+     * Create a 3D line node referencing a line texture and optional thickness metadata.
      *
      * @param texturePath The line texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -366,7 +405,7 @@ export class Generator {
      */
     async createLine(texturePath: string, bitmapSize: number[] | null): Promise<Node3dInput>;
     /**
-     * A new 3D line node
+     * Create a 3D line node referencing a line texture and optional thickness metadata.
      *
      * @param texturePath The line texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -376,7 +415,7 @@ export class Generator {
      */
     async createLine(texturePath: string, bitmapSize: number[] | null, origin: number | null): Promise<Node3dInput>;
     /**
-     * A new 3D line node
+     * Create a 3D line node referencing a line texture and optional thickness metadata.
      *
      * @param options A `Line3d.create` request.
      *
@@ -384,7 +423,7 @@ export class Generator {
      */
     async createLine(options: Line3dCreateOptions): Promise<Node3dInput>;
     /**
-     * A new 3D line node
+     * Create a 3D line node referencing a line texture and optional thickness metadata.
      *
      * @param options A `Line3d.create` request.
      *
@@ -398,13 +437,13 @@ export class Generator {
     }
 
     /**
-     * A new 3D mesh node
+     * Create a 3D mesh node referencing a mesh texture and optional bitmap size.
      *
      * @returns A new 3D mesh node
      */
     async createMesh(): Promise<Node3dInput>;
     /**
-     * A new 3D mesh node
+     * Create a 3D mesh node referencing a mesh texture and optional bitmap size.
      *
      * @param name A label for debugging.
      *
@@ -412,7 +451,7 @@ export class Generator {
      */
     async createMesh(name: string | null): Promise<Node3dInput>;
     /**
-     * A new 3D mesh node
+     * Create a 3D mesh node referencing a mesh texture and optional bitmap size.
      *
      * @param options A `Mesh3d.create` request.
      *
@@ -420,7 +459,7 @@ export class Generator {
      */
     async createMesh(options: Mesh3dCreateOptions): Promise<Node3dInput>;
     /**
-     * A new 3D mesh node
+     * Create a 3D mesh node referencing a mesh texture and optional bitmap size.
      *
      * @param options A `Mesh3d.create` request.
      *
@@ -434,7 +473,7 @@ export class Generator {
     }
 
     /**
-     * A new 2D or 3D node value
+     * Create a 2D or 3D scene node value of the requested dimension.
      *
      * @param dimension The scene dimension.
      *
@@ -442,7 +481,7 @@ export class Generator {
      */
     async createNode(dimension: SceneKind): Promise<SceneNodeValue>;
     /**
-     * A new 2D or 3D node value
+     * Create a 2D or 3D scene node value of the requested dimension.
      *
      * @param dimension The scene dimension.
      * @param layer The `layer` value.
@@ -451,7 +490,7 @@ export class Generator {
      */
     async createNode(dimension: SceneKind, layer: OsbLayer | null): Promise<SceneNodeValue>;
     /**
-     * A new 2D or 3D node value
+     * Create a 2D or 3D scene node value of the requested dimension.
      *
      * @param dimension The scene dimension.
      * @param layer The `layer` value.
@@ -461,7 +500,7 @@ export class Generator {
      */
     async createNode(dimension: SceneKind, layer: OsbLayer | null, name: string | null): Promise<SceneNodeValue>;
     /**
-     * A new 2D or 3D node value
+     * Create a 2D or 3D scene node value of the requested dimension.
      *
      * @param options A `Generator.createNode` request.
      *
@@ -469,7 +508,7 @@ export class Generator {
      */
     async createNode(options: GeneratorNodeCreateOptions): Promise<SceneNodeValue>;
     /**
-     * A new 2D or 3D node value
+     * Create a 2D or 3D scene node value of the requested dimension.
      *
      * @param options A `Generator.createNode` request.
      *
@@ -483,7 +522,7 @@ export class Generator {
     }
 
     /**
-     * An empty scene value
+     * Create an empty 2D or 3D scene value for building a baked storyboard.
      *
      * @param kind The dimension of the empty scene.
      *
@@ -491,7 +530,7 @@ export class Generator {
      */
     async createScene(kind: SceneKind): Promise<SceneInput>;
     /**
-     * An empty scene value
+     * Create an empty 2D or 3D scene value for building a baked storyboard.
      *
      * @param options A `Generator.createScene` request: the scene dimension.
      *
@@ -499,7 +538,7 @@ export class Generator {
      */
     async createScene(options: SceneCreateOptions): Promise<SceneInput>;
     /**
-     * An empty scene value
+     * Create an empty 2D or 3D scene value for building a baked storyboard.
      *
      * @param options A `Generator.createScene` request: the scene dimension.
      *
@@ -513,37 +552,7 @@ export class Generator {
     }
 
     /**
-     * The new segment handle
-     *
-     * @param parent The parent layer handle.
-     *
-     * @returns The new segment handle
-     */
-    async createSegment(parent: LayerHandle): Promise<number>;
-    /**
-     * The new segment handle
-     *
-     * @param options A `Generator.createSegment` request.
-     *
-     * @returns The new segment handle
-     */
-    async createSegment(options: GeneratorSegmentOptions): Promise<number>;
-    /**
-     * The new segment handle
-     *
-     * @param options A `Generator.createSegment` request.
-     *
-     * @returns The new segment handle
-     */
-    async createSegment(optionsOrParent?: GeneratorSegmentOptions | LayerHandle): Promise<number> {
-        const options: GeneratorSegmentOptions = isGeneratorSegmentOptions(optionsOrParent)
-            ? optionsOrParent
-            : ({ parent: optionsOrParent } as GeneratorSegmentOptions);
-        return (await this.api.createSegment(options)).layer;
-    }
-
-    /**
-     * A new 2D or 3D sprite node value
+     * Create a 2D or 3D sprite node value of the requested dimension.
      *
      * @param dimension The scene dimension.
      * @param texturePath The sprite texture path.
@@ -552,7 +561,7 @@ export class Generator {
      */
     async createSprite(dimension: SceneKind, texturePath: string): Promise<SceneNodeValue>;
     /**
-     * A new 2D or 3D sprite node value
+     * Create a 2D or 3D sprite node value of the requested dimension.
      *
      * @param dimension The scene dimension.
      * @param texturePath The sprite texture path.
@@ -562,7 +571,7 @@ export class Generator {
      */
     async createSprite(dimension: SceneKind, texturePath: string, additive: boolean | null): Promise<SceneNodeValue>;
     /**
-     * A new 2D or 3D sprite node value
+     * Create a 2D or 3D sprite node value of the requested dimension.
      *
      * @param dimension The scene dimension.
      * @param texturePath The sprite texture path.
@@ -573,7 +582,7 @@ export class Generator {
      */
     async createSprite(dimension: SceneKind, texturePath: string, additive: boolean | null, origin: OsbOrigin | null): Promise<SceneNodeValue>;
     /**
-     * A new 2D or 3D sprite node value
+     * Create a 2D or 3D sprite node value of the requested dimension.
      *
      * @param dimension The scene dimension.
      * @param texturePath The sprite texture path.
@@ -585,7 +594,7 @@ export class Generator {
      */
     async createSprite(dimension: SceneKind, texturePath: string, additive: boolean | null, origin: OsbOrigin | null, origin3d: number | null): Promise<SceneNodeValue>;
     /**
-     * A new 2D or 3D sprite node value
+     * Create a 2D or 3D sprite node value of the requested dimension.
      *
      * @param options A `Generator.createSprite` request.
      *
@@ -593,7 +602,7 @@ export class Generator {
      */
     async createSprite(options: GeneratorSpriteCreateOptions): Promise<SceneNodeValue>;
     /**
-     * A new 2D or 3D sprite node value
+     * Create a 2D or 3D sprite node value of the requested dimension.
      *
      * @param options A `Generator.createSprite` request.
      *
@@ -607,7 +616,7 @@ export class Generator {
     }
 
     /**
-     * A new 3D triangle node
+     * Create a 3D triangle node referencing a triangle texture.
      *
      * @param texturePath The triangle texture path.
      *
@@ -615,7 +624,7 @@ export class Generator {
      */
     async createTriangle(texturePath: string): Promise<Node3dInput>;
     /**
-     * A new 3D triangle node
+     * Create a 3D triangle node referencing a triangle texture.
      *
      * @param texturePath The triangle texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -624,7 +633,7 @@ export class Generator {
      */
     async createTriangle(texturePath: string, bitmapSize: number[] | null): Promise<Node3dInput>;
     /**
-     * A new 3D triangle node
+     * Create a 3D triangle node referencing a triangle texture.
      *
      * @param texturePath The triangle texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -634,7 +643,7 @@ export class Generator {
      */
     async createTriangle(texturePath: string, bitmapSize: number[] | null, origin: number | null): Promise<Node3dInput>;
     /**
-     * A new 3D triangle node
+     * Create a 3D triangle node referencing a triangle texture.
      *
      * @param options A `Triangle3d.create` request.
      *
@@ -642,7 +651,7 @@ export class Generator {
      */
     async createTriangle(options: Triangle3dCreateOptions): Promise<Node3dInput>;
     /**
-     * A new 3D triangle node
+     * Create a 3D triangle node referencing a triangle texture.
      *
      * @param options A `Triangle3d.create` request.
      *
@@ -656,7 +665,7 @@ export class Generator {
     }
 
     /**
-     * An empty world value
+     * Create an empty world value for composing scene geometry.
      *
      * @param kind The dimension of the empty scene.
      *
@@ -664,7 +673,7 @@ export class Generator {
      */
     async createWorld(kind: SceneKind): Promise<SceneInput>;
     /**
-     * An empty world value
+     * Create an empty world value for composing scene geometry.
      *
      * @param options A `Generator.createScene` request: the scene dimension.
      *
@@ -672,7 +681,7 @@ export class Generator {
      */
     async createWorld(options: SceneCreateOptions): Promise<SceneInput>;
     /**
-     * An empty world value
+     * Create an empty world value for composing scene geometry.
      *
      * @param options A `Generator.createScene` request: the scene dimension.
      *
@@ -686,7 +695,7 @@ export class Generator {
     }
 
     /**
-     * The built storyboard model
+     * Build and return the storyboard model authored through the generator runtime.
      *
      * @returns The built storyboard model
      */
@@ -695,7 +704,7 @@ export class Generator {
     }
 
     /**
-     * The baked storyboard model
+     * Bake a 2D or 3D scene into a storyboard model.
      *
      * @param scene The 2D or 3D scene.
      *
@@ -703,7 +712,7 @@ export class Generator {
      */
     async generateScene(scene: SceneInput): Promise<Storyboard>;
     /**
-     * The baked storyboard model
+     * Bake a 2D or 3D scene into a storyboard model.
      *
      * @param options A `Generator.generateScene` request: the scene to bake.
      *
@@ -711,7 +720,7 @@ export class Generator {
      */
     async generateScene(options: SceneGenerateOptions): Promise<Storyboard>;
     /**
-     * The baked storyboard model
+     * Bake a 2D or 3D scene into a storyboard model.
      *
      * @param options A `Generator.generateScene` request: the scene to bake.
      *
@@ -725,7 +734,7 @@ export class Generator {
     }
 
     /**
-     * The named beatmap, or null
+     * Return a loaded beatmap by difficulty name, or null when it is missing.
      *
      * @param name The beatmap difficulty name (`version`).
      *
@@ -733,7 +742,7 @@ export class Generator {
      */
     async getBeatmap(name: string): Promise<Beatmap>;
     /**
-     * The named beatmap, or null
+     * Return a loaded beatmap by difficulty name, or null when it is missing.
      *
      * @param options A request naming a beatmap difficulty.
      *
@@ -741,7 +750,7 @@ export class Generator {
      */
     async getBeatmap(options: BeatmapNameOptions): Promise<Beatmap>;
     /**
-     * The named beatmap, or null
+     * Return a loaded beatmap by difficulty name, or null when it is missing.
      *
      * @param options A request naming a beatmap difficulty.
      *
@@ -755,7 +764,7 @@ export class Generator {
     }
 
     /**
-     * The image dimensions at an arbitrary path
+     * Read image dimensions and metadata from an arbitrary file path.
      *
      * @param path The input file path.
      *
@@ -763,7 +772,7 @@ export class Generator {
      */
     async getBitmap(path: string): Promise<BitmapInfo>;
     /**
-     * The image dimensions at an arbitrary path
+     * Read image dimensions and metadata from an arbitrary file path.
      *
      * @param options A request carrying a single file path.
      *
@@ -771,7 +780,7 @@ export class Generator {
      */
     async getBitmap(options: PathOptions): Promise<BitmapInfo>;
     /**
-     * The image dimensions at an arbitrary path
+     * Read image dimensions and metadata from an arbitrary file path.
      *
      * @param options A request carrying a single file path.
      *
@@ -785,7 +794,7 @@ export class Generator {
     }
 
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
@@ -794,7 +803,7 @@ export class Generator {
      */
     async getFft(time: number, magnitudes: number): Promise<FftResult>;
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
@@ -804,7 +813,7 @@ export class Generator {
      */
     async getFft(time: number, magnitudes: number, cutoff: number | null): Promise<FftResult>;
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
@@ -815,7 +824,7 @@ export class Generator {
      */
     async getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null): Promise<FftResult>;
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
@@ -827,7 +836,7 @@ export class Generator {
      */
     async getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null): Promise<FftResult>;
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
@@ -840,7 +849,7 @@ export class Generator {
      */
     async getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null): Promise<FftResult>;
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
@@ -854,7 +863,7 @@ export class Generator {
      */
     async getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null): Promise<FftResult>;
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
@@ -869,7 +878,7 @@ export class Generator {
      */
     async getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, path: string | null): Promise<FftResult>;
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
@@ -885,7 +894,7 @@ export class Generator {
      */
     async getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, path: string | null, splitChannels: boolean | null): Promise<FftResult>;
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
@@ -902,7 +911,7 @@ export class Generator {
      */
     async getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, path: string | null, splitChannels: boolean | null, stretch: number | null): Promise<FftResult>;
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
      *
      * @param options An FFT request against the runtime's loaded audio.
      *
@@ -910,7 +919,7 @@ export class Generator {
      */
     async getFft(options: GetFftOptions): Promise<FftResult>;
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
      *
      * @param options An FFT request against the runtime's loaded audio.
      *
@@ -924,13 +933,13 @@ export class Generator {
     }
 
     /**
-     * The FFT frequency in hertz
+     * Return the dominant or custom FFT frequency for the loaded audio.
      *
      * @returns The FFT frequency in hertz
      */
     async getFftFrequency(): Promise<number>;
     /**
-     * The FFT frequency in hertz
+     * Return the dominant or custom FFT frequency for the loaded audio.
      *
      * @param customFrequency A positive custom frequency override in hertz.
      *
@@ -938,7 +947,7 @@ export class Generator {
      */
     async getFftFrequency(customFrequency: number | null): Promise<number>;
     /**
-     * The FFT frequency in hertz
+     * Return the dominant or custom FFT frequency for the loaded audio.
      *
      * @param customFrequency A positive custom frequency override in hertz.
      * @param path Optional audio path (relative to the mapset root) to inspect.
@@ -947,7 +956,7 @@ export class Generator {
      */
     async getFftFrequency(customFrequency: number | null, path: string | null): Promise<number>;
     /**
-     * The FFT frequency in hertz
+     * Return the dominant or custom FFT frequency for the loaded audio.
      *
      * @param options Query the FFT frequency for an audio path or custom override.
      *
@@ -955,7 +964,7 @@ export class Generator {
      */
     async getFftFrequency(options: FftFrequencyOptions): Promise<number>;
     /**
-     * The FFT frequency in hertz
+     * Return the dominant or custom FFT frequency for the loaded audio.
      *
      * @param options Query the FFT frequency for an audio path or custom override.
      *
@@ -969,7 +978,7 @@ export class Generator {
     }
 
     /**
-     * The layer handle
+     * Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
      *
      * @param name The layer name.
      *
@@ -977,29 +986,38 @@ export class Generator {
      */
     async getLayer(name: string): Promise<number>;
     /**
-     * The layer handle
+     * Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
      *
-     * @param options Resolve (or create) a layer by name.
+     * @param name The layer name.
+     * @param osbLayer The `osbLayer` value.
+     *
+     * @returns The layer handle
+     */
+    async getLayer(name: string, osbLayer: OsbLayer | null): Promise<number>;
+    /**
+     * Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
+     *
+     * @param options Create or resolve a layer by name.
      *
      * @returns The layer handle
      */
     async getLayer(options: LayerHandleOptions): Promise<number>;
     /**
-     * The layer handle
+     * Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
      *
-     * @param options Resolve (or create) a layer by name.
+     * @param options Create or resolve a layer by name.
      *
      * @returns The layer handle
      */
-    async getLayer(optionsOrName?: LayerHandleOptions | string): Promise<number> {
+    async getLayer(optionsOrName?: LayerHandleOptions | string, osbLayer?: OsbLayer | null): Promise<number> {
         const options: LayerHandleOptions = isLayerHandleOptions(optionsOrName)
             ? optionsOrName
-            : ({ name: optionsOrName } as LayerHandleOptions);
+            : ({ name: optionsOrName, osbLayer: osbLayer } as LayerHandleOptions);
         return (await this.api.getLayer(options)).layer;
     }
 
     /**
-     * The mapset image dimensions
+     * Read image dimensions from a path relative to the mapset root.
      *
      * @param path The input file path.
      *
@@ -1007,7 +1025,7 @@ export class Generator {
      */
     async getMapsetBitmap(path: string): Promise<BitmapInfo>;
     /**
-     * The mapset image dimensions
+     * Read image dimensions from a path relative to the mapset root.
      *
      * @param options A request carrying a single file path.
      *
@@ -1015,7 +1033,7 @@ export class Generator {
      */
     async getMapsetBitmap(options: PathOptions): Promise<BitmapInfo>;
     /**
-     * The mapset image dimensions
+     * Read image dimensions from a path relative to the mapset root.
      *
      * @param options A request carrying a single file path.
      *
@@ -1029,7 +1047,7 @@ export class Generator {
     }
 
     /**
-     * The project image dimensions
+     * Read image dimensions from a path relative to the project root.
      *
      * @param path The input file path.
      *
@@ -1037,7 +1055,7 @@ export class Generator {
      */
     async getProjectBitmap(path: string): Promise<BitmapInfo>;
     /**
-     * The project image dimensions
+     * Read image dimensions from a path relative to the project root.
      *
      * @param options A request carrying a single file path.
      *
@@ -1045,7 +1063,7 @@ export class Generator {
      */
     async getProjectBitmap(options: PathOptions): Promise<BitmapInfo>;
     /**
-     * The project image dimensions
+     * Read image dimensions from a path relative to the project root.
      *
      * @param options A request carrying a single file path.
      *
@@ -1059,7 +1077,7 @@ export class Generator {
     }
 
     /**
-     * The active beatmap's hit objects
+     * Return the hit objects from the loaded beatmap.
      *
      * @returns The active beatmap's hit objects
      */
@@ -1068,7 +1086,7 @@ export class Generator {
     }
 
     /**
-     * The sprite count after import
+     * Import .osb storyboard text into the active storyboard and return its sprite count.
      *
      * @param text The text payload.
      *
@@ -1076,7 +1094,7 @@ export class Generator {
      */
     async importOsb(text: string): Promise<number>;
     /**
-     * The sprite count after import
+     * Import .osb storyboard text into the active storyboard and return its sprite count.
      *
      * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
      *
@@ -1084,7 +1102,7 @@ export class Generator {
      */
     async importOsb(options: TextOptions): Promise<number>;
     /**
-     * The sprite count after import
+     * Import .osb storyboard text into the active storyboard and return its sprite count.
      *
      * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
      *
@@ -1098,7 +1116,7 @@ export class Generator {
     }
 
     /**
-     * Whether the path is a registered dependency
+     * Return whether a path is registered as a generator dependency.
      *
      * @param path The input file path.
      *
@@ -1106,7 +1124,7 @@ export class Generator {
      */
     async isWatched(path: string): Promise<boolean>;
     /**
-     * Whether the path is a registered dependency
+     * Return whether a path is registered as a generator dependency.
      *
      * @param options A request carrying a single file path.
      *
@@ -1114,7 +1132,7 @@ export class Generator {
      */
     async isWatched(options: PathOptions): Promise<boolean>;
     /**
-     * Whether the path is a registered dependency
+     * Return whether a path is registered as a generator dependency.
      *
      * @param options A request carrying a single file path.
      *
@@ -1128,7 +1146,7 @@ export class Generator {
     }
 
     /**
-     * The layer handle
+     * Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
      *
      * @param name The layer name.
      *
@@ -1136,29 +1154,38 @@ export class Generator {
      */
     async layerHandle(name: string): Promise<number>;
     /**
-     * The layer handle
+     * Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
      *
-     * @param options Resolve (or create) a layer by name.
+     * @param name The layer name.
+     * @param osbLayer The `osbLayer` value.
+     *
+     * @returns The layer handle
+     */
+    async layerHandle(name: string, osbLayer: OsbLayer | null): Promise<number>;
+    /**
+     * Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
+     *
+     * @param options Create or resolve a layer by name.
      *
      * @returns The layer handle
      */
     async layerHandle(options: LayerHandleOptions): Promise<number>;
     /**
-     * The layer handle
+     * Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
      *
-     * @param options Resolve (or create) a layer by name.
+     * @param options Create or resolve a layer by name.
      *
      * @returns The layer handle
      */
-    async layerHandle(optionsOrName?: LayerHandleOptions | string): Promise<number> {
+    async layerHandle(optionsOrName?: LayerHandleOptions | string, osbLayer?: OsbLayer | null): Promise<number> {
         const options: LayerHandleOptions = isLayerHandleOptions(optionsOrName)
             ? optionsOrName
-            : ({ name: optionsOrName } as LayerHandleOptions);
+            : ({ name: optionsOrName, osbLayer: osbLayer } as LayerHandleOptions);
         return (await this.api.layerHandle(options)).layer;
     }
 
     /**
-     * The loaded audio duration in milliseconds
+     * Load a WAV audio file into the generator context and return its duration.
      *
      * @param path The input file path.
      *
@@ -1166,7 +1193,7 @@ export class Generator {
      */
     async loadAudio(path: string): Promise<number>;
     /**
-     * The loaded audio duration in milliseconds
+     * Load a WAV audio file into the generator context and return its duration.
      *
      * @param options A request carrying a single file path.
      *
@@ -1174,7 +1201,7 @@ export class Generator {
      */
     async loadAudio(options: PathOptions): Promise<number>;
     /**
-     * The loaded audio duration in milliseconds
+     * Load a WAV audio file into the generator context and return its duration.
      *
      * @param options A request carrying a single file path.
      *
@@ -1188,7 +1215,7 @@ export class Generator {
     }
 
     /**
-     * A summary of the loaded beatmap
+     * Parse .osu text and make it the active beatmap.
      *
      * @param text The text payload.
      *
@@ -1196,7 +1223,7 @@ export class Generator {
      */
     async loadBeatmap(text: string): Promise<LoadBeatmapResult>;
     /**
-     * A summary of the loaded beatmap
+     * Parse .osu text and make it the active beatmap.
      *
      * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
      *
@@ -1204,7 +1231,7 @@ export class Generator {
      */
     async loadBeatmap(options: TextOptions): Promise<LoadBeatmapResult>;
     /**
-     * A summary of the loaded beatmap
+     * Parse .osu text and make it the active beatmap.
      *
      * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
      *
@@ -1218,7 +1245,7 @@ export class Generator {
     }
 
     /**
-     * A summary of the loaded beatmap
+     * Parse a .osu file and make it the active beatmap.
      *
      * @param path The input file path.
      *
@@ -1226,7 +1253,7 @@ export class Generator {
      */
     async loadBeatmapFile(path: string): Promise<LoadBeatmapResult>;
     /**
-     * A summary of the loaded beatmap
+     * Parse a .osu file and make it the active beatmap.
      *
      * @param options A request carrying a single file path.
      *
@@ -1234,7 +1261,7 @@ export class Generator {
      */
     async loadBeatmapFile(options: PathOptions): Promise<LoadBeatmapResult>;
     /**
-     * A summary of the loaded beatmap
+     * Parse a .osu file and make it the active beatmap.
      *
      * @param options A request carrying a single file path.
      *
@@ -1248,7 +1275,7 @@ export class Generator {
     }
 
     /**
-     * The beatmaps loaded from the mapset directory
+     * Load every .osu file from a mapset directory into the context.
      *
      * @param path The input file path.
      *
@@ -1256,7 +1283,7 @@ export class Generator {
      */
     async loadMapset(path: string): Promise<BeatmapsResult>;
     /**
-     * The beatmaps loaded from the mapset directory
+     * Load every .osu file from a mapset directory into the context.
      *
      * @param options A request carrying a single file path.
      *
@@ -1264,7 +1291,7 @@ export class Generator {
      */
     async loadMapset(options: PathOptions): Promise<BeatmapsResult>;
     /**
-     * The beatmaps loaded from the mapset directory
+     * Load every .osu file from a mapset directory into the context.
      *
      * @param options A request carrying a single file path.
      *
@@ -1278,7 +1305,7 @@ export class Generator {
     }
 
     /**
-     * Acknowledged
+     * Append a line to the generator log.
      *
      * @param text The text payload.
      *
@@ -1286,7 +1313,7 @@ export class Generator {
      */
     async log(text: string): Promise<void>;
     /**
-     * Acknowledged
+     * Append a line to the generator log.
      *
      * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
      *
@@ -1294,7 +1321,7 @@ export class Generator {
      */
     async log(options: TextOptions): Promise<void>;
     /**
-     * Acknowledged
+     * Append a line to the generator log.
      *
      * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
      *
@@ -1308,7 +1335,7 @@ export class Generator {
     }
 
     /**
-     * The generator log text
+     * Return the accumulated generator log text.
      *
      * @returns The generator log text
      */
@@ -1317,7 +1344,7 @@ export class Generator {
     }
 
     /**
-     * A deterministic random value
+     * Return a deterministic random number in the requested range.
      *
      * @param max The exclusive upper bound.
      * @param min The inclusive lower bound.
@@ -1326,7 +1353,7 @@ export class Generator {
      */
     async random(max: number, min: number): Promise<number>;
     /**
-     * A deterministic random value
+     * Return a deterministic random number in the requested range.
      *
      * @param options A deterministic random request.
      *
@@ -1334,7 +1361,7 @@ export class Generator {
      */
     async random(options: RandomOptions): Promise<number>;
     /**
-     * A deterministic random value
+     * Return a deterministic random number in the requested range.
      *
      * @param options A deterministic random request.
      *
@@ -1348,7 +1375,7 @@ export class Generator {
     }
 
     /**
-     * A deterministic random integer in min..max
+     * Return a deterministic random 64-bit integer in the requested range.
      *
      * @param max The exclusive upper bound.
      * @param min The inclusive lower bound.
@@ -1357,7 +1384,7 @@ export class Generator {
      */
     async randomInt(max: number, min: number): Promise<IntResult>;
     /**
-     * A deterministic random integer in min..max
+     * Return a deterministic random 64-bit integer in the requested range.
      *
      * @param options An integer random request (`min..max` with an exclusive upper bound).
      *
@@ -1365,7 +1392,7 @@ export class Generator {
      */
     async randomInt(options: RandomIntOptions): Promise<IntResult>;
     /**
-     * A deterministic random integer in min..max
+     * Return a deterministic random 64-bit integer in the requested range.
      *
      * @param options An integer random request (`min..max` with an exclusive upper bound).
      *
@@ -1379,7 +1406,7 @@ export class Generator {
     }
 
     /**
-     * The current RNG seed
+     * Return the current deterministic RNG seed.
      *
      * @returns The current RNG seed
      */
@@ -1388,7 +1415,7 @@ export class Generator {
     }
 
     /**
-     * The mapset file's text contents
+     * Read a text file relative to the mapset root.
      *
      * @param path The input file path.
      *
@@ -1396,7 +1423,7 @@ export class Generator {
      */
     async readMapsetFile(path: string): Promise<string>;
     /**
-     * The mapset file's text contents
+     * Read a text file relative to the mapset root.
      *
      * @param options A request carrying a single file path.
      *
@@ -1404,7 +1431,7 @@ export class Generator {
      */
     async readMapsetFile(options: PathOptions): Promise<string>;
     /**
-     * The mapset file's text contents
+     * Read a text file relative to the mapset root.
      *
      * @param options A request carrying a single file path.
      *
@@ -1418,7 +1445,7 @@ export class Generator {
     }
 
     /**
-     * The project file's text contents
+     * Read a text file relative to the project root.
      *
      * @param path The input file path.
      *
@@ -1426,7 +1453,7 @@ export class Generator {
      */
     async readProjectFile(path: string): Promise<string>;
     /**
-     * The project file's text contents
+     * Read a text file relative to the project root.
      *
      * @param options A request carrying a single file path.
      *
@@ -1434,7 +1461,7 @@ export class Generator {
      */
     async readProjectFile(options: PathOptions): Promise<string>;
     /**
-     * The project file's text contents
+     * Read a text file relative to the project root.
      *
      * @param options A request carrying a single file path.
      *
@@ -1448,7 +1475,7 @@ export class Generator {
     }
 
     /**
-     * Whether a transaction was rolled back
+     * Restore the storyboard to the most recent transaction snapshot.
      *
      * @returns Whether a transaction was rolled back
      */
@@ -1457,7 +1484,7 @@ export class Generator {
     }
 
     /**
-     * The applied RNG seed
+     * Set the generator's deterministic RNG seed and return it.
      *
      * @param seed The new RNG seed.
      *
@@ -1465,7 +1492,7 @@ export class Generator {
      */
     async seed(seed: number): Promise<SeedResult>;
     /**
-     * The applied RNG seed
+     * Set the generator's deterministic RNG seed and return it.
      *
      * @param options Set the deterministic RNG seed.
      *
@@ -1473,7 +1500,7 @@ export class Generator {
      */
     async seed(options: RandomSeedOptions): Promise<SeedResult>;
     /**
-     * The applied RNG seed
+     * Set the generator's deterministic RNG seed and return it.
      *
      * @param options Set the deterministic RNG seed.
      *
@@ -1487,7 +1514,7 @@ export class Generator {
     }
 
     /**
-     * Whether a beatmap with the name exists and is now active
+     * Select a loaded beatmap by difficulty name and report whether it exists.
      *
      * @param name The beatmap difficulty name (`version`).
      *
@@ -1495,7 +1522,7 @@ export class Generator {
      */
     async selectBeatmap(name: string): Promise<boolean>;
     /**
-     * Whether a beatmap with the name exists and is now active
+     * Select a loaded beatmap by difficulty name and report whether it exists.
      *
      * @param options A request naming a beatmap difficulty.
      *
@@ -1503,7 +1530,7 @@ export class Generator {
      */
     async selectBeatmap(options: BeatmapNameOptions): Promise<boolean>;
     /**
-     * Whether a beatmap with the name exists and is now active
+     * Select a loaded beatmap by difficulty name and report whether it exists.
      *
      * @param options A request naming a beatmap difficulty.
      *
@@ -1517,7 +1544,7 @@ export class Generator {
     }
 
     /**
-     * Acknowledged
+     * Replace the generator log text.
      *
      * @param text The text payload.
      *
@@ -1525,7 +1552,7 @@ export class Generator {
      */
     async setLog(text: string): Promise<void>;
     /**
-     * Acknowledged
+     * Replace the generator log text.
      *
      * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
      *
@@ -1533,7 +1560,7 @@ export class Generator {
      */
     async setLog(options: TextOptions): Promise<void>;
     /**
-     * Acknowledged
+     * Replace the generator log text.
      *
      * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
      *
@@ -1547,7 +1574,7 @@ export class Generator {
     }
 
     /**
-     * The storyboard sprite count
+     * Return the number of sprites in the generated storyboard.
      *
      * @returns The storyboard sprite count
      */
@@ -1556,7 +1583,7 @@ export class Generator {
     }
 
     /**
-     * The built storyboard model
+     * Return the current storyboard model built by the generator.
      *
      * @returns The built storyboard model
      */
@@ -1565,7 +1592,7 @@ export class Generator {
     }
 
     /**
-     * The active red timing point
+     * Return the red timing point active in the loaded beatmap at a time.
      *
      * @param time The time in milliseconds.
      *
@@ -1573,7 +1600,7 @@ export class Generator {
      */
     async timingPointAt(time: number): Promise<ControlPoint>;
     /**
-     * The active red timing point
+     * Return the red timing point active in the loaded beatmap at a time.
      *
      * @param options A time query.
      *
@@ -1581,7 +1608,7 @@ export class Generator {
      */
     async timingPointAt(options: TimeOptions): Promise<ControlPoint>;
     /**
-     * The active red timing point
+     * Return the red timing point active in the loaded beatmap at a time.
      *
      * @param options A time query.
      *
@@ -1595,7 +1622,7 @@ export class Generator {
     }
 
     /**
-     * The active beatmap's red timing points
+     * Return the red timing points from the loaded beatmap.
      *
      * @returns The active beatmap's red timing points
      */
@@ -1604,7 +1631,7 @@ export class Generator {
     }
 
     /**
-     * The timing ticks in the requested range
+     * Generate timing ticks over a span using the loaded beatmap.
      *
      * @param endTime The range end time in milliseconds.
      * @param snapDivisor The subdivision count per beat (for example `4` for quarter beats).
@@ -1614,7 +1641,7 @@ export class Generator {
      */
     async timingTicks(endTime: number, snapDivisor: number, startTime: number): Promise<TimingTicksResult>;
     /**
-     * The timing ticks in the requested range
+     * Generate timing ticks over a span using the loaded beatmap.
      *
      * @param options A runtime `Generator.timingTicks` request against the active beatmap.
      *
@@ -1622,7 +1649,7 @@ export class Generator {
      */
     async timingTicks(options: TimingTickSpanOptions): Promise<TimingTicksResult>;
     /**
-     * The timing ticks in the requested range
+     * Generate timing ticks over a span using the loaded beatmap.
      *
      * @param options A runtime `Generator.timingTicks` request against the active beatmap.
      *

@@ -3,7 +3,7 @@
 //! A [`World3d`] is a 3D root [`Node3d`] plus a [`PerspectiveCamera`] and a time
 //! range; [`World3d::bake`] projects it and materializes the result into a
 //! [`Storyboard`] (one sprite per baked sprite, written onto its osu! layer). A
-//! node can carry a 2D subtree (`Node3d::scene2d`), so 2D sprites/segments/layers
+//! node can carry a 2D subtree (`Node3d::scene2d`), so 2D sprites/groups/layers
 //! embed in a 3D scene: the subtree is resolved with an identity camera and each
 //! leaf becomes a 3D sprite in the node's local space, then the node's transform
 //! projects it.

@@ -1215,6 +1215,17 @@ public sealed class GeneratorContextOptions
 }
 
 /// <summary>
+/// A `Generator.createGroup` request.
+/// </summary>
+public sealed class GeneratorGroupOptions
+{
+    /// <summary>
+    /// The parent layer or group handle.
+    /// </summary>
+    public LayerHandle Parent { get; set; }
+}
+
+/// <summary>
 /// A `Generator.createNode` request.
 /// </summary>
 public sealed class GeneratorNodeCreateOptions
@@ -1233,17 +1244,6 @@ public sealed class GeneratorNodeCreateOptions
     /// A label for debugging.
     /// </summary>
     public string Name { get; set; }
-}
-
-/// <summary>
-/// A `Generator.createSegment` request.
-/// </summary>
-public sealed class GeneratorSegmentOptions
-{
-    /// <summary>
-    /// The parent layer handle.
-    /// </summary>
-    public LayerHandle Parent { get; set; }
 }
 
 /// <summary>
@@ -1353,6 +1353,232 @@ public sealed class GetOriginVectorOptions
     /// The sprite width.
     /// </summary>
     public double Width { get; set; }
+}
+
+/// <summary>
+/// Record a depth index on a group.
+/// </summary>
+public sealed class GroupAddIndexOptions
+{
+    /// <summary>
+    /// The index to record.
+    /// </summary>
+    public double Index { get; set; }
+}
+
+/// <summary>
+/// Check whether a group's sampled bounds intersect the screen.
+/// </summary>
+public sealed class GroupBoundsOptions
+{
+    /// <summary>
+    /// The `bounds` value.
+    /// </summary>
+    public Box2 Bounds { get; set; }
+
+    /// <summary>
+    /// The `originOffset` value.
+    /// </summary>
+    public Vector2 OriginOffset { get; set; }
+
+    /// <summary>
+    /// The group bitmap size in pixels.
+    /// </summary>
+    public Vector2 Size { get; set; }
+
+    /// <summary>
+    /// The sample time in milliseconds.
+    /// </summary>
+    public double Time { get; set; }
+}
+
+/// <summary>
+/// Move a group to another osu! layer (`ChangePosition`).
+/// </summary>
+public sealed class GroupChangePositionOptions
+{
+    /// <summary>
+    /// The destination osu! layer.
+    /// </summary>
+    public OsbLayer OsbLayer { get; set; }
+}
+
+/// <summary>
+/// Clear commands of one kind on a group, optionally within a time range.
+/// </summary>
+public sealed class GroupClearCommandsOptions
+{
+    /// <summary>
+    /// Split/trim overlapping commands at the cut boundaries (default `true`).
+    /// </summary>
+    public bool? CleanCut { get; set; }
+
+    /// <summary>
+    /// The range start in milliseconds (unbounded when omitted).
+    /// </summary>
+    public double? FromTime { get; set; }
+
+    /// <summary>
+    /// The command kind to clear.
+    /// </summary>
+    public StoryboardCommandKind Kind { get; set; }
+
+    /// <summary>
+    /// The range end in milliseconds (unbounded when omitted).
+    /// </summary>
+    public double? ToTime { get; set; }
+}
+
+/// <summary>
+/// Clear all commands on a group, optionally within a time range.
+/// </summary>
+public sealed class GroupClearOptions
+{
+    /// <summary>
+    /// Split/trim overlapping commands at the cut boundaries (default `true`).
+    /// </summary>
+    public bool? CleanCut { get; set; }
+
+    /// <summary>
+    /// The range start in milliseconds (unbounded when omitted).
+    /// </summary>
+    public double? FromTime { get; set; }
+
+    /// <summary>
+    /// The range end in milliseconds (unbounded when omitted).
+    /// </summary>
+    public double? ToTime { get; set; }
+}
+
+/// <summary>
+/// Append a transform command to a group.
+/// </summary>
+public sealed class GroupCommandOptions
+{
+    /// <summary>
+    /// An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+    /// </summary>
+    public List<double> CubicBezier { get; set; }
+
+    /// <summary>
+    /// The easing function.
+    /// </summary>
+    public Easing Easing { get; set; }
+
+    /// <summary>
+    /// The end value (scalar, point or color).
+    /// </summary>
+    public object End { get; set; }
+
+    /// <summary>
+    /// The command end time in milliseconds.
+    /// </summary>
+    public double EndTime { get; set; }
+
+    /// <summary>
+    /// The `endValue` value.
+    /// </summary>
+    public CommandValue EndValue { get; set; }
+
+    /// <summary>
+    /// The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`,
+    /// `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`,
+    /// `flipV`, `additive`).
+    /// </summary>
+    public string Kind { get; set; }
+
+    /// <summary>
+    /// The `parameter` value.
+    /// </summary>
+    public ParameterType? Parameter { get; set; }
+
+    /// <summary>
+    /// The start value (scalar, point or color).
+    /// </summary>
+    public object Start { get; set; }
+
+    /// <summary>
+    /// The command start time in milliseconds.
+    /// </summary>
+    public double StartTime { get; set; }
+
+    /// <summary>
+    /// The `startValue` value.
+    /// </summary>
+    public CommandValue StartValue { get; set; }
+}
+
+/// <summary>
+/// Update a group's initial transform state.
+/// </summary>
+public sealed class GroupInitialStateOptions
+{
+    /// <summary>
+    /// The new initial additive flag.
+    /// </summary>
+    public bool? Additive { get; set; }
+
+    /// <summary>
+    /// The `anchor` value.
+    /// </summary>
+    public Vector2 Anchor { get; set; }
+
+    /// <summary>
+    /// The `color` value.
+    /// </summary>
+    public Color4 Color { get; set; }
+
+    /// <summary>
+    /// The new initial horizontal-flip flag.
+    /// </summary>
+    public bool? FlipH { get; set; }
+
+    /// <summary>
+    /// The new initial vertical-flip flag.
+    /// </summary>
+    public bool? FlipV { get; set; }
+
+    /// <summary>
+    /// The new initial opacity in `0..=1`.
+    /// </summary>
+    public double? Opacity { get; set; }
+
+    /// <summary>
+    /// The `position` value.
+    /// </summary>
+    public Vector2 Position { get; set; }
+
+    /// <summary>
+    /// The new initial rotation in radians.
+    /// </summary>
+    public double? Rotation { get; set; }
+
+    /// <summary>
+    /// The `scale` value.
+    /// </summary>
+    public Vector2 Scale { get; set; }
+}
+
+/// <summary>
+/// Set a group's reverse-depth flag.
+/// </summary>
+public sealed class GroupReverseDepthOptions
+{
+    /// <summary>
+    /// Whether children are emitted in reverse order.
+    /// </summary>
+    public bool Value { get; set; }
+}
+
+/// <summary>
+/// Sample a group's transform at a time.
+/// </summary>
+public sealed class GroupTimeOptions
+{
+    /// <summary>
+    /// The sample time in milliseconds.
+    /// </summary>
+    public double Time { get; set; }
 }
 
 /// <summary>
@@ -1601,7 +1827,7 @@ public sealed class KeyframeOptions
 }
 
 /// <summary>
-/// Resolve (or create) a layer by name.
+/// Create or resolve a layer by name.
 /// </summary>
 public sealed class LayerHandleOptions
 {
@@ -1609,6 +1835,11 @@ public sealed class LayerHandleOptions
     /// The layer name.
     /// </summary>
     public string Name { get; set; }
+
+    /// <summary>
+    /// The `osbLayer` value.
+    /// </summary>
+    public OsbLayer? OsbLayer { get; set; }
 }
 
 /// <summary>
@@ -2403,39 +2634,6 @@ public sealed class SceneGenerateOptions
     /// The 2D or 3D scene.
     /// </summary>
     public SceneInput Scene { get; set; }
-}
-
-/// <summary>
-/// Record a depth index on a segment.
-/// </summary>
-public sealed class SegmentAddIndexOptions
-{
-    /// <summary>
-    /// The index to record.
-    /// </summary>
-    public double Index { get; set; }
-}
-
-/// <summary>
-/// Move a segment to another osu! layer (`ChangePosition`).
-/// </summary>
-public sealed class SegmentChangePositionOptions
-{
-    /// <summary>
-    /// The destination osu! layer.
-    /// </summary>
-    public OsbLayer OsbLayer { get; set; }
-}
-
-/// <summary>
-/// Set a segment's reverse-depth flag.
-/// </summary>
-public sealed class SegmentReverseDepthOptions
-{
-    /// <summary>
-    /// Whether children are emitted in reverse order.
-    /// </summary>
-    public bool Value { get; set; }
 }
 
 /// <summary>

@@ -31,19 +31,19 @@ import moe.tochi.osbtk.model.BoolResult;
 import moe.tochi.osbtk.model.CreateAnimationRequest;
 import moe.tochi.osbtk.model.CreateSampleRequest;
 import moe.tochi.osbtk.model.CreateSpriteRequest;
+import moe.tochi.osbtk.model.GroupAddIndexRequest;
+import moe.tochi.osbtk.model.GroupChangePositionRequest;
+import moe.tochi.osbtk.model.GroupCleanResult;
+import moe.tochi.osbtk.model.GroupDiscardResult;
+import moe.tochi.osbtk.model.GroupIndexesResult;
+import moe.tochi.osbtk.model.GroupRequest;
+import moe.tochi.osbtk.model.GroupReverseDepthRequest;
 import moe.tochi.osbtk.model.Handle;
 import moe.tochi.osbtk.model.HandleRequest;
 import moe.tochi.osbtk.model.LayerHandle;
 import moe.tochi.osbtk.model.OkResult;
 import moe.tochi.osbtk.model.SampleHandle;
 import moe.tochi.osbtk.model.SamplesResult;
-import moe.tochi.osbtk.model.SegmentAddIndexRequest;
-import moe.tochi.osbtk.model.SegmentChangePositionRequest;
-import moe.tochi.osbtk.model.SegmentCleanResult;
-import moe.tochi.osbtk.model.SegmentDiscardResult;
-import moe.tochi.osbtk.model.SegmentIndexesResult;
-import moe.tochi.osbtk.model.SegmentRequest;
-import moe.tochi.osbtk.model.SegmentReverseDepthRequest;
 import moe.tochi.osbtk.model.SpritesResult;
 
 import java.lang.reflect.Type;
@@ -91,7 +91,7 @@ public class LayerAPI {
 
     /**
      * Build call for addIndex
-     * @param segmentAddIndexRequest  (required)
+     * @param groupAddIndexRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -102,7 +102,7 @@ public class LayerAPI {
         <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call addIndexCall(@javax.annotation.Nonnull SegmentAddIndexRequest segmentAddIndexRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call addIndexCall(@javax.annotation.Nonnull GroupAddIndexRequest groupAddIndexRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -116,7 +116,7 @@ public class LayerAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = segmentAddIndexRequest;
+        Object localVarPostBody = groupAddIndexRequest;
 
         // create path and map variables
         String localVarPath = "/runtime/Layer.addIndex";
@@ -148,20 +148,20 @@ public class LayerAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call addIndexValidateBeforeCall(@javax.annotation.Nonnull SegmentAddIndexRequest segmentAddIndexRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'segmentAddIndexRequest' is set
-        if (segmentAddIndexRequest == null) {
-            throw new ApiException("Missing the required parameter 'segmentAddIndexRequest' when calling addIndex(Async)");
+    private okhttp3.Call addIndexValidateBeforeCall(@javax.annotation.Nonnull GroupAddIndexRequest groupAddIndexRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'groupAddIndexRequest' is set
+        if (groupAddIndexRequest == null) {
+            throw new ApiException("Missing the required parameter 'groupAddIndexRequest' when calling addIndex(Async)");
         }
 
-        return addIndexCall(segmentAddIndexRequest, _callback);
+        return addIndexCall(groupAddIndexRequest, _callback);
 
     }
 
     /**
-     * Acknowledged
-     * 
-     * @param segmentAddIndexRequest  (required)
+     * Record a depth index on the layer or group for ordering diagnostics and exports.
+     * Record a depth index on the layer or group for ordering diagnostics and exports.
+     * @param groupAddIndexRequest  (required)
      * @return OkResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -171,15 +171,15 @@ public class LayerAPI {
         <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
      </table>
      */
-    public OkResult addIndex(@javax.annotation.Nonnull SegmentAddIndexRequest segmentAddIndexRequest) throws ApiException {
-        ApiResponse<OkResult> localVarResp = _addIndexWithHttpInfo(segmentAddIndexRequest);
+    public OkResult addIndex(@javax.annotation.Nonnull GroupAddIndexRequest groupAddIndexRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _addIndexWithHttpInfo(groupAddIndexRequest);
         return localVarResp.getData();
     }
 
     /**
-     * Acknowledged
-     * 
-     * @param segmentAddIndexRequest  (required)
+     * Record a depth index on the layer or group for ordering diagnostics and exports.
+     * Record a depth index on the layer or group for ordering diagnostics and exports.
+     * @param groupAddIndexRequest  (required)
      * @return ApiResponse&lt;OkResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -189,16 +189,16 @@ public class LayerAPI {
         <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<OkResult> _addIndexWithHttpInfo(@javax.annotation.Nonnull SegmentAddIndexRequest segmentAddIndexRequest) throws ApiException {
-        okhttp3.Call localVarCall = addIndexValidateBeforeCall(segmentAddIndexRequest, null);
+    protected ApiResponse<OkResult> _addIndexWithHttpInfo(@javax.annotation.Nonnull GroupAddIndexRequest groupAddIndexRequest) throws ApiException {
+        okhttp3.Call localVarCall = addIndexValidateBeforeCall(groupAddIndexRequest, null);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
-     * Acknowledged (asynchronously)
-     * 
-     * @param segmentAddIndexRequest  (required)
+     * Record a depth index on the layer or group for ordering diagnostics and exports. (asynchronously)
+     * Record a depth index on the layer or group for ordering diagnostics and exports.
+     * @param groupAddIndexRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -209,16 +209,16 @@ public class LayerAPI {
         <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call addIndexAsync(@javax.annotation.Nonnull SegmentAddIndexRequest segmentAddIndexRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+    public okhttp3.Call addIndexAsync(@javax.annotation.Nonnull GroupAddIndexRequest groupAddIndexRequest, final ApiCallback<OkResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = addIndexValidateBeforeCall(segmentAddIndexRequest, _callback);
+        okhttp3.Call localVarCall = addIndexValidateBeforeCall(groupAddIndexRequest, _callback);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for changePosition
-     * @param segmentChangePositionRequest  (required)
+     * @param groupChangePositionRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -229,7 +229,7 @@ public class LayerAPI {
         <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call changePositionCall(@javax.annotation.Nonnull SegmentChangePositionRequest segmentChangePositionRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call changePositionCall(@javax.annotation.Nonnull GroupChangePositionRequest groupChangePositionRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -243,7 +243,7 @@ public class LayerAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = segmentChangePositionRequest;
+        Object localVarPostBody = groupChangePositionRequest;
 
         // create path and map variables
         String localVarPath = "/runtime/Layer.changePosition";
@@ -275,20 +275,20 @@ public class LayerAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call changePositionValidateBeforeCall(@javax.annotation.Nonnull SegmentChangePositionRequest segmentChangePositionRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'segmentChangePositionRequest' is set
-        if (segmentChangePositionRequest == null) {
-            throw new ApiException("Missing the required parameter 'segmentChangePositionRequest' when calling changePosition(Async)");
+    private okhttp3.Call changePositionValidateBeforeCall(@javax.annotation.Nonnull GroupChangePositionRequest groupChangePositionRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'groupChangePositionRequest' is set
+        if (groupChangePositionRequest == null) {
+            throw new ApiException("Missing the required parameter 'groupChangePositionRequest' when calling changePosition(Async)");
         }
 
-        return changePositionCall(segmentChangePositionRequest, _callback);
+        return changePositionCall(groupChangePositionRequest, _callback);
 
     }
 
     /**
-     * Acknowledged
-     * 
-     * @param segmentChangePositionRequest  (required)
+     * Move the layer or group to a different standard osu! layer.
+     * Move the layer or group to a different standard osu! layer.
+     * @param groupChangePositionRequest  (required)
      * @return OkResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -298,15 +298,15 @@ public class LayerAPI {
         <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
      </table>
      */
-    public OkResult changePosition(@javax.annotation.Nonnull SegmentChangePositionRequest segmentChangePositionRequest) throws ApiException {
-        ApiResponse<OkResult> localVarResp = _changePositionWithHttpInfo(segmentChangePositionRequest);
+    public OkResult changePosition(@javax.annotation.Nonnull GroupChangePositionRequest groupChangePositionRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _changePositionWithHttpInfo(groupChangePositionRequest);
         return localVarResp.getData();
     }
 
     /**
-     * Acknowledged
-     * 
-     * @param segmentChangePositionRequest  (required)
+     * Move the layer or group to a different standard osu! layer.
+     * Move the layer or group to a different standard osu! layer.
+     * @param groupChangePositionRequest  (required)
      * @return ApiResponse&lt;OkResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -316,16 +316,16 @@ public class LayerAPI {
         <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<OkResult> _changePositionWithHttpInfo(@javax.annotation.Nonnull SegmentChangePositionRequest segmentChangePositionRequest) throws ApiException {
-        okhttp3.Call localVarCall = changePositionValidateBeforeCall(segmentChangePositionRequest, null);
+    protected ApiResponse<OkResult> _changePositionWithHttpInfo(@javax.annotation.Nonnull GroupChangePositionRequest groupChangePositionRequest) throws ApiException {
+        okhttp3.Call localVarCall = changePositionValidateBeforeCall(groupChangePositionRequest, null);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
-     * Acknowledged (asynchronously)
-     * 
-     * @param segmentChangePositionRequest  (required)
+     * Move the layer or group to a different standard osu! layer. (asynchronously)
+     * Move the layer or group to a different standard osu! layer.
+     * @param groupChangePositionRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -336,16 +336,16 @@ public class LayerAPI {
         <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call changePositionAsync(@javax.annotation.Nonnull SegmentChangePositionRequest segmentChangePositionRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+    public okhttp3.Call changePositionAsync(@javax.annotation.Nonnull GroupChangePositionRequest groupChangePositionRequest, final ApiCallback<OkResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = changePositionValidateBeforeCall(segmentChangePositionRequest, _callback);
+        okhttp3.Call localVarCall = changePositionValidateBeforeCall(groupChangePositionRequest, _callback);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for clean
-     * @param segmentRequest  (required)
+     * @param groupRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -356,7 +356,7 @@ public class LayerAPI {
         <tr><td> 200 </td><td> The number of sprites removed </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call cleanCall(@javax.annotation.Nonnull SegmentRequest segmentRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call cleanCall(@javax.annotation.Nonnull GroupRequest groupRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -370,7 +370,7 @@ public class LayerAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = segmentRequest;
+        Object localVarPostBody = groupRequest;
 
         // create path and map variables
         String localVarPath = "/runtime/Layer.clean";
@@ -402,21 +402,21 @@ public class LayerAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call cleanValidateBeforeCall(@javax.annotation.Nonnull SegmentRequest segmentRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'segmentRequest' is set
-        if (segmentRequest == null) {
-            throw new ApiException("Missing the required parameter 'segmentRequest' when calling clean(Async)");
+    private okhttp3.Call cleanValidateBeforeCall(@javax.annotation.Nonnull GroupRequest groupRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'groupRequest' is set
+        if (groupRequest == null) {
+            throw new ApiException("Missing the required parameter 'groupRequest' when calling clean(Async)");
         }
 
-        return cleanCall(segmentRequest, _callback);
+        return cleanCall(groupRequest, _callback);
 
     }
 
     /**
-     * The number of sprites removed
-     * 
-     * @param segmentRequest  (required)
-     * @return SegmentCleanResult
+     * Remove zero-duration sprites from the layer or group and return the removed count.
+     * Remove zero-duration sprites from the layer or group and return the removed count.
+     * @param groupRequest  (required)
+     * @return GroupCleanResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -425,16 +425,16 @@ public class LayerAPI {
         <tr><td> 200 </td><td> The number of sprites removed </td><td>  -  </td></tr>
      </table>
      */
-    public SegmentCleanResult clean(@javax.annotation.Nonnull SegmentRequest segmentRequest) throws ApiException {
-        ApiResponse<SegmentCleanResult> localVarResp = _cleanWithHttpInfo(segmentRequest);
+    public GroupCleanResult clean(@javax.annotation.Nonnull GroupRequest groupRequest) throws ApiException {
+        ApiResponse<GroupCleanResult> localVarResp = _cleanWithHttpInfo(groupRequest);
         return localVarResp.getData();
     }
 
     /**
-     * The number of sprites removed
-     * 
-     * @param segmentRequest  (required)
-     * @return ApiResponse&lt;SegmentCleanResult&gt;
+     * Remove zero-duration sprites from the layer or group and return the removed count.
+     * Remove zero-duration sprites from the layer or group and return the removed count.
+     * @param groupRequest  (required)
+     * @return ApiResponse&lt;GroupCleanResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -443,16 +443,16 @@ public class LayerAPI {
         <tr><td> 200 </td><td> The number of sprites removed </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<SegmentCleanResult> _cleanWithHttpInfo(@javax.annotation.Nonnull SegmentRequest segmentRequest) throws ApiException {
-        okhttp3.Call localVarCall = cleanValidateBeforeCall(segmentRequest, null);
-        Type localVarReturnType = new TypeToken<SegmentCleanResult>(){}.getType();
+    protected ApiResponse<GroupCleanResult> _cleanWithHttpInfo(@javax.annotation.Nonnull GroupRequest groupRequest) throws ApiException {
+        okhttp3.Call localVarCall = cleanValidateBeforeCall(groupRequest, null);
+        Type localVarReturnType = new TypeToken<GroupCleanResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
-     * The number of sprites removed (asynchronously)
-     * 
-     * @param segmentRequest  (required)
+     * Remove zero-duration sprites from the layer or group and return the removed count. (asynchronously)
+     * Remove zero-duration sprites from the layer or group and return the removed count.
+     * @param groupRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -463,10 +463,10 @@ public class LayerAPI {
         <tr><td> 200 </td><td> The number of sprites removed </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call cleanAsync(@javax.annotation.Nonnull SegmentRequest segmentRequest, final ApiCallback<SegmentCleanResult> _callback) throws ApiException {
+    public okhttp3.Call cleanAsync(@javax.annotation.Nonnull GroupRequest groupRequest, final ApiCallback<GroupCleanResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = cleanValidateBeforeCall(segmentRequest, _callback);
-        Type localVarReturnType = new TypeToken<SegmentCleanResult>(){}.getType();
+        okhttp3.Call localVarCall = cleanValidateBeforeCall(groupRequest, _callback);
+        Type localVarReturnType = new TypeToken<GroupCleanResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -540,8 +540,8 @@ public class LayerAPI {
     }
 
     /**
-     * The new animation handle
-     * 
+     * Create an animation sprite on a layer or group and return its layer/sprite handle.
+     * Create an animation sprite on a layer or group and return its layer/sprite handle.
      * @param createAnimationRequest  (required)
      * @return Handle
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -558,8 +558,8 @@ public class LayerAPI {
     }
 
     /**
-     * The new animation handle
-     * 
+     * Create an animation sprite on a layer or group and return its layer/sprite handle.
+     * Create an animation sprite on a layer or group and return its layer/sprite handle.
      * @param createAnimationRequest  (required)
      * @return ApiResponse&lt;Handle&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -577,8 +577,8 @@ public class LayerAPI {
     }
 
     /**
-     * The new animation handle (asynchronously)
-     * 
+     * Create an animation sprite on a layer or group and return its layer/sprite handle. (asynchronously)
+     * Create an animation sprite on a layer or group and return its layer/sprite handle.
      * @param createAnimationRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -594,6 +594,133 @@ public class LayerAPI {
 
         okhttp3.Call localVarCall = createAnimationValidateBeforeCall(createAnimationRequest, _callback);
         Type localVarReturnType = new TypeToken<Handle>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createGroup
+     * @param groupRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The new group handle </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createGroupCall(@javax.annotation.Nonnull GroupRequest groupRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = groupRequest;
+
+        // create path and map variables
+        String localVarPath = "/runtime/Layer.createGroup";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createGroupValidateBeforeCall(@javax.annotation.Nonnull GroupRequest groupRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'groupRequest' is set
+        if (groupRequest == null) {
+            throw new ApiException("Missing the required parameter 'groupRequest' when calling createGroup(Async)");
+        }
+
+        return createGroupCall(groupRequest, _callback);
+
+    }
+
+    /**
+     * Create a nested child group under this layer or group and return its handle.
+     * Create a nested child group under this layer or group and return its handle.
+     * @param groupRequest  (required)
+     * @return LayerHandle
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The new group handle </td><td>  -  </td></tr>
+     </table>
+     */
+    public LayerHandle createGroup(@javax.annotation.Nonnull GroupRequest groupRequest) throws ApiException {
+        ApiResponse<LayerHandle> localVarResp = _createGroupWithHttpInfo(groupRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * Create a nested child group under this layer or group and return its handle.
+     * Create a nested child group under this layer or group and return its handle.
+     * @param groupRequest  (required)
+     * @return ApiResponse&lt;LayerHandle&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The new group handle </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<LayerHandle> _createGroupWithHttpInfo(@javax.annotation.Nonnull GroupRequest groupRequest) throws ApiException {
+        okhttp3.Call localVarCall = createGroupValidateBeforeCall(groupRequest, null);
+        Type localVarReturnType = new TypeToken<LayerHandle>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     * Create a nested child group under this layer or group and return its handle. (asynchronously)
+     * Create a nested child group under this layer or group and return its handle.
+     * @param groupRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The new group handle </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createGroupAsync(@javax.annotation.Nonnull GroupRequest groupRequest, final ApiCallback<LayerHandle> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createGroupValidateBeforeCall(groupRequest, _callback);
+        Type localVarReturnType = new TypeToken<LayerHandle>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -667,8 +794,8 @@ public class LayerAPI {
     }
 
     /**
-     * The new sample handle
-     * 
+     * Create a sound sample on a layer or group and return its layer/sample handle.
+     * Create a sound sample on a layer or group and return its layer/sample handle.
      * @param createSampleRequest  (required)
      * @return SampleHandle
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -685,8 +812,8 @@ public class LayerAPI {
     }
 
     /**
-     * The new sample handle
-     * 
+     * Create a sound sample on a layer or group and return its layer/sample handle.
+     * Create a sound sample on a layer or group and return its layer/sample handle.
      * @param createSampleRequest  (required)
      * @return ApiResponse&lt;SampleHandle&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -704,8 +831,8 @@ public class LayerAPI {
     }
 
     /**
-     * The new sample handle (asynchronously)
-     * 
+     * Create a sound sample on a layer or group and return its layer/sample handle. (asynchronously)
+     * Create a sound sample on a layer or group and return its layer/sample handle.
      * @param createSampleRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -721,133 +848,6 @@ public class LayerAPI {
 
         okhttp3.Call localVarCall = createSampleValidateBeforeCall(createSampleRequest, _callback);
         Type localVarReturnType = new TypeToken<SampleHandle>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
-    }
-    /**
-     * Build call for createSegment
-     * @param segmentRequest  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The new segment handle </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createSegmentCall(@javax.annotation.Nonnull SegmentRequest segmentRequest, final ApiCallback _callback) throws ApiException {
-        String basePath = null;
-        // Operation Servers
-        String[] localBasePaths = new String[] {  };
-
-        // Determine Base Path to Use
-        if (localCustomBaseUrl != null){
-            basePath = localCustomBaseUrl;
-        } else if ( localBasePaths.length > 0 ) {
-            basePath = localBasePaths[localHostIndex];
-        } else {
-            basePath = null;
-        }
-
-        Object localVarPostBody = segmentRequest;
-
-        // create path and map variables
-        String localVarPath = "/runtime/Layer.createSegment";
-
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
-        Map<String, String> localVarCookieParams = new HashMap<String, String>();
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
-
-        final String[] localVarAccepts = {
-            "application/json"
-        };
-        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) {
-            localVarHeaderParams.put("Accept", localVarAccept);
-        }
-
-        final String[] localVarContentTypes = {
-            "application/json"
-        };
-        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
-        if (localVarContentType != null) {
-            localVarHeaderParams.put("Content-Type", localVarContentType);
-        }
-
-        String[] localVarAuthNames = new String[] {  };
-        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
-    }
-
-    @SuppressWarnings("rawtypes")
-    private okhttp3.Call createSegmentValidateBeforeCall(@javax.annotation.Nonnull SegmentRequest segmentRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'segmentRequest' is set
-        if (segmentRequest == null) {
-            throw new ApiException("Missing the required parameter 'segmentRequest' when calling createSegment(Async)");
-        }
-
-        return createSegmentCall(segmentRequest, _callback);
-
-    }
-
-    /**
-     * The new segment handle
-     * 
-     * @param segmentRequest  (required)
-     * @return LayerHandle
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The new segment handle </td><td>  -  </td></tr>
-     </table>
-     */
-    public LayerHandle createSegment(@javax.annotation.Nonnull SegmentRequest segmentRequest) throws ApiException {
-        ApiResponse<LayerHandle> localVarResp = _createSegmentWithHttpInfo(segmentRequest);
-        return localVarResp.getData();
-    }
-
-    /**
-     * The new segment handle
-     * 
-     * @param segmentRequest  (required)
-     * @return ApiResponse&lt;LayerHandle&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The new segment handle </td><td>  -  </td></tr>
-     </table>
-     */
-    protected ApiResponse<LayerHandle> _createSegmentWithHttpInfo(@javax.annotation.Nonnull SegmentRequest segmentRequest) throws ApiException {
-        okhttp3.Call localVarCall = createSegmentValidateBeforeCall(segmentRequest, null);
-        Type localVarReturnType = new TypeToken<LayerHandle>(){}.getType();
-        return localVarApiClient.execute(localVarCall, localVarReturnType);
-    }
-
-    /**
-     * The new segment handle (asynchronously)
-     * 
-     * @param segmentRequest  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The new segment handle </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createSegmentAsync(@javax.annotation.Nonnull SegmentRequest segmentRequest, final ApiCallback<LayerHandle> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = createSegmentValidateBeforeCall(segmentRequest, _callback);
-        Type localVarReturnType = new TypeToken<LayerHandle>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -921,8 +921,8 @@ public class LayerAPI {
     }
 
     /**
-     * The new sprite handle
-     * 
+     * Create a sprite on a layer or group and return its layer/sprite handle.
+     * Create a sprite on a layer or group and return its layer/sprite handle.
      * @param createSpriteRequest  (required)
      * @return Handle
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -939,8 +939,8 @@ public class LayerAPI {
     }
 
     /**
-     * The new sprite handle
-     * 
+     * Create a sprite on a layer or group and return its layer/sprite handle.
+     * Create a sprite on a layer or group and return its layer/sprite handle.
      * @param createSpriteRequest  (required)
      * @return ApiResponse&lt;Handle&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -958,8 +958,8 @@ public class LayerAPI {
     }
 
     /**
-     * The new sprite handle (asynchronously)
-     * 
+     * Create a sprite on a layer or group and return its layer/sprite handle. (asynchronously)
+     * Create a sprite on a layer or group and return its layer/sprite handle.
      * @param createSpriteRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -980,7 +980,7 @@ public class LayerAPI {
     }
     /**
      * Build call for discard
-     * @param segmentRequest  (required)
+     * @param groupRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -991,7 +991,7 @@ public class LayerAPI {
         <tr><td> 200 </td><td> The remaining top-level layer count </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call discardCall(@javax.annotation.Nonnull SegmentRequest segmentRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call discardCall(@javax.annotation.Nonnull GroupRequest groupRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1005,7 +1005,7 @@ public class LayerAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = segmentRequest;
+        Object localVarPostBody = groupRequest;
 
         // create path and map variables
         String localVarPath = "/runtime/Layer.discard";
@@ -1037,21 +1037,21 @@ public class LayerAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call discardValidateBeforeCall(@javax.annotation.Nonnull SegmentRequest segmentRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'segmentRequest' is set
-        if (segmentRequest == null) {
-            throw new ApiException("Missing the required parameter 'segmentRequest' when calling discard(Async)");
+    private okhttp3.Call discardValidateBeforeCall(@javax.annotation.Nonnull GroupRequest groupRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'groupRequest' is set
+        if (groupRequest == null) {
+            throw new ApiException("Missing the required parameter 'groupRequest' when calling discard(Async)");
         }
 
-        return discardCall(segmentRequest, _callback);
+        return discardCall(groupRequest, _callback);
 
     }
 
     /**
-     * The remaining top-level layer count
-     * 
-     * @param segmentRequest  (required)
-     * @return SegmentDiscardResult
+     * Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
+     * Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
+     * @param groupRequest  (required)
+     * @return GroupDiscardResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1060,16 +1060,16 @@ public class LayerAPI {
         <tr><td> 200 </td><td> The remaining top-level layer count </td><td>  -  </td></tr>
      </table>
      */
-    public SegmentDiscardResult discard(@javax.annotation.Nonnull SegmentRequest segmentRequest) throws ApiException {
-        ApiResponse<SegmentDiscardResult> localVarResp = _discardWithHttpInfo(segmentRequest);
+    public GroupDiscardResult discard(@javax.annotation.Nonnull GroupRequest groupRequest) throws ApiException {
+        ApiResponse<GroupDiscardResult> localVarResp = _discardWithHttpInfo(groupRequest);
         return localVarResp.getData();
     }
 
     /**
-     * The remaining top-level layer count
-     * 
-     * @param segmentRequest  (required)
-     * @return ApiResponse&lt;SegmentDiscardResult&gt;
+     * Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
+     * Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
+     * @param groupRequest  (required)
+     * @return ApiResponse&lt;GroupDiscardResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1078,16 +1078,16 @@ public class LayerAPI {
         <tr><td> 200 </td><td> The remaining top-level layer count </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<SegmentDiscardResult> _discardWithHttpInfo(@javax.annotation.Nonnull SegmentRequest segmentRequest) throws ApiException {
-        okhttp3.Call localVarCall = discardValidateBeforeCall(segmentRequest, null);
-        Type localVarReturnType = new TypeToken<SegmentDiscardResult>(){}.getType();
+    protected ApiResponse<GroupDiscardResult> _discardWithHttpInfo(@javax.annotation.Nonnull GroupRequest groupRequest) throws ApiException {
+        okhttp3.Call localVarCall = discardValidateBeforeCall(groupRequest, null);
+        Type localVarReturnType = new TypeToken<GroupDiscardResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
-     * The remaining top-level layer count (asynchronously)
-     * 
-     * @param segmentRequest  (required)
+     * Discard the layer or group and its contents from the storyboard, returning the top-level layer count. (asynchronously)
+     * Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
+     * @param groupRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1098,10 +1098,10 @@ public class LayerAPI {
         <tr><td> 200 </td><td> The remaining top-level layer count </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call discardAsync(@javax.annotation.Nonnull SegmentRequest segmentRequest, final ApiCallback<SegmentDiscardResult> _callback) throws ApiException {
+    public okhttp3.Call discardAsync(@javax.annotation.Nonnull GroupRequest groupRequest, final ApiCallback<GroupDiscardResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = discardValidateBeforeCall(segmentRequest, _callback);
-        Type localVarReturnType = new TypeToken<SegmentDiscardResult>(){}.getType();
+        okhttp3.Call localVarCall = discardValidateBeforeCall(groupRequest, _callback);
+        Type localVarReturnType = new TypeToken<GroupDiscardResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -1175,8 +1175,8 @@ public class LayerAPI {
     }
 
     /**
-     * Whether the sprite was discarded
-     * 
+     * Exclude a sprite from storyboard output and report whether it existed.
+     * Exclude a sprite from storyboard output and report whether it existed.
      * @param handleRequest  (required)
      * @return BoolResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1193,8 +1193,8 @@ public class LayerAPI {
     }
 
     /**
-     * Whether the sprite was discarded
-     * 
+     * Exclude a sprite from storyboard output and report whether it existed.
+     * Exclude a sprite from storyboard output and report whether it existed.
      * @param handleRequest  (required)
      * @return ApiResponse&lt;BoolResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1212,8 +1212,8 @@ public class LayerAPI {
     }
 
     /**
-     * Whether the sprite was discarded (asynchronously)
-     * 
+     * Exclude a sprite from storyboard output and report whether it existed. (asynchronously)
+     * Exclude a sprite from storyboard output and report whether it existed.
      * @param handleRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1234,7 +1234,7 @@ public class LayerAPI {
     }
     /**
      * Build call for indexes
-     * @param segmentRequest  (required)
+     * @param groupRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1242,10 +1242,10 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The segment&#39;s indexes and bounds </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The layer or group&#39;s indexes and bounds </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call indexesCall(@javax.annotation.Nonnull SegmentRequest segmentRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call indexesCall(@javax.annotation.Nonnull GroupRequest groupRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1259,7 +1259,7 @@ public class LayerAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = segmentRequest;
+        Object localVarPostBody = groupRequest;
 
         // create path and map variables
         String localVarPath = "/runtime/Layer.indexes";
@@ -1291,57 +1291,57 @@ public class LayerAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call indexesValidateBeforeCall(@javax.annotation.Nonnull SegmentRequest segmentRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'segmentRequest' is set
-        if (segmentRequest == null) {
-            throw new ApiException("Missing the required parameter 'segmentRequest' when calling indexes(Async)");
+    private okhttp3.Call indexesValidateBeforeCall(@javax.annotation.Nonnull GroupRequest groupRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'groupRequest' is set
+        if (groupRequest == null) {
+            throw new ApiException("Missing the required parameter 'groupRequest' when calling indexes(Async)");
         }
 
-        return indexesCall(segmentRequest, _callback);
+        return indexesCall(groupRequest, _callback);
 
     }
 
     /**
-     * The segment&#39;s indexes and bounds
-     * 
-     * @param segmentRequest  (required)
-     * @return SegmentIndexesResult
+     * Return the layer or group&#39;s recorded depth indexes with their lowest and highest bounds.
+     * Return the layer or group&#39;s recorded depth indexes with their lowest and highest bounds.
+     * @param groupRequest  (required)
+     * @return GroupIndexesResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The segment&#39;s indexes and bounds </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The layer or group&#39;s indexes and bounds </td><td>  -  </td></tr>
      </table>
      */
-    public SegmentIndexesResult indexes(@javax.annotation.Nonnull SegmentRequest segmentRequest) throws ApiException {
-        ApiResponse<SegmentIndexesResult> localVarResp = _indexesWithHttpInfo(segmentRequest);
+    public GroupIndexesResult indexes(@javax.annotation.Nonnull GroupRequest groupRequest) throws ApiException {
+        ApiResponse<GroupIndexesResult> localVarResp = _indexesWithHttpInfo(groupRequest);
         return localVarResp.getData();
     }
 
     /**
-     * The segment&#39;s indexes and bounds
-     * 
-     * @param segmentRequest  (required)
-     * @return ApiResponse&lt;SegmentIndexesResult&gt;
+     * Return the layer or group&#39;s recorded depth indexes with their lowest and highest bounds.
+     * Return the layer or group&#39;s recorded depth indexes with their lowest and highest bounds.
+     * @param groupRequest  (required)
+     * @return ApiResponse&lt;GroupIndexesResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The segment&#39;s indexes and bounds </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The layer or group&#39;s indexes and bounds </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<SegmentIndexesResult> _indexesWithHttpInfo(@javax.annotation.Nonnull SegmentRequest segmentRequest) throws ApiException {
-        okhttp3.Call localVarCall = indexesValidateBeforeCall(segmentRequest, null);
-        Type localVarReturnType = new TypeToken<SegmentIndexesResult>(){}.getType();
+    protected ApiResponse<GroupIndexesResult> _indexesWithHttpInfo(@javax.annotation.Nonnull GroupRequest groupRequest) throws ApiException {
+        okhttp3.Call localVarCall = indexesValidateBeforeCall(groupRequest, null);
+        Type localVarReturnType = new TypeToken<GroupIndexesResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
-     * The segment&#39;s indexes and bounds (asynchronously)
-     * 
-     * @param segmentRequest  (required)
+     * Return the layer or group&#39;s recorded depth indexes with their lowest and highest bounds. (asynchronously)
+     * Return the layer or group&#39;s recorded depth indexes with their lowest and highest bounds.
+     * @param groupRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1349,19 +1349,19 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The segment&#39;s indexes and bounds </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The layer or group&#39;s indexes and bounds </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call indexesAsync(@javax.annotation.Nonnull SegmentRequest segmentRequest, final ApiCallback<SegmentIndexesResult> _callback) throws ApiException {
+    public okhttp3.Call indexesAsync(@javax.annotation.Nonnull GroupRequest groupRequest, final ApiCallback<GroupIndexesResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = indexesValidateBeforeCall(segmentRequest, _callback);
-        Type localVarReturnType = new TypeToken<SegmentIndexesResult>(){}.getType();
+        okhttp3.Call localVarCall = indexesValidateBeforeCall(groupRequest, _callback);
+        Type localVarReturnType = new TypeToken<GroupIndexesResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for moveToBottom
-     * @param segmentRequest  (required)
+     * @param groupRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1372,7 +1372,7 @@ public class LayerAPI {
         <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call moveToBottomCall(@javax.annotation.Nonnull SegmentRequest segmentRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call moveToBottomCall(@javax.annotation.Nonnull GroupRequest groupRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1386,7 +1386,7 @@ public class LayerAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = segmentRequest;
+        Object localVarPostBody = groupRequest;
 
         // create path and map variables
         String localVarPath = "/runtime/Layer.moveToBottom";
@@ -1418,20 +1418,20 @@ public class LayerAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call moveToBottomValidateBeforeCall(@javax.annotation.Nonnull SegmentRequest segmentRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'segmentRequest' is set
-        if (segmentRequest == null) {
-            throw new ApiException("Missing the required parameter 'segmentRequest' when calling moveToBottom(Async)");
+    private okhttp3.Call moveToBottomValidateBeforeCall(@javax.annotation.Nonnull GroupRequest groupRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'groupRequest' is set
+        if (groupRequest == null) {
+            throw new ApiException("Missing the required parameter 'groupRequest' when calling moveToBottom(Async)");
         }
 
-        return moveToBottomCall(segmentRequest, _callback);
+        return moveToBottomCall(groupRequest, _callback);
 
     }
 
     /**
-     * Acknowledged
-     * 
-     * @param segmentRequest  (required)
+     * Move the layer or group first among its siblings so it draws below them.
+     * Move the layer or group first among its siblings so it draws below them.
+     * @param groupRequest  (required)
      * @return OkResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1441,15 +1441,15 @@ public class LayerAPI {
         <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
      </table>
      */
-    public OkResult moveToBottom(@javax.annotation.Nonnull SegmentRequest segmentRequest) throws ApiException {
-        ApiResponse<OkResult> localVarResp = _moveToBottomWithHttpInfo(segmentRequest);
+    public OkResult moveToBottom(@javax.annotation.Nonnull GroupRequest groupRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _moveToBottomWithHttpInfo(groupRequest);
         return localVarResp.getData();
     }
 
     /**
-     * Acknowledged
-     * 
-     * @param segmentRequest  (required)
+     * Move the layer or group first among its siblings so it draws below them.
+     * Move the layer or group first among its siblings so it draws below them.
+     * @param groupRequest  (required)
      * @return ApiResponse&lt;OkResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1459,16 +1459,16 @@ public class LayerAPI {
         <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<OkResult> _moveToBottomWithHttpInfo(@javax.annotation.Nonnull SegmentRequest segmentRequest) throws ApiException {
-        okhttp3.Call localVarCall = moveToBottomValidateBeforeCall(segmentRequest, null);
+    protected ApiResponse<OkResult> _moveToBottomWithHttpInfo(@javax.annotation.Nonnull GroupRequest groupRequest) throws ApiException {
+        okhttp3.Call localVarCall = moveToBottomValidateBeforeCall(groupRequest, null);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
-     * Acknowledged (asynchronously)
-     * 
-     * @param segmentRequest  (required)
+     * Move the layer or group first among its siblings so it draws below them. (asynchronously)
+     * Move the layer or group first among its siblings so it draws below them.
+     * @param groupRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1479,16 +1479,16 @@ public class LayerAPI {
         <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call moveToBottomAsync(@javax.annotation.Nonnull SegmentRequest segmentRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+    public okhttp3.Call moveToBottomAsync(@javax.annotation.Nonnull GroupRequest groupRequest, final ApiCallback<OkResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = moveToBottomValidateBeforeCall(segmentRequest, _callback);
+        okhttp3.Call localVarCall = moveToBottomValidateBeforeCall(groupRequest, _callback);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for moveToTop
-     * @param segmentRequest  (required)
+     * @param groupRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1499,7 +1499,7 @@ public class LayerAPI {
         <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call moveToTopCall(@javax.annotation.Nonnull SegmentRequest segmentRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call moveToTopCall(@javax.annotation.Nonnull GroupRequest groupRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1513,7 +1513,7 @@ public class LayerAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = segmentRequest;
+        Object localVarPostBody = groupRequest;
 
         // create path and map variables
         String localVarPath = "/runtime/Layer.moveToTop";
@@ -1545,20 +1545,20 @@ public class LayerAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call moveToTopValidateBeforeCall(@javax.annotation.Nonnull SegmentRequest segmentRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'segmentRequest' is set
-        if (segmentRequest == null) {
-            throw new ApiException("Missing the required parameter 'segmentRequest' when calling moveToTop(Async)");
+    private okhttp3.Call moveToTopValidateBeforeCall(@javax.annotation.Nonnull GroupRequest groupRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'groupRequest' is set
+        if (groupRequest == null) {
+            throw new ApiException("Missing the required parameter 'groupRequest' when calling moveToTop(Async)");
         }
 
-        return moveToTopCall(segmentRequest, _callback);
+        return moveToTopCall(groupRequest, _callback);
 
     }
 
     /**
-     * Acknowledged
-     * 
-     * @param segmentRequest  (required)
+     * Move the layer or group last among its siblings so it draws above them.
+     * Move the layer or group last among its siblings so it draws above them.
+     * @param groupRequest  (required)
      * @return OkResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1568,15 +1568,15 @@ public class LayerAPI {
         <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
      </table>
      */
-    public OkResult moveToTop(@javax.annotation.Nonnull SegmentRequest segmentRequest) throws ApiException {
-        ApiResponse<OkResult> localVarResp = _moveToTopWithHttpInfo(segmentRequest);
+    public OkResult moveToTop(@javax.annotation.Nonnull GroupRequest groupRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _moveToTopWithHttpInfo(groupRequest);
         return localVarResp.getData();
     }
 
     /**
-     * Acknowledged
-     * 
-     * @param segmentRequest  (required)
+     * Move the layer or group last among its siblings so it draws above them.
+     * Move the layer or group last among its siblings so it draws above them.
+     * @param groupRequest  (required)
      * @return ApiResponse&lt;OkResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1586,16 +1586,16 @@ public class LayerAPI {
         <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<OkResult> _moveToTopWithHttpInfo(@javax.annotation.Nonnull SegmentRequest segmentRequest) throws ApiException {
-        okhttp3.Call localVarCall = moveToTopValidateBeforeCall(segmentRequest, null);
+    protected ApiResponse<OkResult> _moveToTopWithHttpInfo(@javax.annotation.Nonnull GroupRequest groupRequest) throws ApiException {
+        okhttp3.Call localVarCall = moveToTopValidateBeforeCall(groupRequest, null);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
-     * Acknowledged (asynchronously)
-     * 
-     * @param segmentRequest  (required)
+     * Move the layer or group last among its siblings so it draws above them. (asynchronously)
+     * Move the layer or group last among its siblings so it draws above them.
+     * @param groupRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1606,16 +1606,16 @@ public class LayerAPI {
         <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call moveToTopAsync(@javax.annotation.Nonnull SegmentRequest segmentRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+    public okhttp3.Call moveToTopAsync(@javax.annotation.Nonnull GroupRequest groupRequest, final ApiCallback<OkResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = moveToTopValidateBeforeCall(segmentRequest, _callback);
+        okhttp3.Call localVarCall = moveToTopValidateBeforeCall(groupRequest, _callback);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for reverseDepth
-     * @param segmentReverseDepthRequest  (required)
+     * @param groupReverseDepthRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1626,7 +1626,7 @@ public class LayerAPI {
         <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call reverseDepthCall(@javax.annotation.Nonnull SegmentReverseDepthRequest segmentReverseDepthRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call reverseDepthCall(@javax.annotation.Nonnull GroupReverseDepthRequest groupReverseDepthRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1640,7 +1640,7 @@ public class LayerAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = segmentReverseDepthRequest;
+        Object localVarPostBody = groupReverseDepthRequest;
 
         // create path and map variables
         String localVarPath = "/runtime/Layer.reverseDepth";
@@ -1672,20 +1672,20 @@ public class LayerAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call reverseDepthValidateBeforeCall(@javax.annotation.Nonnull SegmentReverseDepthRequest segmentReverseDepthRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'segmentReverseDepthRequest' is set
-        if (segmentReverseDepthRequest == null) {
-            throw new ApiException("Missing the required parameter 'segmentReverseDepthRequest' when calling reverseDepth(Async)");
+    private okhttp3.Call reverseDepthValidateBeforeCall(@javax.annotation.Nonnull GroupReverseDepthRequest groupReverseDepthRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'groupReverseDepthRequest' is set
+        if (groupReverseDepthRequest == null) {
+            throw new ApiException("Missing the required parameter 'groupReverseDepthRequest' when calling reverseDepth(Async)");
         }
 
-        return reverseDepthCall(segmentReverseDepthRequest, _callback);
+        return reverseDepthCall(groupReverseDepthRequest, _callback);
 
     }
 
     /**
-     * Acknowledged
-     * 
-     * @param segmentReverseDepthRequest  (required)
+     * Set whether the layer or group emits its children in reverse depth order.
+     * Set whether the layer or group emits its children in reverse depth order.
+     * @param groupReverseDepthRequest  (required)
      * @return OkResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1695,15 +1695,15 @@ public class LayerAPI {
         <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
      </table>
      */
-    public OkResult reverseDepth(@javax.annotation.Nonnull SegmentReverseDepthRequest segmentReverseDepthRequest) throws ApiException {
-        ApiResponse<OkResult> localVarResp = _reverseDepthWithHttpInfo(segmentReverseDepthRequest);
+    public OkResult reverseDepth(@javax.annotation.Nonnull GroupReverseDepthRequest groupReverseDepthRequest) throws ApiException {
+        ApiResponse<OkResult> localVarResp = _reverseDepthWithHttpInfo(groupReverseDepthRequest);
         return localVarResp.getData();
     }
 
     /**
-     * Acknowledged
-     * 
-     * @param segmentReverseDepthRequest  (required)
+     * Set whether the layer or group emits its children in reverse depth order.
+     * Set whether the layer or group emits its children in reverse depth order.
+     * @param groupReverseDepthRequest  (required)
      * @return ApiResponse&lt;OkResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -1713,16 +1713,16 @@ public class LayerAPI {
         <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<OkResult> _reverseDepthWithHttpInfo(@javax.annotation.Nonnull SegmentReverseDepthRequest segmentReverseDepthRequest) throws ApiException {
-        okhttp3.Call localVarCall = reverseDepthValidateBeforeCall(segmentReverseDepthRequest, null);
+    protected ApiResponse<OkResult> _reverseDepthWithHttpInfo(@javax.annotation.Nonnull GroupReverseDepthRequest groupReverseDepthRequest) throws ApiException {
+        okhttp3.Call localVarCall = reverseDepthValidateBeforeCall(groupReverseDepthRequest, null);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
-     * Acknowledged (asynchronously)
-     * 
-     * @param segmentReverseDepthRequest  (required)
+     * Set whether the layer or group emits its children in reverse depth order. (asynchronously)
+     * Set whether the layer or group emits its children in reverse depth order.
+     * @param groupReverseDepthRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1733,16 +1733,16 @@ public class LayerAPI {
         <tr><td> 200 </td><td> Acknowledged </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call reverseDepthAsync(@javax.annotation.Nonnull SegmentReverseDepthRequest segmentReverseDepthRequest, final ApiCallback<OkResult> _callback) throws ApiException {
+    public okhttp3.Call reverseDepthAsync(@javax.annotation.Nonnull GroupReverseDepthRequest groupReverseDepthRequest, final ApiCallback<OkResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = reverseDepthValidateBeforeCall(segmentReverseDepthRequest, _callback);
+        okhttp3.Call localVarCall = reverseDepthValidateBeforeCall(groupReverseDepthRequest, _callback);
         Type localVarReturnType = new TypeToken<OkResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for samples
-     * @param segmentRequest  (required)
+     * @param groupRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1750,10 +1750,10 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The layer&#39;s sound samples </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The layer or group&#39;s sound samples </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call samplesCall(@javax.annotation.Nonnull SegmentRequest segmentRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call samplesCall(@javax.annotation.Nonnull GroupRequest groupRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1767,7 +1767,7 @@ public class LayerAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = segmentRequest;
+        Object localVarPostBody = groupRequest;
 
         // create path and map variables
         String localVarPath = "/runtime/Layer.samples";
@@ -1799,57 +1799,57 @@ public class LayerAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call samplesValidateBeforeCall(@javax.annotation.Nonnull SegmentRequest segmentRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'segmentRequest' is set
-        if (segmentRequest == null) {
-            throw new ApiException("Missing the required parameter 'segmentRequest' when calling samples(Async)");
+    private okhttp3.Call samplesValidateBeforeCall(@javax.annotation.Nonnull GroupRequest groupRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'groupRequest' is set
+        if (groupRequest == null) {
+            throw new ApiException("Missing the required parameter 'groupRequest' when calling samples(Async)");
         }
 
-        return samplesCall(segmentRequest, _callback);
+        return samplesCall(groupRequest, _callback);
 
     }
 
     /**
-     * The layer&#39;s sound samples
-     * 
-     * @param segmentRequest  (required)
+     * Return the sound samples attached to the layer or group.
+     * Return the sound samples attached to the layer or group.
+     * @param groupRequest  (required)
      * @return SamplesResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The layer&#39;s sound samples </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The layer or group&#39;s sound samples </td><td>  -  </td></tr>
      </table>
      */
-    public SamplesResult samples(@javax.annotation.Nonnull SegmentRequest segmentRequest) throws ApiException {
-        ApiResponse<SamplesResult> localVarResp = _samplesWithHttpInfo(segmentRequest);
+    public SamplesResult samples(@javax.annotation.Nonnull GroupRequest groupRequest) throws ApiException {
+        ApiResponse<SamplesResult> localVarResp = _samplesWithHttpInfo(groupRequest);
         return localVarResp.getData();
     }
 
     /**
-     * The layer&#39;s sound samples
-     * 
-     * @param segmentRequest  (required)
+     * Return the sound samples attached to the layer or group.
+     * Return the sound samples attached to the layer or group.
+     * @param groupRequest  (required)
      * @return ApiResponse&lt;SamplesResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The layer&#39;s sound samples </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The layer or group&#39;s sound samples </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<SamplesResult> _samplesWithHttpInfo(@javax.annotation.Nonnull SegmentRequest segmentRequest) throws ApiException {
-        okhttp3.Call localVarCall = samplesValidateBeforeCall(segmentRequest, null);
+    protected ApiResponse<SamplesResult> _samplesWithHttpInfo(@javax.annotation.Nonnull GroupRequest groupRequest) throws ApiException {
+        okhttp3.Call localVarCall = samplesValidateBeforeCall(groupRequest, null);
         Type localVarReturnType = new TypeToken<SamplesResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
-     * The layer&#39;s sound samples (asynchronously)
-     * 
-     * @param segmentRequest  (required)
+     * Return the sound samples attached to the layer or group. (asynchronously)
+     * Return the sound samples attached to the layer or group.
+     * @param groupRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1857,19 +1857,19 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The layer&#39;s sound samples </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The layer or group&#39;s sound samples </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call samplesAsync(@javax.annotation.Nonnull SegmentRequest segmentRequest, final ApiCallback<SamplesResult> _callback) throws ApiException {
+    public okhttp3.Call samplesAsync(@javax.annotation.Nonnull GroupRequest groupRequest, final ApiCallback<SamplesResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = samplesValidateBeforeCall(segmentRequest, _callback);
+        okhttp3.Call localVarCall = samplesValidateBeforeCall(groupRequest, _callback);
         Type localVarReturnType = new TypeToken<SamplesResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
     /**
      * Build call for sprites
-     * @param segmentRequest  (required)
+     * @param groupRequest  (required)
      * @param _callback Callback for upload/download progress
      * @return Call to execute
      * @throws ApiException If fail to serialize the request body object
@@ -1877,10 +1877,10 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The layer&#39;s sprites </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The layer or group&#39;s sprites </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call spritesCall(@javax.annotation.Nonnull SegmentRequest segmentRequest, final ApiCallback _callback) throws ApiException {
+    public okhttp3.Call spritesCall(@javax.annotation.Nonnull GroupRequest groupRequest, final ApiCallback _callback) throws ApiException {
         String basePath = null;
         // Operation Servers
         String[] localBasePaths = new String[] {  };
@@ -1894,7 +1894,7 @@ public class LayerAPI {
             basePath = null;
         }
 
-        Object localVarPostBody = segmentRequest;
+        Object localVarPostBody = groupRequest;
 
         // create path and map variables
         String localVarPath = "/runtime/Layer.sprites";
@@ -1926,57 +1926,57 @@ public class LayerAPI {
     }
 
     @SuppressWarnings("rawtypes")
-    private okhttp3.Call spritesValidateBeforeCall(@javax.annotation.Nonnull SegmentRequest segmentRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'segmentRequest' is set
-        if (segmentRequest == null) {
-            throw new ApiException("Missing the required parameter 'segmentRequest' when calling sprites(Async)");
+    private okhttp3.Call spritesValidateBeforeCall(@javax.annotation.Nonnull GroupRequest groupRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'groupRequest' is set
+        if (groupRequest == null) {
+            throw new ApiException("Missing the required parameter 'groupRequest' when calling sprites(Async)");
         }
 
-        return spritesCall(segmentRequest, _callback);
+        return spritesCall(groupRequest, _callback);
 
     }
 
     /**
-     * The layer&#39;s sprites
-     * 
-     * @param segmentRequest  (required)
+     * Return the sprites attached to the layer or group.
+     * Return the sprites attached to the layer or group.
+     * @param groupRequest  (required)
      * @return SpritesResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The layer&#39;s sprites </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The layer or group&#39;s sprites </td><td>  -  </td></tr>
      </table>
      */
-    public SpritesResult sprites(@javax.annotation.Nonnull SegmentRequest segmentRequest) throws ApiException {
-        ApiResponse<SpritesResult> localVarResp = _spritesWithHttpInfo(segmentRequest);
+    public SpritesResult sprites(@javax.annotation.Nonnull GroupRequest groupRequest) throws ApiException {
+        ApiResponse<SpritesResult> localVarResp = _spritesWithHttpInfo(groupRequest);
         return localVarResp.getData();
     }
 
     /**
-     * The layer&#39;s sprites
-     * 
-     * @param segmentRequest  (required)
+     * Return the sprites attached to the layer or group.
+     * Return the sprites attached to the layer or group.
+     * @param groupRequest  (required)
      * @return ApiResponse&lt;SpritesResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The layer&#39;s sprites </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The layer or group&#39;s sprites </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<SpritesResult> _spritesWithHttpInfo(@javax.annotation.Nonnull SegmentRequest segmentRequest) throws ApiException {
-        okhttp3.Call localVarCall = spritesValidateBeforeCall(segmentRequest, null);
+    protected ApiResponse<SpritesResult> _spritesWithHttpInfo(@javax.annotation.Nonnull GroupRequest groupRequest) throws ApiException {
+        okhttp3.Call localVarCall = spritesValidateBeforeCall(groupRequest, null);
         Type localVarReturnType = new TypeToken<SpritesResult>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
     /**
-     * The layer&#39;s sprites (asynchronously)
-     * 
-     * @param segmentRequest  (required)
+     * Return the sprites attached to the layer or group. (asynchronously)
+     * Return the sprites attached to the layer or group.
+     * @param groupRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -1984,12 +1984,12 @@ public class LayerAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The layer&#39;s sprites </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The layer or group&#39;s sprites </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call spritesAsync(@javax.annotation.Nonnull SegmentRequest segmentRequest, final ApiCallback<SpritesResult> _callback) throws ApiException {
+    public okhttp3.Call spritesAsync(@javax.annotation.Nonnull GroupRequest groupRequest, final ApiCallback<SpritesResult> _callback) throws ApiException {
 
-        okhttp3.Call localVarCall = spritesValidateBeforeCall(segmentRequest, _callback);
+        okhttp3.Call localVarCall = spritesValidateBeforeCall(groupRequest, _callback);
         Type localVarReturnType = new TypeToken<SpritesResult>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

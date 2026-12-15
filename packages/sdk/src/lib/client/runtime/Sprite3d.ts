@@ -20,7 +20,7 @@ export class Sprite3d {
     }
 
     /**
-     * A new 3D sprite node
+     * Create a 3D sprite node with a texture path, origin and optional additive flag.
      *
      * @param texturePath The sprite texture path.
      *
@@ -28,7 +28,7 @@ export class Sprite3d {
      */
     async create(texturePath: string): Promise<Node3dInput>;
     /**
-     * A new 3D sprite node
+     * Create a 3D sprite node with a texture path, origin and optional additive flag.
      *
      * @param texturePath The sprite texture path.
      * @param additive Whether the sprite composites additively.
@@ -37,7 +37,7 @@ export class Sprite3d {
      */
     async create(texturePath: string, additive: boolean | null): Promise<Node3dInput>;
     /**
-     * A new 3D sprite node
+     * Create a 3D sprite node with a texture path, origin and optional additive flag.
      *
      * @param texturePath The sprite texture path.
      * @param additive Whether the sprite composites additively.
@@ -47,7 +47,7 @@ export class Sprite3d {
      */
     async create(texturePath: string, additive: boolean | null, origin: number | null): Promise<Node3dInput>;
     /**
-     * A new 3D sprite node
+     * Create a 3D sprite node with a texture path, origin and optional additive flag.
      *
      * @param options A `Sprite3d.create` request.
      *
@@ -55,7 +55,7 @@ export class Sprite3d {
      */
     async create(options: Sprite3dCreateOptions): Promise<Node3dInput>;
     /**
-     * A new 3D sprite node
+     * Create a 3D sprite node with a texture path, origin and optional additive flag.
      *
      * @param options A `Sprite3d.create` request.
      *

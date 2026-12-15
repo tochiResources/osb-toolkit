@@ -37,7 +37,9 @@ func (r Line2dAPICreateRequest) Execute() (*Node2dInput, *http.Response, error) 
 }
 
 /*
-Create A new 2D line node
+Create Create a 2D line node referencing a line texture with optional origin and bitmap size.
+
+Create a 2D line node referencing a line texture with optional origin and bitmap size.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Line2dAPICreateRequest

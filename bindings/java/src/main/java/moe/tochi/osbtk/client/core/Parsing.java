@@ -48,7 +48,7 @@ public final class Parsing {
     }
 
     /**
-     * The serialized .osu text
+     * Serialize a beatmap model back to .osu text.
      *
      * @param beatmap The beatmap to serialize.
      *
@@ -59,7 +59,7 @@ public final class Parsing {
     }
 
     /**
-     * The serialized .osu text
+     * Serialize a beatmap model back to .osu text.
      *
      * @param options A request to export a beatmap as `.osu` text.
      *
@@ -71,7 +71,7 @@ public final class Parsing {
     }
 
     /**
-     * The written archive manifest
+     * Pack the listed files into an .osz archive and return its manifest.
      *
      * @param files The files to pack (they are stored under their base names).
      * @param output The output `.osz` path.
@@ -83,7 +83,7 @@ public final class Parsing {
     }
 
     /**
-     * The written archive manifest
+     * Pack the listed files into an .osz archive and return its manifest.
      *
      * @param options An `.osz` export request.
      *
@@ -96,7 +96,7 @@ public final class Parsing {
     }
 
     /**
-     * The extracted archive manifest
+     * Extract an .osz archive into a directory and return its manifest.
      *
      * @param outputDir The directory to extract into.
      * @param path The `.osz` path.
@@ -108,7 +108,7 @@ public final class Parsing {
     }
 
     /**
-     * The extracted archive manifest
+     * Extract an .osz archive into a directory and return its manifest.
      *
      * @param options An `.osz` import request.
      *
@@ -121,7 +121,7 @@ public final class Parsing {
     }
 
     /**
-     * The storyboard summary
+     * Parse .osb storyboard text into a sprite-count summary.
      *
      * @param text The text payload.
      *
@@ -132,7 +132,7 @@ public final class Parsing {
     }
 
     /**
-     * The storyboard summary
+     * Parse .osb storyboard text into a sprite-count summary.
      *
      * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
      *
@@ -144,7 +144,7 @@ public final class Parsing {
     }
 
     /**
-     * The parsed beatmap
+     * Parse .osu beatmap text into the typed beatmap model.
      *
      * @param text The text payload.
      *
@@ -155,7 +155,7 @@ public final class Parsing {
     }
 
     /**
-     * The parsed beatmap
+     * Parse .osu beatmap text into the typed beatmap model.
      *
      * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
      *
@@ -167,7 +167,7 @@ public final class Parsing {
     }
 
     /**
-     * The parsed beatmap
+     * Parse a .osu beatmap file into the typed beatmap model.
      *
      * @param path The input file path.
      *
@@ -178,7 +178,7 @@ public final class Parsing {
     }
 
     /**
-     * The parsed beatmap
+     * Parse a .osu beatmap file into the typed beatmap model.
      *
      * @param options A request carrying a single file path.
      *
@@ -190,7 +190,7 @@ public final class Parsing {
     }
 
     /**
-     * The simplified polyline
+     * Simplify a polyline with Douglas-Peucker tolerance.
      *
      * @param points The polyline to simplify.
      * @param tolerance The maximum deviation to allow.
@@ -202,7 +202,7 @@ public final class Parsing {
     }
 
     /**
-     * The simplified polyline
+     * Simplify a polyline with Douglas-Peucker tolerance.
      *
      * @param options A Douglas-Peucker simplification request.
      *

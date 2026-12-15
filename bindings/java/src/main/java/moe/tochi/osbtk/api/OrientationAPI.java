@@ -143,8 +143,8 @@ public class OrientationAPI {
     }
 
     /**
-     * The resolved screen rotation and scale
-     * 
+     * Resolve a sprite&#39;s screen-space rotation and scale from its orientation mode and projection context.
+     * Resolve a sprite&#39;s screen-space rotation and scale from its orientation mode and projection context.
      * @param orientationResolveRequest  (required)
      * @return ResolvedSpriteOutput
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -161,8 +161,8 @@ public class OrientationAPI {
     }
 
     /**
-     * The resolved screen rotation and scale
-     * 
+     * Resolve a sprite&#39;s screen-space rotation and scale from its orientation mode and projection context.
+     * Resolve a sprite&#39;s screen-space rotation and scale from its orientation mode and projection context.
      * @param orientationResolveRequest  (required)
      * @return ApiResponse&lt;ResolvedSpriteOutput&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -180,8 +180,8 @@ public class OrientationAPI {
     }
 
     /**
-     * The resolved screen rotation and scale (asynchronously)
-     * 
+     * Resolve a sprite&#39;s screen-space rotation and scale from its orientation mode and projection context. (asynchronously)
+     * Resolve a sprite&#39;s screen-space rotation and scale from its orientation mode and projection context.
      * @param orientationResolveRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

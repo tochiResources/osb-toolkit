@@ -53,8 +53,9 @@ class Sprite3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Node3dInput:
-        """A new 3D sprite node
+        """Create a 3D sprite node with a texture path, origin and optional additive flag.
 
+        Create a 3D sprite node with a texture path, origin and optional additive flag.
 
         :param sprite3d_create_request: (required)
         :type sprite3d_create_request: Sprite3dCreateRequest
@@ -119,8 +120,9 @@ class Sprite3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Node3dInput]:
-        """A new 3D sprite node
+        """Create a 3D sprite node with a texture path, origin and optional additive flag.
 
+        Create a 3D sprite node with a texture path, origin and optional additive flag.
 
         :param sprite3d_create_request: (required)
         :type sprite3d_create_request: Sprite3dCreateRequest
@@ -185,8 +187,9 @@ class Sprite3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """A new 3D sprite node
+        """Create a 3D sprite node with a texture path, origin and optional additive flag.
 
+        Create a 3D sprite node with a texture path, origin and optional additive flag.
 
         :param sprite3d_create_request: (required)
         :type sprite3d_create_request: Sprite3dCreateRequest

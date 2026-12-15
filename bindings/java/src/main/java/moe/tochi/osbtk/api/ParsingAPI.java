@@ -152,8 +152,8 @@ public class ParsingAPI {
     }
 
     /**
-     * The serialized .osu text
-     * 
+     * Serialize a beatmap model back to .osu text.
+     * Serialize a beatmap model back to .osu text.
      * @param exportOsuRequest  (required)
      * @return ExportOsuResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -170,8 +170,8 @@ public class ParsingAPI {
     }
 
     /**
-     * The serialized .osu text
-     * 
+     * Serialize a beatmap model back to .osu text.
+     * Serialize a beatmap model back to .osu text.
      * @param exportOsuRequest  (required)
      * @return ApiResponse&lt;ExportOsuResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -189,8 +189,8 @@ public class ParsingAPI {
     }
 
     /**
-     * The serialized .osu text (asynchronously)
-     * 
+     * Serialize a beatmap model back to .osu text. (asynchronously)
+     * Serialize a beatmap model back to .osu text.
      * @param exportOsuRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -279,8 +279,8 @@ public class ParsingAPI {
     }
 
     /**
-     * The written archive manifest
-     * 
+     * Pack the listed files into an .osz archive and return its manifest.
+     * Pack the listed files into an .osz archive and return its manifest.
      * @param oszExportRequest  (required)
      * @return OszManifest
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -297,8 +297,8 @@ public class ParsingAPI {
     }
 
     /**
-     * The written archive manifest
-     * 
+     * Pack the listed files into an .osz archive and return its manifest.
+     * Pack the listed files into an .osz archive and return its manifest.
      * @param oszExportRequest  (required)
      * @return ApiResponse&lt;OszManifest&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -316,8 +316,8 @@ public class ParsingAPI {
     }
 
     /**
-     * The written archive manifest (asynchronously)
-     * 
+     * Pack the listed files into an .osz archive and return its manifest. (asynchronously)
+     * Pack the listed files into an .osz archive and return its manifest.
      * @param oszExportRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -406,8 +406,8 @@ public class ParsingAPI {
     }
 
     /**
-     * The extracted archive manifest
-     * 
+     * Extract an .osz archive into a directory and return its manifest.
+     * Extract an .osz archive into a directory and return its manifest.
      * @param oszImportRequest  (required)
      * @return OszManifest
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -424,8 +424,8 @@ public class ParsingAPI {
     }
 
     /**
-     * The extracted archive manifest
-     * 
+     * Extract an .osz archive into a directory and return its manifest.
+     * Extract an .osz archive into a directory and return its manifest.
      * @param oszImportRequest  (required)
      * @return ApiResponse&lt;OszManifest&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -443,8 +443,8 @@ public class ParsingAPI {
     }
 
     /**
-     * The extracted archive manifest (asynchronously)
-     * 
+     * Extract an .osz archive into a directory and return its manifest. (asynchronously)
+     * Extract an .osz archive into a directory and return its manifest.
      * @param oszImportRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -533,8 +533,8 @@ public class ParsingAPI {
     }
 
     /**
-     * The storyboard summary
-     * 
+     * Parse .osb storyboard text into a sprite-count summary.
+     * Parse .osb storyboard text into a sprite-count summary.
      * @param textRequest  (required)
      * @return ParseOsbResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -551,8 +551,8 @@ public class ParsingAPI {
     }
 
     /**
-     * The storyboard summary
-     * 
+     * Parse .osb storyboard text into a sprite-count summary.
+     * Parse .osb storyboard text into a sprite-count summary.
      * @param textRequest  (required)
      * @return ApiResponse&lt;ParseOsbResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -570,8 +570,8 @@ public class ParsingAPI {
     }
 
     /**
-     * The storyboard summary (asynchronously)
-     * 
+     * Parse .osb storyboard text into a sprite-count summary. (asynchronously)
+     * Parse .osb storyboard text into a sprite-count summary.
      * @param textRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -660,8 +660,8 @@ public class ParsingAPI {
     }
 
     /**
-     * The parsed beatmap
-     * 
+     * Parse .osu beatmap text into the typed beatmap model.
+     * Parse .osu beatmap text into the typed beatmap model.
      * @param textRequest  (required)
      * @return Beatmap
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -678,8 +678,8 @@ public class ParsingAPI {
     }
 
     /**
-     * The parsed beatmap
-     * 
+     * Parse .osu beatmap text into the typed beatmap model.
+     * Parse .osu beatmap text into the typed beatmap model.
      * @param textRequest  (required)
      * @return ApiResponse&lt;Beatmap&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -697,8 +697,8 @@ public class ParsingAPI {
     }
 
     /**
-     * The parsed beatmap (asynchronously)
-     * 
+     * Parse .osu beatmap text into the typed beatmap model. (asynchronously)
+     * Parse .osu beatmap text into the typed beatmap model.
      * @param textRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -787,8 +787,8 @@ public class ParsingAPI {
     }
 
     /**
-     * The parsed beatmap
-     * 
+     * Parse a .osu beatmap file into the typed beatmap model.
+     * Parse a .osu beatmap file into the typed beatmap model.
      * @param pathRequest  (required)
      * @return Beatmap
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -805,8 +805,8 @@ public class ParsingAPI {
     }
 
     /**
-     * The parsed beatmap
-     * 
+     * Parse a .osu beatmap file into the typed beatmap model.
+     * Parse a .osu beatmap file into the typed beatmap model.
      * @param pathRequest  (required)
      * @return ApiResponse&lt;Beatmap&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -824,8 +824,8 @@ public class ParsingAPI {
     }
 
     /**
-     * The parsed beatmap (asynchronously)
-     * 
+     * Parse a .osu beatmap file into the typed beatmap model. (asynchronously)
+     * Parse a .osu beatmap file into the typed beatmap model.
      * @param pathRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -914,8 +914,8 @@ public class ParsingAPI {
     }
 
     /**
-     * The simplified polyline
-     * 
+     * Simplify a polyline with Douglas-Peucker tolerance.
+     * Simplify a polyline with Douglas-Peucker tolerance.
      * @param simplifyRequest  (required)
      * @return PointListResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -932,8 +932,8 @@ public class ParsingAPI {
     }
 
     /**
-     * The simplified polyline
-     * 
+     * Simplify a polyline with Douglas-Peucker tolerance.
+     * Simplify a polyline with Douglas-Peucker tolerance.
      * @param simplifyRequest  (required)
      * @return ApiResponse&lt;PointListResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -951,8 +951,8 @@ public class ParsingAPI {
     }
 
     /**
-     * The simplified polyline (asynchronously)
-     * 
+     * Simplify a polyline with Douglas-Peucker tolerance. (asynchronously)
+     * Simplify a polyline with Douglas-Peucker tolerance.
      * @param simplifyRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

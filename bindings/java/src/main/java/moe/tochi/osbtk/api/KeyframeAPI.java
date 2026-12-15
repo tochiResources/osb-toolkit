@@ -144,8 +144,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
-     * 
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      * @param keyframeRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -162,8 +162,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result
-     * 
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      * @param keyframeRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -181,8 +181,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.alignKeyframes helper result (asynchronously)
-     * 
+     * Snap keyframe times to a beat grid with optional offset and subdivision. (asynchronously)
+     * Snap keyframe times to a beat grid with optional offset and subdivision.
      * @param keyframeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -271,8 +271,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The keyframe helper result
-     * 
+     * Dispatch a raw keyframe helper by name.
+     * Dispatch a raw keyframe helper by name.
      * @param helperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -289,8 +289,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The keyframe helper result
-     * 
+     * Dispatch a raw keyframe helper by name.
+     * Dispatch a raw keyframe helper by name.
      * @param helperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -308,8 +308,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The keyframe helper result (asynchronously)
-     * 
+     * Dispatch a raw keyframe helper by name. (asynchronously)
+     * Dispatch a raw keyframe helper by name.
      * @param helperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -398,8 +398,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
-     * 
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      * @param keyframeRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -416,8 +416,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result
-     * 
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      * @param keyframeRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -435,8 +435,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.easeKeyframes helper result (asynchronously)
-     * 
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing. (asynchronously)
+     * Re-ease keyframe spans by inserting intermediate samples for the requested easing.
      * @param keyframeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -525,8 +525,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.flatten helper result
-     * 
+     * Collapse a keyframe channel to a constant value using the chosen mode.
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      * @param keyframeRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -543,8 +543,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.flatten helper result
-     * 
+     * Collapse a keyframe channel to a constant value using the chosen mode.
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      * @param keyframeRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -562,8 +562,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.flatten helper result (asynchronously)
-     * 
+     * Collapse a keyframe channel to a constant value using the chosen mode. (asynchronously)
+     * Collapse a keyframe channel to a constant value using the chosen mode.
      * @param keyframeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -652,8 +652,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
-     * 
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      * @param keyframeRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -670,8 +670,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result
-     * 
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      * @param keyframeRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -689,8 +689,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.loopKeyframes helper result (asynchronously)
-     * 
+     * Repeat a keyframe channel several times, optionally ping-ponging copies. (asynchronously)
+     * Repeat a keyframe channel several times, optionally ping-ponging copies.
      * @param keyframeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -779,8 +779,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
-     * 
+     * Blend a second keyframe channel into the first by the requested amount.
+     * Blend a second keyframe channel into the first by the requested amount.
      * @param keyframeRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -797,8 +797,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result
-     * 
+     * Blend a second keyframe channel into the first by the requested amount.
+     * Blend a second keyframe channel into the first by the requested amount.
      * @param keyframeRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -816,8 +816,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.mergeKeyframes helper result (asynchronously)
-     * 
+     * Blend a second keyframe channel into the first by the requested amount. (asynchronously)
+     * Blend a second keyframe channel into the first by the requested amount.
      * @param keyframeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -906,8 +906,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.mirror helper result
-     * 
+     * Reflect keyframe values about a pivot value.
+     * Reflect keyframe values about a pivot value.
      * @param keyframeRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -924,8 +924,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.mirror helper result
-     * 
+     * Reflect keyframe values about a pivot value.
+     * Reflect keyframe values about a pivot value.
      * @param keyframeRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -943,8 +943,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.mirror helper result (asynchronously)
-     * 
+     * Reflect keyframe values about a pivot value. (asynchronously)
+     * Reflect keyframe values about a pivot value.
      * @param keyframeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1033,8 +1033,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
-     * 
+     * Offset keyframe values by a scalar delta or a delta channel.
+     * Offset keyframe values by a scalar delta or a delta channel.
      * @param keyframeRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1051,8 +1051,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result
-     * 
+     * Offset keyframe values by a scalar delta or a delta channel.
+     * Offset keyframe values by a scalar delta or a delta channel.
      * @param keyframeRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1070,8 +1070,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.offsetKeyframes helper result (asynchronously)
-     * 
+     * Offset keyframe values by a scalar delta or a delta channel. (asynchronously)
+     * Offset keyframe values by a scalar delta or a delta channel.
      * @param keyframeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1160,8 +1160,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.pulse helper result
-     * 
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      * @param keyframeRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1178,8 +1178,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.pulse helper result
-     * 
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      * @param keyframeRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1197,8 +1197,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.pulse helper result (asynchronously)
-     * 
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase. (asynchronously)
+     * Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
      * @param keyframeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1287,8 +1287,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.randomize helper result
-     * 
+     * Add seeded jitter to keyframe values within the requested range and step.
+     * Add seeded jitter to keyframe values within the requested range and step.
      * @param keyframeRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1305,8 +1305,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.randomize helper result
-     * 
+     * Add seeded jitter to keyframe values within the requested range and step.
+     * Add seeded jitter to keyframe values within the requested range and step.
      * @param keyframeRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1324,8 +1324,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.randomize helper result (asynchronously)
-     * 
+     * Add seeded jitter to keyframe values within the requested range and step. (asynchronously)
+     * Add seeded jitter to keyframe values within the requested range and step.
      * @param keyframeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1414,8 +1414,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
-     * 
+     * Repeat a keyframe channel several times across a time span.
+     * Repeat a keyframe channel several times across a time span.
      * @param keyframeRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1432,8 +1432,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result
-     * 
+     * Repeat a keyframe channel several times across a time span.
+     * Repeat a keyframe channel several times across a time span.
      * @param keyframeRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1451,8 +1451,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.repeatKeyframes helper result (asynchronously)
-     * 
+     * Repeat a keyframe channel several times across a time span. (asynchronously)
+     * Repeat a keyframe channel several times across a time span.
      * @param keyframeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1541,8 +1541,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
-     * 
+     * Resample a keyframe channel to a fixed time step or sample count.
+     * Resample a keyframe channel to a fixed time step or sample count.
      * @param keyframeRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1559,8 +1559,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result
-     * 
+     * Resample a keyframe channel to a fixed time step or sample count.
+     * Resample a keyframe channel to a fixed time step or sample count.
      * @param keyframeRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1578,8 +1578,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.resampleKeyframes helper result (asynchronously)
-     * 
+     * Resample a keyframe channel to a fixed time step or sample count. (asynchronously)
+     * Resample a keyframe channel to a fixed time step or sample count.
      * @param keyframeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1668,8 +1668,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
-     * 
+     * Reverse keyframe timing within a time range while preserving values.
+     * Reverse keyframe timing within a time range while preserving values.
      * @param keyframeRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1686,8 +1686,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result
-     * 
+     * Reverse keyframe timing within a time range while preserving values.
+     * Reverse keyframe timing within a time range while preserving values.
      * @param keyframeRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1705,8 +1705,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.reverseKeyframes helper result (asynchronously)
-     * 
+     * Reverse keyframe timing within a time range while preserving values. (asynchronously)
+     * Reverse keyframe timing within a time range while preserving values.
      * @param keyframeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1795,8 +1795,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
-     * 
+     * Multiply keyframe values by a scaling factor.
+     * Multiply keyframe values by a scaling factor.
      * @param keyframeRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1813,8 +1813,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result
-     * 
+     * Multiply keyframe values by a scaling factor.
+     * Multiply keyframe values by a scaling factor.
      * @param keyframeRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1832,8 +1832,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.scaleKeyframes helper result (asynchronously)
-     * 
+     * Multiply keyframe values by a scaling factor. (asynchronously)
+     * Multiply keyframe values by a scaling factor.
      * @param keyframeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1922,8 +1922,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.scatter helper result
-     * 
+     * Generate seeded scattered 3D points around a center with a spread.
+     * Generate seeded scattered 3D points around a center with a spread.
      * @param keyframeRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1940,8 +1940,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.scatter helper result
-     * 
+     * Generate seeded scattered 3D points around a center with a spread.
+     * Generate seeded scattered 3D points around a center with a spread.
      * @param keyframeRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1959,8 +1959,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.scatter helper result (asynchronously)
-     * 
+     * Generate seeded scattered 3D points around a center with a spread. (asynchronously)
+     * Generate seeded scattered 3D points around a center with a spread.
      * @param keyframeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -2049,8 +2049,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
-     * 
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      * @param keyframeRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2067,8 +2067,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result
-     * 
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      * @param keyframeRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2086,8 +2086,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.simplifyKeyframes helper result (asynchronously)
-     * 
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision. (asynchronously)
+     * Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
      * @param keyframeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -2176,8 +2176,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
-     * 
+     * Smooth keyframe values with a moving-average window.
+     * Smooth keyframe values with a moving-average window.
      * @param keyframeRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2194,8 +2194,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result
-     * 
+     * Smooth keyframe values with a moving-average window.
+     * Smooth keyframe values with a moving-average window.
      * @param keyframeRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2213,8 +2213,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.smoothKeyframes helper result (asynchronously)
-     * 
+     * Smooth keyframe values with a moving-average window. (asynchronously)
+     * Smooth keyframe values with a moving-average window.
      * @param keyframeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -2303,8 +2303,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.stagger helper result
-     * 
+     * Return the stagger offset for an element index and step.
+     * Return the stagger offset for an element index and step.
      * @param keyframeRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2321,8 +2321,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.stagger helper result
-     * 
+     * Return the stagger offset for an element index and step.
+     * Return the stagger offset for an element index and step.
      * @param keyframeRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2340,8 +2340,8 @@ public class KeyframeAPI {
     }
 
     /**
-     * The Keyframe.stagger helper result (asynchronously)
-     * 
+     * Return the stagger offset for an element index and step. (asynchronously)
+     * Return the stagger offset for an element index and step.
      * @param keyframeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

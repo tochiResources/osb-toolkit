@@ -32,7 +32,7 @@ class Scene2d:
 
     @overload
     def add_child(self, child: Node2dInput, scene: Scene2dInput) -> Scene2dInput:
-        """The updated scene
+        """Append a child node to a 2D scene and return the updated scene.
 
         Args:
             child: The node to append.
@@ -45,7 +45,7 @@ class Scene2d:
 
     @overload
     def add_child(self, options: Scene2dAddChildOptions) -> Scene2dInput:
-        """The updated scene
+        """Append a child node to a 2D scene and return the updated scene.
 
         Args:
             options: A `Scene2d.addChild` request: append a node to a scene's root.
@@ -56,7 +56,7 @@ class Scene2d:
         ...
 
     def add_child(self, *args: object, **kwargs: object) -> Scene2dInput:
-        """The updated scene
+        """Append a child node to a 2D scene and return the updated scene.
 
         Returns:
             The updated scene
@@ -65,7 +65,7 @@ class Scene2d:
         return self._api.add_child(Scene2dAddChildRequest(**to_kwargs(options)))
 
     def create_camera(self) -> Camera2dInput:
-        """A new 2D camera value
+        """Create an empty 2D camera value for a 2D scene.
 
         Returns:
             A new 2D camera value
@@ -74,7 +74,7 @@ class Scene2d:
 
     @overload
     def create_node(self) -> Node2dInput:
-        """A new group node
+        """Create a 2D group node for a scene with an optional layer and name.
 
         Returns:
             A new group node
@@ -83,7 +83,7 @@ class Scene2d:
 
     @overload
     def create_node(self, layer: Optional[OsbLayer]) -> Node2dInput:
-        """A new group node
+        """Create a 2D group node for a scene with an optional layer and name.
 
         Args:
             layer: The `layer` value.
@@ -95,7 +95,7 @@ class Scene2d:
 
     @overload
     def create_node(self, layer: Optional[OsbLayer], name: Optional[str]) -> Node2dInput:
-        """A new group node
+        """Create a 2D group node for a scene with an optional layer and name.
 
         Args:
             layer: The `layer` value.
@@ -108,7 +108,7 @@ class Scene2d:
 
     @overload
     def create_node(self, options: Scene2dCreateNodeOptions) -> Node2dInput:
-        """A new group node
+        """Create a 2D group node for a scene with an optional layer and name.
 
         Args:
             options: A `Scene2d.createNode` request: an empty group node.
@@ -119,7 +119,7 @@ class Scene2d:
         ...
 
     def create_node(self, *args: object, **kwargs: object) -> Node2dInput:
-        """A new group node
+        """Create a 2D group node for a scene with an optional layer and name.
 
         Returns:
             A new group node
@@ -129,7 +129,7 @@ class Scene2d:
 
     @overload
     def create_sprite(self, origin: OsbOrigin, texturePath: str) -> Node2dInput:
-        """A new sprite node
+        """Create a 2D sprite node for a scene with a texture path, origin and optional position.
 
         Args:
             origin: The sprite anchor origin.
@@ -142,7 +142,7 @@ class Scene2d:
 
     @overload
     def create_sprite(self, origin: OsbOrigin, texturePath: str, additive: Optional[bool]) -> Node2dInput:
-        """A new sprite node
+        """Create a 2D sprite node for a scene with a texture path, origin and optional position.
 
         Args:
             origin: The sprite anchor origin.
@@ -156,7 +156,7 @@ class Scene2d:
 
     @overload
     def create_sprite(self, options: Scene2dCreateSpriteOptions) -> Node2dInput:
-        """A new sprite node
+        """Create a 2D sprite node for a scene with a texture path, origin and optional position.
 
         Args:
             options: A `Scene2d.createSprite` request: a sprite leaf.
@@ -167,7 +167,7 @@ class Scene2d:
         ...
 
     def create_sprite(self, *args: object, **kwargs: object) -> Node2dInput:
-        """A new sprite node
+        """Create a 2D sprite node for a scene with a texture path, origin and optional position.
 
         Returns:
             A new sprite node
@@ -177,7 +177,7 @@ class Scene2d:
 
     @overload
     def generate(self, input: Scene2dInput) -> Storyboard:
-        """The baked 2D storyboard
+        """Bake a 2D scene of animated nodes into a storyboard model.
 
         Args:
             input: The 2D scene.
@@ -189,7 +189,7 @@ class Scene2d:
 
     @overload
     def generate(self, options: Scene2dGenerateOptions) -> Storyboard:
-        """The baked 2D storyboard
+        """Bake a 2D scene of animated nodes into a storyboard model.
 
         Args:
             options: A `Scene2d.generate` request: a plain 2D scene.
@@ -200,7 +200,7 @@ class Scene2d:
         ...
 
     def generate(self, *args: object, **kwargs: object) -> Storyboard:
-        """The baked 2D storyboard
+        """Bake a 2D scene of animated nodes into a storyboard model.
 
         Returns:
             The baked 2D storyboard
@@ -210,7 +210,7 @@ class Scene2d:
 
     @overload
     def time_range(self, scene: Scene2dInput) -> Scene2dTimeRangeResult:
-        """The scene's keyframed span
+        """Return the 2D scene's keyframed time span.
 
         Args:
             scene: The scene to inspect.
@@ -222,7 +222,7 @@ class Scene2d:
 
     @overload
     def time_range(self, options: Scene2dTimeRangeOptions) -> Scene2dTimeRangeResult:
-        """The scene's keyframed span
+        """Return the 2D scene's keyframed time span.
 
         Args:
             options: A `Scene2d.timeRange` request: read a scene's keyframed span.
@@ -233,7 +233,7 @@ class Scene2d:
         ...
 
     def time_range(self, *args: object, **kwargs: object) -> Scene2dTimeRangeResult:
-        """The scene's keyframed span
+        """Return the 2D scene's keyframed time span.
 
         Returns:
             The scene's keyframed span

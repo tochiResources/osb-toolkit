@@ -18,6 +18,42 @@ function filesUnder(dir: string): string[] {
   });
 }
 
+describe('generated OpenAPI documentation', () => {
+  const spec = JSON.parse(
+    readFileSync(join(root, 'bindings/openapi/osbtk.openapi.json'), 'utf8')
+  ) as {
+    paths: Record<
+      string,
+      { post?: { operationId: string; description?: string; summary?: string } }
+    >;
+  };
+
+  it('gives every operation a dedicated contextual description', () => {
+    const operations = Object.values(spec.paths)
+      .map(item => item.post)
+      .filter((operation): operation is NonNullable<typeof operation> => Boolean(operation));
+    expect(operations).toHaveLength(343);
+    const missing = operations
+      .filter(operation => !operation.description?.trim())
+      .map(op => op.operationId);
+    expect(missing).toEqual([]);
+    const generic = operations
+      .filter(operation =>
+        /(helper result|^Acknowledged$|^The new .* handle$|^The layer handle$)/i.test(
+          operation.description ?? ''
+        )
+      )
+      .map(operation => `${operation.operationId}: ${operation.description}`);
+    expect(generic).toEqual([]);
+    const createGroup = operations.find(operation => operation.operationId === 'Layer.createGroup');
+    expect(createGroup?.description).toMatch(/nested child group/i);
+    const groupOperations = operations.filter(operation =>
+      operation.operationId.startsWith('Group.')
+    );
+    expect(groupOperations).toHaveLength(25);
+  });
+});
+
 describe('generated osbClient options', () => {
   const files = filesUnder(bindings).map(file => ({
     path: relative(root, file),
@@ -25,7 +61,7 @@ describe('generated osbClient options', () => {
   }));
 
   it('does not emit models for handle-only requests', () => {
-    for (const name of ['HandleOptions', 'SegmentOptions']) {
+    for (const name of ['HandleOptions', 'GroupOptions']) {
       const offenders = files
         .filter(file => new RegExp(`\\b${name}\\b`).test(file.source))
         .map(file => file.path);

@@ -37,7 +37,9 @@ func (r MediaAPIEncodeVideoRequest) Execute() (*MediaInfo, *http.Response, error
 }
 
 /*
-EncodeVideo The encoded video's metadata
+EncodeVideo Encode an image sequence into a video file and return its media metadata.
+
+Encode an image sequence into a video file and return its media metadata.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return MediaAPIEncodeVideoRequest
@@ -146,7 +148,9 @@ func (r MediaAPIExportStoryboardRequest) Execute() (*MediaInfo, *http.Response, 
 }
 
 /*
-ExportStoryboard The exported video's metadata
+ExportStoryboard Render storyboard text or a model into a video file and return its media metadata.
+
+Render storyboard text or a model into a video file and return its media metadata.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return MediaAPIExportStoryboardRequest
@@ -255,7 +259,9 @@ func (r MediaAPIExtractAudioRequest) Execute() (*OkResult, *http.Response, error
 }
 
 /*
-ExtractAudio Acknowledged
+ExtractAudio Extract the audio track from a media file to the requested output path.
+
+Extract the audio track from a media file to the requested output path.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return MediaAPIExtractAudioRequest
@@ -364,7 +370,9 @@ func (r MediaAPIExtractFramesRequest) Execute() (*FrameResult, *http.Response, e
 }
 
 /*
-ExtractFrames The extracted frame count
+ExtractFrames Extract image frames from a video file and return the frame count.
+
+Extract image frames from a video file and return the frame count.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return MediaAPIExtractFramesRequest
@@ -473,7 +481,9 @@ func (r MediaAPIInfoRequest) Execute() (*MediaInfo, *http.Response, error) {
 }
 
 /*
-Info The media metadata
+Info Read a media file's container, stream and duration metadata.
+
+Read a media file's container, stream and duration metadata.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return MediaAPIInfoRequest

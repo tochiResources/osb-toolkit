@@ -36,7 +36,7 @@ public final class Subdivision {
     }
 
     /**
-     * The subdivision cells
+     * Subdivide a sprite into cells across a grid for rendering or spatial indexing.
      *
      * @param anchor The sprite anchor in local `0..1` space.
      * @param bitmapSize The source bitmap size.
@@ -50,7 +50,7 @@ public final class Subdivision {
     }
 
     /**
-     * The subdivision cells
+     * Subdivide a sprite into cells across a grid for rendering or spatial indexing.
      *
      * @param options A `Subdivision.sprite` request.
      *

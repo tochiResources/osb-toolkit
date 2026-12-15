@@ -54,8 +54,9 @@ class ImageAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ImageInfo:
-        """The image's metadata
+        """Read an image's dimensions and format metadata from a file path.
 
+        Read an image's dimensions and format metadata from a file path.
 
         :param path_request: (required)
         :type path_request: PathRequest
@@ -120,8 +121,9 @@ class ImageAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ImageInfo]:
-        """The image's metadata
+        """Read an image's dimensions and format metadata from a file path.
 
+        Read an image's dimensions and format metadata from a file path.
 
         :param path_request: (required)
         :type path_request: PathRequest
@@ -186,8 +188,9 @@ class ImageAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The image's metadata
+        """Read an image's dimensions and format metadata from a file path.
 
+        Read an image's dimensions and format metadata from a file path.
 
         :param path_request: (required)
         :type path_request: PathRequest
@@ -324,8 +327,9 @@ class ImageAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ImageInfo:
-        """The processed image's metadata
+        """Apply image filters, transforms and effects and write the result to an output path.
 
+        Apply image filters, transforms and effects and write the result to an output path.
 
         :param image_process_request: (required)
         :type image_process_request: ImageProcessRequest
@@ -390,8 +394,9 @@ class ImageAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ImageInfo]:
-        """The processed image's metadata
+        """Apply image filters, transforms and effects and write the result to an output path.
 
+        Apply image filters, transforms and effects and write the result to an output path.
 
         :param image_process_request: (required)
         :type image_process_request: ImageProcessRequest
@@ -456,8 +461,9 @@ class ImageAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The processed image's metadata
+        """Apply image filters, transforms and effects and write the result to an output path.
 
+        Apply image filters, transforms and effects and write the result to an output path.
 
         :param image_process_request: (required)
         :type image_process_request: ImageProcessRequest

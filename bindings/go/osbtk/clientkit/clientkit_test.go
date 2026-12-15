@@ -314,6 +314,91 @@ func TestScene3dEmbedsScene2d(t *testing.T) {
 	}
 }
 
+func TestCreatesLayersWithOsbLayerAndRejectsDuplicates(t *testing.T) {
+	ctx := context.Background()
+	runtime, err := clientkit.NewRuntime(640, 480)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer runtime.Close()
+
+	overlay := osbtk.OSBLAYER_OVERLAY
+	layer, err := runtime.CreateLayer("Lyrics", &overlay)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, _, err := layer.CreateSprite(
+		ctx,
+		osbClient.CreateSpriteOptions{Path: "sb/lyrics.png", Origin: osbtk.OSBORIGIN_CENTRE},
+	); err != nil {
+		t.Fatal(err)
+	}
+	storyboard, _, err := runtime.Generator.Storyboard(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var lyrics *osbtk.StoryboardLayer
+	for index := range storyboard.Layers {
+		if storyboard.Layers[index].Identifier == "Lyrics" {
+			lyrics = &storyboard.Layers[index]
+			break
+		}
+	}
+	if lyrics == nil || lyrics.OsbLayer != osbtk.OSBLAYER_OVERLAY || len(lyrics.Sprites) != 1 {
+		t.Fatalf("created layer: %+v", lyrics)
+	}
+
+	pass := osbtk.OSBLAYER_PASS
+	if _, _, err := runtime.Generator.CreateLayer(
+		ctx,
+		osbClient.LayerHandleOptions{Name: "Lyrics", OsbLayer: &pass},
+	); err == nil {
+		t.Fatal("expected duplicate layer error")
+	}
+	if _, _, err := runtime.Generator.CreateLayer(
+		ctx,
+		osbClient.LayerHandleOptions{Name: "Foreground"},
+	); err == nil {
+		t.Fatal("expected duplicate standard layer error")
+	}
+	if _, err := runtime.CreateLayer("Lyrics", nil); err == nil {
+		t.Fatal("expected duplicate runtime layer error")
+	}
+
+	hud, _, err := runtime.Generator.LayerHandle(
+		ctx,
+		osbClient.LayerHandleOptions{Name: "Hud", OsbLayer: &pass},
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+	fail := osbtk.OSBLAYER_FAIL
+	hudAgain, _, err := runtime.Generator.GetLayer(
+		ctx,
+		osbClient.LayerHandleOptions{Name: "Hud", OsbLayer: &fail},
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if hud != hudAgain {
+		t.Fatalf("layer handles: %d vs %d", hud, hudAgain)
+	}
+	storyboard, _, err = runtime.Generator.Storyboard(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	var hudLayer *osbtk.StoryboardLayer
+	for index := range storyboard.Layers {
+		if storyboard.Layers[index].Identifier == "Hud" {
+			hudLayer = &storyboard.Layers[index]
+			break
+		}
+	}
+	if hudLayer == nil || hudLayer.OsbLayer != osbtk.OSBLAYER_PASS {
+		t.Fatalf("resolved layer: %+v", hudLayer)
+	}
+}
+
 func TestTypedAnimationAndSampleHandles(t *testing.T) {
 	ctx := context.Background()
 	runtime, err := clientkit.NewRuntime(640, 480)

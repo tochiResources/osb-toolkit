@@ -14,6 +14,7 @@ from osbtk.api.curve_api import CurveAPI
 from osbtk.api.diagnostics_api import DiagnosticsAPI
 from osbtk.api.easing_api import EasingAPI
 from osbtk.api.generator_api import GeneratorAPI
+from osbtk.api.group_api import GroupAPI
 from osbtk.api.helpers_api import HelpersAPI
 from osbtk.api.image_api import ImageAPI
 from osbtk.api.image_gen_api import ImageGenAPI

@@ -27,7 +27,7 @@ public sealed class Subdivision
     public static bool InstanceOf(object value) => value is Subdivision;
 
     /// <summary>
-    /// The subdivision cells
+    /// Subdivide a sprite into cells across a grid for rendering or spatial indexing.
     /// </summary>
     /// <param name="Anchor">The sprite anchor in local `0..1` space.</param>
     /// <param name="BitmapSize">The source bitmap size.</param>
@@ -38,7 +38,7 @@ public sealed class Subdivision
         this.Sprite(new SubdivisionOptions { Anchor = Anchor, BitmapSize = BitmapSize, Context = Context, Projection = Projection });
 
     /// <summary>
-    /// The subdivision cells
+    /// Subdivide a sprite into cells across a grid for rendering or spatial indexing.
     /// </summary>
     /// <param name="options">A `Subdivision.sprite` request.</param>
     /// <returns>The subdivision cells</returns>

@@ -145,8 +145,8 @@ public class Object2dAPI {
     }
 
     /**
-     * The updated 2D node
-     * 
+     * Append a child to a 2D object node and return the updated node.
+     * Append a child to a 2D object node and return the updated node.
      * @param node2dAddChildRequest  (required)
      * @return Node2dInput
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -163,8 +163,8 @@ public class Object2dAPI {
     }
 
     /**
-     * The updated 2D node
-     * 
+     * Append a child to a 2D object node and return the updated node.
+     * Append a child to a 2D object node and return the updated node.
      * @param node2dAddChildRequest  (required)
      * @return ApiResponse&lt;Node2dInput&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -182,8 +182,8 @@ public class Object2dAPI {
     }
 
     /**
-     * The updated 2D node (asynchronously)
-     * 
+     * Append a child to a 2D object node and return the updated node. (asynchronously)
+     * Append a child to a 2D object node and return the updated node.
      * @param node2dAddChildRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -272,8 +272,8 @@ public class Object2dAPI {
     }
 
     /**
-     * The sampled 2D object state
-     * 
+     * Sample a 2D object node&#39;s transform, opacity and color state at a time.
+     * Sample a 2D object node&#39;s transform, opacity and color state at a time.
      * @param object2dStateRequest  (required)
      * @return Object2dState
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -290,8 +290,8 @@ public class Object2dAPI {
     }
 
     /**
-     * The sampled 2D object state
-     * 
+     * Sample a 2D object node&#39;s transform, opacity and color state at a time.
+     * Sample a 2D object node&#39;s transform, opacity and color state at a time.
      * @param object2dStateRequest  (required)
      * @return ApiResponse&lt;Object2dState&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -309,8 +309,8 @@ public class Object2dAPI {
     }
 
     /**
-     * The sampled 2D object state (asynchronously)
-     * 
+     * Sample a 2D object node&#39;s transform, opacity and color state at a time. (asynchronously)
+     * Sample a 2D object node&#39;s transform, opacity and color state at a time.
      * @param object2dStateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

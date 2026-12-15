@@ -31,7 +31,9 @@ func (r Camera2dAPICreateRequest) Execute() (*Camera2dInput, *http.Response, err
 }
 
 /*
-Create A new 2D camera value
+Create Create an empty 2D camera value to keyframe in a scene.
+
+Create an empty 2D camera value to keyframe in a scene.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Camera2dAPICreateRequest
@@ -135,7 +137,9 @@ func (r Camera2dAPIStateAtRequest) Execute() (*Camera2dState, *http.Response, er
 }
 
 /*
-StateAt The sampled 2D camera
+StateAt Sample a 2D camera's position, zoom and rotation at a time.
+
+Sample a 2D camera's position, zoom and rotation at a time.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Camera2dAPIStateAtRequest

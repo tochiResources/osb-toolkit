@@ -143,8 +143,8 @@ public class ProceduralAPI {
     }
 
     /**
-     * The generated sprite manifest
-     * 
+     * Generate procedural sprite resources and return the manifest of written files.
+     * Generate procedural sprite resources and return the manifest of written files.
      * @param spriteGenerateRequest  (required)
      * @return SpriteManifestResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -161,8 +161,8 @@ public class ProceduralAPI {
     }
 
     /**
-     * The generated sprite manifest
-     * 
+     * Generate procedural sprite resources and return the manifest of written files.
+     * Generate procedural sprite resources and return the manifest of written files.
      * @param spriteGenerateRequest  (required)
      * @return ApiResponse&lt;SpriteManifestResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -180,8 +180,8 @@ public class ProceduralAPI {
     }
 
     /**
-     * The generated sprite manifest (asynchronously)
-     * 
+     * Generate procedural sprite resources and return the manifest of written files. (asynchronously)
+     * Generate procedural sprite resources and return the manifest of written files.
      * @param spriteGenerateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

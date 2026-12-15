@@ -24,7 +24,7 @@ func IsLine2d(value any) bool {
 	return ok
 }
 
-// Create: A new 2D line node
+// Create: Create a 2D line node referencing a line texture with optional origin and bitmap size.
 //
 // ctx: The request context.
 // options: A `Line2d.create` request.

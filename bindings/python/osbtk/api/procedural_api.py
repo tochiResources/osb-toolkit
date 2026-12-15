@@ -53,8 +53,9 @@ class ProceduralAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> SpriteManifestResult:
-        """The generated sprite manifest
+        """Generate procedural sprite resources and return the manifest of written files.
 
+        Generate procedural sprite resources and return the manifest of written files.
 
         :param sprite_generate_request: (required)
         :type sprite_generate_request: SpriteGenerateRequest
@@ -119,8 +120,9 @@ class ProceduralAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[SpriteManifestResult]:
-        """The generated sprite manifest
+        """Generate procedural sprite resources and return the manifest of written files.
 
+        Generate procedural sprite resources and return the manifest of written files.
 
         :param sprite_generate_request: (required)
         :type sprite_generate_request: SpriteGenerateRequest
@@ -185,8 +187,9 @@ class ProceduralAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The generated sprite manifest
+        """Generate procedural sprite resources and return the manifest of written files.
 
+        Generate procedural sprite resources and return the manifest of written files.
 
         :param sprite_generate_request: (required)
         :type sprite_generate_request: SpriteGenerateRequest

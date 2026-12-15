@@ -153,8 +153,8 @@ public class BeatmapAPI {
     }
 
     /**
-     * The beat duration at the time
-     * 
+     * Return the beat duration in milliseconds from the timing point active at a time.
+     * Return the beat duration in milliseconds from the timing point active at a time.
      * @param beatmapTimeRequest  (required)
      * @return ScalarResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -171,8 +171,8 @@ public class BeatmapAPI {
     }
 
     /**
-     * The beat duration at the time
-     * 
+     * Return the beat duration in milliseconds from the timing point active at a time.
+     * Return the beat duration in milliseconds from the timing point active at a time.
      * @param beatmapTimeRequest  (required)
      * @return ApiResponse&lt;ScalarResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -190,8 +190,8 @@ public class BeatmapAPI {
     }
 
     /**
-     * The beat duration at the time (asynchronously)
-     * 
+     * Return the beat duration in milliseconds from the timing point active at a time. (asynchronously)
+     * Return the beat duration in milliseconds from the timing point active at a time.
      * @param beatmapTimeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -280,8 +280,8 @@ public class BeatmapAPI {
     }
 
     /**
-     * The BPM at the time
-     * 
+     * Return the beats per minute from the timing point active at a time.
+     * Return the beats per minute from the timing point active at a time.
      * @param beatmapTimeRequest  (required)
      * @return ScalarResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -298,8 +298,8 @@ public class BeatmapAPI {
     }
 
     /**
-     * The BPM at the time
-     * 
+     * Return the beats per minute from the timing point active at a time.
+     * Return the beats per minute from the timing point active at a time.
      * @param beatmapTimeRequest  (required)
      * @return ApiResponse&lt;ScalarResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -317,8 +317,8 @@ public class BeatmapAPI {
     }
 
     /**
-     * The BPM at the time (asynchronously)
-     * 
+     * Return the beats per minute from the timing point active at a time. (asynchronously)
+     * Return the beats per minute from the timing point active at a time.
      * @param beatmapTimeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -407,8 +407,8 @@ public class BeatmapAPI {
     }
 
     /**
-     * The active control point, if any
-     * 
+     * Return the control point active at a time, or no result when none applies.
+     * Return the control point active at a time, or no result when none applies.
      * @param beatmapTimeRequest  (required)
      * @return OptionalControlPointResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -425,8 +425,8 @@ public class BeatmapAPI {
     }
 
     /**
-     * The active control point, if any
-     * 
+     * Return the control point active at a time, or no result when none applies.
+     * Return the control point active at a time, or no result when none applies.
      * @param beatmapTimeRequest  (required)
      * @return ApiResponse&lt;OptionalControlPointResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -444,8 +444,8 @@ public class BeatmapAPI {
     }
 
     /**
-     * The active control point, if any (asynchronously)
-     * 
+     * Return the control point active at a time, or no result when none applies. (asynchronously)
+     * Return the control point active at a time, or no result when none applies.
      * @param beatmapTimeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -534,8 +534,8 @@ public class BeatmapAPI {
     }
 
     /**
-     * The beatmap&#39;s control points
-     * 
+     * Return every timing and inherited control point in playback order.
+     * Return every timing and inherited control point in playback order.
      * @param beatmapValueRequest  (required)
      * @return ControlPointsResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -552,8 +552,8 @@ public class BeatmapAPI {
     }
 
     /**
-     * The beatmap&#39;s control points
-     * 
+     * Return every timing and inherited control point in playback order.
+     * Return every timing and inherited control point in playback order.
      * @param beatmapValueRequest  (required)
      * @return ApiResponse&lt;ControlPointsResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -571,8 +571,8 @@ public class BeatmapAPI {
     }
 
     /**
-     * The beatmap&#39;s control points (asynchronously)
-     * 
+     * Return every timing and inherited control point in playback order. (asynchronously)
+     * Return every timing and inherited control point in playback order.
      * @param beatmapValueRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -661,8 +661,8 @@ public class BeatmapAPI {
     }
 
     /**
-     * The scaled difficulty value
-     * 
+     * Scale a difficulty setting between min, mid and max across difficulty 0..10.
+     * Scale a difficulty setting between min, mid and max across difficulty 0..10.
      * @param difficultyRangeRequest  (required)
      * @return ScalarResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -679,8 +679,8 @@ public class BeatmapAPI {
     }
 
     /**
-     * The scaled difficulty value
-     * 
+     * Scale a difficulty setting between min, mid and max across difficulty 0..10.
+     * Scale a difficulty setting between min, mid and max across difficulty 0..10.
      * @param difficultyRangeRequest  (required)
      * @return ApiResponse&lt;ScalarResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -698,8 +698,8 @@ public class BeatmapAPI {
     }
 
     /**
-     * The scaled difficulty value (asynchronously)
-     * 
+     * Scale a difficulty setting between min, mid and max across difficulty 0..10. (asynchronously)
+     * Scale a difficulty setting between min, mid and max across difficulty 0..10.
      * @param difficultyRangeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -788,8 +788,8 @@ public class BeatmapAPI {
     }
 
     /**
-     * The number of hit objects
-     * 
+     * Return the number of hit objects in the beatmap.
+     * Return the number of hit objects in the beatmap.
      * @param beatmapValueRequest  (required)
      * @return ScalarResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -806,8 +806,8 @@ public class BeatmapAPI {
     }
 
     /**
-     * The number of hit objects
-     * 
+     * Return the number of hit objects in the beatmap.
+     * Return the number of hit objects in the beatmap.
      * @param beatmapValueRequest  (required)
      * @return ApiResponse&lt;ScalarResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -825,8 +825,8 @@ public class BeatmapAPI {
     }
 
     /**
-     * The number of hit objects (asynchronously)
-     * 
+     * Return the number of hit objects in the beatmap. (asynchronously)
+     * Return the number of hit objects in the beatmap.
      * @param beatmapValueRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -915,8 +915,8 @@ public class BeatmapAPI {
     }
 
     /**
-     * The beatmap&#39;s hit objects
-     * 
+     * Return the beatmap&#39;s hit objects with their geometry, timing and sample data.
+     * Return the beatmap&#39;s hit objects with their geometry, timing and sample data.
      * @param beatmapValueRequest  (required)
      * @return HitObjectsResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -933,8 +933,8 @@ public class BeatmapAPI {
     }
 
     /**
-     * The beatmap&#39;s hit objects
-     * 
+     * Return the beatmap&#39;s hit objects with their geometry, timing and sample data.
+     * Return the beatmap&#39;s hit objects with their geometry, timing and sample data.
      * @param beatmapValueRequest  (required)
      * @return ApiResponse&lt;HitObjectsResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -952,8 +952,8 @@ public class BeatmapAPI {
     }
 
     /**
-     * The beatmap&#39;s hit objects (asynchronously)
-     * 
+     * Return the beatmap&#39;s hit objects with their geometry, timing and sample data. (asynchronously)
+     * Return the beatmap&#39;s hit objects with their geometry, timing and sample data.
      * @param beatmapValueRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1042,8 +1042,8 @@ public class BeatmapAPI {
     }
 
     /**
-     * The beatmap model
-     * 
+     * Return the beatmap&#39;s metadata, timing points and hit objects.
+     * Return the beatmap&#39;s metadata, timing points and hit objects.
      * @param beatmapValueRequest  (required)
      * @return Beatmap
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1060,8 +1060,8 @@ public class BeatmapAPI {
     }
 
     /**
-     * The beatmap model
-     * 
+     * Return the beatmap&#39;s metadata, timing points and hit objects.
+     * Return the beatmap&#39;s metadata, timing points and hit objects.
      * @param beatmapValueRequest  (required)
      * @return ApiResponse&lt;Beatmap&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1079,8 +1079,8 @@ public class BeatmapAPI {
     }
 
     /**
-     * The beatmap model (asynchronously)
-     * 
+     * Return the beatmap&#39;s metadata, timing points and hit objects. (asynchronously)
+     * Return the beatmap&#39;s metadata, timing points and hit objects.
      * @param beatmapValueRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1169,8 +1169,8 @@ public class BeatmapAPI {
     }
 
     /**
-     * The active red timing point
-     * 
+     * Return the red (uninherited) timing point active at a time.
+     * Return the red (uninherited) timing point active at a time.
      * @param beatmapTimeRequest  (required)
      * @return ControlPoint
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1187,8 +1187,8 @@ public class BeatmapAPI {
     }
 
     /**
-     * The active red timing point
-     * 
+     * Return the red (uninherited) timing point active at a time.
+     * Return the red (uninherited) timing point active at a time.
      * @param beatmapTimeRequest  (required)
      * @return ApiResponse&lt;ControlPoint&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1206,8 +1206,8 @@ public class BeatmapAPI {
     }
 
     /**
-     * The active red timing point (asynchronously)
-     * 
+     * Return the red (uninherited) timing point active at a time. (asynchronously)
+     * Return the red (uninherited) timing point active at a time.
      * @param beatmapTimeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1296,8 +1296,8 @@ public class BeatmapAPI {
     }
 
     /**
-     * The beatmap&#39;s red timing points
-     * 
+     * Return all red timing points in the beatmap.
+     * Return all red timing points in the beatmap.
      * @param beatmapValueRequest  (required)
      * @return TimingPointsResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1314,8 +1314,8 @@ public class BeatmapAPI {
     }
 
     /**
-     * The beatmap&#39;s red timing points
-     * 
+     * Return all red timing points in the beatmap.
+     * Return all red timing points in the beatmap.
      * @param beatmapValueRequest  (required)
      * @return ApiResponse&lt;TimingPointsResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1333,8 +1333,8 @@ public class BeatmapAPI {
     }
 
     /**
-     * The beatmap&#39;s red timing points (asynchronously)
-     * 
+     * Return all red timing points in the beatmap. (asynchronously)
+     * Return all red timing points in the beatmap.
      * @param beatmapValueRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1423,8 +1423,8 @@ public class BeatmapAPI {
     }
 
     /**
-     * The timing ticks in the requested range
-     * 
+     * Generate snap ticks across a time range using the beatmap&#39;s timing points.
+     * Generate snap ticks across a time range using the beatmap&#39;s timing points.
      * @param timingTickRequest  (required)
      * @return TimingTicksResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1441,8 +1441,8 @@ public class BeatmapAPI {
     }
 
     /**
-     * The timing ticks in the requested range
-     * 
+     * Generate snap ticks across a time range using the beatmap&#39;s timing points.
+     * Generate snap ticks across a time range using the beatmap&#39;s timing points.
      * @param timingTickRequest  (required)
      * @return ApiResponse&lt;TimingTicksResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1460,8 +1460,8 @@ public class BeatmapAPI {
     }
 
     /**
-     * The timing ticks in the requested range (asynchronously)
-     * 
+     * Generate snap ticks across a time range using the beatmap&#39;s timing points. (asynchronously)
+     * Generate snap ticks across a time range using the beatmap&#39;s timing points.
      * @param timingTickRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

@@ -37,7 +37,9 @@ func (r ImageAPIInfoRequest) Execute() (*ImageInfo, *http.Response, error) {
 }
 
 /*
-Info The image's metadata
+Info Read an image's dimensions and format metadata from a file path.
+
+Read an image's dimensions and format metadata from a file path.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ImageAPIInfoRequest
@@ -146,7 +148,9 @@ func (r ImageAPIProcessRequest) Execute() (*ImageInfo, *http.Response, error) {
 }
 
 /*
-Process The processed image's metadata
+Process Apply image filters, transforms and effects and write the result to an output path.
+
+Apply image filters, transforms and effects and write the result to an output path.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ImageAPIProcessRequest

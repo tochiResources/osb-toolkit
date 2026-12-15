@@ -140,8 +140,8 @@ public class AudioAPI {
     }
 
     /**
-     * The loaded audio duration
-     * 
+     * Return the duration of the runtime&#39;s loaded audio in milliseconds.
+     * Return the duration of the runtime&#39;s loaded audio in milliseconds.
      * @return AudioDurationResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -157,8 +157,8 @@ public class AudioAPI {
     }
 
     /**
-     * The loaded audio duration
-     * 
+     * Return the duration of the runtime&#39;s loaded audio in milliseconds.
+     * Return the duration of the runtime&#39;s loaded audio in milliseconds.
      * @return ApiResponse&lt;AudioDurationResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -175,8 +175,8 @@ public class AudioAPI {
     }
 
     /**
-     * The loaded audio duration (asynchronously)
-     * 
+     * Return the duration of the runtime&#39;s loaded audio in milliseconds. (asynchronously)
+     * Return the duration of the runtime&#39;s loaded audio in milliseconds.
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -264,8 +264,8 @@ public class AudioAPI {
     }
 
     /**
-     * The FFT magnitudes
-     * 
+     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
+     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
      * @param fftRequest  (required)
      * @return FftResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -282,8 +282,8 @@ public class AudioAPI {
     }
 
     /**
-     * The FFT magnitudes
-     * 
+     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
+     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
      * @param fftRequest  (required)
      * @return ApiResponse&lt;FftResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -301,8 +301,8 @@ public class AudioAPI {
     }
 
     /**
-     * The FFT magnitudes (asynchronously)
-     * 
+     * Sample FFT magnitudes from a WAV file at a time with the requested bin count. (asynchronously)
+     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
      * @param fftRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -391,8 +391,8 @@ public class AudioAPI {
     }
 
     /**
-     * The FFT magnitudes
-     * 
+     * Sample FFT magnitudes from the runtime&#39;s loaded audio with optional cutoff and advanced options.
+     * Sample FFT magnitudes from the runtime&#39;s loaded audio with optional cutoff and advanced options.
      * @param getFftRequest  (required)
      * @return FftResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -409,8 +409,8 @@ public class AudioAPI {
     }
 
     /**
-     * The FFT magnitudes
-     * 
+     * Sample FFT magnitudes from the runtime&#39;s loaded audio with optional cutoff and advanced options.
+     * Sample FFT magnitudes from the runtime&#39;s loaded audio with optional cutoff and advanced options.
      * @param getFftRequest  (required)
      * @return ApiResponse&lt;FftResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -428,8 +428,8 @@ public class AudioAPI {
     }
 
     /**
-     * The FFT magnitudes (asynchronously)
-     * 
+     * Sample FFT magnitudes from the runtime&#39;s loaded audio with optional cutoff and advanced options. (asynchronously)
+     * Sample FFT magnitudes from the runtime&#39;s loaded audio with optional cutoff and advanced options.
      * @param getFftRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -518,8 +518,8 @@ public class AudioAPI {
     }
 
     /**
-     * The FFT frequency in hertz
-     * 
+     * Return the dominant or custom FFT frequency in hertz.
+     * Return the dominant or custom FFT frequency in hertz.
      * @param fftFrequencyRequest  (required)
      * @return ScalarResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -536,8 +536,8 @@ public class AudioAPI {
     }
 
     /**
-     * The FFT frequency in hertz
-     * 
+     * Return the dominant or custom FFT frequency in hertz.
+     * Return the dominant or custom FFT frequency in hertz.
      * @param fftFrequencyRequest  (required)
      * @return ApiResponse&lt;ScalarResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -555,8 +555,8 @@ public class AudioAPI {
     }
 
     /**
-     * The FFT frequency in hertz (asynchronously)
-     * 
+     * Return the dominant or custom FFT frequency in hertz. (asynchronously)
+     * Return the dominant or custom FFT frequency in hertz.
      * @param fftFrequencyRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

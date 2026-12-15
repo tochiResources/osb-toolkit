@@ -30,52 +30,61 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// The shared motion-graphics helper&#39;s result
+        /// Dispatch a shared motion-graphics helper by name with a raw input object.
         /// </summary>
+        /// <remarks>
+        /// Dispatch a shared motion-graphics helper by name with a raw input object.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
         /// <returns>HelperResult</returns>
         HelperResult Call(HelperRequest helperRequest);
 
         /// <summary>
-        /// The shared motion-graphics helper&#39;s result
+        /// Dispatch a shared motion-graphics helper by name with a raw input object.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Dispatch a shared motion-graphics helper by name with a raw input object.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// The helper&#39;s result (a command list or scalar)
+        /// Dispatch a storyboard command helper such as select, shift or merge by name.
         /// </summary>
+        /// <remarks>
+        /// Dispatch a storyboard command helper such as select, shift or merge by name.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
         /// <returns>HelperResult</returns>
         HelperResult Commands(HelperRequest helperRequest);
 
         /// <summary>
-        /// The helper&#39;s result (a command list or scalar)
+        /// Dispatch a storyboard command helper such as select, shift or merge by name.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Dispatch a storyboard command helper such as select, shift or merge by name.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// The helper&#39;s result (a keyframe channel or vectors)
+        /// Dispatch a keyframe channel helper such as flatten, scale or align by name.
         /// </summary>
+        /// <remarks>
+        /// Dispatch a keyframe channel helper such as flatten, scale or align by name.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
         /// <returns>HelperResult</returns>
         HelperResult Keyframes(HelperRequest helperRequest);
 
         /// <summary>
-        /// The helper&#39;s result (a keyframe channel or vectors)
+        /// Dispatch a keyframe channel helper such as flatten, scale or align by name.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Dispatch a keyframe channel helper such as flatten, scale or align by name.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -90,10 +99,10 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// The shared motion-graphics helper&#39;s result
+        /// Dispatch a shared motion-graphics helper by name with a raw input object.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Dispatch a shared motion-graphics helper by name with a raw input object.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -102,20 +111,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> CallAsync(HelperRequest helperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The shared motion-graphics helper&#39;s result
+        /// Dispatch a shared motion-graphics helper by name with a raw input object.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Dispatch a shared motion-graphics helper by name with a raw input object.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// The helper&#39;s result (a command list or scalar)
+        /// Dispatch a storyboard command helper such as select, shift or merge by name.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Dispatch a storyboard command helper such as select, shift or merge by name.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -124,20 +133,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> CommandsAsync(HelperRequest helperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The helper&#39;s result (a command list or scalar)
+        /// Dispatch a storyboard command helper such as select, shift or merge by name.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Dispatch a storyboard command helper such as select, shift or merge by name.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// The helper&#39;s result (a keyframe channel or vectors)
+        /// Dispatch a keyframe channel helper such as flatten, scale or align by name.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Dispatch a keyframe channel helper such as flatten, scale or align by name.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -146,10 +155,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> KeyframesAsync(HelperRequest helperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The helper&#39;s result (a keyframe channel or vectors)
+        /// Dispatch a keyframe channel helper such as flatten, scale or align by name.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Dispatch a keyframe channel helper such as flatten, scale or align by name.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -369,7 +378,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The shared motion-graphics helper&#39;s result 
+        /// Dispatch a shared motion-graphics helper by name with a raw input object. Dispatch a shared motion-graphics helper by name with a raw input object.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -381,7 +390,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The shared motion-graphics helper&#39;s result 
+        /// Dispatch a shared motion-graphics helper by name with a raw input object. Dispatch a shared motion-graphics helper by name with a raw input object.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -425,7 +434,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The shared motion-graphics helper&#39;s result 
+        /// Dispatch a shared motion-graphics helper by name with a raw input object. Dispatch a shared motion-graphics helper by name with a raw input object.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -438,7 +447,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The shared motion-graphics helper&#39;s result 
+        /// Dispatch a shared motion-graphics helper by name with a raw input object. Dispatch a shared motion-graphics helper by name with a raw input object.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -486,7 +495,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The helper&#39;s result (a command list or scalar) 
+        /// Dispatch a storyboard command helper such as select, shift or merge by name. Dispatch a storyboard command helper such as select, shift or merge by name.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -498,7 +507,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The helper&#39;s result (a command list or scalar) 
+        /// Dispatch a storyboard command helper such as select, shift or merge by name. Dispatch a storyboard command helper such as select, shift or merge by name.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -542,7 +551,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The helper&#39;s result (a command list or scalar) 
+        /// Dispatch a storyboard command helper such as select, shift or merge by name. Dispatch a storyboard command helper such as select, shift or merge by name.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -555,7 +564,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The helper&#39;s result (a command list or scalar) 
+        /// Dispatch a storyboard command helper such as select, shift or merge by name. Dispatch a storyboard command helper such as select, shift or merge by name.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -603,7 +612,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The helper&#39;s result (a keyframe channel or vectors) 
+        /// Dispatch a keyframe channel helper such as flatten, scale or align by name. Dispatch a keyframe channel helper such as flatten, scale or align by name.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -615,7 +624,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The helper&#39;s result (a keyframe channel or vectors) 
+        /// Dispatch a keyframe channel helper such as flatten, scale or align by name. Dispatch a keyframe channel helper such as flatten, scale or align by name.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -659,7 +668,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The helper&#39;s result (a keyframe channel or vectors) 
+        /// Dispatch a keyframe channel helper such as flatten, scale or align by name. Dispatch a keyframe channel helper such as flatten, scale or align by name.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -672,7 +681,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The helper&#39;s result (a keyframe channel or vectors) 
+        /// Dispatch a keyframe channel helper such as flatten, scale or align by name. Dispatch a keyframe channel helper such as flatten, scale or align by name.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>

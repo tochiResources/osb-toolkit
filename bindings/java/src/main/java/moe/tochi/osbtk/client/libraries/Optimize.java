@@ -45,7 +45,7 @@ public final class Optimize {
     }
 
     /**
-     * The exported `.osb` text
+     * Re-export .osb storyboard text using the requested writer settings.
      *
      * @param text The `.osb` storyboard text to re-export.
      *
@@ -56,7 +56,7 @@ public final class Optimize {
     }
 
     /**
-     * The exported `.osb` text
+     * Re-export .osb storyboard text using the requested writer settings.
      *
      * @param text The `.osb` storyboard text to re-export.
      * @param exportSettings The `exportSettings` value.
@@ -68,7 +68,7 @@ public final class Optimize {
     }
 
     /**
-     * The exported `.osb` text
+     * Re-export .osb storyboard text using the requested writer settings.
      *
      * @param options A direct `.osb` export request from raw text.
      *
@@ -81,7 +81,7 @@ public final class Optimize {
     }
 
     /**
-     * The exported `.osb` text
+     * Export a storyboard model to .osb text using the requested writer settings.
      *
      * @param storyboard The storyboard model to export.
      *
@@ -92,7 +92,7 @@ public final class Optimize {
     }
 
     /**
-     * The exported `.osb` text
+     * Export a storyboard model to .osb text using the requested writer settings.
      *
      * @param storyboard The storyboard model to export.
      * @param exportSettings The `exportSettings` value.
@@ -104,7 +104,7 @@ public final class Optimize {
     }
 
     /**
-     * The exported `.osb` text
+     * Export a storyboard model to .osb text using the requested writer settings.
      *
      * @param options A direct `.osb` export request from a storyboard model.
      *
@@ -117,7 +117,7 @@ public final class Optimize {
     }
 
     /**
-     * The optimized `.osb` text and stats
+     * Optimize .osb storyboard text and return the rewritten text with statistics.
      *
      * @param options The optimization options.
      * @param text The `.osb` storyboard text.
@@ -129,7 +129,7 @@ public final class Optimize {
     }
 
     /**
-     * The optimized `.osb` text and stats
+     * Optimize .osb storyboard text and return the rewritten text with statistics.
      *
      * @param options The optimization options.
      * @param text The `.osb` storyboard text.
@@ -142,7 +142,7 @@ public final class Optimize {
     }
 
     /**
-     * The optimized `.osb` text and stats
+     * Optimize .osb storyboard text and return the rewritten text with statistics.
      *
      * @param options An `.osb` optimization request.
      *
@@ -156,7 +156,7 @@ public final class Optimize {
     }
 
     /**
-     * The optimized `.osu` text and stats
+     * Remove duplicate or unnecessary timing points from .osu text and return statistics.
      *
      * @param text The `.osu` beatmap text.
      *
@@ -167,7 +167,7 @@ public final class Optimize {
     }
 
     /**
-     * The optimized `.osu` text and stats
+     * Remove duplicate or unnecessary timing points from .osu text and return statistics.
      *
      * @param options An `.osu` optimization request.
      *
@@ -179,7 +179,7 @@ public final class Optimize {
     }
 
     /**
-     * The optimized `.osb` text and stats
+     * Optimize a storyboard model and return the rewritten .osb text with statistics.
      *
      * @param options The optimization options.
      * @param storyboard The storyboard model (`Generator.storyboard` shape).
@@ -191,7 +191,7 @@ public final class Optimize {
     }
 
     /**
-     * The optimized `.osb` text and stats
+     * Optimize a storyboard model and return the rewritten .osb text with statistics.
      *
      * @param options The optimization options.
      * @param storyboard The storyboard model (`Generator.storyboard` shape).
@@ -204,7 +204,7 @@ public final class Optimize {
     }
 
     /**
-     * The optimized `.osb` text and stats
+     * Optimize a storyboard model and return the rewritten .osb text with statistics.
      *
      * @param options A live-model optimization/export request.
      *

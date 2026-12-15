@@ -30,35 +30,41 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// The updated 2D node
+        /// Append a child to a 2D object node and return the updated node.
         /// </summary>
+        /// <remarks>
+        /// Append a child to a 2D object node and return the updated node.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dAddChildRequest"></param>
         /// <returns>Node2dInput</returns>
         Node2dInput AddChild(Node2dAddChildRequest node2dAddChildRequest);
 
         /// <summary>
-        /// The updated 2D node
+        /// Append a child to a 2D object node and return the updated node.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Append a child to a 2D object node and return the updated node.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dAddChildRequest"></param>
         /// <returns>ApiResponse of Node2dInput</returns>
         /// <summary>
-        /// The sampled 2D object state
+        /// Sample a 2D object node&#39;s transform, opacity and color state at a time.
         /// </summary>
+        /// <remarks>
+        /// Sample a 2D object node&#39;s transform, opacity and color state at a time.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object2dStateRequest"></param>
         /// <returns>Object2dState</returns>
         Object2dState StateAt(Object2dStateRequest object2dStateRequest);
 
         /// <summary>
-        /// The sampled 2D object state
+        /// Sample a 2D object node&#39;s transform, opacity and color state at a time.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Sample a 2D object node&#39;s transform, opacity and color state at a time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object2dStateRequest"></param>
@@ -73,10 +79,10 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// The updated 2D node
+        /// Append a child to a 2D object node and return the updated node.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Append a child to a 2D object node and return the updated node.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dAddChildRequest"></param>
@@ -85,20 +91,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Node2dInput> AddChildAsync(Node2dAddChildRequest node2dAddChildRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The updated 2D node
+        /// Append a child to a 2D object node and return the updated node.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Append a child to a 2D object node and return the updated node.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dAddChildRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Node2dInput)</returns>
         /// <summary>
-        /// The sampled 2D object state
+        /// Sample a 2D object node&#39;s transform, opacity and color state at a time.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Sample a 2D object node&#39;s transform, opacity and color state at a time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object2dStateRequest"></param>
@@ -107,10 +113,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Object2dState> StateAtAsync(Object2dStateRequest object2dStateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The sampled 2D object state
+        /// Sample a 2D object node&#39;s transform, opacity and color state at a time.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Sample a 2D object node&#39;s transform, opacity and color state at a time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object2dStateRequest"></param>
@@ -330,7 +336,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The updated 2D node 
+        /// Append a child to a 2D object node and return the updated node. Append a child to a 2D object node and return the updated node.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dAddChildRequest"></param>
@@ -342,7 +348,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The updated 2D node 
+        /// Append a child to a 2D object node and return the updated node. Append a child to a 2D object node and return the updated node.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dAddChildRequest"></param>
@@ -386,7 +392,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The updated 2D node 
+        /// Append a child to a 2D object node and return the updated node. Append a child to a 2D object node and return the updated node.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dAddChildRequest"></param>
@@ -399,7 +405,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The updated 2D node 
+        /// Append a child to a 2D object node and return the updated node. Append a child to a 2D object node and return the updated node.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dAddChildRequest"></param>
@@ -447,7 +453,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The sampled 2D object state 
+        /// Sample a 2D object node&#39;s transform, opacity and color state at a time. Sample a 2D object node&#39;s transform, opacity and color state at a time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object2dStateRequest"></param>
@@ -459,7 +465,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The sampled 2D object state 
+        /// Sample a 2D object node&#39;s transform, opacity and color state at a time. Sample a 2D object node&#39;s transform, opacity and color state at a time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object2dStateRequest"></param>
@@ -503,7 +509,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The sampled 2D object state 
+        /// Sample a 2D object node&#39;s transform, opacity and color state at a time. Sample a 2D object node&#39;s transform, opacity and color state at a time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object2dStateRequest"></param>
@@ -516,7 +522,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The sampled 2D object state 
+        /// Sample a 2D object node&#39;s transform, opacity and color state at a time. Sample a 2D object node&#39;s transform, opacity and color state at a time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object2dStateRequest"></param>

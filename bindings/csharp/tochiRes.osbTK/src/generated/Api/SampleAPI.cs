@@ -30,69 +30,81 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// The new sample handle
+        /// Create a sound sample on a target layer and return its handle.
         /// </summary>
+        /// <remarks>
+        /// Create a sound sample on a target layer and return its handle.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSampleRequest"></param>
         /// <returns>SampleHandle</returns>
         SampleHandle Create(CreateSampleRequest createSampleRequest);
 
         /// <summary>
-        /// The new sample handle
+        /// Create a sound sample on a target layer and return its handle.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create a sound sample on a target layer and return its handle.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSampleRequest"></param>
         /// <returns>ApiResponse of SampleHandle</returns>
         /// <summary>
-        /// The sample&#39;s state and identity
+        /// Return a sample&#39;s path, time, volume and exclusion state.
         /// </summary>
+        /// <remarks>
+        /// Return a sample&#39;s path, time, volume and exclusion state.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sampleHandleRequest"></param>
         /// <returns>SampleInfo</returns>
         SampleInfo Info(SampleHandleRequest sampleHandleRequest);
 
         /// <summary>
-        /// The sample&#39;s state and identity
+        /// Return a sample&#39;s path, time, volume and exclusion state.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return a sample&#39;s path, time, volume and exclusion state.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sampleHandleRequest"></param>
         /// <returns>ApiResponse of SampleInfo</returns>
         /// <summary>
-        /// Acknowledged
+        /// Set whether a sample is excluded from storyboard output.
         /// </summary>
+        /// <remarks>
+        /// Set whether a sample is excluded from storyboard output.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sampleExcludeRequest"></param>
         /// <returns>OkResult</returns>
         OkResult SetExclude(SampleExcludeRequest sampleExcludeRequest);
 
         /// <summary>
-        /// Acknowledged
+        /// Set whether a sample is excluded from storyboard output.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Set whether a sample is excluded from storyboard output.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sampleExcludeRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
-        /// The sample&#39;s &#x60;.osb&#x60; line
+        /// Write a sample as its .osb line with optional export settings.
         /// </summary>
+        /// <remarks>
+        /// Write a sample as its .osb line with optional export settings.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sampleWriteOsbRequest"></param>
         /// <returns>StringResult</returns>
         StringResult WriteOsb(SampleWriteOsbRequest sampleWriteOsbRequest);
 
         /// <summary>
-        /// The sample&#39;s &#x60;.osb&#x60; line
+        /// Write a sample as its .osb line with optional export settings.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Write a sample as its .osb line with optional export settings.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sampleWriteOsbRequest"></param>
@@ -107,10 +119,10 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// The new sample handle
+        /// Create a sound sample on a target layer and return its handle.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create a sound sample on a target layer and return its handle.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSampleRequest"></param>
@@ -119,20 +131,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<SampleHandle> CreateAsync(CreateSampleRequest createSampleRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The new sample handle
+        /// Create a sound sample on a target layer and return its handle.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create a sound sample on a target layer and return its handle.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSampleRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SampleHandle)</returns>
         /// <summary>
-        /// The sample&#39;s state and identity
+        /// Return a sample&#39;s path, time, volume and exclusion state.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return a sample&#39;s path, time, volume and exclusion state.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sampleHandleRequest"></param>
@@ -141,20 +153,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<SampleInfo> InfoAsync(SampleHandleRequest sampleHandleRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The sample&#39;s state and identity
+        /// Return a sample&#39;s path, time, volume and exclusion state.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return a sample&#39;s path, time, volume and exclusion state.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sampleHandleRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SampleInfo)</returns>
         /// <summary>
-        /// Acknowledged
+        /// Set whether a sample is excluded from storyboard output.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Set whether a sample is excluded from storyboard output.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sampleExcludeRequest"></param>
@@ -163,20 +175,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<OkResult> SetExcludeAsync(SampleExcludeRequest sampleExcludeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Acknowledged
+        /// Set whether a sample is excluded from storyboard output.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Set whether a sample is excluded from storyboard output.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sampleExcludeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
-        /// The sample&#39;s &#x60;.osb&#x60; line
+        /// Write a sample as its .osb line with optional export settings.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Write a sample as its .osb line with optional export settings.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sampleWriteOsbRequest"></param>
@@ -185,10 +197,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<StringResult> WriteOsbAsync(SampleWriteOsbRequest sampleWriteOsbRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The sample&#39;s &#x60;.osb&#x60; line
+        /// Write a sample as its .osb line with optional export settings.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Write a sample as its .osb line with optional export settings.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sampleWriteOsbRequest"></param>
@@ -408,7 +420,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The new sample handle 
+        /// Create a sound sample on a target layer and return its handle. Create a sound sample on a target layer and return its handle.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSampleRequest"></param>
@@ -420,7 +432,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The new sample handle 
+        /// Create a sound sample on a target layer and return its handle. Create a sound sample on a target layer and return its handle.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSampleRequest"></param>
@@ -464,7 +476,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The new sample handle 
+        /// Create a sound sample on a target layer and return its handle. Create a sound sample on a target layer and return its handle.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSampleRequest"></param>
@@ -477,7 +489,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The new sample handle 
+        /// Create a sound sample on a target layer and return its handle. Create a sound sample on a target layer and return its handle.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSampleRequest"></param>
@@ -525,7 +537,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The sample&#39;s state and identity 
+        /// Return a sample&#39;s path, time, volume and exclusion state. Return a sample&#39;s path, time, volume and exclusion state.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sampleHandleRequest"></param>
@@ -537,7 +549,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The sample&#39;s state and identity 
+        /// Return a sample&#39;s path, time, volume and exclusion state. Return a sample&#39;s path, time, volume and exclusion state.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sampleHandleRequest"></param>
@@ -581,7 +593,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The sample&#39;s state and identity 
+        /// Return a sample&#39;s path, time, volume and exclusion state. Return a sample&#39;s path, time, volume and exclusion state.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sampleHandleRequest"></param>
@@ -594,7 +606,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The sample&#39;s state and identity 
+        /// Return a sample&#39;s path, time, volume and exclusion state. Return a sample&#39;s path, time, volume and exclusion state.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sampleHandleRequest"></param>
@@ -642,7 +654,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Acknowledged 
+        /// Set whether a sample is excluded from storyboard output. Set whether a sample is excluded from storyboard output.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sampleExcludeRequest"></param>
@@ -654,7 +666,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Acknowledged 
+        /// Set whether a sample is excluded from storyboard output. Set whether a sample is excluded from storyboard output.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sampleExcludeRequest"></param>
@@ -698,7 +710,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Acknowledged 
+        /// Set whether a sample is excluded from storyboard output. Set whether a sample is excluded from storyboard output.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sampleExcludeRequest"></param>
@@ -711,7 +723,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Acknowledged 
+        /// Set whether a sample is excluded from storyboard output. Set whether a sample is excluded from storyboard output.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sampleExcludeRequest"></param>
@@ -759,7 +771,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The sample&#39;s &#x60;.osb&#x60; line 
+        /// Write a sample as its .osb line with optional export settings. Write a sample as its .osb line with optional export settings.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sampleWriteOsbRequest"></param>
@@ -771,7 +783,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The sample&#39;s &#x60;.osb&#x60; line 
+        /// Write a sample as its .osb line with optional export settings. Write a sample as its .osb line with optional export settings.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sampleWriteOsbRequest"></param>
@@ -815,7 +827,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The sample&#39;s &#x60;.osb&#x60; line 
+        /// Write a sample as its .osb line with optional export settings. Write a sample as its .osb line with optional export settings.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sampleWriteOsbRequest"></param>
@@ -828,7 +840,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The sample&#39;s &#x60;.osb&#x60; line 
+        /// Write a sample as its .osb line with optional export settings. Write a sample as its .osb line with optional export settings.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sampleWriteOsbRequest"></param>

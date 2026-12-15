@@ -24,7 +24,7 @@ class Easing:
 
     @overload
     def amplify_bezier(self) -> Any:
-        """The Easing.amplifyBezier helper result
+        """Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 
         Returns:
             The Easing.amplifyBezier helper result
@@ -33,7 +33,7 @@ class Easing:
 
     @overload
     def amplify_bezier(self, a: Optional[Easing]) -> Any:
-        """The Easing.amplifyBezier helper result
+        """Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 
         Args:
             a: The `a` value.
@@ -45,7 +45,7 @@ class Easing:
 
     @overload
     def amplify_bezier(self, a: Optional[Easing], amount: Optional[float]) -> Any:
-        """The Easing.amplifyBezier helper result
+        """Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 
         Args:
             a: The `a` value.
@@ -58,7 +58,7 @@ class Easing:
 
     @overload
     def amplify_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing]) -> Any:
-        """The Easing.amplifyBezier helper result
+        """Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 
         Args:
             a: The `a` value.
@@ -72,7 +72,7 @@ class Easing:
 
     @overload
     def amplify_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int]) -> Any:
-        """The Easing.amplifyBezier helper result
+        """Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 
         Args:
             a: The `a` value.
@@ -87,7 +87,7 @@ class Easing:
 
     @overload
     def amplify_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing]) -> Any:
-        """The Easing.amplifyBezier helper result
+        """Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 
         Args:
             a: The `a` value.
@@ -103,7 +103,7 @@ class Easing:
 
     @overload
     def amplify_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float]) -> Any:
-        """The Easing.amplifyBezier helper result
+        """Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 
         Args:
             a: The `a` value.
@@ -120,7 +120,7 @@ class Easing:
 
     @overload
     def amplify_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int]) -> Any:
-        """The Easing.amplifyBezier helper result
+        """Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 
         Args:
             a: The `a` value.
@@ -138,7 +138,7 @@ class Easing:
 
     @overload
     def amplify_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
-        """The Easing.amplifyBezier helper result
+        """Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 
         Args:
             a: The `a` value.
@@ -157,7 +157,7 @@ class Easing:
 
     @overload
     def amplify_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
-        """The Easing.amplifyBezier helper result
+        """Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 
         Args:
             a: The `a` value.
@@ -177,7 +177,7 @@ class Easing:
 
     @overload
     def amplify_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
-        """The Easing.amplifyBezier helper result
+        """Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 
         Args:
             a: The `a` value.
@@ -198,7 +198,7 @@ class Easing:
 
     @overload
     def amplify_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
-        """The Easing.amplifyBezier helper result
+        """Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 
         Args:
             a: The `a` value.
@@ -220,7 +220,7 @@ class Easing:
 
     @overload
     def amplify_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
-        """The Easing.amplifyBezier helper result
+        """Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 
         Args:
             a: The `a` value.
@@ -243,7 +243,7 @@ class Easing:
 
     @overload
     def amplify_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
-        """The Easing.amplifyBezier helper result
+        """Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 
         Args:
             a: The `a` value.
@@ -267,7 +267,7 @@ class Easing:
 
     @overload
     def amplify_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
-        """The Easing.amplifyBezier helper result
+        """Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 
         Args:
             a: The `a` value.
@@ -292,7 +292,7 @@ class Easing:
 
     @overload
     def amplify_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """The Easing.amplifyBezier helper result
+        """Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 
         Args:
             a: The `a` value.
@@ -318,7 +318,7 @@ class Easing:
 
     @overload
     def amplify_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """The Easing.amplifyBezier helper result
+        """Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 
         Args:
             a: The `a` value.
@@ -345,7 +345,7 @@ class Easing:
 
     @overload
     def amplify_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """The Easing.amplifyBezier helper result
+        """Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 
         Args:
             a: The `a` value.
@@ -373,7 +373,7 @@ class Easing:
 
     @overload
     def amplify_bezier(self, options: EasingHelperOptions) -> Any:
-        """The Easing.amplifyBezier helper result
+        """Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 
         Args:
             options: An easing helper's typed input.
@@ -384,7 +384,7 @@ class Easing:
         ...
 
     def amplify_bezier(self, *args: object, **kwargs: object) -> Any:
-        """The Easing.amplifyBezier helper result
+        """Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 
         Returns:
             The Easing.amplifyBezier helper result
@@ -394,7 +394,7 @@ class Easing:
 
     @overload
     def amplify_easing(self) -> Any:
-        """The Easing.amplifyEasing helper result
+        """Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 
         Returns:
             The Easing.amplifyEasing helper result
@@ -403,7 +403,7 @@ class Easing:
 
     @overload
     def amplify_easing(self, a: Optional[Easing]) -> Any:
-        """The Easing.amplifyEasing helper result
+        """Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -415,7 +415,7 @@ class Easing:
 
     @overload
     def amplify_easing(self, a: Optional[Easing], amount: Optional[float]) -> Any:
-        """The Easing.amplifyEasing helper result
+        """Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -428,7 +428,7 @@ class Easing:
 
     @overload
     def amplify_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing]) -> Any:
-        """The Easing.amplifyEasing helper result
+        """Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -442,7 +442,7 @@ class Easing:
 
     @overload
     def amplify_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int]) -> Any:
-        """The Easing.amplifyEasing helper result
+        """Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -457,7 +457,7 @@ class Easing:
 
     @overload
     def amplify_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing]) -> Any:
-        """The Easing.amplifyEasing helper result
+        """Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -473,7 +473,7 @@ class Easing:
 
     @overload
     def amplify_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float]) -> Any:
-        """The Easing.amplifyEasing helper result
+        """Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -490,7 +490,7 @@ class Easing:
 
     @overload
     def amplify_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int]) -> Any:
-        """The Easing.amplifyEasing helper result
+        """Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -508,7 +508,7 @@ class Easing:
 
     @overload
     def amplify_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
-        """The Easing.amplifyEasing helper result
+        """Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -527,7 +527,7 @@ class Easing:
 
     @overload
     def amplify_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
-        """The Easing.amplifyEasing helper result
+        """Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -547,7 +547,7 @@ class Easing:
 
     @overload
     def amplify_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
-        """The Easing.amplifyEasing helper result
+        """Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -568,7 +568,7 @@ class Easing:
 
     @overload
     def amplify_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
-        """The Easing.amplifyEasing helper result
+        """Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -590,7 +590,7 @@ class Easing:
 
     @overload
     def amplify_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
-        """The Easing.amplifyEasing helper result
+        """Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -613,7 +613,7 @@ class Easing:
 
     @overload
     def amplify_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
-        """The Easing.amplifyEasing helper result
+        """Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -637,7 +637,7 @@ class Easing:
 
     @overload
     def amplify_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
-        """The Easing.amplifyEasing helper result
+        """Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -662,7 +662,7 @@ class Easing:
 
     @overload
     def amplify_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """The Easing.amplifyEasing helper result
+        """Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -688,7 +688,7 @@ class Easing:
 
     @overload
     def amplify_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """The Easing.amplifyEasing helper result
+        """Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -715,7 +715,7 @@ class Easing:
 
     @overload
     def amplify_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """The Easing.amplifyEasing helper result
+        """Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -743,7 +743,7 @@ class Easing:
 
     @overload
     def amplify_easing(self, options: EasingHelperOptions) -> Any:
-        """The Easing.amplifyEasing helper result
+        """Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 
         Args:
             options: An easing helper's typed input.
@@ -754,7 +754,7 @@ class Easing:
         ...
 
     def amplify_easing(self, *args: object, **kwargs: object) -> Any:
-        """The Easing.amplifyEasing helper result
+        """Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 
         Returns:
             The Easing.amplifyEasing helper result
@@ -764,7 +764,7 @@ class Easing:
 
     @overload
     def bezier_value(self) -> Any:
-        """The Easing.bezierValue helper result
+        """Evaluate a cubic-bezier easing curve at normalized time t.
 
         Returns:
             The Easing.bezierValue helper result
@@ -773,7 +773,7 @@ class Easing:
 
     @overload
     def bezier_value(self, a: Optional[Easing]) -> Any:
-        """The Easing.bezierValue helper result
+        """Evaluate a cubic-bezier easing curve at normalized time t.
 
         Args:
             a: The `a` value.
@@ -785,7 +785,7 @@ class Easing:
 
     @overload
     def bezier_value(self, a: Optional[Easing], amount: Optional[float]) -> Any:
-        """The Easing.bezierValue helper result
+        """Evaluate a cubic-bezier easing curve at normalized time t.
 
         Args:
             a: The `a` value.
@@ -798,7 +798,7 @@ class Easing:
 
     @overload
     def bezier_value(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing]) -> Any:
-        """The Easing.bezierValue helper result
+        """Evaluate a cubic-bezier easing curve at normalized time t.
 
         Args:
             a: The `a` value.
@@ -812,7 +812,7 @@ class Easing:
 
     @overload
     def bezier_value(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int]) -> Any:
-        """The Easing.bezierValue helper result
+        """Evaluate a cubic-bezier easing curve at normalized time t.
 
         Args:
             a: The `a` value.
@@ -827,7 +827,7 @@ class Easing:
 
     @overload
     def bezier_value(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing]) -> Any:
-        """The Easing.bezierValue helper result
+        """Evaluate a cubic-bezier easing curve at normalized time t.
 
         Args:
             a: The `a` value.
@@ -843,7 +843,7 @@ class Easing:
 
     @overload
     def bezier_value(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float]) -> Any:
-        """The Easing.bezierValue helper result
+        """Evaluate a cubic-bezier easing curve at normalized time t.
 
         Args:
             a: The `a` value.
@@ -860,7 +860,7 @@ class Easing:
 
     @overload
     def bezier_value(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int]) -> Any:
-        """The Easing.bezierValue helper result
+        """Evaluate a cubic-bezier easing curve at normalized time t.
 
         Args:
             a: The `a` value.
@@ -878,7 +878,7 @@ class Easing:
 
     @overload
     def bezier_value(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
-        """The Easing.bezierValue helper result
+        """Evaluate a cubic-bezier easing curve at normalized time t.
 
         Args:
             a: The `a` value.
@@ -897,7 +897,7 @@ class Easing:
 
     @overload
     def bezier_value(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
-        """The Easing.bezierValue helper result
+        """Evaluate a cubic-bezier easing curve at normalized time t.
 
         Args:
             a: The `a` value.
@@ -917,7 +917,7 @@ class Easing:
 
     @overload
     def bezier_value(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
-        """The Easing.bezierValue helper result
+        """Evaluate a cubic-bezier easing curve at normalized time t.
 
         Args:
             a: The `a` value.
@@ -938,7 +938,7 @@ class Easing:
 
     @overload
     def bezier_value(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
-        """The Easing.bezierValue helper result
+        """Evaluate a cubic-bezier easing curve at normalized time t.
 
         Args:
             a: The `a` value.
@@ -960,7 +960,7 @@ class Easing:
 
     @overload
     def bezier_value(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
-        """The Easing.bezierValue helper result
+        """Evaluate a cubic-bezier easing curve at normalized time t.
 
         Args:
             a: The `a` value.
@@ -983,7 +983,7 @@ class Easing:
 
     @overload
     def bezier_value(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
-        """The Easing.bezierValue helper result
+        """Evaluate a cubic-bezier easing curve at normalized time t.
 
         Args:
             a: The `a` value.
@@ -1007,7 +1007,7 @@ class Easing:
 
     @overload
     def bezier_value(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
-        """The Easing.bezierValue helper result
+        """Evaluate a cubic-bezier easing curve at normalized time t.
 
         Args:
             a: The `a` value.
@@ -1032,7 +1032,7 @@ class Easing:
 
     @overload
     def bezier_value(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """The Easing.bezierValue helper result
+        """Evaluate a cubic-bezier easing curve at normalized time t.
 
         Args:
             a: The `a` value.
@@ -1058,7 +1058,7 @@ class Easing:
 
     @overload
     def bezier_value(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """The Easing.bezierValue helper result
+        """Evaluate a cubic-bezier easing curve at normalized time t.
 
         Args:
             a: The `a` value.
@@ -1085,7 +1085,7 @@ class Easing:
 
     @overload
     def bezier_value(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """The Easing.bezierValue helper result
+        """Evaluate a cubic-bezier easing curve at normalized time t.
 
         Args:
             a: The `a` value.
@@ -1113,7 +1113,7 @@ class Easing:
 
     @overload
     def bezier_value(self, options: EasingHelperOptions) -> Any:
-        """The Easing.bezierValue helper result
+        """Evaluate a cubic-bezier easing curve at normalized time t.
 
         Args:
             options: An easing helper's typed input.
@@ -1124,7 +1124,7 @@ class Easing:
         ...
 
     def bezier_value(self, *args: object, **kwargs: object) -> Any:
-        """The Easing.bezierValue helper result
+        """Evaluate a cubic-bezier easing curve at normalized time t.
 
         Returns:
             The Easing.bezierValue helper result
@@ -1134,7 +1134,7 @@ class Easing:
 
     @overload
     def blend_easing(self) -> Any:
-        """The Easing.blendEasing helper result
+        """Blend the outputs of two easing functions by an amount in 0..1.
 
         Returns:
             The Easing.blendEasing helper result
@@ -1143,7 +1143,7 @@ class Easing:
 
     @overload
     def blend_easing(self, a: Optional[Easing]) -> Any:
-        """The Easing.blendEasing helper result
+        """Blend the outputs of two easing functions by an amount in 0..1.
 
         Args:
             a: The `a` value.
@@ -1155,7 +1155,7 @@ class Easing:
 
     @overload
     def blend_easing(self, a: Optional[Easing], amount: Optional[float]) -> Any:
-        """The Easing.blendEasing helper result
+        """Blend the outputs of two easing functions by an amount in 0..1.
 
         Args:
             a: The `a` value.
@@ -1168,7 +1168,7 @@ class Easing:
 
     @overload
     def blend_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing]) -> Any:
-        """The Easing.blendEasing helper result
+        """Blend the outputs of two easing functions by an amount in 0..1.
 
         Args:
             a: The `a` value.
@@ -1182,7 +1182,7 @@ class Easing:
 
     @overload
     def blend_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int]) -> Any:
-        """The Easing.blendEasing helper result
+        """Blend the outputs of two easing functions by an amount in 0..1.
 
         Args:
             a: The `a` value.
@@ -1197,7 +1197,7 @@ class Easing:
 
     @overload
     def blend_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing]) -> Any:
-        """The Easing.blendEasing helper result
+        """Blend the outputs of two easing functions by an amount in 0..1.
 
         Args:
             a: The `a` value.
@@ -1213,7 +1213,7 @@ class Easing:
 
     @overload
     def blend_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float]) -> Any:
-        """The Easing.blendEasing helper result
+        """Blend the outputs of two easing functions by an amount in 0..1.
 
         Args:
             a: The `a` value.
@@ -1230,7 +1230,7 @@ class Easing:
 
     @overload
     def blend_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int]) -> Any:
-        """The Easing.blendEasing helper result
+        """Blend the outputs of two easing functions by an amount in 0..1.
 
         Args:
             a: The `a` value.
@@ -1248,7 +1248,7 @@ class Easing:
 
     @overload
     def blend_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
-        """The Easing.blendEasing helper result
+        """Blend the outputs of two easing functions by an amount in 0..1.
 
         Args:
             a: The `a` value.
@@ -1267,7 +1267,7 @@ class Easing:
 
     @overload
     def blend_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
-        """The Easing.blendEasing helper result
+        """Blend the outputs of two easing functions by an amount in 0..1.
 
         Args:
             a: The `a` value.
@@ -1287,7 +1287,7 @@ class Easing:
 
     @overload
     def blend_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
-        """The Easing.blendEasing helper result
+        """Blend the outputs of two easing functions by an amount in 0..1.
 
         Args:
             a: The `a` value.
@@ -1308,7 +1308,7 @@ class Easing:
 
     @overload
     def blend_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
-        """The Easing.blendEasing helper result
+        """Blend the outputs of two easing functions by an amount in 0..1.
 
         Args:
             a: The `a` value.
@@ -1330,7 +1330,7 @@ class Easing:
 
     @overload
     def blend_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
-        """The Easing.blendEasing helper result
+        """Blend the outputs of two easing functions by an amount in 0..1.
 
         Args:
             a: The `a` value.
@@ -1353,7 +1353,7 @@ class Easing:
 
     @overload
     def blend_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
-        """The Easing.blendEasing helper result
+        """Blend the outputs of two easing functions by an amount in 0..1.
 
         Args:
             a: The `a` value.
@@ -1377,7 +1377,7 @@ class Easing:
 
     @overload
     def blend_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
-        """The Easing.blendEasing helper result
+        """Blend the outputs of two easing functions by an amount in 0..1.
 
         Args:
             a: The `a` value.
@@ -1402,7 +1402,7 @@ class Easing:
 
     @overload
     def blend_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """The Easing.blendEasing helper result
+        """Blend the outputs of two easing functions by an amount in 0..1.
 
         Args:
             a: The `a` value.
@@ -1428,7 +1428,7 @@ class Easing:
 
     @overload
     def blend_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """The Easing.blendEasing helper result
+        """Blend the outputs of two easing functions by an amount in 0..1.
 
         Args:
             a: The `a` value.
@@ -1455,7 +1455,7 @@ class Easing:
 
     @overload
     def blend_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """The Easing.blendEasing helper result
+        """Blend the outputs of two easing functions by an amount in 0..1.
 
         Args:
             a: The `a` value.
@@ -1483,7 +1483,7 @@ class Easing:
 
     @overload
     def blend_easing(self, options: EasingHelperOptions) -> Any:
-        """The Easing.blendEasing helper result
+        """Blend the outputs of two easing functions by an amount in 0..1.
 
         Args:
             options: An easing helper's typed input.
@@ -1494,7 +1494,7 @@ class Easing:
         ...
 
     def blend_easing(self, *args: object, **kwargs: object) -> Any:
-        """The Easing.blendEasing helper result
+        """Blend the outputs of two easing functions by an amount in 0..1.
 
         Returns:
             The Easing.blendEasing helper result
@@ -1504,7 +1504,7 @@ class Easing:
 
     @overload
     def call(self, name: str) -> Any:
-        """The easing helper result
+        """Dispatch a raw easing helper by name.
 
         Args:
             name: The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
@@ -1516,7 +1516,7 @@ class Easing:
 
     @overload
     def call(self, name: str, input: Optional[Any]) -> Any:
-        """The easing helper result
+        """Dispatch a raw easing helper by name.
 
         Args:
             name: The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
@@ -1529,7 +1529,7 @@ class Easing:
 
     @overload
     def call(self, options: HelperOptions) -> Any:
-        """The easing helper result
+        """Dispatch a raw easing helper by name.
 
         Args:
             options: A motion-graphics helper call: a helper `name` plus its input.
@@ -1540,7 +1540,7 @@ class Easing:
         ...
 
     def call(self, *args: object, **kwargs: object) -> Any:
-        """The easing helper result
+        """Dispatch a raw easing helper by name.
 
         Returns:
             The easing helper result
@@ -1550,7 +1550,7 @@ class Easing:
 
     @overload
     def compose_easing(self) -> Any:
-        """The Easing.composeEasing helper result
+        """Compose two easing functions as outer(inner(t)).
 
         Returns:
             The Easing.composeEasing helper result
@@ -1559,7 +1559,7 @@ class Easing:
 
     @overload
     def compose_easing(self, a: Optional[Easing]) -> Any:
-        """The Easing.composeEasing helper result
+        """Compose two easing functions as outer(inner(t)).
 
         Args:
             a: The `a` value.
@@ -1571,7 +1571,7 @@ class Easing:
 
     @overload
     def compose_easing(self, a: Optional[Easing], amount: Optional[float]) -> Any:
-        """The Easing.composeEasing helper result
+        """Compose two easing functions as outer(inner(t)).
 
         Args:
             a: The `a` value.
@@ -1584,7 +1584,7 @@ class Easing:
 
     @overload
     def compose_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing]) -> Any:
-        """The Easing.composeEasing helper result
+        """Compose two easing functions as outer(inner(t)).
 
         Args:
             a: The `a` value.
@@ -1598,7 +1598,7 @@ class Easing:
 
     @overload
     def compose_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int]) -> Any:
-        """The Easing.composeEasing helper result
+        """Compose two easing functions as outer(inner(t)).
 
         Args:
             a: The `a` value.
@@ -1613,7 +1613,7 @@ class Easing:
 
     @overload
     def compose_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing]) -> Any:
-        """The Easing.composeEasing helper result
+        """Compose two easing functions as outer(inner(t)).
 
         Args:
             a: The `a` value.
@@ -1629,7 +1629,7 @@ class Easing:
 
     @overload
     def compose_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float]) -> Any:
-        """The Easing.composeEasing helper result
+        """Compose two easing functions as outer(inner(t)).
 
         Args:
             a: The `a` value.
@@ -1646,7 +1646,7 @@ class Easing:
 
     @overload
     def compose_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int]) -> Any:
-        """The Easing.composeEasing helper result
+        """Compose two easing functions as outer(inner(t)).
 
         Args:
             a: The `a` value.
@@ -1664,7 +1664,7 @@ class Easing:
 
     @overload
     def compose_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
-        """The Easing.composeEasing helper result
+        """Compose two easing functions as outer(inner(t)).
 
         Args:
             a: The `a` value.
@@ -1683,7 +1683,7 @@ class Easing:
 
     @overload
     def compose_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
-        """The Easing.composeEasing helper result
+        """Compose two easing functions as outer(inner(t)).
 
         Args:
             a: The `a` value.
@@ -1703,7 +1703,7 @@ class Easing:
 
     @overload
     def compose_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
-        """The Easing.composeEasing helper result
+        """Compose two easing functions as outer(inner(t)).
 
         Args:
             a: The `a` value.
@@ -1724,7 +1724,7 @@ class Easing:
 
     @overload
     def compose_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
-        """The Easing.composeEasing helper result
+        """Compose two easing functions as outer(inner(t)).
 
         Args:
             a: The `a` value.
@@ -1746,7 +1746,7 @@ class Easing:
 
     @overload
     def compose_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
-        """The Easing.composeEasing helper result
+        """Compose two easing functions as outer(inner(t)).
 
         Args:
             a: The `a` value.
@@ -1769,7 +1769,7 @@ class Easing:
 
     @overload
     def compose_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
-        """The Easing.composeEasing helper result
+        """Compose two easing functions as outer(inner(t)).
 
         Args:
             a: The `a` value.
@@ -1793,7 +1793,7 @@ class Easing:
 
     @overload
     def compose_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
-        """The Easing.composeEasing helper result
+        """Compose two easing functions as outer(inner(t)).
 
         Args:
             a: The `a` value.
@@ -1818,7 +1818,7 @@ class Easing:
 
     @overload
     def compose_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """The Easing.composeEasing helper result
+        """Compose two easing functions as outer(inner(t)).
 
         Args:
             a: The `a` value.
@@ -1844,7 +1844,7 @@ class Easing:
 
     @overload
     def compose_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """The Easing.composeEasing helper result
+        """Compose two easing functions as outer(inner(t)).
 
         Args:
             a: The `a` value.
@@ -1871,7 +1871,7 @@ class Easing:
 
     @overload
     def compose_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """The Easing.composeEasing helper result
+        """Compose two easing functions as outer(inner(t)).
 
         Args:
             a: The `a` value.
@@ -1899,7 +1899,7 @@ class Easing:
 
     @overload
     def compose_easing(self, options: EasingHelperOptions) -> Any:
-        """The Easing.composeEasing helper result
+        """Compose two easing functions as outer(inner(t)).
 
         Args:
             options: An easing helper's typed input.
@@ -1910,7 +1910,7 @@ class Easing:
         ...
 
     def compose_easing(self, *args: object, **kwargs: object) -> Any:
-        """The Easing.composeEasing helper result
+        """Compose two easing functions as outer(inner(t)).
 
         Returns:
             The Easing.composeEasing helper result
@@ -1920,7 +1920,7 @@ class Easing:
 
     @overload
     def mirror_easing(self) -> Any:
-        """The Easing.mirrorEasing helper result
+        """Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
         Returns:
             The Easing.mirrorEasing helper result
@@ -1929,7 +1929,7 @@ class Easing:
 
     @overload
     def mirror_easing(self, a: Optional[Easing]) -> Any:
-        """The Easing.mirrorEasing helper result
+        """Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -1941,7 +1941,7 @@ class Easing:
 
     @overload
     def mirror_easing(self, a: Optional[Easing], amount: Optional[float]) -> Any:
-        """The Easing.mirrorEasing helper result
+        """Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -1954,7 +1954,7 @@ class Easing:
 
     @overload
     def mirror_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing]) -> Any:
-        """The Easing.mirrorEasing helper result
+        """Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -1968,7 +1968,7 @@ class Easing:
 
     @overload
     def mirror_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int]) -> Any:
-        """The Easing.mirrorEasing helper result
+        """Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -1983,7 +1983,7 @@ class Easing:
 
     @overload
     def mirror_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing]) -> Any:
-        """The Easing.mirrorEasing helper result
+        """Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -1999,7 +1999,7 @@ class Easing:
 
     @overload
     def mirror_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float]) -> Any:
-        """The Easing.mirrorEasing helper result
+        """Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -2016,7 +2016,7 @@ class Easing:
 
     @overload
     def mirror_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int]) -> Any:
-        """The Easing.mirrorEasing helper result
+        """Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -2034,7 +2034,7 @@ class Easing:
 
     @overload
     def mirror_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
-        """The Easing.mirrorEasing helper result
+        """Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -2053,7 +2053,7 @@ class Easing:
 
     @overload
     def mirror_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
-        """The Easing.mirrorEasing helper result
+        """Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -2073,7 +2073,7 @@ class Easing:
 
     @overload
     def mirror_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
-        """The Easing.mirrorEasing helper result
+        """Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -2094,7 +2094,7 @@ class Easing:
 
     @overload
     def mirror_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
-        """The Easing.mirrorEasing helper result
+        """Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -2116,7 +2116,7 @@ class Easing:
 
     @overload
     def mirror_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
-        """The Easing.mirrorEasing helper result
+        """Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -2139,7 +2139,7 @@ class Easing:
 
     @overload
     def mirror_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
-        """The Easing.mirrorEasing helper result
+        """Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -2163,7 +2163,7 @@ class Easing:
 
     @overload
     def mirror_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
-        """The Easing.mirrorEasing helper result
+        """Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -2188,7 +2188,7 @@ class Easing:
 
     @overload
     def mirror_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """The Easing.mirrorEasing helper result
+        """Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -2214,7 +2214,7 @@ class Easing:
 
     @overload
     def mirror_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """The Easing.mirrorEasing helper result
+        """Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -2241,7 +2241,7 @@ class Easing:
 
     @overload
     def mirror_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """The Easing.mirrorEasing helper result
+        """Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -2269,7 +2269,7 @@ class Easing:
 
     @overload
     def mirror_easing(self, options: EasingHelperOptions) -> Any:
-        """The Easing.mirrorEasing helper result
+        """Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
         Args:
             options: An easing helper's typed input.
@@ -2280,7 +2280,7 @@ class Easing:
         ...
 
     def mirror_easing(self, *args: object, **kwargs: object) -> Any:
-        """The Easing.mirrorEasing helper result
+        """Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
         Returns:
             The Easing.mirrorEasing helper result
@@ -2290,7 +2290,7 @@ class Easing:
 
     @overload
     def ping_pong_easing(self) -> Any:
-        """The Easing.pingPongEasing helper result
+        """Run an easing forward over the first half and backward over the second.
 
         Returns:
             The Easing.pingPongEasing helper result
@@ -2299,7 +2299,7 @@ class Easing:
 
     @overload
     def ping_pong_easing(self, a: Optional[Easing]) -> Any:
-        """The Easing.pingPongEasing helper result
+        """Run an easing forward over the first half and backward over the second.
 
         Args:
             a: The `a` value.
@@ -2311,7 +2311,7 @@ class Easing:
 
     @overload
     def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float]) -> Any:
-        """The Easing.pingPongEasing helper result
+        """Run an easing forward over the first half and backward over the second.
 
         Args:
             a: The `a` value.
@@ -2324,7 +2324,7 @@ class Easing:
 
     @overload
     def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing]) -> Any:
-        """The Easing.pingPongEasing helper result
+        """Run an easing forward over the first half and backward over the second.
 
         Args:
             a: The `a` value.
@@ -2338,7 +2338,7 @@ class Easing:
 
     @overload
     def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int]) -> Any:
-        """The Easing.pingPongEasing helper result
+        """Run an easing forward over the first half and backward over the second.
 
         Args:
             a: The `a` value.
@@ -2353,7 +2353,7 @@ class Easing:
 
     @overload
     def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing]) -> Any:
-        """The Easing.pingPongEasing helper result
+        """Run an easing forward over the first half and backward over the second.
 
         Args:
             a: The `a` value.
@@ -2369,7 +2369,7 @@ class Easing:
 
     @overload
     def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float]) -> Any:
-        """The Easing.pingPongEasing helper result
+        """Run an easing forward over the first half and backward over the second.
 
         Args:
             a: The `a` value.
@@ -2386,7 +2386,7 @@ class Easing:
 
     @overload
     def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int]) -> Any:
-        """The Easing.pingPongEasing helper result
+        """Run an easing forward over the first half and backward over the second.
 
         Args:
             a: The `a` value.
@@ -2404,7 +2404,7 @@ class Easing:
 
     @overload
     def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
-        """The Easing.pingPongEasing helper result
+        """Run an easing forward over the first half and backward over the second.
 
         Args:
             a: The `a` value.
@@ -2423,7 +2423,7 @@ class Easing:
 
     @overload
     def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
-        """The Easing.pingPongEasing helper result
+        """Run an easing forward over the first half and backward over the second.
 
         Args:
             a: The `a` value.
@@ -2443,7 +2443,7 @@ class Easing:
 
     @overload
     def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
-        """The Easing.pingPongEasing helper result
+        """Run an easing forward over the first half and backward over the second.
 
         Args:
             a: The `a` value.
@@ -2464,7 +2464,7 @@ class Easing:
 
     @overload
     def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
-        """The Easing.pingPongEasing helper result
+        """Run an easing forward over the first half and backward over the second.
 
         Args:
             a: The `a` value.
@@ -2486,7 +2486,7 @@ class Easing:
 
     @overload
     def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
-        """The Easing.pingPongEasing helper result
+        """Run an easing forward over the first half and backward over the second.
 
         Args:
             a: The `a` value.
@@ -2509,7 +2509,7 @@ class Easing:
 
     @overload
     def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
-        """The Easing.pingPongEasing helper result
+        """Run an easing forward over the first half and backward over the second.
 
         Args:
             a: The `a` value.
@@ -2533,7 +2533,7 @@ class Easing:
 
     @overload
     def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
-        """The Easing.pingPongEasing helper result
+        """Run an easing forward over the first half and backward over the second.
 
         Args:
             a: The `a` value.
@@ -2558,7 +2558,7 @@ class Easing:
 
     @overload
     def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """The Easing.pingPongEasing helper result
+        """Run an easing forward over the first half and backward over the second.
 
         Args:
             a: The `a` value.
@@ -2584,7 +2584,7 @@ class Easing:
 
     @overload
     def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """The Easing.pingPongEasing helper result
+        """Run an easing forward over the first half and backward over the second.
 
         Args:
             a: The `a` value.
@@ -2611,7 +2611,7 @@ class Easing:
 
     @overload
     def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """The Easing.pingPongEasing helper result
+        """Run an easing forward over the first half and backward over the second.
 
         Args:
             a: The `a` value.
@@ -2639,7 +2639,7 @@ class Easing:
 
     @overload
     def ping_pong_easing(self, options: EasingHelperOptions) -> Any:
-        """The Easing.pingPongEasing helper result
+        """Run an easing forward over the first half and backward over the second.
 
         Args:
             options: An easing helper's typed input.
@@ -2650,7 +2650,7 @@ class Easing:
         ...
 
     def ping_pong_easing(self, *args: object, **kwargs: object) -> Any:
-        """The Easing.pingPongEasing helper result
+        """Run an easing forward over the first half and backward over the second.
 
         Returns:
             The Easing.pingPongEasing helper result
@@ -2660,7 +2660,7 @@ class Easing:
 
     @overload
     def remap_easing(self) -> Any:
-        """The Easing.remapEasing helper result
+        """Evaluate a piecewise easing remap defined by segments.
 
         Returns:
             The Easing.remapEasing helper result
@@ -2669,7 +2669,7 @@ class Easing:
 
     @overload
     def remap_easing(self, a: Optional[Easing]) -> Any:
-        """The Easing.remapEasing helper result
+        """Evaluate a piecewise easing remap defined by segments.
 
         Args:
             a: The `a` value.
@@ -2681,7 +2681,7 @@ class Easing:
 
     @overload
     def remap_easing(self, a: Optional[Easing], amount: Optional[float]) -> Any:
-        """The Easing.remapEasing helper result
+        """Evaluate a piecewise easing remap defined by segments.
 
         Args:
             a: The `a` value.
@@ -2694,7 +2694,7 @@ class Easing:
 
     @overload
     def remap_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing]) -> Any:
-        """The Easing.remapEasing helper result
+        """Evaluate a piecewise easing remap defined by segments.
 
         Args:
             a: The `a` value.
@@ -2708,7 +2708,7 @@ class Easing:
 
     @overload
     def remap_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int]) -> Any:
-        """The Easing.remapEasing helper result
+        """Evaluate a piecewise easing remap defined by segments.
 
         Args:
             a: The `a` value.
@@ -2723,7 +2723,7 @@ class Easing:
 
     @overload
     def remap_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing]) -> Any:
-        """The Easing.remapEasing helper result
+        """Evaluate a piecewise easing remap defined by segments.
 
         Args:
             a: The `a` value.
@@ -2739,7 +2739,7 @@ class Easing:
 
     @overload
     def remap_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float]) -> Any:
-        """The Easing.remapEasing helper result
+        """Evaluate a piecewise easing remap defined by segments.
 
         Args:
             a: The `a` value.
@@ -2756,7 +2756,7 @@ class Easing:
 
     @overload
     def remap_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int]) -> Any:
-        """The Easing.remapEasing helper result
+        """Evaluate a piecewise easing remap defined by segments.
 
         Args:
             a: The `a` value.
@@ -2774,7 +2774,7 @@ class Easing:
 
     @overload
     def remap_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
-        """The Easing.remapEasing helper result
+        """Evaluate a piecewise easing remap defined by segments.
 
         Args:
             a: The `a` value.
@@ -2793,7 +2793,7 @@ class Easing:
 
     @overload
     def remap_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
-        """The Easing.remapEasing helper result
+        """Evaluate a piecewise easing remap defined by segments.
 
         Args:
             a: The `a` value.
@@ -2813,7 +2813,7 @@ class Easing:
 
     @overload
     def remap_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
-        """The Easing.remapEasing helper result
+        """Evaluate a piecewise easing remap defined by segments.
 
         Args:
             a: The `a` value.
@@ -2834,7 +2834,7 @@ class Easing:
 
     @overload
     def remap_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
-        """The Easing.remapEasing helper result
+        """Evaluate a piecewise easing remap defined by segments.
 
         Args:
             a: The `a` value.
@@ -2856,7 +2856,7 @@ class Easing:
 
     @overload
     def remap_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
-        """The Easing.remapEasing helper result
+        """Evaluate a piecewise easing remap defined by segments.
 
         Args:
             a: The `a` value.
@@ -2879,7 +2879,7 @@ class Easing:
 
     @overload
     def remap_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
-        """The Easing.remapEasing helper result
+        """Evaluate a piecewise easing remap defined by segments.
 
         Args:
             a: The `a` value.
@@ -2903,7 +2903,7 @@ class Easing:
 
     @overload
     def remap_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
-        """The Easing.remapEasing helper result
+        """Evaluate a piecewise easing remap defined by segments.
 
         Args:
             a: The `a` value.
@@ -2928,7 +2928,7 @@ class Easing:
 
     @overload
     def remap_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """The Easing.remapEasing helper result
+        """Evaluate a piecewise easing remap defined by segments.
 
         Args:
             a: The `a` value.
@@ -2954,7 +2954,7 @@ class Easing:
 
     @overload
     def remap_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """The Easing.remapEasing helper result
+        """Evaluate a piecewise easing remap defined by segments.
 
         Args:
             a: The `a` value.
@@ -2981,7 +2981,7 @@ class Easing:
 
     @overload
     def remap_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """The Easing.remapEasing helper result
+        """Evaluate a piecewise easing remap defined by segments.
 
         Args:
             a: The `a` value.
@@ -3009,7 +3009,7 @@ class Easing:
 
     @overload
     def remap_easing(self, options: EasingHelperOptions) -> Any:
-        """The Easing.remapEasing helper result
+        """Evaluate a piecewise easing remap defined by segments.
 
         Args:
             options: An easing helper's typed input.
@@ -3020,7 +3020,7 @@ class Easing:
         ...
 
     def remap_easing(self, *args: object, **kwargs: object) -> Any:
-        """The Easing.remapEasing helper result
+        """Evaluate a piecewise easing remap defined by segments.
 
         Returns:
             The Easing.remapEasing helper result
@@ -3030,7 +3030,7 @@ class Easing:
 
     @overload
     def repeat_easing(self) -> Any:
-        """The Easing.repeatEasing helper result
+        """Tile an easing function a number of times across normalized time.
 
         Returns:
             The Easing.repeatEasing helper result
@@ -3039,7 +3039,7 @@ class Easing:
 
     @overload
     def repeat_easing(self, a: Optional[Easing]) -> Any:
-        """The Easing.repeatEasing helper result
+        """Tile an easing function a number of times across normalized time.
 
         Args:
             a: The `a` value.
@@ -3051,7 +3051,7 @@ class Easing:
 
     @overload
     def repeat_easing(self, a: Optional[Easing], amount: Optional[float]) -> Any:
-        """The Easing.repeatEasing helper result
+        """Tile an easing function a number of times across normalized time.
 
         Args:
             a: The `a` value.
@@ -3064,7 +3064,7 @@ class Easing:
 
     @overload
     def repeat_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing]) -> Any:
-        """The Easing.repeatEasing helper result
+        """Tile an easing function a number of times across normalized time.
 
         Args:
             a: The `a` value.
@@ -3078,7 +3078,7 @@ class Easing:
 
     @overload
     def repeat_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int]) -> Any:
-        """The Easing.repeatEasing helper result
+        """Tile an easing function a number of times across normalized time.
 
         Args:
             a: The `a` value.
@@ -3093,7 +3093,7 @@ class Easing:
 
     @overload
     def repeat_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing]) -> Any:
-        """The Easing.repeatEasing helper result
+        """Tile an easing function a number of times across normalized time.
 
         Args:
             a: The `a` value.
@@ -3109,7 +3109,7 @@ class Easing:
 
     @overload
     def repeat_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float]) -> Any:
-        """The Easing.repeatEasing helper result
+        """Tile an easing function a number of times across normalized time.
 
         Args:
             a: The `a` value.
@@ -3126,7 +3126,7 @@ class Easing:
 
     @overload
     def repeat_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int]) -> Any:
-        """The Easing.repeatEasing helper result
+        """Tile an easing function a number of times across normalized time.
 
         Args:
             a: The `a` value.
@@ -3144,7 +3144,7 @@ class Easing:
 
     @overload
     def repeat_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
-        """The Easing.repeatEasing helper result
+        """Tile an easing function a number of times across normalized time.
 
         Args:
             a: The `a` value.
@@ -3163,7 +3163,7 @@ class Easing:
 
     @overload
     def repeat_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
-        """The Easing.repeatEasing helper result
+        """Tile an easing function a number of times across normalized time.
 
         Args:
             a: The `a` value.
@@ -3183,7 +3183,7 @@ class Easing:
 
     @overload
     def repeat_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
-        """The Easing.repeatEasing helper result
+        """Tile an easing function a number of times across normalized time.
 
         Args:
             a: The `a` value.
@@ -3204,7 +3204,7 @@ class Easing:
 
     @overload
     def repeat_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
-        """The Easing.repeatEasing helper result
+        """Tile an easing function a number of times across normalized time.
 
         Args:
             a: The `a` value.
@@ -3226,7 +3226,7 @@ class Easing:
 
     @overload
     def repeat_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
-        """The Easing.repeatEasing helper result
+        """Tile an easing function a number of times across normalized time.
 
         Args:
             a: The `a` value.
@@ -3249,7 +3249,7 @@ class Easing:
 
     @overload
     def repeat_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
-        """The Easing.repeatEasing helper result
+        """Tile an easing function a number of times across normalized time.
 
         Args:
             a: The `a` value.
@@ -3273,7 +3273,7 @@ class Easing:
 
     @overload
     def repeat_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
-        """The Easing.repeatEasing helper result
+        """Tile an easing function a number of times across normalized time.
 
         Args:
             a: The `a` value.
@@ -3298,7 +3298,7 @@ class Easing:
 
     @overload
     def repeat_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """The Easing.repeatEasing helper result
+        """Tile an easing function a number of times across normalized time.
 
         Args:
             a: The `a` value.
@@ -3324,7 +3324,7 @@ class Easing:
 
     @overload
     def repeat_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """The Easing.repeatEasing helper result
+        """Tile an easing function a number of times across normalized time.
 
         Args:
             a: The `a` value.
@@ -3351,7 +3351,7 @@ class Easing:
 
     @overload
     def repeat_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """The Easing.repeatEasing helper result
+        """Tile an easing function a number of times across normalized time.
 
         Args:
             a: The `a` value.
@@ -3379,7 +3379,7 @@ class Easing:
 
     @overload
     def repeat_easing(self, options: EasingHelperOptions) -> Any:
-        """The Easing.repeatEasing helper result
+        """Tile an easing function a number of times across normalized time.
 
         Args:
             options: An easing helper's typed input.
@@ -3390,7 +3390,7 @@ class Easing:
         ...
 
     def repeat_easing(self, *args: object, **kwargs: object) -> Any:
-        """The Easing.repeatEasing helper result
+        """Tile an easing function a number of times across normalized time.
 
         Returns:
             The Easing.repeatEasing helper result
@@ -3400,7 +3400,7 @@ class Easing:
 
     @overload
     def reverse_easing(self) -> Any:
-        """The Easing.reverseEasing helper result
+        """Time-reverse an easing function while keeping the endpoints fixed.
 
         Returns:
             The Easing.reverseEasing helper result
@@ -3409,7 +3409,7 @@ class Easing:
 
     @overload
     def reverse_easing(self, a: Optional[Easing]) -> Any:
-        """The Easing.reverseEasing helper result
+        """Time-reverse an easing function while keeping the endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -3421,7 +3421,7 @@ class Easing:
 
     @overload
     def reverse_easing(self, a: Optional[Easing], amount: Optional[float]) -> Any:
-        """The Easing.reverseEasing helper result
+        """Time-reverse an easing function while keeping the endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -3434,7 +3434,7 @@ class Easing:
 
     @overload
     def reverse_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing]) -> Any:
-        """The Easing.reverseEasing helper result
+        """Time-reverse an easing function while keeping the endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -3448,7 +3448,7 @@ class Easing:
 
     @overload
     def reverse_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int]) -> Any:
-        """The Easing.reverseEasing helper result
+        """Time-reverse an easing function while keeping the endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -3463,7 +3463,7 @@ class Easing:
 
     @overload
     def reverse_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing]) -> Any:
-        """The Easing.reverseEasing helper result
+        """Time-reverse an easing function while keeping the endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -3479,7 +3479,7 @@ class Easing:
 
     @overload
     def reverse_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float]) -> Any:
-        """The Easing.reverseEasing helper result
+        """Time-reverse an easing function while keeping the endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -3496,7 +3496,7 @@ class Easing:
 
     @overload
     def reverse_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int]) -> Any:
-        """The Easing.reverseEasing helper result
+        """Time-reverse an easing function while keeping the endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -3514,7 +3514,7 @@ class Easing:
 
     @overload
     def reverse_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
-        """The Easing.reverseEasing helper result
+        """Time-reverse an easing function while keeping the endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -3533,7 +3533,7 @@ class Easing:
 
     @overload
     def reverse_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
-        """The Easing.reverseEasing helper result
+        """Time-reverse an easing function while keeping the endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -3553,7 +3553,7 @@ class Easing:
 
     @overload
     def reverse_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
-        """The Easing.reverseEasing helper result
+        """Time-reverse an easing function while keeping the endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -3574,7 +3574,7 @@ class Easing:
 
     @overload
     def reverse_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
-        """The Easing.reverseEasing helper result
+        """Time-reverse an easing function while keeping the endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -3596,7 +3596,7 @@ class Easing:
 
     @overload
     def reverse_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
-        """The Easing.reverseEasing helper result
+        """Time-reverse an easing function while keeping the endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -3619,7 +3619,7 @@ class Easing:
 
     @overload
     def reverse_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
-        """The Easing.reverseEasing helper result
+        """Time-reverse an easing function while keeping the endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -3643,7 +3643,7 @@ class Easing:
 
     @overload
     def reverse_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
-        """The Easing.reverseEasing helper result
+        """Time-reverse an easing function while keeping the endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -3668,7 +3668,7 @@ class Easing:
 
     @overload
     def reverse_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """The Easing.reverseEasing helper result
+        """Time-reverse an easing function while keeping the endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -3694,7 +3694,7 @@ class Easing:
 
     @overload
     def reverse_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """The Easing.reverseEasing helper result
+        """Time-reverse an easing function while keeping the endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -3721,7 +3721,7 @@ class Easing:
 
     @overload
     def reverse_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """The Easing.reverseEasing helper result
+        """Time-reverse an easing function while keeping the endpoints fixed.
 
         Args:
             a: The `a` value.
@@ -3749,7 +3749,7 @@ class Easing:
 
     @overload
     def reverse_easing(self, options: EasingHelperOptions) -> Any:
-        """The Easing.reverseEasing helper result
+        """Time-reverse an easing function while keeping the endpoints fixed.
 
         Args:
             options: An easing helper's typed input.
@@ -3760,7 +3760,7 @@ class Easing:
         ...
 
     def reverse_easing(self, *args: object, **kwargs: object) -> Any:
-        """The Easing.reverseEasing helper result
+        """Time-reverse an easing function while keeping the endpoints fixed.
 
         Returns:
             The Easing.reverseEasing helper result
@@ -3770,7 +3770,7 @@ class Easing:
 
     @overload
     def sample_bezier(self) -> Any:
-        """The Easing.sampleBezier helper result
+        """Sample a cubic-bezier easing curve into a list of values.
 
         Returns:
             The Easing.sampleBezier helper result
@@ -3779,7 +3779,7 @@ class Easing:
 
     @overload
     def sample_bezier(self, a: Optional[Easing]) -> Any:
-        """The Easing.sampleBezier helper result
+        """Sample a cubic-bezier easing curve into a list of values.
 
         Args:
             a: The `a` value.
@@ -3791,7 +3791,7 @@ class Easing:
 
     @overload
     def sample_bezier(self, a: Optional[Easing], amount: Optional[float]) -> Any:
-        """The Easing.sampleBezier helper result
+        """Sample a cubic-bezier easing curve into a list of values.
 
         Args:
             a: The `a` value.
@@ -3804,7 +3804,7 @@ class Easing:
 
     @overload
     def sample_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing]) -> Any:
-        """The Easing.sampleBezier helper result
+        """Sample a cubic-bezier easing curve into a list of values.
 
         Args:
             a: The `a` value.
@@ -3818,7 +3818,7 @@ class Easing:
 
     @overload
     def sample_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int]) -> Any:
-        """The Easing.sampleBezier helper result
+        """Sample a cubic-bezier easing curve into a list of values.
 
         Args:
             a: The `a` value.
@@ -3833,7 +3833,7 @@ class Easing:
 
     @overload
     def sample_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing]) -> Any:
-        """The Easing.sampleBezier helper result
+        """Sample a cubic-bezier easing curve into a list of values.
 
         Args:
             a: The `a` value.
@@ -3849,7 +3849,7 @@ class Easing:
 
     @overload
     def sample_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float]) -> Any:
-        """The Easing.sampleBezier helper result
+        """Sample a cubic-bezier easing curve into a list of values.
 
         Args:
             a: The `a` value.
@@ -3866,7 +3866,7 @@ class Easing:
 
     @overload
     def sample_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int]) -> Any:
-        """The Easing.sampleBezier helper result
+        """Sample a cubic-bezier easing curve into a list of values.
 
         Args:
             a: The `a` value.
@@ -3884,7 +3884,7 @@ class Easing:
 
     @overload
     def sample_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
-        """The Easing.sampleBezier helper result
+        """Sample a cubic-bezier easing curve into a list of values.
 
         Args:
             a: The `a` value.
@@ -3903,7 +3903,7 @@ class Easing:
 
     @overload
     def sample_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
-        """The Easing.sampleBezier helper result
+        """Sample a cubic-bezier easing curve into a list of values.
 
         Args:
             a: The `a` value.
@@ -3923,7 +3923,7 @@ class Easing:
 
     @overload
     def sample_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
-        """The Easing.sampleBezier helper result
+        """Sample a cubic-bezier easing curve into a list of values.
 
         Args:
             a: The `a` value.
@@ -3944,7 +3944,7 @@ class Easing:
 
     @overload
     def sample_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
-        """The Easing.sampleBezier helper result
+        """Sample a cubic-bezier easing curve into a list of values.
 
         Args:
             a: The `a` value.
@@ -3966,7 +3966,7 @@ class Easing:
 
     @overload
     def sample_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
-        """The Easing.sampleBezier helper result
+        """Sample a cubic-bezier easing curve into a list of values.
 
         Args:
             a: The `a` value.
@@ -3989,7 +3989,7 @@ class Easing:
 
     @overload
     def sample_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
-        """The Easing.sampleBezier helper result
+        """Sample a cubic-bezier easing curve into a list of values.
 
         Args:
             a: The `a` value.
@@ -4013,7 +4013,7 @@ class Easing:
 
     @overload
     def sample_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
-        """The Easing.sampleBezier helper result
+        """Sample a cubic-bezier easing curve into a list of values.
 
         Args:
             a: The `a` value.
@@ -4038,7 +4038,7 @@ class Easing:
 
     @overload
     def sample_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """The Easing.sampleBezier helper result
+        """Sample a cubic-bezier easing curve into a list of values.
 
         Args:
             a: The `a` value.
@@ -4064,7 +4064,7 @@ class Easing:
 
     @overload
     def sample_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """The Easing.sampleBezier helper result
+        """Sample a cubic-bezier easing curve into a list of values.
 
         Args:
             a: The `a` value.
@@ -4091,7 +4091,7 @@ class Easing:
 
     @overload
     def sample_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """The Easing.sampleBezier helper result
+        """Sample a cubic-bezier easing curve into a list of values.
 
         Args:
             a: The `a` value.
@@ -4119,7 +4119,7 @@ class Easing:
 
     @overload
     def sample_bezier(self, options: EasingHelperOptions) -> Any:
-        """The Easing.sampleBezier helper result
+        """Sample a cubic-bezier easing curve into a list of values.
 
         Args:
             options: An easing helper's typed input.
@@ -4130,7 +4130,7 @@ class Easing:
         ...
 
     def sample_bezier(self, *args: object, **kwargs: object) -> Any:
-        """The Easing.sampleBezier helper result
+        """Sample a cubic-bezier easing curve into a list of values.
 
         Returns:
             The Easing.sampleBezier helper result
@@ -4140,7 +4140,7 @@ class Easing:
 
     @overload
     def sample_easing(self) -> Any:
-        """The Easing.sampleEasing helper result
+        """Sample a named easing function into a list of evenly spaced values.
 
         Returns:
             The Easing.sampleEasing helper result
@@ -4149,7 +4149,7 @@ class Easing:
 
     @overload
     def sample_easing(self, a: Optional[Easing]) -> Any:
-        """The Easing.sampleEasing helper result
+        """Sample a named easing function into a list of evenly spaced values.
 
         Args:
             a: The `a` value.
@@ -4161,7 +4161,7 @@ class Easing:
 
     @overload
     def sample_easing(self, a: Optional[Easing], amount: Optional[float]) -> Any:
-        """The Easing.sampleEasing helper result
+        """Sample a named easing function into a list of evenly spaced values.
 
         Args:
             a: The `a` value.
@@ -4174,7 +4174,7 @@ class Easing:
 
     @overload
     def sample_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing]) -> Any:
-        """The Easing.sampleEasing helper result
+        """Sample a named easing function into a list of evenly spaced values.
 
         Args:
             a: The `a` value.
@@ -4188,7 +4188,7 @@ class Easing:
 
     @overload
     def sample_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int]) -> Any:
-        """The Easing.sampleEasing helper result
+        """Sample a named easing function into a list of evenly spaced values.
 
         Args:
             a: The `a` value.
@@ -4203,7 +4203,7 @@ class Easing:
 
     @overload
     def sample_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing]) -> Any:
-        """The Easing.sampleEasing helper result
+        """Sample a named easing function into a list of evenly spaced values.
 
         Args:
             a: The `a` value.
@@ -4219,7 +4219,7 @@ class Easing:
 
     @overload
     def sample_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float]) -> Any:
-        """The Easing.sampleEasing helper result
+        """Sample a named easing function into a list of evenly spaced values.
 
         Args:
             a: The `a` value.
@@ -4236,7 +4236,7 @@ class Easing:
 
     @overload
     def sample_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int]) -> Any:
-        """The Easing.sampleEasing helper result
+        """Sample a named easing function into a list of evenly spaced values.
 
         Args:
             a: The `a` value.
@@ -4254,7 +4254,7 @@ class Easing:
 
     @overload
     def sample_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
-        """The Easing.sampleEasing helper result
+        """Sample a named easing function into a list of evenly spaced values.
 
         Args:
             a: The `a` value.
@@ -4273,7 +4273,7 @@ class Easing:
 
     @overload
     def sample_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
-        """The Easing.sampleEasing helper result
+        """Sample a named easing function into a list of evenly spaced values.
 
         Args:
             a: The `a` value.
@@ -4293,7 +4293,7 @@ class Easing:
 
     @overload
     def sample_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
-        """The Easing.sampleEasing helper result
+        """Sample a named easing function into a list of evenly spaced values.
 
         Args:
             a: The `a` value.
@@ -4314,7 +4314,7 @@ class Easing:
 
     @overload
     def sample_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
-        """The Easing.sampleEasing helper result
+        """Sample a named easing function into a list of evenly spaced values.
 
         Args:
             a: The `a` value.
@@ -4336,7 +4336,7 @@ class Easing:
 
     @overload
     def sample_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
-        """The Easing.sampleEasing helper result
+        """Sample a named easing function into a list of evenly spaced values.
 
         Args:
             a: The `a` value.
@@ -4359,7 +4359,7 @@ class Easing:
 
     @overload
     def sample_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
-        """The Easing.sampleEasing helper result
+        """Sample a named easing function into a list of evenly spaced values.
 
         Args:
             a: The `a` value.
@@ -4383,7 +4383,7 @@ class Easing:
 
     @overload
     def sample_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
-        """The Easing.sampleEasing helper result
+        """Sample a named easing function into a list of evenly spaced values.
 
         Args:
             a: The `a` value.
@@ -4408,7 +4408,7 @@ class Easing:
 
     @overload
     def sample_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """The Easing.sampleEasing helper result
+        """Sample a named easing function into a list of evenly spaced values.
 
         Args:
             a: The `a` value.
@@ -4434,7 +4434,7 @@ class Easing:
 
     @overload
     def sample_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """The Easing.sampleEasing helper result
+        """Sample a named easing function into a list of evenly spaced values.
 
         Args:
             a: The `a` value.
@@ -4461,7 +4461,7 @@ class Easing:
 
     @overload
     def sample_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """The Easing.sampleEasing helper result
+        """Sample a named easing function into a list of evenly spaced values.
 
         Args:
             a: The `a` value.
@@ -4489,7 +4489,7 @@ class Easing:
 
     @overload
     def sample_easing(self, options: EasingHelperOptions) -> Any:
-        """The Easing.sampleEasing helper result
+        """Sample a named easing function into a list of evenly spaced values.
 
         Args:
             options: An easing helper's typed input.
@@ -4500,7 +4500,7 @@ class Easing:
         ...
 
     def sample_easing(self, *args: object, **kwargs: object) -> Any:
-        """The Easing.sampleEasing helper result
+        """Sample a named easing function into a list of evenly spaced values.
 
         Returns:
             The Easing.sampleEasing helper result
@@ -4510,7 +4510,7 @@ class Easing:
 
     @overload
     def stagger_easing(self) -> Any:
-        """The Easing.staggerEasing helper result
+        """Return the stagger offset for an element index and step.
 
         Returns:
             The Easing.staggerEasing helper result
@@ -4519,7 +4519,7 @@ class Easing:
 
     @overload
     def stagger_easing(self, a: Optional[Easing]) -> Any:
-        """The Easing.staggerEasing helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             a: The `a` value.
@@ -4531,7 +4531,7 @@ class Easing:
 
     @overload
     def stagger_easing(self, a: Optional[Easing], amount: Optional[float]) -> Any:
-        """The Easing.staggerEasing helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             a: The `a` value.
@@ -4544,7 +4544,7 @@ class Easing:
 
     @overload
     def stagger_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing]) -> Any:
-        """The Easing.staggerEasing helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             a: The `a` value.
@@ -4558,7 +4558,7 @@ class Easing:
 
     @overload
     def stagger_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int]) -> Any:
-        """The Easing.staggerEasing helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             a: The `a` value.
@@ -4573,7 +4573,7 @@ class Easing:
 
     @overload
     def stagger_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing]) -> Any:
-        """The Easing.staggerEasing helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             a: The `a` value.
@@ -4589,7 +4589,7 @@ class Easing:
 
     @overload
     def stagger_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float]) -> Any:
-        """The Easing.staggerEasing helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             a: The `a` value.
@@ -4606,7 +4606,7 @@ class Easing:
 
     @overload
     def stagger_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int]) -> Any:
-        """The Easing.staggerEasing helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             a: The `a` value.
@@ -4624,7 +4624,7 @@ class Easing:
 
     @overload
     def stagger_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
-        """The Easing.staggerEasing helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             a: The `a` value.
@@ -4643,7 +4643,7 @@ class Easing:
 
     @overload
     def stagger_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
-        """The Easing.staggerEasing helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             a: The `a` value.
@@ -4663,7 +4663,7 @@ class Easing:
 
     @overload
     def stagger_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
-        """The Easing.staggerEasing helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             a: The `a` value.
@@ -4684,7 +4684,7 @@ class Easing:
 
     @overload
     def stagger_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
-        """The Easing.staggerEasing helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             a: The `a` value.
@@ -4706,7 +4706,7 @@ class Easing:
 
     @overload
     def stagger_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
-        """The Easing.staggerEasing helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             a: The `a` value.
@@ -4729,7 +4729,7 @@ class Easing:
 
     @overload
     def stagger_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
-        """The Easing.staggerEasing helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             a: The `a` value.
@@ -4753,7 +4753,7 @@ class Easing:
 
     @overload
     def stagger_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
-        """The Easing.staggerEasing helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             a: The `a` value.
@@ -4778,7 +4778,7 @@ class Easing:
 
     @overload
     def stagger_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """The Easing.staggerEasing helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             a: The `a` value.
@@ -4804,7 +4804,7 @@ class Easing:
 
     @overload
     def stagger_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """The Easing.staggerEasing helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             a: The `a` value.
@@ -4831,7 +4831,7 @@ class Easing:
 
     @overload
     def stagger_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """The Easing.staggerEasing helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             a: The `a` value.
@@ -4859,7 +4859,7 @@ class Easing:
 
     @overload
     def stagger_easing(self, options: EasingHelperOptions) -> Any:
-        """The Easing.staggerEasing helper result
+        """Return the stagger offset for an element index and step.
 
         Args:
             options: An easing helper's typed input.
@@ -4870,7 +4870,7 @@ class Easing:
         ...
 
     def stagger_easing(self, *args: object, **kwargs: object) -> Any:
-        """The Easing.staggerEasing helper result
+        """Return the stagger offset for an element index and step.
 
         Returns:
             The Easing.staggerEasing helper result
@@ -4880,7 +4880,7 @@ class Easing:
 
     @overload
     def stretch_easing(self) -> Any:
-        """The Easing.stretchEasing helper result
+        """Evaluate an easing over a subrange by remapping normalized time before applying it.
 
         Returns:
             The Easing.stretchEasing helper result
@@ -4889,7 +4889,7 @@ class Easing:
 
     @overload
     def stretch_easing(self, a: Optional[Easing]) -> Any:
-        """The Easing.stretchEasing helper result
+        """Evaluate an easing over a subrange by remapping normalized time before applying it.
 
         Args:
             a: The `a` value.
@@ -4901,7 +4901,7 @@ class Easing:
 
     @overload
     def stretch_easing(self, a: Optional[Easing], amount: Optional[float]) -> Any:
-        """The Easing.stretchEasing helper result
+        """Evaluate an easing over a subrange by remapping normalized time before applying it.
 
         Args:
             a: The `a` value.
@@ -4914,7 +4914,7 @@ class Easing:
 
     @overload
     def stretch_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing]) -> Any:
-        """The Easing.stretchEasing helper result
+        """Evaluate an easing over a subrange by remapping normalized time before applying it.
 
         Args:
             a: The `a` value.
@@ -4928,7 +4928,7 @@ class Easing:
 
     @overload
     def stretch_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int]) -> Any:
-        """The Easing.stretchEasing helper result
+        """Evaluate an easing over a subrange by remapping normalized time before applying it.
 
         Args:
             a: The `a` value.
@@ -4943,7 +4943,7 @@ class Easing:
 
     @overload
     def stretch_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing]) -> Any:
-        """The Easing.stretchEasing helper result
+        """Evaluate an easing over a subrange by remapping normalized time before applying it.
 
         Args:
             a: The `a` value.
@@ -4959,7 +4959,7 @@ class Easing:
 
     @overload
     def stretch_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float]) -> Any:
-        """The Easing.stretchEasing helper result
+        """Evaluate an easing over a subrange by remapping normalized time before applying it.
 
         Args:
             a: The `a` value.
@@ -4976,7 +4976,7 @@ class Easing:
 
     @overload
     def stretch_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int]) -> Any:
-        """The Easing.stretchEasing helper result
+        """Evaluate an easing over a subrange by remapping normalized time before applying it.
 
         Args:
             a: The `a` value.
@@ -4994,7 +4994,7 @@ class Easing:
 
     @overload
     def stretch_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
-        """The Easing.stretchEasing helper result
+        """Evaluate an easing over a subrange by remapping normalized time before applying it.
 
         Args:
             a: The `a` value.
@@ -5013,7 +5013,7 @@ class Easing:
 
     @overload
     def stretch_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
-        """The Easing.stretchEasing helper result
+        """Evaluate an easing over a subrange by remapping normalized time before applying it.
 
         Args:
             a: The `a` value.
@@ -5033,7 +5033,7 @@ class Easing:
 
     @overload
     def stretch_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
-        """The Easing.stretchEasing helper result
+        """Evaluate an easing over a subrange by remapping normalized time before applying it.
 
         Args:
             a: The `a` value.
@@ -5054,7 +5054,7 @@ class Easing:
 
     @overload
     def stretch_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
-        """The Easing.stretchEasing helper result
+        """Evaluate an easing over a subrange by remapping normalized time before applying it.
 
         Args:
             a: The `a` value.
@@ -5076,7 +5076,7 @@ class Easing:
 
     @overload
     def stretch_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
-        """The Easing.stretchEasing helper result
+        """Evaluate an easing over a subrange by remapping normalized time before applying it.
 
         Args:
             a: The `a` value.
@@ -5099,7 +5099,7 @@ class Easing:
 
     @overload
     def stretch_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
-        """The Easing.stretchEasing helper result
+        """Evaluate an easing over a subrange by remapping normalized time before applying it.
 
         Args:
             a: The `a` value.
@@ -5123,7 +5123,7 @@ class Easing:
 
     @overload
     def stretch_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
-        """The Easing.stretchEasing helper result
+        """Evaluate an easing over a subrange by remapping normalized time before applying it.
 
         Args:
             a: The `a` value.
@@ -5148,7 +5148,7 @@ class Easing:
 
     @overload
     def stretch_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
-        """The Easing.stretchEasing helper result
+        """Evaluate an easing over a subrange by remapping normalized time before applying it.
 
         Args:
             a: The `a` value.
@@ -5174,7 +5174,7 @@ class Easing:
 
     @overload
     def stretch_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
-        """The Easing.stretchEasing helper result
+        """Evaluate an easing over a subrange by remapping normalized time before applying it.
 
         Args:
             a: The `a` value.
@@ -5201,7 +5201,7 @@ class Easing:
 
     @overload
     def stretch_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
-        """The Easing.stretchEasing helper result
+        """Evaluate an easing over a subrange by remapping normalized time before applying it.
 
         Args:
             a: The `a` value.
@@ -5229,7 +5229,7 @@ class Easing:
 
     @overload
     def stretch_easing(self, options: EasingHelperOptions) -> Any:
-        """The Easing.stretchEasing helper result
+        """Evaluate an easing over a subrange by remapping normalized time before applying it.
 
         Args:
             options: An easing helper's typed input.
@@ -5240,7 +5240,7 @@ class Easing:
         ...
 
     def stretch_easing(self, *args: object, **kwargs: object) -> Any:
-        """The Easing.stretchEasing helper result
+        """Evaluate an easing over a subrange by remapping normalized time before applying it.
 
         Returns:
             The Easing.stretchEasing helper result

@@ -35,47 +35,47 @@ public sealed class Layer
     public static bool InstanceOf(object value) => value is Layer;
 
     /// <summary>
-    /// Acknowledged
+    /// Record a depth index on the layer or group for ordering diagnostics and exports.
     /// </summary>
     /// <param name="Index">The index to record.</param>
     public Layer AddIndex(double Index) =>
-        this.AddIndex(new SegmentAddIndexOptions { Index = Index });
+        this.AddIndex(new GroupAddIndexOptions { Index = Index });
 
     /// <summary>
-    /// Acknowledged
+    /// Record a depth index on the layer or group for ordering diagnostics and exports.
     /// </summary>
-    /// <param name="options">Record a depth index on a segment.</param>
-    public Layer AddIndex(SegmentAddIndexOptions options)
+    /// <param name="options">Record a depth index on a group.</param>
+    public Layer AddIndex(GroupAddIndexOptions options)
     {
-        api.AddIndex(new Model.SegmentAddIndexRequest(options.Index, this.handle));
+        api.AddIndex(new Model.GroupAddIndexRequest(options.Index, this.handle));
         return this;
     }
 
     /// <summary>
-    /// Acknowledged
+    /// Move the layer or group to a different standard osu! layer.
     /// </summary>
     /// <param name="OsbLayer">The destination osu! layer.</param>
     public Layer ChangePosition(Model.OsbLayer OsbLayer) =>
-        this.ChangePosition(new SegmentChangePositionOptions { OsbLayer = OsbLayer });
+        this.ChangePosition(new GroupChangePositionOptions { OsbLayer = OsbLayer });
 
     /// <summary>
-    /// Acknowledged
+    /// Move the layer or group to a different standard osu! layer.
     /// </summary>
-    /// <param name="options">Move a segment to another osu! layer (`ChangePosition`).</param>
-    public Layer ChangePosition(SegmentChangePositionOptions options)
+    /// <param name="options">Move a group to another osu! layer (`ChangePosition`).</param>
+    public Layer ChangePosition(GroupChangePositionOptions options)
     {
-        api.ChangePosition(new Model.SegmentChangePositionRequest(this.handle, options.OsbLayer));
+        api.ChangePosition(new Model.GroupChangePositionRequest(this.handle, options.OsbLayer));
         return this;
     }
 
     /// <summary>
-    /// The number of sprites removed
+    /// Remove zero-duration sprites from the layer or group and return the removed count.
     /// </summary>
     /// <returns>The number of sprites removed</returns>
-    public int Clean() => api.Clean(new Model.SegmentRequest(this.handle)).Removed;
+    public int Clean() => api.Clean(new Model.GroupRequest(this.handle)).Removed;
 
     /// <summary>
-    /// The new animation handle
+    /// Create an animation sprite on a layer or group and return its layer/sprite handle.
     /// </summary>
     /// <param name="Path">The texture path (relative to the mapset).</param>
     /// <param name="Frames">The number of frames.</param>
@@ -88,7 +88,7 @@ public sealed class Layer
         this.CreateAnimation(new CreateAnimationOptions { Path = Path, Frames = Frames, FrameDelay = FrameDelay, LoopType = LoopType, Origin = Origin, Position = Position });
 
     /// <summary>
-    /// The new animation handle
+    /// Create an animation sprite on a layer or group and return its layer/sprite handle.
     /// </summary>
     /// <param name="Path">The texture path (relative to the mapset).</param>
     /// <param name="Frames">The number of frames.</param>
@@ -102,7 +102,7 @@ public sealed class Layer
         this.CreateAnimation(new CreateAnimationOptions { Path = Path, Frames = Frames, FrameDelay = FrameDelay, LoopType = LoopType, Origin = Origin, Position = Position, Layer = Layer });
 
     /// <summary>
-    /// The new animation handle
+    /// Create an animation sprite on a layer or group and return its layer/sprite handle.
     /// </summary>
     /// <param name="options">Create an animation sprite.</param>
     /// <returns>The new animation handle</returns>
@@ -113,7 +113,17 @@ public sealed class Layer
     }
 
     /// <summary>
-    /// The new sample handle
+    /// Create a nested child group under this layer or group and return its handle.
+    /// </summary>
+    /// <returns>The new group handle</returns>
+    public Group CreateGroup()
+    {
+        var handle = api.CreateGroup(new Model.GroupRequest(this.handle));
+        return new Group(new GroupAPI(this.api.Client, this.api.AsynchronousClient, this.api.Configuration), this.sprites, this.animations, this.samples, handle.Layer);
+    }
+
+    /// <summary>
+    /// Create a sound sample on a layer or group and return its layer/sample handle.
     /// </summary>
     /// <param name="Path">The sample path (relative to the mapset).</param>
     /// <param name="Time">The sample time in milliseconds.</param>
@@ -122,7 +132,7 @@ public sealed class Layer
         this.CreateSample(new CreateSampleOptions { Path = Path, Time = Time });
 
     /// <summary>
-    /// The new sample handle
+    /// Create a sound sample on a layer or group and return its layer/sample handle.
     /// </summary>
     /// <param name="Path">The sample path (relative to the mapset).</param>
     /// <param name="Time">The sample time in milliseconds.</param>
@@ -132,7 +142,7 @@ public sealed class Layer
         this.CreateSample(new CreateSampleOptions { Path = Path, Time = Time, Volume = Volume });
 
     /// <summary>
-    /// The new sample handle
+    /// Create a sound sample on a layer or group and return its layer/sample handle.
     /// </summary>
     /// <param name="Path">The sample path (relative to the mapset).</param>
     /// <param name="Time">The sample time in milliseconds.</param>
@@ -143,7 +153,7 @@ public sealed class Layer
         this.CreateSample(new CreateSampleOptions { Path = Path, Time = Time, Volume = Volume, Layer = Layer });
 
     /// <summary>
-    /// The new sample handle
+    /// Create a sound sample on a layer or group and return its layer/sample handle.
     /// </summary>
     /// <param name="options">Create a sound sample on a layer.</param>
     /// <returns>The new sample handle</returns>
@@ -154,17 +164,7 @@ public sealed class Layer
     }
 
     /// <summary>
-    /// The new segment handle
-    /// </summary>
-    /// <returns>The new segment handle</returns>
-    public Layer CreateSegment()
-    {
-        var handle = api.CreateSegment(new Model.SegmentRequest(this.handle));
-        return new Layer(this.api, this.sprites, this.animations, this.samples, handle.Layer);
-    }
-
-    /// <summary>
-    /// The new sprite handle
+    /// Create a sprite on a layer or group and return its layer/sprite handle.
     /// </summary>
     /// <param name="Path">The texture path (relative to the mapset).</param>
     /// <param name="Origin">The sprite anchor origin.</param>
@@ -173,7 +173,7 @@ public sealed class Layer
         this.CreateSprite(new CreateSpriteOptions { Path = Path, Origin = Origin });
 
     /// <summary>
-    /// The new sprite handle
+    /// Create a sprite on a layer or group and return its layer/sprite handle.
     /// </summary>
     /// <param name="Path">The texture path (relative to the mapset).</param>
     /// <param name="Origin">The sprite anchor origin.</param>
@@ -183,7 +183,7 @@ public sealed class Layer
         this.CreateSprite(new CreateSpriteOptions { Path = Path, Origin = Origin, Position = Position });
 
     /// <summary>
-    /// The new sprite handle
+    /// Create a sprite on a layer or group and return its layer/sprite handle.
     /// </summary>
     /// <param name="Path">The texture path (relative to the mapset).</param>
     /// <param name="Origin">The sprite anchor origin.</param>
@@ -194,7 +194,7 @@ public sealed class Layer
         this.CreateSprite(new CreateSpriteOptions { Path = Path, Origin = Origin, Position = Position, Layer = Layer });
 
     /// <summary>
-    /// The new sprite handle
+    /// Create a sprite on a layer or group and return its layer/sprite handle.
     /// </summary>
     /// <param name="options">Create a sprite.</param>
     /// <returns>The new sprite handle</returns>
@@ -205,68 +205,68 @@ public sealed class Layer
     }
 
     /// <summary>
-    /// The remaining top-level layer count
+    /// Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
     /// </summary>
     /// <returns>The remaining top-level layer count</returns>
-    public int Discard() => api.Discard(new Model.SegmentRequest(this.handle)).LayerCount;
+    public int Discard() => api.Discard(new Model.GroupRequest(this.handle)).LayerCount;
 
     /// <summary>
-    /// Whether the sprite was discarded
+    /// Exclude a sprite from storyboard output and report whether it existed.
     /// </summary>
     /// <param name="sprite">The sprite handle.</param>
     /// <returns>Whether the sprite was discarded</returns>
     public bool DiscardSprite(int sprite) => api.DiscardSprite(new Model.HandleRequest(this.handle, sprite)).Value;
 
     /// <summary>
-    /// The segment's indexes and bounds
+    /// Return the layer or group's recorded depth indexes with their lowest and highest bounds.
     /// </summary>
-    /// <returns>The segment's indexes and bounds</returns>
-    public Model.SegmentIndexesResult Indexes() => api.Indexes(new Model.SegmentRequest(this.handle));
+    /// <returns>The layer or group's indexes and bounds</returns>
+    public Model.GroupIndexesResult Indexes() => api.Indexes(new Model.GroupRequest(this.handle));
 
     /// <summary>
-    /// Acknowledged
+    /// Move the layer or group first among its siblings so it draws below them.
     /// </summary>
     public Layer MoveToBottom()
     {
-        api.MoveToBottom(new Model.SegmentRequest(this.handle));
+        api.MoveToBottom(new Model.GroupRequest(this.handle));
         return this;
     }
 
     /// <summary>
-    /// Acknowledged
+    /// Move the layer or group last among its siblings so it draws above them.
     /// </summary>
     public Layer MoveToTop()
     {
-        api.MoveToTop(new Model.SegmentRequest(this.handle));
+        api.MoveToTop(new Model.GroupRequest(this.handle));
         return this;
     }
 
     /// <summary>
-    /// Acknowledged
+    /// Set whether the layer or group emits its children in reverse depth order.
     /// </summary>
     /// <param name="Value">Whether children are emitted in reverse order.</param>
     public Layer ReverseDepth(bool Value) =>
-        this.ReverseDepth(new SegmentReverseDepthOptions { Value = Value });
+        this.ReverseDepth(new GroupReverseDepthOptions { Value = Value });
 
     /// <summary>
-    /// Acknowledged
+    /// Set whether the layer or group emits its children in reverse depth order.
     /// </summary>
-    /// <param name="options">Set a segment's reverse-depth flag.</param>
-    public Layer ReverseDepth(SegmentReverseDepthOptions options)
+    /// <param name="options">Set a group's reverse-depth flag.</param>
+    public Layer ReverseDepth(GroupReverseDepthOptions options)
     {
-        api.ReverseDepth(new Model.SegmentReverseDepthRequest(this.handle, options.Value));
+        api.ReverseDepth(new Model.GroupReverseDepthRequest(this.handle, options.Value));
         return this;
     }
 
     /// <summary>
-    /// The layer's sound samples
+    /// Return the sound samples attached to the layer or group.
     /// </summary>
-    /// <returns>The layer's sound samples</returns>
-    public Model.SamplesResult Samples() => api.Samples(new Model.SegmentRequest(this.handle));
+    /// <returns>The layer or group's sound samples</returns>
+    public Model.SamplesResult Samples() => api.Samples(new Model.GroupRequest(this.handle));
 
     /// <summary>
-    /// The layer's sprites
+    /// Return the sprites attached to the layer or group.
     /// </summary>
-    /// <returns>The layer's sprites</returns>
-    public Model.SpritesResult Sprites() => api.Sprites(new Model.SegmentRequest(this.handle));
+    /// <returns>The layer or group's sprites</returns>
+    public Model.SpritesResult Sprites() => api.Sprites(new Model.GroupRequest(this.handle));
 }

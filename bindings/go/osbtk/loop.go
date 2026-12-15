@@ -37,7 +37,9 @@ func (r LoopAPIDetectRequest) Execute() (*LoopDetectResult, *http.Response, erro
 }
 
 /*
-Detect The detected loop period, if any
+Detect Detect a repeating loop period in a channel or sample sequence.
+
+Detect a repeating loop period in a channel or sample sequence.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return LoopAPIDetectRequest

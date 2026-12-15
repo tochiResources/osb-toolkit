@@ -52,6 +52,7 @@ const runtime = new Set([
   'Generator',
   'Helpers',
   'Layer',
+  'Group',
   'Sprite',
   'Scene2d',
   'Scene3d',
@@ -112,7 +113,7 @@ export function readOperations(spec: any): Map<string, Operation[]> {
 
 /**
  * Whether a request property is owned by a handle-bound osbClient class rather than
- * passed by the consumer: the segment/sprite handles themselves. A `layer`
+ * passed by the consumer: the layer/group/sprite handles themselves. A `layer`
  * *name* is a value prop and stays.
  */
 export function isBindingProperty(name: string, schema: any): boolean {
@@ -249,6 +250,7 @@ export type ResultKind =
   | 'animation'
   | 'sample'
   | 'layerObject'
+  | 'groupObject'
   | 'raw';
 
 export interface ResultInfo {
@@ -272,17 +274,18 @@ const resultAdapters: Record<string, { kind: ResultKind; property: string }> = {
   OptionalPointResult: { kind: 'point', property: 'point' },
   HelperResult: { kind: 'unknown', property: 'value' },
   LayerHandle: { kind: 'layer', property: 'layer' },
-  SegmentCleanResult: { kind: 'int', property: 'removed' },
-  SegmentDiscardResult: { kind: 'int', property: 'layerCount' },
+  GroupCleanResult: { kind: 'int', property: 'removed' },
+  GroupDiscardResult: { kind: 'int', property: 'layerCount' },
   ImportOsbResult: { kind: 'int', property: 'spriteCount' },
 };
 
 export function osbClientResultInfo(tag: string, op: Operation): ResultInfo {
-  if (tag === 'Layer' && op.name === 'createSprite') return { kind: 'sprite' };
-  if (tag === 'Layer' && op.name === 'createAnimation') return { kind: 'animation' };
-  if (tag === 'Layer' && op.name === 'createSample') return { kind: 'sample' };
+  const layerBound = tag === 'Layer' || tag === 'Group';
+  if (layerBound && op.name === 'createSprite') return { kind: 'sprite' };
+  if (layerBound && op.name === 'createAnimation') return { kind: 'animation' };
+  if (layerBound && op.name === 'createSample') return { kind: 'sample' };
   if (tag === 'Sample' && op.name === 'create') return { kind: 'sample' };
-  if (tag === 'Layer' && op.name === 'createSegment') return { kind: 'layerObject' };
+  if (layerBound && op.name === 'createGroup') return { kind: 'groupObject' };
   if (!op.result) return { kind: 'void' };
   if (op.resultArray) return { kind: 'raw', raw: op.result, array: true };
   const adapter = resultAdapters[op.result];
@@ -330,6 +333,7 @@ export function optionsDescription(option: OptionModel): string {
 
 /** The friendly positional order for the most-used options. */
 const preferredOrder: Record<string, string[]> = {
+  LayerHandleRequest: ['name', 'osbLayer'],
   CreateSpriteRequest: ['path', 'origin', 'position', 'layer'],
   CreateAnimationRequest: [
     'path',
@@ -342,6 +346,7 @@ const preferredOrder: Record<string, string[]> = {
   ],
   CreateSampleRequest: ['path', 'time', 'volume', 'layer'],
   CommandRequest: ['kind', 'startTime', 'endTime', 'easing', 'start', 'end', 'parameter'],
+  GroupCommandRequest: ['kind', 'startTime', 'endTime', 'easing', 'start', 'end', 'parameter'],
   ArcRequest: ['center', 'radius', 'startAngle', 'sweepAngle', 'count'],
   EllipseRequest: ['center', 'radiusX', 'radiusY', 'count'],
   EasingValueRequest: ['easing', 't', 'cubicBezier'],

@@ -144,8 +144,8 @@ public class ControlPointAPI {
     }
 
     /**
-     * The BPM for the control point
-     * 
+     * Return the control point&#39;s effective beats per minute.
+     * Return the control point&#39;s effective beats per minute.
      * @param controlPointValueRequest  (required)
      * @return ScalarResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -162,8 +162,8 @@ public class ControlPointAPI {
     }
 
     /**
-     * The BPM for the control point
-     * 
+     * Return the control point&#39;s effective beats per minute.
+     * Return the control point&#39;s effective beats per minute.
      * @param controlPointValueRequest  (required)
      * @return ApiResponse&lt;ScalarResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -181,8 +181,8 @@ public class ControlPointAPI {
     }
 
     /**
-     * The BPM for the control point (asynchronously)
-     * 
+     * Return the control point&#39;s effective beats per minute. (asynchronously)
+     * Return the control point&#39;s effective beats per minute.
      * @param controlPointValueRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -271,8 +271,8 @@ public class ControlPointAPI {
     }
 
     /**
-     * Whether the control point is inherited
-     * 
+     * Return whether the control point is inherited rather than a red timing point.
+     * Return whether the control point is inherited rather than a red timing point.
      * @param controlPointValueRequest  (required)
      * @return BoolResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -289,8 +289,8 @@ public class ControlPointAPI {
     }
 
     /**
-     * Whether the control point is inherited
-     * 
+     * Return whether the control point is inherited rather than a red timing point.
+     * Return whether the control point is inherited rather than a red timing point.
      * @param controlPointValueRequest  (required)
      * @return ApiResponse&lt;BoolResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -308,8 +308,8 @@ public class ControlPointAPI {
     }
 
     /**
-     * Whether the control point is inherited (asynchronously)
-     * 
+     * Return whether the control point is inherited rather than a red timing point. (asynchronously)
+     * Return whether the control point is inherited rather than a red timing point.
      * @param controlPointValueRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

@@ -37,7 +37,7 @@ public final class Command {
     }
 
     /**
-     * The Command.alignCommands helper result
+     * Snap command times to a beat grid and quantize scalar values to a step.
      *
      * @param commands The input commands.
      *
@@ -48,7 +48,7 @@ public final class Command {
     }
 
     /**
-     * The Command.alignCommands helper result
+     * Snap command times to a beat grid and quantize scalar values to a step.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -60,7 +60,7 @@ public final class Command {
     }
 
     /**
-     * The Command.alignCommands helper result
+     * Snap command times to a beat grid and quantize scalar values to a step.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -73,7 +73,7 @@ public final class Command {
     }
 
     /**
-     * The Command.alignCommands helper result
+     * Snap command times to a beat grid and quantize scalar values to a step.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -87,7 +87,7 @@ public final class Command {
     }
 
     /**
-     * The Command.alignCommands helper result
+     * Snap command times to a beat grid and quantize scalar values to a step.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -102,7 +102,7 @@ public final class Command {
     }
 
     /**
-     * The Command.alignCommands helper result
+     * Snap command times to a beat grid and quantize scalar values to a step.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -118,7 +118,7 @@ public final class Command {
     }
 
     /**
-     * The Command.alignCommands helper result
+     * Snap command times to a beat grid and quantize scalar values to a step.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -135,7 +135,7 @@ public final class Command {
     }
 
     /**
-     * The Command.alignCommands helper result
+     * Snap command times to a beat grid and quantize scalar values to a step.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -153,7 +153,7 @@ public final class Command {
     }
 
     /**
-     * The Command.alignCommands helper result
+     * Snap command times to a beat grid and quantize scalar values to a step.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -172,7 +172,7 @@ public final class Command {
     }
 
     /**
-     * The Command.alignCommands helper result
+     * Snap command times to a beat grid and quantize scalar values to a step.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -192,7 +192,7 @@ public final class Command {
     }
 
     /**
-     * The Command.alignCommands helper result
+     * Snap command times to a beat grid and quantize scalar values to a step.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -213,7 +213,7 @@ public final class Command {
     }
 
     /**
-     * The Command.alignCommands helper result
+     * Snap command times to a beat grid and quantize scalar values to a step.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -235,7 +235,7 @@ public final class Command {
     }
 
     /**
-     * The Command.alignCommands helper result
+     * Snap command times to a beat grid and quantize scalar values to a step.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -258,7 +258,7 @@ public final class Command {
     }
 
     /**
-     * The Command.alignCommands helper result
+     * Snap command times to a beat grid and quantize scalar values to a step.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -282,7 +282,7 @@ public final class Command {
     }
 
     /**
-     * The Command.alignCommands helper result
+     * Snap command times to a beat grid and quantize scalar values to a step.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -307,7 +307,7 @@ public final class Command {
     }
 
     /**
-     * The Command.alignCommands helper result
+     * Snap command times to a beat grid and quantize scalar values to a step.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -333,7 +333,7 @@ public final class Command {
     }
 
     /**
-     * The Command.alignCommands helper result
+     * Snap command times to a beat grid and quantize scalar values to a step.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -360,7 +360,7 @@ public final class Command {
     }
 
     /**
-     * The Command.alignCommands helper result
+     * Snap command times to a beat grid and quantize scalar values to a step.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -388,7 +388,7 @@ public final class Command {
     }
 
     /**
-     * The Command.alignCommands helper result
+     * Snap command times to a beat grid and quantize scalar values to a step.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -417,7 +417,7 @@ public final class Command {
     }
 
     /**
-     * The Command.alignCommands helper result
+     * Snap command times to a beat grid and quantize scalar values to a step.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -447,7 +447,7 @@ public final class Command {
     }
 
     /**
-     * The Command.alignCommands helper result
+     * Snap command times to a beat grid and quantize scalar values to a step.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -478,7 +478,7 @@ public final class Command {
     }
 
     /**
-     * The Command.alignCommands helper result
+     * Snap command times to a beat grid and quantize scalar values to a step.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -510,7 +510,7 @@ public final class Command {
     }
 
     /**
-     * The Command.alignCommands helper result
+     * Snap command times to a beat grid and quantize scalar values to a step.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -543,7 +543,7 @@ public final class Command {
     }
 
     /**
-     * The Command.alignCommands helper result
+     * Snap command times to a beat grid and quantize scalar values to a step.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -577,7 +577,7 @@ public final class Command {
     }
 
     /**
-     * The Command.alignCommands helper result
+     * Snap command times to a beat grid and quantize scalar values to a step.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -612,7 +612,7 @@ public final class Command {
     }
 
     /**
-     * The Command.alignCommands helper result
+     * Snap command times to a beat grid and quantize scalar values to a step.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -648,7 +648,7 @@ public final class Command {
     }
 
     /**
-     * The Command.alignCommands helper result
+     * Snap command times to a beat grid and quantize scalar values to a step.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -685,7 +685,7 @@ public final class Command {
     }
 
     /**
-     * The Command.alignCommands helper result
+     * Snap command times to a beat grid and quantize scalar values to a step.
      *
      * @param options A 2D command helper's typed input.
      *
@@ -723,7 +723,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyBezier helper result
+     * Re-ease command spans using a cubic-bezier control curve.
      *
      * @param commands The input commands.
      *
@@ -734,7 +734,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyBezier helper result
+     * Re-ease command spans using a cubic-bezier control curve.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -746,7 +746,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyBezier helper result
+     * Re-ease command spans using a cubic-bezier control curve.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -759,7 +759,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyBezier helper result
+     * Re-ease command spans using a cubic-bezier control curve.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -773,7 +773,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyBezier helper result
+     * Re-ease command spans using a cubic-bezier control curve.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -788,7 +788,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyBezier helper result
+     * Re-ease command spans using a cubic-bezier control curve.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -804,7 +804,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyBezier helper result
+     * Re-ease command spans using a cubic-bezier control curve.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -821,7 +821,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyBezier helper result
+     * Re-ease command spans using a cubic-bezier control curve.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -839,7 +839,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyBezier helper result
+     * Re-ease command spans using a cubic-bezier control curve.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -858,7 +858,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyBezier helper result
+     * Re-ease command spans using a cubic-bezier control curve.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -878,7 +878,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyBezier helper result
+     * Re-ease command spans using a cubic-bezier control curve.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -899,7 +899,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyBezier helper result
+     * Re-ease command spans using a cubic-bezier control curve.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -921,7 +921,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyBezier helper result
+     * Re-ease command spans using a cubic-bezier control curve.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -944,7 +944,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyBezier helper result
+     * Re-ease command spans using a cubic-bezier control curve.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -968,7 +968,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyBezier helper result
+     * Re-ease command spans using a cubic-bezier control curve.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -993,7 +993,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyBezier helper result
+     * Re-ease command spans using a cubic-bezier control curve.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1019,7 +1019,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyBezier helper result
+     * Re-ease command spans using a cubic-bezier control curve.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1046,7 +1046,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyBezier helper result
+     * Re-ease command spans using a cubic-bezier control curve.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1074,7 +1074,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyBezier helper result
+     * Re-ease command spans using a cubic-bezier control curve.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1103,7 +1103,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyBezier helper result
+     * Re-ease command spans using a cubic-bezier control curve.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1133,7 +1133,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyBezier helper result
+     * Re-ease command spans using a cubic-bezier control curve.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1164,7 +1164,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyBezier helper result
+     * Re-ease command spans using a cubic-bezier control curve.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1196,7 +1196,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyBezier helper result
+     * Re-ease command spans using a cubic-bezier control curve.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1229,7 +1229,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyBezier helper result
+     * Re-ease command spans using a cubic-bezier control curve.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1263,7 +1263,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyBezier helper result
+     * Re-ease command spans using a cubic-bezier control curve.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1298,7 +1298,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyBezier helper result
+     * Re-ease command spans using a cubic-bezier control curve.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1334,7 +1334,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyBezier helper result
+     * Re-ease command spans using a cubic-bezier control curve.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1371,7 +1371,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyBezier helper result
+     * Re-ease command spans using a cubic-bezier control curve.
      *
      * @param options A 2D command helper's typed input.
      *
@@ -1409,7 +1409,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyEasing helper result
+     * Re-ease command spans using the requested easing function.
      *
      * @param commands The input commands.
      *
@@ -1420,7 +1420,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyEasing helper result
+     * Re-ease command spans using the requested easing function.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1432,7 +1432,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyEasing helper result
+     * Re-ease command spans using the requested easing function.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1445,7 +1445,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyEasing helper result
+     * Re-ease command spans using the requested easing function.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1459,7 +1459,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyEasing helper result
+     * Re-ease command spans using the requested easing function.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1474,7 +1474,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyEasing helper result
+     * Re-ease command spans using the requested easing function.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1490,7 +1490,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyEasing helper result
+     * Re-ease command spans using the requested easing function.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1507,7 +1507,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyEasing helper result
+     * Re-ease command spans using the requested easing function.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1525,7 +1525,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyEasing helper result
+     * Re-ease command spans using the requested easing function.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1544,7 +1544,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyEasing helper result
+     * Re-ease command spans using the requested easing function.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1564,7 +1564,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyEasing helper result
+     * Re-ease command spans using the requested easing function.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1585,7 +1585,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyEasing helper result
+     * Re-ease command spans using the requested easing function.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1607,7 +1607,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyEasing helper result
+     * Re-ease command spans using the requested easing function.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1630,7 +1630,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyEasing helper result
+     * Re-ease command spans using the requested easing function.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1654,7 +1654,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyEasing helper result
+     * Re-ease command spans using the requested easing function.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1679,7 +1679,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyEasing helper result
+     * Re-ease command spans using the requested easing function.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1705,7 +1705,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyEasing helper result
+     * Re-ease command spans using the requested easing function.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1732,7 +1732,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyEasing helper result
+     * Re-ease command spans using the requested easing function.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1760,7 +1760,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyEasing helper result
+     * Re-ease command spans using the requested easing function.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1789,7 +1789,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyEasing helper result
+     * Re-ease command spans using the requested easing function.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1819,7 +1819,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyEasing helper result
+     * Re-ease command spans using the requested easing function.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1850,7 +1850,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyEasing helper result
+     * Re-ease command spans using the requested easing function.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1882,7 +1882,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyEasing helper result
+     * Re-ease command spans using the requested easing function.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1915,7 +1915,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyEasing helper result
+     * Re-ease command spans using the requested easing function.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1949,7 +1949,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyEasing helper result
+     * Re-ease command spans using the requested easing function.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -1984,7 +1984,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyEasing helper result
+     * Re-ease command spans using the requested easing function.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2020,7 +2020,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyEasing helper result
+     * Re-ease command spans using the requested easing function.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2057,7 +2057,7 @@ public final class Command {
     }
 
     /**
-     * The Command.applyEasing helper result
+     * Re-ease command spans using the requested easing function.
      *
      * @param options A 2D command helper's typed input.
      *
@@ -2095,7 +2095,7 @@ public final class Command {
     }
 
     /**
-     * The command helper result
+     * Dispatch a raw storyboard command helper by name.
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
@@ -2106,7 +2106,7 @@ public final class Command {
     }
 
     /**
-     * The command helper result
+     * Dispatch a raw storyboard command helper by name.
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
@@ -2118,7 +2118,7 @@ public final class Command {
     }
 
     /**
-     * The command helper result
+     * Dispatch a raw storyboard command helper by name.
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
@@ -2131,7 +2131,7 @@ public final class Command {
     }
 
     /**
-     * The Command.duplicateCommands helper result
+     * Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
      * @param commands The input commands.
      *
@@ -2142,7 +2142,7 @@ public final class Command {
     }
 
     /**
-     * The Command.duplicateCommands helper result
+     * Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2154,7 +2154,7 @@ public final class Command {
     }
 
     /**
-     * The Command.duplicateCommands helper result
+     * Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2167,7 +2167,7 @@ public final class Command {
     }
 
     /**
-     * The Command.duplicateCommands helper result
+     * Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2181,7 +2181,7 @@ public final class Command {
     }
 
     /**
-     * The Command.duplicateCommands helper result
+     * Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2196,7 +2196,7 @@ public final class Command {
     }
 
     /**
-     * The Command.duplicateCommands helper result
+     * Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2212,7 +2212,7 @@ public final class Command {
     }
 
     /**
-     * The Command.duplicateCommands helper result
+     * Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2229,7 +2229,7 @@ public final class Command {
     }
 
     /**
-     * The Command.duplicateCommands helper result
+     * Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2247,7 +2247,7 @@ public final class Command {
     }
 
     /**
-     * The Command.duplicateCommands helper result
+     * Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2266,7 +2266,7 @@ public final class Command {
     }
 
     /**
-     * The Command.duplicateCommands helper result
+     * Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2286,7 +2286,7 @@ public final class Command {
     }
 
     /**
-     * The Command.duplicateCommands helper result
+     * Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2307,7 +2307,7 @@ public final class Command {
     }
 
     /**
-     * The Command.duplicateCommands helper result
+     * Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2329,7 +2329,7 @@ public final class Command {
     }
 
     /**
-     * The Command.duplicateCommands helper result
+     * Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2352,7 +2352,7 @@ public final class Command {
     }
 
     /**
-     * The Command.duplicateCommands helper result
+     * Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2376,7 +2376,7 @@ public final class Command {
     }
 
     /**
-     * The Command.duplicateCommands helper result
+     * Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2401,7 +2401,7 @@ public final class Command {
     }
 
     /**
-     * The Command.duplicateCommands helper result
+     * Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2427,7 +2427,7 @@ public final class Command {
     }
 
     /**
-     * The Command.duplicateCommands helper result
+     * Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2454,7 +2454,7 @@ public final class Command {
     }
 
     /**
-     * The Command.duplicateCommands helper result
+     * Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2482,7 +2482,7 @@ public final class Command {
     }
 
     /**
-     * The Command.duplicateCommands helper result
+     * Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2511,7 +2511,7 @@ public final class Command {
     }
 
     /**
-     * The Command.duplicateCommands helper result
+     * Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2541,7 +2541,7 @@ public final class Command {
     }
 
     /**
-     * The Command.duplicateCommands helper result
+     * Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2572,7 +2572,7 @@ public final class Command {
     }
 
     /**
-     * The Command.duplicateCommands helper result
+     * Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2604,7 +2604,7 @@ public final class Command {
     }
 
     /**
-     * The Command.duplicateCommands helper result
+     * Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2637,7 +2637,7 @@ public final class Command {
     }
 
     /**
-     * The Command.duplicateCommands helper result
+     * Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2671,7 +2671,7 @@ public final class Command {
     }
 
     /**
-     * The Command.duplicateCommands helper result
+     * Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2706,7 +2706,7 @@ public final class Command {
     }
 
     /**
-     * The Command.duplicateCommands helper result
+     * Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2742,7 +2742,7 @@ public final class Command {
     }
 
     /**
-     * The Command.duplicateCommands helper result
+     * Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2779,7 +2779,7 @@ public final class Command {
     }
 
     /**
-     * The Command.duplicateCommands helper result
+     * Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
      * @param options A 2D command helper's typed input.
      *
@@ -2817,7 +2817,7 @@ public final class Command {
     }
 
     /**
-     * The Command.filterCommands helper result
+     * Keep only commands matching the kind or time range.
      *
      * @param commands The input commands.
      *
@@ -2828,7 +2828,7 @@ public final class Command {
     }
 
     /**
-     * The Command.filterCommands helper result
+     * Keep only commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2840,7 +2840,7 @@ public final class Command {
     }
 
     /**
-     * The Command.filterCommands helper result
+     * Keep only commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2853,7 +2853,7 @@ public final class Command {
     }
 
     /**
-     * The Command.filterCommands helper result
+     * Keep only commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2867,7 +2867,7 @@ public final class Command {
     }
 
     /**
-     * The Command.filterCommands helper result
+     * Keep only commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2882,7 +2882,7 @@ public final class Command {
     }
 
     /**
-     * The Command.filterCommands helper result
+     * Keep only commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2898,7 +2898,7 @@ public final class Command {
     }
 
     /**
-     * The Command.filterCommands helper result
+     * Keep only commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2915,7 +2915,7 @@ public final class Command {
     }
 
     /**
-     * The Command.filterCommands helper result
+     * Keep only commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2933,7 +2933,7 @@ public final class Command {
     }
 
     /**
-     * The Command.filterCommands helper result
+     * Keep only commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2952,7 +2952,7 @@ public final class Command {
     }
 
     /**
-     * The Command.filterCommands helper result
+     * Keep only commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2972,7 +2972,7 @@ public final class Command {
     }
 
     /**
-     * The Command.filterCommands helper result
+     * Keep only commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -2993,7 +2993,7 @@ public final class Command {
     }
 
     /**
-     * The Command.filterCommands helper result
+     * Keep only commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3015,7 +3015,7 @@ public final class Command {
     }
 
     /**
-     * The Command.filterCommands helper result
+     * Keep only commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3038,7 +3038,7 @@ public final class Command {
     }
 
     /**
-     * The Command.filterCommands helper result
+     * Keep only commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3062,7 +3062,7 @@ public final class Command {
     }
 
     /**
-     * The Command.filterCommands helper result
+     * Keep only commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3087,7 +3087,7 @@ public final class Command {
     }
 
     /**
-     * The Command.filterCommands helper result
+     * Keep only commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3113,7 +3113,7 @@ public final class Command {
     }
 
     /**
-     * The Command.filterCommands helper result
+     * Keep only commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3140,7 +3140,7 @@ public final class Command {
     }
 
     /**
-     * The Command.filterCommands helper result
+     * Keep only commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3168,7 +3168,7 @@ public final class Command {
     }
 
     /**
-     * The Command.filterCommands helper result
+     * Keep only commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3197,7 +3197,7 @@ public final class Command {
     }
 
     /**
-     * The Command.filterCommands helper result
+     * Keep only commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3227,7 +3227,7 @@ public final class Command {
     }
 
     /**
-     * The Command.filterCommands helper result
+     * Keep only commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3258,7 +3258,7 @@ public final class Command {
     }
 
     /**
-     * The Command.filterCommands helper result
+     * Keep only commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3290,7 +3290,7 @@ public final class Command {
     }
 
     /**
-     * The Command.filterCommands helper result
+     * Keep only commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3323,7 +3323,7 @@ public final class Command {
     }
 
     /**
-     * The Command.filterCommands helper result
+     * Keep only commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3357,7 +3357,7 @@ public final class Command {
     }
 
     /**
-     * The Command.filterCommands helper result
+     * Keep only commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3392,7 +3392,7 @@ public final class Command {
     }
 
     /**
-     * The Command.filterCommands helper result
+     * Keep only commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3428,7 +3428,7 @@ public final class Command {
     }
 
     /**
-     * The Command.filterCommands helper result
+     * Keep only commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3465,7 +3465,7 @@ public final class Command {
     }
 
     /**
-     * The Command.filterCommands helper result
+     * Keep only commands matching the kind or time range.
      *
      * @param options A 2D command helper's typed input.
      *
@@ -3503,7 +3503,7 @@ public final class Command {
     }
 
     /**
-     * The Command.flattenCommands helper result
+     * Collapse commands to a single constant span using the chosen flatten mode.
      *
      * @param commands The input commands.
      *
@@ -3514,7 +3514,7 @@ public final class Command {
     }
 
     /**
-     * The Command.flattenCommands helper result
+     * Collapse commands to a single constant span using the chosen flatten mode.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3526,7 +3526,7 @@ public final class Command {
     }
 
     /**
-     * The Command.flattenCommands helper result
+     * Collapse commands to a single constant span using the chosen flatten mode.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3539,7 +3539,7 @@ public final class Command {
     }
 
     /**
-     * The Command.flattenCommands helper result
+     * Collapse commands to a single constant span using the chosen flatten mode.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3553,7 +3553,7 @@ public final class Command {
     }
 
     /**
-     * The Command.flattenCommands helper result
+     * Collapse commands to a single constant span using the chosen flatten mode.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3568,7 +3568,7 @@ public final class Command {
     }
 
     /**
-     * The Command.flattenCommands helper result
+     * Collapse commands to a single constant span using the chosen flatten mode.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3584,7 +3584,7 @@ public final class Command {
     }
 
     /**
-     * The Command.flattenCommands helper result
+     * Collapse commands to a single constant span using the chosen flatten mode.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3601,7 +3601,7 @@ public final class Command {
     }
 
     /**
-     * The Command.flattenCommands helper result
+     * Collapse commands to a single constant span using the chosen flatten mode.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3619,7 +3619,7 @@ public final class Command {
     }
 
     /**
-     * The Command.flattenCommands helper result
+     * Collapse commands to a single constant span using the chosen flatten mode.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3638,7 +3638,7 @@ public final class Command {
     }
 
     /**
-     * The Command.flattenCommands helper result
+     * Collapse commands to a single constant span using the chosen flatten mode.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3658,7 +3658,7 @@ public final class Command {
     }
 
     /**
-     * The Command.flattenCommands helper result
+     * Collapse commands to a single constant span using the chosen flatten mode.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3679,7 +3679,7 @@ public final class Command {
     }
 
     /**
-     * The Command.flattenCommands helper result
+     * Collapse commands to a single constant span using the chosen flatten mode.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3701,7 +3701,7 @@ public final class Command {
     }
 
     /**
-     * The Command.flattenCommands helper result
+     * Collapse commands to a single constant span using the chosen flatten mode.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3724,7 +3724,7 @@ public final class Command {
     }
 
     /**
-     * The Command.flattenCommands helper result
+     * Collapse commands to a single constant span using the chosen flatten mode.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3748,7 +3748,7 @@ public final class Command {
     }
 
     /**
-     * The Command.flattenCommands helper result
+     * Collapse commands to a single constant span using the chosen flatten mode.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3773,7 +3773,7 @@ public final class Command {
     }
 
     /**
-     * The Command.flattenCommands helper result
+     * Collapse commands to a single constant span using the chosen flatten mode.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3799,7 +3799,7 @@ public final class Command {
     }
 
     /**
-     * The Command.flattenCommands helper result
+     * Collapse commands to a single constant span using the chosen flatten mode.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3826,7 +3826,7 @@ public final class Command {
     }
 
     /**
-     * The Command.flattenCommands helper result
+     * Collapse commands to a single constant span using the chosen flatten mode.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3854,7 +3854,7 @@ public final class Command {
     }
 
     /**
-     * The Command.flattenCommands helper result
+     * Collapse commands to a single constant span using the chosen flatten mode.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3883,7 +3883,7 @@ public final class Command {
     }
 
     /**
-     * The Command.flattenCommands helper result
+     * Collapse commands to a single constant span using the chosen flatten mode.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3913,7 +3913,7 @@ public final class Command {
     }
 
     /**
-     * The Command.flattenCommands helper result
+     * Collapse commands to a single constant span using the chosen flatten mode.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3944,7 +3944,7 @@ public final class Command {
     }
 
     /**
-     * The Command.flattenCommands helper result
+     * Collapse commands to a single constant span using the chosen flatten mode.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -3976,7 +3976,7 @@ public final class Command {
     }
 
     /**
-     * The Command.flattenCommands helper result
+     * Collapse commands to a single constant span using the chosen flatten mode.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4009,7 +4009,7 @@ public final class Command {
     }
 
     /**
-     * The Command.flattenCommands helper result
+     * Collapse commands to a single constant span using the chosen flatten mode.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4043,7 +4043,7 @@ public final class Command {
     }
 
     /**
-     * The Command.flattenCommands helper result
+     * Collapse commands to a single constant span using the chosen flatten mode.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4078,7 +4078,7 @@ public final class Command {
     }
 
     /**
-     * The Command.flattenCommands helper result
+     * Collapse commands to a single constant span using the chosen flatten mode.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4114,7 +4114,7 @@ public final class Command {
     }
 
     /**
-     * The Command.flattenCommands helper result
+     * Collapse commands to a single constant span using the chosen flatten mode.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4151,7 +4151,7 @@ public final class Command {
     }
 
     /**
-     * The Command.flattenCommands helper result
+     * Collapse commands to a single constant span using the chosen flatten mode.
      *
      * @param options A 2D command helper's typed input.
      *
@@ -4189,7 +4189,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mapCommands helper result
+     * Map scalar command values through a scale and offset transform.
      *
      * @param commands The input commands.
      *
@@ -4200,7 +4200,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mapCommands helper result
+     * Map scalar command values through a scale and offset transform.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4212,7 +4212,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mapCommands helper result
+     * Map scalar command values through a scale and offset transform.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4225,7 +4225,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mapCommands helper result
+     * Map scalar command values through a scale and offset transform.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4239,7 +4239,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mapCommands helper result
+     * Map scalar command values through a scale and offset transform.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4254,7 +4254,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mapCommands helper result
+     * Map scalar command values through a scale and offset transform.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4270,7 +4270,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mapCommands helper result
+     * Map scalar command values through a scale and offset transform.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4287,7 +4287,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mapCommands helper result
+     * Map scalar command values through a scale and offset transform.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4305,7 +4305,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mapCommands helper result
+     * Map scalar command values through a scale and offset transform.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4324,7 +4324,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mapCommands helper result
+     * Map scalar command values through a scale and offset transform.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4344,7 +4344,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mapCommands helper result
+     * Map scalar command values through a scale and offset transform.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4365,7 +4365,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mapCommands helper result
+     * Map scalar command values through a scale and offset transform.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4387,7 +4387,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mapCommands helper result
+     * Map scalar command values through a scale and offset transform.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4410,7 +4410,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mapCommands helper result
+     * Map scalar command values through a scale and offset transform.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4434,7 +4434,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mapCommands helper result
+     * Map scalar command values through a scale and offset transform.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4459,7 +4459,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mapCommands helper result
+     * Map scalar command values through a scale and offset transform.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4485,7 +4485,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mapCommands helper result
+     * Map scalar command values through a scale and offset transform.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4512,7 +4512,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mapCommands helper result
+     * Map scalar command values through a scale and offset transform.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4540,7 +4540,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mapCommands helper result
+     * Map scalar command values through a scale and offset transform.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4569,7 +4569,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mapCommands helper result
+     * Map scalar command values through a scale and offset transform.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4599,7 +4599,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mapCommands helper result
+     * Map scalar command values through a scale and offset transform.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4630,7 +4630,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mapCommands helper result
+     * Map scalar command values through a scale and offset transform.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4662,7 +4662,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mapCommands helper result
+     * Map scalar command values through a scale and offset transform.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4695,7 +4695,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mapCommands helper result
+     * Map scalar command values through a scale and offset transform.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4729,7 +4729,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mapCommands helper result
+     * Map scalar command values through a scale and offset transform.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4764,7 +4764,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mapCommands helper result
+     * Map scalar command values through a scale and offset transform.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4800,7 +4800,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mapCommands helper result
+     * Map scalar command values through a scale and offset transform.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4837,7 +4837,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mapCommands helper result
+     * Map scalar command values through a scale and offset transform.
      *
      * @param options A 2D command helper's typed input.
      *
@@ -4875,7 +4875,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mergeCommands helper result
+     * Merge adjacent continuous commands of the same kind within a tolerance.
      *
      * @param commands The input commands.
      *
@@ -4886,7 +4886,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mergeCommands helper result
+     * Merge adjacent continuous commands of the same kind within a tolerance.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4898,7 +4898,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mergeCommands helper result
+     * Merge adjacent continuous commands of the same kind within a tolerance.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4911,7 +4911,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mergeCommands helper result
+     * Merge adjacent continuous commands of the same kind within a tolerance.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4925,7 +4925,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mergeCommands helper result
+     * Merge adjacent continuous commands of the same kind within a tolerance.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4940,7 +4940,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mergeCommands helper result
+     * Merge adjacent continuous commands of the same kind within a tolerance.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4956,7 +4956,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mergeCommands helper result
+     * Merge adjacent continuous commands of the same kind within a tolerance.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4973,7 +4973,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mergeCommands helper result
+     * Merge adjacent continuous commands of the same kind within a tolerance.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -4991,7 +4991,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mergeCommands helper result
+     * Merge adjacent continuous commands of the same kind within a tolerance.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5010,7 +5010,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mergeCommands helper result
+     * Merge adjacent continuous commands of the same kind within a tolerance.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5030,7 +5030,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mergeCommands helper result
+     * Merge adjacent continuous commands of the same kind within a tolerance.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5051,7 +5051,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mergeCommands helper result
+     * Merge adjacent continuous commands of the same kind within a tolerance.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5073,7 +5073,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mergeCommands helper result
+     * Merge adjacent continuous commands of the same kind within a tolerance.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5096,7 +5096,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mergeCommands helper result
+     * Merge adjacent continuous commands of the same kind within a tolerance.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5120,7 +5120,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mergeCommands helper result
+     * Merge adjacent continuous commands of the same kind within a tolerance.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5145,7 +5145,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mergeCommands helper result
+     * Merge adjacent continuous commands of the same kind within a tolerance.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5171,7 +5171,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mergeCommands helper result
+     * Merge adjacent continuous commands of the same kind within a tolerance.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5198,7 +5198,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mergeCommands helper result
+     * Merge adjacent continuous commands of the same kind within a tolerance.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5226,7 +5226,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mergeCommands helper result
+     * Merge adjacent continuous commands of the same kind within a tolerance.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5255,7 +5255,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mergeCommands helper result
+     * Merge adjacent continuous commands of the same kind within a tolerance.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5285,7 +5285,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mergeCommands helper result
+     * Merge adjacent continuous commands of the same kind within a tolerance.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5316,7 +5316,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mergeCommands helper result
+     * Merge adjacent continuous commands of the same kind within a tolerance.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5348,7 +5348,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mergeCommands helper result
+     * Merge adjacent continuous commands of the same kind within a tolerance.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5381,7 +5381,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mergeCommands helper result
+     * Merge adjacent continuous commands of the same kind within a tolerance.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5415,7 +5415,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mergeCommands helper result
+     * Merge adjacent continuous commands of the same kind within a tolerance.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5450,7 +5450,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mergeCommands helper result
+     * Merge adjacent continuous commands of the same kind within a tolerance.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5486,7 +5486,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mergeCommands helper result
+     * Merge adjacent continuous commands of the same kind within a tolerance.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5523,7 +5523,7 @@ public final class Command {
     }
 
     /**
-     * The Command.mergeCommands helper result
+     * Merge adjacent continuous commands of the same kind within a tolerance.
      *
      * @param options A 2D command helper's typed input.
      *
@@ -5561,7 +5561,7 @@ public final class Command {
     }
 
     /**
-     * The Command.quantizeCommands helper result
+     * Round command times and scalar values to the requested steps.
      *
      * @param commands The input commands.
      *
@@ -5572,7 +5572,7 @@ public final class Command {
     }
 
     /**
-     * The Command.quantizeCommands helper result
+     * Round command times and scalar values to the requested steps.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5584,7 +5584,7 @@ public final class Command {
     }
 
     /**
-     * The Command.quantizeCommands helper result
+     * Round command times and scalar values to the requested steps.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5597,7 +5597,7 @@ public final class Command {
     }
 
     /**
-     * The Command.quantizeCommands helper result
+     * Round command times and scalar values to the requested steps.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5611,7 +5611,7 @@ public final class Command {
     }
 
     /**
-     * The Command.quantizeCommands helper result
+     * Round command times and scalar values to the requested steps.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5626,7 +5626,7 @@ public final class Command {
     }
 
     /**
-     * The Command.quantizeCommands helper result
+     * Round command times and scalar values to the requested steps.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5642,7 +5642,7 @@ public final class Command {
     }
 
     /**
-     * The Command.quantizeCommands helper result
+     * Round command times and scalar values to the requested steps.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5659,7 +5659,7 @@ public final class Command {
     }
 
     /**
-     * The Command.quantizeCommands helper result
+     * Round command times and scalar values to the requested steps.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5677,7 +5677,7 @@ public final class Command {
     }
 
     /**
-     * The Command.quantizeCommands helper result
+     * Round command times and scalar values to the requested steps.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5696,7 +5696,7 @@ public final class Command {
     }
 
     /**
-     * The Command.quantizeCommands helper result
+     * Round command times and scalar values to the requested steps.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5716,7 +5716,7 @@ public final class Command {
     }
 
     /**
-     * The Command.quantizeCommands helper result
+     * Round command times and scalar values to the requested steps.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5737,7 +5737,7 @@ public final class Command {
     }
 
     /**
-     * The Command.quantizeCommands helper result
+     * Round command times and scalar values to the requested steps.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5759,7 +5759,7 @@ public final class Command {
     }
 
     /**
-     * The Command.quantizeCommands helper result
+     * Round command times and scalar values to the requested steps.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5782,7 +5782,7 @@ public final class Command {
     }
 
     /**
-     * The Command.quantizeCommands helper result
+     * Round command times and scalar values to the requested steps.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5806,7 +5806,7 @@ public final class Command {
     }
 
     /**
-     * The Command.quantizeCommands helper result
+     * Round command times and scalar values to the requested steps.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5831,7 +5831,7 @@ public final class Command {
     }
 
     /**
-     * The Command.quantizeCommands helper result
+     * Round command times and scalar values to the requested steps.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5857,7 +5857,7 @@ public final class Command {
     }
 
     /**
-     * The Command.quantizeCommands helper result
+     * Round command times and scalar values to the requested steps.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5884,7 +5884,7 @@ public final class Command {
     }
 
     /**
-     * The Command.quantizeCommands helper result
+     * Round command times and scalar values to the requested steps.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5912,7 +5912,7 @@ public final class Command {
     }
 
     /**
-     * The Command.quantizeCommands helper result
+     * Round command times and scalar values to the requested steps.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5941,7 +5941,7 @@ public final class Command {
     }
 
     /**
-     * The Command.quantizeCommands helper result
+     * Round command times and scalar values to the requested steps.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -5971,7 +5971,7 @@ public final class Command {
     }
 
     /**
-     * The Command.quantizeCommands helper result
+     * Round command times and scalar values to the requested steps.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6002,7 +6002,7 @@ public final class Command {
     }
 
     /**
-     * The Command.quantizeCommands helper result
+     * Round command times and scalar values to the requested steps.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6034,7 +6034,7 @@ public final class Command {
     }
 
     /**
-     * The Command.quantizeCommands helper result
+     * Round command times and scalar values to the requested steps.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6067,7 +6067,7 @@ public final class Command {
     }
 
     /**
-     * The Command.quantizeCommands helper result
+     * Round command times and scalar values to the requested steps.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6101,7 +6101,7 @@ public final class Command {
     }
 
     /**
-     * The Command.quantizeCommands helper result
+     * Round command times and scalar values to the requested steps.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6136,7 +6136,7 @@ public final class Command {
     }
 
     /**
-     * The Command.quantizeCommands helper result
+     * Round command times and scalar values to the requested steps.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6172,7 +6172,7 @@ public final class Command {
     }
 
     /**
-     * The Command.quantizeCommands helper result
+     * Round command times and scalar values to the requested steps.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6209,7 +6209,7 @@ public final class Command {
     }
 
     /**
-     * The Command.quantizeCommands helper result
+     * Round command times and scalar values to the requested steps.
      *
      * @param options A 2D command helper's typed input.
      *
@@ -6247,7 +6247,7 @@ public final class Command {
     }
 
     /**
-     * The Command.randomizeCommands helper result
+     * Add seeded jitter to command endpoint values within a range.
      *
      * @param commands The input commands.
      *
@@ -6258,7 +6258,7 @@ public final class Command {
     }
 
     /**
-     * The Command.randomizeCommands helper result
+     * Add seeded jitter to command endpoint values within a range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6270,7 +6270,7 @@ public final class Command {
     }
 
     /**
-     * The Command.randomizeCommands helper result
+     * Add seeded jitter to command endpoint values within a range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6283,7 +6283,7 @@ public final class Command {
     }
 
     /**
-     * The Command.randomizeCommands helper result
+     * Add seeded jitter to command endpoint values within a range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6297,7 +6297,7 @@ public final class Command {
     }
 
     /**
-     * The Command.randomizeCommands helper result
+     * Add seeded jitter to command endpoint values within a range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6312,7 +6312,7 @@ public final class Command {
     }
 
     /**
-     * The Command.randomizeCommands helper result
+     * Add seeded jitter to command endpoint values within a range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6328,7 +6328,7 @@ public final class Command {
     }
 
     /**
-     * The Command.randomizeCommands helper result
+     * Add seeded jitter to command endpoint values within a range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6345,7 +6345,7 @@ public final class Command {
     }
 
     /**
-     * The Command.randomizeCommands helper result
+     * Add seeded jitter to command endpoint values within a range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6363,7 +6363,7 @@ public final class Command {
     }
 
     /**
-     * The Command.randomizeCommands helper result
+     * Add seeded jitter to command endpoint values within a range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6382,7 +6382,7 @@ public final class Command {
     }
 
     /**
-     * The Command.randomizeCommands helper result
+     * Add seeded jitter to command endpoint values within a range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6402,7 +6402,7 @@ public final class Command {
     }
 
     /**
-     * The Command.randomizeCommands helper result
+     * Add seeded jitter to command endpoint values within a range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6423,7 +6423,7 @@ public final class Command {
     }
 
     /**
-     * The Command.randomizeCommands helper result
+     * Add seeded jitter to command endpoint values within a range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6445,7 +6445,7 @@ public final class Command {
     }
 
     /**
-     * The Command.randomizeCommands helper result
+     * Add seeded jitter to command endpoint values within a range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6468,7 +6468,7 @@ public final class Command {
     }
 
     /**
-     * The Command.randomizeCommands helper result
+     * Add seeded jitter to command endpoint values within a range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6492,7 +6492,7 @@ public final class Command {
     }
 
     /**
-     * The Command.randomizeCommands helper result
+     * Add seeded jitter to command endpoint values within a range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6517,7 +6517,7 @@ public final class Command {
     }
 
     /**
-     * The Command.randomizeCommands helper result
+     * Add seeded jitter to command endpoint values within a range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6543,7 +6543,7 @@ public final class Command {
     }
 
     /**
-     * The Command.randomizeCommands helper result
+     * Add seeded jitter to command endpoint values within a range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6570,7 +6570,7 @@ public final class Command {
     }
 
     /**
-     * The Command.randomizeCommands helper result
+     * Add seeded jitter to command endpoint values within a range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6598,7 +6598,7 @@ public final class Command {
     }
 
     /**
-     * The Command.randomizeCommands helper result
+     * Add seeded jitter to command endpoint values within a range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6627,7 +6627,7 @@ public final class Command {
     }
 
     /**
-     * The Command.randomizeCommands helper result
+     * Add seeded jitter to command endpoint values within a range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6657,7 +6657,7 @@ public final class Command {
     }
 
     /**
-     * The Command.randomizeCommands helper result
+     * Add seeded jitter to command endpoint values within a range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6688,7 +6688,7 @@ public final class Command {
     }
 
     /**
-     * The Command.randomizeCommands helper result
+     * Add seeded jitter to command endpoint values within a range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6720,7 +6720,7 @@ public final class Command {
     }
 
     /**
-     * The Command.randomizeCommands helper result
+     * Add seeded jitter to command endpoint values within a range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6753,7 +6753,7 @@ public final class Command {
     }
 
     /**
-     * The Command.randomizeCommands helper result
+     * Add seeded jitter to command endpoint values within a range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6787,7 +6787,7 @@ public final class Command {
     }
 
     /**
-     * The Command.randomizeCommands helper result
+     * Add seeded jitter to command endpoint values within a range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6822,7 +6822,7 @@ public final class Command {
     }
 
     /**
-     * The Command.randomizeCommands helper result
+     * Add seeded jitter to command endpoint values within a range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6858,7 +6858,7 @@ public final class Command {
     }
 
     /**
-     * The Command.randomizeCommands helper result
+     * Add seeded jitter to command endpoint values within a range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6895,7 +6895,7 @@ public final class Command {
     }
 
     /**
-     * The Command.randomizeCommands helper result
+     * Add seeded jitter to command endpoint values within a range.
      *
      * @param options A 2D command helper's typed input.
      *
@@ -6933,7 +6933,7 @@ public final class Command {
     }
 
     /**
-     * The Command.removeCommands helper result
+     * Remove commands matching the kind or time range.
      *
      * @param commands The input commands.
      *
@@ -6944,7 +6944,7 @@ public final class Command {
     }
 
     /**
-     * The Command.removeCommands helper result
+     * Remove commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6956,7 +6956,7 @@ public final class Command {
     }
 
     /**
-     * The Command.removeCommands helper result
+     * Remove commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6969,7 +6969,7 @@ public final class Command {
     }
 
     /**
-     * The Command.removeCommands helper result
+     * Remove commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6983,7 +6983,7 @@ public final class Command {
     }
 
     /**
-     * The Command.removeCommands helper result
+     * Remove commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -6998,7 +6998,7 @@ public final class Command {
     }
 
     /**
-     * The Command.removeCommands helper result
+     * Remove commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7014,7 +7014,7 @@ public final class Command {
     }
 
     /**
-     * The Command.removeCommands helper result
+     * Remove commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7031,7 +7031,7 @@ public final class Command {
     }
 
     /**
-     * The Command.removeCommands helper result
+     * Remove commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7049,7 +7049,7 @@ public final class Command {
     }
 
     /**
-     * The Command.removeCommands helper result
+     * Remove commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7068,7 +7068,7 @@ public final class Command {
     }
 
     /**
-     * The Command.removeCommands helper result
+     * Remove commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7088,7 +7088,7 @@ public final class Command {
     }
 
     /**
-     * The Command.removeCommands helper result
+     * Remove commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7109,7 +7109,7 @@ public final class Command {
     }
 
     /**
-     * The Command.removeCommands helper result
+     * Remove commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7131,7 +7131,7 @@ public final class Command {
     }
 
     /**
-     * The Command.removeCommands helper result
+     * Remove commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7154,7 +7154,7 @@ public final class Command {
     }
 
     /**
-     * The Command.removeCommands helper result
+     * Remove commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7178,7 +7178,7 @@ public final class Command {
     }
 
     /**
-     * The Command.removeCommands helper result
+     * Remove commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7203,7 +7203,7 @@ public final class Command {
     }
 
     /**
-     * The Command.removeCommands helper result
+     * Remove commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7229,7 +7229,7 @@ public final class Command {
     }
 
     /**
-     * The Command.removeCommands helper result
+     * Remove commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7256,7 +7256,7 @@ public final class Command {
     }
 
     /**
-     * The Command.removeCommands helper result
+     * Remove commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7284,7 +7284,7 @@ public final class Command {
     }
 
     /**
-     * The Command.removeCommands helper result
+     * Remove commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7313,7 +7313,7 @@ public final class Command {
     }
 
     /**
-     * The Command.removeCommands helper result
+     * Remove commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7343,7 +7343,7 @@ public final class Command {
     }
 
     /**
-     * The Command.removeCommands helper result
+     * Remove commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7374,7 +7374,7 @@ public final class Command {
     }
 
     /**
-     * The Command.removeCommands helper result
+     * Remove commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7406,7 +7406,7 @@ public final class Command {
     }
 
     /**
-     * The Command.removeCommands helper result
+     * Remove commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7439,7 +7439,7 @@ public final class Command {
     }
 
     /**
-     * The Command.removeCommands helper result
+     * Remove commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7473,7 +7473,7 @@ public final class Command {
     }
 
     /**
-     * The Command.removeCommands helper result
+     * Remove commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7508,7 +7508,7 @@ public final class Command {
     }
 
     /**
-     * The Command.removeCommands helper result
+     * Remove commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7544,7 +7544,7 @@ public final class Command {
     }
 
     /**
-     * The Command.removeCommands helper result
+     * Remove commands matching the kind or time range.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7581,7 +7581,7 @@ public final class Command {
     }
 
     /**
-     * The Command.removeCommands helper result
+     * Remove commands matching the kind or time range.
      *
      * @param options A 2D command helper's typed input.
      *
@@ -7619,7 +7619,7 @@ public final class Command {
     }
 
     /**
-     * The Command.reverseCommands helper result
+     * Reverse command order and values in time about a span.
      *
      * @param commands The input commands.
      *
@@ -7630,7 +7630,7 @@ public final class Command {
     }
 
     /**
-     * The Command.reverseCommands helper result
+     * Reverse command order and values in time about a span.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7642,7 +7642,7 @@ public final class Command {
     }
 
     /**
-     * The Command.reverseCommands helper result
+     * Reverse command order and values in time about a span.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7655,7 +7655,7 @@ public final class Command {
     }
 
     /**
-     * The Command.reverseCommands helper result
+     * Reverse command order and values in time about a span.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7669,7 +7669,7 @@ public final class Command {
     }
 
     /**
-     * The Command.reverseCommands helper result
+     * Reverse command order and values in time about a span.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7684,7 +7684,7 @@ public final class Command {
     }
 
     /**
-     * The Command.reverseCommands helper result
+     * Reverse command order and values in time about a span.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7700,7 +7700,7 @@ public final class Command {
     }
 
     /**
-     * The Command.reverseCommands helper result
+     * Reverse command order and values in time about a span.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7717,7 +7717,7 @@ public final class Command {
     }
 
     /**
-     * The Command.reverseCommands helper result
+     * Reverse command order and values in time about a span.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7735,7 +7735,7 @@ public final class Command {
     }
 
     /**
-     * The Command.reverseCommands helper result
+     * Reverse command order and values in time about a span.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7754,7 +7754,7 @@ public final class Command {
     }
 
     /**
-     * The Command.reverseCommands helper result
+     * Reverse command order and values in time about a span.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7774,7 +7774,7 @@ public final class Command {
     }
 
     /**
-     * The Command.reverseCommands helper result
+     * Reverse command order and values in time about a span.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7795,7 +7795,7 @@ public final class Command {
     }
 
     /**
-     * The Command.reverseCommands helper result
+     * Reverse command order and values in time about a span.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7817,7 +7817,7 @@ public final class Command {
     }
 
     /**
-     * The Command.reverseCommands helper result
+     * Reverse command order and values in time about a span.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7840,7 +7840,7 @@ public final class Command {
     }
 
     /**
-     * The Command.reverseCommands helper result
+     * Reverse command order and values in time about a span.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7864,7 +7864,7 @@ public final class Command {
     }
 
     /**
-     * The Command.reverseCommands helper result
+     * Reverse command order and values in time about a span.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7889,7 +7889,7 @@ public final class Command {
     }
 
     /**
-     * The Command.reverseCommands helper result
+     * Reverse command order and values in time about a span.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7915,7 +7915,7 @@ public final class Command {
     }
 
     /**
-     * The Command.reverseCommands helper result
+     * Reverse command order and values in time about a span.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7942,7 +7942,7 @@ public final class Command {
     }
 
     /**
-     * The Command.reverseCommands helper result
+     * Reverse command order and values in time about a span.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7970,7 +7970,7 @@ public final class Command {
     }
 
     /**
-     * The Command.reverseCommands helper result
+     * Reverse command order and values in time about a span.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -7999,7 +7999,7 @@ public final class Command {
     }
 
     /**
-     * The Command.reverseCommands helper result
+     * Reverse command order and values in time about a span.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8029,7 +8029,7 @@ public final class Command {
     }
 
     /**
-     * The Command.reverseCommands helper result
+     * Reverse command order and values in time about a span.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8060,7 +8060,7 @@ public final class Command {
     }
 
     /**
-     * The Command.reverseCommands helper result
+     * Reverse command order and values in time about a span.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8092,7 +8092,7 @@ public final class Command {
     }
 
     /**
-     * The Command.reverseCommands helper result
+     * Reverse command order and values in time about a span.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8125,7 +8125,7 @@ public final class Command {
     }
 
     /**
-     * The Command.reverseCommands helper result
+     * Reverse command order and values in time about a span.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8159,7 +8159,7 @@ public final class Command {
     }
 
     /**
-     * The Command.reverseCommands helper result
+     * Reverse command order and values in time about a span.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8194,7 +8194,7 @@ public final class Command {
     }
 
     /**
-     * The Command.reverseCommands helper result
+     * Reverse command order and values in time about a span.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8230,7 +8230,7 @@ public final class Command {
     }
 
     /**
-     * The Command.reverseCommands helper result
+     * Reverse command order and values in time about a span.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8267,7 +8267,7 @@ public final class Command {
     }
 
     /**
-     * The Command.reverseCommands helper result
+     * Reverse command order and values in time about a span.
      *
      * @param options A 2D command helper's typed input.
      *
@@ -8305,7 +8305,7 @@ public final class Command {
     }
 
     /**
-     * The Command.scaleCommands helper result
+     * Scale command times about an anchor by a factor.
      *
      * @param commands The input commands.
      *
@@ -8316,7 +8316,7 @@ public final class Command {
     }
 
     /**
-     * The Command.scaleCommands helper result
+     * Scale command times about an anchor by a factor.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8328,7 +8328,7 @@ public final class Command {
     }
 
     /**
-     * The Command.scaleCommands helper result
+     * Scale command times about an anchor by a factor.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8341,7 +8341,7 @@ public final class Command {
     }
 
     /**
-     * The Command.scaleCommands helper result
+     * Scale command times about an anchor by a factor.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8355,7 +8355,7 @@ public final class Command {
     }
 
     /**
-     * The Command.scaleCommands helper result
+     * Scale command times about an anchor by a factor.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8370,7 +8370,7 @@ public final class Command {
     }
 
     /**
-     * The Command.scaleCommands helper result
+     * Scale command times about an anchor by a factor.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8386,7 +8386,7 @@ public final class Command {
     }
 
     /**
-     * The Command.scaleCommands helper result
+     * Scale command times about an anchor by a factor.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8403,7 +8403,7 @@ public final class Command {
     }
 
     /**
-     * The Command.scaleCommands helper result
+     * Scale command times about an anchor by a factor.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8421,7 +8421,7 @@ public final class Command {
     }
 
     /**
-     * The Command.scaleCommands helper result
+     * Scale command times about an anchor by a factor.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8440,7 +8440,7 @@ public final class Command {
     }
 
     /**
-     * The Command.scaleCommands helper result
+     * Scale command times about an anchor by a factor.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8460,7 +8460,7 @@ public final class Command {
     }
 
     /**
-     * The Command.scaleCommands helper result
+     * Scale command times about an anchor by a factor.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8481,7 +8481,7 @@ public final class Command {
     }
 
     /**
-     * The Command.scaleCommands helper result
+     * Scale command times about an anchor by a factor.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8503,7 +8503,7 @@ public final class Command {
     }
 
     /**
-     * The Command.scaleCommands helper result
+     * Scale command times about an anchor by a factor.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8526,7 +8526,7 @@ public final class Command {
     }
 
     /**
-     * The Command.scaleCommands helper result
+     * Scale command times about an anchor by a factor.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8550,7 +8550,7 @@ public final class Command {
     }
 
     /**
-     * The Command.scaleCommands helper result
+     * Scale command times about an anchor by a factor.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8575,7 +8575,7 @@ public final class Command {
     }
 
     /**
-     * The Command.scaleCommands helper result
+     * Scale command times about an anchor by a factor.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8601,7 +8601,7 @@ public final class Command {
     }
 
     /**
-     * The Command.scaleCommands helper result
+     * Scale command times about an anchor by a factor.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8628,7 +8628,7 @@ public final class Command {
     }
 
     /**
-     * The Command.scaleCommands helper result
+     * Scale command times about an anchor by a factor.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8656,7 +8656,7 @@ public final class Command {
     }
 
     /**
-     * The Command.scaleCommands helper result
+     * Scale command times about an anchor by a factor.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8685,7 +8685,7 @@ public final class Command {
     }
 
     /**
-     * The Command.scaleCommands helper result
+     * Scale command times about an anchor by a factor.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8715,7 +8715,7 @@ public final class Command {
     }
 
     /**
-     * The Command.scaleCommands helper result
+     * Scale command times about an anchor by a factor.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8746,7 +8746,7 @@ public final class Command {
     }
 
     /**
-     * The Command.scaleCommands helper result
+     * Scale command times about an anchor by a factor.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8778,7 +8778,7 @@ public final class Command {
     }
 
     /**
-     * The Command.scaleCommands helper result
+     * Scale command times about an anchor by a factor.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8811,7 +8811,7 @@ public final class Command {
     }
 
     /**
-     * The Command.scaleCommands helper result
+     * Scale command times about an anchor by a factor.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8845,7 +8845,7 @@ public final class Command {
     }
 
     /**
-     * The Command.scaleCommands helper result
+     * Scale command times about an anchor by a factor.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8880,7 +8880,7 @@ public final class Command {
     }
 
     /**
-     * The Command.scaleCommands helper result
+     * Scale command times about an anchor by a factor.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8916,7 +8916,7 @@ public final class Command {
     }
 
     /**
-     * The Command.scaleCommands helper result
+     * Scale command times about an anchor by a factor.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -8953,7 +8953,7 @@ public final class Command {
     }
 
     /**
-     * The Command.scaleCommands helper result
+     * Scale command times about an anchor by a factor.
      *
      * @param options A 2D command helper's typed input.
      *
@@ -8991,7 +8991,7 @@ public final class Command {
     }
 
     /**
-     * The Command.selectCommands helper result
+     * Select commands matching a kind and/or time range without mutating the input.
      *
      * @param commands The input commands.
      *
@@ -9002,7 +9002,7 @@ public final class Command {
     }
 
     /**
-     * The Command.selectCommands helper result
+     * Select commands matching a kind and/or time range without mutating the input.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9014,7 +9014,7 @@ public final class Command {
     }
 
     /**
-     * The Command.selectCommands helper result
+     * Select commands matching a kind and/or time range without mutating the input.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9027,7 +9027,7 @@ public final class Command {
     }
 
     /**
-     * The Command.selectCommands helper result
+     * Select commands matching a kind and/or time range without mutating the input.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9041,7 +9041,7 @@ public final class Command {
     }
 
     /**
-     * The Command.selectCommands helper result
+     * Select commands matching a kind and/or time range without mutating the input.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9056,7 +9056,7 @@ public final class Command {
     }
 
     /**
-     * The Command.selectCommands helper result
+     * Select commands matching a kind and/or time range without mutating the input.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9072,7 +9072,7 @@ public final class Command {
     }
 
     /**
-     * The Command.selectCommands helper result
+     * Select commands matching a kind and/or time range without mutating the input.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9089,7 +9089,7 @@ public final class Command {
     }
 
     /**
-     * The Command.selectCommands helper result
+     * Select commands matching a kind and/or time range without mutating the input.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9107,7 +9107,7 @@ public final class Command {
     }
 
     /**
-     * The Command.selectCommands helper result
+     * Select commands matching a kind and/or time range without mutating the input.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9126,7 +9126,7 @@ public final class Command {
     }
 
     /**
-     * The Command.selectCommands helper result
+     * Select commands matching a kind and/or time range without mutating the input.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9146,7 +9146,7 @@ public final class Command {
     }
 
     /**
-     * The Command.selectCommands helper result
+     * Select commands matching a kind and/or time range without mutating the input.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9167,7 +9167,7 @@ public final class Command {
     }
 
     /**
-     * The Command.selectCommands helper result
+     * Select commands matching a kind and/or time range without mutating the input.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9189,7 +9189,7 @@ public final class Command {
     }
 
     /**
-     * The Command.selectCommands helper result
+     * Select commands matching a kind and/or time range without mutating the input.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9212,7 +9212,7 @@ public final class Command {
     }
 
     /**
-     * The Command.selectCommands helper result
+     * Select commands matching a kind and/or time range without mutating the input.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9236,7 +9236,7 @@ public final class Command {
     }
 
     /**
-     * The Command.selectCommands helper result
+     * Select commands matching a kind and/or time range without mutating the input.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9261,7 +9261,7 @@ public final class Command {
     }
 
     /**
-     * The Command.selectCommands helper result
+     * Select commands matching a kind and/or time range without mutating the input.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9287,7 +9287,7 @@ public final class Command {
     }
 
     /**
-     * The Command.selectCommands helper result
+     * Select commands matching a kind and/or time range without mutating the input.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9314,7 +9314,7 @@ public final class Command {
     }
 
     /**
-     * The Command.selectCommands helper result
+     * Select commands matching a kind and/or time range without mutating the input.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9342,7 +9342,7 @@ public final class Command {
     }
 
     /**
-     * The Command.selectCommands helper result
+     * Select commands matching a kind and/or time range without mutating the input.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9371,7 +9371,7 @@ public final class Command {
     }
 
     /**
-     * The Command.selectCommands helper result
+     * Select commands matching a kind and/or time range without mutating the input.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9401,7 +9401,7 @@ public final class Command {
     }
 
     /**
-     * The Command.selectCommands helper result
+     * Select commands matching a kind and/or time range without mutating the input.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9432,7 +9432,7 @@ public final class Command {
     }
 
     /**
-     * The Command.selectCommands helper result
+     * Select commands matching a kind and/or time range without mutating the input.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9464,7 +9464,7 @@ public final class Command {
     }
 
     /**
-     * The Command.selectCommands helper result
+     * Select commands matching a kind and/or time range without mutating the input.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9497,7 +9497,7 @@ public final class Command {
     }
 
     /**
-     * The Command.selectCommands helper result
+     * Select commands matching a kind and/or time range without mutating the input.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9531,7 +9531,7 @@ public final class Command {
     }
 
     /**
-     * The Command.selectCommands helper result
+     * Select commands matching a kind and/or time range without mutating the input.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9566,7 +9566,7 @@ public final class Command {
     }
 
     /**
-     * The Command.selectCommands helper result
+     * Select commands matching a kind and/or time range without mutating the input.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9602,7 +9602,7 @@ public final class Command {
     }
 
     /**
-     * The Command.selectCommands helper result
+     * Select commands matching a kind and/or time range without mutating the input.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9639,7 +9639,7 @@ public final class Command {
     }
 
     /**
-     * The Command.selectCommands helper result
+     * Select commands matching a kind and/or time range without mutating the input.
      *
      * @param options A 2D command helper's typed input.
      *
@@ -9677,7 +9677,7 @@ public final class Command {
     }
 
     /**
-     * The Command.setEasing helper result
+     * Set the easing function on every command in the set.
      *
      * @param commands The input commands.
      *
@@ -9688,7 +9688,7 @@ public final class Command {
     }
 
     /**
-     * The Command.setEasing helper result
+     * Set the easing function on every command in the set.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9700,7 +9700,7 @@ public final class Command {
     }
 
     /**
-     * The Command.setEasing helper result
+     * Set the easing function on every command in the set.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9713,7 +9713,7 @@ public final class Command {
     }
 
     /**
-     * The Command.setEasing helper result
+     * Set the easing function on every command in the set.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9727,7 +9727,7 @@ public final class Command {
     }
 
     /**
-     * The Command.setEasing helper result
+     * Set the easing function on every command in the set.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9742,7 +9742,7 @@ public final class Command {
     }
 
     /**
-     * The Command.setEasing helper result
+     * Set the easing function on every command in the set.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9758,7 +9758,7 @@ public final class Command {
     }
 
     /**
-     * The Command.setEasing helper result
+     * Set the easing function on every command in the set.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9775,7 +9775,7 @@ public final class Command {
     }
 
     /**
-     * The Command.setEasing helper result
+     * Set the easing function on every command in the set.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9793,7 +9793,7 @@ public final class Command {
     }
 
     /**
-     * The Command.setEasing helper result
+     * Set the easing function on every command in the set.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9812,7 +9812,7 @@ public final class Command {
     }
 
     /**
-     * The Command.setEasing helper result
+     * Set the easing function on every command in the set.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9832,7 +9832,7 @@ public final class Command {
     }
 
     /**
-     * The Command.setEasing helper result
+     * Set the easing function on every command in the set.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9853,7 +9853,7 @@ public final class Command {
     }
 
     /**
-     * The Command.setEasing helper result
+     * Set the easing function on every command in the set.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9875,7 +9875,7 @@ public final class Command {
     }
 
     /**
-     * The Command.setEasing helper result
+     * Set the easing function on every command in the set.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9898,7 +9898,7 @@ public final class Command {
     }
 
     /**
-     * The Command.setEasing helper result
+     * Set the easing function on every command in the set.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9922,7 +9922,7 @@ public final class Command {
     }
 
     /**
-     * The Command.setEasing helper result
+     * Set the easing function on every command in the set.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9947,7 +9947,7 @@ public final class Command {
     }
 
     /**
-     * The Command.setEasing helper result
+     * Set the easing function on every command in the set.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -9973,7 +9973,7 @@ public final class Command {
     }
 
     /**
-     * The Command.setEasing helper result
+     * Set the easing function on every command in the set.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10000,7 +10000,7 @@ public final class Command {
     }
 
     /**
-     * The Command.setEasing helper result
+     * Set the easing function on every command in the set.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10028,7 +10028,7 @@ public final class Command {
     }
 
     /**
-     * The Command.setEasing helper result
+     * Set the easing function on every command in the set.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10057,7 +10057,7 @@ public final class Command {
     }
 
     /**
-     * The Command.setEasing helper result
+     * Set the easing function on every command in the set.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10087,7 +10087,7 @@ public final class Command {
     }
 
     /**
-     * The Command.setEasing helper result
+     * Set the easing function on every command in the set.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10118,7 +10118,7 @@ public final class Command {
     }
 
     /**
-     * The Command.setEasing helper result
+     * Set the easing function on every command in the set.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10150,7 +10150,7 @@ public final class Command {
     }
 
     /**
-     * The Command.setEasing helper result
+     * Set the easing function on every command in the set.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10183,7 +10183,7 @@ public final class Command {
     }
 
     /**
-     * The Command.setEasing helper result
+     * Set the easing function on every command in the set.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10217,7 +10217,7 @@ public final class Command {
     }
 
     /**
-     * The Command.setEasing helper result
+     * Set the easing function on every command in the set.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10252,7 +10252,7 @@ public final class Command {
     }
 
     /**
-     * The Command.setEasing helper result
+     * Set the easing function on every command in the set.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10288,7 +10288,7 @@ public final class Command {
     }
 
     /**
-     * The Command.setEasing helper result
+     * Set the easing function on every command in the set.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10325,7 +10325,7 @@ public final class Command {
     }
 
     /**
-     * The Command.setEasing helper result
+     * Set the easing function on every command in the set.
      *
      * @param options A 2D command helper's typed input.
      *
@@ -10363,7 +10363,7 @@ public final class Command {
     }
 
     /**
-     * The Command.shiftCommands helper result
+     * Shift every command's start and end time by a delta in milliseconds.
      *
      * @param commands The input commands.
      *
@@ -10374,7 +10374,7 @@ public final class Command {
     }
 
     /**
-     * The Command.shiftCommands helper result
+     * Shift every command's start and end time by a delta in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10386,7 +10386,7 @@ public final class Command {
     }
 
     /**
-     * The Command.shiftCommands helper result
+     * Shift every command's start and end time by a delta in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10399,7 +10399,7 @@ public final class Command {
     }
 
     /**
-     * The Command.shiftCommands helper result
+     * Shift every command's start and end time by a delta in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10413,7 +10413,7 @@ public final class Command {
     }
 
     /**
-     * The Command.shiftCommands helper result
+     * Shift every command's start and end time by a delta in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10428,7 +10428,7 @@ public final class Command {
     }
 
     /**
-     * The Command.shiftCommands helper result
+     * Shift every command's start and end time by a delta in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10444,7 +10444,7 @@ public final class Command {
     }
 
     /**
-     * The Command.shiftCommands helper result
+     * Shift every command's start and end time by a delta in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10461,7 +10461,7 @@ public final class Command {
     }
 
     /**
-     * The Command.shiftCommands helper result
+     * Shift every command's start and end time by a delta in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10479,7 +10479,7 @@ public final class Command {
     }
 
     /**
-     * The Command.shiftCommands helper result
+     * Shift every command's start and end time by a delta in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10498,7 +10498,7 @@ public final class Command {
     }
 
     /**
-     * The Command.shiftCommands helper result
+     * Shift every command's start and end time by a delta in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10518,7 +10518,7 @@ public final class Command {
     }
 
     /**
-     * The Command.shiftCommands helper result
+     * Shift every command's start and end time by a delta in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10539,7 +10539,7 @@ public final class Command {
     }
 
     /**
-     * The Command.shiftCommands helper result
+     * Shift every command's start and end time by a delta in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10561,7 +10561,7 @@ public final class Command {
     }
 
     /**
-     * The Command.shiftCommands helper result
+     * Shift every command's start and end time by a delta in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10584,7 +10584,7 @@ public final class Command {
     }
 
     /**
-     * The Command.shiftCommands helper result
+     * Shift every command's start and end time by a delta in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10608,7 +10608,7 @@ public final class Command {
     }
 
     /**
-     * The Command.shiftCommands helper result
+     * Shift every command's start and end time by a delta in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10633,7 +10633,7 @@ public final class Command {
     }
 
     /**
-     * The Command.shiftCommands helper result
+     * Shift every command's start and end time by a delta in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10659,7 +10659,7 @@ public final class Command {
     }
 
     /**
-     * The Command.shiftCommands helper result
+     * Shift every command's start and end time by a delta in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10686,7 +10686,7 @@ public final class Command {
     }
 
     /**
-     * The Command.shiftCommands helper result
+     * Shift every command's start and end time by a delta in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10714,7 +10714,7 @@ public final class Command {
     }
 
     /**
-     * The Command.shiftCommands helper result
+     * Shift every command's start and end time by a delta in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10743,7 +10743,7 @@ public final class Command {
     }
 
     /**
-     * The Command.shiftCommands helper result
+     * Shift every command's start and end time by a delta in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10773,7 +10773,7 @@ public final class Command {
     }
 
     /**
-     * The Command.shiftCommands helper result
+     * Shift every command's start and end time by a delta in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10804,7 +10804,7 @@ public final class Command {
     }
 
     /**
-     * The Command.shiftCommands helper result
+     * Shift every command's start and end time by a delta in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10836,7 +10836,7 @@ public final class Command {
     }
 
     /**
-     * The Command.shiftCommands helper result
+     * Shift every command's start and end time by a delta in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10869,7 +10869,7 @@ public final class Command {
     }
 
     /**
-     * The Command.shiftCommands helper result
+     * Shift every command's start and end time by a delta in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10903,7 +10903,7 @@ public final class Command {
     }
 
     /**
-     * The Command.shiftCommands helper result
+     * Shift every command's start and end time by a delta in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10938,7 +10938,7 @@ public final class Command {
     }
 
     /**
-     * The Command.shiftCommands helper result
+     * Shift every command's start and end time by a delta in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -10974,7 +10974,7 @@ public final class Command {
     }
 
     /**
-     * The Command.shiftCommands helper result
+     * Shift every command's start and end time by a delta in milliseconds.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11011,7 +11011,7 @@ public final class Command {
     }
 
     /**
-     * The Command.shiftCommands helper result
+     * Shift every command's start and end time by a delta in milliseconds.
      *
      * @param options A 2D command helper's typed input.
      *
@@ -11049,7 +11049,7 @@ public final class Command {
     }
 
     /**
-     * The Command.splitCommands helper result
+     * Split commands spanning a time into two linear pieces.
      *
      * @param commands The input commands.
      *
@@ -11060,7 +11060,7 @@ public final class Command {
     }
 
     /**
-     * The Command.splitCommands helper result
+     * Split commands spanning a time into two linear pieces.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11072,7 +11072,7 @@ public final class Command {
     }
 
     /**
-     * The Command.splitCommands helper result
+     * Split commands spanning a time into two linear pieces.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11085,7 +11085,7 @@ public final class Command {
     }
 
     /**
-     * The Command.splitCommands helper result
+     * Split commands spanning a time into two linear pieces.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11099,7 +11099,7 @@ public final class Command {
     }
 
     /**
-     * The Command.splitCommands helper result
+     * Split commands spanning a time into two linear pieces.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11114,7 +11114,7 @@ public final class Command {
     }
 
     /**
-     * The Command.splitCommands helper result
+     * Split commands spanning a time into two linear pieces.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11130,7 +11130,7 @@ public final class Command {
     }
 
     /**
-     * The Command.splitCommands helper result
+     * Split commands spanning a time into two linear pieces.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11147,7 +11147,7 @@ public final class Command {
     }
 
     /**
-     * The Command.splitCommands helper result
+     * Split commands spanning a time into two linear pieces.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11165,7 +11165,7 @@ public final class Command {
     }
 
     /**
-     * The Command.splitCommands helper result
+     * Split commands spanning a time into two linear pieces.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11184,7 +11184,7 @@ public final class Command {
     }
 
     /**
-     * The Command.splitCommands helper result
+     * Split commands spanning a time into two linear pieces.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11204,7 +11204,7 @@ public final class Command {
     }
 
     /**
-     * The Command.splitCommands helper result
+     * Split commands spanning a time into two linear pieces.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11225,7 +11225,7 @@ public final class Command {
     }
 
     /**
-     * The Command.splitCommands helper result
+     * Split commands spanning a time into two linear pieces.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11247,7 +11247,7 @@ public final class Command {
     }
 
     /**
-     * The Command.splitCommands helper result
+     * Split commands spanning a time into two linear pieces.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11270,7 +11270,7 @@ public final class Command {
     }
 
     /**
-     * The Command.splitCommands helper result
+     * Split commands spanning a time into two linear pieces.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11294,7 +11294,7 @@ public final class Command {
     }
 
     /**
-     * The Command.splitCommands helper result
+     * Split commands spanning a time into two linear pieces.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11319,7 +11319,7 @@ public final class Command {
     }
 
     /**
-     * The Command.splitCommands helper result
+     * Split commands spanning a time into two linear pieces.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11345,7 +11345,7 @@ public final class Command {
     }
 
     /**
-     * The Command.splitCommands helper result
+     * Split commands spanning a time into two linear pieces.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11372,7 +11372,7 @@ public final class Command {
     }
 
     /**
-     * The Command.splitCommands helper result
+     * Split commands spanning a time into two linear pieces.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11400,7 +11400,7 @@ public final class Command {
     }
 
     /**
-     * The Command.splitCommands helper result
+     * Split commands spanning a time into two linear pieces.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11429,7 +11429,7 @@ public final class Command {
     }
 
     /**
-     * The Command.splitCommands helper result
+     * Split commands spanning a time into two linear pieces.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11459,7 +11459,7 @@ public final class Command {
     }
 
     /**
-     * The Command.splitCommands helper result
+     * Split commands spanning a time into two linear pieces.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11490,7 +11490,7 @@ public final class Command {
     }
 
     /**
-     * The Command.splitCommands helper result
+     * Split commands spanning a time into two linear pieces.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11522,7 +11522,7 @@ public final class Command {
     }
 
     /**
-     * The Command.splitCommands helper result
+     * Split commands spanning a time into two linear pieces.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11555,7 +11555,7 @@ public final class Command {
     }
 
     /**
-     * The Command.splitCommands helper result
+     * Split commands spanning a time into two linear pieces.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11589,7 +11589,7 @@ public final class Command {
     }
 
     /**
-     * The Command.splitCommands helper result
+     * Split commands spanning a time into two linear pieces.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11624,7 +11624,7 @@ public final class Command {
     }
 
     /**
-     * The Command.splitCommands helper result
+     * Split commands spanning a time into two linear pieces.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11660,7 +11660,7 @@ public final class Command {
     }
 
     /**
-     * The Command.splitCommands helper result
+     * Split commands spanning a time into two linear pieces.
      *
      * @param commands The input commands.
      * @param anchor The scaling anchor time.
@@ -11697,7 +11697,7 @@ public final class Command {
     }
 
     /**
-     * The Command.splitCommands helper result
+     * Split commands spanning a time into two linear pieces.
      *
      * @param options A 2D command helper's typed input.
      *

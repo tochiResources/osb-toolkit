@@ -24,7 +24,7 @@ func IsText(value any) bool {
 	return ok
 }
 
-// Layout: The laid-out glyphs
+// Layout: Lay out text against a bitmap glyph atlas and return positioned glyphs.
 //
 // ctx: The request context.
 // options: A text layout/plane request.
@@ -38,7 +38,7 @@ func (c *Text) Layout(ctx context.Context, options osbClient.TextLayoutOptions) 
 	return c.api.Layout(ctx).TextLayoutRequest(*body).Execute()
 }
 
-// Plane: A text node ready for a scene
+// Plane: Create a 3D text node ready to add to a scene from laid-out glyphs.
 //
 // ctx: The request context.
 // options: A text layout/plane request.

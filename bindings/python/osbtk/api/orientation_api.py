@@ -53,8 +53,9 @@ class OrientationAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ResolvedSpriteOutput:
-        """The resolved screen rotation and scale
+        """Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
 
+        Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
 
         :param orientation_resolve_request: (required)
         :type orientation_resolve_request: OrientationResolveRequest
@@ -119,8 +120,9 @@ class OrientationAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ResolvedSpriteOutput]:
-        """The resolved screen rotation and scale
+        """Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
 
+        Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
 
         :param orientation_resolve_request: (required)
         :type orientation_resolve_request: OrientationResolveRequest
@@ -185,8 +187,9 @@ class OrientationAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The resolved screen rotation and scale
+        """Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
 
+        Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
 
         :param orientation_resolve_request: (required)
         :type orientation_resolve_request: OrientationResolveRequest

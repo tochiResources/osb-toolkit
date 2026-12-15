@@ -24,7 +24,7 @@ func IsOrientation(value any) bool {
 	return ok
 }
 
-// Resolve: The resolved screen rotation and scale
+// Resolve: Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
 //
 // ctx: The request context.
 // options: An `Orientation.resolve` request.

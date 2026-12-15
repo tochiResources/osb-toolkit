@@ -37,7 +37,9 @@ func (r Triangle3dAPICreateRequest) Execute() (*Node3dInput, *http.Response, err
 }
 
 /*
-Create A new 3D triangle node
+Create Create a 3D triangle node with optional texture, origin and bitmap size.
+
+Create a 3D triangle node with optional texture, origin and bitmap size.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Triangle3dAPICreateRequest

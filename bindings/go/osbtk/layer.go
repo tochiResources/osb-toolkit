@@ -22,13 +22,13 @@ import (
 type LayerService service
 
 type LayerAPIAddIndexRequest struct {
-	ctx                    context.Context
-	ApiService             *LayerService
-	segmentAddIndexRequest *SegmentAddIndexRequest
+	ctx                  context.Context
+	ApiService           *LayerService
+	groupAddIndexRequest *GroupAddIndexRequest
 }
 
-func (r LayerAPIAddIndexRequest) SegmentAddIndexRequest(segmentAddIndexRequest SegmentAddIndexRequest) LayerAPIAddIndexRequest {
-	r.segmentAddIndexRequest = &segmentAddIndexRequest
+func (r LayerAPIAddIndexRequest) GroupAddIndexRequest(groupAddIndexRequest GroupAddIndexRequest) LayerAPIAddIndexRequest {
+	r.groupAddIndexRequest = &groupAddIndexRequest
 	return r
 }
 
@@ -37,7 +37,9 @@ func (r LayerAPIAddIndexRequest) Execute() (*OkResult, *http.Response, error) {
 }
 
 /*
-AddIndex Acknowledged
+AddIndex Record a depth index on the layer or group for ordering diagnostics and exports.
+
+Record a depth index on the layer or group for ordering diagnostics and exports.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return LayerAPIAddIndexRequest
@@ -70,8 +72,8 @@ func (a *LayerService) addIndexExecute(r LayerAPIAddIndexRequest) (*OkResult, *h
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.segmentAddIndexRequest == nil {
-		return localVarReturnValue, nil, reportError("segmentAddIndexRequest is required and must be specified")
+	if r.groupAddIndexRequest == nil {
+		return localVarReturnValue, nil, reportError("groupAddIndexRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -92,7 +94,7 @@ func (a *LayerService) addIndexExecute(r LayerAPIAddIndexRequest) (*OkResult, *h
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.segmentAddIndexRequest
+	localVarPostBody = r.groupAddIndexRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -131,13 +133,13 @@ func (a *LayerService) addIndexExecute(r LayerAPIAddIndexRequest) (*OkResult, *h
 }
 
 type LayerAPIChangePositionRequest struct {
-	ctx                          context.Context
-	ApiService                   *LayerService
-	segmentChangePositionRequest *SegmentChangePositionRequest
+	ctx                        context.Context
+	ApiService                 *LayerService
+	groupChangePositionRequest *GroupChangePositionRequest
 }
 
-func (r LayerAPIChangePositionRequest) SegmentChangePositionRequest(segmentChangePositionRequest SegmentChangePositionRequest) LayerAPIChangePositionRequest {
-	r.segmentChangePositionRequest = &segmentChangePositionRequest
+func (r LayerAPIChangePositionRequest) GroupChangePositionRequest(groupChangePositionRequest GroupChangePositionRequest) LayerAPIChangePositionRequest {
+	r.groupChangePositionRequest = &groupChangePositionRequest
 	return r
 }
 
@@ -146,7 +148,9 @@ func (r LayerAPIChangePositionRequest) Execute() (*OkResult, *http.Response, err
 }
 
 /*
-ChangePosition Acknowledged
+ChangePosition Move the layer or group to a different standard osu! layer.
+
+Move the layer or group to a different standard osu! layer.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return LayerAPIChangePositionRequest
@@ -179,8 +183,8 @@ func (a *LayerService) changePositionExecute(r LayerAPIChangePositionRequest) (*
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.segmentChangePositionRequest == nil {
-		return localVarReturnValue, nil, reportError("segmentChangePositionRequest is required and must be specified")
+	if r.groupChangePositionRequest == nil {
+		return localVarReturnValue, nil, reportError("groupChangePositionRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -201,7 +205,7 @@ func (a *LayerService) changePositionExecute(r LayerAPIChangePositionRequest) (*
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.segmentChangePositionRequest
+	localVarPostBody = r.groupChangePositionRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -240,22 +244,24 @@ func (a *LayerService) changePositionExecute(r LayerAPIChangePositionRequest) (*
 }
 
 type LayerAPICleanRequest struct {
-	ctx            context.Context
-	ApiService     *LayerService
-	segmentRequest *SegmentRequest
+	ctx          context.Context
+	ApiService   *LayerService
+	groupRequest *GroupRequest
 }
 
-func (r LayerAPICleanRequest) SegmentRequest(segmentRequest SegmentRequest) LayerAPICleanRequest {
-	r.segmentRequest = &segmentRequest
+func (r LayerAPICleanRequest) GroupRequest(groupRequest GroupRequest) LayerAPICleanRequest {
+	r.groupRequest = &groupRequest
 	return r
 }
 
-func (r LayerAPICleanRequest) Execute() (*SegmentCleanResult, *http.Response, error) {
+func (r LayerAPICleanRequest) Execute() (*GroupCleanResult, *http.Response, error) {
 	return r.ApiService.cleanExecute(r)
 }
 
 /*
-Clean The number of sprites removed
+Clean Remove zero-duration sprites from the layer or group and return the removed count.
+
+Remove zero-duration sprites from the layer or group and return the removed count.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return LayerAPICleanRequest
@@ -269,13 +275,13 @@ func (a *LayerService) Clean(ctx context.Context) LayerAPICleanRequest {
 
 // Execute executes the request
 //
-//	@return SegmentCleanResult
-func (a *LayerService) cleanExecute(r LayerAPICleanRequest) (*SegmentCleanResult, *http.Response, error) {
+//	@return GroupCleanResult
+func (a *LayerService) cleanExecute(r LayerAPICleanRequest) (*GroupCleanResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *SegmentCleanResult
+		localVarReturnValue *GroupCleanResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LayerService.Clean")
@@ -288,8 +294,8 @@ func (a *LayerService) cleanExecute(r LayerAPICleanRequest) (*SegmentCleanResult
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.segmentRequest == nil {
-		return localVarReturnValue, nil, reportError("segmentRequest is required and must be specified")
+	if r.groupRequest == nil {
+		return localVarReturnValue, nil, reportError("groupRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -310,7 +316,7 @@ func (a *LayerService) cleanExecute(r LayerAPICleanRequest) (*SegmentCleanResult
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.segmentRequest
+	localVarPostBody = r.groupRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -364,7 +370,9 @@ func (r LayerAPICreateAnimationRequest) Execute() (*Handle, *http.Response, erro
 }
 
 /*
-CreateAnimation The new animation handle
+CreateAnimation Create an animation sprite on a layer or group and return its layer/sprite handle.
+
+Create an animation sprite on a layer or group and return its layer/sprite handle.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return LayerAPICreateAnimationRequest
@@ -457,6 +465,117 @@ func (a *LayerService) createAnimationExecute(r LayerAPICreateAnimationRequest) 
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type LayerAPICreateGroupRequest struct {
+	ctx          context.Context
+	ApiService   *LayerService
+	groupRequest *GroupRequest
+}
+
+func (r LayerAPICreateGroupRequest) GroupRequest(groupRequest GroupRequest) LayerAPICreateGroupRequest {
+	r.groupRequest = &groupRequest
+	return r
+}
+
+func (r LayerAPICreateGroupRequest) Execute() (*LayerHandle, *http.Response, error) {
+	return r.ApiService.createGroupExecute(r)
+}
+
+/*
+CreateGroup Create a nested child group under this layer or group and return its handle.
+
+Create a nested child group under this layer or group and return its handle.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return LayerAPICreateGroupRequest
+*/
+func (a *LayerService) CreateGroup(ctx context.Context) LayerAPICreateGroupRequest {
+	return LayerAPICreateGroupRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return LayerHandle
+func (a *LayerService) createGroupExecute(r LayerAPICreateGroupRequest) (*LayerHandle, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *LayerHandle
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LayerService.CreateGroup")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Layer.createGroup"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.groupRequest == nil {
+		return localVarReturnValue, nil, reportError("groupRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.groupRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type LayerAPICreateSampleRequest struct {
 	ctx                 context.Context
 	ApiService          *LayerService
@@ -473,7 +592,9 @@ func (r LayerAPICreateSampleRequest) Execute() (*SampleHandle, *http.Response, e
 }
 
 /*
-CreateSample The new sample handle
+CreateSample Create a sound sample on a layer or group and return its layer/sample handle.
+
+Create a sound sample on a layer or group and return its layer/sample handle.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return LayerAPICreateSampleRequest
@@ -566,115 +687,6 @@ func (a *LayerService) createSampleExecute(r LayerAPICreateSampleRequest) (*Samp
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type LayerAPICreateSegmentRequest struct {
-	ctx            context.Context
-	ApiService     *LayerService
-	segmentRequest *SegmentRequest
-}
-
-func (r LayerAPICreateSegmentRequest) SegmentRequest(segmentRequest SegmentRequest) LayerAPICreateSegmentRequest {
-	r.segmentRequest = &segmentRequest
-	return r
-}
-
-func (r LayerAPICreateSegmentRequest) Execute() (*LayerHandle, *http.Response, error) {
-	return r.ApiService.createSegmentExecute(r)
-}
-
-/*
-CreateSegment The new segment handle
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return LayerAPICreateSegmentRequest
-*/
-func (a *LayerService) CreateSegment(ctx context.Context) LayerAPICreateSegmentRequest {
-	return LayerAPICreateSegmentRequest{
-		ApiService: a,
-		ctx:        ctx,
-	}
-}
-
-// Execute executes the request
-//
-//	@return LayerHandle
-func (a *LayerService) createSegmentExecute(r LayerAPICreateSegmentRequest) (*LayerHandle, *http.Response, error) {
-	var (
-		localVarHTTPMethod  = http.MethodPost
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *LayerHandle
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LayerService.CreateSegment")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/runtime/Layer.createSegment"
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.segmentRequest == nil {
-		return localVarReturnValue, nil, reportError("segmentRequest is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.segmentRequest
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type LayerAPICreateSpriteRequest struct {
 	ctx                 context.Context
 	ApiService          *LayerService
@@ -691,7 +703,9 @@ func (r LayerAPICreateSpriteRequest) Execute() (*Handle, *http.Response, error) 
 }
 
 /*
-CreateSprite The new sprite handle
+CreateSprite Create a sprite on a layer or group and return its layer/sprite handle.
+
+Create a sprite on a layer or group and return its layer/sprite handle.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return LayerAPICreateSpriteRequest
@@ -785,22 +799,24 @@ func (a *LayerService) createSpriteExecute(r LayerAPICreateSpriteRequest) (*Hand
 }
 
 type LayerAPIDiscardRequest struct {
-	ctx            context.Context
-	ApiService     *LayerService
-	segmentRequest *SegmentRequest
+	ctx          context.Context
+	ApiService   *LayerService
+	groupRequest *GroupRequest
 }
 
-func (r LayerAPIDiscardRequest) SegmentRequest(segmentRequest SegmentRequest) LayerAPIDiscardRequest {
-	r.segmentRequest = &segmentRequest
+func (r LayerAPIDiscardRequest) GroupRequest(groupRequest GroupRequest) LayerAPIDiscardRequest {
+	r.groupRequest = &groupRequest
 	return r
 }
 
-func (r LayerAPIDiscardRequest) Execute() (*SegmentDiscardResult, *http.Response, error) {
+func (r LayerAPIDiscardRequest) Execute() (*GroupDiscardResult, *http.Response, error) {
 	return r.ApiService.discardExecute(r)
 }
 
 /*
-Discard The remaining top-level layer count
+Discard Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
+
+Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return LayerAPIDiscardRequest
@@ -814,13 +830,13 @@ func (a *LayerService) Discard(ctx context.Context) LayerAPIDiscardRequest {
 
 // Execute executes the request
 //
-//	@return SegmentDiscardResult
-func (a *LayerService) discardExecute(r LayerAPIDiscardRequest) (*SegmentDiscardResult, *http.Response, error) {
+//	@return GroupDiscardResult
+func (a *LayerService) discardExecute(r LayerAPIDiscardRequest) (*GroupDiscardResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *SegmentDiscardResult
+		localVarReturnValue *GroupDiscardResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LayerService.Discard")
@@ -833,8 +849,8 @@ func (a *LayerService) discardExecute(r LayerAPIDiscardRequest) (*SegmentDiscard
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.segmentRequest == nil {
-		return localVarReturnValue, nil, reportError("segmentRequest is required and must be specified")
+	if r.groupRequest == nil {
+		return localVarReturnValue, nil, reportError("groupRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -855,7 +871,7 @@ func (a *LayerService) discardExecute(r LayerAPIDiscardRequest) (*SegmentDiscard
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.segmentRequest
+	localVarPostBody = r.groupRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -909,7 +925,9 @@ func (r LayerAPIDiscardSpriteRequest) Execute() (*BoolResult, *http.Response, er
 }
 
 /*
-DiscardSprite Whether the sprite was discarded
+DiscardSprite Exclude a sprite from storyboard output and report whether it existed.
+
+Exclude a sprite from storyboard output and report whether it existed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return LayerAPIDiscardSpriteRequest
@@ -1003,22 +1021,24 @@ func (a *LayerService) discardSpriteExecute(r LayerAPIDiscardSpriteRequest) (*Bo
 }
 
 type LayerAPIIndexesRequest struct {
-	ctx            context.Context
-	ApiService     *LayerService
-	segmentRequest *SegmentRequest
+	ctx          context.Context
+	ApiService   *LayerService
+	groupRequest *GroupRequest
 }
 
-func (r LayerAPIIndexesRequest) SegmentRequest(segmentRequest SegmentRequest) LayerAPIIndexesRequest {
-	r.segmentRequest = &segmentRequest
+func (r LayerAPIIndexesRequest) GroupRequest(groupRequest GroupRequest) LayerAPIIndexesRequest {
+	r.groupRequest = &groupRequest
 	return r
 }
 
-func (r LayerAPIIndexesRequest) Execute() (*SegmentIndexesResult, *http.Response, error) {
+func (r LayerAPIIndexesRequest) Execute() (*GroupIndexesResult, *http.Response, error) {
 	return r.ApiService.indexesExecute(r)
 }
 
 /*
-Indexes The segment's indexes and bounds
+Indexes Return the layer or group's recorded depth indexes with their lowest and highest bounds.
+
+Return the layer or group's recorded depth indexes with their lowest and highest bounds.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return LayerAPIIndexesRequest
@@ -1032,13 +1052,13 @@ func (a *LayerService) Indexes(ctx context.Context) LayerAPIIndexesRequest {
 
 // Execute executes the request
 //
-//	@return SegmentIndexesResult
-func (a *LayerService) indexesExecute(r LayerAPIIndexesRequest) (*SegmentIndexesResult, *http.Response, error) {
+//	@return GroupIndexesResult
+func (a *LayerService) indexesExecute(r LayerAPIIndexesRequest) (*GroupIndexesResult, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *SegmentIndexesResult
+		localVarReturnValue *GroupIndexesResult
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "LayerService.Indexes")
@@ -1051,8 +1071,8 @@ func (a *LayerService) indexesExecute(r LayerAPIIndexesRequest) (*SegmentIndexes
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.segmentRequest == nil {
-		return localVarReturnValue, nil, reportError("segmentRequest is required and must be specified")
+	if r.groupRequest == nil {
+		return localVarReturnValue, nil, reportError("groupRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1073,7 +1093,7 @@ func (a *LayerService) indexesExecute(r LayerAPIIndexesRequest) (*SegmentIndexes
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.segmentRequest
+	localVarPostBody = r.groupRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1112,13 +1132,13 @@ func (a *LayerService) indexesExecute(r LayerAPIIndexesRequest) (*SegmentIndexes
 }
 
 type LayerAPIMoveToBottomRequest struct {
-	ctx            context.Context
-	ApiService     *LayerService
-	segmentRequest *SegmentRequest
+	ctx          context.Context
+	ApiService   *LayerService
+	groupRequest *GroupRequest
 }
 
-func (r LayerAPIMoveToBottomRequest) SegmentRequest(segmentRequest SegmentRequest) LayerAPIMoveToBottomRequest {
-	r.segmentRequest = &segmentRequest
+func (r LayerAPIMoveToBottomRequest) GroupRequest(groupRequest GroupRequest) LayerAPIMoveToBottomRequest {
+	r.groupRequest = &groupRequest
 	return r
 }
 
@@ -1127,7 +1147,9 @@ func (r LayerAPIMoveToBottomRequest) Execute() (*OkResult, *http.Response, error
 }
 
 /*
-MoveToBottom Acknowledged
+MoveToBottom Move the layer or group first among its siblings so it draws below them.
+
+Move the layer or group first among its siblings so it draws below them.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return LayerAPIMoveToBottomRequest
@@ -1160,8 +1182,8 @@ func (a *LayerService) moveToBottomExecute(r LayerAPIMoveToBottomRequest) (*OkRe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.segmentRequest == nil {
-		return localVarReturnValue, nil, reportError("segmentRequest is required and must be specified")
+	if r.groupRequest == nil {
+		return localVarReturnValue, nil, reportError("groupRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1182,7 +1204,7 @@ func (a *LayerService) moveToBottomExecute(r LayerAPIMoveToBottomRequest) (*OkRe
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.segmentRequest
+	localVarPostBody = r.groupRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1221,13 +1243,13 @@ func (a *LayerService) moveToBottomExecute(r LayerAPIMoveToBottomRequest) (*OkRe
 }
 
 type LayerAPIMoveToTopRequest struct {
-	ctx            context.Context
-	ApiService     *LayerService
-	segmentRequest *SegmentRequest
+	ctx          context.Context
+	ApiService   *LayerService
+	groupRequest *GroupRequest
 }
 
-func (r LayerAPIMoveToTopRequest) SegmentRequest(segmentRequest SegmentRequest) LayerAPIMoveToTopRequest {
-	r.segmentRequest = &segmentRequest
+func (r LayerAPIMoveToTopRequest) GroupRequest(groupRequest GroupRequest) LayerAPIMoveToTopRequest {
+	r.groupRequest = &groupRequest
 	return r
 }
 
@@ -1236,7 +1258,9 @@ func (r LayerAPIMoveToTopRequest) Execute() (*OkResult, *http.Response, error) {
 }
 
 /*
-MoveToTop Acknowledged
+MoveToTop Move the layer or group last among its siblings so it draws above them.
+
+Move the layer or group last among its siblings so it draws above them.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return LayerAPIMoveToTopRequest
@@ -1269,8 +1293,8 @@ func (a *LayerService) moveToTopExecute(r LayerAPIMoveToTopRequest) (*OkResult, 
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.segmentRequest == nil {
-		return localVarReturnValue, nil, reportError("segmentRequest is required and must be specified")
+	if r.groupRequest == nil {
+		return localVarReturnValue, nil, reportError("groupRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1291,7 +1315,7 @@ func (a *LayerService) moveToTopExecute(r LayerAPIMoveToTopRequest) (*OkResult, 
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.segmentRequest
+	localVarPostBody = r.groupRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1330,13 +1354,13 @@ func (a *LayerService) moveToTopExecute(r LayerAPIMoveToTopRequest) (*OkResult, 
 }
 
 type LayerAPIReverseDepthRequest struct {
-	ctx                        context.Context
-	ApiService                 *LayerService
-	segmentReverseDepthRequest *SegmentReverseDepthRequest
+	ctx                      context.Context
+	ApiService               *LayerService
+	groupReverseDepthRequest *GroupReverseDepthRequest
 }
 
-func (r LayerAPIReverseDepthRequest) SegmentReverseDepthRequest(segmentReverseDepthRequest SegmentReverseDepthRequest) LayerAPIReverseDepthRequest {
-	r.segmentReverseDepthRequest = &segmentReverseDepthRequest
+func (r LayerAPIReverseDepthRequest) GroupReverseDepthRequest(groupReverseDepthRequest GroupReverseDepthRequest) LayerAPIReverseDepthRequest {
+	r.groupReverseDepthRequest = &groupReverseDepthRequest
 	return r
 }
 
@@ -1345,7 +1369,9 @@ func (r LayerAPIReverseDepthRequest) Execute() (*OkResult, *http.Response, error
 }
 
 /*
-ReverseDepth Acknowledged
+ReverseDepth Set whether the layer or group emits its children in reverse depth order.
+
+Set whether the layer or group emits its children in reverse depth order.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return LayerAPIReverseDepthRequest
@@ -1378,8 +1404,8 @@ func (a *LayerService) reverseDepthExecute(r LayerAPIReverseDepthRequest) (*OkRe
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.segmentReverseDepthRequest == nil {
-		return localVarReturnValue, nil, reportError("segmentReverseDepthRequest is required and must be specified")
+	if r.groupReverseDepthRequest == nil {
+		return localVarReturnValue, nil, reportError("groupReverseDepthRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1400,7 +1426,7 @@ func (a *LayerService) reverseDepthExecute(r LayerAPIReverseDepthRequest) (*OkRe
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.segmentReverseDepthRequest
+	localVarPostBody = r.groupReverseDepthRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1439,13 +1465,13 @@ func (a *LayerService) reverseDepthExecute(r LayerAPIReverseDepthRequest) (*OkRe
 }
 
 type LayerAPISamplesRequest struct {
-	ctx            context.Context
-	ApiService     *LayerService
-	segmentRequest *SegmentRequest
+	ctx          context.Context
+	ApiService   *LayerService
+	groupRequest *GroupRequest
 }
 
-func (r LayerAPISamplesRequest) SegmentRequest(segmentRequest SegmentRequest) LayerAPISamplesRequest {
-	r.segmentRequest = &segmentRequest
+func (r LayerAPISamplesRequest) GroupRequest(groupRequest GroupRequest) LayerAPISamplesRequest {
+	r.groupRequest = &groupRequest
 	return r
 }
 
@@ -1454,7 +1480,9 @@ func (r LayerAPISamplesRequest) Execute() (*SamplesResult, *http.Response, error
 }
 
 /*
-Samples The layer's sound samples
+Samples Return the sound samples attached to the layer or group.
+
+Return the sound samples attached to the layer or group.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return LayerAPISamplesRequest
@@ -1487,8 +1515,8 @@ func (a *LayerService) samplesExecute(r LayerAPISamplesRequest) (*SamplesResult,
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.segmentRequest == nil {
-		return localVarReturnValue, nil, reportError("segmentRequest is required and must be specified")
+	if r.groupRequest == nil {
+		return localVarReturnValue, nil, reportError("groupRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1509,7 +1537,7 @@ func (a *LayerService) samplesExecute(r LayerAPISamplesRequest) (*SamplesResult,
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.segmentRequest
+	localVarPostBody = r.groupRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err
@@ -1548,13 +1576,13 @@ func (a *LayerService) samplesExecute(r LayerAPISamplesRequest) (*SamplesResult,
 }
 
 type LayerAPISpritesRequest struct {
-	ctx            context.Context
-	ApiService     *LayerService
-	segmentRequest *SegmentRequest
+	ctx          context.Context
+	ApiService   *LayerService
+	groupRequest *GroupRequest
 }
 
-func (r LayerAPISpritesRequest) SegmentRequest(segmentRequest SegmentRequest) LayerAPISpritesRequest {
-	r.segmentRequest = &segmentRequest
+func (r LayerAPISpritesRequest) GroupRequest(groupRequest GroupRequest) LayerAPISpritesRequest {
+	r.groupRequest = &groupRequest
 	return r
 }
 
@@ -1563,7 +1591,9 @@ func (r LayerAPISpritesRequest) Execute() (*SpritesResult, *http.Response, error
 }
 
 /*
-Sprites The layer's sprites
+Sprites Return the sprites attached to the layer or group.
+
+Return the sprites attached to the layer or group.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return LayerAPISpritesRequest
@@ -1596,8 +1626,8 @@ func (a *LayerService) spritesExecute(r LayerAPISpritesRequest) (*SpritesResult,
 	localVarHeaderParams := make(map[string]string)
 	localVarQueryParams := url.Values{}
 	localVarFormParams := url.Values{}
-	if r.segmentRequest == nil {
-		return localVarReturnValue, nil, reportError("segmentRequest is required and must be specified")
+	if r.groupRequest == nil {
+		return localVarReturnValue, nil, reportError("groupRequest is required and must be specified")
 	}
 
 	// to determine the Content-Type header
@@ -1618,7 +1648,7 @@ func (a *LayerService) spritesExecute(r LayerAPISpritesRequest) (*SpritesResult,
 		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
 	}
 	// body params
-	localVarPostBody = r.segmentRequest
+	localVarPostBody = r.groupRequest
 	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
 	if err != nil {
 		return localVarReturnValue, nil, err

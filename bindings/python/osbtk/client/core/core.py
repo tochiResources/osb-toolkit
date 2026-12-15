@@ -29,7 +29,7 @@ class Core:
 
     @overload
     def apply_easing(self, easing: Easing, t: float) -> float:
-        """The eased value
+        """Evaluate a named easing function at a normalized time in 0..1.
 
         Args:
             easing: The easing function.
@@ -42,7 +42,7 @@ class Core:
 
     @overload
     def apply_easing(self, options: ApplyEasingOptions) -> float:
-        """The eased value
+        """Evaluate a named easing function at a normalized time in 0..1.
 
         Args:
             options: An easing evaluation request.
@@ -53,7 +53,7 @@ class Core:
         ...
 
     def apply_easing(self, *args: object, **kwargs: object) -> float:
-        """The eased value
+        """Evaluate a named easing function at a normalized time in 0..1.
 
         Returns:
             The eased value
@@ -63,7 +63,7 @@ class Core:
 
     @overload
     def easing_value(self, t: float) -> float:
-        """The eased value (named easing or cubic-bezier)
+        """Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
 
         Args:
             t: The normalized time in `0.0..=1.0`.
@@ -75,7 +75,7 @@ class Core:
 
     @overload
     def easing_value(self, t: float, easing: Optional[Easing]) -> float:
-        """The eased value (named easing or cubic-bezier)
+        """Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
 
         Args:
             t: The normalized time in `0.0..=1.0`.
@@ -88,7 +88,7 @@ class Core:
 
     @overload
     def easing_value(self, t: float, easing: Optional[Easing], cubicBezier: Optional[List[float]]) -> float:
-        """The eased value (named easing or cubic-bezier)
+        """Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
 
         Args:
             t: The normalized time in `0.0..=1.0`.
@@ -102,7 +102,7 @@ class Core:
 
     @overload
     def easing_value(self, options: EasingValueOptions) -> float:
-        """The eased value (named easing or cubic-bezier)
+        """Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
 
         Args:
             options: A named-or-custom easing evaluation request.
@@ -113,7 +113,7 @@ class Core:
         ...
 
     def easing_value(self, *args: object, **kwargs: object) -> float:
-        """The eased value (named easing or cubic-bezier)
+        """Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
 
         Returns:
             The eased value (named easing or cubic-bezier)
@@ -123,7 +123,7 @@ class Core:
 
     @overload
     def get_origin_vector(self, origin: OsbOrigin, width: float, height: float) -> Vector2:
-        """The anchor offset for the origin
+        """Return the anchor offset vector for an osu! origin at the given image size.
 
         Args:
             origin: The sprite anchor origin.
@@ -137,7 +137,7 @@ class Core:
 
     @overload
     def get_origin_vector(self, options: GetOriginVectorOptions) -> Vector2:
-        """The anchor offset for the origin
+        """Return the anchor offset vector for an osu! origin at the given image size.
 
         Args:
             options: The anchor offset for an origin.
@@ -148,7 +148,7 @@ class Core:
         ...
 
     def get_origin_vector(self, *args: object, **kwargs: object) -> Vector2:
-        """The anchor offset for the origin
+        """Return the anchor offset vector for an osu! origin at the given image size.
 
         Returns:
             The anchor offset for the origin
@@ -158,7 +158,7 @@ class Core:
 
     @overload
     def in_screen_bounds(self, position: Vector2, size: Vector2, rotation: float, origin: Vector2) -> bool:
-        """Whether the sprite's bounds intersect the screen
+        """Check whether a rotated sprite's bounds intersect the screen.
 
         Args:
             position: The sprite centre position.
@@ -173,7 +173,7 @@ class Core:
 
     @overload
     def in_screen_bounds(self, options: InScreenBoundsOptions) -> bool:
-        """Whether the sprite's bounds intersect the screen
+        """Check whether a rotated sprite's bounds intersect the screen.
 
         Args:
             options: Whether a rotated sprite's bounding box intersects the widescreen storyboard area.
@@ -184,7 +184,7 @@ class Core:
         ...
 
     def in_screen_bounds(self, *args: object, **kwargs: object) -> bool:
-        """Whether the sprite's bounds intersect the screen
+        """Check whether a rotated sprite's bounds intersect the screen.
 
         Returns:
             Whether the sprite's bounds intersect the screen
@@ -194,7 +194,7 @@ class Core:
 
     @overload
     def math(self, name: str) -> MathResult:
-        """The stateless math result
+        """Evaluate a scalar or vector math operation through the stateless math surface.
 
         Args:
             name: The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.
@@ -206,7 +206,7 @@ class Core:
 
     @overload
     def math(self, name: str, args: Optional[List[Any]]) -> MathResult:
-        """The stateless math result
+        """Evaluate a scalar or vector math operation through the stateless math surface.
 
         Args:
             name: The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.
@@ -219,7 +219,7 @@ class Core:
 
     @overload
     def math(self, options: MathOptions) -> MathResult:
-        """The stateless math result
+        """Evaluate a scalar or vector math operation through the stateless math surface.
 
         Args:
             options: A stateless math operation: a function name plus its positional arguments.
@@ -230,7 +230,7 @@ class Core:
         ...
 
     def math(self, *args: object, **kwargs: object) -> MathResult:
-        """The stateless math result
+        """Evaluate a scalar or vector math operation through the stateless math surface.
 
         Returns:
             The stateless math result
@@ -239,7 +239,7 @@ class Core:
         return self._api.math(MathRequest(**to_kwargs(options)))
 
     def version(self) -> str:
-        """The runtime version
+        """Return the native osbTK engine version string.
 
         Returns:
             The runtime version

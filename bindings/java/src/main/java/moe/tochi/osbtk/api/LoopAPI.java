@@ -143,8 +143,8 @@ public class LoopAPI {
     }
 
     /**
-     * The detected loop period, if any
-     * 
+     * Detect a repeating loop period in a channel or sample sequence.
+     * Detect a repeating loop period in a channel or sample sequence.
      * @param loopDetectRequest  (required)
      * @return LoopDetectResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -161,8 +161,8 @@ public class LoopAPI {
     }
 
     /**
-     * The detected loop period, if any
-     * 
+     * Detect a repeating loop period in a channel or sample sequence.
+     * Detect a repeating loop period in a channel or sample sequence.
      * @param loopDetectRequest  (required)
      * @return ApiResponse&lt;LoopDetectResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -180,8 +180,8 @@ public class LoopAPI {
     }
 
     /**
-     * The detected loop period, if any (asynchronously)
-     * 
+     * Detect a repeating loop period in a channel or sample sequence. (asynchronously)
+     * Detect a repeating loop period in a channel or sample sequence.
      * @param loopDetectRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

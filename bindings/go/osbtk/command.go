@@ -37,7 +37,9 @@ func (r CommandAPIAlignCommandsRequest) Execute() (*HelperResult, *http.Response
 }
 
 /*
-AlignCommands The Command.alignCommands helper result
+AlignCommands Snap command times to a beat grid and quantize scalar values to a step.
+
+Snap command times to a beat grid and quantize scalar values to a step.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CommandAPIAlignCommandsRequest
@@ -146,7 +148,9 @@ func (r CommandAPIApplyBezierRequest) Execute() (*HelperResult, *http.Response, 
 }
 
 /*
-ApplyBezier The Command.applyBezier helper result
+ApplyBezier Re-ease command spans using a cubic-bezier control curve.
+
+Re-ease command spans using a cubic-bezier control curve.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CommandAPIApplyBezierRequest
@@ -255,7 +259,9 @@ func (r CommandAPIApplyEasingRequest) Execute() (*HelperResult, *http.Response, 
 }
 
 /*
-ApplyEasing The Command.applyEasing helper result
+ApplyEasing Re-ease command spans using the requested easing function.
+
+Re-ease command spans using the requested easing function.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CommandAPIApplyEasingRequest
@@ -364,7 +370,9 @@ func (r CommandAPICallRequest) Execute() (*HelperResult, *http.Response, error) 
 }
 
 /*
-Call The command helper result
+Call Dispatch a raw storyboard command helper by name.
+
+Dispatch a raw storyboard command helper by name.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CommandAPICallRequest
@@ -473,7 +481,9 @@ func (r CommandAPIDuplicateCommandsRequest) Execute() (*HelperResult, *http.Resp
 }
 
 /*
-DuplicateCommands The Command.duplicateCommands helper result
+DuplicateCommands Clone a command set several times, shifting each copy by an offset in milliseconds.
+
+Clone a command set several times, shifting each copy by an offset in milliseconds.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CommandAPIDuplicateCommandsRequest
@@ -582,7 +592,9 @@ func (r CommandAPIFilterCommandsRequest) Execute() (*HelperResult, *http.Respons
 }
 
 /*
-FilterCommands The Command.filterCommands helper result
+FilterCommands Keep only commands matching the kind or time range.
+
+Keep only commands matching the kind or time range.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CommandAPIFilterCommandsRequest
@@ -691,7 +703,9 @@ func (r CommandAPIFlattenCommandsRequest) Execute() (*HelperResult, *http.Respon
 }
 
 /*
-FlattenCommands The Command.flattenCommands helper result
+FlattenCommands Collapse commands to a single constant span using the chosen flatten mode.
+
+Collapse commands to a single constant span using the chosen flatten mode.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CommandAPIFlattenCommandsRequest
@@ -800,7 +814,9 @@ func (r CommandAPIMapCommandsRequest) Execute() (*HelperResult, *http.Response, 
 }
 
 /*
-MapCommands The Command.mapCommands helper result
+MapCommands Map scalar command values through a scale and offset transform.
+
+Map scalar command values through a scale and offset transform.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CommandAPIMapCommandsRequest
@@ -909,7 +925,9 @@ func (r CommandAPIMergeCommandsRequest) Execute() (*HelperResult, *http.Response
 }
 
 /*
-MergeCommands The Command.mergeCommands helper result
+MergeCommands Merge adjacent continuous commands of the same kind within a tolerance.
+
+Merge adjacent continuous commands of the same kind within a tolerance.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CommandAPIMergeCommandsRequest
@@ -1018,7 +1036,9 @@ func (r CommandAPIQuantizeCommandsRequest) Execute() (*HelperResult, *http.Respo
 }
 
 /*
-QuantizeCommands The Command.quantizeCommands helper result
+QuantizeCommands Round command times and scalar values to the requested steps.
+
+Round command times and scalar values to the requested steps.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CommandAPIQuantizeCommandsRequest
@@ -1127,7 +1147,9 @@ func (r CommandAPIRandomizeCommandsRequest) Execute() (*HelperResult, *http.Resp
 }
 
 /*
-RandomizeCommands The Command.randomizeCommands helper result
+RandomizeCommands Add seeded jitter to command endpoint values within a range.
+
+Add seeded jitter to command endpoint values within a range.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CommandAPIRandomizeCommandsRequest
@@ -1236,7 +1258,9 @@ func (r CommandAPIRemoveCommandsRequest) Execute() (*HelperResult, *http.Respons
 }
 
 /*
-RemoveCommands The Command.removeCommands helper result
+RemoveCommands Remove commands matching the kind or time range.
+
+Remove commands matching the kind or time range.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CommandAPIRemoveCommandsRequest
@@ -1345,7 +1369,9 @@ func (r CommandAPIReverseCommandsRequest) Execute() (*HelperResult, *http.Respon
 }
 
 /*
-ReverseCommands The Command.reverseCommands helper result
+ReverseCommands Reverse command order and values in time about a span.
+
+Reverse command order and values in time about a span.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CommandAPIReverseCommandsRequest
@@ -1454,7 +1480,9 @@ func (r CommandAPIScaleCommandsRequest) Execute() (*HelperResult, *http.Response
 }
 
 /*
-ScaleCommands The Command.scaleCommands helper result
+ScaleCommands Scale command times about an anchor by a factor.
+
+Scale command times about an anchor by a factor.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CommandAPIScaleCommandsRequest
@@ -1563,7 +1591,9 @@ func (r CommandAPISelectCommandsRequest) Execute() (*HelperResult, *http.Respons
 }
 
 /*
-SelectCommands The Command.selectCommands helper result
+SelectCommands Select commands matching a kind and/or time range without mutating the input.
+
+Select commands matching a kind and/or time range without mutating the input.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CommandAPISelectCommandsRequest
@@ -1672,7 +1702,9 @@ func (r CommandAPISetEasingRequest) Execute() (*HelperResult, *http.Response, er
 }
 
 /*
-SetEasing The Command.setEasing helper result
+SetEasing Set the easing function on every command in the set.
+
+Set the easing function on every command in the set.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CommandAPISetEasingRequest
@@ -1781,7 +1813,9 @@ func (r CommandAPIShiftCommandsRequest) Execute() (*HelperResult, *http.Response
 }
 
 /*
-ShiftCommands The Command.shiftCommands helper result
+ShiftCommands Shift every command's start and end time by a delta in milliseconds.
+
+Shift every command's start and end time by a delta in milliseconds.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CommandAPIShiftCommandsRequest
@@ -1890,7 +1924,9 @@ func (r CommandAPISplitCommandsRequest) Execute() (*HelperResult, *http.Response
 }
 
 /*
-SplitCommands The Command.splitCommands helper result
+SplitCommands Split commands spanning a time into two linear pieces.
+
+Split commands spanning a time into two linear pieces.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return CommandAPISplitCommandsRequest

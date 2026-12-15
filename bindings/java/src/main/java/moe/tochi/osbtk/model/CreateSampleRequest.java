@@ -105,7 +105,7 @@ public class CreateSampleRequest {
   }
 
   /**
-   * The target segment handle (takes precedence over &#x60;layer&#x60;).
+   * The target group handle (takes precedence over &#x60;layer&#x60;).
    * minimum: 0
    * @return layerHandle
    */

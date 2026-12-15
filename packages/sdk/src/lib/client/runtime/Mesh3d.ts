@@ -20,13 +20,13 @@ export class Mesh3d {
     }
 
     /**
-     * A new 3D mesh node
+     * Create a 3D mesh node with optional name, texture, origin and bitmap size.
      *
      * @returns A new 3D mesh node
      */
     async create(): Promise<Node3dInput>;
     /**
-     * A new 3D mesh node
+     * Create a 3D mesh node with optional name, texture, origin and bitmap size.
      *
      * @param name A label for debugging.
      *
@@ -34,7 +34,7 @@ export class Mesh3d {
      */
     async create(name: string | null): Promise<Node3dInput>;
     /**
-     * A new 3D mesh node
+     * Create a 3D mesh node with optional name, texture, origin and bitmap size.
      *
      * @param options A `Mesh3d.create` request.
      *
@@ -42,7 +42,7 @@ export class Mesh3d {
      */
     async create(options: Mesh3dCreateOptions): Promise<Node3dInput>;
     /**
-     * A new 3D mesh node
+     * Create a 3D mesh node with optional name, texture, origin and bitmap size.
      *
      * @param options A `Mesh3d.create` request.
      *

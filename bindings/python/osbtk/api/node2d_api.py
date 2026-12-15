@@ -56,8 +56,9 @@ class Node2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Node2dInput:
-        """The updated 2D node
+        """Append a child node to a 2D group node and return the updated node.
 
+        Append a child node to a 2D group node and return the updated node.
 
         :param node2d_add_child_request: (required)
         :type node2d_add_child_request: Node2dAddChildRequest
@@ -122,8 +123,9 @@ class Node2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Node2dInput]:
-        """The updated 2D node
+        """Append a child node to a 2D group node and return the updated node.
 
+        Append a child node to a 2D group node and return the updated node.
 
         :param node2d_add_child_request: (required)
         :type node2d_add_child_request: Node2dAddChildRequest
@@ -188,8 +190,9 @@ class Node2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The updated 2D node
+        """Append a child node to a 2D group node and return the updated node.
 
+        Append a child node to a 2D group node and return the updated node.
 
         :param node2d_add_child_request: (required)
         :type node2d_add_child_request: Node2dAddChildRequest
@@ -326,8 +329,9 @@ class Node2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Node2dInput:
-        """An empty 2D group node
+        """Create an empty 2D group node with an optional name and layer.
 
+        Create an empty 2D group node with an optional name and layer.
 
         :param node2d_create_request: (required)
         :type node2d_create_request: Node2dCreateRequest
@@ -392,8 +396,9 @@ class Node2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Node2dInput]:
-        """An empty 2D group node
+        """Create an empty 2D group node with an optional name and layer.
 
+        Create an empty 2D group node with an optional name and layer.
 
         :param node2d_create_request: (required)
         :type node2d_create_request: Node2dCreateRequest
@@ -458,8 +463,9 @@ class Node2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """An empty 2D group node
+        """Create an empty 2D group node with an optional name and layer.
 
+        Create an empty 2D group node with an optional name and layer.
 
         :param node2d_create_request: (required)
         :type node2d_create_request: Node2dCreateRequest
@@ -596,8 +602,9 @@ class Node2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> TimeRangeResult:
-        """The node's keyframed span
+        """Return the 2D node subtree's keyframed time span.
 
+        Return the 2D node subtree's keyframed time span.
 
         :param node2d_time_range_request: (required)
         :type node2d_time_range_request: Node2dTimeRangeRequest
@@ -662,8 +669,9 @@ class Node2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[TimeRangeResult]:
-        """The node's keyframed span
+        """Return the 2D node subtree's keyframed time span.
 
+        Return the 2D node subtree's keyframed time span.
 
         :param node2d_time_range_request: (required)
         :type node2d_time_range_request: Node2dTimeRangeRequest
@@ -728,8 +736,9 @@ class Node2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The node's keyframed span
+        """Return the 2D node subtree's keyframed time span.
 
+        Return the 2D node subtree's keyframed time span.
 
         :param node2d_time_range_request: (required)
         :type node2d_time_range_request: Node2dTimeRangeRequest

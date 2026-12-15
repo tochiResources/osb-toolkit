@@ -79,15 +79,15 @@ import {
     GeneratorContextRequestToJSON,
 } from '../models/GeneratorContextRequest';
 import {
+    type GeneratorGroupRequest,
+    GeneratorGroupRequestFromJSON,
+    GeneratorGroupRequestToJSON,
+} from '../models/GeneratorGroupRequest';
+import {
     type GeneratorNodeCreateRequest,
     GeneratorNodeCreateRequestFromJSON,
     GeneratorNodeCreateRequestToJSON,
 } from '../models/GeneratorNodeCreateRequest';
-import {
-    type GeneratorSegmentRequest,
-    GeneratorSegmentRequestFromJSON,
-    GeneratorSegmentRequestToJSON,
-} from '../models/GeneratorSegmentRequest';
 import {
     type GeneratorSpriteCreateRequest,
     GeneratorSpriteCreateRequestFromJSON,
@@ -282,6 +282,13 @@ export interface ApiGeneratorAPICreateCameraRequest {
     generatorCameraCreateRequest: GeneratorCameraCreateRequest;
 }
 
+export interface ApiGeneratorAPICreateGroupRequest {
+    /**
+     * 
+     */
+    generatorGroupRequest: GeneratorGroupRequest;
+}
+
 export interface ApiGeneratorAPICreateLayerRequest {
     /**
      * 
@@ -315,13 +322,6 @@ export interface ApiGeneratorAPICreateSceneRequest {
      * 
      */
     sceneCreateRequest: SceneCreateRequest;
-}
-
-export interface ApiGeneratorAPICreateSegmentRequest {
-    /**
-     * 
-     */
-    generatorSegmentRequest: GeneratorSegmentRequest;
 }
 
 export interface ApiGeneratorAPICreateSpriteRequest {
@@ -555,7 +555,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Acknowledged
+     * Register a project-relative path as a generator dependency for host watching.
+     * Register a project-relative path as a generator dependency for host watching.
      */
     protected async _addDependencyRaw(requestParameters: ApiGeneratorAPIAddDependencyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
         const requestOptions = await this._addDependencyRequestOpts(requestParameters);
@@ -565,7 +566,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Acknowledged
+     * Register a project-relative path as a generator dependency for host watching.
+     * Register a project-relative path as a generator dependency for host watching.
      */
     async addDependency(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._addDependencyRaw({ pathRequest: pathRequest }, initOverrides);
@@ -592,7 +594,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The loaded audio duration in milliseconds
+     * Return the duration of the runtime\'s loaded audio in milliseconds.
+     * Return the duration of the runtime\'s loaded audio in milliseconds.
      */
     protected async _audioDurationRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AudioDurationResult>> {
         const requestOptions = await this._audioDurationRequestOpts();
@@ -602,7 +605,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The loaded audio duration in milliseconds
+     * Return the duration of the runtime\'s loaded audio in milliseconds.
+     * Return the duration of the runtime\'s loaded audio in milliseconds.
      */
     async audioDuration(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AudioDurationResult> {
         const response = await this._audioDurationRaw(initOverrides);
@@ -629,7 +633,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The loaded beatmap, or null
+     * Return the currently selected beatmap, or null when none is loaded.
+     * Return the currently selected beatmap, or null when none is loaded.
      */
     protected async _beatmapRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Beatmap>> {
         const requestOptions = await this._beatmapRequestOpts();
@@ -639,7 +644,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The loaded beatmap, or null
+     * Return the currently selected beatmap, or null when none is loaded.
+     * Return the currently selected beatmap, or null when none is loaded.
      */
     async beatmap(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Beatmap> {
         const response = await this._beatmapRaw(initOverrides);
@@ -666,7 +672,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The number of loaded beatmaps
+     * Return the number of beatmaps loaded into the generator context.
+     * Return the number of beatmaps loaded into the generator context.
      */
     protected async _beatmapCountRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
         const requestOptions = await this._beatmapCountRequestOpts();
@@ -676,7 +683,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The number of loaded beatmaps
+     * Return the number of beatmaps loaded into the generator context.
+     * Return the number of beatmaps loaded into the generator context.
      */
     async beatmapCount(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
         const response = await this._beatmapCountRaw(initOverrides);
@@ -703,7 +711,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The loaded beatmaps
+     * Return every beatmap loaded into the generator context.
+     * Return every beatmap loaded into the generator context.
      */
     protected async _beatmapsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BeatmapsResult>> {
         const requestOptions = await this._beatmapsRequestOpts();
@@ -713,7 +722,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The loaded beatmaps
+     * Return every beatmap loaded into the generator context.
+     * Return every beatmap loaded into the generator context.
      */
     async beatmaps(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BeatmapsResult> {
         const response = await this._beatmapsRaw(initOverrides);
@@ -740,7 +750,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Acknowledged
+     * Snapshot the current storyboard so later changes can be rolled back.
+     * Snapshot the current storyboard so later changes can be rolled back.
      */
     protected async _beginTransactionRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
         const requestOptions = await this._beginTransactionRequestOpts();
@@ -750,7 +761,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Acknowledged
+     * Snapshot the current storyboard so later changes can be rolled back.
+     * Snapshot the current storyboard so later changes can be rolled back.
      */
     async beginTransaction(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._beginTransactionRaw(initOverrides);
@@ -777,7 +789,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Whether a transaction was committed
+     * Accept the most recent transaction snapshot and keep its changes.
+     * Accept the most recent transaction snapshot and keep its changes.
      */
     protected async _commitTransactionRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BoolResult>> {
         const requestOptions = await this._commitTransactionRequestOpts();
@@ -787,7 +800,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Whether a transaction was committed
+     * Accept the most recent transaction snapshot and keep its changes.
+     * Accept the most recent transaction snapshot and keep its changes.
      */
     async commitTransaction(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
         const response = await this._commitTransactionRaw(initOverrides);
@@ -824,7 +838,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The updated generator context metadata
+     * Update the generator context paths, name, storyboard folder and RNG seed.
+     * Update the generator context paths, name, storyboard folder and RNG seed.
      */
     protected async _configureContextRaw(requestParameters: ApiGeneratorAPIConfigureContextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GeneratorContextInfo>> {
         const requestOptions = await this._configureContextRequestOpts(requestParameters);
@@ -834,7 +849,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The updated generator context metadata
+     * Update the generator context paths, name, storyboard folder and RNG seed.
+     * Update the generator context paths, name, storyboard folder and RNG seed.
      */
     async configureContext(generatorContextRequest: GeneratorContextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GeneratorContextInfo> {
         const response = await this._configureContextRaw({ generatorContextRequest: generatorContextRequest }, initOverrides);
@@ -861,7 +877,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The generator context metadata
+     * Return the generator context metadata, log and tracked dependencies.
+     * Return the generator context metadata, log and tracked dependencies.
      */
     protected async _contextInfoRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<GeneratorContextInfo>> {
         const requestOptions = await this._contextInfoRequestOpts();
@@ -871,7 +888,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The generator context metadata
+     * Return the generator context metadata, log and tracked dependencies.
+     * Return the generator context metadata, log and tracked dependencies.
      */
     async contextInfo(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<GeneratorContextInfo> {
         const response = await this._contextInfoRaw(initOverrides);
@@ -908,7 +926,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The active control point, or null
+     * Return the control point active in the loaded beatmap at a time.
+     * Return the control point active in the loaded beatmap at a time.
      */
     protected async _controlPointAtRaw(requestParameters: ApiGeneratorAPIControlPointAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ControlPoint>> {
         const requestOptions = await this._controlPointAtRequestOpts(requestParameters);
@@ -918,7 +937,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The active control point, or null
+     * Return the control point active in the loaded beatmap at a time.
+     * Return the control point active in the loaded beatmap at a time.
      */
     async controlPointAt(timeRequest: TimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ControlPoint> {
         const response = await this._controlPointAtRaw({ timeRequest: timeRequest }, initOverrides);
@@ -945,7 +965,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The active beatmap\'s control points
+     * Return all control points from the loaded beatmap.
+     * Return all control points from the loaded beatmap.
      */
     protected async _controlPointsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ControlPointsResult>> {
         const requestOptions = await this._controlPointsRequestOpts();
@@ -955,7 +976,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The active beatmap\'s control points
+     * Return all control points from the loaded beatmap.
+     * Return all control points from the loaded beatmap.
      */
     async controlPoints(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ControlPointsResult> {
         const response = await this._controlPointsRaw(initOverrides);
@@ -992,7 +1014,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * A new 2D or 3D camera value
+     * Create a 2D or 3D camera reference value for use in a scene.
+     * Create a 2D or 3D camera reference value for use in a scene.
      */
     protected async _createCameraRaw(requestParameters: ApiGeneratorAPICreateCameraRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SceneCameraValue>> {
         const requestOptions = await this._createCameraRequestOpts(requestParameters);
@@ -1002,10 +1025,60 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * A new 2D or 3D camera value
+     * Create a 2D or 3D camera reference value for use in a scene.
+     * Create a 2D or 3D camera reference value for use in a scene.
      */
     async createCamera(generatorCameraCreateRequest: GeneratorCameraCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SceneCameraValue> {
         const response = await this._createCameraRaw({ generatorCameraCreateRequest: generatorCameraCreateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createGroup without sending the request
+     */
+    protected async _createGroupRequestOpts(requestParameters: ApiGeneratorAPICreateGroupRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['generatorGroupRequest'] == null) {
+            throw new runtime.RequiredError(
+                'generatorGroupRequest',
+                'Required parameter "generatorGroupRequest" was null or undefined when calling createGroup().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.createGroup`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: GeneratorGroupRequestToJSON(requestParameters['generatorGroupRequest']),
+        };
+    }
+
+    /**
+     * Create an anonymous nested child group beneath the specified parent layer or group.
+     * Create an anonymous nested child group beneath the specified parent layer or group.
+     */
+    protected async _createGroupRaw(requestParameters: ApiGeneratorAPICreateGroupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LayerHandle>> {
+        const requestOptions = await this._createGroupRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => LayerHandleFromJSON(jsonValue));
+    }
+
+    /**
+     * Create an anonymous nested child group beneath the specified parent layer or group.
+     * Create an anonymous nested child group beneath the specified parent layer or group.
+     */
+    async createGroup(generatorGroupRequest: GeneratorGroupRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LayerHandle> {
+        const response = await this._createGroupRaw({ generatorGroupRequest: generatorGroupRequest }, initOverrides);
         return await response.value();
     }
 
@@ -1039,7 +1112,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The layer handle
+     * Create a named layer with an optional osu! layer assignment and reject duplicate names.
+     * Create a named layer with an optional osu! layer assignment and reject duplicate names.
      */
     protected async _createLayerRaw(requestParameters: ApiGeneratorAPICreateLayerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LayerHandle>> {
         const requestOptions = await this._createLayerRequestOpts(requestParameters);
@@ -1049,7 +1123,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The layer handle
+     * Create a named layer with an optional osu! layer assignment and reject duplicate names.
+     * Create a named layer with an optional osu! layer assignment and reject duplicate names.
      */
     async createLayer(layerHandleRequest: LayerHandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LayerHandle> {
         const response = await this._createLayerRaw({ layerHandleRequest: layerHandleRequest }, initOverrides);
@@ -1086,7 +1161,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * A new 3D line node
+     * Create a 3D line node referencing a line texture and optional thickness metadata.
+     * Create a 3D line node referencing a line texture and optional thickness metadata.
      */
     protected async _createLineRaw(requestParameters: ApiGeneratorAPICreateLineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
         const requestOptions = await this._createLineRequestOpts(requestParameters);
@@ -1096,7 +1172,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * A new 3D line node
+     * Create a 3D line node referencing a line texture and optional thickness metadata.
+     * Create a 3D line node referencing a line texture and optional thickness metadata.
      */
     async createLine(line3dCreateRequest: Line3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
         const response = await this._createLineRaw({ line3dCreateRequest: line3dCreateRequest }, initOverrides);
@@ -1133,7 +1210,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * A new 3D mesh node
+     * Create a 3D mesh node referencing a mesh texture and optional bitmap size.
+     * Create a 3D mesh node referencing a mesh texture and optional bitmap size.
      */
     protected async _createMeshRaw(requestParameters: ApiGeneratorAPICreateMeshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
         const requestOptions = await this._createMeshRequestOpts(requestParameters);
@@ -1143,7 +1221,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * A new 3D mesh node
+     * Create a 3D mesh node referencing a mesh texture and optional bitmap size.
+     * Create a 3D mesh node referencing a mesh texture and optional bitmap size.
      */
     async createMesh(mesh3dCreateRequest: Mesh3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
         const response = await this._createMeshRaw({ mesh3dCreateRequest: mesh3dCreateRequest }, initOverrides);
@@ -1180,7 +1259,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * A new 2D or 3D node value
+     * Create a 2D or 3D scene node value of the requested dimension.
+     * Create a 2D or 3D scene node value of the requested dimension.
      */
     protected async _createNodeRaw(requestParameters: ApiGeneratorAPICreateNodeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SceneNodeValue>> {
         const requestOptions = await this._createNodeRequestOpts(requestParameters);
@@ -1190,7 +1270,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * A new 2D or 3D node value
+     * Create a 2D or 3D scene node value of the requested dimension.
+     * Create a 2D or 3D scene node value of the requested dimension.
      */
     async createNode(generatorNodeCreateRequest: GeneratorNodeCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SceneNodeValue> {
         const response = await this._createNodeRaw({ generatorNodeCreateRequest: generatorNodeCreateRequest }, initOverrides);
@@ -1227,7 +1308,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * An empty scene value
+     * Create an empty 2D or 3D scene value for building a baked storyboard.
+     * Create an empty 2D or 3D scene value for building a baked storyboard.
      */
     protected async _createSceneRaw(requestParameters: ApiGeneratorAPICreateSceneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SceneInput>> {
         const requestOptions = await this._createSceneRequestOpts(requestParameters);
@@ -1237,57 +1319,11 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * An empty scene value
+     * Create an empty 2D or 3D scene value for building a baked storyboard.
+     * Create an empty 2D or 3D scene value for building a baked storyboard.
      */
     async createScene(sceneCreateRequest: SceneCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SceneInput> {
         const response = await this._createSceneRaw({ sceneCreateRequest: sceneCreateRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createSegment without sending the request
-     */
-    protected async _createSegmentRequestOpts(requestParameters: ApiGeneratorAPICreateSegmentRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['generatorSegmentRequest'] == null) {
-            throw new runtime.RequiredError(
-                'generatorSegmentRequest',
-                'Required parameter "generatorSegmentRequest" was null or undefined when calling createSegment().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.createSegment`;
-
-        return {
-            path: urlPath,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: GeneratorSegmentRequestToJSON(requestParameters['generatorSegmentRequest']),
-        };
-    }
-
-    /**
-     * The new segment handle
-     */
-    protected async _createSegmentRaw(requestParameters: ApiGeneratorAPICreateSegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LayerHandle>> {
-        const requestOptions = await this._createSegmentRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => LayerHandleFromJSON(jsonValue));
-    }
-
-    /**
-     * The new segment handle
-     */
-    async createSegment(generatorSegmentRequest: GeneratorSegmentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LayerHandle> {
-        const response = await this._createSegmentRaw({ generatorSegmentRequest: generatorSegmentRequest }, initOverrides);
         return await response.value();
     }
 
@@ -1321,7 +1357,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * A new 2D or 3D sprite node value
+     * Create a 2D or 3D sprite node value of the requested dimension.
+     * Create a 2D or 3D sprite node value of the requested dimension.
      */
     protected async _createSpriteRaw(requestParameters: ApiGeneratorAPICreateSpriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SceneNodeValue>> {
         const requestOptions = await this._createSpriteRequestOpts(requestParameters);
@@ -1331,7 +1368,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * A new 2D or 3D sprite node value
+     * Create a 2D or 3D sprite node value of the requested dimension.
+     * Create a 2D or 3D sprite node value of the requested dimension.
      */
     async createSprite(generatorSpriteCreateRequest: GeneratorSpriteCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SceneNodeValue> {
         const response = await this._createSpriteRaw({ generatorSpriteCreateRequest: generatorSpriteCreateRequest }, initOverrides);
@@ -1368,7 +1406,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * A new 3D triangle node
+     * Create a 3D triangle node referencing a triangle texture.
+     * Create a 3D triangle node referencing a triangle texture.
      */
     protected async _createTriangleRaw(requestParameters: ApiGeneratorAPICreateTriangleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
         const requestOptions = await this._createTriangleRequestOpts(requestParameters);
@@ -1378,7 +1417,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * A new 3D triangle node
+     * Create a 3D triangle node referencing a triangle texture.
+     * Create a 3D triangle node referencing a triangle texture.
      */
     async createTriangle(triangle3dCreateRequest: Triangle3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
         const response = await this._createTriangleRaw({ triangle3dCreateRequest: triangle3dCreateRequest }, initOverrides);
@@ -1415,7 +1455,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * An empty world value
+     * Create an empty world value for composing scene geometry.
+     * Create an empty world value for composing scene geometry.
      */
     protected async _createWorldRaw(requestParameters: ApiGeneratorAPICreateWorldRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SceneInput>> {
         const requestOptions = await this._createWorldRequestOpts(requestParameters);
@@ -1425,7 +1466,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * An empty world value
+     * Create an empty world value for composing scene geometry.
+     * Create an empty world value for composing scene geometry.
      */
     async createWorld(sceneCreateRequest: SceneCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SceneInput> {
         const response = await this._createWorldRaw({ sceneCreateRequest: sceneCreateRequest }, initOverrides);
@@ -1452,7 +1494,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The built storyboard model
+     * Build and return the storyboard model authored through the generator runtime.
+     * Build and return the storyboard model authored through the generator runtime.
      */
     protected async _generateRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Storyboard>> {
         const requestOptions = await this._generateRequestOpts();
@@ -1462,7 +1505,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The built storyboard model
+     * Build and return the storyboard model authored through the generator runtime.
+     * Build and return the storyboard model authored through the generator runtime.
      */
     async generate(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Storyboard> {
         const response = await this._generateRaw(initOverrides);
@@ -1499,7 +1543,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The baked storyboard model
+     * Bake a 2D or 3D scene into a storyboard model.
+     * Bake a 2D or 3D scene into a storyboard model.
      */
     protected async _generateSceneRaw(requestParameters: ApiGeneratorAPIGenerateSceneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Storyboard>> {
         const requestOptions = await this._generateSceneRequestOpts(requestParameters);
@@ -1509,7 +1554,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The baked storyboard model
+     * Bake a 2D or 3D scene into a storyboard model.
+     * Bake a 2D or 3D scene into a storyboard model.
      */
     async generateScene(sceneGenerateRequest: SceneGenerateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Storyboard> {
         const response = await this._generateSceneRaw({ sceneGenerateRequest: sceneGenerateRequest }, initOverrides);
@@ -1546,7 +1592,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The named beatmap, or null
+     * Return a loaded beatmap by difficulty name, or null when it is missing.
+     * Return a loaded beatmap by difficulty name, or null when it is missing.
      */
     protected async _getBeatmapRaw(requestParameters: ApiGeneratorAPIGetBeatmapRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Beatmap>> {
         const requestOptions = await this._getBeatmapRequestOpts(requestParameters);
@@ -1556,7 +1603,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The named beatmap, or null
+     * Return a loaded beatmap by difficulty name, or null when it is missing.
+     * Return a loaded beatmap by difficulty name, or null when it is missing.
      */
     async getBeatmap(beatmapNameRequest: BeatmapNameRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Beatmap> {
         const response = await this._getBeatmapRaw({ beatmapNameRequest: beatmapNameRequest }, initOverrides);
@@ -1593,7 +1641,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The image dimensions at an arbitrary path
+     * Read image dimensions and metadata from an arbitrary file path.
+     * Read image dimensions and metadata from an arbitrary file path.
      */
     protected async _getBitmapRaw(requestParameters: ApiGeneratorAPIGetBitmapRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BitmapInfo>> {
         const requestOptions = await this._getBitmapRequestOpts(requestParameters);
@@ -1603,7 +1652,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The image dimensions at an arbitrary path
+     * Read image dimensions and metadata from an arbitrary file path.
+     * Read image dimensions and metadata from an arbitrary file path.
      */
     async getBitmap(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BitmapInfo> {
         const response = await this._getBitmapRaw({ pathRequest: pathRequest }, initOverrides);
@@ -1640,7 +1690,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
+     * Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
      */
     protected async _getFftRaw(requestParameters: ApiGeneratorAPIGetFftOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FftResult>> {
         const requestOptions = await this._getFftRequestOpts(requestParameters);
@@ -1650,7 +1701,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
+     * Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
      */
     async getFft(getFftRequest: GetFftRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FftResult> {
         const response = await this._getFftRaw({ getFftRequest: getFftRequest }, initOverrides);
@@ -1687,7 +1739,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The FFT frequency in hertz
+     * Return the dominant or custom FFT frequency for the loaded audio.
+     * Return the dominant or custom FFT frequency for the loaded audio.
      */
     protected async _getFftFrequencyRaw(requestParameters: ApiGeneratorAPIGetFftFrequencyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
         const requestOptions = await this._getFftFrequencyRequestOpts(requestParameters);
@@ -1697,7 +1750,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The FFT frequency in hertz
+     * Return the dominant or custom FFT frequency for the loaded audio.
+     * Return the dominant or custom FFT frequency for the loaded audio.
      */
     async getFftFrequency(fftFrequencyRequest: FftFrequencyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
         const response = await this._getFftFrequencyRaw({ fftFrequencyRequest: fftFrequencyRequest }, initOverrides);
@@ -1734,7 +1788,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The layer handle
+     * Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
+     * Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
      */
     protected async _getLayerRaw(requestParameters: ApiGeneratorAPIGetLayerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LayerHandle>> {
         const requestOptions = await this._getLayerRequestOpts(requestParameters);
@@ -1744,7 +1799,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The layer handle
+     * Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
+     * Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
      */
     async getLayer(layerHandleRequest: LayerHandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LayerHandle> {
         const response = await this._getLayerRaw({ layerHandleRequest: layerHandleRequest }, initOverrides);
@@ -1781,7 +1837,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The mapset image dimensions
+     * Read image dimensions from a path relative to the mapset root.
+     * Read image dimensions from a path relative to the mapset root.
      */
     protected async _getMapsetBitmapRaw(requestParameters: ApiGeneratorAPIGetMapsetBitmapRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BitmapInfo>> {
         const requestOptions = await this._getMapsetBitmapRequestOpts(requestParameters);
@@ -1791,7 +1848,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The mapset image dimensions
+     * Read image dimensions from a path relative to the mapset root.
+     * Read image dimensions from a path relative to the mapset root.
      */
     async getMapsetBitmap(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BitmapInfo> {
         const response = await this._getMapsetBitmapRaw({ pathRequest: pathRequest }, initOverrides);
@@ -1828,7 +1886,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The project image dimensions
+     * Read image dimensions from a path relative to the project root.
+     * Read image dimensions from a path relative to the project root.
      */
     protected async _getProjectBitmapRaw(requestParameters: ApiGeneratorAPIGetProjectBitmapRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BitmapInfo>> {
         const requestOptions = await this._getProjectBitmapRequestOpts(requestParameters);
@@ -1838,7 +1897,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The project image dimensions
+     * Read image dimensions from a path relative to the project root.
+     * Read image dimensions from a path relative to the project root.
      */
     async getProjectBitmap(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BitmapInfo> {
         const response = await this._getProjectBitmapRaw({ pathRequest: pathRequest }, initOverrides);
@@ -1865,7 +1925,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The active beatmap\'s hit objects
+     * Return the hit objects from the loaded beatmap.
+     * Return the hit objects from the loaded beatmap.
      */
     protected async _hitObjectsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<HitObjectsResult>> {
         const requestOptions = await this._hitObjectsRequestOpts();
@@ -1875,7 +1936,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The active beatmap\'s hit objects
+     * Return the hit objects from the loaded beatmap.
+     * Return the hit objects from the loaded beatmap.
      */
     async hitObjects(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<HitObjectsResult> {
         const response = await this._hitObjectsRaw(initOverrides);
@@ -1912,7 +1974,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The sprite count after import
+     * Import .osb storyboard text into the active storyboard and return its sprite count.
+     * Import .osb storyboard text into the active storyboard and return its sprite count.
      */
     protected async _importOsbRaw(requestParameters: ApiGeneratorAPIImportOsbRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ImportOsbResult>> {
         const requestOptions = await this._importOsbRequestOpts(requestParameters);
@@ -1922,7 +1985,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The sprite count after import
+     * Import .osb storyboard text into the active storyboard and return its sprite count.
+     * Import .osb storyboard text into the active storyboard and return its sprite count.
      */
     async importOsb(textRequest: TextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ImportOsbResult> {
         const response = await this._importOsbRaw({ textRequest: textRequest }, initOverrides);
@@ -1959,7 +2023,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Whether the path is a registered dependency
+     * Return whether a path is registered as a generator dependency.
+     * Return whether a path is registered as a generator dependency.
      */
     protected async _isWatchedRaw(requestParameters: ApiGeneratorAPIIsWatchedRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BoolResult>> {
         const requestOptions = await this._isWatchedRequestOpts(requestParameters);
@@ -1969,7 +2034,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Whether the path is a registered dependency
+     * Return whether a path is registered as a generator dependency.
+     * Return whether a path is registered as a generator dependency.
      */
     async isWatched(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
         const response = await this._isWatchedRaw({ pathRequest: pathRequest }, initOverrides);
@@ -2006,7 +2072,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The layer handle
+     * Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
+     * Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
      */
     protected async _layerHandleRaw(requestParameters: ApiGeneratorAPILayerHandleOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LayerHandle>> {
         const requestOptions = await this._layerHandleRequestOpts(requestParameters);
@@ -2016,7 +2083,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The layer handle
+     * Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
+     * Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
      */
     async layerHandle(layerHandleRequest: LayerHandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LayerHandle> {
         const response = await this._layerHandleRaw({ layerHandleRequest: layerHandleRequest }, initOverrides);
@@ -2053,7 +2121,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The loaded audio duration in milliseconds
+     * Load a WAV audio file into the generator context and return its duration.
+     * Load a WAV audio file into the generator context and return its duration.
      */
     protected async _loadAudioRaw(requestParameters: ApiGeneratorAPILoadAudioRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<AudioDurationResult>> {
         const requestOptions = await this._loadAudioRequestOpts(requestParameters);
@@ -2063,7 +2132,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The loaded audio duration in milliseconds
+     * Load a WAV audio file into the generator context and return its duration.
+     * Load a WAV audio file into the generator context and return its duration.
      */
     async loadAudio(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<AudioDurationResult> {
         const response = await this._loadAudioRaw({ pathRequest: pathRequest }, initOverrides);
@@ -2100,7 +2170,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * A summary of the loaded beatmap
+     * Parse .osu text and make it the active beatmap.
+     * Parse .osu text and make it the active beatmap.
      */
     protected async _loadBeatmapRaw(requestParameters: ApiGeneratorAPILoadBeatmapRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LoadBeatmapResult>> {
         const requestOptions = await this._loadBeatmapRequestOpts(requestParameters);
@@ -2110,7 +2181,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * A summary of the loaded beatmap
+     * Parse .osu text and make it the active beatmap.
+     * Parse .osu text and make it the active beatmap.
      */
     async loadBeatmap(textRequest: TextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LoadBeatmapResult> {
         const response = await this._loadBeatmapRaw({ textRequest: textRequest }, initOverrides);
@@ -2147,7 +2219,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * A summary of the loaded beatmap
+     * Parse a .osu file and make it the active beatmap.
+     * Parse a .osu file and make it the active beatmap.
      */
     protected async _loadBeatmapFileRaw(requestParameters: ApiGeneratorAPILoadBeatmapFileRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LoadBeatmapResult>> {
         const requestOptions = await this._loadBeatmapFileRequestOpts(requestParameters);
@@ -2157,7 +2230,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * A summary of the loaded beatmap
+     * Parse a .osu file and make it the active beatmap.
+     * Parse a .osu file and make it the active beatmap.
      */
     async loadBeatmapFile(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LoadBeatmapResult> {
         const response = await this._loadBeatmapFileRaw({ pathRequest: pathRequest }, initOverrides);
@@ -2194,7 +2268,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The beatmaps loaded from the mapset directory
+     * Load every .osu file from a mapset directory into the context.
+     * Load every .osu file from a mapset directory into the context.
      */
     protected async _loadMapsetRaw(requestParameters: ApiGeneratorAPILoadMapsetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BeatmapsResult>> {
         const requestOptions = await this._loadMapsetRequestOpts(requestParameters);
@@ -2204,7 +2279,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The beatmaps loaded from the mapset directory
+     * Load every .osu file from a mapset directory into the context.
+     * Load every .osu file from a mapset directory into the context.
      */
     async loadMapset(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BeatmapsResult> {
         const response = await this._loadMapsetRaw({ pathRequest: pathRequest }, initOverrides);
@@ -2241,7 +2317,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Acknowledged
+     * Append a line to the generator log.
+     * Append a line to the generator log.
      */
     protected async _logRaw(requestParameters: ApiGeneratorAPILogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
         const requestOptions = await this._logRequestOpts(requestParameters);
@@ -2251,7 +2328,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Acknowledged
+     * Append a line to the generator log.
+     * Append a line to the generator log.
      */
     async log(textRequest: TextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._logRaw({ textRequest: textRequest }, initOverrides);
@@ -2278,7 +2356,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The generator log text
+     * Return the accumulated generator log text.
+     * Return the accumulated generator log text.
      */
     protected async _logTextRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
         const requestOptions = await this._logTextRequestOpts();
@@ -2288,7 +2367,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The generator log text
+     * Return the accumulated generator log text.
+     * Return the accumulated generator log text.
      */
     async logText(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
         const response = await this._logTextRaw(initOverrides);
@@ -2325,7 +2405,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * A deterministic random value
+     * Return a deterministic random number in the requested range.
+     * Return a deterministic random number in the requested range.
      */
     protected async _randomRaw(requestParameters: ApiGeneratorAPIRandomOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<RandomResult>> {
         const requestOptions = await this._randomRequestOpts(requestParameters);
@@ -2335,7 +2416,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * A deterministic random value
+     * Return a deterministic random number in the requested range.
+     * Return a deterministic random number in the requested range.
      */
     async random(randomRequest: RandomRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<RandomResult> {
         const response = await this._randomRaw({ randomRequest: randomRequest }, initOverrides);
@@ -2372,7 +2454,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * A deterministic random integer in min..max
+     * Return a deterministic random 64-bit integer in the requested range.
+     * Return a deterministic random 64-bit integer in the requested range.
      */
     protected async _randomIntRaw(requestParameters: ApiGeneratorAPIRandomIntOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IntResult>> {
         const requestOptions = await this._randomIntRequestOpts(requestParameters);
@@ -2382,7 +2465,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * A deterministic random integer in min..max
+     * Return a deterministic random 64-bit integer in the requested range.
+     * Return a deterministic random 64-bit integer in the requested range.
      */
     async randomInt(randomIntRequest: RandomIntRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IntResult> {
         const response = await this._randomIntRaw({ randomIntRequest: randomIntRequest }, initOverrides);
@@ -2409,7 +2493,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The current RNG seed
+     * Return the current deterministic RNG seed.
+     * Return the current deterministic RNG seed.
      */
     protected async _randomSeedRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SeedResult>> {
         const requestOptions = await this._randomSeedRequestOpts();
@@ -2419,7 +2504,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The current RNG seed
+     * Return the current deterministic RNG seed.
+     * Return the current deterministic RNG seed.
      */
     async randomSeed(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SeedResult> {
         const response = await this._randomSeedRaw(initOverrides);
@@ -2456,7 +2542,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The mapset file\'s text contents
+     * Read a text file relative to the mapset root.
+     * Read a text file relative to the mapset root.
      */
     protected async _readMapsetFileRaw(requestParameters: ApiGeneratorAPIReadMapsetFileRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
         const requestOptions = await this._readMapsetFileRequestOpts(requestParameters);
@@ -2466,7 +2553,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The mapset file\'s text contents
+     * Read a text file relative to the mapset root.
+     * Read a text file relative to the mapset root.
      */
     async readMapsetFile(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
         const response = await this._readMapsetFileRaw({ pathRequest: pathRequest }, initOverrides);
@@ -2503,7 +2591,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The project file\'s text contents
+     * Read a text file relative to the project root.
+     * Read a text file relative to the project root.
      */
     protected async _readProjectFileRaw(requestParameters: ApiGeneratorAPIReadProjectFileRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<StringResult>> {
         const requestOptions = await this._readProjectFileRequestOpts(requestParameters);
@@ -2513,7 +2602,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The project file\'s text contents
+     * Read a text file relative to the project root.
+     * Read a text file relative to the project root.
      */
     async readProjectFile(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<StringResult> {
         const response = await this._readProjectFileRaw({ pathRequest: pathRequest }, initOverrides);
@@ -2540,7 +2630,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Whether a transaction was rolled back
+     * Restore the storyboard to the most recent transaction snapshot.
+     * Restore the storyboard to the most recent transaction snapshot.
      */
     protected async _rollbackTransactionRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BoolResult>> {
         const requestOptions = await this._rollbackTransactionRequestOpts();
@@ -2550,7 +2641,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Whether a transaction was rolled back
+     * Restore the storyboard to the most recent transaction snapshot.
+     * Restore the storyboard to the most recent transaction snapshot.
      */
     async rollbackTransaction(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
         const response = await this._rollbackTransactionRaw(initOverrides);
@@ -2587,7 +2679,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The applied RNG seed
+     * Set the generator\'s deterministic RNG seed and return it.
+     * Set the generator\'s deterministic RNG seed and return it.
      */
     protected async _seedRaw(requestParameters: ApiGeneratorAPISeedRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SeedResult>> {
         const requestOptions = await this._seedRequestOpts(requestParameters);
@@ -2597,7 +2690,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The applied RNG seed
+     * Set the generator\'s deterministic RNG seed and return it.
+     * Set the generator\'s deterministic RNG seed and return it.
      */
     async seed(randomSeedRequest: RandomSeedRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SeedResult> {
         const response = await this._seedRaw({ randomSeedRequest: randomSeedRequest }, initOverrides);
@@ -2634,7 +2728,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Whether a beatmap with the name exists and is now active
+     * Select a loaded beatmap by difficulty name and report whether it exists.
+     * Select a loaded beatmap by difficulty name and report whether it exists.
      */
     protected async _selectBeatmapRaw(requestParameters: ApiGeneratorAPISelectBeatmapRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BoolResult>> {
         const requestOptions = await this._selectBeatmapRequestOpts(requestParameters);
@@ -2644,7 +2739,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Whether a beatmap with the name exists and is now active
+     * Select a loaded beatmap by difficulty name and report whether it exists.
+     * Select a loaded beatmap by difficulty name and report whether it exists.
      */
     async selectBeatmap(beatmapNameRequest: BeatmapNameRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
         const response = await this._selectBeatmapRaw({ beatmapNameRequest: beatmapNameRequest }, initOverrides);
@@ -2681,7 +2777,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Acknowledged
+     * Replace the generator log text.
+     * Replace the generator log text.
      */
     protected async _setLogRaw(requestParameters: ApiGeneratorAPISetLogRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
         const requestOptions = await this._setLogRequestOpts(requestParameters);
@@ -2691,7 +2788,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Acknowledged
+     * Replace the generator log text.
+     * Replace the generator log text.
      */
     async setLog(textRequest: TextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
         const response = await this._setLogRaw({ textRequest: textRequest }, initOverrides);
@@ -2718,7 +2816,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The storyboard sprite count
+     * Return the number of sprites in the generated storyboard.
+     * Return the number of sprites in the generated storyboard.
      */
     protected async _spriteCountRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SpriteCountResult>> {
         const requestOptions = await this._spriteCountRequestOpts();
@@ -2728,7 +2827,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The storyboard sprite count
+     * Return the number of sprites in the generated storyboard.
+     * Return the number of sprites in the generated storyboard.
      */
     async spriteCount(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SpriteCountResult> {
         const response = await this._spriteCountRaw(initOverrides);
@@ -2755,7 +2855,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The built storyboard model
+     * Return the current storyboard model built by the generator.
+     * Return the current storyboard model built by the generator.
      */
     protected async _storyboardRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Storyboard>> {
         const requestOptions = await this._storyboardRequestOpts();
@@ -2765,7 +2866,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The built storyboard model
+     * Return the current storyboard model built by the generator.
+     * Return the current storyboard model built by the generator.
      */
     async storyboard(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Storyboard> {
         const response = await this._storyboardRaw(initOverrides);
@@ -2802,7 +2904,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The active red timing point
+     * Return the red timing point active in the loaded beatmap at a time.
+     * Return the red timing point active in the loaded beatmap at a time.
      */
     protected async _timingPointAtRaw(requestParameters: ApiGeneratorAPITimingPointAtRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ControlPoint>> {
         const requestOptions = await this._timingPointAtRequestOpts(requestParameters);
@@ -2812,7 +2915,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The active red timing point
+     * Return the red timing point active in the loaded beatmap at a time.
+     * Return the red timing point active in the loaded beatmap at a time.
      */
     async timingPointAt(timeRequest: TimeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ControlPoint> {
         const response = await this._timingPointAtRaw({ timeRequest: timeRequest }, initOverrides);
@@ -2839,7 +2943,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The active beatmap\'s red timing points
+     * Return the red timing points from the loaded beatmap.
+     * Return the red timing points from the loaded beatmap.
      */
     protected async _timingPointsRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimingPointsResult>> {
         const requestOptions = await this._timingPointsRequestOpts();
@@ -2849,7 +2954,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The active beatmap\'s red timing points
+     * Return the red timing points from the loaded beatmap.
+     * Return the red timing points from the loaded beatmap.
      */
     async timingPoints(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimingPointsResult> {
         const response = await this._timingPointsRaw(initOverrides);
@@ -2886,7 +2992,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The timing ticks in the requested range
+     * Generate timing ticks over a span using the loaded beatmap.
+     * Generate timing ticks over a span using the loaded beatmap.
      */
     protected async _timingTicksRaw(requestParameters: ApiGeneratorAPITimingTicksRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimingTicksResult>> {
         const requestOptions = await this._timingTicksRequestOpts(requestParameters);
@@ -2896,7 +3003,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The timing ticks in the requested range
+     * Generate timing ticks over a span using the loaded beatmap.
+     * Generate timing ticks over a span using the loaded beatmap.
      */
     async timingTicks(timingTickSpanRequest: TimingTickSpanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimingTicksResult> {
         const response = await this._timingTicksRaw({ timingTickSpanRequest: timingTickSpanRequest }, initOverrides);

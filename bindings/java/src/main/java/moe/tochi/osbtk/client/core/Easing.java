@@ -35,7 +35,7 @@ public final class Easing {
     }
 
     /**
-     * The Easing.amplifyBezier helper result
+     * Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
      *
      * @param options An easing helper's typed input.
      *
@@ -63,7 +63,7 @@ public final class Easing {
     }
 
     /**
-     * The Easing.amplifyEasing helper result
+     * Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
      *
      * @param options An easing helper's typed input.
      *
@@ -91,7 +91,7 @@ public final class Easing {
     }
 
     /**
-     * The Easing.bezierValue helper result
+     * Evaluate a cubic-bezier easing curve at normalized time t.
      *
      * @param options An easing helper's typed input.
      *
@@ -119,7 +119,7 @@ public final class Easing {
     }
 
     /**
-     * The Easing.blendEasing helper result
+     * Blend the outputs of two easing functions by an amount in 0..1.
      *
      * @param options An easing helper's typed input.
      *
@@ -147,7 +147,7 @@ public final class Easing {
     }
 
     /**
-     * The easing helper result
+     * Dispatch a raw easing helper by name.
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
@@ -158,7 +158,7 @@ public final class Easing {
     }
 
     /**
-     * The easing helper result
+     * Dispatch a raw easing helper by name.
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
@@ -170,7 +170,7 @@ public final class Easing {
     }
 
     /**
-     * The easing helper result
+     * Dispatch a raw easing helper by name.
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
@@ -183,7 +183,7 @@ public final class Easing {
     }
 
     /**
-     * The Easing.composeEasing helper result
+     * Compose two easing functions as outer(inner(t)).
      *
      * @param options An easing helper's typed input.
      *
@@ -211,7 +211,7 @@ public final class Easing {
     }
 
     /**
-     * The Easing.mirrorEasing helper result
+     * Mirror an easing about t = 0.5 while keeping the endpoints fixed.
      *
      * @param options An easing helper's typed input.
      *
@@ -239,7 +239,7 @@ public final class Easing {
     }
 
     /**
-     * The Easing.pingPongEasing helper result
+     * Run an easing forward over the first half and backward over the second.
      *
      * @param options An easing helper's typed input.
      *
@@ -267,7 +267,7 @@ public final class Easing {
     }
 
     /**
-     * The Easing.remapEasing helper result
+     * Evaluate a piecewise easing remap defined by segments.
      *
      * @param options An easing helper's typed input.
      *
@@ -295,7 +295,7 @@ public final class Easing {
     }
 
     /**
-     * The Easing.repeatEasing helper result
+     * Tile an easing function a number of times across normalized time.
      *
      * @param options An easing helper's typed input.
      *
@@ -323,7 +323,7 @@ public final class Easing {
     }
 
     /**
-     * The Easing.reverseEasing helper result
+     * Time-reverse an easing function while keeping the endpoints fixed.
      *
      * @param options An easing helper's typed input.
      *
@@ -351,7 +351,7 @@ public final class Easing {
     }
 
     /**
-     * The Easing.sampleBezier helper result
+     * Sample a cubic-bezier easing curve into a list of values.
      *
      * @param options An easing helper's typed input.
      *
@@ -379,7 +379,7 @@ public final class Easing {
     }
 
     /**
-     * The Easing.sampleEasing helper result
+     * Sample a named easing function into a list of evenly spaced values.
      *
      * @param options An easing helper's typed input.
      *
@@ -407,7 +407,7 @@ public final class Easing {
     }
 
     /**
-     * The Easing.staggerEasing helper result
+     * Return the stagger offset for an element index and step.
      *
      * @param options An easing helper's typed input.
      *
@@ -435,7 +435,7 @@ public final class Easing {
     }
 
     /**
-     * The Easing.stretchEasing helper result
+     * Evaluate an easing over a subrange by remapping normalized time before applying it.
      *
      * @param options An easing helper's typed input.
      *

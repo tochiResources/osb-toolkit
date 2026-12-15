@@ -53,8 +53,9 @@ class SubdivisionAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> SubdivisionResult:
-        """The subdivision cells
+        """Subdivide a sprite into cells across a grid for rendering or spatial indexing.
 
+        Subdivide a sprite into cells across a grid for rendering or spatial indexing.
 
         :param subdivision_request: (required)
         :type subdivision_request: SubdivisionRequest
@@ -119,8 +120,9 @@ class SubdivisionAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[SubdivisionResult]:
-        """The subdivision cells
+        """Subdivide a sprite into cells across a grid for rendering or spatial indexing.
 
+        Subdivide a sprite into cells across a grid for rendering or spatial indexing.
 
         :param subdivision_request: (required)
         :type subdivision_request: SubdivisionRequest
@@ -185,8 +187,9 @@ class SubdivisionAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The subdivision cells
+        """Subdivide a sprite into cells across a grid for rendering or spatial indexing.
 
+        Subdivide a sprite into cells across a grid for rendering or spatial indexing.
 
         :param subdivision_request: (required)
         :type subdivision_request: SubdivisionRequest

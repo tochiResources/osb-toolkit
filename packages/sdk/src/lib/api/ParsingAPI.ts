@@ -153,7 +153,8 @@ export class ParsingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The serialized .osu text
+     * Serialize a beatmap model back to .osu text.
+     * Serialize a beatmap model back to .osu text.
      */
     protected async _exportOsuRaw(requestParameters: ApiParsingAPIExportOsuOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ExportOsuResult>> {
         const requestOptions = await this._exportOsuRequestOpts(requestParameters);
@@ -163,7 +164,8 @@ export class ParsingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The serialized .osu text
+     * Serialize a beatmap model back to .osu text.
+     * Serialize a beatmap model back to .osu text.
      */
     async exportOsu(exportOsuRequest: ExportOsuRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ExportOsuResult> {
         const response = await this._exportOsuRaw({ exportOsuRequest: exportOsuRequest }, initOverrides);
@@ -200,7 +202,8 @@ export class ParsingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The written archive manifest
+     * Pack the listed files into an .osz archive and return its manifest.
+     * Pack the listed files into an .osz archive and return its manifest.
      */
     protected async _exportOszRaw(requestParameters: ApiParsingAPIExportOszRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OszManifest>> {
         const requestOptions = await this._exportOszRequestOpts(requestParameters);
@@ -210,7 +213,8 @@ export class ParsingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The written archive manifest
+     * Pack the listed files into an .osz archive and return its manifest.
+     * Pack the listed files into an .osz archive and return its manifest.
      */
     async exportOsz(oszExportRequest: OszExportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OszManifest> {
         const response = await this._exportOszRaw({ oszExportRequest: oszExportRequest }, initOverrides);
@@ -247,7 +251,8 @@ export class ParsingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The extracted archive manifest
+     * Extract an .osz archive into a directory and return its manifest.
+     * Extract an .osz archive into a directory and return its manifest.
      */
     protected async _importOszRaw(requestParameters: ApiParsingAPIImportOszRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OszManifest>> {
         const requestOptions = await this._importOszRequestOpts(requestParameters);
@@ -257,7 +262,8 @@ export class ParsingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The extracted archive manifest
+     * Extract an .osz archive into a directory and return its manifest.
+     * Extract an .osz archive into a directory and return its manifest.
      */
     async importOsz(oszImportRequest: OszImportRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OszManifest> {
         const response = await this._importOszRaw({ oszImportRequest: oszImportRequest }, initOverrides);
@@ -294,7 +300,8 @@ export class ParsingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The storyboard summary
+     * Parse .osb storyboard text into a sprite-count summary.
+     * Parse .osb storyboard text into a sprite-count summary.
      */
     protected async _parseOsbRaw(requestParameters: ApiParsingAPIParseOsbRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ParseOsbResult>> {
         const requestOptions = await this._parseOsbRequestOpts(requestParameters);
@@ -304,7 +311,8 @@ export class ParsingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The storyboard summary
+     * Parse .osb storyboard text into a sprite-count summary.
+     * Parse .osb storyboard text into a sprite-count summary.
      */
     async parseOsb(textRequest: TextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ParseOsbResult> {
         const response = await this._parseOsbRaw({ textRequest: textRequest }, initOverrides);
@@ -341,7 +349,8 @@ export class ParsingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The parsed beatmap
+     * Parse .osu beatmap text into the typed beatmap model.
+     * Parse .osu beatmap text into the typed beatmap model.
      */
     protected async _parseOsuRaw(requestParameters: ApiParsingAPIParseOsuRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Beatmap>> {
         const requestOptions = await this._parseOsuRequestOpts(requestParameters);
@@ -351,7 +360,8 @@ export class ParsingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The parsed beatmap
+     * Parse .osu beatmap text into the typed beatmap model.
+     * Parse .osu beatmap text into the typed beatmap model.
      */
     async parseOsu(textRequest: TextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Beatmap> {
         const response = await this._parseOsuRaw({ textRequest: textRequest }, initOverrides);
@@ -388,7 +398,8 @@ export class ParsingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The parsed beatmap
+     * Parse a .osu beatmap file into the typed beatmap model.
+     * Parse a .osu beatmap file into the typed beatmap model.
      */
     protected async _parseOsuFileRaw(requestParameters: ApiParsingAPIParseOsuFileRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Beatmap>> {
         const requestOptions = await this._parseOsuFileRequestOpts(requestParameters);
@@ -398,7 +409,8 @@ export class ParsingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The parsed beatmap
+     * Parse a .osu beatmap file into the typed beatmap model.
+     * Parse a .osu beatmap file into the typed beatmap model.
      */
     async parseOsuFile(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Beatmap> {
         const response = await this._parseOsuFileRaw({ pathRequest: pathRequest }, initOverrides);
@@ -435,7 +447,8 @@ export class ParsingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The simplified polyline
+     * Simplify a polyline with Douglas-Peucker tolerance.
+     * Simplify a polyline with Douglas-Peucker tolerance.
      */
     protected async _simplifyRaw(requestParameters: ApiParsingAPISimplifyOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PointListResult>> {
         const requestOptions = await this._simplifyRequestOpts(requestParameters);
@@ -445,7 +458,8 @@ export class ParsingAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The simplified polyline
+     * Simplify a polyline with Douglas-Peucker tolerance.
+     * Simplify a polyline with Douglas-Peucker tolerance.
      */
     async simplify(simplifyRequest: SimplifyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PointListResult> {
         const response = await this._simplifyRaw({ simplifyRequest: simplifyRequest }, initOverrides);

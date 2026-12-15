@@ -60,7 +60,7 @@ func TestHandleBoundOsbClient(t *testing.T) {
 	}
 	if _, err := layer.AddIndex(
 		context.Background(),
-		options.SegmentAddIndexOptions{Index: 1},
+		options.GroupAddIndexOptions{Index: 1},
 	); err != nil {
 		t.Fatal(err)
 	}

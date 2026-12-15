@@ -37,7 +37,9 @@ func (r SubdivisionAPISpriteRequest) Execute() (*SubdivisionResult, *http.Respon
 }
 
 /*
-Sprite The subdivision cells
+Sprite Subdivide a sprite into cells across a grid for rendering or spatial indexing.
+
+Subdivide a sprite into cells across a grid for rendering or spatial indexing.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return SubdivisionAPISpriteRequest

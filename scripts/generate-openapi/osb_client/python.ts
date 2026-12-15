@@ -194,6 +194,8 @@ function pythonResult(tag: string, name: string, op: Operation): string {
       return 'Sample';
     case 'layerObject':
       return 'Layer';
+    case 'groupObject':
+      return 'Group';
     case 'void':
       return 'None';
     case 'bool':
@@ -215,7 +217,7 @@ function pythonResult(tag: string, name: string, op: Operation): string {
 }
 
 function pythonRequest(tag: string, source: string, options: boolean): string {
-  if (tag === 'Layer') {
+  if (tag === 'Layer' || tag === 'Group') {
     if (source.startsWith('Create')) {
       return `${source}(layer_handle=self._handle${options ? ', **to_kwargs(options)' : ''})`;
     }
@@ -295,13 +297,20 @@ function pythonSpriteExtras(): string {
   ].join('\n\n');
 }
 
+/** The typed command helpers on the osb_client `Group` client. */
+function pythonGroupExtras(): string {
+  return pythonSpriteExtras()
+    .replaceAll('CommandOptions', 'GroupCommandOptions')
+    .replaceAll('to the sprite', 'to the group');
+}
+
 function emitPython(contract: Contract): void {
   const dir = join(targets.python, 'client');
   clear(dir);
   emitPythonOptions(dir, contract);
   const sections: Record<string, string[]> = { runtime: [], core: [], libraries: [] };
   for (const [tag, operations] of [...contract.operations].sort()) {
-    const isLayer = tag === 'Layer';
+    const isLayer = tag === 'Layer' || tag === 'Group';
     const isSprite = tag === 'Sprite';
     const isAnimation = tag === 'Animation';
     const isSample = tag === 'Sample';
@@ -341,6 +350,9 @@ function emitPython(contract: Contract): void {
             'from .animation import Animation',
             'from .sample import Sample',
             'from .sprite import Sprite',
+            ...(tag === 'Layer'
+              ? ['from ...api.group_api import GroupAPI', 'from .group import Group']
+              : []),
           ]
         : isAnimation
           ? ['from ...api.sprite_api import SpriteAPI', 'from .sprite import Sprite']
@@ -374,8 +386,9 @@ function emitPython(contract: Contract): void {
           body = `        handle = self._api.${name}(${call})\n        return Animation(self._animations, self._sprites, handle.layer, handle.sprite)`;
         } else if (isLayer && op.name === 'createSample') {
           body = `        handle = self._api.${name}(${call})\n        return Sample(self._samples, handle.layer, handle.sample)`;
-        } else if (isLayer && op.name === 'createSegment') {
-          body = `        handle = self._api.${name}(${call})\n        return Layer(self._api, self._sprites, handle.layer, self._animations, self._samples)`;
+        } else if (isLayer && op.name === 'createGroup') {
+          const groupApi = tag === 'Layer' ? 'GroupAPI(self._api.api_client)' : 'self._api';
+          body = `        handle = self._api.${name}(${call})\n        return Group(${groupApi}, self._sprites, handle.layer, self._animations, self._samples)`;
         } else if (isSample && op.name === 'create') {
           body = `        handle = self._api.${name}(${call})\n        return Sample(self._api, handle.layer, handle.sample)`;
         } else {
@@ -435,7 +448,7 @@ function emitPython(contract: Contract): void {
       })
       .join('\n\n');
     const constructor = isLayer
-      ? '    def __init__(self, api: LayerAPI, sprites: SpriteAPI, handle: int, animations: Optional[AnimationAPI] = None, samples: Optional[SampleAPI] = None) -> None:\n        """Binds this client to a layer handle."""\n        self._api = api\n        self._sprites = sprites\n        self._handle = handle\n        self._animations = animations if animations is not None else AnimationAPI(api.api_client)\n        self._samples = samples if samples is not None else SampleAPI(api.api_client)'
+      ? `    def __init__(self, api: ${tag}API, sprites: SpriteAPI, handle: int, animations: Optional[AnimationAPI] = None, samples: Optional[SampleAPI] = None) -> None:\n        """Binds this client to a ${tag === 'Group' ? 'group' : 'layer'} handle."""\n        self._api = api\n        self._sprites = sprites\n        self._handle = handle\n        self._animations = animations if animations is not None else AnimationAPI(api.api_client)\n        self._samples = samples if samples is not None else SampleAPI(api.api_client)`
       : isAnimation
         ? `    def __init__(self, api: AnimationAPI, sprites: SpriteAPI, layer: int, sprite: int) -> None:\n        """Binds this client to an animation handle."""\n        super().__init__(sprites, layer, sprite)\n        self._animation_api = api`
         : isSample
@@ -444,7 +457,7 @@ function emitPython(contract: Contract): void {
             ? `    def __init__(self, api: ${tag}API, layer: int, sprite: int) -> None:\n        """Binds this client to a layer/sprite handle pair."""\n        self._api = api\n        self._layer = layer\n        self._sprite = sprite`
             : `    def __init__(self, api: ${tag}API) -> None:\n        """Binds this client to its generated API client."""\n        self._api = api`;
     const inheritance = isAnimation ? '(Sprite)' : '';
-    const text = `${imports.join('\n')}\n\n\nclass ${tag}${inheritance}:\n    """The osb_client \`${tag}\` client."""\n\n${constructor}\n\n    @staticmethod\n    def instance_of(value: object) -> bool:\n        """Whether \`value\` is a \`${tag}\` client."""\n        return isinstance(value, ${tag})\n\n${methods}${tag === 'Sprite' ? `\n\n${pythonSpriteExtras()}` : ''}\n`;
+    const text = `${imports.join('\n')}\n\n\nclass ${tag}${inheritance}:\n    """The osb_client \`${tag}\` client."""\n\n${constructor}\n\n    @staticmethod\n    def instance_of(value: object) -> bool:\n        """Whether \`value\` is a \`${tag}\` client."""\n        return isinstance(value, ${tag})\n\n${methods}${tag === 'Sprite' ? `\n\n${pythonSpriteExtras()}` : tag === 'Group' ? `\n\n${pythonGroupExtras()}` : ''}\n`;
     writeFileSync(join(outDir, `${snake(tag)}.py`), text, 'utf8');
     sections[section].push(tag);
   }

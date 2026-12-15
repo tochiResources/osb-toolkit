@@ -1,0 +1,1152 @@
+package moe.tochi.osbtk.client.runtime;
+
+import moe.tochi.osbtk.ApiException;
+import moe.tochi.osbtk.api.GroupAPI;
+import moe.tochi.osbtk.model.Box2;
+import moe.tochi.osbtk.model.Color4;
+import moe.tochi.osbtk.model.CommandValue;
+import moe.tochi.osbtk.model.CreateAnimationRequest;
+import moe.tochi.osbtk.model.CreateSampleRequest;
+import moe.tochi.osbtk.model.CreateSpriteRequest;
+import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.GroupAddIndexRequest;
+import moe.tochi.osbtk.model.GroupBoundsRequest;
+import moe.tochi.osbtk.model.GroupChangePositionRequest;
+import moe.tochi.osbtk.model.GroupClearCommandsRequest;
+import moe.tochi.osbtk.model.GroupClearRequest;
+import moe.tochi.osbtk.model.GroupCommandRequest;
+import moe.tochi.osbtk.model.GroupIndexesResult;
+import moe.tochi.osbtk.model.GroupInitialStateRequest;
+import moe.tochi.osbtk.model.GroupRequest;
+import moe.tochi.osbtk.model.GroupReverseDepthRequest;
+import moe.tochi.osbtk.model.GroupTimeRequest;
+import moe.tochi.osbtk.model.Handle;
+import moe.tochi.osbtk.model.HandleRequest;
+import moe.tochi.osbtk.model.LayerHandle;
+import moe.tochi.osbtk.model.OsbLayer;
+import moe.tochi.osbtk.model.OsbLoopType;
+import moe.tochi.osbtk.model.OsbOrigin;
+import moe.tochi.osbtk.model.ParameterType;
+import moe.tochi.osbtk.model.SampleHandle;
+import moe.tochi.osbtk.model.SamplesResult;
+import moe.tochi.osbtk.model.SpriteCommandStats;
+import moe.tochi.osbtk.model.SpriteCommandsResult;
+import moe.tochi.osbtk.model.SpriteState;
+import moe.tochi.osbtk.model.SpritesResult;
+import moe.tochi.osbtk.model.StoryboardCommandKind;
+import moe.tochi.osbtk.model.TimeRangeResult;
+import moe.tochi.osbtk.model.Vector2;
+import moe.tochi.osbtk.client.CreateAnimationOptions;
+import moe.tochi.osbtk.client.CreateSampleOptions;
+import moe.tochi.osbtk.client.CreateSpriteOptions;
+import moe.tochi.osbtk.client.GroupAddIndexOptions;
+import moe.tochi.osbtk.client.GroupBoundsOptions;
+import moe.tochi.osbtk.client.GroupChangePositionOptions;
+import moe.tochi.osbtk.client.GroupClearCommandsOptions;
+import moe.tochi.osbtk.client.GroupClearOptions;
+import moe.tochi.osbtk.client.GroupCommandOptions;
+import moe.tochi.osbtk.client.GroupInitialStateOptions;
+import moe.tochi.osbtk.client.GroupReverseDepthOptions;
+import moe.tochi.osbtk.client.GroupTimeOptions;
+import moe.tochi.osbtk.api.AnimationAPI;
+import moe.tochi.osbtk.api.SampleAPI;
+import moe.tochi.osbtk.api.SpriteAPI;
+import java.util.List;
+
+/**
+ * The OsbClient `Group` client.
+ */
+public final class Group {
+    private final GroupAPI api;
+    private final SpriteAPI sprites;
+    private final AnimationAPI animations;
+    private final SampleAPI samples;
+    private final int handle;
+
+    /**
+     * Creates a group client bound to a group handle.
+     *
+     * @param api the group API
+     * @param sprites the sprite API
+     * @param handle the group handle
+     */
+    public Group(GroupAPI api, SpriteAPI sprites, int handle) {
+        this(api, sprites, new AnimationAPI(api.getApiClient()), new SampleAPI(api.getApiClient()), handle);
+    }
+
+    /**
+     * Creates a group client bound to a group handle with explicit animation and sample APIs.
+     *
+     * @param api the group API
+     * @param sprites the sprite API
+     * @param animations the animation API
+     * @param samples the sample API
+     * @param handle the group handle
+     */
+    public Group(GroupAPI api, SpriteAPI sprites, AnimationAPI animations, SampleAPI samples, int handle) {
+        this.api = api;
+        this.sprites = sprites;
+        this.animations = animations;
+        this.samples = samples;
+        this.handle = handle;
+    }
+
+    /**
+     * Whether `value` is a `Group` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Group` client
+     */
+    public static boolean instanceOf(Object value) {
+        return value instanceof Group;
+    }
+
+    /**
+     * Record a depth index on the group for ordering diagnostics and exports.
+     *
+     * @param index The index to record.
+     */
+    public void addIndex(Double index) throws ApiException {
+        addIndex(GroupAddIndexOptions.builder().index(index).build());
+    }
+
+    /**
+     * Record a depth index on the group for ordering diagnostics and exports.
+     *
+     * @param options Record a depth index on a group.
+     */
+    public void addIndex(GroupAddIndexOptions options) throws ApiException {
+        api.addIndex(new GroupAddIndexRequest()
+            .index(options.index)
+            .layer(this.handle));
+    }
+
+    /**
+     * Move the group to a different standard osu! layer.
+     *
+     * @param osbLayer The destination osu! layer.
+     */
+    public void changePosition(OsbLayer osbLayer) throws ApiException {
+        changePosition(GroupChangePositionOptions.builder().osbLayer(osbLayer).build());
+    }
+
+    /**
+     * Move the group to a different standard osu! layer.
+     *
+     * @param options Move a group to another osu! layer (`ChangePosition`).
+     */
+    public void changePosition(GroupChangePositionOptions options) throws ApiException {
+        api.changePosition(new GroupChangePositionRequest()
+            .layer(this.handle)
+            .osbLayer(options.osbLayer));
+    }
+
+    /**
+     * Remove zero-duration sprites from the group and return the removed count.
+     *
+     * @return The number of sprites removed
+     */
+    public int clean() throws ApiException {
+        return api.clean(new GroupRequest()
+            .layer(this.handle)).getRemoved();
+    }
+
+    /**
+     * Remove all transform commands from the group and report whether any were cleared.
+     *
+     * @return Whether any commands were cleared
+     */
+    public boolean clearAllCommands() throws ApiException {
+        return clearAllCommands(GroupClearOptions.builder().build());
+    }
+
+    /**
+     * Remove all transform commands from the group and report whether any were cleared.
+     *
+     * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
+     *
+     * @return Whether any commands were cleared
+     */
+    public boolean clearAllCommands(Boolean cleanCut) throws ApiException {
+        return clearAllCommands(GroupClearOptions.builder().cleanCut(cleanCut).build());
+    }
+
+    /**
+     * Remove all transform commands from the group and report whether any were cleared.
+     *
+     * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
+     * @param fromTime The range start in milliseconds (unbounded when omitted).
+     *
+     * @return Whether any commands were cleared
+     */
+    public boolean clearAllCommands(Boolean cleanCut, Double fromTime) throws ApiException {
+        return clearAllCommands(GroupClearOptions.builder().cleanCut(cleanCut).fromTime(fromTime).build());
+    }
+
+    /**
+     * Remove all transform commands from the group and report whether any were cleared.
+     *
+     * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
+     * @param fromTime The range start in milliseconds (unbounded when omitted).
+     * @param toTime The range end in milliseconds (unbounded when omitted).
+     *
+     * @return Whether any commands were cleared
+     */
+    public boolean clearAllCommands(Boolean cleanCut, Double fromTime, Double toTime) throws ApiException {
+        return clearAllCommands(GroupClearOptions.builder().cleanCut(cleanCut).fromTime(fromTime).toTime(toTime).build());
+    }
+
+    /**
+     * Remove all transform commands from the group and report whether any were cleared.
+     *
+     * @param options Clear all commands on a group, optionally within a time range.
+     *
+     * @return Whether any commands were cleared
+     */
+    public boolean clearAllCommands(GroupClearOptions options) throws ApiException {
+        return api.clearAllCommands(new GroupClearRequest()
+            .cleanCut(options.cleanCut)
+            .fromTime(options.fromTime)
+            .layer(this.handle)
+            .toTime(options.toTime)).getValue();
+    }
+
+    /**
+     * Clear group transform commands matching a kind or time range.
+     *
+     * @param kind The command kind to clear.
+     *
+     * @return Whether any commands were cleared
+     */
+    public boolean clearCommands(StoryboardCommandKind kind) throws ApiException {
+        return clearCommands(GroupClearCommandsOptions.builder().kind(kind).build());
+    }
+
+    /**
+     * Clear group transform commands matching a kind or time range.
+     *
+     * @param kind The command kind to clear.
+     * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
+     *
+     * @return Whether any commands were cleared
+     */
+    public boolean clearCommands(StoryboardCommandKind kind, Boolean cleanCut) throws ApiException {
+        return clearCommands(GroupClearCommandsOptions.builder().kind(kind).cleanCut(cleanCut).build());
+    }
+
+    /**
+     * Clear group transform commands matching a kind or time range.
+     *
+     * @param kind The command kind to clear.
+     * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
+     * @param fromTime The range start in milliseconds (unbounded when omitted).
+     *
+     * @return Whether any commands were cleared
+     */
+    public boolean clearCommands(StoryboardCommandKind kind, Boolean cleanCut, Double fromTime) throws ApiException {
+        return clearCommands(GroupClearCommandsOptions.builder().kind(kind).cleanCut(cleanCut).fromTime(fromTime).build());
+    }
+
+    /**
+     * Clear group transform commands matching a kind or time range.
+     *
+     * @param kind The command kind to clear.
+     * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
+     * @param fromTime The range start in milliseconds (unbounded when omitted).
+     * @param toTime The range end in milliseconds (unbounded when omitted).
+     *
+     * @return Whether any commands were cleared
+     */
+    public boolean clearCommands(StoryboardCommandKind kind, Boolean cleanCut, Double fromTime, Double toTime) throws ApiException {
+        return clearCommands(GroupClearCommandsOptions.builder().kind(kind).cleanCut(cleanCut).fromTime(fromTime).toTime(toTime).build());
+    }
+
+    /**
+     * Clear group transform commands matching a kind or time range.
+     *
+     * @param options Clear commands of one kind on a group, optionally within a time range.
+     *
+     * @return Whether any commands were cleared
+     */
+    public boolean clearCommands(GroupClearCommandsOptions options) throws ApiException {
+        return api.clearCommands(new GroupClearCommandsRequest()
+            .cleanCut(options.cleanCut)
+            .fromTime(options.fromTime)
+            .kind(options.kind)
+            .layer(this.handle)
+            .toTime(options.toTime)).getValue();
+    }
+
+    /**
+     * Append a transform command to the group that applies vector math to all descendant sprites.
+     *
+     * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param easing The easing function.
+     */
+    public void command(String kind, Double startTime, Double endTime, Easing easing) throws ApiException {
+        command(GroupCommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).build());
+    }
+
+    /**
+     * Append a transform command to the group that applies vector math to all descendant sprites.
+     *
+     * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param easing The easing function.
+     * @param start The start value (scalar, point or color).
+     */
+    public void command(String kind, Double startTime, Double endTime, Easing easing, Object start) throws ApiException {
+        command(GroupCommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).start(start).build());
+    }
+
+    /**
+     * Append a transform command to the group that applies vector math to all descendant sprites.
+     *
+     * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param easing The easing function.
+     * @param start The start value (scalar, point or color).
+     * @param end The end value (scalar, point or color).
+     */
+    public void command(String kind, Double startTime, Double endTime, Easing easing, Object start, Object end) throws ApiException {
+        command(GroupCommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).start(start).end(end).build());
+    }
+
+    /**
+     * Append a transform command to the group that applies vector math to all descendant sprites.
+     *
+     * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param easing The easing function.
+     * @param start The start value (scalar, point or color).
+     * @param end The end value (scalar, point or color).
+     * @param parameter The `parameter` value.
+     */
+    public void command(String kind, Double startTime, Double endTime, Easing easing, Object start, Object end, ParameterType parameter) throws ApiException {
+        command(GroupCommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).start(start).end(end).parameter(parameter).build());
+    }
+
+    /**
+     * Append a transform command to the group that applies vector math to all descendant sprites.
+     *
+     * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param easing The easing function.
+     * @param start The start value (scalar, point or color).
+     * @param end The end value (scalar, point or color).
+     * @param parameter The `parameter` value.
+     * @param cubicBezier An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+     */
+    public void command(String kind, Double startTime, Double endTime, Easing easing, Object start, Object end, ParameterType parameter, List<Double> cubicBezier) throws ApiException {
+        command(GroupCommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).start(start).end(end).parameter(parameter).cubicBezier(cubicBezier).build());
+    }
+
+    /**
+     * Append a transform command to the group that applies vector math to all descendant sprites.
+     *
+     * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param easing The easing function.
+     * @param start The start value (scalar, point or color).
+     * @param end The end value (scalar, point or color).
+     * @param parameter The `parameter` value.
+     * @param cubicBezier An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+     * @param endValue The `endValue` value.
+     */
+    public void command(String kind, Double startTime, Double endTime, Easing easing, Object start, Object end, ParameterType parameter, List<Double> cubicBezier, CommandValue endValue) throws ApiException {
+        command(GroupCommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).start(start).end(end).parameter(parameter).cubicBezier(cubicBezier).endValue(endValue).build());
+    }
+
+    /**
+     * Append a transform command to the group that applies vector math to all descendant sprites.
+     *
+     * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
+     * @param startTime The command start time in milliseconds.
+     * @param endTime The command end time in milliseconds.
+     * @param easing The easing function.
+     * @param start The start value (scalar, point or color).
+     * @param end The end value (scalar, point or color).
+     * @param parameter The `parameter` value.
+     * @param cubicBezier An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+     * @param endValue The `endValue` value.
+     * @param startValue The `startValue` value.
+     */
+    public void command(String kind, Double startTime, Double endTime, Easing easing, Object start, Object end, ParameterType parameter, List<Double> cubicBezier, CommandValue endValue, CommandValue startValue) throws ApiException {
+        command(GroupCommandOptions.builder().kind(kind).startTime(startTime).endTime(endTime).easing(easing).start(start).end(end).parameter(parameter).cubicBezier(cubicBezier).endValue(endValue).startValue(startValue).build());
+    }
+
+    /**
+     * Append a transform command to the group that applies vector math to all descendant sprites.
+     *
+     * @param options Append a transform command to a group.
+     */
+    public void command(GroupCommandOptions options) throws ApiException {
+        api.command(new GroupCommandRequest()
+            .cubicBezier(options.cubicBezier)
+            .easing(options.easing)
+            .end(options.end)
+            .endTime(options.endTime)
+            .endValue(options.endValue)
+            .kind(options.kind)
+            .layer(this.handle)
+            .parameter(options.parameter)
+            .start(options.start)
+            .startTime(options.startTime)
+            .startValue(options.startValue));
+    }
+
+    /**
+     * Return command counts, costs, bounds and diagnostics for the group transform.
+     *
+     * @return The group's command statistics
+     */
+    public moe.tochi.osbtk.model.SpriteCommandStats commandStats() throws ApiException {
+        return api.commandStats(new GroupRequest()
+            .layer(this.handle));
+    }
+
+    /**
+     * Return the group's transform commands, loops and triggers.
+     *
+     * @return The group's commands, loops and triggers
+     */
+    public moe.tochi.osbtk.model.SpriteCommandsResult commands() throws ApiException {
+        return api.commands(new GroupRequest()
+            .layer(this.handle));
+    }
+
+    /**
+     * Create an animation sprite inside this group and return its layer/sprite handle.
+     *
+     * @param path The texture path (relative to the mapset).
+     * @param frames The number of frames.
+     * @param frameDelay Delay between frames, in milliseconds.
+     * @param loopType How the animation loops.
+     * @param origin The sprite anchor origin.
+     * @param position The initial position.
+     *
+     * @return The new animation handle
+     */
+    public Animation createAnimation(String path, Integer frames, Double frameDelay, OsbLoopType loopType, OsbOrigin origin, Vector2 position) throws ApiException {
+        return createAnimation(CreateAnimationOptions.builder().path(path).frames(frames).frameDelay(frameDelay).loopType(loopType).origin(origin).position(position).build());
+    }
+
+    /**
+     * Create an animation sprite inside this group and return its layer/sprite handle.
+     *
+     * @param path The texture path (relative to the mapset).
+     * @param frames The number of frames.
+     * @param frameDelay Delay between frames, in milliseconds.
+     * @param loopType How the animation loops.
+     * @param origin The sprite anchor origin.
+     * @param position The initial position.
+     * @param layer The target layer name (omitted when `layerHandle` is set).
+     *
+     * @return The new animation handle
+     */
+    public Animation createAnimation(String path, Integer frames, Double frameDelay, OsbLoopType loopType, OsbOrigin origin, Vector2 position, String layer) throws ApiException {
+        return createAnimation(CreateAnimationOptions.builder().path(path).frames(frames).frameDelay(frameDelay).loopType(loopType).origin(origin).position(position).layer(layer).build());
+    }
+
+    /**
+     * Create an animation sprite inside this group and return its layer/sprite handle.
+     *
+     * @param options Create an animation sprite.
+     *
+     * @return The new animation handle
+     */
+    public Animation createAnimation(CreateAnimationOptions options) throws ApiException {
+        Handle handle = api.createAnimation(new CreateAnimationRequest()
+            .frameDelay(options.frameDelay)
+            .frames(options.frames)
+            .layer(options.layer)
+            .layerHandle(this.handle)
+            .loopType(options.loopType)
+            .origin(options.origin)
+            .path(options.path)
+            .position(options.position));
+        return new Animation(this.animations, handle.getLayer(), handle.getSprite());
+    }
+
+    /**
+     * Create a nested child group inside this group and return its handle.
+     *
+     * @return The new group handle
+     */
+    public Group createGroup() throws ApiException {
+        LayerHandle handle = api.createGroup(new GroupRequest()
+            .layer(this.handle));
+        return new Group(this.api, this.sprites, this.animations, this.samples, handle.getLayer());
+    }
+
+    /**
+     * Create a sound sample inside this group and return its layer/sample handle.
+     *
+     * @param path The sample path (relative to the mapset).
+     * @param time The sample time in milliseconds.
+     *
+     * @return The new sample handle
+     */
+    public Sample createSample(String path, Double time) throws ApiException {
+        return createSample(CreateSampleOptions.builder().path(path).time(time).build());
+    }
+
+    /**
+     * Create a sound sample inside this group and return its layer/sample handle.
+     *
+     * @param path The sample path (relative to the mapset).
+     * @param time The sample time in milliseconds.
+     * @param volume The sample volume (`0..=100`).
+     *
+     * @return The new sample handle
+     */
+    public Sample createSample(String path, Double time, Double volume) throws ApiException {
+        return createSample(CreateSampleOptions.builder().path(path).time(time).volume(volume).build());
+    }
+
+    /**
+     * Create a sound sample inside this group and return its layer/sample handle.
+     *
+     * @param path The sample path (relative to the mapset).
+     * @param time The sample time in milliseconds.
+     * @param volume The sample volume (`0..=100`).
+     * @param layer The target layer name (omitted when `layerHandle` is set).
+     *
+     * @return The new sample handle
+     */
+    public Sample createSample(String path, Double time, Double volume, String layer) throws ApiException {
+        return createSample(CreateSampleOptions.builder().path(path).time(time).volume(volume).layer(layer).build());
+    }
+
+    /**
+     * Create a sound sample inside this group and return its layer/sample handle.
+     *
+     * @param options Create a sound sample on a layer.
+     *
+     * @return The new sample handle
+     */
+    public Sample createSample(CreateSampleOptions options) throws ApiException {
+        SampleHandle handle = api.createSample(new CreateSampleRequest()
+            .layer(options.layer)
+            .layerHandle(this.handle)
+            .path(options.path)
+            .time(options.time)
+            .volume(options.volume));
+        return new Sample(this.samples, handle.getLayer(), handle.getSample());
+    }
+
+    /**
+     * Create a sprite inside this group and return its layer/sprite handle.
+     *
+     * @param path The texture path (relative to the mapset).
+     * @param origin The sprite anchor origin.
+     *
+     * @return The new sprite handle
+     */
+    public Sprite createSprite(String path, OsbOrigin origin) throws ApiException {
+        return createSprite(CreateSpriteOptions.builder().path(path).origin(origin).build());
+    }
+
+    /**
+     * Create a sprite inside this group and return its layer/sprite handle.
+     *
+     * @param path The texture path (relative to the mapset).
+     * @param origin The sprite anchor origin.
+     * @param position The `position` value.
+     *
+     * @return The new sprite handle
+     */
+    public Sprite createSprite(String path, OsbOrigin origin, Vector2 position) throws ApiException {
+        return createSprite(CreateSpriteOptions.builder().path(path).origin(origin).position(position).build());
+    }
+
+    /**
+     * Create a sprite inside this group and return its layer/sprite handle.
+     *
+     * @param path The texture path (relative to the mapset).
+     * @param origin The sprite anchor origin.
+     * @param position The `position` value.
+     * @param layer The target layer name (omitted when `layerHandle` is set).
+     *
+     * @return The new sprite handle
+     */
+    public Sprite createSprite(String path, OsbOrigin origin, Vector2 position, String layer) throws ApiException {
+        return createSprite(CreateSpriteOptions.builder().path(path).origin(origin).position(position).layer(layer).build());
+    }
+
+    /**
+     * Create a sprite inside this group and return its layer/sprite handle.
+     *
+     * @param options Create a sprite.
+     *
+     * @return The new sprite handle
+     */
+    public Sprite createSprite(CreateSpriteOptions options) throws ApiException {
+        Handle handle = api.createSprite(new CreateSpriteRequest()
+            .layer(options.layer)
+            .layerHandle(this.handle)
+            .origin(options.origin)
+            .path(options.path)
+            .position(options.position));
+        return new Sprite(this.sprites, handle.getLayer(), handle.getSprite());
+    }
+
+    /**
+     * Discard the group and its contents from the storyboard, returning the top-level layer count.
+     *
+     * @return The remaining top-level layer count
+     */
+    public int discard() throws ApiException {
+        return api.discard(new GroupRequest()
+            .layer(this.handle)).getLayerCount();
+    }
+
+    /**
+     * Exclude a direct child sprite of the group from output and report whether it existed.
+     *
+     * @param sprite The sprite handle.
+     *
+     * @return Whether the sprite was discarded
+     */
+    public boolean discardSprite(int sprite) throws ApiException {
+        return api.discardSprite(new HandleRequest()
+            .layer(this.handle)
+            .sprite(sprite)).getValue();
+    }
+
+    /**
+     * Check whether the group's sampled bounds intersect the screen at a time.
+     *
+     * @param size The group bitmap size in pixels.
+     * @param time The sample time in milliseconds.
+     *
+     * @return Whether the group's bounds intersect the screen
+     */
+    public boolean inScreenBounds(Vector2 size, Double time) throws ApiException {
+        return inScreenBounds(GroupBoundsOptions.builder().size(size).time(time).build());
+    }
+
+    /**
+     * Check whether the group's sampled bounds intersect the screen at a time.
+     *
+     * @param size The group bitmap size in pixels.
+     * @param time The sample time in milliseconds.
+     * @param bounds The `bounds` value.
+     *
+     * @return Whether the group's bounds intersect the screen
+     */
+    public boolean inScreenBounds(Vector2 size, Double time, Box2 bounds) throws ApiException {
+        return inScreenBounds(GroupBoundsOptions.builder().size(size).time(time).bounds(bounds).build());
+    }
+
+    /**
+     * Check whether the group's sampled bounds intersect the screen at a time.
+     *
+     * @param size The group bitmap size in pixels.
+     * @param time The sample time in milliseconds.
+     * @param bounds The `bounds` value.
+     * @param originOffset The `originOffset` value.
+     *
+     * @return Whether the group's bounds intersect the screen
+     */
+    public boolean inScreenBounds(Vector2 size, Double time, Box2 bounds, Vector2 originOffset) throws ApiException {
+        return inScreenBounds(GroupBoundsOptions.builder().size(size).time(time).bounds(bounds).originOffset(originOffset).build());
+    }
+
+    /**
+     * Check whether the group's sampled bounds intersect the screen at a time.
+     *
+     * @param options Check whether a group's sampled bounds intersect the screen.
+     *
+     * @return Whether the group's bounds intersect the screen
+     */
+    public boolean inScreenBounds(GroupBoundsOptions options) throws ApiException {
+        return api.inScreenBounds(new GroupBoundsRequest()
+            .bounds(options.bounds)
+            .layer(this.handle)
+            .originOffset(options.originOffset)
+            .size(options.size)
+            .time(options.time)).getValue();
+    }
+
+    /**
+     * Return the group's recorded depth indexes with their lowest and highest bounds.
+     *
+     * @return The group's indexes and bounds
+     */
+    public moe.tochi.osbtk.model.GroupIndexesResult indexes() throws ApiException {
+        return api.indexes(new GroupRequest()
+            .layer(this.handle));
+    }
+
+    /**
+     * Return whether any group transform command is active at the requested time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return Whether a group command is active
+     */
+    public boolean isActive(Double time) throws ApiException {
+        return isActive(GroupTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Return whether any group transform command is active at the requested time.
+     *
+     * @param options Sample a group's transform at a time.
+     *
+     * @return Whether a group command is active
+     */
+    public boolean isActive(GroupTimeOptions options) throws ApiException {
+        return api.isActive(new GroupTimeRequest()
+            .layer(this.handle)
+            .time(options.time)).getValue();
+    }
+
+    /**
+     * Move the group first among its siblings so it draws below them.
+     */
+    public void moveToBottom() throws ApiException {
+        api.moveToBottom(new GroupRequest()
+            .layer(this.handle));
+    }
+
+    /**
+     * Move the group last among its siblings so it draws above them.
+     */
+    public void moveToTop() throws ApiException {
+        api.moveToTop(new GroupRequest()
+            .layer(this.handle));
+    }
+
+    /**
+     * Set whether the group's children are emitted in reverse depth order.
+     *
+     * @param value Whether children are emitted in reverse order.
+     */
+    public void reverseDepth(Boolean value) throws ApiException {
+        reverseDepth(GroupReverseDepthOptions.builder().value(value).build());
+    }
+
+    /**
+     * Set whether the group's children are emitted in reverse depth order.
+     *
+     * @param options Set a group's reverse-depth flag.
+     */
+    public void reverseDepth(GroupReverseDepthOptions options) throws ApiException {
+        api.reverseDepth(new GroupReverseDepthRequest()
+            .layer(this.handle)
+            .value(options.value));
+    }
+
+    /**
+     * Return the sound samples directly attached to this group.
+     *
+     * @return The group's sound samples
+     */
+    public moe.tochi.osbtk.model.SamplesResult samples() throws ApiException {
+        return api.samples(new GroupRequest()
+            .layer(this.handle));
+    }
+
+    /**
+     * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
+     *
+     * @return The updated group state
+     */
+    public moe.tochi.osbtk.model.SpriteState setInitialState() throws ApiException {
+        return setInitialState(GroupInitialStateOptions.builder().build());
+    }
+
+    /**
+     * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
+     *
+     * @param additive The new initial additive flag.
+     *
+     * @return The updated group state
+     */
+    public moe.tochi.osbtk.model.SpriteState setInitialState(Boolean additive) throws ApiException {
+        return setInitialState(GroupInitialStateOptions.builder().additive(additive).build());
+    }
+
+    /**
+     * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
+     *
+     * @param additive The new initial additive flag.
+     * @param anchor The `anchor` value.
+     *
+     * @return The updated group state
+     */
+    public moe.tochi.osbtk.model.SpriteState setInitialState(Boolean additive, Vector2 anchor) throws ApiException {
+        return setInitialState(GroupInitialStateOptions.builder().additive(additive).anchor(anchor).build());
+    }
+
+    /**
+     * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
+     *
+     * @param additive The new initial additive flag.
+     * @param anchor The `anchor` value.
+     * @param color The `color` value.
+     *
+     * @return The updated group state
+     */
+    public moe.tochi.osbtk.model.SpriteState setInitialState(Boolean additive, Vector2 anchor, Color4 color) throws ApiException {
+        return setInitialState(GroupInitialStateOptions.builder().additive(additive).anchor(anchor).color(color).build());
+    }
+
+    /**
+     * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
+     *
+     * @param additive The new initial additive flag.
+     * @param anchor The `anchor` value.
+     * @param color The `color` value.
+     * @param flipH The new initial horizontal-flip flag.
+     *
+     * @return The updated group state
+     */
+    public moe.tochi.osbtk.model.SpriteState setInitialState(Boolean additive, Vector2 anchor, Color4 color, Boolean flipH) throws ApiException {
+        return setInitialState(GroupInitialStateOptions.builder().additive(additive).anchor(anchor).color(color).flipH(flipH).build());
+    }
+
+    /**
+     * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
+     *
+     * @param additive The new initial additive flag.
+     * @param anchor The `anchor` value.
+     * @param color The `color` value.
+     * @param flipH The new initial horizontal-flip flag.
+     * @param flipV The new initial vertical-flip flag.
+     *
+     * @return The updated group state
+     */
+    public moe.tochi.osbtk.model.SpriteState setInitialState(Boolean additive, Vector2 anchor, Color4 color, Boolean flipH, Boolean flipV) throws ApiException {
+        return setInitialState(GroupInitialStateOptions.builder().additive(additive).anchor(anchor).color(color).flipH(flipH).flipV(flipV).build());
+    }
+
+    /**
+     * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
+     *
+     * @param additive The new initial additive flag.
+     * @param anchor The `anchor` value.
+     * @param color The `color` value.
+     * @param flipH The new initial horizontal-flip flag.
+     * @param flipV The new initial vertical-flip flag.
+     * @param opacity The new initial opacity in `0..=1`.
+     *
+     * @return The updated group state
+     */
+    public moe.tochi.osbtk.model.SpriteState setInitialState(Boolean additive, Vector2 anchor, Color4 color, Boolean flipH, Boolean flipV, Double opacity) throws ApiException {
+        return setInitialState(GroupInitialStateOptions.builder().additive(additive).anchor(anchor).color(color).flipH(flipH).flipV(flipV).opacity(opacity).build());
+    }
+
+    /**
+     * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
+     *
+     * @param additive The new initial additive flag.
+     * @param anchor The `anchor` value.
+     * @param color The `color` value.
+     * @param flipH The new initial horizontal-flip flag.
+     * @param flipV The new initial vertical-flip flag.
+     * @param opacity The new initial opacity in `0..=1`.
+     * @param position The `position` value.
+     *
+     * @return The updated group state
+     */
+    public moe.tochi.osbtk.model.SpriteState setInitialState(Boolean additive, Vector2 anchor, Color4 color, Boolean flipH, Boolean flipV, Double opacity, Vector2 position) throws ApiException {
+        return setInitialState(GroupInitialStateOptions.builder().additive(additive).anchor(anchor).color(color).flipH(flipH).flipV(flipV).opacity(opacity).position(position).build());
+    }
+
+    /**
+     * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
+     *
+     * @param additive The new initial additive flag.
+     * @param anchor The `anchor` value.
+     * @param color The `color` value.
+     * @param flipH The new initial horizontal-flip flag.
+     * @param flipV The new initial vertical-flip flag.
+     * @param opacity The new initial opacity in `0..=1`.
+     * @param position The `position` value.
+     * @param rotation The new initial rotation in radians.
+     *
+     * @return The updated group state
+     */
+    public moe.tochi.osbtk.model.SpriteState setInitialState(Boolean additive, Vector2 anchor, Color4 color, Boolean flipH, Boolean flipV, Double opacity, Vector2 position, Double rotation) throws ApiException {
+        return setInitialState(GroupInitialStateOptions.builder().additive(additive).anchor(anchor).color(color).flipH(flipH).flipV(flipV).opacity(opacity).position(position).rotation(rotation).build());
+    }
+
+    /**
+     * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
+     *
+     * @param additive The new initial additive flag.
+     * @param anchor The `anchor` value.
+     * @param color The `color` value.
+     * @param flipH The new initial horizontal-flip flag.
+     * @param flipV The new initial vertical-flip flag.
+     * @param opacity The new initial opacity in `0..=1`.
+     * @param position The `position` value.
+     * @param rotation The new initial rotation in radians.
+     * @param scale The `scale` value.
+     *
+     * @return The updated group state
+     */
+    public moe.tochi.osbtk.model.SpriteState setInitialState(Boolean additive, Vector2 anchor, Color4 color, Boolean flipH, Boolean flipV, Double opacity, Vector2 position, Double rotation, Vector2 scale) throws ApiException {
+        return setInitialState(GroupInitialStateOptions.builder().additive(additive).anchor(anchor).color(color).flipH(flipH).flipV(flipV).opacity(opacity).position(position).rotation(rotation).scale(scale).build());
+    }
+
+    /**
+     * Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
+     *
+     * @param options Update a group's initial transform state.
+     *
+     * @return The updated group state
+     */
+    public moe.tochi.osbtk.model.SpriteState setInitialState(GroupInitialStateOptions options) throws ApiException {
+        return api.setInitialState(new GroupInitialStateRequest()
+            .additive(options.additive)
+            .anchor(options.anchor)
+            .color(options.color)
+            .flipH(options.flipH)
+            .flipV(options.flipV)
+            .layer(this.handle)
+            .opacity(options.opacity)
+            .position(options.position)
+            .rotation(options.rotation)
+            .scale(options.scale));
+    }
+
+    /**
+     * Return the sprites directly attached to this group.
+     *
+     * @return The group's sprites
+     */
+    public moe.tochi.osbtk.model.SpritesResult sprites() throws ApiException {
+        return api.sprites(new GroupRequest()
+            .layer(this.handle));
+    }
+
+    /**
+     * Sample the group's transform state at a time.
+     *
+     * @param time The sample time in milliseconds.
+     *
+     * @return The sampled group state
+     */
+    public moe.tochi.osbtk.model.SpriteState stateAt(Double time) throws ApiException {
+        return stateAt(GroupTimeOptions.builder().time(time).build());
+    }
+
+    /**
+     * Sample the group's transform state at a time.
+     *
+     * @param options Sample a group's transform at a time.
+     *
+     * @return The sampled group state
+     */
+    public moe.tochi.osbtk.model.SpriteState stateAt(GroupTimeOptions options) throws ApiException {
+        return api.stateAt(new GroupTimeRequest()
+            .layer(this.handle)
+            .time(options.time));
+    }
+
+    /**
+     * Return the group's transform command time span.
+     *
+     * @return The group's transform time span
+     */
+    public moe.tochi.osbtk.model.TimeRangeResult timeRange() throws ApiException {
+        return api.timeRange(new GroupRequest()
+            .layer(this.handle));
+    }
+
+    /** Adds a `moveX` command using an easing and a value range. */
+    public void moveX(Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        command("moveX", startTime, endTime, easing, start, end);
+    }
+
+    /** Adds a `moveX` command with linear easing. */
+    public void moveX(Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        moveX(Easing.NONE, startTime, endTime, start, end);
+    }
+
+    /** Sets `moveX` at a single time. */
+    public void moveX(Double time, Double value) throws ApiException {
+        moveX(Easing.NONE, time, time, value, value);
+    }
+
+    /** Adds a `moveY` command using an easing and a value range. */
+    public void moveY(Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        command("moveY", startTime, endTime, easing, start, end);
+    }
+
+    /** Adds a `moveY` command with linear easing. */
+    public void moveY(Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        moveY(Easing.NONE, startTime, endTime, start, end);
+    }
+
+    /** Sets `moveY` at a single time. */
+    public void moveY(Double time, Double value) throws ApiException {
+        moveY(Easing.NONE, time, time, value, value);
+    }
+
+    /** Adds a `scale` command using an easing and a value range. */
+    public void scale(Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        command("scale", startTime, endTime, easing, start, end);
+    }
+
+    /** Adds a `scale` command with linear easing. */
+    public void scale(Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        scale(Easing.NONE, startTime, endTime, start, end);
+    }
+
+    /** Sets `scale` at a single time. */
+    public void scale(Double time, Double value) throws ApiException {
+        scale(Easing.NONE, time, time, value, value);
+    }
+
+    /** Adds a `rotate` command using an easing and a value range. */
+    public void rotate(Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        command("rotate", startTime, endTime, easing, start, end);
+    }
+
+    /** Adds a `rotate` command with linear easing. */
+    public void rotate(Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        rotate(Easing.NONE, startTime, endTime, start, end);
+    }
+
+    /** Sets `rotate` at a single time. */
+    public void rotate(Double time, Double value) throws ApiException {
+        rotate(Easing.NONE, time, time, value, value);
+    }
+
+    /** Adds a `fade` command using an easing and a value range. */
+    public void fade(Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        command("fade", startTime, endTime, easing, start, end);
+    }
+
+    /** Adds a `fade` command with linear easing. */
+    public void fade(Double startTime, Double endTime, Double start, Double end) throws ApiException {
+        fade(Easing.NONE, startTime, endTime, start, end);
+    }
+
+    /** Sets `fade` at a single time. */
+    public void fade(Double time, Double value) throws ApiException {
+        fade(Easing.NONE, time, time, value, value);
+    }
+
+    /** Adds a `move` command using an easing and a vector range. */
+    public void move(Easing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        command("move", startTime, endTime, easing, start, end);
+    }
+
+    /** Adds a `move` command with linear easing. */
+    public void move(Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        move(Easing.NONE, startTime, endTime, start, end);
+    }
+
+    /** Sets `move` at a single time. */
+    public void move(Double time, Vector2 value) throws ApiException {
+        move(Easing.NONE, time, time, value, value);
+    }
+
+    /** Adds a `scaleVec` command using an easing and a vector range. */
+    public void scaleVec(Easing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        command("scaleVec", startTime, endTime, easing, start, end);
+    }
+
+    /** Adds a `scaleVec` command with linear easing. */
+    public void scaleVec(Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        scaleVec(Easing.NONE, startTime, endTime, start, end);
+    }
+
+    /** Sets `scaleVec` at a single time. */
+    public void scaleVec(Double time, Vector2 value) throws ApiException {
+        scaleVec(Easing.NONE, time, time, value, value);
+    }
+
+    /** Adds a `anchor` command using an easing and a vector range. */
+    public void anchor(Easing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        command("anchor", startTime, endTime, easing, start, end);
+    }
+
+    /** Adds a `anchor` command with linear easing. */
+    public void anchor(Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+        anchor(Easing.NONE, startTime, endTime, start, end);
+    }
+
+    /** Sets `anchor` at a single time. */
+    public void anchor(Double time, Vector2 value) throws ApiException {
+        anchor(Easing.NONE, time, time, value, value);
+    }
+
+    /** Adds a `color` command using an easing and a color range. */
+    public void color(Easing easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
+        command("color", startTime, endTime, easing, start, end);
+    }
+
+    /** Adds a `color` command with linear easing. */
+    public void color(Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
+        color(Easing.NONE, startTime, endTime, start, end);
+    }
+
+    /** Sets `color` at a single time. */
+    public void color(Double time, Color4 value) throws ApiException {
+        color(Easing.NONE, time, time, value, value);
+    }
+
+    /** Adds a `colorHsb` command using an easing and a color range. */
+    public void colorHsb(Easing easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
+        command("colorHsb", startTime, endTime, easing, start, end);
+    }
+
+    /** Adds a `colorHsb` command with linear easing. */
+    public void colorHsb(Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
+        colorHsb(Easing.NONE, startTime, endTime, start, end);
+    }
+
+    /** Sets `colorHsb` at a single time. */
+    public void colorHsb(Double time, Color4 value) throws ApiException {
+        colorHsb(Easing.NONE, time, time, value, value);
+    }
+
+    /** Adds a `ADDITIVE` parameter command. */
+    public void additive(Double startTime, Double endTime) throws ApiException {
+        command("parameter", startTime, endTime, Easing.NONE, 1, 1, ParameterType.ADDITIVE);
+    }
+
+    /** Sets the `ADDITIVE` parameter at a single time. */
+    public void additive(Double time) throws ApiException {
+        additive(time, time);
+    }
+
+    /** Adds a `FLIP_HORIZONTAL` parameter command. */
+    public void flipH(Double startTime, Double endTime) throws ApiException {
+        command("parameter", startTime, endTime, Easing.NONE, 1, 1, ParameterType.FLIP_HORIZONTAL);
+    }
+
+    /** Sets the `FLIP_HORIZONTAL` parameter at a single time. */
+    public void flipH(Double time) throws ApiException {
+        flipH(time, time);
+    }
+
+    /** Adds a `FLIP_VERTICAL` parameter command. */
+    public void flipV(Double startTime, Double endTime) throws ApiException {
+        command("parameter", startTime, endTime, Easing.NONE, 1, 1, ParameterType.FLIP_VERTICAL);
+    }
+
+    /** Sets the `FLIP_VERTICAL` parameter at a single time. */
+    public void flipV(Double time) throws ApiException {
+        flipV(time, time);
+    }
+
+    /** Adds a `parameter` command with an explicit parameter kind. */
+    public void parameter(Easing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
+        command("parameter", startTime, endTime, easing, 1, 1, parameter);
+    }
+}

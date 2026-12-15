@@ -27,7 +27,7 @@ public sealed class Sprite2d
     public static bool InstanceOf(object value) => value is Sprite2d;
 
     /// <summary>
-    /// A new 2D sprite node
+    /// Create a 2D sprite node with a texture path, origin and optional position.
     /// </summary>
     /// <param name="Origin">The sprite anchor origin.</param>
     /// <param name="TexturePath">The texture path (relative to the mapset).</param>
@@ -36,7 +36,7 @@ public sealed class Sprite2d
         this.Create(new Scene2dCreateSpriteOptions { Origin = Origin, TexturePath = TexturePath });
 
     /// <summary>
-    /// A new 2D sprite node
+    /// Create a 2D sprite node with a texture path, origin and optional position.
     /// </summary>
     /// <param name="Origin">The sprite anchor origin.</param>
     /// <param name="TexturePath">The texture path (relative to the mapset).</param>
@@ -46,7 +46,7 @@ public sealed class Sprite2d
         this.Create(new Scene2dCreateSpriteOptions { Origin = Origin, TexturePath = TexturePath, Additive = Additive });
 
     /// <summary>
-    /// A new 2D sprite node
+    /// Create a 2D sprite node with a texture path, origin and optional position.
     /// </summary>
     /// <param name="options">A `Scene2d.createSprite` request: a sprite leaf.</param>
     /// <returns>A new 2D sprite node</returns>

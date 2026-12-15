@@ -27,7 +27,7 @@ public sealed class Beatmap
     public static bool InstanceOf(object value) => value is Beatmap;
 
     /// <summary>
-    /// The beat duration at the time
+    /// Return the beat duration in milliseconds from the timing point active at a time.
     /// </summary>
     /// <param name="Beatmap">The beatmap value.</param>
     /// <param name="Time">The query time in milliseconds.</param>
@@ -36,14 +36,14 @@ public sealed class Beatmap
         this.BeatDurationAt(new BeatmapTimeOptions { Beatmap = Beatmap, Time = Time });
 
     /// <summary>
-    /// The beat duration at the time
+    /// Return the beat duration in milliseconds from the timing point active at a time.
     /// </summary>
     /// <param name="options">A `Beatmap.*` value query.</param>
     /// <returns>The beat duration at the time</returns>
     public double BeatDurationAt(BeatmapTimeOptions options) => api.BeatDurationAt(new Model.BeatmapTimeRequest(options.Beatmap, options.Time)).Value;
 
     /// <summary>
-    /// The BPM at the time
+    /// Return the beats per minute from the timing point active at a time.
     /// </summary>
     /// <param name="Beatmap">The beatmap value.</param>
     /// <param name="Time">The query time in milliseconds.</param>
@@ -52,14 +52,14 @@ public sealed class Beatmap
         this.BpmAt(new BeatmapTimeOptions { Beatmap = Beatmap, Time = Time });
 
     /// <summary>
-    /// The BPM at the time
+    /// Return the beats per minute from the timing point active at a time.
     /// </summary>
     /// <param name="options">A `Beatmap.*` value query.</param>
     /// <returns>The BPM at the time</returns>
     public double BpmAt(BeatmapTimeOptions options) => api.BpmAt(new Model.BeatmapTimeRequest(options.Beatmap, options.Time)).Value;
 
     /// <summary>
-    /// The active control point, if any
+    /// Return the control point active at a time, or no result when none applies.
     /// </summary>
     /// <param name="Beatmap">The beatmap value.</param>
     /// <param name="Time">The query time in milliseconds.</param>
@@ -68,14 +68,14 @@ public sealed class Beatmap
         this.ControlPointAt(new BeatmapTimeOptions { Beatmap = Beatmap, Time = Time });
 
     /// <summary>
-    /// The active control point, if any
+    /// Return the control point active at a time, or no result when none applies.
     /// </summary>
     /// <param name="options">A `Beatmap.*` value query.</param>
     /// <returns>The active control point, if any</returns>
     public Model.OptionalControlPointResult ControlPointAt(BeatmapTimeOptions options) => api.ControlPointAt(new Model.BeatmapTimeRequest(options.Beatmap, options.Time));
 
     /// <summary>
-    /// The beatmap's control points
+    /// Return every timing and inherited control point in playback order.
     /// </summary>
     /// <param name="Beatmap">The beatmap model.</param>
     /// <returns>The beatmap's control points</returns>
@@ -83,14 +83,14 @@ public sealed class Beatmap
         this.ControlPoints(new BeatmapValueOptions { Beatmap = Beatmap });
 
     /// <summary>
-    /// The beatmap's control points
+    /// Return every timing and inherited control point in playback order.
     /// </summary>
     /// <param name="options">A value request carrying a beatmap.</param>
     /// <returns>The beatmap's control points</returns>
     public Model.ControlPointsResult ControlPoints(BeatmapValueOptions options) => api.ControlPoints(new Model.BeatmapValueRequest(options.Beatmap));
 
     /// <summary>
-    /// The scaled difficulty value
+    /// Scale a difficulty setting between min, mid and max across difficulty 0..10.
     /// </summary>
     /// <param name="Difficulty">The difficulty setting value in `0..=10`.</param>
     /// <param name="Max">The output value at difficulty `10`.</param>
@@ -101,14 +101,14 @@ public sealed class Beatmap
         this.DifficultyRange(new DifficultyRangeOptions { Difficulty = Difficulty, Max = Max, Mid = Mid, Min = Min });
 
     /// <summary>
-    /// The scaled difficulty value
+    /// Scale a difficulty setting between min, mid and max across difficulty 0..10.
     /// </summary>
     /// <param name="options">A `Beatmap.difficultyRange` request.</param>
     /// <returns>The scaled difficulty value</returns>
     public double DifficultyRange(DifficultyRangeOptions options) => api.DifficultyRange(new Model.DifficultyRangeRequest(options.Difficulty, options.Max, options.Mid, options.Min)).Value;
 
     /// <summary>
-    /// The number of hit objects
+    /// Return the number of hit objects in the beatmap.
     /// </summary>
     /// <param name="Beatmap">The beatmap model.</param>
     /// <returns>The number of hit objects</returns>
@@ -116,14 +116,14 @@ public sealed class Beatmap
         this.HitObjectCount(new BeatmapValueOptions { Beatmap = Beatmap });
 
     /// <summary>
-    /// The number of hit objects
+    /// Return the number of hit objects in the beatmap.
     /// </summary>
     /// <param name="options">A value request carrying a beatmap.</param>
     /// <returns>The number of hit objects</returns>
     public double HitObjectCount(BeatmapValueOptions options) => api.HitObjectCount(new Model.BeatmapValueRequest(options.Beatmap)).Value;
 
     /// <summary>
-    /// The beatmap's hit objects
+    /// Return the beatmap's hit objects with their geometry, timing and sample data.
     /// </summary>
     /// <param name="Beatmap">The beatmap model.</param>
     /// <returns>The beatmap's hit objects</returns>
@@ -131,14 +131,14 @@ public sealed class Beatmap
         this.HitObjects(new BeatmapValueOptions { Beatmap = Beatmap });
 
     /// <summary>
-    /// The beatmap's hit objects
+    /// Return the beatmap's hit objects with their geometry, timing and sample data.
     /// </summary>
     /// <param name="options">A value request carrying a beatmap.</param>
     /// <returns>The beatmap's hit objects</returns>
     public Model.HitObjectsResult HitObjects(BeatmapValueOptions options) => api.HitObjects(new Model.BeatmapValueRequest(options.Beatmap));
 
     /// <summary>
-    /// The beatmap model
+    /// Return the beatmap's metadata, timing points and hit objects.
     /// </summary>
     /// <param name="Beatmap">The beatmap model.</param>
     /// <returns>The beatmap model</returns>
@@ -146,14 +146,14 @@ public sealed class Beatmap
         this.Info(new BeatmapValueOptions { Beatmap = Beatmap });
 
     /// <summary>
-    /// The beatmap model
+    /// Return the beatmap's metadata, timing points and hit objects.
     /// </summary>
     /// <param name="options">A value request carrying a beatmap.</param>
     /// <returns>The beatmap model</returns>
     public Model.Beatmap Info(BeatmapValueOptions options) => api.Info(new Model.BeatmapValueRequest(options.Beatmap));
 
     /// <summary>
-    /// The active red timing point
+    /// Return the red (uninherited) timing point active at a time.
     /// </summary>
     /// <param name="Beatmap">The beatmap value.</param>
     /// <param name="Time">The query time in milliseconds.</param>
@@ -162,14 +162,14 @@ public sealed class Beatmap
         this.TimingPointAt(new BeatmapTimeOptions { Beatmap = Beatmap, Time = Time });
 
     /// <summary>
-    /// The active red timing point
+    /// Return the red (uninherited) timing point active at a time.
     /// </summary>
     /// <param name="options">A `Beatmap.*` value query.</param>
     /// <returns>The active red timing point</returns>
     public Model.ControlPoint TimingPointAt(BeatmapTimeOptions options) => api.TimingPointAt(new Model.BeatmapTimeRequest(options.Beatmap, options.Time));
 
     /// <summary>
-    /// The beatmap's red timing points
+    /// Return all red timing points in the beatmap.
     /// </summary>
     /// <param name="Beatmap">The beatmap model.</param>
     /// <returns>The beatmap's red timing points</returns>
@@ -177,14 +177,14 @@ public sealed class Beatmap
         this.TimingPoints(new BeatmapValueOptions { Beatmap = Beatmap });
 
     /// <summary>
-    /// The beatmap's red timing points
+    /// Return all red timing points in the beatmap.
     /// </summary>
     /// <param name="options">A value request carrying a beatmap.</param>
     /// <returns>The beatmap's red timing points</returns>
     public Model.TimingPointsResult TimingPoints(BeatmapValueOptions options) => api.TimingPoints(new Model.BeatmapValueRequest(options.Beatmap));
 
     /// <summary>
-    /// The timing ticks in the requested range
+    /// Generate snap ticks across a time range using the beatmap's timing points.
     /// </summary>
     /// <param name="Beatmap">The beatmap model.</param>
     /// <param name="EndTime">The range end time in milliseconds.</param>
@@ -195,7 +195,7 @@ public sealed class Beatmap
         this.TimingTicks(new TimingTickOptions { Beatmap = Beatmap, EndTime = EndTime, SnapDivisor = SnapDivisor, StartTime = StartTime });
 
     /// <summary>
-    /// The timing ticks in the requested range
+    /// Generate snap ticks across a time range using the beatmap's timing points.
     /// </summary>
     /// <param name="options">A stateless `Beatmap.timingTicks` request.</param>
     /// <returns>The timing ticks in the requested range</returns>

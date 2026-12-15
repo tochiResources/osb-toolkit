@@ -30,35 +30,41 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// The packed atlas
+        /// Pack frame images into a sprite atlas and return its frames and output metadata.
         /// </summary>
+        /// <remarks>
+        /// Pack frame images into a sprite atlas and return its frames and output metadata.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="atlasRequest"></param>
         /// <returns>AtlasResult</returns>
         AtlasResult PackAtlas(AtlasRequest atlasRequest);
 
         /// <summary>
-        /// The packed atlas
+        /// Pack frame images into a sprite atlas and return its frames and output metadata.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Pack frame images into a sprite atlas and return its frames and output metadata.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="atlasRequest"></param>
         /// <returns>ApiResponse of AtlasResult</returns>
         /// <summary>
-        /// The rendered image&#39;s metadata
+        /// Render vector shapes into an image and return its dimensions and metadata.
         /// </summary>
+        /// <remarks>
+        /// Render vector shapes into an image and return its dimensions and metadata.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="renderShapesRequest"></param>
         /// <returns>ImageInfo</returns>
         ImageInfo RenderShapes(RenderShapesRequest renderShapesRequest);
 
         /// <summary>
-        /// The rendered image&#39;s metadata
+        /// Render vector shapes into an image and return its dimensions and metadata.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Render vector shapes into an image and return its dimensions and metadata.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="renderShapesRequest"></param>
@@ -73,10 +79,10 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// The packed atlas
+        /// Pack frame images into a sprite atlas and return its frames and output metadata.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Pack frame images into a sprite atlas and return its frames and output metadata.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="atlasRequest"></param>
@@ -85,20 +91,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<AtlasResult> PackAtlasAsync(AtlasRequest atlasRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The packed atlas
+        /// Pack frame images into a sprite atlas and return its frames and output metadata.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Pack frame images into a sprite atlas and return its frames and output metadata.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="atlasRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (AtlasResult)</returns>
         /// <summary>
-        /// The rendered image&#39;s metadata
+        /// Render vector shapes into an image and return its dimensions and metadata.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Render vector shapes into an image and return its dimensions and metadata.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="renderShapesRequest"></param>
@@ -107,10 +113,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<ImageInfo> RenderShapesAsync(RenderShapesRequest renderShapesRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The rendered image&#39;s metadata
+        /// Render vector shapes into an image and return its dimensions and metadata.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Render vector shapes into an image and return its dimensions and metadata.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="renderShapesRequest"></param>
@@ -330,7 +336,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The packed atlas 
+        /// Pack frame images into a sprite atlas and return its frames and output metadata. Pack frame images into a sprite atlas and return its frames and output metadata.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="atlasRequest"></param>
@@ -342,7 +348,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The packed atlas 
+        /// Pack frame images into a sprite atlas and return its frames and output metadata. Pack frame images into a sprite atlas and return its frames and output metadata.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="atlasRequest"></param>
@@ -386,7 +392,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The packed atlas 
+        /// Pack frame images into a sprite atlas and return its frames and output metadata. Pack frame images into a sprite atlas and return its frames and output metadata.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="atlasRequest"></param>
@@ -399,7 +405,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The packed atlas 
+        /// Pack frame images into a sprite atlas and return its frames and output metadata. Pack frame images into a sprite atlas and return its frames and output metadata.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="atlasRequest"></param>
@@ -447,7 +453,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The rendered image&#39;s metadata 
+        /// Render vector shapes into an image and return its dimensions and metadata. Render vector shapes into an image and return its dimensions and metadata.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="renderShapesRequest"></param>
@@ -459,7 +465,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The rendered image&#39;s metadata 
+        /// Render vector shapes into an image and return its dimensions and metadata. Render vector shapes into an image and return its dimensions and metadata.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="renderShapesRequest"></param>
@@ -503,7 +509,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The rendered image&#39;s metadata 
+        /// Render vector shapes into an image and return its dimensions and metadata. Render vector shapes into an image and return its dimensions and metadata.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="renderShapesRequest"></param>
@@ -516,7 +522,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The rendered image&#39;s metadata 
+        /// Render vector shapes into an image and return its dimensions and metadata. Render vector shapes into an image and return its dimensions and metadata.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="renderShapesRequest"></param>

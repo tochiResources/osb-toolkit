@@ -26,7 +26,7 @@ export class Scene2d {
     }
 
     /**
-     * The updated scene
+     * Append a child node to a 2D scene and return the updated scene.
      *
      * @param child The node to append.
      * @param scene The scene to update.
@@ -35,7 +35,7 @@ export class Scene2d {
      */
     async addChild(child: Node2dInput, scene: Scene2dInput): Promise<Scene2dInput>;
     /**
-     * The updated scene
+     * Append a child node to a 2D scene and return the updated scene.
      *
      * @param options A `Scene2d.addChild` request: append a node to a scene's root.
      *
@@ -43,7 +43,7 @@ export class Scene2d {
      */
     async addChild(options: Scene2dAddChildOptions): Promise<Scene2dInput>;
     /**
-     * The updated scene
+     * Append a child node to a 2D scene and return the updated scene.
      *
      * @param options A `Scene2d.addChild` request: append a node to a scene's root.
      *
@@ -57,7 +57,7 @@ export class Scene2d {
     }
 
     /**
-     * A new 2D camera value
+     * Create an empty 2D camera value for a 2D scene.
      *
      * @returns A new 2D camera value
      */
@@ -66,13 +66,13 @@ export class Scene2d {
     }
 
     /**
-     * A new group node
+     * Create a 2D group node for a scene with an optional layer and name.
      *
      * @returns A new group node
      */
     async createNode(): Promise<Node2dInput>;
     /**
-     * A new group node
+     * Create a 2D group node for a scene with an optional layer and name.
      *
      * @param layer The `layer` value.
      *
@@ -80,7 +80,7 @@ export class Scene2d {
      */
     async createNode(layer: OsbLayer | null): Promise<Node2dInput>;
     /**
-     * A new group node
+     * Create a 2D group node for a scene with an optional layer and name.
      *
      * @param layer The `layer` value.
      * @param name A label for debugging.
@@ -89,7 +89,7 @@ export class Scene2d {
      */
     async createNode(layer: OsbLayer | null, name: string | null): Promise<Node2dInput>;
     /**
-     * A new group node
+     * Create a 2D group node for a scene with an optional layer and name.
      *
      * @param options A `Scene2d.createNode` request: an empty group node.
      *
@@ -97,7 +97,7 @@ export class Scene2d {
      */
     async createNode(options: Scene2dCreateNodeOptions): Promise<Node2dInput>;
     /**
-     * A new group node
+     * Create a 2D group node for a scene with an optional layer and name.
      *
      * @param options A `Scene2d.createNode` request: an empty group node.
      *
@@ -111,7 +111,7 @@ export class Scene2d {
     }
 
     /**
-     * A new sprite node
+     * Create a 2D sprite node for a scene with a texture path, origin and optional position.
      *
      * @param origin The sprite anchor origin.
      * @param texturePath The texture path (relative to the mapset).
@@ -120,7 +120,7 @@ export class Scene2d {
      */
     async createSprite(origin: OsbOrigin, texturePath: string): Promise<Node2dInput>;
     /**
-     * A new sprite node
+     * Create a 2D sprite node for a scene with a texture path, origin and optional position.
      *
      * @param origin The sprite anchor origin.
      * @param texturePath The texture path (relative to the mapset).
@@ -130,7 +130,7 @@ export class Scene2d {
      */
     async createSprite(origin: OsbOrigin, texturePath: string, additive: boolean | null): Promise<Node2dInput>;
     /**
-     * A new sprite node
+     * Create a 2D sprite node for a scene with a texture path, origin and optional position.
      *
      * @param options A `Scene2d.createSprite` request: a sprite leaf.
      *
@@ -138,7 +138,7 @@ export class Scene2d {
      */
     async createSprite(options: Scene2dCreateSpriteOptions): Promise<Node2dInput>;
     /**
-     * A new sprite node
+     * Create a 2D sprite node for a scene with a texture path, origin and optional position.
      *
      * @param options A `Scene2d.createSprite` request: a sprite leaf.
      *
@@ -152,7 +152,7 @@ export class Scene2d {
     }
 
     /**
-     * The baked 2D storyboard
+     * Bake a 2D scene of animated nodes into a storyboard model.
      *
      * @param input The 2D scene.
      *
@@ -160,7 +160,7 @@ export class Scene2d {
      */
     async generate(input: Scene2dInput): Promise<Storyboard>;
     /**
-     * The baked 2D storyboard
+     * Bake a 2D scene of animated nodes into a storyboard model.
      *
      * @param options A `Scene2d.generate` request: a plain 2D scene.
      *
@@ -168,7 +168,7 @@ export class Scene2d {
      */
     async generate(options: Scene2dGenerateOptions): Promise<Storyboard>;
     /**
-     * The baked 2D storyboard
+     * Bake a 2D scene of animated nodes into a storyboard model.
      *
      * @param options A `Scene2d.generate` request: a plain 2D scene.
      *
@@ -182,7 +182,7 @@ export class Scene2d {
     }
 
     /**
-     * The scene's keyframed span
+     * Return the 2D scene's keyframed time span.
      *
      * @param scene The scene to inspect.
      *
@@ -190,7 +190,7 @@ export class Scene2d {
      */
     async timeRange(scene: Scene2dInput): Promise<Scene2dTimeRangeResult>;
     /**
-     * The scene's keyframed span
+     * Return the 2D scene's keyframed time span.
      *
      * @param options A `Scene2d.timeRange` request: read a scene's keyframed span.
      *
@@ -198,7 +198,7 @@ export class Scene2d {
      */
     async timeRange(options: Scene2dTimeRangeOptions): Promise<Scene2dTimeRangeResult>;
     /**
-     * The scene's keyframed span
+     * Return the 2D scene's keyframed time span.
      *
      * @param options A `Scene2d.timeRange` request: read a scene's keyframed span.
      *

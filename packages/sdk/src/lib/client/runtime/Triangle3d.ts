@@ -20,7 +20,7 @@ export class Triangle3d {
     }
 
     /**
-     * A new 3D triangle node
+     * Create a 3D triangle node with optional texture, origin and bitmap size.
      *
      * @param texturePath The triangle texture path.
      *
@@ -28,7 +28,7 @@ export class Triangle3d {
      */
     async create(texturePath: string): Promise<Node3dInput>;
     /**
-     * A new 3D triangle node
+     * Create a 3D triangle node with optional texture, origin and bitmap size.
      *
      * @param texturePath The triangle texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -37,7 +37,7 @@ export class Triangle3d {
      */
     async create(texturePath: string, bitmapSize: number[] | null): Promise<Node3dInput>;
     /**
-     * A new 3D triangle node
+     * Create a 3D triangle node with optional texture, origin and bitmap size.
      *
      * @param texturePath The triangle texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -47,7 +47,7 @@ export class Triangle3d {
      */
     async create(texturePath: string, bitmapSize: number[] | null, origin: number | null): Promise<Node3dInput>;
     /**
-     * A new 3D triangle node
+     * Create a 3D triangle node with optional texture, origin and bitmap size.
      *
      * @param options A `Triangle3d.create` request.
      *
@@ -55,7 +55,7 @@ export class Triangle3d {
      */
     async create(options: Triangle3dCreateOptions): Promise<Node3dInput>;
     /**
-     * A new 3D triangle node
+     * Create a 3D triangle node with optional texture, origin and bitmap size.
      *
      * @param options A `Triangle3d.create` request.
      *

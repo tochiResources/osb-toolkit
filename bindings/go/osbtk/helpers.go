@@ -37,7 +37,9 @@ func (r HelpersAPICallRequest) Execute() (*HelperResult, *http.Response, error) 
 }
 
 /*
-Call The shared motion-graphics helper's result
+Call Dispatch a shared motion-graphics helper by name with a raw input object.
+
+Dispatch a shared motion-graphics helper by name with a raw input object.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return HelpersAPICallRequest
@@ -146,7 +148,9 @@ func (r HelpersAPICommandsRequest) Execute() (*HelperResult, *http.Response, err
 }
 
 /*
-Commands The helper's result (a command list or scalar)
+Commands Dispatch a storyboard command helper such as select, shift or merge by name.
+
+Dispatch a storyboard command helper such as select, shift or merge by name.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return HelpersAPICommandsRequest
@@ -255,7 +259,9 @@ func (r HelpersAPIKeyframesRequest) Execute() (*HelperResult, *http.Response, er
 }
 
 /*
-Keyframes The helper's result (a keyframe channel or vectors)
+Keyframes Dispatch a keyframe channel helper such as flatten, scale or align by name.
+
+Dispatch a keyframe channel helper such as flatten, scale or align by name.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return HelpersAPIKeyframesRequest

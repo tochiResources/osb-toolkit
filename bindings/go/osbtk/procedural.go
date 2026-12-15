@@ -37,7 +37,9 @@ func (r ProceduralAPIGenerateRequest) Execute() (*SpriteManifestResult, *http.Re
 }
 
 /*
-Generate The generated sprite manifest
+Generate Generate procedural sprite resources and return the manifest of written files.
+
+Generate procedural sprite resources and return the manifest of written files.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ProceduralAPIGenerateRequest

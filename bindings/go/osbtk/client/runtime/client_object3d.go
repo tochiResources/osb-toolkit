@@ -24,7 +24,7 @@ func IsObject3d(value any) bool {
 	return ok
 }
 
-// AddChild: The updated 3D node
+// AddChild: Append a child to a 3D object node and return the updated node.
 //
 // ctx: The request context.
 // options: A `Node3d.addChild` request.
@@ -35,7 +35,7 @@ func (c *Object3d) AddChild(ctx context.Context, options osbClient.Node3dAddChil
 	return c.api.AddChild(ctx).Node3dAddChildRequest(*body).Execute()
 }
 
-// ParseGltf: The parsed mesh node
+// ParseGltf: Parse a glTF binary or text mesh into a 3D mesh node.
 //
 // ctx: The request context.
 // options: A binary STL/GLB parsing request.
@@ -49,7 +49,7 @@ func (c *Object3d) ParseGltf(ctx context.Context, options osbClient.ParseBytesOp
 	return c.api.ParseGltf(ctx).ParseBytesRequest(*body).Execute()
 }
 
-// ParseObj: The parsed mesh node
+// ParseObj: Parse Wavefront OBJ text into a 3D mesh node.
 //
 // ctx: The request context.
 // options: A text-based OBJ parsing request.
@@ -63,7 +63,7 @@ func (c *Object3d) ParseObj(ctx context.Context, options osbClient.ParseObjOptio
 	return c.api.ParseObj(ctx).ParseObjRequest(*body).Execute()
 }
 
-// ParseStl: The parsed mesh node
+// ParseStl: Parse binary or text STL mesh data into a 3D mesh node.
 //
 // ctx: The request context.
 // options: A binary STL/GLB parsing request.
@@ -77,7 +77,7 @@ func (c *Object3d) ParseStl(ctx context.Context, options osbClient.ParseBytesOpt
 	return c.api.ParseStl(ctx).ParseBytesRequest(*body).Execute()
 }
 
-// RotationFlip: The updated 3D object state
+// RotationFlip: Apply a rotation-flip operation to a sampled 3D object state.
 //
 // ctx: The request context.
 // options: An `Object3d.rotationFlip` request: optionally negates a state's rotation.
@@ -91,7 +91,7 @@ func (c *Object3d) RotationFlip(ctx context.Context, options osbClient.Object3dR
 	return c.api.RotationFlip(ctx).Object3dRotationFlipRequest(*body).Execute()
 }
 
-// StateAt: The sampled 3D object state
+// StateAt: Sample a 3D object node's world transform, opacity and depth state at a time.
 //
 // ctx: The request context.
 // options: A request to sample a 3D node.

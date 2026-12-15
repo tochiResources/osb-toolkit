@@ -30,86 +30,101 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// A new 3D camera value
+        /// Create an empty 3D camera value of the requested kind.
         /// </summary>
+        /// <remarks>
+        /// Create an empty 3D camera value of the requested kind.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dCreateRequest"></param>
         /// <returns>Camera3dInput</returns>
         Camera3dInput Create(Camera3dCreateRequest camera3dCreateRequest);
 
         /// <summary>
-        /// A new 3D camera value
+        /// Create an empty 3D camera value of the requested kind.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create an empty 3D camera value of the requested kind.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dCreateRequest"></param>
         /// <returns>ApiResponse of Camera3dInput</returns>
         /// <summary>
-        /// The linearized depth
+        /// Linearize a normalized device depth value through the camera&#39;s clip planes.
         /// </summary>
+        /// <remarks>
+        /// Linearize a normalized device depth value through the camera&#39;s clip planes.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dLinearizeZRequest"></param>
         /// <returns>ScalarResult</returns>
         ScalarResult LinearizeZ(Camera3dLinearizeZRequest camera3dLinearizeZRequest);
 
         /// <summary>
-        /// The linearized depth
+        /// Linearize a normalized device depth value through the camera&#39;s clip planes.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Linearize a normalized device depth value through the camera&#39;s clip planes.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dLinearizeZRequest"></param>
         /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
-        /// The distance fade opacity
+        /// Evaluate the camera&#39;s near/far distance fade opacity at a depth.
         /// </summary>
+        /// <remarks>
+        /// Evaluate the camera&#39;s near/far distance fade opacity at a depth.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dOpacityAtRequest"></param>
         /// <returns>ScalarResult</returns>
         ScalarResult OpacityAt(Camera3dOpacityAtRequest camera3dOpacityAtRequest);
 
         /// <summary>
-        /// The distance fade opacity
+        /// Evaluate the camera&#39;s near/far distance fade opacity at a depth.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Evaluate the camera&#39;s near/far distance fade opacity at a depth.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dOpacityAtRequest"></param>
         /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
-        /// The sampled 3D camera
+        /// Sample a 3D camera&#39;s projection and view state at a time.
         /// </summary>
+        /// <remarks>
+        /// Sample a 3D camera&#39;s projection and view state at a time.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dStateRequest"></param>
         /// <returns>Camera3dState</returns>
         Camera3dState StateAt(Camera3dStateRequest camera3dStateRequest);
 
         /// <summary>
-        /// The sampled 3D camera
+        /// Sample a 3D camera&#39;s projection and view state at a time.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Sample a 3D camera&#39;s projection and view state at a time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dStateRequest"></param>
         /// <returns>ApiResponse of Camera3dState</returns>
         /// <summary>
-        /// The projected screen-space point &#x60;(x, y, depth, w)&#x60;
+        /// Project a 3D point through the camera into screen-space x, y, depth and w.
         /// </summary>
+        /// <remarks>
+        /// Project a 3D point through the camera into screen-space x, y, depth and w.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dToScreenSpaceRequest"></param>
         /// <returns>Vector4</returns>
         Vector4 ToScreenSpace(Camera3dToScreenSpaceRequest camera3dToScreenSpaceRequest);
 
         /// <summary>
-        /// The projected screen-space point &#x60;(x, y, depth, w)&#x60;
+        /// Project a 3D point through the camera into screen-space x, y, depth and w.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Project a 3D point through the camera into screen-space x, y, depth and w.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dToScreenSpaceRequest"></param>
@@ -124,10 +139,10 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// A new 3D camera value
+        /// Create an empty 3D camera value of the requested kind.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create an empty 3D camera value of the requested kind.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dCreateRequest"></param>
@@ -136,20 +151,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Camera3dInput> CreateAsync(Camera3dCreateRequest camera3dCreateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// A new 3D camera value
+        /// Create an empty 3D camera value of the requested kind.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create an empty 3D camera value of the requested kind.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Camera3dInput)</returns>
         /// <summary>
-        /// The linearized depth
+        /// Linearize a normalized device depth value through the camera&#39;s clip planes.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Linearize a normalized device depth value through the camera&#39;s clip planes.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dLinearizeZRequest"></param>
@@ -158,20 +173,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<ScalarResult> LinearizeZAsync(Camera3dLinearizeZRequest camera3dLinearizeZRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The linearized depth
+        /// Linearize a normalized device depth value through the camera&#39;s clip planes.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Linearize a normalized device depth value through the camera&#39;s clip planes.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dLinearizeZRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
-        /// The distance fade opacity
+        /// Evaluate the camera&#39;s near/far distance fade opacity at a depth.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Evaluate the camera&#39;s near/far distance fade opacity at a depth.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dOpacityAtRequest"></param>
@@ -180,20 +195,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<ScalarResult> OpacityAtAsync(Camera3dOpacityAtRequest camera3dOpacityAtRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The distance fade opacity
+        /// Evaluate the camera&#39;s near/far distance fade opacity at a depth.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Evaluate the camera&#39;s near/far distance fade opacity at a depth.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dOpacityAtRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
-        /// The sampled 3D camera
+        /// Sample a 3D camera&#39;s projection and view state at a time.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Sample a 3D camera&#39;s projection and view state at a time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dStateRequest"></param>
@@ -202,20 +217,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Camera3dState> StateAtAsync(Camera3dStateRequest camera3dStateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The sampled 3D camera
+        /// Sample a 3D camera&#39;s projection and view state at a time.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Sample a 3D camera&#39;s projection and view state at a time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dStateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Camera3dState)</returns>
         /// <summary>
-        /// The projected screen-space point &#x60;(x, y, depth, w)&#x60;
+        /// Project a 3D point through the camera into screen-space x, y, depth and w.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Project a 3D point through the camera into screen-space x, y, depth and w.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dToScreenSpaceRequest"></param>
@@ -224,10 +239,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Vector4> ToScreenSpaceAsync(Camera3dToScreenSpaceRequest camera3dToScreenSpaceRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The projected screen-space point &#x60;(x, y, depth, w)&#x60;
+        /// Project a 3D point through the camera into screen-space x, y, depth and w.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Project a 3D point through the camera into screen-space x, y, depth and w.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dToScreenSpaceRequest"></param>
@@ -447,7 +462,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// A new 3D camera value 
+        /// Create an empty 3D camera value of the requested kind. Create an empty 3D camera value of the requested kind.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dCreateRequest"></param>
@@ -459,7 +474,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// A new 3D camera value 
+        /// Create an empty 3D camera value of the requested kind. Create an empty 3D camera value of the requested kind.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dCreateRequest"></param>
@@ -503,7 +518,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// A new 3D camera value 
+        /// Create an empty 3D camera value of the requested kind. Create an empty 3D camera value of the requested kind.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dCreateRequest"></param>
@@ -516,7 +531,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// A new 3D camera value 
+        /// Create an empty 3D camera value of the requested kind. Create an empty 3D camera value of the requested kind.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dCreateRequest"></param>
@@ -564,7 +579,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The linearized depth 
+        /// Linearize a normalized device depth value through the camera&#39;s clip planes. Linearize a normalized device depth value through the camera&#39;s clip planes.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dLinearizeZRequest"></param>
@@ -576,7 +591,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The linearized depth 
+        /// Linearize a normalized device depth value through the camera&#39;s clip planes. Linearize a normalized device depth value through the camera&#39;s clip planes.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dLinearizeZRequest"></param>
@@ -620,7 +635,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The linearized depth 
+        /// Linearize a normalized device depth value through the camera&#39;s clip planes. Linearize a normalized device depth value through the camera&#39;s clip planes.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dLinearizeZRequest"></param>
@@ -633,7 +648,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The linearized depth 
+        /// Linearize a normalized device depth value through the camera&#39;s clip planes. Linearize a normalized device depth value through the camera&#39;s clip planes.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dLinearizeZRequest"></param>
@@ -681,7 +696,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The distance fade opacity 
+        /// Evaluate the camera&#39;s near/far distance fade opacity at a depth. Evaluate the camera&#39;s near/far distance fade opacity at a depth.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dOpacityAtRequest"></param>
@@ -693,7 +708,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The distance fade opacity 
+        /// Evaluate the camera&#39;s near/far distance fade opacity at a depth. Evaluate the camera&#39;s near/far distance fade opacity at a depth.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dOpacityAtRequest"></param>
@@ -737,7 +752,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The distance fade opacity 
+        /// Evaluate the camera&#39;s near/far distance fade opacity at a depth. Evaluate the camera&#39;s near/far distance fade opacity at a depth.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dOpacityAtRequest"></param>
@@ -750,7 +765,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The distance fade opacity 
+        /// Evaluate the camera&#39;s near/far distance fade opacity at a depth. Evaluate the camera&#39;s near/far distance fade opacity at a depth.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dOpacityAtRequest"></param>
@@ -798,7 +813,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The sampled 3D camera 
+        /// Sample a 3D camera&#39;s projection and view state at a time. Sample a 3D camera&#39;s projection and view state at a time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dStateRequest"></param>
@@ -810,7 +825,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The sampled 3D camera 
+        /// Sample a 3D camera&#39;s projection and view state at a time. Sample a 3D camera&#39;s projection and view state at a time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dStateRequest"></param>
@@ -854,7 +869,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The sampled 3D camera 
+        /// Sample a 3D camera&#39;s projection and view state at a time. Sample a 3D camera&#39;s projection and view state at a time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dStateRequest"></param>
@@ -867,7 +882,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The sampled 3D camera 
+        /// Sample a 3D camera&#39;s projection and view state at a time. Sample a 3D camera&#39;s projection and view state at a time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dStateRequest"></param>
@@ -915,7 +930,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The projected screen-space point &#x60;(x, y, depth, w)&#x60; 
+        /// Project a 3D point through the camera into screen-space x, y, depth and w. Project a 3D point through the camera into screen-space x, y, depth and w.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dToScreenSpaceRequest"></param>
@@ -927,7 +942,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The projected screen-space point &#x60;(x, y, depth, w)&#x60; 
+        /// Project a 3D point through the camera into screen-space x, y, depth and w. Project a 3D point through the camera into screen-space x, y, depth and w.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dToScreenSpaceRequest"></param>
@@ -971,7 +986,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The projected screen-space point &#x60;(x, y, depth, w)&#x60; 
+        /// Project a 3D point through the camera into screen-space x, y, depth and w. Project a 3D point through the camera into screen-space x, y, depth and w.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dToScreenSpaceRequest"></param>
@@ -984,7 +999,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The projected screen-space point &#x60;(x, y, depth, w)&#x60; 
+        /// Project a 3D point through the camera into screen-space x, y, depth and w. Project a 3D point through the camera into screen-space x, y, depth and w.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dToScreenSpaceRequest"></param>

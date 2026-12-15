@@ -144,8 +144,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.amplifyBezier helper result
-     * 
+     * Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
+     * Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
      * @param easingHelperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -162,8 +162,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.amplifyBezier helper result
-     * 
+     * Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
+     * Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
      * @param easingHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -181,8 +181,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.amplifyBezier helper result (asynchronously)
-     * 
+     * Evaluate a cubic-bezier curve with its deviation from linear scaled by amount. (asynchronously)
+     * Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
      * @param easingHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -271,8 +271,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.amplifyEasing helper result
-     * 
+     * Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
+     * Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
      * @param easingHelperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -289,8 +289,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.amplifyEasing helper result
-     * 
+     * Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
+     * Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
      * @param easingHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -308,8 +308,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.amplifyEasing helper result (asynchronously)
-     * 
+     * Strengthen or relax an easing curve toward linear while keeping its endpoints fixed. (asynchronously)
+     * Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
      * @param easingHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -398,8 +398,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.bezierValue helper result
-     * 
+     * Evaluate a cubic-bezier easing curve at normalized time t.
+     * Evaluate a cubic-bezier easing curve at normalized time t.
      * @param easingHelperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -416,8 +416,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.bezierValue helper result
-     * 
+     * Evaluate a cubic-bezier easing curve at normalized time t.
+     * Evaluate a cubic-bezier easing curve at normalized time t.
      * @param easingHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -435,8 +435,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.bezierValue helper result (asynchronously)
-     * 
+     * Evaluate a cubic-bezier easing curve at normalized time t. (asynchronously)
+     * Evaluate a cubic-bezier easing curve at normalized time t.
      * @param easingHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -525,8 +525,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.blendEasing helper result
-     * 
+     * Blend the outputs of two easing functions by an amount in 0..1.
+     * Blend the outputs of two easing functions by an amount in 0..1.
      * @param easingHelperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -543,8 +543,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.blendEasing helper result
-     * 
+     * Blend the outputs of two easing functions by an amount in 0..1.
+     * Blend the outputs of two easing functions by an amount in 0..1.
      * @param easingHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -562,8 +562,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.blendEasing helper result (asynchronously)
-     * 
+     * Blend the outputs of two easing functions by an amount in 0..1. (asynchronously)
+     * Blend the outputs of two easing functions by an amount in 0..1.
      * @param easingHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -652,8 +652,8 @@ public class EasingAPI {
     }
 
     /**
-     * The easing helper result
-     * 
+     * Dispatch a raw easing helper by name.
+     * Dispatch a raw easing helper by name.
      * @param helperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -670,8 +670,8 @@ public class EasingAPI {
     }
 
     /**
-     * The easing helper result
-     * 
+     * Dispatch a raw easing helper by name.
+     * Dispatch a raw easing helper by name.
      * @param helperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -689,8 +689,8 @@ public class EasingAPI {
     }
 
     /**
-     * The easing helper result (asynchronously)
-     * 
+     * Dispatch a raw easing helper by name. (asynchronously)
+     * Dispatch a raw easing helper by name.
      * @param helperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -779,8 +779,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.composeEasing helper result
-     * 
+     * Compose two easing functions as outer(inner(t)).
+     * Compose two easing functions as outer(inner(t)).
      * @param easingHelperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -797,8 +797,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.composeEasing helper result
-     * 
+     * Compose two easing functions as outer(inner(t)).
+     * Compose two easing functions as outer(inner(t)).
      * @param easingHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -816,8 +816,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.composeEasing helper result (asynchronously)
-     * 
+     * Compose two easing functions as outer(inner(t)). (asynchronously)
+     * Compose two easing functions as outer(inner(t)).
      * @param easingHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -906,8 +906,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.mirrorEasing helper result
-     * 
+     * Mirror an easing about t &#x3D; 0.5 while keeping the endpoints fixed.
+     * Mirror an easing about t &#x3D; 0.5 while keeping the endpoints fixed.
      * @param easingHelperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -924,8 +924,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.mirrorEasing helper result
-     * 
+     * Mirror an easing about t &#x3D; 0.5 while keeping the endpoints fixed.
+     * Mirror an easing about t &#x3D; 0.5 while keeping the endpoints fixed.
      * @param easingHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -943,8 +943,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.mirrorEasing helper result (asynchronously)
-     * 
+     * Mirror an easing about t &#x3D; 0.5 while keeping the endpoints fixed. (asynchronously)
+     * Mirror an easing about t &#x3D; 0.5 while keeping the endpoints fixed.
      * @param easingHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1033,8 +1033,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.pingPongEasing helper result
-     * 
+     * Run an easing forward over the first half and backward over the second.
+     * Run an easing forward over the first half and backward over the second.
      * @param easingHelperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1051,8 +1051,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.pingPongEasing helper result
-     * 
+     * Run an easing forward over the first half and backward over the second.
+     * Run an easing forward over the first half and backward over the second.
      * @param easingHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1070,8 +1070,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.pingPongEasing helper result (asynchronously)
-     * 
+     * Run an easing forward over the first half and backward over the second. (asynchronously)
+     * Run an easing forward over the first half and backward over the second.
      * @param easingHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1160,8 +1160,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.remapEasing helper result
-     * 
+     * Evaluate a piecewise easing remap defined by segments.
+     * Evaluate a piecewise easing remap defined by segments.
      * @param easingHelperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1178,8 +1178,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.remapEasing helper result
-     * 
+     * Evaluate a piecewise easing remap defined by segments.
+     * Evaluate a piecewise easing remap defined by segments.
      * @param easingHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1197,8 +1197,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.remapEasing helper result (asynchronously)
-     * 
+     * Evaluate a piecewise easing remap defined by segments. (asynchronously)
+     * Evaluate a piecewise easing remap defined by segments.
      * @param easingHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1287,8 +1287,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.repeatEasing helper result
-     * 
+     * Tile an easing function a number of times across normalized time.
+     * Tile an easing function a number of times across normalized time.
      * @param easingHelperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1305,8 +1305,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.repeatEasing helper result
-     * 
+     * Tile an easing function a number of times across normalized time.
+     * Tile an easing function a number of times across normalized time.
      * @param easingHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1324,8 +1324,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.repeatEasing helper result (asynchronously)
-     * 
+     * Tile an easing function a number of times across normalized time. (asynchronously)
+     * Tile an easing function a number of times across normalized time.
      * @param easingHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1414,8 +1414,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.reverseEasing helper result
-     * 
+     * Time-reverse an easing function while keeping the endpoints fixed.
+     * Time-reverse an easing function while keeping the endpoints fixed.
      * @param easingHelperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1432,8 +1432,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.reverseEasing helper result
-     * 
+     * Time-reverse an easing function while keeping the endpoints fixed.
+     * Time-reverse an easing function while keeping the endpoints fixed.
      * @param easingHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1451,8 +1451,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.reverseEasing helper result (asynchronously)
-     * 
+     * Time-reverse an easing function while keeping the endpoints fixed. (asynchronously)
+     * Time-reverse an easing function while keeping the endpoints fixed.
      * @param easingHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1541,8 +1541,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.sampleBezier helper result
-     * 
+     * Sample a cubic-bezier easing curve into a list of values.
+     * Sample a cubic-bezier easing curve into a list of values.
      * @param easingHelperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1559,8 +1559,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.sampleBezier helper result
-     * 
+     * Sample a cubic-bezier easing curve into a list of values.
+     * Sample a cubic-bezier easing curve into a list of values.
      * @param easingHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1578,8 +1578,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.sampleBezier helper result (asynchronously)
-     * 
+     * Sample a cubic-bezier easing curve into a list of values. (asynchronously)
+     * Sample a cubic-bezier easing curve into a list of values.
      * @param easingHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1668,8 +1668,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.sampleEasing helper result
-     * 
+     * Sample a named easing function into a list of evenly spaced values.
+     * Sample a named easing function into a list of evenly spaced values.
      * @param easingHelperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1686,8 +1686,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.sampleEasing helper result
-     * 
+     * Sample a named easing function into a list of evenly spaced values.
+     * Sample a named easing function into a list of evenly spaced values.
      * @param easingHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1705,8 +1705,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.sampleEasing helper result (asynchronously)
-     * 
+     * Sample a named easing function into a list of evenly spaced values. (asynchronously)
+     * Sample a named easing function into a list of evenly spaced values.
      * @param easingHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1795,8 +1795,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.staggerEasing helper result
-     * 
+     * Return the stagger offset for an element index and step.
+     * Return the stagger offset for an element index and step.
      * @param easingHelperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1813,8 +1813,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.staggerEasing helper result
-     * 
+     * Return the stagger offset for an element index and step.
+     * Return the stagger offset for an element index and step.
      * @param easingHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1832,8 +1832,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.staggerEasing helper result (asynchronously)
-     * 
+     * Return the stagger offset for an element index and step. (asynchronously)
+     * Return the stagger offset for an element index and step.
      * @param easingHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1922,8 +1922,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.stretchEasing helper result
-     * 
+     * Evaluate an easing over a subrange by remapping normalized time before applying it.
+     * Evaluate an easing over a subrange by remapping normalized time before applying it.
      * @param easingHelperRequest  (required)
      * @return HelperResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1940,8 +1940,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.stretchEasing helper result
-     * 
+     * Evaluate an easing over a subrange by remapping normalized time before applying it.
+     * Evaluate an easing over a subrange by remapping normalized time before applying it.
      * @param easingHelperRequest  (required)
      * @return ApiResponse&lt;HelperResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1959,8 +1959,8 @@ public class EasingAPI {
     }
 
     /**
-     * The Easing.stretchEasing helper result (asynchronously)
-     * 
+     * Evaluate an easing over a subrange by remapping normalized time before applying it. (asynchronously)
+     * Evaluate an easing over a subrange by remapping normalized time before applying it.
      * @param easingHelperRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

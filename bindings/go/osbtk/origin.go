@@ -37,7 +37,9 @@ func (r OriginAPICallRequest) Execute() (*HelperResult, *http.Response, error) {
 }
 
 /*
-Call The origin helper result
+Call Dispatch a raw origin helper by name.
+
+Dispatch a raw origin helper by name.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OriginAPICallRequest
@@ -146,7 +148,9 @@ func (r OriginAPIGetOriginVectorRequest) Execute() (*HelperResult, *http.Respons
 }
 
 /*
-GetOriginVector The Origin.getOriginVector helper result
+GetOriginVector Return an anchor origin's offset vector for an image size.
+
+Return an anchor origin's offset vector for an image size.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OriginAPIGetOriginVectorRequest
@@ -255,7 +259,9 @@ func (r OriginAPIInScreenBoundsRequest) Execute() (*HelperResult, *http.Response
 }
 
 /*
-InScreenBounds The Origin.inScreenBounds helper result
+InScreenBounds Check whether a rotated sprite's bounds intersect the screen.
+
+Check whether a rotated sprite's bounds intersect the screen.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OriginAPIInScreenBoundsRequest
@@ -364,7 +370,9 @@ func (r OriginAPIResolveAnchorRequest) Execute() (*HelperResult, *http.Response,
 }
 
 /*
-ResolveAnchor The Origin.resolveAnchor helper result
+ResolveAnchor Resolve a 2D anchor point relative to an image size and origin.
+
+Resolve a 2D anchor point relative to an image size and origin.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OriginAPIResolveAnchorRequest
@@ -473,7 +481,9 @@ func (r OriginAPIResolveAnchor3dRequest) Execute() (*HelperResult, *http.Respons
 }
 
 /*
-ResolveAnchor3d The Origin.resolveAnchor3d helper result
+ResolveAnchor3d Resolve a 3D anchor point relative to an image size and origin.
+
+Resolve a 3D anchor point relative to an image size and origin.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return OriginAPIResolveAnchor3dRequest

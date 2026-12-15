@@ -27,7 +27,7 @@ public sealed class Image
     public static bool InstanceOf(object value) => value is Image;
 
     /// <summary>
-    /// The image's metadata
+    /// Read an image's dimensions and format metadata from a file path.
     /// </summary>
     /// <param name="Path">The input file path.</param>
     /// <returns>The image's metadata</returns>
@@ -35,14 +35,14 @@ public sealed class Image
         this.Info(new PathOptions { Path = Path });
 
     /// <summary>
-    /// The image's metadata
+    /// Read an image's dimensions and format metadata from a file path.
     /// </summary>
     /// <param name="options">A request carrying a single file path.</param>
     /// <returns>The image's metadata</returns>
     public Model.ImageInfo Info(PathOptions options) => api.Info(new Model.PathRequest(options.Path));
 
     /// <summary>
-    /// The processed image's metadata
+    /// Apply image filters, transforms and effects and write the result to an output path.
     /// </summary>
     /// <param name="Options">The processing options.</param>
     /// <param name="Output">The output file path (its extension selects the format).</param>
@@ -52,7 +52,7 @@ public sealed class Image
         this.Process(new ImageProcessOptions { Options = Options, Output = Output, Path = Path });
 
     /// <summary>
-    /// The processed image's metadata
+    /// Apply image filters, transforms and effects and write the result to an output path.
     /// </summary>
     /// <param name="options">An image processing request: read `path`, apply `options`, write `output`.</param>
     /// <returns>The processed image's metadata</returns>

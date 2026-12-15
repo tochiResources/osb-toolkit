@@ -21,7 +21,7 @@ class Helpers:
 
     @overload
     def call(self, name: str) -> Any:
-        """The shared motion-graphics helper's result
+        """Dispatch a shared motion-graphics helper by name with a raw input object.
 
         Args:
             name: The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
@@ -33,7 +33,7 @@ class Helpers:
 
     @overload
     def call(self, name: str, input: Optional[Any]) -> Any:
-        """The shared motion-graphics helper's result
+        """Dispatch a shared motion-graphics helper by name with a raw input object.
 
         Args:
             name: The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
@@ -46,7 +46,7 @@ class Helpers:
 
     @overload
     def call(self, options: HelperOptions) -> Any:
-        """The shared motion-graphics helper's result
+        """Dispatch a shared motion-graphics helper by name with a raw input object.
 
         Args:
             options: A motion-graphics helper call: a helper `name` plus its input.
@@ -57,7 +57,7 @@ class Helpers:
         ...
 
     def call(self, *args: object, **kwargs: object) -> Any:
-        """The shared motion-graphics helper's result
+        """Dispatch a shared motion-graphics helper by name with a raw input object.
 
         Returns:
             The shared motion-graphics helper's result
@@ -67,7 +67,7 @@ class Helpers:
 
     @overload
     def commands(self, name: str) -> Any:
-        """The helper's result (a command list or scalar)
+        """Dispatch a storyboard command helper such as select, shift or merge by name.
 
         Args:
             name: The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
@@ -79,7 +79,7 @@ class Helpers:
 
     @overload
     def commands(self, name: str, input: Optional[Any]) -> Any:
-        """The helper's result (a command list or scalar)
+        """Dispatch a storyboard command helper such as select, shift or merge by name.
 
         Args:
             name: The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
@@ -92,7 +92,7 @@ class Helpers:
 
     @overload
     def commands(self, options: HelperOptions) -> Any:
-        """The helper's result (a command list or scalar)
+        """Dispatch a storyboard command helper such as select, shift or merge by name.
 
         Args:
             options: A motion-graphics helper call: a helper `name` plus its input.
@@ -103,7 +103,7 @@ class Helpers:
         ...
 
     def commands(self, *args: object, **kwargs: object) -> Any:
-        """The helper's result (a command list or scalar)
+        """Dispatch a storyboard command helper such as select, shift or merge by name.
 
         Returns:
             The helper's result (a command list or scalar)
@@ -113,7 +113,7 @@ class Helpers:
 
     @overload
     def keyframes(self, name: str) -> Any:
-        """The helper's result (a keyframe channel or vectors)
+        """Dispatch a keyframe channel helper such as flatten, scale or align by name.
 
         Args:
             name: The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
@@ -125,7 +125,7 @@ class Helpers:
 
     @overload
     def keyframes(self, name: str, input: Optional[Any]) -> Any:
-        """The helper's result (a keyframe channel or vectors)
+        """Dispatch a keyframe channel helper such as flatten, scale or align by name.
 
         Args:
             name: The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
@@ -138,7 +138,7 @@ class Helpers:
 
     @overload
     def keyframes(self, options: HelperOptions) -> Any:
-        """The helper's result (a keyframe channel or vectors)
+        """Dispatch a keyframe channel helper such as flatten, scale or align by name.
 
         Args:
             options: A motion-graphics helper call: a helper `name` plus its input.
@@ -149,7 +149,7 @@ class Helpers:
         ...
 
     def keyframes(self, *args: object, **kwargs: object) -> Any:
-        """The helper's result (a keyframe channel or vectors)
+        """Dispatch a keyframe channel helper such as flatten, scale or align by name.
 
         Returns:
             The helper's result (a keyframe channel or vectors)

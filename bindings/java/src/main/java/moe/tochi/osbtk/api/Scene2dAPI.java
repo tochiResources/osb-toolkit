@@ -151,8 +151,8 @@ public class Scene2dAPI {
     }
 
     /**
-     * The updated scene
-     * 
+     * Append a child node to a 2D scene and return the updated scene.
+     * Append a child node to a 2D scene and return the updated scene.
      * @param scene2dAddChildRequest  (required)
      * @return Scene2dInput
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -169,8 +169,8 @@ public class Scene2dAPI {
     }
 
     /**
-     * The updated scene
-     * 
+     * Append a child node to a 2D scene and return the updated scene.
+     * Append a child node to a 2D scene and return the updated scene.
      * @param scene2dAddChildRequest  (required)
      * @return ApiResponse&lt;Scene2dInput&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -188,8 +188,8 @@ public class Scene2dAPI {
     }
 
     /**
-     * The updated scene (asynchronously)
-     * 
+     * Append a child node to a 2D scene and return the updated scene. (asynchronously)
+     * Append a child node to a 2D scene and return the updated scene.
      * @param scene2dAddChildRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -271,8 +271,8 @@ public class Scene2dAPI {
     }
 
     /**
-     * A new 2D camera value
-     * 
+     * Create an empty 2D camera value for a 2D scene.
+     * Create an empty 2D camera value for a 2D scene.
      * @return Camera2dInput
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -288,8 +288,8 @@ public class Scene2dAPI {
     }
 
     /**
-     * A new 2D camera value
-     * 
+     * Create an empty 2D camera value for a 2D scene.
+     * Create an empty 2D camera value for a 2D scene.
      * @return ApiResponse&lt;Camera2dInput&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -306,8 +306,8 @@ public class Scene2dAPI {
     }
 
     /**
-     * A new 2D camera value (asynchronously)
-     * 
+     * Create an empty 2D camera value for a 2D scene. (asynchronously)
+     * Create an empty 2D camera value for a 2D scene.
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object
@@ -395,8 +395,8 @@ public class Scene2dAPI {
     }
 
     /**
-     * A new group node
-     * 
+     * Create a 2D group node for a scene with an optional layer and name.
+     * Create a 2D group node for a scene with an optional layer and name.
      * @param scene2dCreateNodeRequest  (required)
      * @return Node2dInput
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -413,8 +413,8 @@ public class Scene2dAPI {
     }
 
     /**
-     * A new group node
-     * 
+     * Create a 2D group node for a scene with an optional layer and name.
+     * Create a 2D group node for a scene with an optional layer and name.
      * @param scene2dCreateNodeRequest  (required)
      * @return ApiResponse&lt;Node2dInput&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -432,8 +432,8 @@ public class Scene2dAPI {
     }
 
     /**
-     * A new group node (asynchronously)
-     * 
+     * Create a 2D group node for a scene with an optional layer and name. (asynchronously)
+     * Create a 2D group node for a scene with an optional layer and name.
      * @param scene2dCreateNodeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -522,8 +522,8 @@ public class Scene2dAPI {
     }
 
     /**
-     * A new sprite node
-     * 
+     * Create a 2D sprite node for a scene with a texture path, origin and optional position.
+     * Create a 2D sprite node for a scene with a texture path, origin and optional position.
      * @param scene2dCreateSpriteRequest  (required)
      * @return Node2dInput
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -540,8 +540,8 @@ public class Scene2dAPI {
     }
 
     /**
-     * A new sprite node
-     * 
+     * Create a 2D sprite node for a scene with a texture path, origin and optional position.
+     * Create a 2D sprite node for a scene with a texture path, origin and optional position.
      * @param scene2dCreateSpriteRequest  (required)
      * @return ApiResponse&lt;Node2dInput&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -559,8 +559,8 @@ public class Scene2dAPI {
     }
 
     /**
-     * A new sprite node (asynchronously)
-     * 
+     * Create a 2D sprite node for a scene with a texture path, origin and optional position. (asynchronously)
+     * Create a 2D sprite node for a scene with a texture path, origin and optional position.
      * @param scene2dCreateSpriteRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -649,8 +649,8 @@ public class Scene2dAPI {
     }
 
     /**
-     * The baked 2D storyboard
-     * 
+     * Bake a 2D scene of animated nodes into a storyboard model.
+     * Bake a 2D scene of animated nodes into a storyboard model.
      * @param scene2dGenerateRequest  (required)
      * @return Storyboard
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -667,8 +667,8 @@ public class Scene2dAPI {
     }
 
     /**
-     * The baked 2D storyboard
-     * 
+     * Bake a 2D scene of animated nodes into a storyboard model.
+     * Bake a 2D scene of animated nodes into a storyboard model.
      * @param scene2dGenerateRequest  (required)
      * @return ApiResponse&lt;Storyboard&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -686,8 +686,8 @@ public class Scene2dAPI {
     }
 
     /**
-     * The baked 2D storyboard (asynchronously)
-     * 
+     * Bake a 2D scene of animated nodes into a storyboard model. (asynchronously)
+     * Bake a 2D scene of animated nodes into a storyboard model.
      * @param scene2dGenerateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -776,8 +776,8 @@ public class Scene2dAPI {
     }
 
     /**
-     * The scene&#39;s keyframed span
-     * 
+     * Return the 2D scene&#39;s keyframed time span.
+     * Return the 2D scene&#39;s keyframed time span.
      * @param scene2dTimeRangeRequest  (required)
      * @return Scene2dTimeRangeResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -794,8 +794,8 @@ public class Scene2dAPI {
     }
 
     /**
-     * The scene&#39;s keyframed span
-     * 
+     * Return the 2D scene&#39;s keyframed time span.
+     * Return the 2D scene&#39;s keyframed time span.
      * @param scene2dTimeRangeRequest  (required)
      * @return ApiResponse&lt;Scene2dTimeRangeResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -813,8 +813,8 @@ public class Scene2dAPI {
     }
 
     /**
-     * The scene&#39;s keyframed span (asynchronously)
-     * 
+     * Return the 2D scene&#39;s keyframed time span. (asynchronously)
+     * Return the 2D scene&#39;s keyframed time span.
      * @param scene2dTimeRangeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

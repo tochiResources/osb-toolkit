@@ -143,8 +143,8 @@ public class Mesh2dAPI {
     }
 
     /**
-     * A new 2D mesh node
-     * 
+     * Create a 2D mesh node with optional texture, origin and bitmap size.
+     * Create a 2D mesh node with optional texture, origin and bitmap size.
      * @param mesh2dCreateRequest  (required)
      * @return Node2dInput
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -161,8 +161,8 @@ public class Mesh2dAPI {
     }
 
     /**
-     * A new 2D mesh node
-     * 
+     * Create a 2D mesh node with optional texture, origin and bitmap size.
+     * Create a 2D mesh node with optional texture, origin and bitmap size.
      * @param mesh2dCreateRequest  (required)
      * @return ApiResponse&lt;Node2dInput&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -180,8 +180,8 @@ public class Mesh2dAPI {
     }
 
     /**
-     * A new 2D mesh node (asynchronously)
-     * 
+     * Create a 2D mesh node with optional texture, origin and bitmap size. (asynchronously)
+     * Create a 2D mesh node with optional texture, origin and bitmap size.
      * @param mesh2dCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

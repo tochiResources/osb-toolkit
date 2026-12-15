@@ -21,7 +21,7 @@ export class Camera2d {
     }
 
     /**
-     * A new 2D camera value
+     * Create an empty 2D camera value to keyframe in a scene.
      *
      * @returns A new 2D camera value
      */
@@ -30,7 +30,7 @@ export class Camera2d {
     }
 
     /**
-     * The sampled 2D camera
+     * Sample a 2D camera's position, zoom and rotation at a time.
      *
      * @param camera The camera to sample.
      * @param time The sample time in milliseconds.
@@ -39,7 +39,7 @@ export class Camera2d {
      */
     async stateAt(camera: Camera2dInput, time: number): Promise<Camera2dState>;
     /**
-     * The sampled 2D camera
+     * Sample a 2D camera's position, zoom and rotation at a time.
      *
      * @param options A request to sample a 2D camera.
      *
@@ -47,7 +47,7 @@ export class Camera2d {
      */
     async stateAt(options: Camera2dStateOptions): Promise<Camera2dState>;
     /**
-     * The sampled 2D camera
+     * Sample a 2D camera's position, zoom and rotation at a time.
      *
      * @param options A request to sample a 2D camera.
      *

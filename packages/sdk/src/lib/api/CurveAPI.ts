@@ -251,7 +251,8 @@ export class CurveAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The resulting contours
+     * Combine two closed contours with a boolean polygon operation.
+     * Combine two closed contours with a boolean polygon operation.
      */
     protected async __booleanRaw(requestParameters: ApiCurveAPIBooleanOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ContourListResult>> {
         const requestOptions = await this.__booleanRequestOpts(requestParameters);
@@ -261,7 +262,8 @@ export class CurveAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The resulting contours
+     * Combine two closed contours with a boolean polygon operation.
+     * Combine two closed contours with a boolean polygon operation.
      */
     async _boolean(booleanRequest: BooleanRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ContourListResult> {
         const response = await this.__booleanRaw({ booleanRequest: booleanRequest }, initOverrides);
@@ -298,7 +300,8 @@ export class CurveAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Points along a circular arc
+     * Sample points along a circular arc defined by center, radius and sweep angle.
+     * Sample points along a circular arc defined by center, radius and sweep angle.
      */
     protected async _arcRaw(requestParameters: ApiCurveAPIArcOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PointListResult>> {
         const requestOptions = await this._arcRequestOpts(requestParameters);
@@ -308,7 +311,8 @@ export class CurveAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Points along a circular arc
+     * Sample points along a circular arc defined by center, radius and sweep angle.
+     * Sample points along a circular arc defined by center, radius and sweep angle.
      */
     async arc(arcRequest: ArcRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PointListResult> {
         const response = await this._arcRaw({ arcRequest: arcRequest }, initOverrides);
@@ -345,7 +349,8 @@ export class CurveAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The curve\'s axis-aligned bounding box
+     * Return the axis-aligned bounding box of a curve or polyline.
+     * Return the axis-aligned bounding box of a curve or polyline.
      */
     protected async _boundingBoxRaw(requestParameters: ApiCurveAPIBoundingBoxRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Box2>> {
         const requestOptions = await this._boundingBoxRequestOpts(requestParameters);
@@ -355,7 +360,8 @@ export class CurveAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The curve\'s axis-aligned bounding box
+     * Return the axis-aligned bounding box of a curve or polyline.
+     * Return the axis-aligned bounding box of a curve or polyline.
      */
     async boundingBox(curveRequest: CurveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Box2> {
         const response = await this._boundingBoxRaw({ curveRequest: curveRequest }, initOverrides);
@@ -392,7 +398,8 @@ export class CurveAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The curvature at `t`
+     * Return the signed curvature of the curve at parameter t.
+     * Return the signed curvature of the curve at parameter t.
      */
     protected async _curvatureRaw(requestParameters: ApiCurveAPICurvatureRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
         const requestOptions = await this._curvatureRequestOpts(requestParameters);
@@ -402,7 +409,8 @@ export class CurveAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The curvature at `t`
+     * Return the signed curvature of the curve at parameter t.
+     * Return the signed curvature of the curve at parameter t.
      */
     async curvature(curvePointRequest: CurvePointRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
         const response = await this._curvatureRaw({ curvePointRequest: curvePointRequest }, initOverrides);
@@ -439,7 +447,8 @@ export class CurveAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The distance from a point to the curve
+     * Return the shortest distance from a point to the curve.
+     * Return the shortest distance from a point to the curve.
      */
     protected async _distanceToRaw(requestParameters: ApiCurveAPIDistanceToRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
         const requestOptions = await this._distanceToRequestOpts(requestParameters);
@@ -449,7 +458,8 @@ export class CurveAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The distance from a point to the curve
+     * Return the shortest distance from a point to the curve.
+     * Return the shortest distance from a point to the curve.
      */
     async distanceTo(curveDistanceRequest: CurveDistanceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
         const response = await this._distanceToRaw({ curveDistanceRequest: curveDistanceRequest }, initOverrides);
@@ -486,7 +496,8 @@ export class CurveAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Points around an ellipse
+     * Sample points around an ellipse defined by center and radii.
+     * Sample points around an ellipse defined by center and radii.
      */
     protected async _ellipseRaw(requestParameters: ApiCurveAPIEllipseOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PointListResult>> {
         const requestOptions = await this._ellipseRequestOpts(requestParameters);
@@ -496,7 +507,8 @@ export class CurveAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Points around an ellipse
+     * Sample points around an ellipse defined by center and radii.
+     * Sample points around an ellipse defined by center and radii.
      */
     async ellipse(ellipseRequest: EllipseRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PointListResult> {
         const response = await this._ellipseRaw({ ellipseRequest: ellipseRequest }, initOverrides);
@@ -533,7 +545,8 @@ export class CurveAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The fitted cubic Bézier segments
+     * Fit cubic Bezier segments to a polyline within a tolerance.
+     * Fit cubic Bezier segments to a polyline within a tolerance.
      */
     protected async _fitRaw(requestParameters: ApiCurveAPIFitOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<FitResult>> {
         const requestOptions = await this._fitRequestOpts(requestParameters);
@@ -543,7 +556,8 @@ export class CurveAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The fitted cubic Bézier segments
+     * Fit cubic Bezier segments to a polyline within a tolerance.
+     * Fit cubic Bezier segments to a polyline within a tolerance.
      */
     async fit(fitRequest: FitRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<FitResult> {
         const response = await this._fitRaw({ fitRequest: fitRequest }, initOverrides);
@@ -580,7 +594,8 @@ export class CurveAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The flattened polyline
+     * Flatten a curve into a polyline of points.
+     * Flatten a curve into a polyline of points.
      */
     protected async _flattenRaw(requestParameters: ApiCurveAPIFlattenRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PointListResult>> {
         const requestOptions = await this._flattenRequestOpts(requestParameters);
@@ -590,7 +605,8 @@ export class CurveAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The flattened polyline
+     * Flatten a curve into a polyline of points.
+     * Flatten a curve into a polyline of points.
      */
     async flatten(curveRequest: CurveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PointListResult> {
         const response = await this._flattenRaw({ curveRequest: curveRequest }, initOverrides);
@@ -627,7 +643,8 @@ export class CurveAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The curve\'s arc length
+     * Return the arc length of the curve.
+     * Return the arc length of the curve.
      */
     protected async _lengthRaw(requestParameters: ApiCurveAPILengthRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ScalarResult>> {
         const requestOptions = await this._lengthRequestOpts(requestParameters);
@@ -637,7 +654,8 @@ export class CurveAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The curve\'s arc length
+     * Return the arc length of the curve.
+     * Return the arc length of the curve.
      */
     async length(curveRequest: CurveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ScalarResult> {
         const response = await this._lengthRaw({ curveRequest: curveRequest }, initOverrides);
@@ -674,7 +692,8 @@ export class CurveAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The intersection point, or null
+     * Return the intersection of two line segments, or null when they do not cross.
+     * Return the intersection of two line segments, or null when they do not cross.
      */
     protected async _lineIntersectRaw(requestParameters: ApiCurveAPILineIntersectOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OptionalPointResult>> {
         const requestOptions = await this._lineIntersectRequestOpts(requestParameters);
@@ -684,7 +703,8 @@ export class CurveAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The intersection point, or null
+     * Return the intersection of two line segments, or null when they do not cross.
+     * Return the intersection of two line segments, or null when they do not cross.
      */
     async lineIntersect(lineIntersectRequest: LineIntersectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OptionalPointResult> {
         const response = await this._lineIntersectRaw({ lineIntersectRequest: lineIntersectRequest }, initOverrides);
@@ -721,7 +741,8 @@ export class CurveAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The unit normal at `t`
+     * Return the unit normal vector at parameter t.
+     * Return the unit normal vector at parameter t.
      */
     protected async _normalRaw(requestParameters: ApiCurveAPINormalRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2>> {
         const requestOptions = await this._normalRequestOpts(requestParameters);
@@ -731,7 +752,8 @@ export class CurveAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The unit normal at `t`
+     * Return the unit normal vector at parameter t.
+     * Return the unit normal vector at parameter t.
      */
     async normal(curvePointRequest: CurvePointRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2> {
         const response = await this._normalRaw({ curvePointRequest: curvePointRequest }, initOverrides);
@@ -768,7 +790,8 @@ export class CurveAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The polyline offset along the curve\'s normal
+     * Offset a curve along its normal by a distance.
+     * Offset a curve along its normal by a distance.
      */
     protected async _offsetRaw(requestParameters: ApiCurveAPIOffsetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PointListResult>> {
         const requestOptions = await this._offsetRequestOpts(requestParameters);
@@ -778,7 +801,8 @@ export class CurveAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The polyline offset along the curve\'s normal
+     * Offset a curve along its normal by a distance.
+     * Offset a curve along its normal by a distance.
      */
     async offset(curveOffsetRequest: CurveOffsetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PointListResult> {
         const response = await this._offsetRaw({ curveOffsetRequest: curveOffsetRequest }, initOverrides);
@@ -815,7 +839,8 @@ export class CurveAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The point at `t`, parametrically or by arc length
+     * Evaluate the curve at t parametrically or by arc length.
+     * Evaluate the curve at t parametrically or by arc length.
      */
     protected async _pointRaw(requestParameters: ApiCurveAPIPointRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2>> {
         const requestOptions = await this._pointRequestOpts(requestParameters);
@@ -825,7 +850,8 @@ export class CurveAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The point at `t`, parametrically or by arc length
+     * Evaluate the curve at t parametrically or by arc length.
+     * Evaluate the curve at t parametrically or by arc length.
      */
     async point(curvePointRequest: CurvePointRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2> {
         const response = await this._pointRaw({ curvePointRequest: curvePointRequest }, initOverrides);
@@ -862,7 +888,8 @@ export class CurveAPI extends runtime.BaseAPI {
     }
 
     /**
-     * `count` points along the curve
+     * Sample evenly spaced points along the curve.
+     * Sample evenly spaced points along the curve.
      */
     protected async _sampleRaw(requestParameters: ApiCurveAPISampleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PointListResult>> {
         const requestOptions = await this._sampleRequestOpts(requestParameters);
@@ -872,7 +899,8 @@ export class CurveAPI extends runtime.BaseAPI {
     }
 
     /**
-     * `count` points along the curve
+     * Sample evenly spaced points along the curve.
+     * Sample evenly spaced points along the curve.
      */
     async sample(curveSampleRequest: CurveSampleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PointListResult> {
         const response = await this._sampleRaw({ curveSampleRequest: curveSampleRequest }, initOverrides);
@@ -909,7 +937,8 @@ export class CurveAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The closed stroke outline
+     * Build the closed outline of a stroked polyline with the given width.
+     * Build the closed outline of a stroked polyline with the given width.
      */
     protected async _strokeRaw(requestParameters: ApiCurveAPIStrokeOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<PointListResult>> {
         const requestOptions = await this._strokeRequestOpts(requestParameters);
@@ -919,7 +948,8 @@ export class CurveAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The closed stroke outline
+     * Build the closed outline of a stroked polyline with the given width.
+     * Build the closed outline of a stroked polyline with the given width.
      */
     async stroke(strokeRequest: StrokeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<PointListResult> {
         const response = await this._strokeRaw({ strokeRequest: strokeRequest }, initOverrides);
@@ -956,7 +986,8 @@ export class CurveAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The unit tangent at `t`
+     * Return the unit tangent vector at parameter t.
+     * Return the unit tangent vector at parameter t.
      */
     protected async _tangentRaw(requestParameters: ApiCurveAPITangentRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Vector2>> {
         const requestOptions = await this._tangentRequestOpts(requestParameters);
@@ -966,7 +997,8 @@ export class CurveAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The unit tangent at `t`
+     * Return the unit tangent vector at parameter t.
+     * Return the unit tangent vector at parameter t.
      */
     async tangent(curvePointRequest: CurvePointRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Vector2> {
         const response = await this._tangentRaw({ curvePointRequest: curvePointRequest }, initOverrides);

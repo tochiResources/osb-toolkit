@@ -24,7 +24,7 @@ func IsOrigin(value any) bool {
 	return ok
 }
 
-// Call: The origin helper result
+// Call: Dispatch a raw origin helper by name.
 //
 // ctx: The request context.
 // options: A motion-graphics helper call: a helper `name` plus its input.
@@ -42,7 +42,7 @@ func (c *Origin) Call(ctx context.Context, options osbClient.HelperOptions) (any
 	return value.Value, resp, nil
 }
 
-// GetOriginVector: The Origin.getOriginVector helper result
+// GetOriginVector: Return an anchor origin's offset vector for an image size.
 //
 // ctx: The request context.
 // options: An origin helper's typed input.
@@ -81,7 +81,7 @@ func (c *Origin) GetOriginVector(ctx context.Context, options osbClient.OriginHe
 	return value.Value, resp, nil
 }
 
-// InScreenBounds: The Origin.inScreenBounds helper result
+// InScreenBounds: Check whether a rotated sprite's bounds intersect the screen.
 //
 // ctx: The request context.
 // options: An origin helper's typed input.
@@ -120,7 +120,7 @@ func (c *Origin) InScreenBounds(ctx context.Context, options osbClient.OriginHel
 	return value.Value, resp, nil
 }
 
-// ResolveAnchor: The Origin.resolveAnchor helper result
+// ResolveAnchor: Resolve a 2D anchor point relative to an image size and origin.
 //
 // ctx: The request context.
 // options: An origin helper's typed input.
@@ -159,7 +159,7 @@ func (c *Origin) ResolveAnchor(ctx context.Context, options osbClient.OriginHelp
 	return value.Value, resp, nil
 }
 
-// ResolveAnchor3d: The Origin.resolveAnchor3d helper result
+// ResolveAnchor3d: Resolve a 3D anchor point relative to an image size and origin.
 //
 // ctx: The request context.
 // options: An origin helper's typed input.

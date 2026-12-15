@@ -26,7 +26,7 @@ class ImageGen:
 
     @overload
     def pack_atlas(self, maxWidth: int, output: str, paths: List[str]) -> AtlasResult:
-        """The packed atlas
+        """Pack frame images into a sprite atlas and return its frames and output metadata.
 
         Args:
             maxWidth: The maximum atlas width in pixels.
@@ -40,7 +40,7 @@ class ImageGen:
 
     @overload
     def pack_atlas(self, maxWidth: int, output: str, paths: List[str], padding: Optional[int]) -> AtlasResult:
-        """The packed atlas
+        """Pack frame images into a sprite atlas and return its frames and output metadata.
 
         Args:
             maxWidth: The maximum atlas width in pixels.
@@ -55,7 +55,7 @@ class ImageGen:
 
     @overload
     def pack_atlas(self, options: AtlasOptions) -> AtlasResult:
-        """The packed atlas
+        """Pack frame images into a sprite atlas and return its frames and output metadata.
 
         Args:
             options: A sprite-atlas packing request.
@@ -66,7 +66,7 @@ class ImageGen:
         ...
 
     def pack_atlas(self, *args: object, **kwargs: object) -> AtlasResult:
-        """The packed atlas
+        """Pack frame images into a sprite atlas and return its frames and output metadata.
 
         Returns:
             The packed atlas
@@ -76,7 +76,7 @@ class ImageGen:
 
     @overload
     def render_shapes(self, width: int, height: int, shapes: List[Shape], output: str) -> ImageInfo:
-        """The rendered image's metadata
+        """Render vector shapes into an image and return its dimensions and metadata.
 
         Args:
             width: The canvas width in pixels.
@@ -91,7 +91,7 @@ class ImageGen:
 
     @overload
     def render_shapes(self, width: int, height: int, shapes: List[Shape], output: str, background: Optional[RgbaColor]) -> ImageInfo:
-        """The rendered image's metadata
+        """Render vector shapes into an image and return its dimensions and metadata.
 
         Args:
             width: The canvas width in pixels.
@@ -107,7 +107,7 @@ class ImageGen:
 
     @overload
     def render_shapes(self, width: int, height: int, shapes: List[Shape], output: str, background: Optional[RgbaColor], supersample: Optional[int]) -> ImageInfo:
-        """The rendered image's metadata
+        """Render vector shapes into an image and return its dimensions and metadata.
 
         Args:
             width: The canvas width in pixels.
@@ -124,7 +124,7 @@ class ImageGen:
 
     @overload
     def render_shapes(self, options: RenderShapesOptions) -> ImageInfo:
-        """The rendered image's metadata
+        """Render vector shapes into an image and return its dimensions and metadata.
 
         Args:
             options: A shape-rendering request: a canvas, a background and a shape list.
@@ -135,7 +135,7 @@ class ImageGen:
         ...
 
     def render_shapes(self, *args: object, **kwargs: object) -> ImageInfo:
-        """The rendered image's metadata
+        """Render vector shapes into an image and return its dimensions and metadata.
 
         Returns:
             The rendered image's metadata

@@ -19,7 +19,7 @@ export class Origin {
     }
 
     /**
-     * The origin helper result
+     * Dispatch a raw origin helper by name.
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
@@ -27,7 +27,7 @@ export class Origin {
      */
     async call(name: string): Promise<unknown>;
     /**
-     * The origin helper result
+     * Dispatch a raw origin helper by name.
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
@@ -36,7 +36,7 @@ export class Origin {
      */
     async call(name: string, input: unknown): Promise<unknown>;
     /**
-     * The origin helper result
+     * Dispatch a raw origin helper by name.
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
@@ -44,7 +44,7 @@ export class Origin {
      */
     async call(options: HelperOptions): Promise<unknown>;
     /**
-     * The origin helper result
+     * Dispatch a raw origin helper by name.
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
@@ -58,7 +58,7 @@ export class Origin {
     }
 
     /**
-     * The Origin.getOriginVector helper result
+     * Return an anchor origin's offset vector for an image size.
      *
      * @returns The Origin.getOriginVector helper result
      */
@@ -67,7 +67,7 @@ export class Origin {
     }
 
     /**
-     * The Origin.inScreenBounds helper result
+     * Check whether a rotated sprite's bounds intersect the screen.
      *
      * @returns The Origin.inScreenBounds helper result
      */
@@ -76,7 +76,7 @@ export class Origin {
     }
 
     /**
-     * The Origin.resolveAnchor helper result
+     * Resolve a 2D anchor point relative to an image size and origin.
      *
      * @returns The Origin.resolveAnchor helper result
      */
@@ -85,7 +85,7 @@ export class Origin {
     }
 
     /**
-     * The Origin.resolveAnchor3d helper result
+     * Resolve a 3D anchor point relative to an image size and origin.
      *
      * @returns The Origin.resolveAnchor3d helper result
      */

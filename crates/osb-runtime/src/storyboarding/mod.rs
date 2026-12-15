@@ -1,6 +1,7 @@
 //! Storyboard model: layers, sprites, commands and the effect runtime.
 
 mod command;
+mod group;
 pub mod helpers;
 mod import;
 mod layer;
@@ -11,6 +12,7 @@ mod sprite;
 mod types;
 
 pub use command::{Command, CommandType, CommandValue, ParameterTypeValue};
+pub use group::{is_identity_transform, multiply_color, ResolvedSpriteState, VectorTransform2d};
 pub use helpers::{
     align_commands, apply_command_channel, apply_command_channel_eased, command_channel,
     command_easings, duplicate_commands, filter_commands, flatten_commands, map_commands,
@@ -22,7 +24,9 @@ pub use helpers::{
 pub use import::import_osb;
 pub use layer::{Layer, OsbSample};
 pub use origin::{in_screen_bounds, origin_vector, resolve_anchor, resolve_anchor_3d};
-pub use runtime::{Effect, ExportItem, LayerKey, Runtime, SpriteTarget, Storyboard};
+pub use runtime::{
+    Effect, ExportItem, ExportItemOwned, LayerKey, Runtime, SpriteTarget, Storyboard,
+};
 pub use scene::{
     Affine2, Camera2d, Line2d, Mesh2d, MeshFace2d, Node2d, Object2d, ResolvedChannels2d,
     ResolvedSprite2d, Scene2d, Scene2dOptions, Sprite2d, TransformTimeline2d, Triangle2d, World2d,

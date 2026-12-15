@@ -1,0 +1,435 @@
+package runtime
+
+import (
+	"context"
+	"net/http"
+
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+)
+
+// Group is the handle-bound OsbClient group.
+type Group struct {
+	api        *osbtk.GroupService
+	sprites    *osbtk.SpriteService
+	animations *osbtk.AnimationService
+	samples    *osbtk.SampleService
+	handle     int32
+}
+
+// NewGroup creates a group client bound to the given handle.
+func NewGroup(api *osbtk.GroupService, sprites *osbtk.SpriteService, handle int32) *Group {
+	return &Group{api: api, sprites: sprites, handle: handle}
+}
+
+// NewGroupWithServices creates a group client bound to the given handle with animation and sample services.
+func NewGroupWithServices(api *osbtk.GroupService, sprites *osbtk.SpriteService, handle int32, animations *osbtk.AnimationService, samples *osbtk.SampleService) *Group {
+	return &Group{api: api, sprites: sprites, animations: animations, samples: samples, handle: handle}
+}
+
+// IsGroup reports whether `value` is a `*Group` client.
+func IsGroup(value any) bool {
+	_, ok := value.(*Group)
+	return ok
+}
+
+// AddIndex: Record a depth index on the group for ordering diagnostics and exports.
+//
+// ctx: The request context.
+// options: Record a depth index on a group.
+//
+// returns: Acknowledged
+func (c *Group) AddIndex(ctx context.Context, options osbClient.GroupAddIndexOptions) (*http.Response, error) {
+	body := osbtk.NewGroupAddIndexRequest(options.Index, c.handle)
+	_, resp, err := c.api.AddIndex(ctx).GroupAddIndexRequest(*body).Execute()
+	return resp, err
+}
+
+// ChangePosition: Move the group to a different standard osu! layer.
+//
+// ctx: The request context.
+// options: Move a group to another osu! layer (`ChangePosition`).
+//
+// returns: Acknowledged
+func (c *Group) ChangePosition(ctx context.Context, options osbClient.GroupChangePositionOptions) (*http.Response, error) {
+	body := osbtk.NewGroupChangePositionRequest(c.handle, options.OsbLayer)
+	_, resp, err := c.api.ChangePosition(ctx).GroupChangePositionRequest(*body).Execute()
+	return resp, err
+}
+
+// Clean: Remove zero-duration sprites from the group and return the removed count.
+//
+// ctx: The request context.
+//
+// returns: The number of sprites removed
+func (c *Group) Clean(ctx context.Context) (int32, *http.Response, error) {
+	body := osbtk.NewGroupRequest(c.handle)
+	value, resp, err := c.api.Clean(ctx).GroupRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Removed, resp, nil
+}
+
+// ClearAllCommands: Remove all transform commands from the group and report whether any were cleared.
+//
+// ctx: The request context.
+// options: Clear all commands on a group, optionally within a time range.
+//
+// returns: Whether any commands were cleared
+func (c *Group) ClearAllCommands(ctx context.Context, options osbClient.GroupClearOptions) (bool, *http.Response, error) {
+	body := osbtk.NewGroupClearRequest(c.handle)
+	if options.CleanCut != nil {
+		body.SetCleanCut(*options.CleanCut)
+	}
+	if options.FromTime != nil {
+		body.SetFromTime(*options.FromTime)
+	}
+	if options.ToTime != nil {
+		body.SetToTime(*options.ToTime)
+	}
+	value, resp, err := c.api.ClearAllCommands(ctx).GroupClearRequest(*body).Execute()
+	if err != nil {
+		return false, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// ClearCommands: Clear group transform commands matching a kind or time range.
+//
+// ctx: The request context.
+// options: Clear commands of one kind on a group, optionally within a time range.
+//
+// returns: Whether any commands were cleared
+func (c *Group) ClearCommands(ctx context.Context, options osbClient.GroupClearCommandsOptions) (bool, *http.Response, error) {
+	body := osbtk.NewGroupClearCommandsRequest(options.Kind, c.handle)
+	if options.CleanCut != nil {
+		body.SetCleanCut(*options.CleanCut)
+	}
+	if options.FromTime != nil {
+		body.SetFromTime(*options.FromTime)
+	}
+	if options.ToTime != nil {
+		body.SetToTime(*options.ToTime)
+	}
+	value, resp, err := c.api.ClearCommands(ctx).GroupClearCommandsRequest(*body).Execute()
+	if err != nil {
+		return false, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// Command: Append a transform command to the group that applies vector math to all descendant sprites.
+//
+// ctx: The request context.
+// options: Append a transform command to a group.
+//
+// returns: Acknowledged
+func (c *Group) Command(ctx context.Context, options osbClient.GroupCommandOptions) (*http.Response, error) {
+	body := osbtk.NewGroupCommandRequest(options.Easing, options.EndTime, options.Kind, c.handle, options.StartTime)
+	if options.CubicBezier != nil {
+		body.SetCubicBezier(options.CubicBezier)
+	}
+	if options.End != nil {
+		body.SetEnd(options.End)
+	}
+	if options.EndValue != nil {
+		body.SetEndValue(*options.EndValue)
+	}
+	if options.Parameter != nil {
+		body.SetParameter(*options.Parameter)
+	}
+	if options.Start != nil {
+		body.SetStart(options.Start)
+	}
+	if options.StartValue != nil {
+		body.SetStartValue(*options.StartValue)
+	}
+	_, resp, err := c.api.Command(ctx).GroupCommandRequest(*body).Execute()
+	return resp, err
+}
+
+// CommandStats: Return command counts, costs, bounds and diagnostics for the group transform.
+//
+// ctx: The request context.
+//
+// returns: The group's command statistics
+func (c *Group) CommandStats(ctx context.Context) (*osbtk.SpriteCommandStats, *http.Response, error) {
+	body := osbtk.NewGroupRequest(c.handle)
+	return c.api.CommandStats(ctx).GroupRequest(*body).Execute()
+}
+
+// Commands: Return the group's transform commands, loops and triggers.
+//
+// ctx: The request context.
+//
+// returns: The group's commands, loops and triggers
+func (c *Group) Commands(ctx context.Context) (*osbtk.SpriteCommandsResult, *http.Response, error) {
+	body := osbtk.NewGroupRequest(c.handle)
+	return c.api.Commands(ctx).GroupRequest(*body).Execute()
+}
+
+// CreateAnimation: Create an animation sprite inside this group and return its layer/sprite handle.
+//
+// ctx: The request context.
+// options: Create an animation sprite.
+//
+// returns: The new animation handle
+func (c *Group) CreateAnimation(ctx context.Context, options osbClient.CreateAnimationOptions) (*Animation, *http.Response, error) {
+	body := osbtk.NewCreateAnimationRequest(options.FrameDelay, options.Frames, options.LoopType, options.Origin, options.Path, options.Position)
+	if options.Layer != nil {
+		body.SetLayer(*options.Layer)
+	}
+	body.SetLayerHandle(c.handle)
+	handle, resp, err := c.api.CreateAnimation(ctx).CreateAnimationRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	return NewAnimation(c.animations, handle.Layer, handle.Sprite), resp, nil
+}
+
+// CreateGroup: Create a nested child group inside this group and return its handle.
+//
+// ctx: The request context.
+//
+// returns: The new group handle
+func (c *Group) CreateGroup(ctx context.Context) (*Group, *http.Response, error) {
+	body := osbtk.NewGroupRequest(c.handle)
+	handle, resp, err := c.api.CreateGroup(ctx).GroupRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	return NewGroupWithServices(c.api, c.sprites, handle.Layer, c.animations, c.samples), resp, nil
+}
+
+// CreateSample: Create a sound sample inside this group and return its layer/sample handle.
+//
+// ctx: The request context.
+// options: Create a sound sample on a layer.
+//
+// returns: The new sample handle
+func (c *Group) CreateSample(ctx context.Context, options osbClient.CreateSampleOptions) (*Sample, *http.Response, error) {
+	body := osbtk.NewCreateSampleRequest(options.Path, options.Time)
+	if options.Layer != nil {
+		body.SetLayer(*options.Layer)
+	}
+	body.SetLayerHandle(c.handle)
+	if options.Volume != nil {
+		body.SetVolume(*options.Volume)
+	}
+	handle, resp, err := c.api.CreateSample(ctx).CreateSampleRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	return NewSample(c.samples, handle.Layer, handle.Sample), resp, nil
+}
+
+// CreateSprite: Create a sprite inside this group and return its layer/sprite handle.
+//
+// ctx: The request context.
+// options: Create a sprite.
+//
+// returns: The new sprite handle
+func (c *Group) CreateSprite(ctx context.Context, options osbClient.CreateSpriteOptions) (*Sprite, *http.Response, error) {
+	body := osbtk.NewCreateSpriteRequest(options.Origin, options.Path)
+	if options.Layer != nil {
+		body.SetLayer(*options.Layer)
+	}
+	body.SetLayerHandle(c.handle)
+	if options.Position != nil {
+		body.SetPosition(*options.Position)
+	}
+	handle, resp, err := c.api.CreateSprite(ctx).CreateSpriteRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	return NewSprite(c.sprites, handle.Layer, handle.Sprite), resp, nil
+}
+
+// Discard: Discard the group and its contents from the storyboard, returning the top-level layer count.
+//
+// ctx: The request context.
+//
+// returns: The remaining top-level layer count
+func (c *Group) Discard(ctx context.Context) (int32, *http.Response, error) {
+	body := osbtk.NewGroupRequest(c.handle)
+	value, resp, err := c.api.Discard(ctx).GroupRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.LayerCount, resp, nil
+}
+
+// DiscardSprite: Exclude a direct child sprite of the group from output and report whether it existed.
+//
+// ctx: The request context.
+// sprite: The sprite handle.
+//
+// returns: Whether the sprite was discarded
+func (c *Group) DiscardSprite(ctx context.Context, sprite int32) (bool, *http.Response, error) {
+	body := osbtk.NewHandleRequest(c.handle, sprite)
+	value, resp, err := c.api.DiscardSprite(ctx).HandleRequest(*body).Execute()
+	if err != nil {
+		return false, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// InScreenBounds: Check whether the group's sampled bounds intersect the screen at a time.
+//
+// ctx: The request context.
+// options: Check whether a group's sampled bounds intersect the screen.
+//
+// returns: Whether the group's bounds intersect the screen
+func (c *Group) InScreenBounds(ctx context.Context, options osbClient.GroupBoundsOptions) (bool, *http.Response, error) {
+	body := osbtk.NewGroupBoundsRequest(c.handle, options.Size, options.Time)
+	if options.Bounds != nil {
+		body.SetBounds(*options.Bounds)
+	}
+	if options.OriginOffset != nil {
+		body.SetOriginOffset(*options.OriginOffset)
+	}
+	value, resp, err := c.api.InScreenBounds(ctx).GroupBoundsRequest(*body).Execute()
+	if err != nil {
+		return false, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// Indexes: Return the group's recorded depth indexes with their lowest and highest bounds.
+//
+// ctx: The request context.
+//
+// returns: The group's indexes and bounds
+func (c *Group) Indexes(ctx context.Context) (*osbtk.GroupIndexesResult, *http.Response, error) {
+	body := osbtk.NewGroupRequest(c.handle)
+	return c.api.Indexes(ctx).GroupRequest(*body).Execute()
+}
+
+// IsActive: Return whether any group transform command is active at the requested time.
+//
+// ctx: The request context.
+// options: Sample a group's transform at a time.
+//
+// returns: Whether a group command is active
+func (c *Group) IsActive(ctx context.Context, options osbClient.GroupTimeOptions) (bool, *http.Response, error) {
+	body := osbtk.NewGroupTimeRequest(c.handle, options.Time)
+	value, resp, err := c.api.IsActive(ctx).GroupTimeRequest(*body).Execute()
+	if err != nil {
+		return false, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// MoveToBottom: Move the group first among its siblings so it draws below them.
+//
+// ctx: The request context.
+//
+// returns: Acknowledged
+func (c *Group) MoveToBottom(ctx context.Context) (*http.Response, error) {
+	body := osbtk.NewGroupRequest(c.handle)
+	_, resp, err := c.api.MoveToBottom(ctx).GroupRequest(*body).Execute()
+	return resp, err
+}
+
+// MoveToTop: Move the group last among its siblings so it draws above them.
+//
+// ctx: The request context.
+//
+// returns: Acknowledged
+func (c *Group) MoveToTop(ctx context.Context) (*http.Response, error) {
+	body := osbtk.NewGroupRequest(c.handle)
+	_, resp, err := c.api.MoveToTop(ctx).GroupRequest(*body).Execute()
+	return resp, err
+}
+
+// ReverseDepth: Set whether the group's children are emitted in reverse depth order.
+//
+// ctx: The request context.
+// options: Set a group's reverse-depth flag.
+//
+// returns: Acknowledged
+func (c *Group) ReverseDepth(ctx context.Context, options osbClient.GroupReverseDepthOptions) (*http.Response, error) {
+	body := osbtk.NewGroupReverseDepthRequest(c.handle, options.Value)
+	_, resp, err := c.api.ReverseDepth(ctx).GroupReverseDepthRequest(*body).Execute()
+	return resp, err
+}
+
+// Samples: Return the sound samples directly attached to this group.
+//
+// ctx: The request context.
+//
+// returns: The group's sound samples
+func (c *Group) Samples(ctx context.Context) (*osbtk.SamplesResult, *http.Response, error) {
+	body := osbtk.NewGroupRequest(c.handle)
+	return c.api.Samples(ctx).GroupRequest(*body).Execute()
+}
+
+// SetInitialState: Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
+//
+// ctx: The request context.
+// options: Update a group's initial transform state.
+//
+// returns: The updated group state
+func (c *Group) SetInitialState(ctx context.Context, options osbClient.GroupInitialStateOptions) (*osbtk.SpriteState, *http.Response, error) {
+	body := osbtk.NewGroupInitialStateRequest(c.handle)
+	if options.Additive != nil {
+		body.SetAdditive(*options.Additive)
+	}
+	if options.Anchor != nil {
+		body.SetAnchor(*options.Anchor)
+	}
+	if options.Color != nil {
+		body.SetColor(*options.Color)
+	}
+	if options.FlipH != nil {
+		body.SetFlipH(*options.FlipH)
+	}
+	if options.FlipV != nil {
+		body.SetFlipV(*options.FlipV)
+	}
+	if options.Opacity != nil {
+		body.SetOpacity(*options.Opacity)
+	}
+	if options.Position != nil {
+		body.SetPosition(*options.Position)
+	}
+	if options.Rotation != nil {
+		body.SetRotation(*options.Rotation)
+	}
+	if options.Scale != nil {
+		body.SetScale(*options.Scale)
+	}
+	return c.api.SetInitialState(ctx).GroupInitialStateRequest(*body).Execute()
+}
+
+// Sprites: Return the sprites directly attached to this group.
+//
+// ctx: The request context.
+//
+// returns: The group's sprites
+func (c *Group) Sprites(ctx context.Context) (*osbtk.SpritesResult, *http.Response, error) {
+	body := osbtk.NewGroupRequest(c.handle)
+	return c.api.Sprites(ctx).GroupRequest(*body).Execute()
+}
+
+// StateAt: Sample the group's transform state at a time.
+//
+// ctx: The request context.
+// options: Sample a group's transform at a time.
+//
+// returns: The sampled group state
+func (c *Group) StateAt(ctx context.Context, options osbClient.GroupTimeOptions) (*osbtk.SpriteState, *http.Response, error) {
+	body := osbtk.NewGroupTimeRequest(c.handle, options.Time)
+	return c.api.StateAt(ctx).GroupTimeRequest(*body).Execute()
+}
+
+// TimeRange: Return the group's transform command time span.
+//
+// ctx: The request context.
+//
+// returns: The group's transform time span
+func (c *Group) TimeRange(ctx context.Context) (*osbtk.TimeRangeResult, *http.Response, error) {
+	body := osbtk.NewGroupRequest(c.handle)
+	return c.api.TimeRange(ctx).GroupRequest(*body).Execute()
+}

@@ -30,18 +30,21 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// A new 2D triangle node
+        /// Create a 2D triangle node with optional texture, origin and bitmap size.
         /// </summary>
+        /// <remarks>
+        /// Create a 2D triangle node with optional texture, origin and bitmap size.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="triangle2dCreateRequest"></param>
         /// <returns>Node2dInput</returns>
         Node2dInput Create(Triangle2dCreateRequest triangle2dCreateRequest);
 
         /// <summary>
-        /// A new 2D triangle node
+        /// Create a 2D triangle node with optional texture, origin and bitmap size.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create a 2D triangle node with optional texture, origin and bitmap size.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="triangle2dCreateRequest"></param>
@@ -56,10 +59,10 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// A new 2D triangle node
+        /// Create a 2D triangle node with optional texture, origin and bitmap size.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create a 2D triangle node with optional texture, origin and bitmap size.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="triangle2dCreateRequest"></param>
@@ -68,10 +71,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Node2dInput> CreateAsync(Triangle2dCreateRequest triangle2dCreateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// A new 2D triangle node
+        /// Create a 2D triangle node with optional texture, origin and bitmap size.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create a 2D triangle node with optional texture, origin and bitmap size.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="triangle2dCreateRequest"></param>
@@ -291,7 +294,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// A new 2D triangle node 
+        /// Create a 2D triangle node with optional texture, origin and bitmap size. Create a 2D triangle node with optional texture, origin and bitmap size.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="triangle2dCreateRequest"></param>
@@ -303,7 +306,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// A new 2D triangle node 
+        /// Create a 2D triangle node with optional texture, origin and bitmap size. Create a 2D triangle node with optional texture, origin and bitmap size.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="triangle2dCreateRequest"></param>
@@ -347,7 +350,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// A new 2D triangle node 
+        /// Create a 2D triangle node with optional texture, origin and bitmap size. Create a 2D triangle node with optional texture, origin and bitmap size.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="triangle2dCreateRequest"></param>
@@ -360,7 +363,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// A new 2D triangle node 
+        /// Create a 2D triangle node with optional texture, origin and bitmap size. Create a 2D triangle node with optional texture, origin and bitmap size.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="triangle2dCreateRequest"></param>

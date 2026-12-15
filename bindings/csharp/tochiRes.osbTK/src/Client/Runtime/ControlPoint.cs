@@ -27,7 +27,7 @@ public sealed class ControlPoint
     public static bool InstanceOf(object value) => value is ControlPoint;
 
     /// <summary>
-    /// The BPM for the control point
+    /// Return the control point's effective beats per minute.
     /// </summary>
     /// <param name="ControlPoint">The control point value.</param>
     /// <returns>The BPM for the control point</returns>
@@ -35,14 +35,14 @@ public sealed class ControlPoint
         this.Bpm(new ControlPointValueOptions { ControlPoint = ControlPoint });
 
     /// <summary>
-    /// The BPM for the control point
+    /// Return the control point's effective beats per minute.
     /// </summary>
     /// <param name="options">A `ControlPoint.*` value query.</param>
     /// <returns>The BPM for the control point</returns>
     public double Bpm(ControlPointValueOptions options) => api.Bpm(new Model.ControlPointValueRequest(options.ControlPoint)).Value;
 
     /// <summary>
-    /// Whether the control point is inherited
+    /// Return whether the control point is inherited rather than a red timing point.
     /// </summary>
     /// <param name="ControlPoint">The control point value.</param>
     /// <returns>Whether the control point is inherited</returns>
@@ -50,7 +50,7 @@ public sealed class ControlPoint
         this.IsInherited(new ControlPointValueOptions { ControlPoint = ControlPoint });
 
     /// <summary>
-    /// Whether the control point is inherited
+    /// Return whether the control point is inherited rather than a red timing point.
     /// </summary>
     /// <param name="options">A `ControlPoint.*` value query.</param>
     /// <returns>Whether the control point is inherited</returns>

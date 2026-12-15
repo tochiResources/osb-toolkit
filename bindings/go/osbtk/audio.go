@@ -31,7 +31,9 @@ func (r AudioAPIAudioDurationRequest) Execute() (*AudioDurationResult, *http.Res
 }
 
 /*
-AudioDuration The loaded audio duration
+AudioDuration Return the duration of the runtime's loaded audio in milliseconds.
+
+Return the duration of the runtime's loaded audio in milliseconds.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return AudioAPIAudioDurationRequest
@@ -135,7 +137,9 @@ func (r AudioAPIFftRequest) Execute() (*FftResult, *http.Response, error) {
 }
 
 /*
-Fft The FFT magnitudes
+Fft Sample FFT magnitudes from a WAV file at a time with the requested bin count.
+
+Sample FFT magnitudes from a WAV file at a time with the requested bin count.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return AudioAPIFftRequest
@@ -244,7 +248,9 @@ func (r AudioAPIGetFftRequest) Execute() (*FftResult, *http.Response, error) {
 }
 
 /*
-GetFft The FFT magnitudes
+GetFft Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
+
+Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return AudioAPIGetFftRequest
@@ -353,7 +359,9 @@ func (r AudioAPIGetFftFrequencyRequest) Execute() (*ScalarResult, *http.Response
 }
 
 /*
-GetFftFrequency The FFT frequency in hertz
+GetFftFrequency Return the dominant or custom FFT frequency in hertz.
+
+Return the dominant or custom FFT frequency in hertz.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return AudioAPIGetFftFrequencyRequest

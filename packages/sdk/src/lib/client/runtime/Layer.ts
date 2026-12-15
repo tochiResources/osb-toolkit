@@ -1,9 +1,9 @@
 import { LayerAPI } from '../../api/LayerAPI';
+import type { GroupIndexesResult } from '../../models/GroupIndexesResult';
 import type { OsbLayer } from '../../models/OsbLayer';
 import type { OsbLoopType } from '../../models/OsbLoopType';
 import type { OsbOrigin } from '../../models/OsbOrigin';
 import type { SamplesResult } from '../../models/SamplesResult';
-import type { SegmentIndexesResult } from '../../models/SegmentIndexesResult';
 import type { SpritesResult } from '../../models/SpritesResult';
 import type { Vector2 } from '../../models/Vector2';
 import type { AnimationAPI } from '../../api/AnimationAPI';
@@ -12,8 +12,10 @@ import type { SpriteAPI } from '../../api/SpriteAPI';
 import { Animation } from './Animation';
 import { Sample } from './Sample';
 import { Sprite } from './Sprite';
-import type { CreateAnimationOptions, CreateSampleOptions, CreateSpriteOptions, SegmentAddIndexOptions, SegmentChangePositionOptions, SegmentReverseDepthOptions } from '../options';
-import { isCreateAnimationOptions, isCreateSampleOptions, isCreateSpriteOptions, isSegmentAddIndexOptions, isSegmentChangePositionOptions, isSegmentReverseDepthOptions } from '../options';
+import { GroupAPI } from '../../api/GroupAPI';
+import { Group } from './Group';
+import type { CreateAnimationOptions, CreateSampleOptions, CreateSpriteOptions, GroupAddIndexOptions, GroupChangePositionOptions, GroupReverseDepthOptions } from '../options';
+import { isCreateAnimationOptions, isCreateSampleOptions, isCreateSpriteOptions, isGroupAddIndexOptions, isGroupChangePositionOptions, isGroupReverseDepthOptions } from '../options';
 
 /**
  * The osbClient `Layer` client.
@@ -38,7 +40,7 @@ export class Layer {
     }
 
     /**
-     * Acknowledged
+     * Record a depth index on the layer or group for ordering diagnostics and exports.
      *
      * @param index The index to record.
      *
@@ -46,29 +48,29 @@ export class Layer {
      */
     async addIndex(index: number): Promise<void>;
     /**
-     * Acknowledged
+     * Record a depth index on the layer or group for ordering diagnostics and exports.
      *
-     * @param options Record a depth index on a segment.
+     * @param options Record a depth index on a group.
      *
      * @returns Acknowledged
      */
-    async addIndex(options: SegmentAddIndexOptions): Promise<void>;
+    async addIndex(options: GroupAddIndexOptions): Promise<void>;
     /**
-     * Acknowledged
+     * Record a depth index on the layer or group for ordering diagnostics and exports.
      *
-     * @param options Record a depth index on a segment.
+     * @param options Record a depth index on a group.
      *
      * @returns Acknowledged
      */
-    async addIndex(optionsOrIndex?: SegmentAddIndexOptions | number): Promise<void> {
-        const options: SegmentAddIndexOptions = isSegmentAddIndexOptions(optionsOrIndex)
+    async addIndex(optionsOrIndex?: GroupAddIndexOptions | number): Promise<void> {
+        const options: GroupAddIndexOptions = isGroupAddIndexOptions(optionsOrIndex)
             ? optionsOrIndex
-            : ({ index: optionsOrIndex } as SegmentAddIndexOptions);
+            : ({ index: optionsOrIndex } as GroupAddIndexOptions);
         await this.api.addIndex({ layer: this.handle, ...options });
     }
 
     /**
-     * Acknowledged
+     * Move the layer or group to a different standard osu! layer.
      *
      * @param osbLayer The destination osu! layer.
      *
@@ -76,29 +78,29 @@ export class Layer {
      */
     async changePosition(osbLayer: OsbLayer): Promise<void>;
     /**
-     * Acknowledged
+     * Move the layer or group to a different standard osu! layer.
      *
-     * @param options Move a segment to another osu! layer (`ChangePosition`).
+     * @param options Move a group to another osu! layer (`ChangePosition`).
      *
      * @returns Acknowledged
      */
-    async changePosition(options: SegmentChangePositionOptions): Promise<void>;
+    async changePosition(options: GroupChangePositionOptions): Promise<void>;
     /**
-     * Acknowledged
+     * Move the layer or group to a different standard osu! layer.
      *
-     * @param options Move a segment to another osu! layer (`ChangePosition`).
+     * @param options Move a group to another osu! layer (`ChangePosition`).
      *
      * @returns Acknowledged
      */
-    async changePosition(optionsOrOsbLayer?: SegmentChangePositionOptions | OsbLayer): Promise<void> {
-        const options: SegmentChangePositionOptions = isSegmentChangePositionOptions(optionsOrOsbLayer)
+    async changePosition(optionsOrOsbLayer?: GroupChangePositionOptions | OsbLayer): Promise<void> {
+        const options: GroupChangePositionOptions = isGroupChangePositionOptions(optionsOrOsbLayer)
             ? optionsOrOsbLayer
-            : ({ osbLayer: optionsOrOsbLayer } as SegmentChangePositionOptions);
+            : ({ osbLayer: optionsOrOsbLayer } as GroupChangePositionOptions);
         await this.api.changePosition({ layer: this.handle, ...options });
     }
 
     /**
-     * The number of sprites removed
+     * Remove zero-duration sprites from the layer or group and return the removed count.
      *
      * @returns The number of sprites removed
      */
@@ -107,7 +109,7 @@ export class Layer {
     }
 
     /**
-     * The new animation handle
+     * Create an animation sprite on a layer or group and return its layer/sprite handle.
      *
      * @param path The texture path (relative to the mapset).
      * @param frames The number of frames.
@@ -120,7 +122,7 @@ export class Layer {
      */
     async createAnimation(path: string, frames: number, frameDelay: number, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2): Promise<Animation>;
     /**
-     * The new animation handle
+     * Create an animation sprite on a layer or group and return its layer/sprite handle.
      *
      * @param path The texture path (relative to the mapset).
      * @param frames The number of frames.
@@ -134,7 +136,7 @@ export class Layer {
      */
     async createAnimation(path: string, frames: number, frameDelay: number, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2, layer: string | null): Promise<Animation>;
     /**
-     * The new animation handle
+     * Create an animation sprite on a layer or group and return its layer/sprite handle.
      *
      * @param options Create an animation sprite.
      *
@@ -142,7 +144,7 @@ export class Layer {
      */
     async createAnimation(options: CreateAnimationOptions): Promise<Animation>;
     /**
-     * The new animation handle
+     * Create an animation sprite on a layer or group and return its layer/sprite handle.
      *
      * @param options Create an animation sprite.
      *
@@ -157,7 +159,17 @@ export class Layer {
     }
 
     /**
-     * The new sample handle
+     * Create a nested child group under this layer or group and return its handle.
+     *
+     * @returns The new group handle
+     */
+    async createGroup(): Promise<Group> {
+        const handle = await this.api.createGroup({ layer: this.handle });
+        return new Group(new GroupAPI((this.api as any).configuration), this.spriteApi, this.animationApi, this.sampleApi, handle.layer ?? this.handle);
+    }
+
+    /**
+     * Create a sound sample on a layer or group and return its layer/sample handle.
      *
      * @param path The sample path (relative to the mapset).
      * @param time The sample time in milliseconds.
@@ -166,7 +178,7 @@ export class Layer {
      */
     async createSample(path: string, time: number): Promise<Sample>;
     /**
-     * The new sample handle
+     * Create a sound sample on a layer or group and return its layer/sample handle.
      *
      * @param path The sample path (relative to the mapset).
      * @param time The sample time in milliseconds.
@@ -176,7 +188,7 @@ export class Layer {
      */
     async createSample(path: string, time: number, volume: number | null): Promise<Sample>;
     /**
-     * The new sample handle
+     * Create a sound sample on a layer or group and return its layer/sample handle.
      *
      * @param path The sample path (relative to the mapset).
      * @param time The sample time in milliseconds.
@@ -187,7 +199,7 @@ export class Layer {
      */
     async createSample(path: string, time: number, volume: number | null, layer: string | null): Promise<Sample>;
     /**
-     * The new sample handle
+     * Create a sound sample on a layer or group and return its layer/sample handle.
      *
      * @param options Create a sound sample on a layer.
      *
@@ -195,7 +207,7 @@ export class Layer {
      */
     async createSample(options: CreateSampleOptions): Promise<Sample>;
     /**
-     * The new sample handle
+     * Create a sound sample on a layer or group and return its layer/sample handle.
      *
      * @param options Create a sound sample on a layer.
      *
@@ -210,17 +222,7 @@ export class Layer {
     }
 
     /**
-     * The new segment handle
-     *
-     * @returns The new segment handle
-     */
-    async createSegment(): Promise<Layer> {
-        const handle = await this.api.createSegment({ layer: this.handle });
-        return new Layer(this.api, this.spriteApi, this.animationApi, this.sampleApi, handle.layer ?? this.handle);
-    }
-
-    /**
-     * The new sprite handle
+     * Create a sprite on a layer or group and return its layer/sprite handle.
      *
      * @param path The texture path (relative to the mapset).
      * @param origin The sprite anchor origin.
@@ -229,7 +231,7 @@ export class Layer {
      */
     async createSprite(path: string, origin: OsbOrigin): Promise<Sprite>;
     /**
-     * The new sprite handle
+     * Create a sprite on a layer or group and return its layer/sprite handle.
      *
      * @param path The texture path (relative to the mapset).
      * @param origin The sprite anchor origin.
@@ -239,7 +241,7 @@ export class Layer {
      */
     async createSprite(path: string, origin: OsbOrigin, position: Vector2 | null): Promise<Sprite>;
     /**
-     * The new sprite handle
+     * Create a sprite on a layer or group and return its layer/sprite handle.
      *
      * @param path The texture path (relative to the mapset).
      * @param origin The sprite anchor origin.
@@ -250,7 +252,7 @@ export class Layer {
      */
     async createSprite(path: string, origin: OsbOrigin, position: Vector2 | null, layer: string | null): Promise<Sprite>;
     /**
-     * The new sprite handle
+     * Create a sprite on a layer or group and return its layer/sprite handle.
      *
      * @param options Create a sprite.
      *
@@ -258,7 +260,7 @@ export class Layer {
      */
     async createSprite(options: CreateSpriteOptions): Promise<Sprite>;
     /**
-     * The new sprite handle
+     * Create a sprite on a layer or group and return its layer/sprite handle.
      *
      * @param options Create a sprite.
      *
@@ -273,7 +275,7 @@ export class Layer {
     }
 
     /**
-     * The remaining top-level layer count
+     * Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
      *
      * @returns The remaining top-level layer count
      */
@@ -282,7 +284,7 @@ export class Layer {
     }
 
     /**
-     * Whether the sprite was discarded
+     * Exclude a sprite from storyboard output and report whether it existed.
      *
      * @param sprite The sprite handle.
      *
@@ -293,16 +295,16 @@ export class Layer {
     }
 
     /**
-     * The segment's indexes and bounds
+     * Return the layer or group's recorded depth indexes with their lowest and highest bounds.
      *
-     * @returns The segment's indexes and bounds
+     * @returns The layer or group's indexes and bounds
      */
-    async indexes(): Promise<SegmentIndexesResult> {
+    async indexes(): Promise<GroupIndexesResult> {
         return this.api.indexes({ layer: this.handle });
     }
 
     /**
-     * Acknowledged
+     * Move the layer or group first among its siblings so it draws below them.
      *
      * @returns Acknowledged
      */
@@ -311,7 +313,7 @@ export class Layer {
     }
 
     /**
-     * Acknowledged
+     * Move the layer or group last among its siblings so it draws above them.
      *
      * @returns Acknowledged
      */
@@ -320,7 +322,7 @@ export class Layer {
     }
 
     /**
-     * Acknowledged
+     * Set whether the layer or group emits its children in reverse depth order.
      *
      * @param value Whether children are emitted in reverse order.
      *
@@ -328,40 +330,40 @@ export class Layer {
      */
     async reverseDepth(value: boolean): Promise<void>;
     /**
-     * Acknowledged
+     * Set whether the layer or group emits its children in reverse depth order.
      *
-     * @param options Set a segment's reverse-depth flag.
+     * @param options Set a group's reverse-depth flag.
      *
      * @returns Acknowledged
      */
-    async reverseDepth(options: SegmentReverseDepthOptions): Promise<void>;
+    async reverseDepth(options: GroupReverseDepthOptions): Promise<void>;
     /**
-     * Acknowledged
+     * Set whether the layer or group emits its children in reverse depth order.
      *
-     * @param options Set a segment's reverse-depth flag.
+     * @param options Set a group's reverse-depth flag.
      *
      * @returns Acknowledged
      */
-    async reverseDepth(optionsOrValue?: SegmentReverseDepthOptions | boolean): Promise<void> {
-        const options: SegmentReverseDepthOptions = isSegmentReverseDepthOptions(optionsOrValue)
+    async reverseDepth(optionsOrValue?: GroupReverseDepthOptions | boolean): Promise<void> {
+        const options: GroupReverseDepthOptions = isGroupReverseDepthOptions(optionsOrValue)
             ? optionsOrValue
-            : ({ value: optionsOrValue } as SegmentReverseDepthOptions);
+            : ({ value: optionsOrValue } as GroupReverseDepthOptions);
         await this.api.reverseDepth({ layer: this.handle, ...options });
     }
 
     /**
-     * The layer's sound samples
+     * Return the sound samples attached to the layer or group.
      *
-     * @returns The layer's sound samples
+     * @returns The layer or group's sound samples
      */
     async samples(): Promise<SamplesResult> {
         return this.api.samples({ layer: this.handle });
     }
 
     /**
-     * The layer's sprites
+     * Return the sprites attached to the layer or group.
      *
-     * @returns The layer's sprites
+     * @returns The layer or group's sprites
      */
     async sprites(): Promise<SpritesResult> {
         return this.api.sprites({ layer: this.handle });

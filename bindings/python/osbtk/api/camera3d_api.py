@@ -60,8 +60,9 @@ class Camera3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Camera3dInput:
-        """A new 3D camera value
+        """Create an empty 3D camera value of the requested kind.
 
+        Create an empty 3D camera value of the requested kind.
 
         :param camera3d_create_request: (required)
         :type camera3d_create_request: Camera3dCreateRequest
@@ -126,8 +127,9 @@ class Camera3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Camera3dInput]:
-        """A new 3D camera value
+        """Create an empty 3D camera value of the requested kind.
 
+        Create an empty 3D camera value of the requested kind.
 
         :param camera3d_create_request: (required)
         :type camera3d_create_request: Camera3dCreateRequest
@@ -192,8 +194,9 @@ class Camera3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """A new 3D camera value
+        """Create an empty 3D camera value of the requested kind.
 
+        Create an empty 3D camera value of the requested kind.
 
         :param camera3d_create_request: (required)
         :type camera3d_create_request: Camera3dCreateRequest
@@ -330,8 +333,9 @@ class Camera3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ScalarResult:
-        """The linearized depth
+        """Linearize a normalized device depth value through the camera's clip planes.
 
+        Linearize a normalized device depth value through the camera's clip planes.
 
         :param camera3d_linearize_z_request: (required)
         :type camera3d_linearize_z_request: Camera3dLinearizeZRequest
@@ -396,8 +400,9 @@ class Camera3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ScalarResult]:
-        """The linearized depth
+        """Linearize a normalized device depth value through the camera's clip planes.
 
+        Linearize a normalized device depth value through the camera's clip planes.
 
         :param camera3d_linearize_z_request: (required)
         :type camera3d_linearize_z_request: Camera3dLinearizeZRequest
@@ -462,8 +467,9 @@ class Camera3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The linearized depth
+        """Linearize a normalized device depth value through the camera's clip planes.
 
+        Linearize a normalized device depth value through the camera's clip planes.
 
         :param camera3d_linearize_z_request: (required)
         :type camera3d_linearize_z_request: Camera3dLinearizeZRequest
@@ -600,8 +606,9 @@ class Camera3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ScalarResult:
-        """The distance fade opacity
+        """Evaluate the camera's near/far distance fade opacity at a depth.
 
+        Evaluate the camera's near/far distance fade opacity at a depth.
 
         :param camera3d_opacity_at_request: (required)
         :type camera3d_opacity_at_request: Camera3dOpacityAtRequest
@@ -666,8 +673,9 @@ class Camera3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[ScalarResult]:
-        """The distance fade opacity
+        """Evaluate the camera's near/far distance fade opacity at a depth.
 
+        Evaluate the camera's near/far distance fade opacity at a depth.
 
         :param camera3d_opacity_at_request: (required)
         :type camera3d_opacity_at_request: Camera3dOpacityAtRequest
@@ -732,8 +740,9 @@ class Camera3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The distance fade opacity
+        """Evaluate the camera's near/far distance fade opacity at a depth.
 
+        Evaluate the camera's near/far distance fade opacity at a depth.
 
         :param camera3d_opacity_at_request: (required)
         :type camera3d_opacity_at_request: Camera3dOpacityAtRequest
@@ -870,8 +879,9 @@ class Camera3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Camera3dState:
-        """The sampled 3D camera
+        """Sample a 3D camera's projection and view state at a time.
 
+        Sample a 3D camera's projection and view state at a time.
 
         :param camera3d_state_request: (required)
         :type camera3d_state_request: Camera3dStateRequest
@@ -936,8 +946,9 @@ class Camera3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Camera3dState]:
-        """The sampled 3D camera
+        """Sample a 3D camera's projection and view state at a time.
 
+        Sample a 3D camera's projection and view state at a time.
 
         :param camera3d_state_request: (required)
         :type camera3d_state_request: Camera3dStateRequest
@@ -1002,8 +1013,9 @@ class Camera3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The sampled 3D camera
+        """Sample a 3D camera's projection and view state at a time.
 
+        Sample a 3D camera's projection and view state at a time.
 
         :param camera3d_state_request: (required)
         :type camera3d_state_request: Camera3dStateRequest
@@ -1140,8 +1152,9 @@ class Camera3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Vector4:
-        """The projected screen-space point `(x, y, depth, w)`
+        """Project a 3D point through the camera into screen-space x, y, depth and w.
 
+        Project a 3D point through the camera into screen-space x, y, depth and w.
 
         :param camera3d_to_screen_space_request: (required)
         :type camera3d_to_screen_space_request: Camera3dToScreenSpaceRequest
@@ -1206,8 +1219,9 @@ class Camera3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Vector4]:
-        """The projected screen-space point `(x, y, depth, w)`
+        """Project a 3D point through the camera into screen-space x, y, depth and w.
 
+        Project a 3D point through the camera into screen-space x, y, depth and w.
 
         :param camera3d_to_screen_space_request: (required)
         :type camera3d_to_screen_space_request: Camera3dToScreenSpaceRequest
@@ -1272,8 +1286,9 @@ class Camera3dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The projected screen-space point `(x, y, depth, w)`
+        """Project a 3D point through the camera into screen-space x, y, depth and w.
 
+        Project a 3D point through the camera into screen-space x, y, depth and w.
 
         :param camera3d_to_screen_space_request: (required)
         :type camera3d_to_screen_space_request: Camera3dToScreenSpaceRequest

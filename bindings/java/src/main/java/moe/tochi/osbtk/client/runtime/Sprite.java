@@ -75,7 +75,7 @@ public final class Sprite {
     }
 
     /**
-     * Whether any commands were cleared
+     * Remove all commands from the sprite and report whether any were cleared.
      *
      * @return Whether any commands were cleared
      */
@@ -84,7 +84,7 @@ public final class Sprite {
     }
 
     /**
-     * Whether any commands were cleared
+     * Remove all commands from the sprite and report whether any were cleared.
      *
      * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
      *
@@ -95,7 +95,7 @@ public final class Sprite {
     }
 
     /**
-     * Whether any commands were cleared
+     * Remove all commands from the sprite and report whether any were cleared.
      *
      * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
      * @param fromTime The range start in milliseconds (unbounded when omitted).
@@ -107,7 +107,7 @@ public final class Sprite {
     }
 
     /**
-     * Whether any commands were cleared
+     * Remove all commands from the sprite and report whether any were cleared.
      *
      * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
      * @param fromTime The range start in milliseconds (unbounded when omitted).
@@ -120,7 +120,7 @@ public final class Sprite {
     }
 
     /**
-     * Whether any commands were cleared
+     * Remove all commands from the sprite and report whether any were cleared.
      *
      * @param options Clear all commands on a sprite, optionally within a time range.
      *
@@ -136,7 +136,7 @@ public final class Sprite {
     }
 
     /**
-     * Whether any commands were cleared
+     * Clear sprite commands matching a kind, time range or selector.
      *
      * @param kind The command kind to clear.
      *
@@ -147,7 +147,7 @@ public final class Sprite {
     }
 
     /**
-     * Whether any commands were cleared
+     * Clear sprite commands matching a kind, time range or selector.
      *
      * @param kind The command kind to clear.
      * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
@@ -159,7 +159,7 @@ public final class Sprite {
     }
 
     /**
-     * Whether any commands were cleared
+     * Clear sprite commands matching a kind, time range or selector.
      *
      * @param kind The command kind to clear.
      * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
@@ -172,7 +172,7 @@ public final class Sprite {
     }
 
     /**
-     * Whether any commands were cleared
+     * Clear sprite commands matching a kind, time range or selector.
      *
      * @param kind The command kind to clear.
      * @param cleanCut Split/trim overlapping commands at the cut boundaries (default `true`).
@@ -186,7 +186,7 @@ public final class Sprite {
     }
 
     /**
-     * Whether any commands were cleared
+     * Clear sprite commands matching a kind, time range or selector.
      *
      * @param options Clear commands of one kind on a sprite, optionally within a time range.
      *
@@ -203,7 +203,7 @@ public final class Sprite {
     }
 
     /**
-     * Acknowledged
+     * Append a typed sprite command such as move, scale, fade or parameter.
      *
      * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
      * @param startTime The command start time in milliseconds.
@@ -215,7 +215,7 @@ public final class Sprite {
     }
 
     /**
-     * Acknowledged
+     * Append a typed sprite command such as move, scale, fade or parameter.
      *
      * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
      * @param startTime The command start time in milliseconds.
@@ -228,7 +228,7 @@ public final class Sprite {
     }
 
     /**
-     * Acknowledged
+     * Append a typed sprite command such as move, scale, fade or parameter.
      *
      * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
      * @param startTime The command start time in milliseconds.
@@ -242,7 +242,7 @@ public final class Sprite {
     }
 
     /**
-     * Acknowledged
+     * Append a typed sprite command such as move, scale, fade or parameter.
      *
      * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
      * @param startTime The command start time in milliseconds.
@@ -257,7 +257,7 @@ public final class Sprite {
     }
 
     /**
-     * Acknowledged
+     * Append a typed sprite command such as move, scale, fade or parameter.
      *
      * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
      * @param startTime The command start time in milliseconds.
@@ -273,7 +273,7 @@ public final class Sprite {
     }
 
     /**
-     * Acknowledged
+     * Append a typed sprite command such as move, scale, fade or parameter.
      *
      * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
      * @param startTime The command start time in milliseconds.
@@ -290,7 +290,7 @@ public final class Sprite {
     }
 
     /**
-     * Acknowledged
+     * Append a typed sprite command such as move, scale, fade or parameter.
      *
      * @param kind The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
      * @param startTime The command start time in milliseconds.
@@ -308,7 +308,7 @@ public final class Sprite {
     }
 
     /**
-     * Acknowledged
+     * Append a typed sprite command such as move, scale, fade or parameter.
      *
      * @param options A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.
      */
@@ -329,7 +329,7 @@ public final class Sprite {
     }
 
     /**
-     * The sprite's command counts, costs, bounds and diagnostics
+     * Return command counts, costs, bounds and diagnostics for the sprite.
      *
      * @return The sprite's command counts, costs, bounds and diagnostics
      */
@@ -340,7 +340,7 @@ public final class Sprite {
     }
 
     /**
-     * The sprite's commands, loops and triggers
+     * Return the sprite's top-level commands, loop groups and trigger groups.
      *
      * @return The sprite's commands, loops and triggers
      */
@@ -351,7 +351,7 @@ public final class Sprite {
     }
 
     /**
-     * Acknowledged
+     * Close the most recent loop or trigger command group on the sprite.
      */
     public void endGroup() throws ApiException {
         api.endGroup(new HandleRequest()
@@ -360,7 +360,7 @@ public final class Sprite {
     }
 
     /**
-     * Whether the sprite's sampled bounds intersect the screen
+     * Check whether the sprite's sampled bounds intersect the screen at a time.
      *
      * @param size The sprite's bitmap size in pixels.
      * @param time The sample time in milliseconds.
@@ -372,7 +372,7 @@ public final class Sprite {
     }
 
     /**
-     * Whether the sprite's sampled bounds intersect the screen
+     * Check whether the sprite's sampled bounds intersect the screen at a time.
      *
      * @param size The sprite's bitmap size in pixels.
      * @param time The sample time in milliseconds.
@@ -385,7 +385,7 @@ public final class Sprite {
     }
 
     /**
-     * Whether the sprite's sampled bounds intersect the screen
+     * Check whether the sprite's sampled bounds intersect the screen at a time.
      *
      * @param size The sprite's bitmap size in pixels.
      * @param time The sample time in milliseconds.
@@ -399,7 +399,7 @@ public final class Sprite {
     }
 
     /**
-     * Whether the sprite's sampled bounds intersect the screen
+     * Check whether the sprite's sampled bounds intersect the screen at a time.
      *
      * @param options An instance screen-bounds query.
      *
@@ -416,7 +416,7 @@ public final class Sprite {
     }
 
     /**
-     * The sprite's initial state
+     * Return the sprite's identifier, texture, origin and initial state.
      *
      * @return The sprite's initial state
      */
@@ -427,7 +427,7 @@ public final class Sprite {
     }
 
     /**
-     * Whether any command is active at the time
+     * Return whether any sprite command is active at the requested time.
      *
      * @param time The sample time in milliseconds.
      *
@@ -438,7 +438,7 @@ public final class Sprite {
     }
 
     /**
-     * Whether any command is active at the time
+     * Return whether any sprite command is active at the requested time.
      *
      * @param options A sprite handle pair plus a sample time.
      *
@@ -452,7 +452,7 @@ public final class Sprite {
     }
 
     /**
-     * Acknowledged
+     * Set whether the sprite is excluded from storyboard output.
      *
      * @param exclude Whether the sprite is excluded from output.
      */
@@ -461,7 +461,7 @@ public final class Sprite {
     }
 
     /**
-     * Acknowledged
+     * Set whether the sprite is excluded from storyboard output.
      *
      * @param options Set a sprite's excluded flag.
      */
@@ -473,7 +473,7 @@ public final class Sprite {
     }
 
     /**
-     * The updated sprite state
+     * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @return The updated sprite state
      */
@@ -482,7 +482,7 @@ public final class Sprite {
     }
 
     /**
-     * The updated sprite state
+     * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
      *
@@ -493,7 +493,7 @@ public final class Sprite {
     }
 
     /**
-     * The updated sprite state
+     * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
      * @param color The `color` value.
@@ -505,7 +505,7 @@ public final class Sprite {
     }
 
     /**
-     * The updated sprite state
+     * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
      * @param color The `color` value.
@@ -518,7 +518,7 @@ public final class Sprite {
     }
 
     /**
-     * The updated sprite state
+     * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
      * @param color The `color` value.
@@ -532,7 +532,7 @@ public final class Sprite {
     }
 
     /**
-     * The updated sprite state
+     * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
      * @param color The `color` value.
@@ -547,7 +547,7 @@ public final class Sprite {
     }
 
     /**
-     * The updated sprite state
+     * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
      * @param color The `color` value.
@@ -563,7 +563,7 @@ public final class Sprite {
     }
 
     /**
-     * The updated sprite state
+     * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
      * @param color The `color` value.
@@ -580,7 +580,7 @@ public final class Sprite {
     }
 
     /**
-     * The updated sprite state
+     * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
      * @param color The `color` value.
@@ -598,7 +598,7 @@ public final class Sprite {
     }
 
     /**
-     * The updated sprite state
+     * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
      * @param color The `color` value.
@@ -617,7 +617,7 @@ public final class Sprite {
     }
 
     /**
-     * The updated sprite state
+     * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
      * @param color The `color` value.
@@ -637,7 +637,7 @@ public final class Sprite {
     }
 
     /**
-     * The updated sprite state
+     * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
      * @param color The `color` value.
@@ -658,7 +658,7 @@ public final class Sprite {
     }
 
     /**
-     * The updated sprite state
+     * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
      * @param color The `color` value.
@@ -680,7 +680,7 @@ public final class Sprite {
     }
 
     /**
-     * The updated sprite state
+     * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param additive The new initial additive flag.
      * @param color The `color` value.
@@ -703,7 +703,7 @@ public final class Sprite {
     }
 
     /**
-     * The updated sprite state
+     * Update the sprite's initial texture, origin, position, transform or flags.
      *
      * @param options Update a sprite's initial state, name or exclusion flag.
      *
@@ -729,7 +729,7 @@ public final class Sprite {
     }
 
     /**
-     * Acknowledged
+     * Set the sprite's display name.
      *
      * @param name The new sprite name.
      */
@@ -738,7 +738,7 @@ public final class Sprite {
     }
 
     /**
-     * Acknowledged
+     * Set the sprite's display name.
      *
      * @param options Set a sprite's name.
      */
@@ -750,7 +750,7 @@ public final class Sprite {
     }
 
     /**
-     * Acknowledged
+     * Start a loop command group on the sprite with a count and start time.
      *
      * @param startTime The loop start time in milliseconds.
      * @param count The number of iterations.
@@ -760,7 +760,7 @@ public final class Sprite {
     }
 
     /**
-     * Acknowledged
+     * Start a loop command group on the sprite with a count and start time.
      *
      * @param options Start a loop group.
      */
@@ -773,7 +773,7 @@ public final class Sprite {
     }
 
     /**
-     * Acknowledged
+     * Start a trigger command group on the sprite with a name, time span and group id.
      *
      * @param name The trigger name (matches a hit object).
      * @param startTime The trigger start time in milliseconds.
@@ -785,7 +785,7 @@ public final class Sprite {
     }
 
     /**
-     * Acknowledged
+     * Start a trigger command group on the sprite with a name, time span and group id.
      *
      * @param options Start a trigger group.
      */
@@ -800,7 +800,7 @@ public final class Sprite {
     }
 
     /**
-     * The sampled sprite state
+     * Sample the sprite's position, scale, rotation, opacity, color and flags at a time.
      *
      * @param time The sample time in milliseconds.
      *
@@ -811,7 +811,7 @@ public final class Sprite {
     }
 
     /**
-     * The sampled sprite state
+     * Sample the sprite's position, scale, rotation, opacity, color and flags at a time.
      *
      * @param options A sprite handle pair plus a sample time.
      *
@@ -825,7 +825,7 @@ public final class Sprite {
     }
 
     /**
-     * The sprite's command time span
+     * Return the sprite's effective command time span.
      *
      * @return The sprite's command time span
      */
@@ -836,7 +836,7 @@ public final class Sprite {
     }
 
     /**
-     * The sprite's `.osb` text
+     * Write the sprite as .osb text using optional writer settings.
      *
      * @return The sprite's `.osb` text
      */
@@ -845,7 +845,7 @@ public final class Sprite {
     }
 
     /**
-     * The sprite's `.osb` text
+     * Write the sprite as .osb text using optional writer settings.
      *
      * @param exportSettings The `exportSettings` value.
      *
@@ -856,7 +856,7 @@ public final class Sprite {
     }
 
     /**
-     * The sprite's `.osb` text
+     * Write the sprite as .osb text using optional writer settings.
      *
      * @param options Write one sprite to its `.osb` text form with writer settings.
      *

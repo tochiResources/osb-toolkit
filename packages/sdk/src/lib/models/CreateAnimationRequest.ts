@@ -54,7 +54,7 @@ export interface CreateAnimationRequest {
      */
     layer?: string | null;
     /**
-     * The target segment handle (takes precedence over `layer`).
+     * The target group handle (takes precedence over `layer`).
      */
     layerHandle?: number | null;
     /**

@@ -32,7 +32,7 @@ class Parsing:
 
     @overload
     def export_osu(self, beatmap: Beatmap) -> ExportOsuResult:
-        """The serialized .osu text
+        """Serialize a beatmap model back to .osu text.
 
         Args:
             beatmap: The beatmap to serialize.
@@ -44,7 +44,7 @@ class Parsing:
 
     @overload
     def export_osu(self, options: ExportOsuOptions) -> ExportOsuResult:
-        """The serialized .osu text
+        """Serialize a beatmap model back to .osu text.
 
         Args:
             options: A request to export a beatmap as `.osu` text.
@@ -55,7 +55,7 @@ class Parsing:
         ...
 
     def export_osu(self, *args: object, **kwargs: object) -> ExportOsuResult:
-        """The serialized .osu text
+        """Serialize a beatmap model back to .osu text.
 
         Returns:
             The serialized .osu text
@@ -65,7 +65,7 @@ class Parsing:
 
     @overload
     def export_osz(self, files: List[str], output: str) -> OszManifest:
-        """The written archive manifest
+        """Pack the listed files into an .osz archive and return its manifest.
 
         Args:
             files: The files to pack (they are stored under their base names).
@@ -78,7 +78,7 @@ class Parsing:
 
     @overload
     def export_osz(self, options: OszExportOptions) -> OszManifest:
-        """The written archive manifest
+        """Pack the listed files into an .osz archive and return its manifest.
 
         Args:
             options: An `.osz` export request.
@@ -89,7 +89,7 @@ class Parsing:
         ...
 
     def export_osz(self, *args: object, **kwargs: object) -> OszManifest:
-        """The written archive manifest
+        """Pack the listed files into an .osz archive and return its manifest.
 
         Returns:
             The written archive manifest
@@ -99,7 +99,7 @@ class Parsing:
 
     @overload
     def import_osz(self, outputDir: str, path: str) -> OszManifest:
-        """The extracted archive manifest
+        """Extract an .osz archive into a directory and return its manifest.
 
         Args:
             outputDir: The directory to extract into.
@@ -112,7 +112,7 @@ class Parsing:
 
     @overload
     def import_osz(self, options: OszImportOptions) -> OszManifest:
-        """The extracted archive manifest
+        """Extract an .osz archive into a directory and return its manifest.
 
         Args:
             options: An `.osz` import request.
@@ -123,7 +123,7 @@ class Parsing:
         ...
 
     def import_osz(self, *args: object, **kwargs: object) -> OszManifest:
-        """The extracted archive manifest
+        """Extract an .osz archive into a directory and return its manifest.
 
         Returns:
             The extracted archive manifest
@@ -133,7 +133,7 @@ class Parsing:
 
     @overload
     def parse_osb(self, text: str) -> ParseOsbResult:
-        """The storyboard summary
+        """Parse .osb storyboard text into a sprite-count summary.
 
         Args:
             text: The text payload.
@@ -145,7 +145,7 @@ class Parsing:
 
     @overload
     def parse_osb(self, options: TextOptions) -> ParseOsbResult:
-        """The storyboard summary
+        """Parse .osb storyboard text into a sprite-count summary.
 
         Args:
             options: A request carrying a block of text (an effect script, `.osu` or `.osb`).
@@ -156,7 +156,7 @@ class Parsing:
         ...
 
     def parse_osb(self, *args: object, **kwargs: object) -> ParseOsbResult:
-        """The storyboard summary
+        """Parse .osb storyboard text into a sprite-count summary.
 
         Returns:
             The storyboard summary
@@ -166,7 +166,7 @@ class Parsing:
 
     @overload
     def parse_osu(self, text: str) -> Beatmap:
-        """The parsed beatmap
+        """Parse .osu beatmap text into the typed beatmap model.
 
         Args:
             text: The text payload.
@@ -178,7 +178,7 @@ class Parsing:
 
     @overload
     def parse_osu(self, options: TextOptions) -> Beatmap:
-        """The parsed beatmap
+        """Parse .osu beatmap text into the typed beatmap model.
 
         Args:
             options: A request carrying a block of text (an effect script, `.osu` or `.osb`).
@@ -189,7 +189,7 @@ class Parsing:
         ...
 
     def parse_osu(self, *args: object, **kwargs: object) -> Beatmap:
-        """The parsed beatmap
+        """Parse .osu beatmap text into the typed beatmap model.
 
         Returns:
             The parsed beatmap
@@ -199,7 +199,7 @@ class Parsing:
 
     @overload
     def parse_osu_file(self, path: str) -> Beatmap:
-        """The parsed beatmap
+        """Parse a .osu beatmap file into the typed beatmap model.
 
         Args:
             path: The input file path.
@@ -211,7 +211,7 @@ class Parsing:
 
     @overload
     def parse_osu_file(self, options: PathOptions) -> Beatmap:
-        """The parsed beatmap
+        """Parse a .osu beatmap file into the typed beatmap model.
 
         Args:
             options: A request carrying a single file path.
@@ -222,7 +222,7 @@ class Parsing:
         ...
 
     def parse_osu_file(self, *args: object, **kwargs: object) -> Beatmap:
-        """The parsed beatmap
+        """Parse a .osu beatmap file into the typed beatmap model.
 
         Returns:
             The parsed beatmap
@@ -232,7 +232,7 @@ class Parsing:
 
     @overload
     def simplify(self, points: List[Vector2], tolerance: float) -> PointListResult:
-        """The simplified polyline
+        """Simplify a polyline with Douglas-Peucker tolerance.
 
         Args:
             points: The polyline to simplify.
@@ -245,7 +245,7 @@ class Parsing:
 
     @overload
     def simplify(self, options: SimplifyOptions) -> PointListResult:
-        """The simplified polyline
+        """Simplify a polyline with Douglas-Peucker tolerance.
 
         Args:
             options: A Douglas-Peucker simplification request.
@@ -256,7 +256,7 @@ class Parsing:
         ...
 
     def simplify(self, *args: object, **kwargs: object) -> PointListResult:
-        """The simplified polyline
+        """Simplify a polyline with Douglas-Peucker tolerance.
 
         Returns:
             The simplified polyline

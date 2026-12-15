@@ -2,7 +2,7 @@
 //! `<X>Options` inputs, mirroring the generated osb_client clients in the other SDKs.
 //!
 //! The stateless classes wrap `crate::Client`; [`Runtime`] owns a live
-//! [`crate::Runtime`] and exposes the handle-bound `Generator`, `Layer` and
+//! [`crate::Runtime`] and exposes the handle-bound `Generator`, `Layer`, `Group` and
 //! `Sprite` clients.
 
 use serde_json::{json, Value};
@@ -334,6 +334,119 @@ pub struct GetOriginVectorOptions {
     pub height: f64,
 }
 
+/// Record a depth index on a group.
+#[derive(Clone, Debug)]
+pub struct GroupAddIndexOptions {
+    /// The index to record.
+    pub index: f64,
+}
+
+/// Check whether a group's sampled bounds intersect the screen.
+#[derive(Clone, Debug)]
+pub struct GroupBoundsOptions {
+    /// The group bitmap size in pixels.
+    pub size: models::Vector2,
+    /// The sample time in milliseconds.
+    pub time: f64,
+    /// The `bounds` value.
+    pub bounds: Option<models::Box2>,
+    /// The `originOffset` value.
+    pub origin_offset: Option<models::Vector2>,
+}
+
+/// Move a group to another osu! layer (`ChangePosition`).
+#[derive(Clone, Debug)]
+pub struct GroupChangePositionOptions {
+    /// The destination osu! layer.
+    pub osb_layer: models::OsbLayer,
+}
+
+/// Clear commands of one kind on a group, optionally within a time range.
+#[derive(Clone, Debug)]
+pub struct GroupClearCommandsOptions {
+    /// The command kind to clear.
+    pub kind: models::StoryboardCommandKind,
+    /// Split/trim overlapping commands at the cut boundaries (default `true`).
+    pub clean_cut: Option<bool>,
+    /// The range start in milliseconds (unbounded when omitted).
+    pub from_time: Option<f64>,
+    /// The range end in milliseconds (unbounded when omitted).
+    pub to_time: Option<f64>,
+}
+
+/// Clear all commands on a group, optionally within a time range.
+#[derive(Clone, Debug)]
+pub struct GroupClearOptions {
+    /// Split/trim overlapping commands at the cut boundaries (default `true`).
+    pub clean_cut: Option<bool>,
+    /// The range start in milliseconds (unbounded when omitted).
+    pub from_time: Option<f64>,
+    /// The range end in milliseconds (unbounded when omitted).
+    pub to_time: Option<f64>,
+}
+
+/// Append a transform command to a group.
+#[derive(Clone, Debug)]
+pub struct GroupCommandOptions {
+    /// The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
+    pub kind: String,
+    /// The command start time in milliseconds.
+    pub start_time: f64,
+    /// The command end time in milliseconds.
+    pub end_time: f64,
+    /// The easing function.
+    pub easing: models::Easing,
+    /// The start value (scalar, point or color).
+    pub start: Option<serde_json::Value>,
+    /// The end value (scalar, point or color).
+    pub end: Option<serde_json::Value>,
+    /// The `parameter` value.
+    pub parameter: Option<models::ParameterType>,
+    /// An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+    pub cubic_bezier: Option<Vec<f64>>,
+    /// The `endValue` value.
+    pub end_value: Option<models::CommandValue>,
+    /// The `startValue` value.
+    pub start_value: Option<models::CommandValue>,
+}
+
+/// Update a group's initial transform state.
+#[derive(Clone, Debug)]
+pub struct GroupInitialStateOptions {
+    /// The new initial additive flag.
+    pub additive: Option<bool>,
+    /// The `anchor` value.
+    pub anchor: Option<models::Vector2>,
+    /// The `color` value.
+    pub color: Option<models::Color4>,
+    /// The new initial horizontal-flip flag.
+    pub flip_h: Option<bool>,
+    /// The new initial vertical-flip flag.
+    pub flip_v: Option<bool>,
+    /// The new initial opacity in `0..=1`.
+    pub opacity: Option<f64>,
+    /// The `position` value.
+    pub position: Option<models::Vector2>,
+    /// The new initial rotation in radians.
+    pub rotation: Option<f64>,
+    /// The `scale` value.
+    pub scale: Option<models::Vector2>,
+}
+
+/// Set a group's reverse-depth flag.
+#[derive(Clone, Debug)]
+pub struct GroupReverseDepthOptions {
+    /// Whether children are emitted in reverse order.
+    pub value: bool,
+}
+
+/// Sample a group's transform at a time.
+#[derive(Clone, Debug)]
+pub struct GroupTimeOptions {
+    /// The sample time in milliseconds.
+    pub time: f64,
+}
+
 /// A motion-graphics helper call: a helper `name` plus its input.
 #[derive(Clone, Debug)]
 pub struct HelperOptions {
@@ -367,11 +480,13 @@ pub struct InScreenBoundsOptions {
     pub origin: models::Vector2,
 }
 
-/// Resolve (or create) a layer by name.
+/// Create or resolve a layer by name.
 #[derive(Clone, Debug)]
 pub struct LayerHandleOptions {
     /// The layer name.
     pub name: String,
+    /// The `osbLayer` value.
+    pub osb_layer: Option<models::OsbLayer>,
 }
 
 /// A `Line2d.create` request.
@@ -577,27 +692,6 @@ pub struct Scene3dTimeRangeOptions {
     pub scene: models::Scene3dInput,
 }
 
-/// Record a depth index on a segment.
-#[derive(Clone, Debug)]
-pub struct SegmentAddIndexOptions {
-    /// The index to record.
-    pub index: f64,
-}
-
-/// Move a segment to another osu! layer (`ChangePosition`).
-#[derive(Clone, Debug)]
-pub struct SegmentChangePositionOptions {
-    /// The destination osu! layer.
-    pub osb_layer: models::OsbLayer,
-}
-
-/// Set a segment's reverse-depth flag.
-#[derive(Clone, Debug)]
-pub struct SegmentReverseDepthOptions {
-    /// Whether children are emitted in reverse order.
-    pub value: bool,
-}
-
 /// A Douglas-Peucker simplification request.
 #[derive(Clone, Debug)]
 pub struct SimplifyOptions {
@@ -707,17 +801,17 @@ pub struct Triangle2dCreateOptions {
 pub struct Core;
 
 impl Core {
-    /// The eased value
+    /// Evaluate a named easing function at a normalized time in 0..1.
     pub fn apply_easing(&self, options: ApplyEasingOptions) -> Result<f64, Error> {
         crate::Client::apply_easing(options.easing, options.t)
     }
 
-    /// The eased value (named easing or cubic-bezier)
+    /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
     pub fn easing_value(&self, options: EasingValueOptions) -> Result<f64, Error> {
         crate::Client::easing_value(options.t, options.easing, options.cubic_bezier)
     }
 
-    /// The anchor offset for the origin
+    /// Return the anchor offset vector for an osu! origin at the given image size.
     pub fn get_origin_vector(
         &self,
         options: GetOriginVectorOptions,
@@ -725,7 +819,7 @@ impl Core {
         crate::Client::get_origin_vector(options.origin, options.width, options.height)
     }
 
-    /// Whether the sprite's bounds intersect the screen
+    /// Check whether a rotated sprite's bounds intersect the screen.
     pub fn in_screen_bounds(&self, options: InScreenBoundsOptions) -> Result<bool, Error> {
         crate::Client::in_screen_bounds(
             options.position,
@@ -735,7 +829,7 @@ impl Core {
         )
     }
 
-    /// The runtime version
+    /// Return the native osbTK engine version string.
     pub fn version(&self) -> Result<String, Error> {
         crate::Client::version()
     }
@@ -745,7 +839,7 @@ impl Core {
 pub struct Curve;
 
 impl Curve {
-    /// Points along a circular arc
+    /// Sample points along a circular arc defined by center, radius and sweep angle.
     pub fn arc(&self, options: ArcOptions) -> Result<models::PointListResult, Error> {
         crate::Client::curve_arc(
             options.center,
@@ -756,27 +850,27 @@ impl Curve {
         )
     }
 
-    /// The resulting contours
+    /// Combine two closed contours with a boolean polygon operation.
     pub fn boolean(&self, options: BooleanOptions) -> Result<models::ContourListResult, Error> {
         crate::Client::curve_boolean(options.subject, options.clip, options.operation)
     }
 
-    /// The curve's axis-aligned bounding box
+    /// Return the axis-aligned bounding box of a curve or polyline.
     pub fn bounding_box(&self, options: CurveOptions) -> Result<models::Box2, Error> {
         crate::Client::curve_bounding_box(options.curve)
     }
 
-    /// The curvature at `t`
+    /// Return the signed curvature of the curve at parameter t.
     pub fn curvature(&self, options: CurvePointOptions) -> Result<f64, Error> {
         crate::Client::curve_curvature(options.curve, options.t)
     }
 
-    /// The distance from a point to the curve
+    /// Return the shortest distance from a point to the curve.
     pub fn distance_to(&self, options: CurveDistanceOptions) -> Result<f64, Error> {
         crate::Client::curve_distance_to(options.curve, options.point)
     }
 
-    /// Points around an ellipse
+    /// Sample points around an ellipse defined by center and radii.
     pub fn ellipse(&self, options: EllipseOptions) -> Result<models::PointListResult, Error> {
         crate::Client::curve_ellipse(
             options.center,
@@ -786,17 +880,17 @@ impl Curve {
         )
     }
 
-    /// The fitted cubic Bézier segments
+    /// Fit cubic Bezier segments to a polyline within a tolerance.
     pub fn fit(&self, options: FitOptions) -> Result<models::FitResult, Error> {
         crate::Client::curve_fit(options.points, options.tolerance)
     }
 
-    /// The curve's arc length
+    /// Return the arc length of the curve.
     pub fn length(&self, options: CurveOptions) -> Result<f64, Error> {
         crate::Client::curve_length(options.curve)
     }
 
-    /// The intersection point, or null
+    /// Return the intersection of two line segments, or null when they do not cross.
     pub fn line_intersect(
         &self,
         options: LineIntersectOptions,
@@ -804,17 +898,17 @@ impl Curve {
         crate::Client::line_intersect(options.a1, options.a2, options.b1, options.b2)
     }
 
-    /// The unit normal at `t`
+    /// Return the unit normal vector at parameter t.
     pub fn normal(&self, options: CurvePointOptions) -> Result<models::Vector2, Error> {
         crate::Client::curve_normal(options.curve, options.t)
     }
 
-    /// The polyline offset along the curve's normal
+    /// Offset a curve along its normal by a distance.
     pub fn offset(&self, options: CurveOffsetOptions) -> Result<models::PointListResult, Error> {
         crate::Client::curve_offset(options.curve, options.distance)
     }
 
-    /// The point at `t`, parametrically or by arc length
+    /// Evaluate the curve at t parametrically or by arc length.
     pub fn point(&self, options: CurvePointOptions) -> Result<models::Vector2, Error> {
         crate::Client::curve_point(
             options.curve,
@@ -823,7 +917,7 @@ impl Curve {
         )
     }
 
-    /// `count` points along the curve
+    /// Sample evenly spaced points along the curve.
     pub fn sample(&self, options: CurveSampleOptions) -> Result<models::PointListResult, Error> {
         crate::Client::curve_sample(
             options.curve,
@@ -832,7 +926,7 @@ impl Curve {
         )
     }
 
-    /// The closed stroke outline
+    /// Build the closed outline of a stroked polyline with the given width.
     pub fn stroke(&self, options: StrokeOptions) -> Result<models::PointListResult, Error> {
         crate::Client::curve_stroke(
             options.points,
@@ -841,7 +935,7 @@ impl Curve {
         )
     }
 
-    /// The unit tangent at `t`
+    /// Return the unit tangent vector at parameter t.
     pub fn tangent(&self, options: CurvePointOptions) -> Result<models::Vector2, Error> {
         crate::Client::curve_tangent(options.curve, options.t)
     }
@@ -851,32 +945,32 @@ impl Curve {
 pub struct Parsing;
 
 impl Parsing {
-    /// The serialized .osu text
+    /// Serialize a beatmap model back to .osu text.
     pub fn export_osu(&self, options: ExportOsuOptions) -> Result<models::ExportOsuResult, Error> {
         crate::Client::export_osu(options.beatmap)
     }
 
-    /// The written archive manifest
+    /// Pack the listed files into an .osz archive and return its manifest.
     pub fn export_osz(&self, options: OszExportOptions) -> Result<models::OszManifest, Error> {
         crate::Client::export_osz(&options.output, options.files)
     }
 
-    /// The extracted archive manifest
+    /// Extract an .osz archive into a directory and return its manifest.
     pub fn import_osz(&self, options: OszImportOptions) -> Result<models::OszManifest, Error> {
         crate::Client::import_osz(&options.path, &options.output_dir)
     }
 
-    /// The storyboard summary
+    /// Parse .osb storyboard text into a sprite-count summary.
     pub fn parse_osb(&self, options: TextOptions) -> Result<models::ParseOsbResult, Error> {
         crate::Client::parse_osb(&options.text)
     }
 
-    /// The parsed beatmap
+    /// Parse .osu beatmap text into the typed beatmap model.
     pub fn parse_osu(&self, options: TextOptions) -> Result<models::Beatmap, Error> {
         crate::Client::parse_beatmap(&options.text)
     }
 
-    /// The simplified polyline
+    /// Simplify a polyline with Douglas-Peucker tolerance.
     pub fn simplify(&self, options: SimplifyOptions) -> Result<models::PointListResult, Error> {
         crate::Client::simplify(options.points, options.tolerance)
     }
@@ -886,12 +980,12 @@ impl Parsing {
 pub struct Diagnostics;
 
 impl Diagnostics {
-    /// Diagnostics for an `.osb` storyboard
+    /// Diagnose .osb storyboard text for parse and authoring issues.
     pub fn diagnose_osb(&self, options: TextOptions) -> Result<models::DiagnosticReport, Error> {
         crate::Client::diagnose_osb(&options.text)
     }
 
-    /// Diagnostics for an `.osu` beatmap
+    /// Diagnose .osu beatmap text for timing and structure issues.
     pub fn diagnose_osu(&self, options: TextOptions) -> Result<models::DiagnosticReport, Error> {
         crate::Client::diagnose_osu(&options.text)
     }
@@ -901,17 +995,17 @@ impl Diagnostics {
 pub struct Helpers;
 
 impl Helpers {
-    /// The shared motion-graphics helper's result
+    /// Dispatch a shared motion-graphics helper by name with a raw input object.
     pub fn call(&self, options: HelperOptions) -> Result<serde_json::Value, Error> {
         helper("Helpers.call", options)
     }
 
-    /// The helper's result (a command list or scalar)
+    /// Dispatch a storyboard command helper such as select, shift or merge by name.
     pub fn commands(&self, options: HelperOptions) -> Result<serde_json::Value, Error> {
         helper("Helpers.commands", options)
     }
 
-    /// The helper's result (a keyframe channel or vectors)
+    /// Dispatch a keyframe channel helper such as flatten, scale or align by name.
     pub fn keyframes(&self, options: HelperOptions) -> Result<serde_json::Value, Error> {
         helper("Helpers.keyframes", options)
     }
@@ -921,12 +1015,12 @@ impl Helpers {
 pub struct Image;
 
 impl Image {
-    /// The image's metadata
+    /// Read an image's dimensions and format metadata from a file path.
     pub fn info(&self, options: PathOptions) -> Result<models::ImageInfo, Error> {
         crate::Client::image_info(&options.path)
     }
 
-    /// The processed image's metadata
+    /// Apply image filters, transforms and effects and write the result to an output path.
     pub fn process(&self, options: ImageProcessOptions) -> Result<models::ImageInfo, Error> {
         crate::Client::image_process(&options.path, &options.output, options.options)
     }
@@ -936,7 +1030,7 @@ impl Image {
 pub struct ImageGen;
 
 impl ImageGen {
-    /// The packed atlas
+    /// Pack frame images into a sprite atlas and return its frames and output metadata.
     pub fn pack_atlas(&self, options: AtlasOptions) -> Result<models::AtlasResult, Error> {
         crate::Client::pack_atlas(models::AtlasRequest {
             max_width: options.max_width,
@@ -946,7 +1040,7 @@ impl ImageGen {
         })
     }
 
-    /// The rendered image's metadata
+    /// Render vector shapes into an image and return its dimensions and metadata.
     pub fn render_shapes(&self, options: RenderShapesOptions) -> Result<models::ImageInfo, Error> {
         crate::Client::render_shapes(models::RenderShapesRequest {
             background: options.background.map(|value| Some(Box::new(value))),
@@ -963,7 +1057,7 @@ impl ImageGen {
 pub struct Media;
 
 impl Media {
-    /// The encoded video's metadata
+    /// Encode an image sequence into a video file and return its media metadata.
     pub fn encode_video(&self, options: EncodeVideoOptions) -> Result<models::MediaInfo, Error> {
         crate::Client::encode_video(models::EncodeVideoRequest {
             codec: options.codec.map(Some),
@@ -975,7 +1069,7 @@ impl Media {
         })
     }
 
-    /// The exported video's metadata
+    /// Render storyboard text or a model into a video file and return its media metadata.
     pub fn export_storyboard(
         &self,
         options: StoryboardVideoOptions,
@@ -997,12 +1091,12 @@ impl Media {
         })
     }
 
-    /// Acknowledged
+    /// Extract the audio track from a media file to the requested output path.
     pub fn extract_audio(&self, options: ExtractAudioOptions) -> Result<(), Error> {
         crate::Client::extract_audio(&options.input, &options.output)
     }
 
-    /// The extracted frame count
+    /// Extract image frames from a video file and return the frame count.
     pub fn extract_frames(
         &self,
         options: ExtractFramesOptions,
@@ -1020,7 +1114,7 @@ impl Media {
         })
     }
 
-    /// The media metadata
+    /// Read a media file's container, stream and duration metadata.
     pub fn info(&self, options: PathOptions) -> Result<models::MediaInfo, Error> {
         crate::Client::media_info(&options.path)
     }
@@ -1030,12 +1124,12 @@ impl Media {
 pub struct Optimize;
 
 impl Optimize {
-    /// The optimized `.osb` text and stats
+    /// Optimize .osb storyboard text and return the rewritten text with statistics.
     pub fn optimize_osb(&self, options: OptimizeOptions) -> Result<models::OptimizeResult, Error> {
         crate::Client::optimize_osb(&options.text, options.options)
     }
 
-    /// The optimized `.osu` text and stats
+    /// Remove duplicate or unnecessary timing points from .osu text and return statistics.
     pub fn optimize_osu(
         &self,
         options: OptimizeOsuOptions,
@@ -1043,7 +1137,7 @@ impl Optimize {
         crate::Client::optimize_osu(&options.text)
     }
 
-    /// The optimized `.osb` text and stats
+    /// Optimize a storyboard model and return the rewritten .osb text with statistics.
     pub fn optimize_storyboard(
         &self,
         options: OptimizeStoryboardOptions,
@@ -1056,7 +1150,7 @@ impl Optimize {
 pub struct Scene2d;
 
 impl Scene2d {
-    /// The updated scene
+    /// Append a child node to a 2D scene and return the updated scene.
     pub fn add_child(
         &self,
         options: Scene2dAddChildOptions,
@@ -1067,7 +1161,7 @@ impl Scene2d {
         })
     }
 
-    /// A new group node
+    /// Create a 2D group node for a scene with an optional layer and name.
     pub fn create_node(
         &self,
         options: Scene2dCreateNodeOptions,
@@ -1078,7 +1172,7 @@ impl Scene2d {
         })
     }
 
-    /// A new sprite node
+    /// Create a 2D sprite node for a scene with a texture path, origin and optional position.
     pub fn create_sprite(
         &self,
         options: Scene2dCreateSpriteOptions,
@@ -1090,12 +1184,12 @@ impl Scene2d {
         })
     }
 
-    /// The baked 2D storyboard
+    /// Bake a 2D scene of animated nodes into a storyboard model.
     pub fn generate(&self, options: Scene2dGenerateOptions) -> Result<models::Storyboard, Error> {
         crate::Client::generate_scene2d(options.input)
     }
 
-    /// The scene's keyframed span
+    /// Return the 2D scene's keyframed time span.
     pub fn time_range(
         &self,
         options: Scene2dTimeRangeOptions,
@@ -1110,7 +1204,7 @@ impl Scene2d {
 pub struct Scene3d;
 
 impl Scene3d {
-    /// The updated scene
+    /// Append a child node to a 3D scene and return the updated scene.
     pub fn add_child(
         &self,
         options: Scene3dAddChildOptions,
@@ -1121,7 +1215,7 @@ impl Scene3d {
         })
     }
 
-    /// A new 3D node
+    /// Create an empty 3D group node for a scene with optional layer and name.
     pub fn create_node(&self, options: Node3dCreateOptions) -> Result<models::Node3dInput, Error> {
         crate::Client::scene3d_create_node(models::Node3dCreateRequest {
             layer: options.layer.map(Some),
@@ -1129,7 +1223,7 @@ impl Scene3d {
         })
     }
 
-    /// A new 3D sprite node
+    /// Create a 3D sprite node for a scene with a texture path and optional origin.
     pub fn create_sprite(
         &self,
         options: Scene3dCreateSpriteOptions,
@@ -1141,7 +1235,7 @@ impl Scene3d {
         })
     }
 
-    /// Baked command spans
+    /// Bake a 3D scene into a storyboard model with resolved command spans.
     pub fn generate(
         &self,
         options: Scene3dGenerateOptions,
@@ -1149,7 +1243,7 @@ impl Scene3d {
         crate::Client::generate_scene3d(options.input)
     }
 
-    /// The scene's keyframed span
+    /// Return the 3D scene's keyframed time span.
     pub fn time_range(
         &self,
         options: Scene3dTimeRangeOptions,
@@ -1164,7 +1258,7 @@ impl Scene3d {
 pub struct Line2d;
 
 impl Line2d {
-    /// A new 2D line node
+    /// Create a 2D line node referencing a line texture with optional origin and bitmap size.
     pub fn create(&self, options: Line2dCreateOptions) -> Result<models::Node2dInput, Error> {
         crate::Client::line2d_create(models::Line2dCreateRequest {
             texture_path: options.texture_path,
@@ -1178,7 +1272,7 @@ impl Line2d {
 pub struct Triangle2d;
 
 impl Triangle2d {
-    /// A new 2D triangle node
+    /// Create a 2D triangle node with optional texture, origin and bitmap size.
     pub fn create(&self, options: Triangle2dCreateOptions) -> Result<models::Node2dInput, Error> {
         crate::Client::triangle2d_create(models::Triangle2dCreateRequest {
             texture_path: options.texture_path,
@@ -1192,7 +1286,7 @@ impl Triangle2d {
 pub struct Mesh2d;
 
 impl Mesh2d {
-    /// A new 2D mesh node
+    /// Create a 2D mesh node with optional texture, origin and bitmap size.
     pub fn create(&self, options: Mesh2dCreateOptions) -> Result<models::Node2dInput, Error> {
         crate::Client::mesh2d_create(models::Mesh2dCreateRequest {
             name: options.name.map(Some),
@@ -1210,7 +1304,7 @@ pub struct Audio<'a> {
 }
 
 impl<'a> Audio<'a> {
-    /// The loaded audio duration
+    /// Return the duration of the runtime's loaded audio in milliseconds.
     pub fn audio_duration(&mut self) -> Result<f64, Error> {
         let runtime = self
             .runtime
@@ -1222,7 +1316,7 @@ impl<'a> Audio<'a> {
         Ok(result.audio_duration)
     }
 
-    /// The FFT magnitudes
+    /// Sample FFT magnitudes from a WAV file at a time with the requested bin count.
     pub fn fft(&self, options: FftOptions) -> Result<models::FftResult, Error> {
         crate::Client::fft(
             &options.path,
@@ -1231,7 +1325,7 @@ impl<'a> Audio<'a> {
         )
     }
 
-    /// The FFT magnitudes
+    /// Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
     pub fn get_fft(&mut self, options: GetFftOptions) -> Result<models::FftResult, Error> {
         let runtime = self
             .runtime
@@ -1251,7 +1345,7 @@ impl<'a> Audio<'a> {
         runtime.exec(request)
     }
 
-    /// The FFT frequency in hertz
+    /// Return the dominant or custom FFT frequency in hertz.
     pub fn get_fft_frequency(&mut self, options: FftFrequencyOptions) -> Result<f64, Error> {
         let runtime = self
             .runtime
@@ -1275,12 +1369,12 @@ pub struct Generator<'a> {
 }
 
 impl<'a> Generator<'a> {
-    /// The loaded beatmap, or null
+    /// Return the currently selected beatmap, or null when none is loaded.
     pub fn beatmap(&mut self) -> Result<Option<models::Beatmap>, Error> {
         self.runtime.exec(json!({ "op": "Generator.beatmap" }))
     }
 
-    /// The active control point, or null
+    /// Return the control point active in the loaded beatmap at a time.
     pub fn control_point_at(
         &mut self,
         options: TimeOptions,
@@ -1289,7 +1383,27 @@ impl<'a> Generator<'a> {
             .exec(json!({ "op": "Generator.controlPointAt", "time": options.time }))
     }
 
-    /// The sprite count after import
+    /// Create a named layer with an optional osu! layer assignment and reject duplicate names.
+    pub fn create_layer(&mut self, options: LayerHandleOptions) -> Result<i32, Error> {
+        let mut request = json!({ "op": "Generator.createLayer", "name": options.name });
+        if let Some(osb_layer) = options.osb_layer {
+            request["osbLayer"] = json!(osb_layer);
+        }
+        let result: models::LayerHandle = self.runtime.exec(request)?;
+        Ok(result.layer)
+    }
+
+    /// Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
+    pub fn get_layer(&mut self, options: LayerHandleOptions) -> Result<i32, Error> {
+        let mut request = json!({ "op": "Generator.getLayer", "name": options.name });
+        if let Some(osb_layer) = options.osb_layer {
+            request["osbLayer"] = json!(osb_layer);
+        }
+        let result: models::LayerHandle = self.runtime.exec(request)?;
+        Ok(result.layer)
+    }
+
+    /// Import .osb storyboard text into the active storyboard and return its sprite count.
     pub fn import_osb(&mut self, options: TextOptions) -> Result<i32, Error> {
         let result: models::ImportOsbResult = self
             .runtime
@@ -1297,15 +1411,17 @@ impl<'a> Generator<'a> {
         Ok(result.sprite_count)
     }
 
-    /// The layer handle
+    /// Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
     pub fn layer_handle(&mut self, options: LayerHandleOptions) -> Result<i32, Error> {
-        let result: models::LayerHandle = self
-            .runtime
-            .exec(json!({ "op": "Generator.layerHandle", "name": options.name }))?;
+        let mut request = json!({ "op": "Generator.layerHandle", "name": options.name });
+        if let Some(osb_layer) = options.osb_layer {
+            request["osbLayer"] = json!(osb_layer);
+        }
+        let result: models::LayerHandle = self.runtime.exec(request)?;
         Ok(result.layer)
     }
 
-    /// A summary of the loaded beatmap
+    /// Parse .osu text and make it the active beatmap.
     pub fn load_beatmap(
         &mut self,
         options: TextOptions,
@@ -1314,7 +1430,7 @@ impl<'a> Generator<'a> {
             .exec(json!({ "op": "Generator.loadBeatmap", "text": options.text }))
     }
 
-    /// A deterministic random value
+    /// Return a deterministic random number in the requested range.
     pub fn random(&mut self, options: RandomOptions) -> Result<f64, Error> {
         let result: models::RandomResult = self
             .runtime
@@ -1322,7 +1438,7 @@ impl<'a> Generator<'a> {
         Ok(result.value)
     }
 
-    /// The storyboard sprite count
+    /// Return the number of sprites in the generated storyboard.
     pub fn sprite_count(&mut self) -> Result<i32, Error> {
         let result: models::SpriteCountResult = self
             .runtime
@@ -1330,12 +1446,12 @@ impl<'a> Generator<'a> {
         Ok(result.sprite_count)
     }
 
-    /// The built storyboard model
+    /// Return the current storyboard model built by the generator.
     pub fn storyboard(&mut self) -> Result<models::Storyboard, Error> {
         self.runtime.exec(json!({ "op": "Generator.storyboard" }))
     }
 
-    /// The active red timing point
+    /// Return the red timing point active in the loaded beatmap at a time.
     pub fn timing_point_at(&mut self, options: TimeOptions) -> Result<models::ControlPoint, Error> {
         self.runtime
             .exec(json!({ "op": "Generator.timingPointAt", "time": options.time }))
@@ -1349,34 +1465,34 @@ pub struct Layer<'a> {
 }
 
 impl<'a> Layer<'a> {
-    /// The segment's handle.
+    /// The layer's handle.
     pub fn handle(&self) -> models::LayerHandle {
         self.handle.clone()
     }
 
-    /// Acknowledged
-    pub fn add_index(&mut self, options: SegmentAddIndexOptions) -> Result<(), Error> {
+    /// Record a depth index on the layer or group for ordering diagnostics and exports.
+    pub fn add_index(&mut self, options: GroupAddIndexOptions) -> Result<(), Error> {
         let _: models::OkResult = self.runtime.exec(
             json!({ "op": "Layer.addIndex", "layer": self.handle.layer, "index": options.index }),
         )?;
         Ok(())
     }
 
-    /// Acknowledged
-    pub fn change_position(&mut self, options: SegmentChangePositionOptions) -> Result<(), Error> {
+    /// Move the layer or group to a different standard osu! layer.
+    pub fn change_position(&mut self, options: GroupChangePositionOptions) -> Result<(), Error> {
         let _: models::OkResult = self.runtime.exec(json!({ "op": "Layer.changePosition", "layer": self.handle.layer, "osbLayer": options.osb_layer }))?;
         Ok(())
     }
 
-    /// The number of sprites removed
+    /// Remove zero-duration sprites from the layer or group and return the removed count.
     pub fn clean(&mut self) -> Result<i32, Error> {
-        let result: models::SegmentCleanResult = self
+        let result: models::GroupCleanResult = self
             .runtime
             .exec(json!({ "op": "Layer.clean", "layer": self.handle.layer }))?;
         Ok(result.removed)
     }
 
-    /// The new animation handle
+    /// Create an animation sprite on a layer or group and return its layer/sprite handle.
     pub fn create_animation(
         &mut self,
         options: CreateAnimationOptions,
@@ -1397,7 +1513,18 @@ impl<'a> Layer<'a> {
         })
     }
 
-    /// The new sample handle
+    /// Create a nested child group under this layer or group and return its handle.
+    pub fn create_group(&mut self) -> Result<Group<'_>, Error> {
+        let handle: models::LayerHandle = self
+            .runtime
+            .exec(json!({ "op": "Layer.createGroup", "layer": self.handle.layer }))?;
+        Ok(Group {
+            runtime: &mut *self.runtime,
+            handle,
+        })
+    }
+
+    /// Create a sound sample on a layer or group and return its layer/sample handle.
     pub fn create_sample(&mut self, options: CreateSampleOptions) -> Result<(), Error> {
         let mut request = json!({
             "op": "Layer.createSample",
@@ -1413,18 +1540,7 @@ impl<'a> Layer<'a> {
         Ok(())
     }
 
-    /// The new segment handle
-    pub fn create_segment(&mut self) -> Result<Layer<'_>, Error> {
-        let handle: models::LayerHandle = self
-            .runtime
-            .exec(json!({ "op": "Layer.createSegment", "layer": self.handle.layer }))?;
-        Ok(Layer {
-            runtime: &mut *self.runtime,
-            handle,
-        })
-    }
-
-    /// The new sprite handle
+    /// Create a sprite on a layer or group and return its layer/sprite handle.
     pub fn create_sprite(&mut self, options: CreateSpriteOptions) -> Result<Sprite<'_>, Error> {
         let mut request = json!({
             "op": "Layer.createSprite",
@@ -1445,15 +1561,15 @@ impl<'a> Layer<'a> {
         })
     }
 
-    /// The remaining top-level layer count
+    /// Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
     pub fn discard(&mut self) -> Result<i32, Error> {
-        let result: models::SegmentDiscardResult = self
+        let result: models::GroupDiscardResult = self
             .runtime
             .exec(json!({ "op": "Layer.discard", "layer": self.handle.layer }))?;
         Ok(result.layer_count)
     }
 
-    /// Whether the sprite was discarded
+    /// Exclude a sprite from storyboard output and report whether it existed.
     pub fn discard_sprite(&mut self, sprite: i32) -> Result<bool, Error> {
         let result: models::BoolResult = self.runtime.exec(
             json!({ "op": "Layer.discardSprite", "layer": self.handle.layer, "sprite": sprite }),
@@ -1461,13 +1577,13 @@ impl<'a> Layer<'a> {
         Ok(result.value)
     }
 
-    /// The segment's indexes and bounds
-    pub fn indexes(&mut self) -> Result<models::SegmentIndexesResult, Error> {
+    /// Return the layer or group's recorded depth indexes with their lowest and highest bounds.
+    pub fn indexes(&mut self) -> Result<models::GroupIndexesResult, Error> {
         self.runtime
             .exec(json!({ "op": "Layer.indexes", "layer": self.handle.layer }))
     }
 
-    /// Acknowledged
+    /// Move the layer or group first among its siblings so it draws below them.
     pub fn move_to_bottom(&mut self) -> Result<(), Error> {
         let _: models::OkResult = self
             .runtime
@@ -1475,7 +1591,7 @@ impl<'a> Layer<'a> {
         Ok(())
     }
 
-    /// Acknowledged
+    /// Move the layer or group last among its siblings so it draws above them.
     pub fn move_to_top(&mut self) -> Result<(), Error> {
         let _: models::OkResult = self
             .runtime
@@ -1483,10 +1599,309 @@ impl<'a> Layer<'a> {
         Ok(())
     }
 
-    /// Acknowledged
-    pub fn reverse_depth(&mut self, options: SegmentReverseDepthOptions) -> Result<(), Error> {
+    /// Set whether the layer or group emits its children in reverse depth order.
+    pub fn reverse_depth(&mut self, options: GroupReverseDepthOptions) -> Result<(), Error> {
         let _: models::OkResult = self.runtime.exec(json!({ "op": "Layer.reverseDepth", "layer": self.handle.layer, "value": options.value }))?;
         Ok(())
+    }
+}
+
+/// The osb_client `Group` client bound to a live runtime.
+pub struct Group<'a> {
+    runtime: &'a mut crate::Runtime,
+    handle: models::LayerHandle,
+}
+
+impl<'a> Group<'a> {
+    /// The group's handle.
+    pub fn handle(&self) -> models::LayerHandle {
+        self.handle.clone()
+    }
+
+    /// Record a depth index on the group for ordering diagnostics and exports.
+    pub fn add_index(&mut self, options: GroupAddIndexOptions) -> Result<(), Error> {
+        let _: models::OkResult = self.runtime.exec(
+            json!({ "op": "Group.addIndex", "layer": self.handle.layer, "index": options.index }),
+        )?;
+        Ok(())
+    }
+
+    /// Move the group to a different standard osu! layer.
+    pub fn change_position(&mut self, options: GroupChangePositionOptions) -> Result<(), Error> {
+        let _: models::OkResult = self.runtime.exec(json!({ "op": "Group.changePosition", "layer": self.handle.layer, "osbLayer": options.osb_layer }))?;
+        Ok(())
+    }
+
+    /// Remove zero-duration sprites from the group and return the removed count.
+    pub fn clean(&mut self) -> Result<i32, Error> {
+        let result: models::GroupCleanResult = self
+            .runtime
+            .exec(json!({ "op": "Group.clean", "layer": self.handle.layer }))?;
+        Ok(result.removed)
+    }
+
+    /// Remove all transform commands from the group and report whether any were cleared.
+    pub fn clear_all_commands(&mut self, options: GroupClearOptions) -> Result<bool, Error> {
+        let mut request = json!({ "op": "Group.clearAllCommands", "layer": self.handle.layer });
+        if let Some(from_time) = options.from_time {
+            request["fromTime"] = json!(from_time);
+        }
+        if let Some(to_time) = options.to_time {
+            request["toTime"] = json!(to_time);
+        }
+        if let Some(clean_cut) = options.clean_cut {
+            request["cleanCut"] = json!(clean_cut);
+        }
+        let result: models::BoolResult = self.runtime.exec(request)?;
+        Ok(result.value)
+    }
+
+    /// Clear group transform commands matching a kind or time range.
+    pub fn clear_commands(&mut self, options: GroupClearCommandsOptions) -> Result<bool, Error> {
+        let mut request = json!({ "op": "Group.clearCommands", "layer": self.handle.layer, "kind": options.kind });
+        if let Some(from_time) = options.from_time {
+            request["fromTime"] = json!(from_time);
+        }
+        if let Some(to_time) = options.to_time {
+            request["toTime"] = json!(to_time);
+        }
+        if let Some(clean_cut) = options.clean_cut {
+            request["cleanCut"] = json!(clean_cut);
+        }
+        let result: models::BoolResult = self.runtime.exec(request)?;
+        Ok(result.value)
+    }
+
+    /// Append a transform command to the group that applies vector math to all descendant sprites.
+    pub fn command(&mut self, options: GroupCommandOptions) -> Result<(), Error> {
+        let mut request = json!({
+            "op": "Group.command",
+            "layer": self.handle.layer,
+            "kind": options.kind,
+            "startTime": options.start_time,
+            "endTime": options.end_time,
+            "easing": options.easing,
+        });
+        if let Some(start) = options.start {
+            request["start"] = start;
+        }
+        if let Some(end) = options.end {
+            request["end"] = end;
+        }
+        if let Some(parameter) = options.parameter {
+            request["parameter"] = json!(parameter);
+        }
+        if let Some(cubic_bezier) = options.cubic_bezier {
+            request["cubicBezier"] = json!(cubic_bezier);
+        }
+        let _: models::OkResult = self.runtime.exec(request)?;
+        Ok(())
+    }
+
+    /// Return command counts, costs, bounds and diagnostics for the group transform.
+    pub fn command_stats(&mut self) -> Result<models::SpriteCommandStats, Error> {
+        self.runtime
+            .exec(json!({ "op": "Group.commandStats", "layer": self.handle.layer }))
+    }
+
+    /// Return the group's transform commands, loops and triggers.
+    pub fn commands(&mut self) -> Result<models::SpriteCommandsResult, Error> {
+        self.runtime
+            .exec(json!({ "op": "Group.commands", "layer": self.handle.layer }))
+    }
+
+    /// Create an animation sprite inside this group and return its layer/sprite handle.
+    pub fn create_animation(
+        &mut self,
+        options: CreateAnimationOptions,
+    ) -> Result<Sprite<'_>, Error> {
+        let handle: models::Handle = self.runtime.exec(json!({
+            "op": "Group.createAnimation",
+            "layerHandle": self.handle.layer,
+            "path": options.path,
+            "frames": options.frames,
+            "frameDelay": options.frame_delay,
+            "loopType": options.loop_type,
+            "origin": options.origin,
+            "position": options.position,
+        }))?;
+        Ok(Sprite {
+            runtime: &mut *self.runtime,
+            handle,
+        })
+    }
+
+    /// Create a nested child group inside this group and return its handle.
+    pub fn create_group(&mut self) -> Result<Group<'_>, Error> {
+        let handle: models::LayerHandle = self
+            .runtime
+            .exec(json!({ "op": "Group.createGroup", "layer": self.handle.layer }))?;
+        Ok(Group {
+            runtime: &mut *self.runtime,
+            handle,
+        })
+    }
+
+    /// Create a sound sample inside this group and return its layer/sample handle.
+    pub fn create_sample(&mut self, options: CreateSampleOptions) -> Result<(), Error> {
+        let handle: models::SampleHandle = self.runtime.exec(json!({
+            "op": "Group.createSample",
+            "layerHandle": self.handle.layer,
+            "path": options.path,
+            "time": options.time,
+            "volume": options.volume.unwrap_or(100.0),
+        }))?;
+        let _ = handle;
+        Ok(())
+    }
+
+    /// Create a sprite inside this group and return its layer/sprite handle.
+    pub fn create_sprite(&mut self, options: CreateSpriteOptions) -> Result<Sprite<'_>, Error> {
+        let mut request = json!({
+            "op": "Group.createSprite",
+            "layerHandle": self.handle.layer,
+            "path": options.path,
+            "origin": options.origin,
+        });
+        if let Some(position) = options.position {
+            request["position"] = json!(position);
+        }
+        let handle: models::Handle = self.runtime.exec(request)?;
+        Ok(Sprite {
+            runtime: &mut *self.runtime,
+            handle,
+        })
+    }
+
+    /// Discard the group and its contents from the storyboard, returning the top-level layer count.
+    pub fn discard(&mut self) -> Result<i32, Error> {
+        let result: models::GroupDiscardResult = self
+            .runtime
+            .exec(json!({ "op": "Group.discard", "layer": self.handle.layer }))?;
+        Ok(result.layer_count)
+    }
+
+    /// Exclude a direct child sprite of the group from output and report whether it existed.
+    pub fn discard_sprite(&mut self, sprite: i32) -> Result<bool, Error> {
+        let result: models::BoolResult = self.runtime.exec(
+            json!({ "op": "Group.discardSprite", "layer": self.handle.layer, "sprite": sprite }),
+        )?;
+        Ok(result.value)
+    }
+
+    /// Check whether the group's sampled bounds intersect the screen at a time.
+    pub fn in_screen_bounds(&mut self, options: GroupBoundsOptions) -> Result<bool, Error> {
+        let mut request = json!({
+            "op": "Group.inScreenBounds",
+            "layer": self.handle.layer,
+            "time": options.time,
+            "size": options.size,
+        });
+        if let Some(bounds) = options.bounds {
+            request["bounds"] = json!(bounds);
+        }
+        if let Some(origin_offset) = options.origin_offset {
+            request["originOffset"] = json!(origin_offset);
+        }
+        let result: models::BoolResult = self.runtime.exec(request)?;
+        Ok(result.value)
+    }
+
+    /// Return the group's recorded depth indexes with their lowest and highest bounds.
+    pub fn indexes(&mut self) -> Result<models::GroupIndexesResult, Error> {
+        self.runtime
+            .exec(json!({ "op": "Group.indexes", "layer": self.handle.layer }))
+    }
+
+    /// Return whether any group transform command is active at the requested time.
+    pub fn is_active(&mut self, options: GroupTimeOptions) -> Result<bool, Error> {
+        let result: models::BoolResult = self.runtime.exec(
+            json!({ "op": "Group.isActive", "layer": self.handle.layer, "time": options.time }),
+        )?;
+        Ok(result.value)
+    }
+
+    /// Move the group first among its siblings so it draws below them.
+    pub fn move_to_bottom(&mut self) -> Result<(), Error> {
+        let _: models::OkResult = self
+            .runtime
+            .exec(json!({ "op": "Group.moveToBottom", "layer": self.handle.layer }))?;
+        Ok(())
+    }
+
+    /// Move the group last among its siblings so it draws above them.
+    pub fn move_to_top(&mut self) -> Result<(), Error> {
+        let _: models::OkResult = self
+            .runtime
+            .exec(json!({ "op": "Group.moveToTop", "layer": self.handle.layer }))?;
+        Ok(())
+    }
+
+    /// Set whether the group's children are emitted in reverse depth order.
+    pub fn reverse_depth(&mut self, options: GroupReverseDepthOptions) -> Result<(), Error> {
+        let _: models::OkResult = self.runtime.exec(json!({ "op": "Group.reverseDepth", "layer": self.handle.layer, "value": options.value }))?;
+        Ok(())
+    }
+
+    /// Return the sound samples directly attached to this group.
+    pub fn samples(&mut self) -> Result<models::SamplesResult, Error> {
+        self.runtime
+            .exec(json!({ "op": "Group.samples", "layer": self.handle.layer }))
+    }
+
+    /// Update the group's initial position, scale, rotation, opacity, color, anchor or flags.
+    pub fn set_initial_state(
+        &mut self,
+        options: GroupInitialStateOptions,
+    ) -> Result<models::SpriteState, Error> {
+        let mut request = json!({ "op": "Group.setInitialState", "layer": self.handle.layer });
+        if let Some(position) = options.position {
+            request["position"] = json!(position);
+        }
+        if let Some(scale) = options.scale {
+            request["scale"] = json!(scale);
+        }
+        if let Some(rotation) = options.rotation {
+            request["rotation"] = json!(rotation);
+        }
+        if let Some(opacity) = options.opacity {
+            request["opacity"] = json!(opacity);
+        }
+        if let Some(color) = options.color {
+            request["color"] = json!(color);
+        }
+        if let Some(anchor) = options.anchor {
+            request["anchor"] = json!(anchor);
+        }
+        if let Some(additive) = options.additive {
+            request["additive"] = json!(additive);
+        }
+        if let Some(flip_h) = options.flip_h {
+            request["flipH"] = json!(flip_h);
+        }
+        if let Some(flip_v) = options.flip_v {
+            request["flipV"] = json!(flip_v);
+        }
+        self.runtime.exec(request)
+    }
+
+    /// Return the sprites directly attached to this group.
+    pub fn sprites(&mut self) -> Result<models::SpritesResult, Error> {
+        self.runtime
+            .exec(json!({ "op": "Group.sprites", "layer": self.handle.layer }))
+    }
+
+    /// Sample the group's transform state at a time.
+    pub fn state_at(&mut self, options: GroupTimeOptions) -> Result<models::SpriteState, Error> {
+        self.runtime.exec(
+            json!({ "op": "Group.stateAt", "layer": self.handle.layer, "time": options.time }),
+        )
+    }
+
+    /// Return the group's transform command time span.
+    pub fn time_range(&mut self) -> Result<models::TimeRangeResult, Error> {
+        self.runtime
+            .exec(json!({ "op": "Group.timeRange", "layer": self.handle.layer }))
     }
 }
 
@@ -1507,7 +1922,7 @@ impl<'a> Sprite<'a> {
         self.handle.sprite
     }
 
-    /// Acknowledged
+    /// Append a typed sprite command such as move, scale, fade or parameter.
     pub fn command(&mut self, options: CommandOptions) -> Result<(), Error> {
         let mut request = json!({
             "op": "Sprite.command",
@@ -1531,30 +1946,30 @@ impl<'a> Sprite<'a> {
         Ok(())
     }
 
-    /// Acknowledged
+    /// Close the most recent loop or trigger command group on the sprite.
     pub fn end_group(&mut self) -> Result<(), Error> {
         let _: models::OkResult = self.runtime.exec(json!({ "op": "Sprite.endGroup", "layer": self.handle.layer, "sprite": self.handle.sprite }))?;
         Ok(())
     }
 
-    /// The sprite's initial state
+    /// Return the sprite's identifier, texture, origin and initial state.
     pub fn info(&mut self) -> Result<models::SpriteInfo, Error> {
         self.runtime.exec(json!({ "op": "Sprite.info", "layer": self.handle.layer, "sprite": self.handle.sprite }))
     }
 
-    /// Acknowledged
+    /// Start a loop command group on the sprite with a count and start time.
     pub fn start_loop_group(&mut self, options: StartLoopGroupOptions) -> Result<(), Error> {
         let _: models::OkResult = self.runtime.exec(json!({ "op": "Sprite.startLoopGroup", "layer": self.handle.layer, "sprite": self.handle.sprite, "startTime": options.start_time, "count": options.count }))?;
         Ok(())
     }
 
-    /// Acknowledged
+    /// Start a trigger command group on the sprite with a name, time span and group id.
     pub fn start_trigger_group(&mut self, options: StartTriggerGroupOptions) -> Result<(), Error> {
         let _: models::OkResult = self.runtime.exec(json!({ "op": "Sprite.startTriggerGroup", "layer": self.handle.layer, "sprite": self.handle.sprite, "name": options.name, "startTime": options.start_time, "endTime": options.end_time, "group": options.group }))?;
         Ok(())
     }
 
-    /// The sampled sprite state
+    /// Sample the sprite's position, scale, rotation, opacity, color and flags at a time.
     pub fn state_at(&mut self, options: SpriteTimeOptions) -> Result<models::SpriteState, Error> {
         self.runtime.exec(json!({ "op": "Sprite.stateAt", "layer": self.handle.layer, "sprite": self.handle.sprite, "time": options.time }))
     }
@@ -1600,6 +2015,42 @@ impl Runtime {
             runtime: &mut self.inner,
             handle,
         })
+    }
+
+    /// Resolves (or creates) a layer by name with an optional osu! layer
+    /// assignment and binds its handle.
+    pub fn layer_with_osb_layer(
+        &mut self,
+        name: &str,
+        osb_layer: Option<models::OsbLayer>,
+    ) -> Result<Layer<'_>, Error> {
+        let handle = self.inner.layer_handle_with_osb_layer(name, osb_layer)?;
+        Ok(Layer {
+            runtime: &mut self.inner,
+            handle,
+        })
+    }
+
+    /// Creates a new named layer assigned to an osu! layer, failing on
+    /// duplicate layer names, and binds its handle.
+    pub fn create_layer(
+        &mut self,
+        name: &str,
+        osb_layer: Option<models::OsbLayer>,
+    ) -> Result<Layer<'_>, Error> {
+        let handle = self.inner.create_layer(name, osb_layer)?;
+        Ok(Layer {
+            runtime: &mut self.inner,
+            handle,
+        })
+    }
+
+    /// Binds an existing group handle.
+    pub fn group(&mut self, handle: i32) -> Group<'_> {
+        Group {
+            runtime: &mut self.inner,
+            handle: models::LayerHandle { layer: handle },
+        }
     }
 
     /// Binds an existing layer/sprite pair.

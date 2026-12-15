@@ -66,7 +66,8 @@ export class Triangle2dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * A new 2D triangle node
+     * Create a 2D triangle node with optional texture, origin and bitmap size.
+     * Create a 2D triangle node with optional texture, origin and bitmap size.
      */
     protected async _createRaw(requestParameters: ApiTriangle2dAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2dInput>> {
         const requestOptions = await this._createRequestOpts(requestParameters);
@@ -76,7 +77,8 @@ export class Triangle2dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * A new 2D triangle node
+     * Create a 2D triangle node with optional texture, origin and bitmap size.
+     * Create a 2D triangle node with optional texture, origin and bitmap size.
      */
     async create(triangle2dCreateRequest: Triangle2dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2dInput> {
         const response = await this._createRaw({ triangle2dCreateRequest: triangle2dCreateRequest }, initOverrides);

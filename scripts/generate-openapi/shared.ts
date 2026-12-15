@@ -45,9 +45,13 @@ export function writeSpec(): void {
     }
     return schema.description;
   };
+  const undocumented: string[] = [];
   for (const item of Object.values<any>(document.paths ?? {})) {
     for (const [method, operation] of Object.entries<any>(item)) {
       if (!operation || typeof operation !== 'object' || !operation.operationId) continue;
+      if (!operation.description || !String(operation.description).trim()) {
+        undocumented.push(operation.operationId);
+      }
       const response = operation.responses?.['200'];
       const body = operation.requestBody?.content?.['application/json']?.schema;
       const fallback =
@@ -59,6 +63,11 @@ export function writeSpec(): void {
       if (!operation.summary) operation.summary = fallback;
       if (method !== 'post') continue;
     }
+  }
+  if (undocumented.length > 0) {
+    throw new Error(
+      `openapi: missing dedicated Rust operation descriptions for: ${undocumented.join(', ')}`
+    );
   }
   for (const [name, schema] of Object.entries<any>(document.components?.schemas ?? {})) {
     if (!schema || typeof schema !== 'object') continue;

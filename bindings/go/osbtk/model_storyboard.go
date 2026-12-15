@@ -21,7 +21,7 @@ var _ MappedNullable = &Storyboard{}
 
 // Storyboard The whole storyboard, in draw order.
 type Storyboard struct {
-	// The layers/segments in draw order.
+	// The layers and groups in draw order.
 	Layers []StoryboardLayer `json:"layers"`
 }
 

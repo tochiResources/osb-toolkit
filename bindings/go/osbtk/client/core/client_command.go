@@ -24,7 +24,7 @@ func IsCommand(value any) bool {
 	return ok
 }
 
-// AlignCommands: The Command.alignCommands helper result
+// AlignCommands: Snap command times to a beat grid and quantize scalar values to a step.
 //
 // ctx: The request context.
 // options: A 2D command helper's typed input.
@@ -117,7 +117,7 @@ func (c *Command) AlignCommands(ctx context.Context, options osbClient.CommandHe
 	return value.Value, resp, nil
 }
 
-// ApplyBezier: The Command.applyBezier helper result
+// ApplyBezier: Re-ease command spans using a cubic-bezier control curve.
 //
 // ctx: The request context.
 // options: A 2D command helper's typed input.
@@ -210,7 +210,7 @@ func (c *Command) ApplyBezier(ctx context.Context, options osbClient.CommandHelp
 	return value.Value, resp, nil
 }
 
-// ApplyEasing: The Command.applyEasing helper result
+// ApplyEasing: Re-ease command spans using the requested easing function.
 //
 // ctx: The request context.
 // options: A 2D command helper's typed input.
@@ -303,7 +303,7 @@ func (c *Command) ApplyEasing(ctx context.Context, options osbClient.CommandHelp
 	return value.Value, resp, nil
 }
 
-// Call: The command helper result
+// Call: Dispatch a raw storyboard command helper by name.
 //
 // ctx: The request context.
 // options: A motion-graphics helper call: a helper `name` plus its input.
@@ -321,7 +321,7 @@ func (c *Command) Call(ctx context.Context, options osbClient.HelperOptions) (an
 	return value.Value, resp, nil
 }
 
-// DuplicateCommands: The Command.duplicateCommands helper result
+// DuplicateCommands: Clone a command set several times, shifting each copy by an offset in milliseconds.
 //
 // ctx: The request context.
 // options: A 2D command helper's typed input.
@@ -414,7 +414,7 @@ func (c *Command) DuplicateCommands(ctx context.Context, options osbClient.Comma
 	return value.Value, resp, nil
 }
 
-// FilterCommands: The Command.filterCommands helper result
+// FilterCommands: Keep only commands matching the kind or time range.
 //
 // ctx: The request context.
 // options: A 2D command helper's typed input.
@@ -507,7 +507,7 @@ func (c *Command) FilterCommands(ctx context.Context, options osbClient.CommandH
 	return value.Value, resp, nil
 }
 
-// FlattenCommands: The Command.flattenCommands helper result
+// FlattenCommands: Collapse commands to a single constant span using the chosen flatten mode.
 //
 // ctx: The request context.
 // options: A 2D command helper's typed input.
@@ -600,7 +600,7 @@ func (c *Command) FlattenCommands(ctx context.Context, options osbClient.Command
 	return value.Value, resp, nil
 }
 
-// MapCommands: The Command.mapCommands helper result
+// MapCommands: Map scalar command values through a scale and offset transform.
 //
 // ctx: The request context.
 // options: A 2D command helper's typed input.
@@ -693,7 +693,7 @@ func (c *Command) MapCommands(ctx context.Context, options osbClient.CommandHelp
 	return value.Value, resp, nil
 }
 
-// MergeCommands: The Command.mergeCommands helper result
+// MergeCommands: Merge adjacent continuous commands of the same kind within a tolerance.
 //
 // ctx: The request context.
 // options: A 2D command helper's typed input.
@@ -786,7 +786,7 @@ func (c *Command) MergeCommands(ctx context.Context, options osbClient.CommandHe
 	return value.Value, resp, nil
 }
 
-// QuantizeCommands: The Command.quantizeCommands helper result
+// QuantizeCommands: Round command times and scalar values to the requested steps.
 //
 // ctx: The request context.
 // options: A 2D command helper's typed input.
@@ -879,7 +879,7 @@ func (c *Command) QuantizeCommands(ctx context.Context, options osbClient.Comman
 	return value.Value, resp, nil
 }
 
-// RandomizeCommands: The Command.randomizeCommands helper result
+// RandomizeCommands: Add seeded jitter to command endpoint values within a range.
 //
 // ctx: The request context.
 // options: A 2D command helper's typed input.
@@ -972,7 +972,7 @@ func (c *Command) RandomizeCommands(ctx context.Context, options osbClient.Comma
 	return value.Value, resp, nil
 }
 
-// RemoveCommands: The Command.removeCommands helper result
+// RemoveCommands: Remove commands matching the kind or time range.
 //
 // ctx: The request context.
 // options: A 2D command helper's typed input.
@@ -1065,7 +1065,7 @@ func (c *Command) RemoveCommands(ctx context.Context, options osbClient.CommandH
 	return value.Value, resp, nil
 }
 
-// ReverseCommands: The Command.reverseCommands helper result
+// ReverseCommands: Reverse command order and values in time about a span.
 //
 // ctx: The request context.
 // options: A 2D command helper's typed input.
@@ -1158,7 +1158,7 @@ func (c *Command) ReverseCommands(ctx context.Context, options osbClient.Command
 	return value.Value, resp, nil
 }
 
-// ScaleCommands: The Command.scaleCommands helper result
+// ScaleCommands: Scale command times about an anchor by a factor.
 //
 // ctx: The request context.
 // options: A 2D command helper's typed input.
@@ -1251,7 +1251,7 @@ func (c *Command) ScaleCommands(ctx context.Context, options osbClient.CommandHe
 	return value.Value, resp, nil
 }
 
-// SelectCommands: The Command.selectCommands helper result
+// SelectCommands: Select commands matching a kind and/or time range without mutating the input.
 //
 // ctx: The request context.
 // options: A 2D command helper's typed input.
@@ -1344,7 +1344,7 @@ func (c *Command) SelectCommands(ctx context.Context, options osbClient.CommandH
 	return value.Value, resp, nil
 }
 
-// SetEasing: The Command.setEasing helper result
+// SetEasing: Set the easing function on every command in the set.
 //
 // ctx: The request context.
 // options: A 2D command helper's typed input.
@@ -1437,7 +1437,7 @@ func (c *Command) SetEasing(ctx context.Context, options osbClient.CommandHelper
 	return value.Value, resp, nil
 }
 
-// ShiftCommands: The Command.shiftCommands helper result
+// ShiftCommands: Shift every command's start and end time by a delta in milliseconds.
 //
 // ctx: The request context.
 // options: A 2D command helper's typed input.
@@ -1530,7 +1530,7 @@ func (c *Command) ShiftCommands(ctx context.Context, options osbClient.CommandHe
 	return value.Value, resp, nil
 }
 
-// SplitCommands: The Command.splitCommands helper result
+// SplitCommands: Split commands spanning a time into two linear pieces.
 //
 // ctx: The request context.
 // options: A 2D command helper's typed input.

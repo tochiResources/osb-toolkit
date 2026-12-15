@@ -11,16 +11,16 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// StoryboardLayer : A layer/segment with its sprites and samples.
+/// StoryboardLayer : A layer or group with its sprites and samples.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct StoryboardLayer {
-    /// The layer/segment identifier (`\"\"` for an anonymous segment).
+    /// The layer/group identifier (`\"\"` for an anonymous group).
     #[serde(rename = "identifier")]
     pub identifier: String,
-    /// The osu! layer this segment belongs to.
+    /// The osu! layer this layer or group belongs to.
     #[serde(rename = "osbLayer")]
     pub osb_layer: models::OsbLayer,
-    /// Whether the segment's children are emitted in reverse order.
+    /// Whether the group's children are emitted in reverse order.
     #[serde(rename = "reverseDepth")]
     pub reverse_depth: bool,
     /// The layer's sound samples.
@@ -32,7 +32,7 @@ pub struct StoryboardLayer {
 }
 
 impl StoryboardLayer {
-    /// A layer/segment with its sprites and samples.
+    /// A layer or group with its sprites and samples.
     pub fn new(
         identifier: String,
         osb_layer: models::OsbLayer,

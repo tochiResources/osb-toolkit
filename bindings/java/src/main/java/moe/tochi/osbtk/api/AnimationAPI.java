@@ -147,8 +147,8 @@ public class AnimationAPI {
     }
 
     /**
-     * The animation&#39;s effective end time in milliseconds
-     * 
+     * Return the effective end time of the animation sprite in milliseconds.
+     * Return the effective end time of the animation sprite in milliseconds.
      * @param handleRequest  (required)
      * @return ScalarResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -165,8 +165,8 @@ public class AnimationAPI {
     }
 
     /**
-     * The animation&#39;s effective end time in milliseconds
-     * 
+     * Return the effective end time of the animation sprite in milliseconds.
+     * Return the effective end time of the animation sprite in milliseconds.
      * @param handleRequest  (required)
      * @return ApiResponse&lt;ScalarResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -184,8 +184,8 @@ public class AnimationAPI {
     }
 
     /**
-     * The animation&#39;s effective end time in milliseconds (asynchronously)
-     * 
+     * Return the effective end time of the animation sprite in milliseconds. (asynchronously)
+     * Return the effective end time of the animation sprite in milliseconds.
      * @param handleRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -274,8 +274,8 @@ public class AnimationAPI {
     }
 
     /**
-     * The active animation frame
-     * 
+     * Return the frame index active at the requested time.
+     * Return the frame index active at the requested time.
      * @param spriteTimeRequest  (required)
      * @return FrameIndexResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -292,8 +292,8 @@ public class AnimationAPI {
     }
 
     /**
-     * The active animation frame
-     * 
+     * Return the frame index active at the requested time.
+     * Return the frame index active at the requested time.
      * @param spriteTimeRequest  (required)
      * @return ApiResponse&lt;FrameIndexResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -311,8 +311,8 @@ public class AnimationAPI {
     }
 
     /**
-     * The active animation frame (asynchronously)
-     * 
+     * Return the frame index active at the requested time. (asynchronously)
+     * Return the frame index active at the requested time.
      * @param spriteTimeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -401,8 +401,8 @@ public class AnimationAPI {
     }
 
     /**
-     * The animation sprite&#39;s initial state and animation metadata
-     * 
+     * Return the animation sprite&#39;s initial state and frame metadata.
+     * Return the animation sprite&#39;s initial state and frame metadata.
      * @param handleRequest  (required)
      * @return SpriteInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -419,8 +419,8 @@ public class AnimationAPI {
     }
 
     /**
-     * The animation sprite&#39;s initial state and animation metadata
-     * 
+     * Return the animation sprite&#39;s initial state and frame metadata.
+     * Return the animation sprite&#39;s initial state and frame metadata.
      * @param handleRequest  (required)
      * @return ApiResponse&lt;SpriteInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -438,8 +438,8 @@ public class AnimationAPI {
     }
 
     /**
-     * The animation sprite&#39;s initial state and animation metadata (asynchronously)
-     * 
+     * Return the animation sprite&#39;s initial state and frame metadata. (asynchronously)
+     * Return the animation sprite&#39;s initial state and frame metadata.
      * @param handleRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -528,8 +528,8 @@ public class AnimationAPI {
     }
 
     /**
-     * The duration of one animation loop in milliseconds
-     * 
+     * Return the duration of one complete animation loop in milliseconds.
+     * Return the duration of one complete animation loop in milliseconds.
      * @param handleRequest  (required)
      * @return ScalarResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -546,8 +546,8 @@ public class AnimationAPI {
     }
 
     /**
-     * The duration of one animation loop in milliseconds
-     * 
+     * Return the duration of one complete animation loop in milliseconds.
+     * Return the duration of one complete animation loop in milliseconds.
      * @param handleRequest  (required)
      * @return ApiResponse&lt;ScalarResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -565,8 +565,8 @@ public class AnimationAPI {
     }
 
     /**
-     * The duration of one animation loop in milliseconds (asynchronously)
-     * 
+     * Return the duration of one complete animation loop in milliseconds. (asynchronously)
+     * Return the duration of one complete animation loop in milliseconds.
      * @param handleRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -655,8 +655,8 @@ public class AnimationAPI {
     }
 
     /**
-     * The frame-numbered texture path at the time
-     * 
+     * Return the frame-numbered texture path active at the requested time.
+     * Return the frame-numbered texture path active at the requested time.
      * @param spriteTimeRequest  (required)
      * @return StringResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -673,8 +673,8 @@ public class AnimationAPI {
     }
 
     /**
-     * The frame-numbered texture path at the time
-     * 
+     * Return the frame-numbered texture path active at the requested time.
+     * Return the frame-numbered texture path active at the requested time.
      * @param spriteTimeRequest  (required)
      * @return ApiResponse&lt;StringResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -692,8 +692,8 @@ public class AnimationAPI {
     }
 
     /**
-     * The frame-numbered texture path at the time (asynchronously)
-     * 
+     * Return the frame-numbered texture path active at the requested time. (asynchronously)
+     * Return the frame-numbered texture path active at the requested time.
      * @param spriteTimeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

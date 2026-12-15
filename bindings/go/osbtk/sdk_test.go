@@ -119,7 +119,7 @@ func TestRuntime(t *testing.T) {
 	}
 }
 
-func TestSegments(t *testing.T) {
+func TestGroups(t *testing.T) {
 	generator, err := NewGenerator(640, 480)
 	if err != nil {
 		t.Fatal(err)
@@ -133,7 +133,7 @@ func TestSegments(t *testing.T) {
 	if _, err := group.CreateSprite("sb/group.png", OSBORIGIN_CENTRE); err != nil {
 		t.Fatal(err)
 	}
-	child, err := group.CreateSegment()
+	child, err := group.CreateGroup()
 	if err != nil {
 		t.Fatal(err)
 	}

@@ -25,7 +25,7 @@ class Procedural:
 
     @overload
     def generate(self, anchor: List[float], bitmapSize: Vector2, context: ProjectionContextInput, outDir: str, projection: SpriteProjectionInput, sourcePath: str) -> SpriteManifestResult:
-        """The generated sprite manifest
+        """Generate procedural sprite resources and return the manifest of written files.
 
         Args:
             anchor: The sprite anchor in local `0..1` space.
@@ -42,7 +42,7 @@ class Procedural:
 
     @overload
     def generate(self, options: SpriteGenerateOptions) -> SpriteManifestResult:
-        """The generated sprite manifest
+        """Generate procedural sprite resources and return the manifest of written files.
 
         Args:
             options: A `Procedural.generate` request.
@@ -53,7 +53,7 @@ class Procedural:
         ...
 
     def generate(self, *args: object, **kwargs: object) -> SpriteManifestResult:
-        """The generated sprite manifest
+        """Generate procedural sprite resources and return the manifest of written files.
 
         Returns:
             The generated sprite manifest

@@ -28,11 +28,11 @@ from pydantic_core import to_jsonable_python
 
 class StoryboardLayer(BaseModel):
     """
-    A layer/segment with its sprites and samples.
+    A layer or group with its sprites and samples.
     """ # noqa: E501
-    identifier: StrictStr = Field(description="The layer/segment identifier (`\"\"` for an anonymous segment).")
-    osb_layer: OsbLayer = Field(description="The osu! layer this segment belongs to.", alias="osbLayer")
-    reverse_depth: StrictBool = Field(description="Whether the segment's children are emitted in reverse order.", alias="reverseDepth")
+    identifier: StrictStr = Field(description="The layer/group identifier (`\"\"` for an anonymous group).")
+    osb_layer: OsbLayer = Field(description="The osu! layer this layer or group belongs to.", alias="osbLayer")
+    reverse_depth: StrictBool = Field(description="Whether the group's children are emitted in reverse order.", alias="reverseDepth")
     samples: List[StoryboardSample] = Field(description="The layer's sound samples.")
     sprites: List[StoryboardSprite] = Field(description="The layer's sprites, in creation order.")
     __properties: ClassVar[List[str]] = ["identifier", "osbLayer", "reverseDepth", "samples", "sprites"]

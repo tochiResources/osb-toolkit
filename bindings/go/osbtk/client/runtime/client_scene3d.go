@@ -24,7 +24,7 @@ func IsScene3d(value any) bool {
 	return ok
 }
 
-// AddChild: The updated scene
+// AddChild: Append a child node to a 3D scene and return the updated scene.
 //
 // ctx: The request context.
 // options: A `Scene3d.addChild` request: append a node to a scene's root list.
@@ -35,7 +35,7 @@ func (c *Scene3d) AddChild(ctx context.Context, options osbClient.Scene3dAddChil
 	return c.api.AddChild(ctx).Scene3dAddChildRequest(*body).Execute()
 }
 
-// CreateCamera: A new 3D camera value
+// CreateCamera: Create an empty 3D camera value of the requested kind.
 //
 // ctx: The request context.
 // options: A `Camera3d.create` request.
@@ -49,7 +49,7 @@ func (c *Scene3d) CreateCamera(ctx context.Context, options osbClient.Camera3dCr
 	return c.api.CreateCamera(ctx).Camera3dCreateRequest(*body).Execute()
 }
 
-// CreateLine: A new 3D line node
+// CreateLine: Create a 3D line node for a scene with optional thickness and bitmap size.
 //
 // ctx: The request context.
 // options: A `Line3d.create` request.
@@ -66,7 +66,7 @@ func (c *Scene3d) CreateLine(ctx context.Context, options osbClient.Line3dCreate
 	return c.api.CreateLine(ctx).Line3dCreateRequest(*body).Execute()
 }
 
-// CreateMesh: A new 3D mesh node
+// CreateMesh: Create a 3D mesh node for a scene with optional texture and bitmap size.
 //
 // ctx: The request context.
 // options: A `Mesh3d.create` request.
@@ -80,7 +80,7 @@ func (c *Scene3d) CreateMesh(ctx context.Context, options osbClient.Mesh3dCreate
 	return c.api.CreateMesh(ctx).Mesh3dCreateRequest(*body).Execute()
 }
 
-// CreateNode: A new 3D node
+// CreateNode: Create an empty 3D group node for a scene with optional layer and name.
 //
 // ctx: The request context.
 // options: A `Node3d.create` request: an empty group node.
@@ -97,7 +97,7 @@ func (c *Scene3d) CreateNode(ctx context.Context, options osbClient.Node3dCreate
 	return c.api.CreateNode(ctx).Node3dCreateRequest(*body).Execute()
 }
 
-// CreateSprite: A new 3D sprite node
+// CreateSprite: Create a 3D sprite node for a scene with a texture path and optional origin.
 //
 // ctx: The request context.
 // options: A `Scene3d.createSprite` request: a sprite node.
@@ -114,7 +114,7 @@ func (c *Scene3d) CreateSprite(ctx context.Context, options osbClient.Scene3dCre
 	return c.api.CreateSprite(ctx).Scene3dCreateSpriteRequest(*body).Execute()
 }
 
-// CreateTriangle: A new 3D triangle node
+// CreateTriangle: Create a 3D triangle node for a scene with a texture path and optional origin.
 //
 // ctx: The request context.
 // options: A `Triangle3d.create` request.
@@ -131,7 +131,7 @@ func (c *Scene3d) CreateTriangle(ctx context.Context, options osbClient.Triangle
 	return c.api.CreateTriangle(ctx).Triangle3dCreateRequest(*body).Execute()
 }
 
-// Generate: Baked command spans
+// Generate: Bake a 3D scene into a storyboard model with resolved command spans.
 //
 // ctx: The request context.
 // options: A `Scene3d.generate` request: a plain 3D scene.
@@ -142,7 +142,7 @@ func (c *Scene3d) Generate(ctx context.Context, options osbClient.Scene3dGenerat
 	return c.api.Generate(ctx).Scene3dGenerateRequest(*body).Execute()
 }
 
-// TimeRange: The scene's keyframed span
+// TimeRange: Return the 3D scene's keyframed time span.
 //
 // ctx: The request context.
 // options: A `Scene3d.timeRange` request: read a scene's keyframed span.

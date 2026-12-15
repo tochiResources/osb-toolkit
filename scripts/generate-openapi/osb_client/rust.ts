@@ -32,7 +32,7 @@ const rustOsbClientTags = [
 ] as const;
 
 /** The handle-bound runtime tags; their clients borrow a `Runtime`. */
-const rustRuntimeTags = ['Generator', 'Layer', 'Sprite'] as const;
+const rustRuntimeTags = ['Generator', 'Layer', 'Group', 'Sprite'] as const;
 
 function rustTypeName(property: OptionProperty): string {
   const inner =
@@ -87,6 +87,8 @@ function rustResultType(tag: string, op: Operation): string {
     case 'int':
     case 'layer':
       return 'i32';
+    case 'groupObject':
+      return "Group<'_>";
     case 'float':
       return 'f64';
     case 'string':
@@ -262,11 +264,14 @@ function rustRuntimeResultType(tag: string, op: Operation): string {
   if (tag === 'Generator' && op.name === 'controlPointAt') {
     return 'Option<models::ControlPoint>';
   }
-  if (tag === 'Layer' && (op.name === 'createSprite' || op.name === 'createAnimation')) {
+  if (
+    (tag === 'Layer' || tag === 'Group') &&
+    (op.name === 'createSprite' || op.name === 'createAnimation')
+  ) {
     return "Sprite<'_>";
   }
-  if (tag === 'Layer' && op.name === 'createSample') return '()';
-  if (tag === 'Layer' && op.name === 'createSegment') return "Layer<'_>";
+  if ((tag === 'Layer' || tag === 'Group') && op.name === 'createSample') return '()';
+  if ((tag === 'Layer' || tag === 'Group') && op.name === 'createGroup') return "Group<'_>";
   return rustResultType(tag, op);
 }
 
@@ -279,8 +284,27 @@ function rustRuntimeBody(tag: string, op: Operation): string {
       return 'self.runtime.exec(json!({ "op": "Generator.controlPointAt", "time": options.time }))';
     case 'Generator.importOsb':
       return 'let result: models::ImportOsbResult = self.runtime.exec(json!({ "op": "Generator.importOsb", "text": options.text }))?;\n        Ok(result.sprite_count)';
+    case 'Generator.createLayer':
+      return [
+        'let mut request = json!({ "op": "Generator.createLayer", "name": options.name });',
+        'if let Some(osb_layer) = options.osb_layer { request["osbLayer"] = json!(osb_layer); }',
+        'let result: models::LayerHandle = self.runtime.exec(request)?;',
+        'Ok(result.layer)',
+      ].join('\n');
+    case 'Generator.getLayer':
+      return [
+        'let mut request = json!({ "op": "Generator.getLayer", "name": options.name });',
+        'if let Some(osb_layer) = options.osb_layer { request["osbLayer"] = json!(osb_layer); }',
+        'let result: models::LayerHandle = self.runtime.exec(request)?;',
+        'Ok(result.layer)',
+      ].join('\n');
     case 'Generator.layerHandle':
-      return 'let result: models::LayerHandle = self.runtime.exec(json!({ "op": "Generator.layerHandle", "name": options.name }))?;\n        Ok(result.layer)';
+      return [
+        'let mut request = json!({ "op": "Generator.layerHandle", "name": options.name });',
+        'if let Some(osb_layer) = options.osb_layer { request["osbLayer"] = json!(osb_layer); }',
+        'let result: models::LayerHandle = self.runtime.exec(request)?;',
+        'Ok(result.layer)',
+      ].join('\n');
     case 'Generator.loadBeatmap':
       return 'self.runtime.exec(json!({ "op": "Generator.loadBeatmap", "text": options.text }))';
     case 'Generator.random':
@@ -296,7 +320,7 @@ function rustRuntimeBody(tag: string, op: Operation): string {
     case 'Layer.changePosition':
       return 'let _: models::OkResult = self.runtime.exec(json!({ "op": "Layer.changePosition", "layer": self.handle.layer, "osbLayer": options.osb_layer }))?;\n        Ok(())';
     case 'Layer.clean':
-      return 'let result: models::SegmentCleanResult = self.runtime.exec(json!({ "op": "Layer.clean", "layer": self.handle.layer }))?;\n        Ok(result.removed)';
+      return 'let result: models::GroupCleanResult = self.runtime.exec(json!({ "op": "Layer.clean", "layer": self.handle.layer }))?;\n        Ok(result.removed)';
     case 'Layer.createAnimation':
       return [
         'let handle: models::Handle = self.runtime.exec(json!({',
@@ -324,8 +348,8 @@ function rustRuntimeBody(tag: string, op: Operation): string {
         '        let _handle: models::SampleHandle = self.runtime.exec(request)?;',
         '        Ok(())',
       ].join('\n');
-    case 'Layer.createSegment':
-      return 'let handle: models::LayerHandle = self.runtime.exec(json!({ "op": "Layer.createSegment", "layer": self.handle.layer }))?;\n        Ok(Layer { runtime: &mut *self.runtime, handle })';
+    case 'Layer.createGroup':
+      return 'let handle: models::LayerHandle = self.runtime.exec(json!({ "op": "Layer.createGroup", "layer": self.handle.layer }))?;\n        Ok(Group { runtime: &mut *self.runtime, handle })';
     case 'Layer.createSprite':
       return [
         'let mut request = json!({',
@@ -340,7 +364,7 @@ function rustRuntimeBody(tag: string, op: Operation): string {
         '        Ok(Sprite { runtime: &mut *self.runtime, handle })',
       ].join('\n');
     case 'Layer.discard':
-      return 'let result: models::SegmentDiscardResult = self.runtime.exec(json!({ "op": "Layer.discard", "layer": self.handle.layer }))?;\n        Ok(result.layer_count)';
+      return 'let result: models::GroupDiscardResult = self.runtime.exec(json!({ "op": "Layer.discard", "layer": self.handle.layer }))?;\n        Ok(result.layer_count)';
     case 'Layer.discardSprite':
       return 'let result: models::BoolResult = self.runtime.exec(json!({ "op": "Layer.discardSprite", "layer": self.handle.layer, "sprite": sprite }))?;\n        Ok(result.value)';
     case 'Layer.indexes':
@@ -351,6 +375,140 @@ function rustRuntimeBody(tag: string, op: Operation): string {
       return 'let _: models::OkResult = self.runtime.exec(json!({ "op": "Layer.moveToTop", "layer": self.handle.layer }))?;\n        Ok(())';
     case 'Layer.reverseDepth':
       return 'let _: models::OkResult = self.runtime.exec(json!({ "op": "Layer.reverseDepth", "layer": self.handle.layer, "value": options.value }))?;\n        Ok(())';
+    case 'Group.addIndex':
+      return 'let _: models::OkResult = self.runtime.exec(json!({ "op": "Group.addIndex", "layer": self.handle.layer, "index": options.index }))?;\n        Ok(())';
+    case 'Group.changePosition':
+      return 'let _: models::OkResult = self.runtime.exec(json!({ "op": "Group.changePosition", "layer": self.handle.layer, "osbLayer": options.osb_layer }))?;\n        Ok(())';
+    case 'Group.clearAllCommands':
+      return [
+        'let mut request = json!({ "op": "Group.clearAllCommands", "layer": self.handle.layer });',
+        'if let Some(from_time) = options.from_time { request["fromTime"] = json!(from_time); }',
+        'if let Some(to_time) = options.to_time { request["toTime"] = json!(to_time); }',
+        'if let Some(clean_cut) = options.clean_cut { request["cleanCut"] = json!(clean_cut); }',
+        'let result: models::BoolResult = self.runtime.exec(request)?;',
+        'Ok(result.value)',
+      ].join('\n');
+    case 'Group.clearCommands':
+      return [
+        'let mut request = json!({ "op": "Group.clearCommands", "layer": self.handle.layer, "kind": options.kind });',
+        'if let Some(from_time) = options.from_time { request["fromTime"] = json!(from_time); }',
+        'if let Some(to_time) = options.to_time { request["toTime"] = json!(to_time); }',
+        'if let Some(clean_cut) = options.clean_cut { request["cleanCut"] = json!(clean_cut); }',
+        'let result: models::BoolResult = self.runtime.exec(request)?;',
+        'Ok(result.value)',
+      ].join('\n');
+    case 'Group.clean':
+      return 'let result: models::GroupCleanResult = self.runtime.exec(json!({ "op": "Group.clean", "layer": self.handle.layer }))?;\n        Ok(result.removed)';
+    case 'Group.command':
+      return [
+        'let mut request = json!({',
+        '            "op": "Group.command",',
+        '            "layer": self.handle.layer,',
+        '            "kind": options.kind,',
+        '            "startTime": options.start_time,',
+        '            "endTime": options.end_time,',
+        '            "easing": options.easing,',
+        '        });',
+        '        if let Some(start) = options.start { request["start"] = start; }',
+        '        if let Some(end) = options.end { request["end"] = end; }',
+        '        if let Some(parameter) = options.parameter { request["parameter"] = json!(parameter); }',
+        '        if let Some(cubic_bezier) = options.cubic_bezier { request["cubicBezier"] = json!(cubic_bezier); }',
+        '        let _: models::OkResult = self.runtime.exec(request)?;',
+        '        Ok(())',
+      ].join('\n');
+    case 'Group.commandStats':
+      return 'self.runtime.exec(json!({ "op": "Group.commandStats", "layer": self.handle.layer }))';
+    case 'Group.commands':
+      return 'self.runtime.exec(json!({ "op": "Group.commands", "layer": self.handle.layer }))';
+    case 'Group.createAnimation':
+      return [
+        'let handle: models::Handle = self.runtime.exec(json!({',
+        '            "op": "Group.createAnimation",',
+        '            "layerHandle": self.handle.layer,',
+        '            "path": options.path,',
+        '            "frames": options.frames,',
+        '            "frameDelay": options.frame_delay,',
+        '            "loopType": options.loop_type,',
+        '            "origin": options.origin,',
+        '            "position": options.position,',
+        '        }))?;',
+        '        Ok(Sprite { runtime: &mut *self.runtime, handle })',
+      ].join('\n');
+    case 'Group.createGroup':
+      return 'let handle: models::LayerHandle = self.runtime.exec(json!({ "op": "Group.createGroup", "layer": self.handle.layer }))?;\n        Ok(Group { runtime: &mut *self.runtime, handle })';
+    case 'Group.createSample':
+      return [
+        'let handle: models::SampleHandle = self.runtime.exec(json!({',
+        '            "op": "Group.createSample",',
+        '            "layerHandle": self.handle.layer,',
+        '            "path": options.path,',
+        '            "time": options.time,',
+        '            "volume": options.volume.unwrap_or(100.0),',
+        '        }))?;',
+        '        let _ = handle;',
+        '        Ok(())',
+      ].join('\n');
+    case 'Group.createSprite':
+      return [
+        'let mut request = json!({',
+        '            "op": "Group.createSprite",',
+        '            "layerHandle": self.handle.layer,',
+        '            "path": options.path,',
+        '            "origin": options.origin,',
+        '        });',
+        '        if let Some(position) = options.position { request["position"] = json!(position); }',
+        '        let handle: models::Handle = self.runtime.exec(request)?;',
+        '        Ok(Sprite { runtime: &mut *self.runtime, handle })',
+      ].join('\n');
+    case 'Group.discard':
+      return 'let result: models::GroupDiscardResult = self.runtime.exec(json!({ "op": "Group.discard", "layer": self.handle.layer }))?;\n        Ok(result.layer_count)';
+    case 'Group.discardSprite':
+      return 'let result: models::BoolResult = self.runtime.exec(json!({ "op": "Group.discardSprite", "layer": self.handle.layer, "sprite": sprite }))?;\n        Ok(result.value)';
+    case 'Group.indexes':
+      return 'self.runtime.exec(json!({ "op": "Group.indexes", "layer": self.handle.layer }))';
+    case 'Group.inScreenBounds':
+      return [
+        'let mut request = json!({',
+        '            "op": "Group.inScreenBounds",',
+        '            "layer": self.handle.layer,',
+        '            "time": options.time,',
+        '            "size": options.size,',
+        '        });',
+        '        if let Some(bounds) = options.bounds { request["bounds"] = json!(bounds); }',
+        '        if let Some(origin_offset) = options.origin_offset { request["originOffset"] = json!(origin_offset); }',
+        '        let result: models::BoolResult = self.runtime.exec(request)?;',
+        '        Ok(result.value)',
+      ].join('\n');
+    case 'Group.isActive':
+      return 'let result: models::BoolResult = self.runtime.exec(json!({ "op": "Group.isActive", "layer": self.handle.layer, "time": options.time }))?;\n        Ok(result.value)';
+    case 'Group.moveToBottom':
+      return 'let _: models::OkResult = self.runtime.exec(json!({ "op": "Group.moveToBottom", "layer": self.handle.layer }))?;\n        Ok(())';
+    case 'Group.moveToTop':
+      return 'let _: models::OkResult = self.runtime.exec(json!({ "op": "Group.moveToTop", "layer": self.handle.layer }))?;\n        Ok(())';
+    case 'Group.reverseDepth':
+      return 'let _: models::OkResult = self.runtime.exec(json!({ "op": "Group.reverseDepth", "layer": self.handle.layer, "value": options.value }))?;\n        Ok(())';
+    case 'Group.samples':
+      return 'self.runtime.exec(json!({ "op": "Group.samples", "layer": self.handle.layer }))';
+    case 'Group.setInitialState':
+      return [
+        'let mut request = json!({ "op": "Group.setInitialState", "layer": self.handle.layer });',
+        'if let Some(position) = options.position { request["position"] = json!(position); }',
+        'if let Some(scale) = options.scale { request["scale"] = json!(scale); }',
+        'if let Some(rotation) = options.rotation { request["rotation"] = json!(rotation); }',
+        'if let Some(opacity) = options.opacity { request["opacity"] = json!(opacity); }',
+        'if let Some(color) = options.color { request["color"] = json!(color); }',
+        'if let Some(anchor) = options.anchor { request["anchor"] = json!(anchor); }',
+        'if let Some(additive) = options.additive { request["additive"] = json!(additive); }',
+        'if let Some(flip_h) = options.flip_h { request["flipH"] = json!(flip_h); }',
+        'if let Some(flip_v) = options.flip_v { request["flipV"] = json!(flip_v); }',
+        'self.runtime.exec(request)',
+      ].join('\n');
+    case 'Group.sprites':
+      return 'self.runtime.exec(json!({ "op": "Group.sprites", "layer": self.handle.layer }))';
+    case 'Group.stateAt':
+      return 'self.runtime.exec(json!({ "op": "Group.stateAt", "layer": self.handle.layer, "time": options.time }))';
+    case 'Group.timeRange':
+      return 'self.runtime.exec(json!({ "op": "Group.timeRange", "layer": self.handle.layer }))';
     case 'Sprite.command':
       return [
         'let mut request = json!({',
@@ -420,7 +578,7 @@ function rustRuntimeMethod(tag: string, op: Operation, option: OptionModel | und
   const hasOptions = (option?.properties.length ?? 0) > 0;
   const doc = op.description ? `    /// ${op.description.replace(/\s+/g, ' ').trim()}\n` : '';
   const args =
-    tag === 'Layer' && op.body === 'HandleRequest'
+    (tag === 'Layer' || tag === 'Group') && op.body === 'HandleRequest'
       ? ', sprite: i32'
       : hasOptions
         ? `, options: ${option!.name}`
@@ -495,14 +653,15 @@ impl<'a> Sprite<'a> {
 ${methods}
 }`;
   }
-  return `/// The osb_client \`Layer\` client bound to a live runtime.
-pub struct Layer<'a> {
+  const label = tag === 'Group' ? 'group' : 'layer';
+  return `/// The osb_client \`${tag}\` client bound to a live runtime.
+pub struct ${tag}<'a> {
     runtime: &'a mut crate::Runtime,
     handle: models::LayerHandle,
 }
 
-impl<'a> Layer<'a> {
-    /// The segment's handle.
+impl<'a> ${tag}<'a> {
+    /// The ${label}'s handle.
     pub fn handle(&self) -> models::LayerHandle {
         self.handle.clone()
     }
@@ -574,7 +733,7 @@ export function emitRustOsbClient(): void {
 //! \`<X>Options\` inputs, mirroring the generated osb_client clients in the other SDKs.
 //!
 //! The stateless classes wrap \`crate::Client\`; [\`Runtime\`] owns a live
-//! [\`crate::Runtime\`] and exposes the handle-bound \`Generator\`, \`Layer\` and
+//! [\`crate::Runtime\`] and exposes the handle-bound \`Generator\`, \`Layer\`, \`Group\` and
 //! \`Sprite\` clients.
 
 use serde_json::{json, Value};
@@ -630,6 +789,42 @@ impl Runtime {
             runtime: &mut self.inner,
             handle,
         })
+    }
+
+    /// Resolves (or creates) a layer by name with an optional osu! layer
+    /// assignment and binds its handle.
+    pub fn layer_with_osb_layer(
+        &mut self,
+        name: &str,
+        osb_layer: Option<models::OsbLayer>,
+    ) -> Result<Layer<'_>, Error> {
+        let handle = self.inner.layer_handle_with_osb_layer(name, osb_layer)?;
+        Ok(Layer {
+            runtime: &mut self.inner,
+            handle,
+        })
+    }
+
+    /// Creates a new named layer assigned to an osu! layer, failing on
+    /// duplicate layer names, and binds its handle.
+    pub fn create_layer(
+        &mut self,
+        name: &str,
+        osb_layer: Option<models::OsbLayer>,
+    ) -> Result<Layer<'_>, Error> {
+        let handle = self.inner.create_layer(name, osb_layer)?;
+        Ok(Layer {
+            runtime: &mut self.inner,
+            handle,
+        })
+    }
+
+    /// Binds an existing group handle.
+    pub fn group(&mut self, handle: i32) -> Group<'_> {
+        Group {
+            runtime: &mut self.inner,
+            handle: models::LayerHandle { layer: handle },
+        }
     }
 
     /// Binds an existing layer/sprite pair.

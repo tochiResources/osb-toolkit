@@ -144,8 +144,8 @@ public class ImageAPI {
     }
 
     /**
-     * The image&#39;s metadata
-     * 
+     * Read an image&#39;s dimensions and format metadata from a file path.
+     * Read an image&#39;s dimensions and format metadata from a file path.
      * @param pathRequest  (required)
      * @return ImageInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -162,8 +162,8 @@ public class ImageAPI {
     }
 
     /**
-     * The image&#39;s metadata
-     * 
+     * Read an image&#39;s dimensions and format metadata from a file path.
+     * Read an image&#39;s dimensions and format metadata from a file path.
      * @param pathRequest  (required)
      * @return ApiResponse&lt;ImageInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -181,8 +181,8 @@ public class ImageAPI {
     }
 
     /**
-     * The image&#39;s metadata (asynchronously)
-     * 
+     * Read an image&#39;s dimensions and format metadata from a file path. (asynchronously)
+     * Read an image&#39;s dimensions and format metadata from a file path.
      * @param pathRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -271,8 +271,8 @@ public class ImageAPI {
     }
 
     /**
-     * The processed image&#39;s metadata
-     * 
+     * Apply image filters, transforms and effects and write the result to an output path.
+     * Apply image filters, transforms and effects and write the result to an output path.
      * @param imageProcessRequest  (required)
      * @return ImageInfo
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -289,8 +289,8 @@ public class ImageAPI {
     }
 
     /**
-     * The processed image&#39;s metadata
-     * 
+     * Apply image filters, transforms and effects and write the result to an output path.
+     * Apply image filters, transforms and effects and write the result to an output path.
      * @param imageProcessRequest  (required)
      * @return ApiResponse&lt;ImageInfo&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -308,8 +308,8 @@ public class ImageAPI {
     }
 
     /**
-     * The processed image&#39;s metadata (asynchronously)
-     * 
+     * Apply image filters, transforms and effects and write the result to an output path. (asynchronously)
+     * Apply image filters, transforms and effects and write the result to an output path.
      * @param imageProcessRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

@@ -37,7 +37,9 @@ func (r Mesh3dAPICreateRequest) Execute() (*Node3dInput, *http.Response, error) 
 }
 
 /*
-Create A new 3D mesh node
+Create Create a 3D mesh node with optional name, texture, origin and bitmap size.
+
+Create a 3D mesh node with optional name, texture, origin and bitmap size.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Mesh3dAPICreateRequest

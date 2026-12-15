@@ -37,7 +37,9 @@ func (r ColorAPIAdjustHueRequest) Execute() (*HelperResult, *http.Response, erro
 }
 
 /*
-AdjustHue The Color.adjustHue helper result
+AdjustHue Rotate a color's HSL hue by the given angle in degrees.
+
+Rotate a color's HSL hue by the given angle in degrees.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ColorAPIAdjustHueRequest
@@ -146,7 +148,9 @@ func (r ColorAPIApplyRequest) Execute() (*HelperResult, *http.Response, error) {
 }
 
 /*
-Apply The Color.apply helper result
+Apply Apply a named color operation to a single color.
+
+Apply a named color operation to a single color.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ColorAPIApplyRequest
@@ -255,7 +259,9 @@ func (r ColorAPIApplyChannelRequest) Execute() (*HelperResult, *http.Response, e
 }
 
 /*
-ApplyChannel The Color.applyChannel helper result
+ApplyChannel Apply a named color operation to every keyframe in a color channel.
+
+Apply a named color operation to every keyframe in a color channel.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ColorAPIApplyChannelRequest
@@ -364,7 +370,9 @@ func (r ColorAPICallRequest) Execute() (*HelperResult, *http.Response, error) {
 }
 
 /*
-Call The color helper result
+Call Dispatch a raw color helper by name.
+
+Dispatch a raw color helper by name.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ColorAPICallRequest
@@ -473,7 +481,9 @@ func (r ColorAPIComplementRequest) Execute() (*HelperResult, *http.Response, err
 }
 
 /*
-Complement The Color.complement helper result
+Complement Return the color with its HSL hue rotated by 180 degrees.
+
+Return the color with its HSL hue rotated by 180 degrees.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ColorAPIComplementRequest
@@ -582,7 +592,9 @@ func (r ColorAPIDarkenRequest) Execute() (*HelperResult, *http.Response, error) 
 }
 
 /*
-Darken The Color.darken helper result
+Darken Reduce a color's HSL lightness by the given amount.
+
+Reduce a color's HSL lightness by the given amount.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ColorAPIDarkenRequest
@@ -691,7 +703,9 @@ func (r ColorAPIDesaturateRequest) Execute() (*HelperResult, *http.Response, err
 }
 
 /*
-Desaturate The Color.desaturate helper result
+Desaturate Reduce a color's HSL saturation by the given amount.
+
+Reduce a color's HSL saturation by the given amount.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ColorAPIDesaturateRequest
@@ -800,7 +814,9 @@ func (r ColorAPIFadeRequest) Execute() (*HelperResult, *http.Response, error) {
 }
 
 /*
-Fade The Color.fade helper result
+Fade Set a color's alpha channel to the given alpha value.
+
+Set a color's alpha channel to the given alpha value.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ColorAPIFadeRequest
@@ -909,7 +925,9 @@ func (r ColorAPIFadeInRequest) Execute() (*HelperResult, *http.Response, error) 
 }
 
 /*
-FadeIn The Color.fadeIn helper result
+FadeIn Raise a color's alpha channel by the given amount.
+
+Raise a color's alpha channel by the given amount.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ColorAPIFadeInRequest
@@ -1018,7 +1036,9 @@ func (r ColorAPIFadeOutRequest) Execute() (*HelperResult, *http.Response, error)
 }
 
 /*
-FadeOut The Color.fadeOut helper result
+FadeOut Lower a color's alpha channel by the given amount.
+
+Lower a color's alpha channel by the given amount.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ColorAPIFadeOutRequest
@@ -1127,7 +1147,9 @@ func (r ColorAPIFromSpaceRequest) Execute() (*HelperResult, *http.Response, erro
 }
 
 /*
-FromSpace The Color.fromSpace helper result
+FromSpace Convert an (x, y, z, w) tuple from the chosen color space back to a color.
+
+Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ColorAPIFromSpaceRequest
@@ -1236,7 +1258,9 @@ func (r ColorAPIGradientRequest) Execute() (*HelperResult, *http.Response, error
 }
 
 /*
-Gradient The Color.gradient helper result
+Gradient Sample a multi-stop gradient at a normalized time in the chosen color space.
+
+Sample a multi-stop gradient at a normalized time in the chosen color space.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ColorAPIGradientRequest
@@ -1345,7 +1369,9 @@ func (r ColorAPIGradientChannelRequest) Execute() (*HelperResult, *http.Response
 }
 
 /*
-GradientChannel The Color.gradientChannel helper result
+GradientChannel Build a color keyframe channel by sampling a gradient across a time range.
+
+Build a color keyframe channel by sampling a gradient across a time range.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ColorAPIGradientChannelRequest
@@ -1454,7 +1480,9 @@ func (r ColorAPIGrayscaleRequest) Execute() (*HelperResult, *http.Response, erro
 }
 
 /*
-Grayscale The Color.grayscale helper result
+Grayscale Drop HSL saturation to zero while preserving lightness and alpha.
+
+Drop HSL saturation to zero while preserving lightness and alpha.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ColorAPIGrayscaleRequest
@@ -1563,7 +1591,9 @@ func (r ColorAPIInvertRequest) Execute() (*HelperResult, *http.Response, error) 
 }
 
 /*
-Invert The Color.invert helper result
+Invert Invert RGB channels while keeping alpha unchanged.
+
+Invert RGB channels while keeping alpha unchanged.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ColorAPIInvertRequest
@@ -1672,7 +1702,9 @@ func (r ColorAPILightenRequest) Execute() (*HelperResult, *http.Response, error)
 }
 
 /*
-Lighten The Color.lighten helper result
+Lighten Raise a color's HSL lightness by the given amount.
+
+Raise a color's HSL lightness by the given amount.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ColorAPILightenRequest
@@ -1781,7 +1813,9 @@ func (r ColorAPIMixRequest) Execute() (*HelperResult, *http.Response, error) {
 }
 
 /*
-Mix The Color.mix helper result
+Mix Blend two colors using a weighted mix that accounts for alpha.
+
+Blend two colors using a weighted mix that accounts for alpha.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ColorAPIMixRequest
@@ -1890,7 +1924,9 @@ func (r ColorAPIOffsetRequest) Execute() (*HelperResult, *http.Response, error) 
 }
 
 /*
-Offset The Color.offset helper result
+Offset Add a per-component (x, y, z, w) delta to a color in the chosen color space.
+
+Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ColorAPIOffsetRequest
@@ -1999,7 +2035,9 @@ func (r ColorAPIOffsetChannelRequest) Execute() (*HelperResult, *http.Response, 
 }
 
 /*
-OffsetChannel The Color.offsetChannel helper result
+OffsetChannel Offset every keyframe in a color channel by a per-component delta.
+
+Offset every keyframe in a color channel by a per-component delta.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ColorAPIOffsetChannelRequest
@@ -2108,7 +2146,9 @@ func (r ColorAPIOpacifyRequest) Execute() (*HelperResult, *http.Response, error)
 }
 
 /*
-Opacify The Color.opacify helper result
+Opacify Increase a color's alpha channel by the given amount.
+
+Increase a color's alpha channel by the given amount.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ColorAPIOpacifyRequest
@@ -2217,7 +2257,9 @@ func (r ColorAPIRandomizeRequest) Execute() (*HelperResult, *http.Response, erro
 }
 
 /*
-Randomize The Color.randomize helper result
+Randomize Jitter a color's components within seeded per-component ranges in the chosen space.
+
+Jitter a color's components within seeded per-component ranges in the chosen space.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ColorAPIRandomizeRequest
@@ -2326,7 +2368,9 @@ func (r ColorAPIRandomizeChannelRequest) Execute() (*HelperResult, *http.Respons
 }
 
 /*
-RandomizeChannel The Color.randomizeChannel helper result
+RandomizeChannel Jitter every keyframe of a color channel within seeded per-component ranges.
+
+Jitter every keyframe of a color channel within seeded per-component ranges.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ColorAPIRandomizeChannelRequest
@@ -2435,7 +2479,9 @@ func (r ColorAPIRotateHueRequest) Execute() (*HelperResult, *http.Response, erro
 }
 
 /*
-RotateHue The Color.rotateHue helper result
+RotateHue Rotate a color's HSL hue by the given angle in degrees.
+
+Rotate a color's HSL hue by the given angle in degrees.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ColorAPIRotateHueRequest
@@ -2544,7 +2590,9 @@ func (r ColorAPISaturateRequest) Execute() (*HelperResult, *http.Response, error
 }
 
 /*
-Saturate The Color.saturate helper result
+Saturate Raise a color's HSL saturation by the given amount.
+
+Raise a color's HSL saturation by the given amount.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ColorAPISaturateRequest
@@ -2653,7 +2701,9 @@ func (r ColorAPIScaleRequest) Execute() (*HelperResult, *http.Response, error) {
 }
 
 /*
-Scale The Color.scale helper result
+Scale Multiply a color's components by a per-component factor in the chosen color space.
+
+Multiply a color's components by a per-component factor in the chosen color space.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ColorAPIScaleRequest
@@ -2762,7 +2812,9 @@ func (r ColorAPIScaleChannelRequest) Execute() (*HelperResult, *http.Response, e
 }
 
 /*
-ScaleChannel The Color.scaleChannel helper result
+ScaleChannel Multiply every keyframe of a color channel by a per-component factor.
+
+Multiply every keyframe of a color channel by a per-component factor.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ColorAPIScaleChannelRequest
@@ -2871,7 +2923,9 @@ func (r ColorAPISetComponentRequest) Execute() (*HelperResult, *http.Response, e
 }
 
 /*
-SetComponent The Color.setComponent helper result
+SetComponent Replace one component of a color in the chosen color space.
+
+Replace one component of a color in the chosen color space.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ColorAPISetComponentRequest
@@ -2980,7 +3034,9 @@ func (r ColorAPIShadeRequest) Execute() (*HelperResult, *http.Response, error) {
 }
 
 /*
-Shade The Color.shade helper result
+Shade Mix a color toward black by the given weight.
+
+Mix a color toward black by the given weight.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ColorAPIShadeRequest
@@ -3089,7 +3145,9 @@ func (r ColorAPITintRequest) Execute() (*HelperResult, *http.Response, error) {
 }
 
 /*
-Tint The Color.tint helper result
+Tint Mix a color toward white by the given weight.
+
+Mix a color toward white by the given weight.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ColorAPITintRequest
@@ -3198,7 +3256,9 @@ func (r ColorAPIToSpaceRequest) Execute() (*HelperResult, *http.Response, error)
 }
 
 /*
-ToSpace The Color.toSpace helper result
+ToSpace Convert a color to an (x, y, z, w) tuple in the chosen color space.
+
+Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ColorAPIToSpaceRequest
@@ -3307,7 +3367,9 @@ func (r ColorAPITransparentizeRequest) Execute() (*HelperResult, *http.Response,
 }
 
 /*
-Transparentize The Color.transparentize helper result
+Transparentize Decrease a color's alpha channel by the given amount.
+
+Decrease a color's alpha channel by the given amount.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ColorAPITransparentizeRequest
@@ -3416,7 +3478,9 @@ func (r ColorAPIWithAlphaRequest) Execute() (*HelperResult, *http.Response, erro
 }
 
 /*
-WithAlpha The Color.withAlpha helper result
+WithAlpha Return a color with its alpha channel set to the given value.
+
+Return a color with its alpha channel set to the given value.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ColorAPIWithAlphaRequest

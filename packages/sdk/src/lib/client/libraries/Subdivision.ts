@@ -23,7 +23,7 @@ export class Subdivision {
     }
 
     /**
-     * The subdivision cells
+     * Subdivide a sprite into cells across a grid for rendering or spatial indexing.
      *
      * @param anchor The sprite anchor in local `0..1` space.
      * @param bitmapSize The source bitmap size.
@@ -34,7 +34,7 @@ export class Subdivision {
      */
     async sprite(anchor: number[], bitmapSize: Vector2, context: ProjectionContextInput, projection: SpriteProjectionInput): Promise<SubdivisionResult>;
     /**
-     * The subdivision cells
+     * Subdivide a sprite into cells across a grid for rendering or spatial indexing.
      *
      * @param options A `Subdivision.sprite` request.
      *
@@ -42,7 +42,7 @@ export class Subdivision {
      */
     async sprite(options: SubdivisionOptions): Promise<SubdivisionResult>;
     /**
-     * The subdivision cells
+     * Subdivide a sprite into cells across a grid for rendering or spatial indexing.
      *
      * @param options A `Subdivision.sprite` request.
      *

@@ -53,8 +53,9 @@ class LoopAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> LoopDetectResult:
-        """The detected loop period, if any
+        """Detect a repeating loop period in a channel or sample sequence.
 
+        Detect a repeating loop period in a channel or sample sequence.
 
         :param loop_detect_request: (required)
         :type loop_detect_request: LoopDetectRequest
@@ -119,8 +120,9 @@ class LoopAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[LoopDetectResult]:
-        """The detected loop period, if any
+        """Detect a repeating loop period in a channel or sample sequence.
 
+        Detect a repeating loop period in a channel or sample sequence.
 
         :param loop_detect_request: (required)
         :type loop_detect_request: LoopDetectRequest
@@ -185,8 +187,9 @@ class LoopAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The detected loop period, if any
+        """Detect a repeating loop period in a channel or sample sequence.
 
+        Detect a repeating loop period in a channel or sample sequence.
 
         :param loop_detect_request: (required)
         :type loop_detect_request: LoopDetectRequest

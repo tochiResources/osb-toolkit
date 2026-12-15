@@ -37,7 +37,9 @@ func (r ImageGenAPIPackAtlasRequest) Execute() (*AtlasResult, *http.Response, er
 }
 
 /*
-PackAtlas The packed atlas
+PackAtlas Pack frame images into a sprite atlas and return its frames and output metadata.
+
+Pack frame images into a sprite atlas and return its frames and output metadata.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ImageGenAPIPackAtlasRequest
@@ -146,7 +148,9 @@ func (r ImageGenAPIRenderShapesRequest) Execute() (*ImageInfo, *http.Response, e
 }
 
 /*
-RenderShapes The rendered image's metadata
+RenderShapes Render vector shapes into an image and return its dimensions and metadata.
+
+Render vector shapes into an image and return its dimensions and metadata.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return ImageGenAPIRenderShapesRequest

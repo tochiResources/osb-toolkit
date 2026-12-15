@@ -42,7 +42,7 @@ public final class Media {
     }
 
     /**
-     * The encoded video's metadata
+     * Encode an image sequence into a video file and return its media metadata.
      *
      * @param inputPattern The input filename pattern (e.g. `frames/frame_%04d.png`).
      * @param output The output video path.
@@ -55,7 +55,7 @@ public final class Media {
     }
 
     /**
-     * The encoded video's metadata
+     * Encode an image sequence into a video file and return its media metadata.
      *
      * @param inputPattern The input filename pattern (e.g. `frames/frame_%04d.png`).
      * @param output The output video path.
@@ -69,7 +69,7 @@ public final class Media {
     }
 
     /**
-     * The encoded video's metadata
+     * Encode an image sequence into a video file and return its media metadata.
      *
      * @param inputPattern The input filename pattern (e.g. `frames/frame_%04d.png`).
      * @param output The output video path.
@@ -84,7 +84,7 @@ public final class Media {
     }
 
     /**
-     * The encoded video's metadata
+     * Encode an image sequence into a video file and return its media metadata.
      *
      * @param inputPattern The input filename pattern (e.g. `frames/frame_%04d.png`).
      * @param output The output video path.
@@ -100,7 +100,7 @@ public final class Media {
     }
 
     /**
-     * The encoded video's metadata
+     * Encode an image sequence into a video file and return its media metadata.
      *
      * @param options An image-sequence encoding request (frames -> video).
      *
@@ -117,7 +117,7 @@ public final class Media {
     }
 
     /**
-     * The exported video's metadata
+     * Render storyboard text or a model into a video file and return its media metadata.
      *
      * @param height The output height in pixels.
      * @param output The output video path.
@@ -132,7 +132,7 @@ public final class Media {
     }
 
     /**
-     * The exported video's metadata
+     * Render storyboard text or a model into a video file and return its media metadata.
      *
      * @param height The output height in pixels.
      * @param output The output video path.
@@ -148,7 +148,7 @@ public final class Media {
     }
 
     /**
-     * The exported video's metadata
+     * Render storyboard text or a model into a video file and return its media metadata.
      *
      * @param height The output height in pixels.
      * @param output The output video path.
@@ -165,7 +165,7 @@ public final class Media {
     }
 
     /**
-     * The exported video's metadata
+     * Render storyboard text or a model into a video file and return its media metadata.
      *
      * @param height The output height in pixels.
      * @param output The output video path.
@@ -183,7 +183,7 @@ public final class Media {
     }
 
     /**
-     * The exported video's metadata
+     * Render storyboard text or a model into a video file and return its media metadata.
      *
      * @param height The output height in pixels.
      * @param output The output video path.
@@ -202,7 +202,7 @@ public final class Media {
     }
 
     /**
-     * The exported video's metadata
+     * Render storyboard text or a model into a video file and return its media metadata.
      *
      * @param height The output height in pixels.
      * @param output The output video path.
@@ -222,7 +222,7 @@ public final class Media {
     }
 
     /**
-     * The exported video's metadata
+     * Render storyboard text or a model into a video file and return its media metadata.
      *
      * @param height The output height in pixels.
      * @param output The output video path.
@@ -243,7 +243,7 @@ public final class Media {
     }
 
     /**
-     * The exported video's metadata
+     * Render storyboard text or a model into a video file and return its media metadata.
      *
      * @param height The output height in pixels.
      * @param output The output video path.
@@ -265,7 +265,7 @@ public final class Media {
     }
 
     /**
-     * The exported video's metadata
+     * Render storyboard text or a model into a video file and return its media metadata.
      *
      * @param height The output height in pixels.
      * @param output The output video path.
@@ -288,7 +288,7 @@ public final class Media {
     }
 
     /**
-     * The exported video's metadata
+     * Render storyboard text or a model into a video file and return its media metadata.
      *
      * @param options A storyboard-to-video export request.
      *
@@ -312,7 +312,7 @@ public final class Media {
     }
 
     /**
-     * Acknowledged
+     * Extract the audio track from a media file to the requested output path.
      *
      * @param input The input media path.
      * @param output The output audio path (its extension selects the format).
@@ -322,7 +322,7 @@ public final class Media {
     }
 
     /**
-     * Acknowledged
+     * Extract the audio track from a media file to the requested output path.
      *
      * @param options An audio-extraction request (media -> audio file).
      */
@@ -333,7 +333,7 @@ public final class Media {
     }
 
     /**
-     * The extracted frame count
+     * Extract image frames from a video file and return the frame count.
      *
      * @param input The input media path.
      * @param outputDir The directory to write frames into.
@@ -345,7 +345,7 @@ public final class Media {
     }
 
     /**
-     * The extracted frame count
+     * Extract image frames from a video file and return the frame count.
      *
      * @param input The input media path.
      * @param outputDir The directory to write frames into.
@@ -358,7 +358,7 @@ public final class Media {
     }
 
     /**
-     * The extracted frame count
+     * Extract image frames from a video file and return the frame count.
      *
      * @param input The input media path.
      * @param outputDir The directory to write frames into.
@@ -372,7 +372,7 @@ public final class Media {
     }
 
     /**
-     * The extracted frame count
+     * Extract image frames from a video file and return the frame count.
      *
      * @param input The input media path.
      * @param outputDir The directory to write frames into.
@@ -387,7 +387,7 @@ public final class Media {
     }
 
     /**
-     * The extracted frame count
+     * Extract image frames from a video file and return the frame count.
      *
      * @param input The input media path.
      * @param outputDir The directory to write frames into.
@@ -403,7 +403,7 @@ public final class Media {
     }
 
     /**
-     * The extracted frame count
+     * Extract image frames from a video file and return the frame count.
      *
      * @param input The input media path.
      * @param outputDir The directory to write frames into.
@@ -420,7 +420,7 @@ public final class Media {
     }
 
     /**
-     * The extracted frame count
+     * Extract image frames from a video file and return the frame count.
      *
      * @param input The input media path.
      * @param outputDir The directory to write frames into.
@@ -438,7 +438,7 @@ public final class Media {
     }
 
     /**
-     * The extracted frame count
+     * Extract image frames from a video file and return the frame count.
      *
      * @param input The input media path.
      * @param outputDir The directory to write frames into.
@@ -457,7 +457,7 @@ public final class Media {
     }
 
     /**
-     * The extracted frame count
+     * Extract image frames from a video file and return the frame count.
      *
      * @param options A frame-extraction request (video -> image sequence).
      *
@@ -477,7 +477,7 @@ public final class Media {
     }
 
     /**
-     * The media metadata
+     * Read a media file's container, stream and duration metadata.
      *
      * @param path The input file path.
      *
@@ -488,7 +488,7 @@ public final class Media {
     }
 
     /**
-     * The media metadata
+     * Read a media file's container, stream and duration metadata.
      *
      * @param options A request carrying a single file path.
      *

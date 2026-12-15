@@ -48,7 +48,7 @@ class Sprite:
 
     @overload
     def clear_all_commands(self) -> bool:
-        """Whether any commands were cleared
+        """Remove all commands from the sprite and report whether any were cleared.
 
         Returns:
             Whether any commands were cleared
@@ -57,7 +57,7 @@ class Sprite:
 
     @overload
     def clear_all_commands(self, cleanCut: Optional[bool]) -> bool:
-        """Whether any commands were cleared
+        """Remove all commands from the sprite and report whether any were cleared.
 
         Args:
             cleanCut: Split/trim overlapping commands at the cut boundaries (default `true`).
@@ -69,7 +69,7 @@ class Sprite:
 
     @overload
     def clear_all_commands(self, cleanCut: Optional[bool], fromTime: Optional[float]) -> bool:
-        """Whether any commands were cleared
+        """Remove all commands from the sprite and report whether any were cleared.
 
         Args:
             cleanCut: Split/trim overlapping commands at the cut boundaries (default `true`).
@@ -82,7 +82,7 @@ class Sprite:
 
     @overload
     def clear_all_commands(self, cleanCut: Optional[bool], fromTime: Optional[float], toTime: Optional[float]) -> bool:
-        """Whether any commands were cleared
+        """Remove all commands from the sprite and report whether any were cleared.
 
         Args:
             cleanCut: Split/trim overlapping commands at the cut boundaries (default `true`).
@@ -96,7 +96,7 @@ class Sprite:
 
     @overload
     def clear_all_commands(self, options: SpriteClearOptions) -> bool:
-        """Whether any commands were cleared
+        """Remove all commands from the sprite and report whether any were cleared.
 
         Args:
             options: Clear all commands on a sprite, optionally within a time range.
@@ -107,7 +107,7 @@ class Sprite:
         ...
 
     def clear_all_commands(self, *args: object, **kwargs: object) -> bool:
-        """Whether any commands were cleared
+        """Remove all commands from the sprite and report whether any were cleared.
 
         Returns:
             Whether any commands were cleared
@@ -117,7 +117,7 @@ class Sprite:
 
     @overload
     def clear_commands(self, kind: StoryboardCommandKind) -> bool:
-        """Whether any commands were cleared
+        """Clear sprite commands matching a kind, time range or selector.
 
         Args:
             kind: The command kind to clear.
@@ -129,7 +129,7 @@ class Sprite:
 
     @overload
     def clear_commands(self, kind: StoryboardCommandKind, cleanCut: Optional[bool]) -> bool:
-        """Whether any commands were cleared
+        """Clear sprite commands matching a kind, time range or selector.
 
         Args:
             kind: The command kind to clear.
@@ -142,7 +142,7 @@ class Sprite:
 
     @overload
     def clear_commands(self, kind: StoryboardCommandKind, cleanCut: Optional[bool], fromTime: Optional[float]) -> bool:
-        """Whether any commands were cleared
+        """Clear sprite commands matching a kind, time range or selector.
 
         Args:
             kind: The command kind to clear.
@@ -156,7 +156,7 @@ class Sprite:
 
     @overload
     def clear_commands(self, kind: StoryboardCommandKind, cleanCut: Optional[bool], fromTime: Optional[float], toTime: Optional[float]) -> bool:
-        """Whether any commands were cleared
+        """Clear sprite commands matching a kind, time range or selector.
 
         Args:
             kind: The command kind to clear.
@@ -171,7 +171,7 @@ class Sprite:
 
     @overload
     def clear_commands(self, options: SpriteClearCommandsOptions) -> bool:
-        """Whether any commands were cleared
+        """Clear sprite commands matching a kind, time range or selector.
 
         Args:
             options: Clear commands of one kind on a sprite, optionally within a time range.
@@ -182,7 +182,7 @@ class Sprite:
         ...
 
     def clear_commands(self, *args: object, **kwargs: object) -> bool:
-        """Whether any commands were cleared
+        """Clear sprite commands matching a kind, time range or selector.
 
         Returns:
             Whether any commands were cleared
@@ -192,7 +192,7 @@ class Sprite:
 
     @overload
     def command(self, kind: str, startTime: float, endTime: float, easing: Easing) -> None:
-        """Acknowledged
+        """Append a typed sprite command such as move, scale, fade or parameter.
 
         Args:
             kind: The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
@@ -207,7 +207,7 @@ class Sprite:
 
     @overload
     def command(self, kind: str, startTime: float, endTime: float, easing: Easing, start: Optional[Any]) -> None:
-        """Acknowledged
+        """Append a typed sprite command such as move, scale, fade or parameter.
 
         Args:
             kind: The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
@@ -223,7 +223,7 @@ class Sprite:
 
     @overload
     def command(self, kind: str, startTime: float, endTime: float, easing: Easing, start: Optional[Any], end: Optional[Any]) -> None:
-        """Acknowledged
+        """Append a typed sprite command such as move, scale, fade or parameter.
 
         Args:
             kind: The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
@@ -240,7 +240,7 @@ class Sprite:
 
     @overload
     def command(self, kind: str, startTime: float, endTime: float, easing: Easing, start: Optional[Any], end: Optional[Any], parameter: Optional[ParameterType]) -> None:
-        """Acknowledged
+        """Append a typed sprite command such as move, scale, fade or parameter.
 
         Args:
             kind: The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
@@ -258,7 +258,7 @@ class Sprite:
 
     @overload
     def command(self, kind: str, startTime: float, endTime: float, easing: Easing, start: Optional[Any], end: Optional[Any], parameter: Optional[ParameterType], cubicBezier: Optional[List[float]]) -> None:
-        """Acknowledged
+        """Append a typed sprite command such as move, scale, fade or parameter.
 
         Args:
             kind: The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
@@ -277,7 +277,7 @@ class Sprite:
 
     @overload
     def command(self, kind: str, startTime: float, endTime: float, easing: Easing, start: Optional[Any], end: Optional[Any], parameter: Optional[ParameterType], cubicBezier: Optional[List[float]], endValue: Optional[CommandValue]) -> None:
-        """Acknowledged
+        """Append a typed sprite command such as move, scale, fade or parameter.
 
         Args:
             kind: The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
@@ -297,7 +297,7 @@ class Sprite:
 
     @overload
     def command(self, kind: str, startTime: float, endTime: float, easing: Easing, start: Optional[Any], end: Optional[Any], parameter: Optional[ParameterType], cubicBezier: Optional[List[float]], endValue: Optional[CommandValue], startValue: Optional[CommandValue]) -> None:
-        """Acknowledged
+        """Append a typed sprite command such as move, scale, fade or parameter.
 
         Args:
             kind: The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
@@ -318,7 +318,7 @@ class Sprite:
 
     @overload
     def command(self, options: CommandOptions) -> None:
-        """Acknowledged
+        """Append a typed sprite command such as move, scale, fade or parameter.
 
         Args:
             options: A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.
@@ -329,7 +329,7 @@ class Sprite:
         ...
 
     def command(self, *args: object, **kwargs: object) -> None:
-        """Acknowledged
+        """Append a typed sprite command such as move, scale, fade or parameter.
 
         Returns:
             Acknowledged
@@ -338,7 +338,7 @@ class Sprite:
         self._api.command(CommandRequest(layer=self._layer, sprite=self._sprite, **to_kwargs(options)))
 
     def command_stats(self) -> SpriteCommandStats:
-        """The sprite's command counts, costs, bounds and diagnostics
+        """Return command counts, costs, bounds and diagnostics for the sprite.
 
         Returns:
             The sprite's command counts, costs, bounds and diagnostics
@@ -346,7 +346,7 @@ class Sprite:
         return self._api.command_stats(HandleRequest(layer=self._layer, sprite=self._sprite))
 
     def commands(self) -> SpriteCommandsResult:
-        """The sprite's commands, loops and triggers
+        """Return the sprite's top-level commands, loop groups and trigger groups.
 
         Returns:
             The sprite's commands, loops and triggers
@@ -354,7 +354,7 @@ class Sprite:
         return self._api.commands(HandleRequest(layer=self._layer, sprite=self._sprite))
 
     def end_group(self) -> None:
-        """Acknowledged
+        """Close the most recent loop or trigger command group on the sprite.
 
         Returns:
             Acknowledged
@@ -363,7 +363,7 @@ class Sprite:
 
     @overload
     def in_screen_bounds(self, size: Vector2, time: float) -> bool:
-        """Whether the sprite's sampled bounds intersect the screen
+        """Check whether the sprite's sampled bounds intersect the screen at a time.
 
         Args:
             size: The sprite's bitmap size in pixels.
@@ -376,7 +376,7 @@ class Sprite:
 
     @overload
     def in_screen_bounds(self, size: Vector2, time: float, bounds: Optional[Box2]) -> bool:
-        """Whether the sprite's sampled bounds intersect the screen
+        """Check whether the sprite's sampled bounds intersect the screen at a time.
 
         Args:
             size: The sprite's bitmap size in pixels.
@@ -390,7 +390,7 @@ class Sprite:
 
     @overload
     def in_screen_bounds(self, size: Vector2, time: float, bounds: Optional[Box2], originOffset: Optional[Vector2]) -> bool:
-        """Whether the sprite's sampled bounds intersect the screen
+        """Check whether the sprite's sampled bounds intersect the screen at a time.
 
         Args:
             size: The sprite's bitmap size in pixels.
@@ -405,7 +405,7 @@ class Sprite:
 
     @overload
     def in_screen_bounds(self, options: SpriteBoundsOptions) -> bool:
-        """Whether the sprite's sampled bounds intersect the screen
+        """Check whether the sprite's sampled bounds intersect the screen at a time.
 
         Args:
             options: An instance screen-bounds query.
@@ -416,7 +416,7 @@ class Sprite:
         ...
 
     def in_screen_bounds(self, *args: object, **kwargs: object) -> bool:
-        """Whether the sprite's sampled bounds intersect the screen
+        """Check whether the sprite's sampled bounds intersect the screen at a time.
 
         Returns:
             Whether the sprite's sampled bounds intersect the screen
@@ -425,7 +425,7 @@ class Sprite:
         return self._api.in_screen_bounds(SpriteBoundsRequest(layer=self._layer, sprite=self._sprite, **to_kwargs(options))).value
 
     def info(self) -> SpriteInfo:
-        """The sprite's initial state
+        """Return the sprite's identifier, texture, origin and initial state.
 
         Returns:
             The sprite's initial state
@@ -434,7 +434,7 @@ class Sprite:
 
     @overload
     def is_active(self, time: float) -> bool:
-        """Whether any command is active at the time
+        """Return whether any sprite command is active at the requested time.
 
         Args:
             time: The sample time in milliseconds.
@@ -446,7 +446,7 @@ class Sprite:
 
     @overload
     def is_active(self, options: SpriteTimeOptions) -> bool:
-        """Whether any command is active at the time
+        """Return whether any sprite command is active at the requested time.
 
         Args:
             options: A sprite handle pair plus a sample time.
@@ -457,7 +457,7 @@ class Sprite:
         ...
 
     def is_active(self, *args: object, **kwargs: object) -> bool:
-        """Whether any command is active at the time
+        """Return whether any sprite command is active at the requested time.
 
         Returns:
             Whether any command is active at the time
@@ -467,7 +467,7 @@ class Sprite:
 
     @overload
     def set_exclude(self, exclude: bool) -> None:
-        """Acknowledged
+        """Set whether the sprite is excluded from storyboard output.
 
         Args:
             exclude: Whether the sprite is excluded from output.
@@ -479,7 +479,7 @@ class Sprite:
 
     @overload
     def set_exclude(self, options: SpriteExcludeOptions) -> None:
-        """Acknowledged
+        """Set whether the sprite is excluded from storyboard output.
 
         Args:
             options: Set a sprite's excluded flag.
@@ -490,7 +490,7 @@ class Sprite:
         ...
 
     def set_exclude(self, *args: object, **kwargs: object) -> None:
-        """Acknowledged
+        """Set whether the sprite is excluded from storyboard output.
 
         Returns:
             Acknowledged
@@ -500,7 +500,7 @@ class Sprite:
 
     @overload
     def set_initial_state(self) -> SpriteInfo:
-        """The updated sprite state
+        """Update the sprite's initial texture, origin, position, transform or flags.
 
         Returns:
             The updated sprite state
@@ -509,7 +509,7 @@ class Sprite:
 
     @overload
     def set_initial_state(self, additive: Optional[bool]) -> SpriteInfo:
-        """The updated sprite state
+        """Update the sprite's initial texture, origin, position, transform or flags.
 
         Args:
             additive: The new initial additive flag.
@@ -521,7 +521,7 @@ class Sprite:
 
     @overload
     def set_initial_state(self, additive: Optional[bool], color: Optional[Color4]) -> SpriteInfo:
-        """The updated sprite state
+        """Update the sprite's initial texture, origin, position, transform or flags.
 
         Args:
             additive: The new initial additive flag.
@@ -534,7 +534,7 @@ class Sprite:
 
     @overload
     def set_initial_state(self, additive: Optional[bool], color: Optional[Color4], commandSplitThreshold: Optional[float]) -> SpriteInfo:
-        """The updated sprite state
+        """Update the sprite's initial texture, origin, position, transform or flags.
 
         Args:
             additive: The new initial additive flag.
@@ -548,7 +548,7 @@ class Sprite:
 
     @overload
     def set_initial_state(self, additive: Optional[bool], color: Optional[Color4], commandSplitThreshold: Optional[float], exclude: Optional[bool]) -> SpriteInfo:
-        """The updated sprite state
+        """Update the sprite's initial texture, origin, position, transform or flags.
 
         Args:
             additive: The new initial additive flag.
@@ -563,7 +563,7 @@ class Sprite:
 
     @overload
     def set_initial_state(self, additive: Optional[bool], color: Optional[Color4], commandSplitThreshold: Optional[float], exclude: Optional[bool], flipH: Optional[bool]) -> SpriteInfo:
-        """The updated sprite state
+        """Update the sprite's initial texture, origin, position, transform or flags.
 
         Args:
             additive: The new initial additive flag.
@@ -579,7 +579,7 @@ class Sprite:
 
     @overload
     def set_initial_state(self, additive: Optional[bool], color: Optional[Color4], commandSplitThreshold: Optional[float], exclude: Optional[bool], flipH: Optional[bool], flipV: Optional[bool]) -> SpriteInfo:
-        """The updated sprite state
+        """Update the sprite's initial texture, origin, position, transform or flags.
 
         Args:
             additive: The new initial additive flag.
@@ -596,7 +596,7 @@ class Sprite:
 
     @overload
     def set_initial_state(self, additive: Optional[bool], color: Optional[Color4], commandSplitThreshold: Optional[float], exclude: Optional[bool], flipH: Optional[bool], flipV: Optional[bool], name: Optional[str]) -> SpriteInfo:
-        """The updated sprite state
+        """Update the sprite's initial texture, origin, position, transform or flags.
 
         Args:
             additive: The new initial additive flag.
@@ -614,7 +614,7 @@ class Sprite:
 
     @overload
     def set_initial_state(self, additive: Optional[bool], color: Optional[Color4], commandSplitThreshold: Optional[float], exclude: Optional[bool], flipH: Optional[bool], flipV: Optional[bool], name: Optional[str], opacity: Optional[float]) -> SpriteInfo:
-        """The updated sprite state
+        """Update the sprite's initial texture, origin, position, transform or flags.
 
         Args:
             additive: The new initial additive flag.
@@ -633,7 +633,7 @@ class Sprite:
 
     @overload
     def set_initial_state(self, additive: Optional[bool], color: Optional[Color4], commandSplitThreshold: Optional[float], exclude: Optional[bool], flipH: Optional[bool], flipV: Optional[bool], name: Optional[str], opacity: Optional[float], origin: Optional[OsbOrigin]) -> SpriteInfo:
-        """The updated sprite state
+        """Update the sprite's initial texture, origin, position, transform or flags.
 
         Args:
             additive: The new initial additive flag.
@@ -653,7 +653,7 @@ class Sprite:
 
     @overload
     def set_initial_state(self, additive: Optional[bool], color: Optional[Color4], commandSplitThreshold: Optional[float], exclude: Optional[bool], flipH: Optional[bool], flipV: Optional[bool], name: Optional[str], opacity: Optional[float], origin: Optional[OsbOrigin], position: Optional[Vector2]) -> SpriteInfo:
-        """The updated sprite state
+        """Update the sprite's initial texture, origin, position, transform or flags.
 
         Args:
             additive: The new initial additive flag.
@@ -674,7 +674,7 @@ class Sprite:
 
     @overload
     def set_initial_state(self, additive: Optional[bool], color: Optional[Color4], commandSplitThreshold: Optional[float], exclude: Optional[bool], flipH: Optional[bool], flipV: Optional[bool], name: Optional[str], opacity: Optional[float], origin: Optional[OsbOrigin], position: Optional[Vector2], rotation: Optional[float]) -> SpriteInfo:
-        """The updated sprite state
+        """Update the sprite's initial texture, origin, position, transform or flags.
 
         Args:
             additive: The new initial additive flag.
@@ -696,7 +696,7 @@ class Sprite:
 
     @overload
     def set_initial_state(self, additive: Optional[bool], color: Optional[Color4], commandSplitThreshold: Optional[float], exclude: Optional[bool], flipH: Optional[bool], flipV: Optional[bool], name: Optional[str], opacity: Optional[float], origin: Optional[OsbOrigin], position: Optional[Vector2], rotation: Optional[float], scale: Optional[Vector2]) -> SpriteInfo:
-        """The updated sprite state
+        """Update the sprite's initial texture, origin, position, transform or flags.
 
         Args:
             additive: The new initial additive flag.
@@ -719,7 +719,7 @@ class Sprite:
 
     @overload
     def set_initial_state(self, additive: Optional[bool], color: Optional[Color4], commandSplitThreshold: Optional[float], exclude: Optional[bool], flipH: Optional[bool], flipV: Optional[bool], name: Optional[str], opacity: Optional[float], origin: Optional[OsbOrigin], position: Optional[Vector2], rotation: Optional[float], scale: Optional[Vector2], texturePath: Optional[str]) -> SpriteInfo:
-        """The updated sprite state
+        """Update the sprite's initial texture, origin, position, transform or flags.
 
         Args:
             additive: The new initial additive flag.
@@ -743,7 +743,7 @@ class Sprite:
 
     @overload
     def set_initial_state(self, options: SpriteInitialStateOptions) -> SpriteInfo:
-        """The updated sprite state
+        """Update the sprite's initial texture, origin, position, transform or flags.
 
         Args:
             options: Update a sprite's initial state, name or exclusion flag.
@@ -754,7 +754,7 @@ class Sprite:
         ...
 
     def set_initial_state(self, *args: object, **kwargs: object) -> SpriteInfo:
-        """The updated sprite state
+        """Update the sprite's initial texture, origin, position, transform or flags.
 
         Returns:
             The updated sprite state
@@ -764,7 +764,7 @@ class Sprite:
 
     @overload
     def set_name(self, name: str) -> None:
-        """Acknowledged
+        """Set the sprite's display name.
 
         Args:
             name: The new sprite name.
@@ -776,7 +776,7 @@ class Sprite:
 
     @overload
     def set_name(self, options: SpriteNameOptions) -> None:
-        """Acknowledged
+        """Set the sprite's display name.
 
         Args:
             options: Set a sprite's name.
@@ -787,7 +787,7 @@ class Sprite:
         ...
 
     def set_name(self, *args: object, **kwargs: object) -> None:
-        """Acknowledged
+        """Set the sprite's display name.
 
         Returns:
             Acknowledged
@@ -797,7 +797,7 @@ class Sprite:
 
     @overload
     def start_loop_group(self, startTime: float, count: float) -> None:
-        """Acknowledged
+        """Start a loop command group on the sprite with a count and start time.
 
         Args:
             startTime: The loop start time in milliseconds.
@@ -810,7 +810,7 @@ class Sprite:
 
     @overload
     def start_loop_group(self, options: StartLoopGroupOptions) -> None:
-        """Acknowledged
+        """Start a loop command group on the sprite with a count and start time.
 
         Args:
             options: Start a loop group.
@@ -821,7 +821,7 @@ class Sprite:
         ...
 
     def start_loop_group(self, *args: object, **kwargs: object) -> None:
-        """Acknowledged
+        """Start a loop command group on the sprite with a count and start time.
 
         Returns:
             Acknowledged
@@ -831,7 +831,7 @@ class Sprite:
 
     @overload
     def start_trigger_group(self, name: str, startTime: float, endTime: float, group: int) -> None:
-        """Acknowledged
+        """Start a trigger command group on the sprite with a name, time span and group id.
 
         Args:
             name: The trigger name (matches a hit object).
@@ -846,7 +846,7 @@ class Sprite:
 
     @overload
     def start_trigger_group(self, options: StartTriggerGroupOptions) -> None:
-        """Acknowledged
+        """Start a trigger command group on the sprite with a name, time span and group id.
 
         Args:
             options: Start a trigger group.
@@ -857,7 +857,7 @@ class Sprite:
         ...
 
     def start_trigger_group(self, *args: object, **kwargs: object) -> None:
-        """Acknowledged
+        """Start a trigger command group on the sprite with a name, time span and group id.
 
         Returns:
             Acknowledged
@@ -867,7 +867,7 @@ class Sprite:
 
     @overload
     def state_at(self, time: float) -> SpriteState:
-        """The sampled sprite state
+        """Sample the sprite's position, scale, rotation, opacity, color and flags at a time.
 
         Args:
             time: The sample time in milliseconds.
@@ -879,7 +879,7 @@ class Sprite:
 
     @overload
     def state_at(self, options: SpriteTimeOptions) -> SpriteState:
-        """The sampled sprite state
+        """Sample the sprite's position, scale, rotation, opacity, color and flags at a time.
 
         Args:
             options: A sprite handle pair plus a sample time.
@@ -890,7 +890,7 @@ class Sprite:
         ...
 
     def state_at(self, *args: object, **kwargs: object) -> SpriteState:
-        """The sampled sprite state
+        """Sample the sprite's position, scale, rotation, opacity, color and flags at a time.
 
         Returns:
             The sampled sprite state
@@ -899,7 +899,7 @@ class Sprite:
         return self._api.state_at(SpriteTimeRequest(layer=self._layer, sprite=self._sprite, **to_kwargs(options)))
 
     def time_range(self) -> TimeRangeResult:
-        """The sprite's command time span
+        """Return the sprite's effective command time span.
 
         Returns:
             The sprite's command time span
@@ -908,7 +908,7 @@ class Sprite:
 
     @overload
     def write_osb(self) -> str:
-        """The sprite's `.osb` text
+        """Write the sprite as .osb text using optional writer settings.
 
         Returns:
             The sprite's `.osb` text
@@ -917,7 +917,7 @@ class Sprite:
 
     @overload
     def write_osb(self, exportSettings: Optional[ExportSettingsInput]) -> str:
-        """The sprite's `.osb` text
+        """Write the sprite as .osb text using optional writer settings.
 
         Args:
             exportSettings: The `exportSettings` value.
@@ -929,7 +929,7 @@ class Sprite:
 
     @overload
     def write_osb(self, options: SpriteWriteOsbOptions) -> str:
-        """The sprite's `.osb` text
+        """Write the sprite as .osb text using optional writer settings.
 
         Args:
             options: Write one sprite to its `.osb` text form with writer settings.
@@ -940,7 +940,7 @@ class Sprite:
         ...
 
     def write_osb(self, *args: object, **kwargs: object) -> str:
-        """The sprite's `.osb` text
+        """Write the sprite as .osb text using optional writer settings.
 
         Returns:
             The sprite's `.osb` text

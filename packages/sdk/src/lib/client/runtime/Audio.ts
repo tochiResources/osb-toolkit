@@ -21,7 +21,7 @@ export class Audio {
     }
 
     /**
-     * The loaded audio duration
+     * Return the duration of the runtime's loaded audio in milliseconds.
      *
      * @returns The loaded audio duration
      */
@@ -30,7 +30,7 @@ export class Audio {
     }
 
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
      *
      * @param path Path to the audio file.
      *
@@ -38,7 +38,7 @@ export class Audio {
      */
     async fft(path: string): Promise<FftResult>;
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
      *
      * @param path Path to the audio file.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
@@ -47,7 +47,7 @@ export class Audio {
      */
     async fft(path: string, cutoff: number | null): Promise<FftResult>;
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
      *
      * @param path Path to the audio file.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
@@ -57,7 +57,7 @@ export class Audio {
      */
     async fft(path: string, cutoff: number | null, easing: Easing | null): Promise<FftResult>;
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
      *
      * @param path Path to the audio file.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
@@ -68,7 +68,7 @@ export class Audio {
      */
     async fft(path: string, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null): Promise<FftResult>;
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
      *
      * @param path Path to the audio file.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
@@ -80,7 +80,7 @@ export class Audio {
      */
     async fft(path: string, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null): Promise<FftResult>;
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
      *
      * @param path Path to the audio file.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
@@ -93,7 +93,7 @@ export class Audio {
      */
     async fft(path: string, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null): Promise<FftResult>;
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
      *
      * @param path Path to the audio file.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
@@ -107,7 +107,7 @@ export class Audio {
      */
     async fft(path: string, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, magnitudes: number | null): Promise<FftResult>;
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
      *
      * @param path Path to the audio file.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
@@ -122,7 +122,7 @@ export class Audio {
      */
     async fft(path: string, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, magnitudes: number | null, splitChannels: boolean | null): Promise<FftResult>;
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
      *
      * @param path Path to the audio file.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
@@ -138,7 +138,7 @@ export class Audio {
      */
     async fft(path: string, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, magnitudes: number | null, splitChannels: boolean | null, stretch: number | null): Promise<FftResult>;
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
      *
      * @param path Path to the audio file.
      * @param cutoff A normalization cut-off fraction in `0..=1`.
@@ -155,7 +155,7 @@ export class Audio {
      */
     async fft(path: string, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, magnitudes: number | null, splitChannels: boolean | null, stretch: number | null, time: number | null): Promise<FftResult>;
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
      *
      * @param options An FFT request against a `.wav` file.
      *
@@ -163,7 +163,7 @@ export class Audio {
      */
     async fft(options: FftOptions): Promise<FftResult>;
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from a WAV file at a time with the requested bin count.
      *
      * @param options An FFT request against a `.wav` file.
      *
@@ -177,7 +177,7 @@ export class Audio {
     }
 
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
@@ -186,7 +186,7 @@ export class Audio {
      */
     async getFft(time: number, magnitudes: number): Promise<FftResult>;
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
@@ -196,7 +196,7 @@ export class Audio {
      */
     async getFft(time: number, magnitudes: number, cutoff: number | null): Promise<FftResult>;
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
@@ -207,7 +207,7 @@ export class Audio {
      */
     async getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null): Promise<FftResult>;
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
@@ -219,7 +219,7 @@ export class Audio {
      */
     async getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null): Promise<FftResult>;
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
@@ -232,7 +232,7 @@ export class Audio {
      */
     async getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null): Promise<FftResult>;
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
@@ -246,7 +246,7 @@ export class Audio {
      */
     async getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null): Promise<FftResult>;
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
@@ -261,7 +261,7 @@ export class Audio {
      */
     async getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, path: string | null): Promise<FftResult>;
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
@@ -277,7 +277,7 @@ export class Audio {
      */
     async getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, path: string | null, splitChannels: boolean | null): Promise<FftResult>;
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
      *
      * @param time Sample time in milliseconds.
      * @param magnitudes Number of frequency bins.
@@ -294,7 +294,7 @@ export class Audio {
      */
     async getFft(time: number, magnitudes: number, cutoff: number | null, easing: Easing | null, floatingPointValues: number | null, frequencyCutoff: number | null, lengthMultiplier: number | null, path: string | null, splitChannels: boolean | null, stretch: number | null): Promise<FftResult>;
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
      *
      * @param options An FFT request against the runtime's loaded audio.
      *
@@ -302,7 +302,7 @@ export class Audio {
      */
     async getFft(options: GetFftOptions): Promise<FftResult>;
     /**
-     * The FFT magnitudes
+     * Sample FFT magnitudes from the runtime's loaded audio with optional cutoff and advanced options.
      *
      * @param options An FFT request against the runtime's loaded audio.
      *
@@ -316,13 +316,13 @@ export class Audio {
     }
 
     /**
-     * The FFT frequency in hertz
+     * Return the dominant or custom FFT frequency in hertz.
      *
      * @returns The FFT frequency in hertz
      */
     async getFftFrequency(): Promise<number>;
     /**
-     * The FFT frequency in hertz
+     * Return the dominant or custom FFT frequency in hertz.
      *
      * @param customFrequency A positive custom frequency override in hertz.
      *
@@ -330,7 +330,7 @@ export class Audio {
      */
     async getFftFrequency(customFrequency: number | null): Promise<number>;
     /**
-     * The FFT frequency in hertz
+     * Return the dominant or custom FFT frequency in hertz.
      *
      * @param customFrequency A positive custom frequency override in hertz.
      * @param path Optional audio path (relative to the mapset root) to inspect.
@@ -339,7 +339,7 @@ export class Audio {
      */
     async getFftFrequency(customFrequency: number | null, path: string | null): Promise<number>;
     /**
-     * The FFT frequency in hertz
+     * Return the dominant or custom FFT frequency in hertz.
      *
      * @param options Query the FFT frequency for an audio path or custom override.
      *
@@ -347,7 +347,7 @@ export class Audio {
      */
     async getFftFrequency(options: FftFrequencyOptions): Promise<number>;
     /**
-     * The FFT frequency in hertz
+     * Return the dominant or custom FFT frequency in hertz.
      *
      * @param options Query the FFT frequency for an audio path or custom override.
      *

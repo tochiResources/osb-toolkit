@@ -143,8 +143,8 @@ public class Sprite2dAPI {
     }
 
     /**
-     * A new 2D sprite node
-     * 
+     * Create a 2D sprite node with a texture path, origin and optional position.
+     * Create a 2D sprite node with a texture path, origin and optional position.
      * @param scene2dCreateSpriteRequest  (required)
      * @return Node2dInput
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -161,8 +161,8 @@ public class Sprite2dAPI {
     }
 
     /**
-     * A new 2D sprite node
-     * 
+     * Create a 2D sprite node with a texture path, origin and optional position.
+     * Create a 2D sprite node with a texture path, origin and optional position.
      * @param scene2dCreateSpriteRequest  (required)
      * @return ApiResponse&lt;Node2dInput&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -180,8 +180,8 @@ public class Sprite2dAPI {
     }
 
     /**
-     * A new 2D sprite node (asynchronously)
-     * 
+     * Create a 2D sprite node with a texture path, origin and optional position. (asynchronously)
+     * Create a 2D sprite node with a texture path, origin and optional position.
      * @param scene2dCreateSpriteRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

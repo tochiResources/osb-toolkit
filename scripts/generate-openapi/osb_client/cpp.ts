@@ -73,7 +73,7 @@ const cppLegacyOsbClientTags = new Set([
 ]);
 
 /** The handle-bound runtime tags; their clients are bound to a `Runtime`. */
-const cppRuntimeTags = ['Generator', 'Layer', 'Sprite', 'Animation', 'Sample'] as const;
+const cppRuntimeTags = ['Generator', 'Layer', 'Group', 'Sprite', 'Animation', 'Sample'] as const;
 
 /** The C++ member order inside each `<X>Options` struct. */
 const fieldOrder: Record<string, string[]> = {
@@ -301,10 +301,10 @@ const fieldOverrides: Record<string, CppField[]> = {
       doc: 'The target layer name (ignored when the layer handle is bound).',
     },
   ],
-  SegmentAddIndexRequest: [
+  GroupAddIndexRequest: [
     { name: 'index', type: 'double', default: '0.0', doc: 'The depth index.' },
   ],
-  SegmentChangePositionRequest: [
+  GroupChangePositionRequest: [
     {
       name: 'osb_layer',
       type: 'sdk::OsbLayer',
@@ -312,12 +312,36 @@ const fieldOverrides: Record<string, CppField[]> = {
       doc: 'The destination osu! layer.',
     },
   ],
-  SegmentReverseDepthRequest: [
+  GroupReverseDepthRequest: [
     {
       name: 'value',
       type: 'bool',
       default: 'false',
       doc: 'Whether children are emitted in reverse order.',
+    },
+  ],
+  GroupCommandRequest: [
+    { name: 'kind', type: 'std::string', default: '""', doc: 'The command kind.' },
+    { name: 'start_time', type: 'double', default: '0.0', doc: 'The start time.' },
+    { name: 'end_time', type: 'double', default: '0.0', doc: 'The end time.' },
+    { name: 'easing', type: 'std::string', default: '"None"', doc: 'The easing function.' },
+    {
+      name: 'start_json',
+      type: 'std::string',
+      default: '""',
+      doc: 'The start value as JSON (scalar, point or color).',
+    },
+    {
+      name: 'end_json',
+      type: 'std::string',
+      default: '""',
+      doc: 'The end value as JSON (scalar, point or color).',
+    },
+    {
+      name: 'parameter',
+      type: 'std::string',
+      default: '""',
+      doc: 'The parameter kind for a `parameter` command.',
     },
   ],
   CommandRequest: [
@@ -351,6 +375,11 @@ const fieldOverrides: Record<string, CppField[]> = {
   ],
   LayerHandleRequest: [
     { name: 'name', type: 'std::string', default: '""', doc: 'The layer name.' },
+    {
+      name: 'osb_layer',
+      type: 'std::optional<sdk::OsbLayer>',
+      doc: 'The osu! layer assignment used when creating a custom layer.',
+    },
   ],
   StartLoopGroupRequest: [
     { name: 'start_time', type: 'double', default: '0.0', doc: 'The loop start time.' },
@@ -1005,6 +1034,8 @@ function cppResultType(tag: string, op: Operation): string {
       return 'Sample';
     case 'layerObject':
       return 'Layer';
+    case 'groupObject':
+      return 'Group';
     case 'void':
       return 'void';
     case 'bool':
@@ -1212,7 +1243,12 @@ function cppRuntimeBody(tag: string, op: Operation): string {
     case 'Generator.importOsb':
       return 'return static_cast<int>(runtime_->exec("Generator.importOsb", "{\\"text\\":" + sdk::detail::quote(options.text) + "}").at("spriteCount").number());';
     case 'Generator.layerHandle':
-      return 'return static_cast<int>(runtime_->exec("Generator.layerHandle", "{\\"name\\":" + sdk::detail::quote(options.name) + "}").at("layer").number());';
+      return [
+        'std::string body = "{\\"name\\":" + sdk::detail::quote(options.name);',
+        'if (options.osb_layer) body += ",\\"osbLayer\\":" + sdk::detail::quote(sdk::to_string(*options.osb_layer));',
+        'body += "}";',
+        'return static_cast<int>(runtime_->exec("Generator.layerHandle", body).at("layer").number());',
+      ].join('\n');
     case 'Generator.loadBeatmap':
       return 'return runtime_->exec("Generator.loadBeatmap", "{\\"text\\":" + sdk::detail::quote(options.text) + "}");';
     case 'Generator.random':
@@ -1257,11 +1293,11 @@ function cppRuntimeBody(tag: string, op: Operation): string {
         'return Sample(*runtime_, static_cast<int>(handle.at("layer").number()),',
         '              static_cast<int>(handle.at("sample").number()));',
       ].join('\n');
-    case 'Layer.createSegment':
+    case 'Layer.createGroup':
       return [
-        'sdk::Json handle = runtime_->exec("Layer.createSegment",',
+        'sdk::Json handle = runtime_->exec("Layer.createGroup",',
         '    "{\\"layer\\":" + std::to_string(handle_) + "}");',
-        'return Layer(*runtime_, static_cast<int>(handle.at("layer").number()));',
+        'return Group(*runtime_, static_cast<int>(handle.at("layer").number()));',
       ].join('\n');
     case 'Layer.createSprite':
       return [
@@ -1287,6 +1323,21 @@ function cppRuntimeBody(tag: string, op: Operation): string {
       return 'runtime_->exec("Layer.moveToTop", "{\\"layer\\":" + std::to_string(handle_) + "}");';
     case 'Layer.reverseDepth':
       return 'runtime_->exec("Layer.reverseDepth", "{\\"layer\\":" + std::to_string(handle_) + ",\\"value\\":" + (options.value ? "true" : "false") + "}");';
+    case 'Group.command':
+      return [
+        'std::string body = "{\\"kind\\":" + sdk::detail::quote(options.kind)',
+        '    + ",\\"layer\\":" + std::to_string(handle_)',
+        '    + ",\\"startTime\\":" + sdk::detail::number(options.start_time)',
+        '    + ",\\"endTime\\":" + sdk::detail::number(options.end_time)',
+        '    + ",\\"easing\\":" + sdk::detail::quote(options.easing);',
+        'if (!options.start_json.empty()) body += ",\\"start\\":" + options.start_json;',
+        'if (!options.end_json.empty()) body += ",\\"end\\":" + options.end_json;',
+        'if (!options.parameter.empty()) body += ",\\"parameter\\":" + sdk::detail::quote(options.parameter);',
+        'body += "}";',
+        'runtime_->exec("Group.command", body);',
+      ].join('\n');
+    case 'Group.discardSprite':
+      return 'return runtime_->exec("Group.discardSprite", "{\\"layer\\":" + std::to_string(handle_) + ",\\"sprite\\":" + std::to_string(sprite) + "}").at("value").boolean();';
     case 'Sprite.command':
       return [
         'std::string body = "{\\"kind\\":" + sdk::detail::quote(options.kind)',
@@ -1430,6 +1481,14 @@ function genericRuntimeBody(tag: string, op: Operation, option: OptionModel | un
       '"{\\"layer\\":" + std::to_string(layer_) + ",\\"sprite\\":" + std::to_string(sprite_) + "}"';
   } else if (tag === 'Layer') {
     base = '"{\\"layer\\":" + std::to_string(handle_) + "}"';
+  } else if (tag === 'Group') {
+    const layerHandle =
+      op.body === 'CreateSpriteRequest' ||
+      op.body === 'CreateAnimationRequest' ||
+      op.body === 'CreateSampleRequest';
+    base = layerHandle
+      ? '"{\\"layerHandle\\":" + std::to_string(handle_) + "}"'
+      : '"{\\"layer\\":" + std::to_string(handle_) + "}"';
   } else if (tag === 'Sample' && op.name !== 'create') {
     base =
       '"{\\"layer\\":" + std::to_string(layer_) + ",\\"sample\\":" + std::to_string(sample_) + "}"';
@@ -1439,11 +1498,33 @@ function genericRuntimeBody(tag: string, op: Operation, option: OptionModel | un
       ? `detail::merge_json(${base}, request_json(options))`
       : base;
   const callExpression = `runtime_->exec("${tag}.${op.name}", ${body})`;
-  if (tag === 'Sample' && op.name === 'create') {
+  const info = osbClientResultInfo(tag, op);
+  if (info.kind === 'sprite') {
+    return [
+      `sdk::Json handle = ${callExpression};`,
+      'return Sprite(*runtime_, static_cast<int>(handle.at("layer").number()),',
+      '              static_cast<int>(handle.at("sprite").number()));',
+    ].join('\n');
+  }
+  if (info.kind === 'animation') {
+    return [
+      `sdk::Json handle = ${callExpression};`,
+      'return Animation(*runtime_, static_cast<int>(handle.at("layer").number()),',
+      '                 static_cast<int>(handle.at("sprite").number()));',
+    ].join('\n');
+  }
+  if (info.kind === 'sample') {
     return [
       `sdk::Json handle = ${callExpression};`,
       'return Sample(*runtime_, static_cast<int>(handle.at("layer").number()),',
       '              static_cast<int>(handle.at("sample").number()));',
+    ].join('\n');
+  }
+  if (info.kind === 'groupObject' || info.kind === 'layerObject') {
+    const className = info.kind === 'groupObject' ? 'Group' : 'Layer';
+    return [
+      `sdk::Json handle = ${callExpression};`,
+      `return ${className}(*runtime_, static_cast<int>(handle.at("layer").number()));`,
     ].join('\n');
   }
   return genericResult(tag, op, callExpression);
@@ -1480,29 +1561,6 @@ function emitClass(tag: string, operations: Operation[], contract: Contract): st
   return `${doc}class ${className} {\npublic:\n${cppConstructor(tag)}\n\n${methods}\n\nprivate:\n${cppPrivateMembers(tag)}\n};`;
 }
 
-/**
- * Whether the C++ osb_client emitter has a typed body for an operation. The C++
- * osb_client layer is completed in R5; unsupported new operations remain available
- * through the raw generated SDK while the pipeline stays green.
- */
-function isCppOsbClientOp(tag: string, op: Operation): boolean {
-  try {
-    cppBody(tag, op);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
-function isCppRuntimeOp(tag: string, op: Operation): boolean {
-  try {
-    cppRuntimeBody(tag, op);
-    return true;
-  } catch {
-    return false;
-  }
-}
-
 function cppRuntimeMethod(tag: string, op: Operation, option: OptionModel | undefined): string {
   const result = cppResultType(tag, op);
   const name = cppIdentifier(snake(op.name));
@@ -1518,7 +1576,7 @@ function cppRuntimeMethod(tag: string, op: Operation, option: OptionModel | unde
         .map(line => `    /// ${line.trimEnd()}`)
         .join('\n')}\n`
     : `    /// ${oneLine(operationSummary(tag, op, option))}\n`;
-  if (tag === 'Layer' && op.body === 'HandleRequest') {
+  if ((tag === 'Layer' || tag === 'Group') && op.body === 'HandleRequest') {
     return `${doc}    ${result} ${name}(int sprite) {\n${indent(body, 8)}\n    }`;
   }
   if ((option?.properties.length ?? 0) === 0) {
@@ -1558,10 +1616,22 @@ function emitRuntimeClass(tag: string, operations: Operation[], contract: Contra
         '    /// Binds the sample client to a runtime and a layer/sample handle pair.\n    Sample(sdk::Runtime& runtime, int layer = 0, int sample = 0)\n        : runtime_(&runtime), layer_(layer), sample_(sample) {}\n\n    /// The layer handle index.\n    int layer() const { return layer_; }\n    /// The sample handle index.\n    int sample() const { return sample_; }';
       members = '    sdk::Runtime* runtime_;\n    int layer_;\n    int sample_;';
       break;
-    default:
+    case 'Layer':
       constructor =
         '    /// Binds the layer client to a runtime and a layer handle.\n    Layer(sdk::Runtime& runtime, int handle) : runtime_(&runtime), handle_(handle) {}';
       members = '    sdk::Runtime* runtime_;\n    int handle_;';
+      break;
+    case 'Group':
+      constructor =
+        '    /// Binds the group client to a runtime and a group handle.\n    Group(sdk::Runtime& runtime, int handle) : runtime_(&runtime), handle_(handle) {}';
+      members = '    sdk::Runtime* runtime_;\n    int handle_;';
+      break;
+    default:
+      constructor =
+        '    /// Binds the client to a runtime.\n    explicit ' +
+        tag +
+        '(sdk::Runtime& runtime) : runtime_(&runtime) {}';
+      members = '    sdk::Runtime* runtime_;';
       break;
   }
   const memberSection = members ? `\n\n${access}\n${members}` : '';
@@ -1588,6 +1658,29 @@ public:
             "{\\"name\\":" + sdk::detail::quote(name) + "}").at("layer").number());
         return Layer(native_, handle);
     }
+
+    /// Resolves (creating on first use) a layer by name with an optional osu!
+    /// layer assignment.
+    Layer layer_with_osb_layer(const std::string& name, std::optional<sdk::OsbLayer> osb_layer) {
+        std::string body = "{\\"name\\":" + sdk::detail::quote(name);
+        if (osb_layer) body += ",\\"osbLayer\\":" + sdk::detail::quote(sdk::to_string(*osb_layer));
+        body += "}";
+        int handle = static_cast<int>(native_.exec("Generator.layerHandle", body).at("layer").number());
+        return Layer(native_, handle);
+    }
+
+    /// Creates a new named layer assigned to an osu! layer, failing on
+    /// duplicate layer names.
+    Layer create_layer(const std::string& name, std::optional<sdk::OsbLayer> osb_layer = std::nullopt) {
+        std::string body = "{\\"name\\":" + sdk::detail::quote(name);
+        if (osb_layer) body += ",\\"osbLayer\\":" + sdk::detail::quote(sdk::to_string(*osb_layer));
+        body += "}";
+        int handle = static_cast<int>(native_.exec("Generator.createLayer", body).at("layer").number());
+        return Layer(native_, handle);
+    }
+
+    /// Binds an existing group handle.
+    Group group(int handle) { return Group(native_, handle); }
 
     /// Binds an existing layer/sprite handle pair.
     Sprite sprite(int layer, int sprite) { return Sprite(native_, layer, sprite); }
@@ -1688,7 +1781,7 @@ export function emitCppOsbClient(): void {
 
   const classText = [
     ...cppOsbClientTags.map(tag => emitClass(tag, contract.operations.get(tag) ?? [], contract)),
-    ...['Generator', 'Sprite', 'Animation', 'Sample', 'Layer'].map(tag =>
+    ...['Generator', 'Sprite', 'Animation', 'Sample', 'Group', 'Layer'].map(tag =>
       emitRuntimeClass(tag, contract.operations.get(tag) ?? [], contract)
     ),
   ].join('\n\n');

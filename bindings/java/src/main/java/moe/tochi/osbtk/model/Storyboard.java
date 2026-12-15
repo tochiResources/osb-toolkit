@@ -76,7 +76,7 @@ public class Storyboard {
   }
 
   /**
-   * The layers/segments in draw order.
+   * The layers and groups in draw order.
    * @return layers
    */
   @javax.annotation.Nonnull

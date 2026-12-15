@@ -36,7 +36,7 @@ public final class Object2d {
     }
 
     /**
-     * The updated 2D node
+     * Append a child to a 2D object node and return the updated node.
      *
      * @param child The child to append.
      * @param node The node to update.
@@ -48,7 +48,7 @@ public final class Object2d {
     }
 
     /**
-     * The updated 2D node
+     * Append a child to a 2D object node and return the updated node.
      *
      * @param options A `Node2d.addChild` request.
      *
@@ -61,7 +61,7 @@ public final class Object2d {
     }
 
     /**
-     * The sampled 2D object state
+     * Sample a 2D object node's transform, opacity and color state at a time.
      *
      * @param node The node to sample.
      * @param time The sample time in milliseconds.
@@ -73,7 +73,7 @@ public final class Object2d {
     }
 
     /**
-     * The sampled 2D object state
+     * Sample a 2D object node's transform, opacity and color state at a time.
      *
      * @param options A request to sample a 2D node.
      *

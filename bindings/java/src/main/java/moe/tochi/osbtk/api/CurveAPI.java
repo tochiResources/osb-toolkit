@@ -159,8 +159,8 @@ public class CurveAPI {
     }
 
     /**
-     * Points along a circular arc
-     * 
+     * Sample points along a circular arc defined by center, radius and sweep angle.
+     * Sample points along a circular arc defined by center, radius and sweep angle.
      * @param arcRequest  (required)
      * @return PointListResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -177,8 +177,8 @@ public class CurveAPI {
     }
 
     /**
-     * Points along a circular arc
-     * 
+     * Sample points along a circular arc defined by center, radius and sweep angle.
+     * Sample points along a circular arc defined by center, radius and sweep angle.
      * @param arcRequest  (required)
      * @return ApiResponse&lt;PointListResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -196,8 +196,8 @@ public class CurveAPI {
     }
 
     /**
-     * Points along a circular arc (asynchronously)
-     * 
+     * Sample points along a circular arc defined by center, radius and sweep angle. (asynchronously)
+     * Sample points along a circular arc defined by center, radius and sweep angle.
      * @param arcRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -286,8 +286,8 @@ public class CurveAPI {
     }
 
     /**
-     * The curve&#39;s axis-aligned bounding box
-     * 
+     * Return the axis-aligned bounding box of a curve or polyline.
+     * Return the axis-aligned bounding box of a curve or polyline.
      * @param curveRequest  (required)
      * @return Box2
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -304,8 +304,8 @@ public class CurveAPI {
     }
 
     /**
-     * The curve&#39;s axis-aligned bounding box
-     * 
+     * Return the axis-aligned bounding box of a curve or polyline.
+     * Return the axis-aligned bounding box of a curve or polyline.
      * @param curveRequest  (required)
      * @return ApiResponse&lt;Box2&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -323,8 +323,8 @@ public class CurveAPI {
     }
 
     /**
-     * The curve&#39;s axis-aligned bounding box (asynchronously)
-     * 
+     * Return the axis-aligned bounding box of a curve or polyline. (asynchronously)
+     * Return the axis-aligned bounding box of a curve or polyline.
      * @param curveRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -413,8 +413,8 @@ public class CurveAPI {
     }
 
     /**
-     * The resulting contours
-     * 
+     * Combine two closed contours with a boolean polygon operation.
+     * Combine two closed contours with a boolean polygon operation.
      * @param booleanRequest  (required)
      * @return ContourListResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -431,8 +431,8 @@ public class CurveAPI {
     }
 
     /**
-     * The resulting contours
-     * 
+     * Combine two closed contours with a boolean polygon operation.
+     * Combine two closed contours with a boolean polygon operation.
      * @param booleanRequest  (required)
      * @return ApiResponse&lt;ContourListResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -450,8 +450,8 @@ public class CurveAPI {
     }
 
     /**
-     * The resulting contours (asynchronously)
-     * 
+     * Combine two closed contours with a boolean polygon operation. (asynchronously)
+     * Combine two closed contours with a boolean polygon operation.
      * @param booleanRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -540,8 +540,8 @@ public class CurveAPI {
     }
 
     /**
-     * The curvature at &#x60;t&#x60;
-     * 
+     * Return the signed curvature of the curve at parameter t.
+     * Return the signed curvature of the curve at parameter t.
      * @param curvePointRequest  (required)
      * @return ScalarResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -558,8 +558,8 @@ public class CurveAPI {
     }
 
     /**
-     * The curvature at &#x60;t&#x60;
-     * 
+     * Return the signed curvature of the curve at parameter t.
+     * Return the signed curvature of the curve at parameter t.
      * @param curvePointRequest  (required)
      * @return ApiResponse&lt;ScalarResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -577,8 +577,8 @@ public class CurveAPI {
     }
 
     /**
-     * The curvature at &#x60;t&#x60; (asynchronously)
-     * 
+     * Return the signed curvature of the curve at parameter t. (asynchronously)
+     * Return the signed curvature of the curve at parameter t.
      * @param curvePointRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -667,8 +667,8 @@ public class CurveAPI {
     }
 
     /**
-     * The distance from a point to the curve
-     * 
+     * Return the shortest distance from a point to the curve.
+     * Return the shortest distance from a point to the curve.
      * @param curveDistanceRequest  (required)
      * @return ScalarResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -685,8 +685,8 @@ public class CurveAPI {
     }
 
     /**
-     * The distance from a point to the curve
-     * 
+     * Return the shortest distance from a point to the curve.
+     * Return the shortest distance from a point to the curve.
      * @param curveDistanceRequest  (required)
      * @return ApiResponse&lt;ScalarResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -704,8 +704,8 @@ public class CurveAPI {
     }
 
     /**
-     * The distance from a point to the curve (asynchronously)
-     * 
+     * Return the shortest distance from a point to the curve. (asynchronously)
+     * Return the shortest distance from a point to the curve.
      * @param curveDistanceRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -794,8 +794,8 @@ public class CurveAPI {
     }
 
     /**
-     * Points around an ellipse
-     * 
+     * Sample points around an ellipse defined by center and radii.
+     * Sample points around an ellipse defined by center and radii.
      * @param ellipseRequest  (required)
      * @return PointListResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -812,8 +812,8 @@ public class CurveAPI {
     }
 
     /**
-     * Points around an ellipse
-     * 
+     * Sample points around an ellipse defined by center and radii.
+     * Sample points around an ellipse defined by center and radii.
      * @param ellipseRequest  (required)
      * @return ApiResponse&lt;PointListResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -831,8 +831,8 @@ public class CurveAPI {
     }
 
     /**
-     * Points around an ellipse (asynchronously)
-     * 
+     * Sample points around an ellipse defined by center and radii. (asynchronously)
+     * Sample points around an ellipse defined by center and radii.
      * @param ellipseRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -921,8 +921,8 @@ public class CurveAPI {
     }
 
     /**
-     * The fitted cubic Bézier segments
-     * 
+     * Fit cubic Bezier segments to a polyline within a tolerance.
+     * Fit cubic Bezier segments to a polyline within a tolerance.
      * @param fitRequest  (required)
      * @return FitResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -939,8 +939,8 @@ public class CurveAPI {
     }
 
     /**
-     * The fitted cubic Bézier segments
-     * 
+     * Fit cubic Bezier segments to a polyline within a tolerance.
+     * Fit cubic Bezier segments to a polyline within a tolerance.
      * @param fitRequest  (required)
      * @return ApiResponse&lt;FitResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -958,8 +958,8 @@ public class CurveAPI {
     }
 
     /**
-     * The fitted cubic Bézier segments (asynchronously)
-     * 
+     * Fit cubic Bezier segments to a polyline within a tolerance. (asynchronously)
+     * Fit cubic Bezier segments to a polyline within a tolerance.
      * @param fitRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1048,8 +1048,8 @@ public class CurveAPI {
     }
 
     /**
-     * The flattened polyline
-     * 
+     * Flatten a curve into a polyline of points.
+     * Flatten a curve into a polyline of points.
      * @param curveRequest  (required)
      * @return PointListResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1066,8 +1066,8 @@ public class CurveAPI {
     }
 
     /**
-     * The flattened polyline
-     * 
+     * Flatten a curve into a polyline of points.
+     * Flatten a curve into a polyline of points.
      * @param curveRequest  (required)
      * @return ApiResponse&lt;PointListResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1085,8 +1085,8 @@ public class CurveAPI {
     }
 
     /**
-     * The flattened polyline (asynchronously)
-     * 
+     * Flatten a curve into a polyline of points. (asynchronously)
+     * Flatten a curve into a polyline of points.
      * @param curveRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1175,8 +1175,8 @@ public class CurveAPI {
     }
 
     /**
-     * The curve&#39;s arc length
-     * 
+     * Return the arc length of the curve.
+     * Return the arc length of the curve.
      * @param curveRequest  (required)
      * @return ScalarResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1193,8 +1193,8 @@ public class CurveAPI {
     }
 
     /**
-     * The curve&#39;s arc length
-     * 
+     * Return the arc length of the curve.
+     * Return the arc length of the curve.
      * @param curveRequest  (required)
      * @return ApiResponse&lt;ScalarResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1212,8 +1212,8 @@ public class CurveAPI {
     }
 
     /**
-     * The curve&#39;s arc length (asynchronously)
-     * 
+     * Return the arc length of the curve. (asynchronously)
+     * Return the arc length of the curve.
      * @param curveRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1302,8 +1302,8 @@ public class CurveAPI {
     }
 
     /**
-     * The intersection point, or null
-     * 
+     * Return the intersection of two line segments, or null when they do not cross.
+     * Return the intersection of two line segments, or null when they do not cross.
      * @param lineIntersectRequest  (required)
      * @return OptionalPointResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1320,8 +1320,8 @@ public class CurveAPI {
     }
 
     /**
-     * The intersection point, or null
-     * 
+     * Return the intersection of two line segments, or null when they do not cross.
+     * Return the intersection of two line segments, or null when they do not cross.
      * @param lineIntersectRequest  (required)
      * @return ApiResponse&lt;OptionalPointResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1339,8 +1339,8 @@ public class CurveAPI {
     }
 
     /**
-     * The intersection point, or null (asynchronously)
-     * 
+     * Return the intersection of two line segments, or null when they do not cross. (asynchronously)
+     * Return the intersection of two line segments, or null when they do not cross.
      * @param lineIntersectRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1429,8 +1429,8 @@ public class CurveAPI {
     }
 
     /**
-     * The unit normal at &#x60;t&#x60;
-     * 
+     * Return the unit normal vector at parameter t.
+     * Return the unit normal vector at parameter t.
      * @param curvePointRequest  (required)
      * @return Vector2
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1447,8 +1447,8 @@ public class CurveAPI {
     }
 
     /**
-     * The unit normal at &#x60;t&#x60;
-     * 
+     * Return the unit normal vector at parameter t.
+     * Return the unit normal vector at parameter t.
      * @param curvePointRequest  (required)
      * @return ApiResponse&lt;Vector2&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1466,8 +1466,8 @@ public class CurveAPI {
     }
 
     /**
-     * The unit normal at &#x60;t&#x60; (asynchronously)
-     * 
+     * Return the unit normal vector at parameter t. (asynchronously)
+     * Return the unit normal vector at parameter t.
      * @param curvePointRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1556,8 +1556,8 @@ public class CurveAPI {
     }
 
     /**
-     * The polyline offset along the curve&#39;s normal
-     * 
+     * Offset a curve along its normal by a distance.
+     * Offset a curve along its normal by a distance.
      * @param curveOffsetRequest  (required)
      * @return PointListResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1574,8 +1574,8 @@ public class CurveAPI {
     }
 
     /**
-     * The polyline offset along the curve&#39;s normal
-     * 
+     * Offset a curve along its normal by a distance.
+     * Offset a curve along its normal by a distance.
      * @param curveOffsetRequest  (required)
      * @return ApiResponse&lt;PointListResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1593,8 +1593,8 @@ public class CurveAPI {
     }
 
     /**
-     * The polyline offset along the curve&#39;s normal (asynchronously)
-     * 
+     * Offset a curve along its normal by a distance. (asynchronously)
+     * Offset a curve along its normal by a distance.
      * @param curveOffsetRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1683,8 +1683,8 @@ public class CurveAPI {
     }
 
     /**
-     * The point at &#x60;t&#x60;, parametrically or by arc length
-     * 
+     * Evaluate the curve at t parametrically or by arc length.
+     * Evaluate the curve at t parametrically or by arc length.
      * @param curvePointRequest  (required)
      * @return Vector2
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1701,8 +1701,8 @@ public class CurveAPI {
     }
 
     /**
-     * The point at &#x60;t&#x60;, parametrically or by arc length
-     * 
+     * Evaluate the curve at t parametrically or by arc length.
+     * Evaluate the curve at t parametrically or by arc length.
      * @param curvePointRequest  (required)
      * @return ApiResponse&lt;Vector2&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1720,8 +1720,8 @@ public class CurveAPI {
     }
 
     /**
-     * The point at &#x60;t&#x60;, parametrically or by arc length (asynchronously)
-     * 
+     * Evaluate the curve at t parametrically or by arc length. (asynchronously)
+     * Evaluate the curve at t parametrically or by arc length.
      * @param curvePointRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1810,8 +1810,8 @@ public class CurveAPI {
     }
 
     /**
-     * &#x60;count&#x60; points along the curve
-     * 
+     * Sample evenly spaced points along the curve.
+     * Sample evenly spaced points along the curve.
      * @param curveSampleRequest  (required)
      * @return PointListResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1828,8 +1828,8 @@ public class CurveAPI {
     }
 
     /**
-     * &#x60;count&#x60; points along the curve
-     * 
+     * Sample evenly spaced points along the curve.
+     * Sample evenly spaced points along the curve.
      * @param curveSampleRequest  (required)
      * @return ApiResponse&lt;PointListResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1847,8 +1847,8 @@ public class CurveAPI {
     }
 
     /**
-     * &#x60;count&#x60; points along the curve (asynchronously)
-     * 
+     * Sample evenly spaced points along the curve. (asynchronously)
+     * Sample evenly spaced points along the curve.
      * @param curveSampleRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1937,8 +1937,8 @@ public class CurveAPI {
     }
 
     /**
-     * The closed stroke outline
-     * 
+     * Build the closed outline of a stroked polyline with the given width.
+     * Build the closed outline of a stroked polyline with the given width.
      * @param strokeRequest  (required)
      * @return PointListResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1955,8 +1955,8 @@ public class CurveAPI {
     }
 
     /**
-     * The closed stroke outline
-     * 
+     * Build the closed outline of a stroked polyline with the given width.
+     * Build the closed outline of a stroked polyline with the given width.
      * @param strokeRequest  (required)
      * @return ApiResponse&lt;PointListResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1974,8 +1974,8 @@ public class CurveAPI {
     }
 
     /**
-     * The closed stroke outline (asynchronously)
-     * 
+     * Build the closed outline of a stroked polyline with the given width. (asynchronously)
+     * Build the closed outline of a stroked polyline with the given width.
      * @param strokeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -2064,8 +2064,8 @@ public class CurveAPI {
     }
 
     /**
-     * The unit tangent at &#x60;t&#x60;
-     * 
+     * Return the unit tangent vector at parameter t.
+     * Return the unit tangent vector at parameter t.
      * @param curvePointRequest  (required)
      * @return Vector2
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2082,8 +2082,8 @@ public class CurveAPI {
     }
 
     /**
-     * The unit tangent at &#x60;t&#x60;
-     * 
+     * Return the unit tangent vector at parameter t.
+     * Return the unit tangent vector at parameter t.
      * @param curvePointRequest  (required)
      * @return ApiResponse&lt;Vector2&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2101,8 +2101,8 @@ public class CurveAPI {
     }
 
     /**
-     * The unit tangent at &#x60;t&#x60; (asynchronously)
-     * 
+     * Return the unit tangent vector at parameter t. (asynchronously)
+     * Return the unit tangent vector at parameter t.
      * @param curvePointRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

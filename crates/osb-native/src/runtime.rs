@@ -7,11 +7,11 @@
 use osb_api::{
     AnimationMeta, AudioDurationResult, Beatmap, BeatmapsResult, BitmapInfo, BoolResult,
     CommandKindStats, ControlPoint, ControlPointsResult, FftResult, FrameIndexResult,
-    GeneratorContextInfo, Handle, HitObject, HitObjectsResult, ImportOsbResult, IntResult,
-    LayerHandle, LoadBeatmapResult, OkResult, RandomResult, SampleHandle, SampleInfo,
-    SamplesResult, ScalarResult, SeedResult, SegmentCleanResult, SegmentDiscardResult,
-    SegmentIndexesResult, SpriteCommandStats, SpriteCommandsResult, SpriteCountResult, SpriteInfo,
-    SpriteState, SpritesResult, Storyboard as ApiStoryboard, StoryboardCommandKind, StoryboardLoop,
+    GeneratorContextInfo, GroupCleanResult, GroupDiscardResult, GroupIndexesResult, Handle,
+    HitObject, HitObjectsResult, ImportOsbResult, IntResult, LayerHandle, LoadBeatmapResult,
+    OkResult, RandomResult, SampleHandle, SampleInfo, SamplesResult, ScalarResult, SeedResult,
+    SpriteCommandStats, SpriteCommandsResult, SpriteCountResult, SpriteInfo, SpriteState,
+    SpritesResult, Storyboard as ApiStoryboard, StoryboardCommandKind, StoryboardLoop,
     StoryboardTrigger, StringResult, TimeRangeResult, TimingPointsResult, TimingTick,
     TimingTicksResult,
 };
@@ -23,7 +23,7 @@ use osb_runtime::context::Context;
 use osb_runtime::mapset::{parse_osu, parse_osu_file};
 use osb_runtime::math::{Color4, Vec2};
 use osb_runtime::storyboarding::{
-    CommandType, LayerHandle as RuntimeLayerHandle, OsbLayer, OsbLoopType, OsbOrigin,
+    CommandType, LayerHandle as RuntimeLayerHandle, OsbLayer, OsbLoopType, OsbOrigin, OsbSprite,
     ParameterType, SpriteHandle, Storyboard,
 };
 use serde_json::Value;
@@ -78,8 +78,9 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
     };
     match value.get("op").and_then(Value::as_str).unwrap_or("") {
         "Generator.importOsb" => import_osb(runtime, &value),
-        "Generator.createLayer" | "Generator.getLayer" => layer_handle(runtime, &value),
-        "Generator.createSegment" => generator_create_segment(runtime, &value),
+        "Generator.createLayer" => create_layer(runtime, &value),
+        "Generator.getLayer" => layer_handle(runtime, &value),
+        "Generator.createGroup" => generator_create_group(runtime, &value),
         "Generator.generate" => to_json(&ApiStoryboard::from(&runtime.storyboard)),
         "Animation.info" => animation_info(runtime, &value),
         "Animation.frameAt" => animation_frame_at(runtime, &value),
@@ -126,16 +127,41 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
         "Sprite.endGroup" => end_group(runtime, &value),
         "Sprite.startTriggerGroup" => start_trigger_group(runtime, &value),
         "Layer.createSample" => create_sample(runtime, &value),
-        "Layer.createSegment" => create_segment(runtime, &value),
-        "Layer.reverseDepth" => segment_reverse_depth(runtime, &value),
-        "Layer.addIndex" => segment_add_index(runtime, &value),
-        "Layer.indexes" => segment_indexes(runtime, &value),
-        "Layer.changePosition" => segment_change_position(runtime, &value),
-        "Layer.moveToTop" => segment_move_to_top(runtime, &value),
-        "Layer.moveToBottom" => segment_move_to_bottom(runtime, &value),
-        "Layer.clean" => segment_clean(runtime, &value),
-        "Layer.discard" => segment_discard(runtime, &value),
-        "Layer.discardSprite" => segment_discard_sprite(runtime, &value),
+        "Layer.createGroup" => create_group(runtime, &value),
+        "Layer.reverseDepth" => group_reverse_depth(runtime, &value),
+        "Layer.addIndex" => group_add_index(runtime, &value),
+        "Layer.indexes" => group_indexes(runtime, &value),
+        "Layer.changePosition" => group_change_position(runtime, &value),
+        "Layer.moveToTop" => group_move_to_top(runtime, &value),
+        "Layer.moveToBottom" => group_move_to_bottom(runtime, &value),
+        "Layer.clean" => group_clean(runtime, &value),
+        "Layer.discard" => group_discard(runtime, &value),
+        "Layer.discardSprite" => group_discard_sprite(runtime, &value),
+        "Group.createSprite" => create_sprite(runtime, &value),
+        "Group.createAnimation" => create_animation(runtime, &value),
+        "Group.createSample" => create_sample(runtime, &value),
+        "Group.createGroup" => create_group(runtime, &value),
+        "Group.sprites" => layer_sprites(runtime, &value),
+        "Group.samples" => layer_samples(runtime, &value),
+        "Group.clean" => group_clean(runtime, &value),
+        "Group.discard" => group_discard(runtime, &value),
+        "Group.discardSprite" => group_discard_sprite(runtime, &value),
+        "Group.reverseDepth" => group_reverse_depth(runtime, &value),
+        "Group.addIndex" => group_add_index(runtime, &value),
+        "Group.indexes" => group_indexes(runtime, &value),
+        "Group.changePosition" => group_change_position(runtime, &value),
+        "Group.moveToTop" => group_move_to_top(runtime, &value),
+        "Group.moveToBottom" => group_move_to_bottom(runtime, &value),
+        "Group.command" => group_command(runtime, &value),
+        "Group.stateAt" => group_state_at(runtime, &value),
+        "Group.commands" => group_commands(runtime, &value),
+        "Group.commandStats" => group_command_stats(runtime, &value),
+        "Group.clearAllCommands" => group_clear_all_commands(runtime, &value),
+        "Group.clearCommands" => group_clear_commands(runtime, &value),
+        "Group.isActive" => group_is_active(runtime, &value),
+        "Group.inScreenBounds" => group_in_screen_bounds(runtime, &value),
+        "Group.timeRange" => group_time_range(runtime, &value),
+        "Group.setInitialState" => group_set_initial_state(runtime, &value),
         "Audio.getFft" | "Generator.getFft" => get_fft(runtime, &value),
         "Audio.getFftFrequency" | "Generator.getFftFrequency" => get_fft_frequency(runtime, &value),
         "Generator.audioDuration" => to_json(&AudioDurationResult {
@@ -195,7 +221,7 @@ fn layer_of(value: &Value) -> Option<RuntimeLayerHandle> {
     Some(RuntimeLayerHandle(value.get("layer")?.as_u64()? as usize))
 }
 
-/// A sprite/sample creation target: a segment handle or a layer name.
+/// A sprite/sample creation target: a group handle or a layer name.
 enum LayerTarget {
     Handle(usize),
     Name(String),
@@ -211,17 +237,25 @@ fn layer_target(value: &Value) -> Option<LayerTarget> {
         .map(|name| LayerTarget::Name(name.to_string()))
 }
 
-fn osb_layer(value: &Value) -> OsbLayer {
-    if let Some(layer) = enum_field::<ApiLayer>(value, "osbLayer") {
-        return layer;
+fn osb_layer_opt(value: &Value) -> Option<OsbLayer> {
+    let field = value.get("osbLayer")?;
+    if field.is_null() {
+        return None;
     }
-    match value.get("osbLayer").and_then(Value::as_u64).unwrap_or(0) {
+    if let Some(layer) = enum_field::<ApiLayer>(value, "osbLayer") {
+        return Some(layer);
+    }
+    Some(match field.as_u64().unwrap_or(0) {
         1 => OsbLayer::Fail,
         2 => OsbLayer::Pass,
         3 => OsbLayer::Foreground,
         4 => OsbLayer::Overlay,
         _ => OsbLayer::Background,
-    }
+    })
+}
+
+fn osb_layer(value: &Value) -> OsbLayer {
+    osb_layer_opt(value).unwrap_or(OsbLayer::Background)
 }
 
 fn scalar(value: &Value, key: &str) -> f64 {
@@ -493,11 +527,23 @@ fn control_point_at(runtime: &OsbTKRuntime, value: &Value) -> String {
     }
 }
 
+fn create_layer(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let Some(name) = value.get("name").and_then(Value::as_str) else {
+        return error_json("Generator.createLayer requires `name`");
+    };
+    match runtime.storyboard.create_layer(name, osb_layer_opt(value)) {
+        Ok(handle) => to_json(&LayerHandle { layer: handle.0 }),
+        Err(error) => error_json(&error.to_string()),
+    }
+}
+
 fn layer_handle(runtime: &mut OsbTKRuntime, value: &Value) -> String {
     let Some(name) = value.get("name").and_then(Value::as_str) else {
         return error_json("Generator.layerHandle requires `name`");
     };
-    let handle = runtime.storyboard.layer_handle(name);
+    let handle = runtime
+        .storyboard
+        .layer_handle_with(name, osb_layer_opt(value));
     to_json(&LayerHandle { layer: handle.0 })
 }
 
@@ -513,16 +559,16 @@ fn create_sprite(runtime: &mut OsbTKRuntime, value: &Value) -> String {
     let storyboard = &mut runtime.storyboard;
     let handle = match target {
         LayerTarget::Handle(id) => {
-            let segment = RuntimeLayerHandle(id);
+            let group = RuntimeLayerHandle(id);
             if with_position {
                 storyboard.create_sprite_at(
-                    segment,
+                    group,
                     path.to_string(),
                     origin,
                     vec2(value, "position"),
                 )
             } else {
-                storyboard.create_sprite(segment, path.to_string(), origin)
+                storyboard.create_sprite(group, path.to_string(), origin)
             }
         }
         LayerTarget::Name(name) => {
@@ -612,10 +658,7 @@ fn runtime_command_kind(kind: &str) -> Option<CommandType> {
     }
 }
 
-fn command(runtime: &mut OsbTKRuntime, value: &Value) -> String {
-    let Some(handle) = handle(value) else {
-        return error_json("Sprite.command requires `layer`/`sprite`");
-    };
+fn apply_sprite_command(sprite: &mut OsbSprite, value: &Value) -> Result<(), String> {
     let mut owned = value.clone();
     for (typed, raw) in [("startValue", "start"), ("endValue", "end")] {
         if let Some(typed_value) = value.get(typed) {
@@ -632,121 +675,131 @@ fn command(runtime: &mut OsbTKRuntime, value: &Value) -> String {
         .and_then(Value::as_f64)
         .unwrap_or(start);
     let easing = easing(value);
-    let commands = &mut runtime.storyboard;
     let kind_name = value.get("kind").and_then(Value::as_str).unwrap_or("");
     match kind_name {
-        "move" => commands.move_(
-            handle,
-            start,
-            end,
-            vec2(value, "start"),
-            vec2(value, "end"),
-            easing,
-        ),
-        "moveX" => commands.move_x(
-            handle,
-            start,
-            end,
-            scalar(value, "start"),
-            scalar(value, "end"),
-            easing,
-        ),
-        "moveY" => commands.move_y(
-            handle,
-            start,
-            end,
-            scalar(value, "start"),
-            scalar(value, "end"),
-            easing,
-        ),
-        "scale" => commands.scale(
-            handle,
-            start,
-            end,
-            scalar(value, "start"),
-            scalar(value, "end"),
-            easing,
-        ),
-        "scaleVec" => commands.scale_vec(
-            handle,
-            start,
-            end,
-            vec2(value, "start"),
-            vec2(value, "end"),
-            easing,
-        ),
-        "rotate" => commands.rotate(
-            handle,
-            start,
-            end,
-            scalar(value, "start"),
-            scalar(value, "end"),
-            easing,
-        ),
-        "fade" => commands.fade(
-            handle,
-            start,
-            end,
-            scalar(value, "start"),
-            scalar(value, "end"),
-            easing,
-        ),
-        "color" => commands.color(
-            handle,
-            start,
-            end,
-            color4(value, "start"),
-            color4(value, "end"),
-            easing,
-        ),
-        "colorHsb" => commands.color_hsb(
-            handle,
-            start,
-            end,
-            color4(value, "start"),
-            color4(value, "end"),
-            easing,
-        ),
-        "anchor" => commands.anchor(
-            handle,
-            start,
-            end,
-            vec2(value, "start"),
-            vec2(value, "end"),
-            easing,
-        ),
+        "move" => {
+            sprite.move_(start, end, vec2(value, "start"), vec2(value, "end"), easing);
+        }
+        "moveX" => {
+            sprite.move_x(
+                start,
+                end,
+                scalar(value, "start"),
+                scalar(value, "end"),
+                easing,
+            );
+        }
+        "moveY" => {
+            sprite.move_y(
+                start,
+                end,
+                scalar(value, "start"),
+                scalar(value, "end"),
+                easing,
+            );
+        }
+        "scale" => {
+            sprite.scale(
+                start,
+                end,
+                scalar(value, "start"),
+                scalar(value, "end"),
+                easing,
+            );
+        }
+        "scaleVec" => {
+            sprite.scale_vec(start, end, vec2(value, "start"), vec2(value, "end"), easing);
+        }
+        "rotate" => {
+            sprite.rotate(
+                start,
+                end,
+                scalar(value, "start"),
+                scalar(value, "end"),
+                easing,
+            );
+        }
+        "fade" => {
+            sprite.fade(
+                start,
+                end,
+                scalar(value, "start"),
+                scalar(value, "end"),
+                easing,
+            );
+        }
+        "color" => {
+            sprite.color(
+                start,
+                end,
+                color4(value, "start"),
+                color4(value, "end"),
+                easing,
+            );
+        }
+        "colorHsb" => {
+            sprite.color_hsb(
+                start,
+                end,
+                color4(value, "start"),
+                color4(value, "end"),
+                easing,
+            );
+        }
+        "anchor" => {
+            sprite.anchor(start, end, vec2(value, "start"), vec2(value, "end"), easing);
+        }
         "flipH" | "flipV" | "additive" | "parameter" => {
-            let kind = value.get("kind").and_then(Value::as_str).unwrap_or("");
-            let parameter = match kind {
+            let parameter = match kind_name {
                 "flipH" => ParameterType::FlipHorizontal,
                 "flipV" => ParameterType::FlipVertical,
                 "additive" => ParameterType::Additive,
                 _ => parameter_type(value),
             };
-            commands.parameter(
-                handle,
+            sprite.parameter(
                 start,
                 end,
                 parameter,
                 scalar(value, "start"),
                 scalar(value, "end"),
                 easing,
-            )
+            );
         }
-        other => return error_json(&format!("unknown command: {other}")),
+        other => return Err(format!("unknown command: {other}")),
     }
     if let Some(cubic) = value
         .get("cubicBezier")
         .and_then(|value| serde_json::from_value::<[f64; 4]>(value.clone()).ok())
     {
         if let Some(kind) = runtime_command_kind(kind_name) {
-            runtime
-                .storyboard
-                .sprite_mut(handle)
-                .set_last_cubic_bezier(kind, Some(cubic));
+            sprite.set_last_cubic_bezier(kind, Some(cubic));
         }
     }
-    to_json(&OkResult { ok: true })
+    Ok(())
+}
+
+fn command(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let Some(handle) = handle(value) else {
+        return error_json("Sprite.command requires `layer`/`sprite`");
+    };
+    let sprite = runtime.storyboard.sprite_mut(handle);
+    match apply_sprite_command(sprite, value) {
+        Ok(()) => to_json(&OkResult { ok: true }),
+        Err(error) => error_json(&error),
+    }
+}
+
+fn group_command(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let Some(handle) = layer_of(value) else {
+        return error_json("Group.command requires `layer`");
+    };
+    let Some(transform) = runtime.storyboard.group_mut(handle).transform_mut() else {
+        return error_json("Group.command: handle is not a group");
+    };
+    match apply_sprite_command(transform, value) {
+        Ok(()) => to_json(&OkResult { ok: true }),
+        Err(error) => error_json(&error),
+    }
 }
 
 fn start_loop_group(runtime: &mut OsbTKRuntime, value: &Value) -> String {
@@ -815,7 +868,7 @@ fn layer_sprites(runtime: &OsbTKRuntime, value: &Value) -> String {
     };
     let sprites: Vec<SpriteInfo> = runtime
         .storyboard
-        .segment(handle)
+        .group(handle)
         .sprites()
         .iter()
         .enumerate()
@@ -830,7 +883,7 @@ fn layer_samples(runtime: &OsbTKRuntime, value: &Value) -> String {
     };
     let samples: Vec<SampleInfo> = runtime
         .storyboard
-        .segment(handle)
+        .group(handle)
         .samples()
         .iter()
         .enumerate()
@@ -892,10 +945,10 @@ fn sprite_write_osb(runtime: &OsbTKRuntime, value: &Value) -> String {
     let Some(handle) = handle(value) else {
         return error_json("Sprite.writeOsb requires `layer`/`sprite`");
     };
-    let sprite = runtime.storyboard.sprite(handle);
+    let sprite = runtime.storyboard.resolve_sprite(handle);
     let layer = runtime
         .storyboard
-        .segment(RuntimeLayerHandle(handle.layer))
+        .group(RuntimeLayerHandle(handle.layer))
         .osb_layer()
         .name();
     let settings = request
@@ -904,7 +957,7 @@ fn sprite_write_osb(runtime: &OsbTKRuntime, value: &Value) -> String {
         .map(|settings| settings.to_runtime())
         .unwrap_or_default();
     to_json(&StringResult {
-        value: osb_runtime::optimize::export_sprite_osb(layer, sprite, &settings),
+        value: osb_runtime::optimize::export_sprite_osb(layer, &sprite, &settings),
     })
 }
 
@@ -921,7 +974,7 @@ fn sample_write_osb(runtime: &OsbTKRuntime, value: &Value) -> String {
     };
     let layer = runtime
         .storyboard
-        .segment(RuntimeLayerHandle(handle.layer))
+        .group(RuntimeLayerHandle(handle.layer))
         .osb_layer()
         .name();
     let settings = request
@@ -934,64 +987,61 @@ fn sample_write_osb(runtime: &OsbTKRuntime, value: &Value) -> String {
     })
 }
 
-fn generator_create_segment(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+fn generator_create_group(runtime: &mut OsbTKRuntime, value: &Value) -> String {
     let Some(parent) = value
         .get("parent")
         .and_then(|parent| parent.get("layer"))
         .and_then(Value::as_u64)
     else {
-        return error_json("Generator.createSegment requires `parent`");
+        return error_json("Generator.createGroup requires `parent`");
     };
     let handle = runtime
         .storyboard
-        .create_segment(RuntimeLayerHandle(parent as usize));
+        .create_group(RuntimeLayerHandle(parent as usize));
     to_json(&LayerHandle { layer: handle.0 })
 }
 
-fn create_segment(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+fn create_group(runtime: &mut OsbTKRuntime, value: &Value) -> String {
     let Some(parent) = layer_of(value) else {
-        return error_json("Layer.createSegment requires `layer`");
+        return error_json("Layer.createGroup requires `layer`");
     };
-    let handle = runtime.storyboard.create_segment(parent);
+    let handle = runtime.storyboard.create_group(parent);
     to_json(&LayerHandle { layer: handle.0 })
 }
 
-fn segment_reverse_depth(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+fn group_reverse_depth(runtime: &mut OsbTKRuntime, value: &Value) -> String {
     let Some(handle) = layer_of(value) else {
         return error_json("Layer.reverseDepth requires `layer`");
     };
     let flag = value.get("value").and_then(Value::as_bool).unwrap_or(false);
-    runtime
-        .storyboard
-        .segment_mut(handle)
-        .set_reverse_depth(flag);
+    runtime.storyboard.group_mut(handle).set_reverse_depth(flag);
     to_json(&OkResult { ok: true })
 }
 
-fn segment_add_index(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+fn group_add_index(runtime: &mut OsbTKRuntime, value: &Value) -> String {
     let Some(handle) = layer_of(value) else {
         return error_json("Layer.addIndex requires `layer`");
     };
     runtime
         .storyboard
-        .segment_mut(handle)
+        .group_mut(handle)
         .add_index(scalar(value, "index"));
     to_json(&OkResult { ok: true })
 }
 
-fn segment_indexes(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+fn group_indexes(runtime: &mut OsbTKRuntime, value: &Value) -> String {
     let Some(handle) = layer_of(value) else {
         return error_json("Layer.indexes requires `layer`");
     };
-    let segment = runtime.storyboard.segment(handle);
-    to_json(&SegmentIndexesResult {
-        indexes: segment.indexes().to_vec(),
-        lowest: segment.lowest_index(),
-        highest: segment.highest_index(),
+    let group = runtime.storyboard.group(handle);
+    to_json(&GroupIndexesResult {
+        indexes: group.indexes().to_vec(),
+        lowest: group.lowest_index(),
+        highest: group.highest_index(),
     })
 }
 
-fn segment_change_position(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+fn group_change_position(runtime: &mut OsbTKRuntime, value: &Value) -> String {
     let Some(handle) = layer_of(value) else {
         return error_json("Layer.changePosition requires `layer`");
     };
@@ -999,7 +1049,7 @@ fn segment_change_position(runtime: &mut OsbTKRuntime, value: &Value) -> String 
     to_json(&OkResult { ok: true })
 }
 
-fn segment_move_to_top(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+fn group_move_to_top(runtime: &mut OsbTKRuntime, value: &Value) -> String {
     let Some(handle) = layer_of(value) else {
         return error_json("Layer.moveToTop requires `layer`");
     };
@@ -1007,7 +1057,7 @@ fn segment_move_to_top(runtime: &mut OsbTKRuntime, value: &Value) -> String {
     to_json(&OkResult { ok: true })
 }
 
-fn segment_move_to_bottom(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+fn group_move_to_bottom(runtime: &mut OsbTKRuntime, value: &Value) -> String {
     let Some(handle) = layer_of(value) else {
         return error_json("Layer.moveToBottom requires `layer`");
     };
@@ -1015,23 +1065,23 @@ fn segment_move_to_bottom(runtime: &mut OsbTKRuntime, value: &Value) -> String {
     to_json(&OkResult { ok: true })
 }
 
-fn segment_clean(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+fn group_clean(runtime: &mut OsbTKRuntime, value: &Value) -> String {
     let Some(handle) = layer_of(value) else {
         return error_json("Layer.clean requires `layer`");
     };
     let removed = runtime.storyboard.clean(handle);
-    to_json(&SegmentCleanResult { removed })
+    to_json(&GroupCleanResult { removed })
 }
 
-fn segment_discard(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+fn group_discard(runtime: &mut OsbTKRuntime, value: &Value) -> String {
     let Some(handle) = layer_of(value) else {
         return error_json("Layer.discard requires `layer`");
     };
     let layer_count = runtime.storyboard.discard(handle);
-    to_json(&SegmentDiscardResult { layer_count })
+    to_json(&GroupDiscardResult { layer_count })
 }
 
-fn segment_discard_sprite(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+fn group_discard_sprite(runtime: &mut OsbTKRuntime, value: &Value) -> String {
     let Some(handle) = handle(value) else {
         return error_json("Layer.discardSprite requires `layer`/`sprite`");
     };
@@ -1257,23 +1307,39 @@ fn generator_read_file(runtime: &OsbTKRuntime, value: &Value, source: &str) -> S
     }
 }
 
+fn state_to_api(state: osb_runtime::storyboarding::ResolvedSpriteState) -> SpriteState {
+    SpriteState {
+        position: state.position,
+        scale: state.scale,
+        rotation: state.rotation,
+        opacity: state.opacity,
+        additive: state.additive,
+        color: state.color,
+        anchor: state.anchor,
+        flip_h: state.flip_h,
+        flip_v: state.flip_v,
+    }
+}
+
 fn sprite_state_at(runtime: &OsbTKRuntime, value: &Value) -> String {
     let Some(handle) = handle(value) else {
         return error_json("Sprite.stateAt requires `layer`/`sprite`");
     };
     let time = scalar(value, "time");
-    let sprite = runtime.storyboard.sprite(handle);
-    to_json(&SpriteState {
-        position: sprite.position_at(time),
-        scale: sprite.scale_at(time),
-        rotation: sprite.rotation_at(time),
-        opacity: sprite.opacity_at(time),
-        additive: sprite.additive_at(time),
-        color: sprite.color_at(time),
-        anchor: sprite.anchor_at(time),
-        flip_h: sprite.flip_h_at(time),
-        flip_v: sprite.flip_v_at(time),
-    })
+    to_json(&state_to_api(runtime.storyboard.sprite_state(handle, time)))
+}
+
+fn group_state_at(runtime: &OsbTKRuntime, value: &Value) -> String {
+    let Some(handle) = layer_of(value) else {
+        return error_json("Group.stateAt requires `layer`");
+    };
+    match runtime
+        .storyboard
+        .group_state(handle, scalar(value, "time"))
+    {
+        Some(state) => to_json(&state_to_api(state)),
+        None => error_json("Group.stateAt: handle is not a group"),
+    }
 }
 
 fn sprite_info_value(
@@ -1349,11 +1415,45 @@ fn sprite_commands(runtime: &OsbTKRuntime, value: &Value) -> String {
     })
 }
 
+fn group_commands(runtime: &OsbTKRuntime, value: &Value) -> String {
+    let Some(handle) = layer_of(value) else {
+        return error_json("Group.commands requires `layer`");
+    };
+    let Some(transform) = runtime.storyboard.group(handle).transform() else {
+        return error_json("Group.commands: handle is not a group");
+    };
+    let commands = osb_api::storyboard::commands_to_wire(transform.commands());
+    let loops: Vec<StoryboardLoop> = transform.loops().iter().map(StoryboardLoop::from).collect();
+    let triggers: Vec<StoryboardTrigger> = transform
+        .triggers()
+        .iter()
+        .map(StoryboardTrigger::from)
+        .collect();
+    to_json(&SpriteCommandsResult {
+        commands,
+        loops,
+        triggers,
+    })
+}
+
 fn sprite_command_stats(runtime: &OsbTKRuntime, value: &Value) -> String {
     let Some(handle) = handle(value) else {
         return error_json("Sprite.commandStats requires `layer`/`sprite`");
     };
-    let sprite = runtime.storyboard.sprite(handle);
+    command_stats_json(runtime.storyboard.sprite(handle))
+}
+
+fn group_command_stats(runtime: &OsbTKRuntime, value: &Value) -> String {
+    let Some(handle) = layer_of(value) else {
+        return error_json("Group.commandStats requires `layer`");
+    };
+    let Some(transform) = runtime.storyboard.group(handle).transform() else {
+        return error_json("Group.commandStats: handle is not a group");
+    };
+    command_stats_json(transform)
+}
+
+fn command_stats_json(sprite: &OsbSprite) -> String {
     let (start_time, end_time) = sprite.command_time_span().unwrap_or((0.0, 0.0));
     let kinds: [(StoryboardCommandKind, CommandType); 11] = [
         (StoryboardCommandKind::Move, CommandType::Move),
@@ -1448,6 +1548,115 @@ fn sprite_clear_commands(runtime: &mut OsbTKRuntime, value: &Value) -> String {
     to_json(&BoolResult { value: cleared })
 }
 
+fn group_clear_all_commands(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let request: osb_api::GroupClearRequest = match serde_json::from_value(value.clone()) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error.to_string()),
+    };
+    let Some(handle) = layer_of(value) else {
+        return error_json("Group.clearAllCommands requires `layer`");
+    };
+    let Some(transform) = runtime.storyboard.group_mut(handle).transform_mut() else {
+        return error_json("Group.clearAllCommands: handle is not a group");
+    };
+    let cleared = transform.clear_commands(
+        None,
+        request.from_time,
+        request.to_time,
+        request.clean_cut.unwrap_or(true),
+    );
+    to_json(&BoolResult { value: cleared })
+}
+
+fn group_clear_commands(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let request: osb_api::GroupClearCommandsRequest = match serde_json::from_value(value.clone()) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error.to_string()),
+    };
+    let Some(handle) = layer_of(value) else {
+        return error_json("Group.clearCommands requires `layer`");
+    };
+    let kind = api_command_kind_to_runtime(request.kind);
+    let Some(transform) = runtime.storyboard.group_mut(handle).transform_mut() else {
+        return error_json("Group.clearCommands: handle is not a group");
+    };
+    let cleared = transform.clear_commands(
+        Some(&[kind]),
+        request.from_time,
+        request.to_time,
+        request.clean_cut.unwrap_or(true),
+    );
+    to_json(&BoolResult { value: cleared })
+}
+
+fn group_is_active(runtime: &OsbTKRuntime, value: &Value) -> String {
+    let Some(handle) = layer_of(value) else {
+        return error_json("Group.isActive requires `layer`");
+    };
+    let Some(transform) = runtime.storyboard.group(handle).transform() else {
+        return error_json("Group.isActive: handle is not a group");
+    };
+    to_json(&BoolResult {
+        value: transform.is_active_at(scalar(value, "time")),
+    })
+}
+
+fn group_time_range(runtime: &OsbTKRuntime, value: &Value) -> String {
+    let Some(handle) = layer_of(value) else {
+        return error_json("Group.timeRange requires `layer`");
+    };
+    let Some(transform) = runtime.storyboard.group(handle).transform() else {
+        return error_json("Group.timeRange: handle is not a group");
+    };
+    let span = transform.command_time_span();
+    to_json(&TimeRangeResult {
+        start: span.map(|(start, _)| start),
+        end: span.map(|(_, end)| end),
+    })
+}
+
+fn group_set_initial_state(runtime: &mut OsbTKRuntime, value: &Value) -> String {
+    let request: osb_api::GroupInitialStateRequest = match serde_json::from_value(value.clone()) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error.to_string()),
+    };
+    let Some(handle) = layer_of(value) else {
+        return error_json("Group.setInitialState requires `layer`");
+    };
+    let Some(transform) = runtime.storyboard.group_mut(handle).transform_mut() else {
+        return error_json("Group.setInitialState: handle is not a group");
+    };
+    if let Some(position) = request.position {
+        transform.initial_position = Vec2::new(position.x, position.y);
+    }
+    if let Some(scale) = request.scale {
+        transform.initial_scale = Vec2::new(scale.x, scale.y);
+    }
+    if let Some(rotation) = request.rotation {
+        transform.initial_rotation = rotation;
+    }
+    if let Some(opacity) = request.opacity {
+        transform.initial_opacity = opacity;
+    }
+    if let Some(color) = request.color {
+        transform.initial_color = color;
+    }
+    if let Some(anchor) = request.anchor {
+        transform.anchor_point = Vec2::new(anchor.x, anchor.y);
+    }
+    if let Some(additive) = request.additive {
+        transform.additive = additive;
+    }
+    if let Some(flip_h) = request.flip_h {
+        transform.flip_h = flip_h;
+    }
+    if let Some(flip_v) = request.flip_v {
+        transform.flip_v = flip_v;
+    }
+    let state = osb_runtime::storyboarding::ResolvedSpriteState::from_sprite(transform, 0.0);
+    to_json(&state_to_api(state))
+}
+
 fn sprite_is_active(runtime: &OsbTKRuntime, value: &Value) -> String {
     let Some(handle) = handle(value) else {
         return error_json("Sprite.isActive requires `layer`/`sprite`");
@@ -1473,12 +1682,28 @@ fn sprite_in_screen_bounds(runtime: &OsbTKRuntime, value: &Value) -> String {
         .origin_offset
         .map(|point| Vec2::new(point.x, point.y))
         .unwrap_or(Vec2::ZERO);
-    let in_bounds = runtime.storyboard.sprite(handle).in_bounds_at(
-        request.time,
-        size,
-        origin_offset,
-        request.bounds,
-    );
+    let resolved = runtime.storyboard.resolve_sprite(handle);
+    let in_bounds = resolved.in_bounds_at(request.time, size, origin_offset, request.bounds);
+    to_json(&BoolResult { value: in_bounds })
+}
+
+fn group_in_screen_bounds(runtime: &OsbTKRuntime, value: &Value) -> String {
+    let request: osb_api::GroupBoundsRequest = match serde_json::from_value(value.clone()) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error.to_string()),
+    };
+    let Some(handle) = layer_of(value) else {
+        return error_json("Group.inScreenBounds requires `layer`");
+    };
+    let Some(transform) = runtime.storyboard.group(handle).transform() else {
+        return error_json("Group.inScreenBounds: handle is not a group");
+    };
+    let size = Vec2::new(request.size.x, request.size.y);
+    let origin_offset = request
+        .origin_offset
+        .map(|point| Vec2::new(point.x, point.y))
+        .unwrap_or(Vec2::ZERO);
+    let in_bounds = transform.in_bounds_at(request.time, size, origin_offset, request.bounds);
     to_json(&BoolResult { value: in_bounds })
 }
 
@@ -1680,6 +1905,86 @@ mod tests {
             serde_json::json!({ "op": "Sprite.stateAt", "layer": layer, "sprite": sprite, "time": 500 }),
         );
         assert_eq!(state["position"]["x"], 50.0);
+    }
+
+    #[test]
+    fn creates_layers_with_osb_layer_and_rejects_duplicates() {
+        let mut runtime = OsbTKRuntime::new(640.0, 480.0);
+        let created = run(
+            &mut runtime,
+            serde_json::json!({
+                "op": "Generator.createLayer",
+                "name": "Lyrics",
+                "osbLayer": "Overlay"
+            }),
+        );
+        let handle = created["layer"].as_u64().unwrap();
+        let storyboard = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.storyboard" }),
+        );
+        let lyrics = storyboard["layers"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|layer| layer["identifier"] == "Lyrics")
+            .expect("created layer in storyboard");
+        assert_eq!(lyrics["osbLayer"], "Overlay");
+
+        let duplicate = run(
+            &mut runtime,
+            serde_json::json!({
+                "op": "Generator.createLayer",
+                "name": "Lyrics",
+                "osbLayer": "Background"
+            }),
+        );
+        assert!(duplicate["error"]
+            .as_str()
+            .unwrap()
+            .contains("already exists"));
+
+        let standard_duplicate = run(
+            &mut runtime,
+            serde_json::json!({
+                "op": "Generator.createLayer",
+                "name": "Foreground"
+            }),
+        );
+        assert!(standard_duplicate["error"]
+            .as_str()
+            .unwrap()
+            .contains("already exists"));
+
+        let ensured = run(
+            &mut runtime,
+            serde_json::json!({
+                "op": "Generator.getLayer",
+                "name": "Hud",
+                "osbLayer": "Pass"
+            }),
+        );
+        let ensured_again = run(
+            &mut runtime,
+            serde_json::json!({
+                "op": "Generator.layerHandle",
+                "name": "Hud",
+                "osbLayer": "Fail"
+            }),
+        );
+        assert_eq!(ensured["layer"], ensured_again["layer"]);
+        let storyboard = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.storyboard" }),
+        );
+        let hud = storyboard["layers"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|layer| layer["identifier"] == "Hud")
+            .expect("resolved layer in storyboard");
+        assert_eq!(hud["osbLayer"], "Pass");
+        assert_eq!(created["layer"], handle);
     }
 
     #[test]
@@ -1955,22 +2260,22 @@ mod tests {
     }
 
     #[test]
-    fn creates_segments_and_discards_sprites() {
+    fn creates_groups_and_discards_sprites() {
         let mut runtime = OsbTKRuntime::new(640.0, 480.0);
         let group = run(
             &mut runtime,
             serde_json::json!({ "op": "Generator.layerHandle", "name": "Group" }),
         );
         let group_id = group["layer"].as_u64().unwrap();
-        let segment = run(
+        let group = run(
             &mut runtime,
-            serde_json::json!({ "op": "Layer.createSegment", "layer": group_id }),
+            serde_json::json!({ "op": "Layer.createGroup", "layer": group_id }),
         );
-        let segment_id = segment["layer"].as_u64().unwrap();
+        let group_id = group["layer"].as_u64().unwrap();
 
         let handle = run(
             &mut runtime,
-            serde_json::json!({ "op": "Layer.createSprite", "layerHandle": segment_id, "path": "sb/dot.png" }),
+            serde_json::json!({ "op": "Layer.createSprite", "layerHandle": group_id, "path": "sb/dot.png" }),
         );
         run(
             &mut runtime,
@@ -1987,15 +2292,15 @@ mod tests {
 
         run(
             &mut runtime,
-            serde_json::json!({ "op": "Layer.reverseDepth", "layer": segment_id, "value": true }),
+            serde_json::json!({ "op": "Layer.reverseDepth", "layer": group_id, "value": true }),
         );
         run(
             &mut runtime,
-            serde_json::json!({ "op": "Layer.addIndex", "layer": segment_id, "index": 3 }),
+            serde_json::json!({ "op": "Layer.addIndex", "layer": group_id, "index": 3 }),
         );
         let indexes = run(
             &mut runtime,
-            serde_json::json!({ "op": "Layer.indexes", "layer": segment_id }),
+            serde_json::json!({ "op": "Layer.indexes", "layer": group_id }),
         );
         assert_eq!(indexes["indexes"][0], 3.0);
         assert_eq!(indexes["highest"], 3.0);

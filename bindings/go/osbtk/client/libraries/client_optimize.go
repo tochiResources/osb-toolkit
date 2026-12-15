@@ -24,7 +24,7 @@ func IsOptimize(value any) bool {
 	return ok
 }
 
-// ExportOsb: The exported `.osb` text
+// ExportOsb: Re-export .osb storyboard text using the requested writer settings.
 //
 // ctx: The request context.
 // options: A direct `.osb` export request from raw text.
@@ -42,7 +42,7 @@ func (c *Optimize) ExportOsb(ctx context.Context, options osbClient.ExportOsbOpt
 	return value.Value, resp, nil
 }
 
-// ExportStoryboard: The exported `.osb` text
+// ExportStoryboard: Export a storyboard model to .osb text using the requested writer settings.
 //
 // ctx: The request context.
 // options: A direct `.osb` export request from a storyboard model.
@@ -60,7 +60,7 @@ func (c *Optimize) ExportStoryboard(ctx context.Context, options osbClient.Expor
 	return value.Value, resp, nil
 }
 
-// OptimizeOsb: The optimized `.osb` text and stats
+// OptimizeOsb: Optimize .osb storyboard text and return the rewritten text with statistics.
 //
 // ctx: The request context.
 // options: An `.osb` optimization request.
@@ -74,7 +74,7 @@ func (c *Optimize) OptimizeOsb(ctx context.Context, options osbClient.OptimizeOp
 	return c.api.OptimizeOsb(ctx).OptimizeRequest(*body).Execute()
 }
 
-// OptimizeOsu: The optimized `.osu` text and stats
+// OptimizeOsu: Remove duplicate or unnecessary timing points from .osu text and return statistics.
 //
 // ctx: The request context.
 // options: An `.osu` optimization request.
@@ -85,7 +85,7 @@ func (c *Optimize) OptimizeOsu(ctx context.Context, options osbClient.OptimizeOs
 	return c.api.OptimizeOsu(ctx).OptimizeOsuRequest(*body).Execute()
 }
 
-// OptimizeStoryboard: The optimized `.osb` text and stats
+// OptimizeStoryboard: Optimize a storyboard model and return the rewritten .osb text with statistics.
 //
 // ctx: The request context.
 // options: A live-model optimization/export request.

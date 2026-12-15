@@ -146,8 +146,8 @@ public class Node3dAPI {
     }
 
     /**
-     * The updated 3D node
-     * 
+     * Append a child node to a 3D group node and return the updated node.
+     * Append a child node to a 3D group node and return the updated node.
      * @param node3dAddChildRequest  (required)
      * @return Node3dInput
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -164,8 +164,8 @@ public class Node3dAPI {
     }
 
     /**
-     * The updated 3D node
-     * 
+     * Append a child node to a 3D group node and return the updated node.
+     * Append a child node to a 3D group node and return the updated node.
      * @param node3dAddChildRequest  (required)
      * @return ApiResponse&lt;Node3dInput&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -183,8 +183,8 @@ public class Node3dAPI {
     }
 
     /**
-     * The updated 3D node (asynchronously)
-     * 
+     * Append a child node to a 3D group node and return the updated node. (asynchronously)
+     * Append a child node to a 3D group node and return the updated node.
      * @param node3dAddChildRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -273,8 +273,8 @@ public class Node3dAPI {
     }
 
     /**
-     * An empty 3D group node
-     * 
+     * Create an empty 3D group node with an optional name and layer.
+     * Create an empty 3D group node with an optional name and layer.
      * @param node3dCreateRequest  (required)
      * @return Node3dInput
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -291,8 +291,8 @@ public class Node3dAPI {
     }
 
     /**
-     * An empty 3D group node
-     * 
+     * Create an empty 3D group node with an optional name and layer.
+     * Create an empty 3D group node with an optional name and layer.
      * @param node3dCreateRequest  (required)
      * @return ApiResponse&lt;Node3dInput&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -310,8 +310,8 @@ public class Node3dAPI {
     }
 
     /**
-     * An empty 3D group node (asynchronously)
-     * 
+     * Create an empty 3D group node with an optional name and layer. (asynchronously)
+     * Create an empty 3D group node with an optional name and layer.
      * @param node3dCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -400,8 +400,8 @@ public class Node3dAPI {
     }
 
     /**
-     * The node&#39;s keyframed span
-     * 
+     * Return the 3D node subtree&#39;s keyframed time span.
+     * Return the 3D node subtree&#39;s keyframed time span.
      * @param node3dTimeRangeRequest  (required)
      * @return TimeRangeResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -418,8 +418,8 @@ public class Node3dAPI {
     }
 
     /**
-     * The node&#39;s keyframed span
-     * 
+     * Return the 3D node subtree&#39;s keyframed time span.
+     * Return the 3D node subtree&#39;s keyframed time span.
      * @param node3dTimeRangeRequest  (required)
      * @return ApiResponse&lt;TimeRangeResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -437,8 +437,8 @@ public class Node3dAPI {
     }
 
     /**
-     * The node&#39;s keyframed span (asynchronously)
-     * 
+     * Return the 3D node subtree&#39;s keyframed time span. (asynchronously)
+     * Return the 3D node subtree&#39;s keyframed time span.
      * @param node3dTimeRangeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

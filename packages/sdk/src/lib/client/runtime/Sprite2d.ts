@@ -21,7 +21,7 @@ export class Sprite2d {
     }
 
     /**
-     * A new 2D sprite node
+     * Create a 2D sprite node with a texture path, origin and optional position.
      *
      * @param origin The sprite anchor origin.
      * @param texturePath The texture path (relative to the mapset).
@@ -30,7 +30,7 @@ export class Sprite2d {
      */
     async create(origin: OsbOrigin, texturePath: string): Promise<Node2dInput>;
     /**
-     * A new 2D sprite node
+     * Create a 2D sprite node with a texture path, origin and optional position.
      *
      * @param origin The sprite anchor origin.
      * @param texturePath The texture path (relative to the mapset).
@@ -40,7 +40,7 @@ export class Sprite2d {
      */
     async create(origin: OsbOrigin, texturePath: string, additive: boolean | null): Promise<Node2dInput>;
     /**
-     * A new 2D sprite node
+     * Create a 2D sprite node with a texture path, origin and optional position.
      *
      * @param options A `Scene2d.createSprite` request: a sprite leaf.
      *
@@ -48,7 +48,7 @@ export class Sprite2d {
      */
     async create(options: Scene2dCreateSpriteOptions): Promise<Node2dInput>;
     /**
-     * A new 2D sprite node
+     * Create a 2D sprite node with a texture path, origin and optional position.
      *
      * @param options A `Scene2d.createSprite` request: a sprite leaf.
      *

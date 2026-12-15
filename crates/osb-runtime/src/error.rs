@@ -17,6 +17,9 @@ pub enum RuntimeError {
 
     #[error("render error: {0}")]
     Render(String),
+
+    #[error("layer `{0}` already exists")]
+    LayerAlreadyExists(String),
 }
 
 impl From<osb_core::io::Error> for RuntimeError {

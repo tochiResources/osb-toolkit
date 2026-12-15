@@ -10,6 +10,7 @@ import {
   type FftResult,
   GeneratorAPI,
   LayerAPI,
+  type OsbLayer,
   type OsbOrigin,
   SampleAPI,
   SpriteAPI,
@@ -63,9 +64,25 @@ export class Runtime {
     return this.audio.audioDuration();
   }
 
-  /** Resolves (or creates) a layer by name and binds its handle. */
-  async layer(name: string): Promise<Layer> {
-    const handle = await this.generator.layerHandle(name);
+  /**
+   * Resolves (or creates) a layer by name and binds its handle. When the layer
+   * is created on first use, `osbLayer` assigns its osu! layer.
+   */
+  async layer(name: string, osbLayer?: OsbLayer | null): Promise<Layer> {
+    const handle = await this.generator.layerHandle(
+      osbLayer === null || osbLayer === undefined ? { name } : { name, osbLayer }
+    );
+    return new Layer(this.layerApi, this.spriteApi, this.animationApi, this.sampleApi, handle);
+  }
+
+  /**
+   * Creates a new layer assigned to an osu! layer and binds its handle.
+   * Throws when a layer with the same name already exists.
+   */
+  async createLayer(name: string, osbLayer?: OsbLayer | null): Promise<Layer> {
+    const handle = await this.generator.createLayer(
+      osbLayer === null || osbLayer === undefined ? { name } : { name, osbLayer }
+    );
     return new Layer(this.layerApi, this.spriteApi, this.animationApi, this.sampleApi, handle);
   }
 
@@ -128,8 +145,13 @@ export abstract class Generator {
   }
 
   /** Returns a layer that creates sprites/animations/samples. */
-  getLayer(name: string): Promise<Layer> {
-    return this.runtime.layer(name);
+  getLayer(name: string, osbLayer?: OsbLayer | null): Promise<Layer> {
+    return this.runtime.layer(name, osbLayer);
+  }
+
+  /** Creates a new layer with an optional osu! layer assignment. */
+  createLayer(name: string, osbLayer?: OsbLayer | null): Promise<Layer> {
+    return this.runtime.createLayer(name, osbLayer);
   }
 
   /** Creates an animation sprite on a layer. */

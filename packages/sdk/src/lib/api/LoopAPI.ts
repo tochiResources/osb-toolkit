@@ -66,7 +66,8 @@ export class LoopAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The detected loop period, if any
+     * Detect a repeating loop period in a channel or sample sequence.
+     * Detect a repeating loop period in a channel or sample sequence.
      */
     protected async _detectRaw(requestParameters: ApiLoopAPIDetectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LoopDetectResult>> {
         const requestOptions = await this._detectRequestOpts(requestParameters);
@@ -76,7 +77,8 @@ export class LoopAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The detected loop period, if any
+     * Detect a repeating loop period in a channel or sample sequence.
+     * Detect a repeating loop period in a channel or sample sequence.
      */
     async detect(loopDetectRequest: LoopDetectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LoopDetectResult> {
         const response = await this._detectRaw({ loopDetectRequest: loopDetectRequest }, initOverrides);

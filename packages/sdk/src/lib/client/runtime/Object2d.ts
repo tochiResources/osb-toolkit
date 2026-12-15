@@ -21,7 +21,7 @@ export class Object2d {
     }
 
     /**
-     * The updated 2D node
+     * Append a child to a 2D object node and return the updated node.
      *
      * @param child The child to append.
      * @param node The node to update.
@@ -30,7 +30,7 @@ export class Object2d {
      */
     async addChild(child: Node2dInput, node: Node2dInput): Promise<Node2dInput>;
     /**
-     * The updated 2D node
+     * Append a child to a 2D object node and return the updated node.
      *
      * @param options A `Node2d.addChild` request.
      *
@@ -38,7 +38,7 @@ export class Object2d {
      */
     async addChild(options: Node2dAddChildOptions): Promise<Node2dInput>;
     /**
-     * The updated 2D node
+     * Append a child to a 2D object node and return the updated node.
      *
      * @param options A `Node2d.addChild` request.
      *
@@ -52,7 +52,7 @@ export class Object2d {
     }
 
     /**
-     * The sampled 2D object state
+     * Sample a 2D object node's transform, opacity and color state at a time.
      *
      * @param node The node to sample.
      * @param time The sample time in milliseconds.
@@ -61,7 +61,7 @@ export class Object2d {
      */
     async stateAt(node: Node2dInput, time: number): Promise<Object2dState>;
     /**
-     * The sampled 2D object state
+     * Sample a 2D object node's transform, opacity and color state at a time.
      *
      * @param options A request to sample a 2D node.
      *
@@ -69,7 +69,7 @@ export class Object2d {
      */
     async stateAt(options: Object2dStateOptions): Promise<Object2dState>;
     /**
-     * The sampled 2D object state
+     * Sample a 2D object node's transform, opacity and color state at a time.
      *
      * @param options A request to sample a 2D node.
      *

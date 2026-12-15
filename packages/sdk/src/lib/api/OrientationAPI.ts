@@ -66,7 +66,8 @@ export class OrientationAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The resolved screen rotation and scale
+     * Resolve a sprite\'s screen-space rotation and scale from its orientation mode and projection context.
+     * Resolve a sprite\'s screen-space rotation and scale from its orientation mode and projection context.
      */
     protected async _resolveRaw(requestParameters: ApiOrientationAPIResolveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ResolvedSpriteOutput>> {
         const requestOptions = await this._resolveRequestOpts(requestParameters);
@@ -76,7 +77,8 @@ export class OrientationAPI extends runtime.BaseAPI {
     }
 
     /**
-     * The resolved screen rotation and scale
+     * Resolve a sprite\'s screen-space rotation and scale from its orientation mode and projection context.
+     * Resolve a sprite\'s screen-space rotation and scale from its orientation mode and projection context.
      */
     async resolve(orientationResolveRequest: OrientationResolveRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ResolvedSpriteOutput> {
         const response = await this._resolveRaw({ orientationResolveRequest: orientationResolveRequest }, initOverrides);

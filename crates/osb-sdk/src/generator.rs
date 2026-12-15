@@ -7,7 +7,8 @@
 
 use crate::error::Error;
 use crate::models::{
-    Beatmap, ControlPoint, FftResult, Handle, LayerHandle, OsbLoopType, OsbOrigin, Vector2,
+    Beatmap, ControlPoint, FftResult, Handle, LayerHandle, OsbLayer, OsbLoopType, OsbOrigin,
+    Vector2,
 };
 use crate::runtime::Runtime;
 
@@ -41,6 +42,24 @@ impl Generator {
     /// `GetLayer`: a layer handle by name (created on first use).
     pub fn get_layer(&mut self, name: &str) -> Result<LayerHandle, Error> {
         self.runtime.layer_handle(name)
+    }
+
+    /// `GetLayer` with an optional osu! layer assignment for first-use creation.
+    pub fn get_layer_with_osb_layer(
+        &mut self,
+        name: &str,
+        osb_layer: Option<OsbLayer>,
+    ) -> Result<LayerHandle, Error> {
+        self.runtime.layer_handle_with_osb_layer(name, osb_layer)
+    }
+
+    /// Creates a named layer assigned to an osu! layer, failing on duplicates.
+    pub fn create_layer(
+        &mut self,
+        name: &str,
+        osb_layer: Option<OsbLayer>,
+    ) -> Result<LayerHandle, Error> {
+        self.runtime.create_layer(name, osb_layer)
     }
 
     /// `CreateSprite`.

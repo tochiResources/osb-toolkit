@@ -149,8 +149,8 @@ public class OptimizeAPI {
     }
 
     /**
-     * The exported &#x60;.osb&#x60; text
-     * 
+     * Re-export .osb storyboard text using the requested writer settings.
+     * Re-export .osb storyboard text using the requested writer settings.
      * @param exportOsbRequest  (required)
      * @return StringResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -167,8 +167,8 @@ public class OptimizeAPI {
     }
 
     /**
-     * The exported &#x60;.osb&#x60; text
-     * 
+     * Re-export .osb storyboard text using the requested writer settings.
+     * Re-export .osb storyboard text using the requested writer settings.
      * @param exportOsbRequest  (required)
      * @return ApiResponse&lt;StringResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -186,8 +186,8 @@ public class OptimizeAPI {
     }
 
     /**
-     * The exported &#x60;.osb&#x60; text (asynchronously)
-     * 
+     * Re-export .osb storyboard text using the requested writer settings. (asynchronously)
+     * Re-export .osb storyboard text using the requested writer settings.
      * @param exportOsbRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -276,8 +276,8 @@ public class OptimizeAPI {
     }
 
     /**
-     * The exported &#x60;.osb&#x60; text
-     * 
+     * Export a storyboard model to .osb text using the requested writer settings.
+     * Export a storyboard model to .osb text using the requested writer settings.
      * @param exportStoryboardRequest  (required)
      * @return StringResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -294,8 +294,8 @@ public class OptimizeAPI {
     }
 
     /**
-     * The exported &#x60;.osb&#x60; text
-     * 
+     * Export a storyboard model to .osb text using the requested writer settings.
+     * Export a storyboard model to .osb text using the requested writer settings.
      * @param exportStoryboardRequest  (required)
      * @return ApiResponse&lt;StringResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -313,8 +313,8 @@ public class OptimizeAPI {
     }
 
     /**
-     * The exported &#x60;.osb&#x60; text (asynchronously)
-     * 
+     * Export a storyboard model to .osb text using the requested writer settings. (asynchronously)
+     * Export a storyboard model to .osb text using the requested writer settings.
      * @param exportStoryboardRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -403,8 +403,8 @@ public class OptimizeAPI {
     }
 
     /**
-     * The optimized &#x60;.osb&#x60; text and stats
-     * 
+     * Optimize .osb storyboard text and return the rewritten text with statistics.
+     * Optimize .osb storyboard text and return the rewritten text with statistics.
      * @param optimizeRequest  (required)
      * @return OptimizeResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -421,8 +421,8 @@ public class OptimizeAPI {
     }
 
     /**
-     * The optimized &#x60;.osb&#x60; text and stats
-     * 
+     * Optimize .osb storyboard text and return the rewritten text with statistics.
+     * Optimize .osb storyboard text and return the rewritten text with statistics.
      * @param optimizeRequest  (required)
      * @return ApiResponse&lt;OptimizeResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -440,8 +440,8 @@ public class OptimizeAPI {
     }
 
     /**
-     * The optimized &#x60;.osb&#x60; text and stats (asynchronously)
-     * 
+     * Optimize .osb storyboard text and return the rewritten text with statistics. (asynchronously)
+     * Optimize .osb storyboard text and return the rewritten text with statistics.
      * @param optimizeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -530,8 +530,8 @@ public class OptimizeAPI {
     }
 
     /**
-     * The optimized &#x60;.osu&#x60; text and stats
-     * 
+     * Remove duplicate or unnecessary timing points from .osu text and return statistics.
+     * Remove duplicate or unnecessary timing points from .osu text and return statistics.
      * @param optimizeOsuRequest  (required)
      * @return OptimizeOsuResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -548,8 +548,8 @@ public class OptimizeAPI {
     }
 
     /**
-     * The optimized &#x60;.osu&#x60; text and stats
-     * 
+     * Remove duplicate or unnecessary timing points from .osu text and return statistics.
+     * Remove duplicate or unnecessary timing points from .osu text and return statistics.
      * @param optimizeOsuRequest  (required)
      * @return ApiResponse&lt;OptimizeOsuResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -567,8 +567,8 @@ public class OptimizeAPI {
     }
 
     /**
-     * The optimized &#x60;.osu&#x60; text and stats (asynchronously)
-     * 
+     * Remove duplicate or unnecessary timing points from .osu text and return statistics. (asynchronously)
+     * Remove duplicate or unnecessary timing points from .osu text and return statistics.
      * @param optimizeOsuRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -657,8 +657,8 @@ public class OptimizeAPI {
     }
 
     /**
-     * The optimized &#x60;.osb&#x60; text and stats
-     * 
+     * Optimize a storyboard model and return the rewritten .osb text with statistics.
+     * Optimize a storyboard model and return the rewritten .osb text with statistics.
      * @param optimizeStoryboardRequest  (required)
      * @return OptimizeResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -675,8 +675,8 @@ public class OptimizeAPI {
     }
 
     /**
-     * The optimized &#x60;.osb&#x60; text and stats
-     * 
+     * Optimize a storyboard model and return the rewritten .osb text with statistics.
+     * Optimize a storyboard model and return the rewritten .osb text with statistics.
      * @param optimizeStoryboardRequest  (required)
      * @return ApiResponse&lt;OptimizeResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -694,8 +694,8 @@ public class OptimizeAPI {
     }
 
     /**
-     * The optimized &#x60;.osb&#x60; text and stats (asynchronously)
-     * 
+     * Optimize a storyboard model and return the rewritten .osb text with statistics. (asynchronously)
+     * Optimize a storyboard model and return the rewritten .osb text with statistics.
      * @param optimizeStoryboardRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

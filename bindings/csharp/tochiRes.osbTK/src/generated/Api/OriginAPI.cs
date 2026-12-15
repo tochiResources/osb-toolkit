@@ -30,86 +30,101 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// The origin helper result
+        /// Dispatch a raw origin helper by name.
         /// </summary>
+        /// <remarks>
+        /// Dispatch a raw origin helper by name.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
         /// <returns>HelperResult</returns>
         HelperResult Call(HelperRequest helperRequest);
 
         /// <summary>
-        /// The origin helper result
+        /// Dispatch a raw origin helper by name.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Dispatch a raw origin helper by name.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// The Origin.getOriginVector helper result
+        /// Return an anchor origin&#39;s offset vector for an image size.
         /// </summary>
+        /// <remarks>
+        /// Return an anchor origin&#39;s offset vector for an image size.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
         /// <returns>HelperResult</returns>
         HelperResult GetOriginVector(OriginHelperRequest originHelperRequest);
 
         /// <summary>
-        /// The Origin.getOriginVector helper result
+        /// Return an anchor origin&#39;s offset vector for an image size.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return an anchor origin&#39;s offset vector for an image size.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// The Origin.inScreenBounds helper result
+        /// Check whether a rotated sprite&#39;s bounds intersect the screen.
         /// </summary>
+        /// <remarks>
+        /// Check whether a rotated sprite&#39;s bounds intersect the screen.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
         /// <returns>HelperResult</returns>
         HelperResult InScreenBounds(OriginHelperRequest originHelperRequest);
 
         /// <summary>
-        /// The Origin.inScreenBounds helper result
+        /// Check whether a rotated sprite&#39;s bounds intersect the screen.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Check whether a rotated sprite&#39;s bounds intersect the screen.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// The Origin.resolveAnchor helper result
+        /// Resolve a 2D anchor point relative to an image size and origin.
         /// </summary>
+        /// <remarks>
+        /// Resolve a 2D anchor point relative to an image size and origin.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
         /// <returns>HelperResult</returns>
         HelperResult ResolveAnchor(OriginHelperRequest originHelperRequest);
 
         /// <summary>
-        /// The Origin.resolveAnchor helper result
+        /// Resolve a 2D anchor point relative to an image size and origin.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Resolve a 2D anchor point relative to an image size and origin.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// The Origin.resolveAnchor3d helper result
+        /// Resolve a 3D anchor point relative to an image size and origin.
         /// </summary>
+        /// <remarks>
+        /// Resolve a 3D anchor point relative to an image size and origin.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
         /// <returns>HelperResult</returns>
         HelperResult ResolveAnchor3d(OriginHelperRequest originHelperRequest);
 
         /// <summary>
-        /// The Origin.resolveAnchor3d helper result
+        /// Resolve a 3D anchor point relative to an image size and origin.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Resolve a 3D anchor point relative to an image size and origin.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -124,10 +139,10 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// The origin helper result
+        /// Dispatch a raw origin helper by name.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Dispatch a raw origin helper by name.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -136,20 +151,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> CallAsync(HelperRequest helperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The origin helper result
+        /// Dispatch a raw origin helper by name.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Dispatch a raw origin helper by name.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// The Origin.getOriginVector helper result
+        /// Return an anchor origin&#39;s offset vector for an image size.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return an anchor origin&#39;s offset vector for an image size.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -158,20 +173,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> GetOriginVectorAsync(OriginHelperRequest originHelperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The Origin.getOriginVector helper result
+        /// Return an anchor origin&#39;s offset vector for an image size.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return an anchor origin&#39;s offset vector for an image size.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// The Origin.inScreenBounds helper result
+        /// Check whether a rotated sprite&#39;s bounds intersect the screen.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Check whether a rotated sprite&#39;s bounds intersect the screen.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -180,20 +195,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> InScreenBoundsAsync(OriginHelperRequest originHelperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The Origin.inScreenBounds helper result
+        /// Check whether a rotated sprite&#39;s bounds intersect the screen.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Check whether a rotated sprite&#39;s bounds intersect the screen.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// The Origin.resolveAnchor helper result
+        /// Resolve a 2D anchor point relative to an image size and origin.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Resolve a 2D anchor point relative to an image size and origin.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -202,20 +217,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> ResolveAnchorAsync(OriginHelperRequest originHelperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The Origin.resolveAnchor helper result
+        /// Resolve a 2D anchor point relative to an image size and origin.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Resolve a 2D anchor point relative to an image size and origin.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// The Origin.resolveAnchor3d helper result
+        /// Resolve a 3D anchor point relative to an image size and origin.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Resolve a 3D anchor point relative to an image size and origin.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -224,10 +239,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> ResolveAnchor3dAsync(OriginHelperRequest originHelperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The Origin.resolveAnchor3d helper result
+        /// Resolve a 3D anchor point relative to an image size and origin.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Resolve a 3D anchor point relative to an image size and origin.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -447,7 +462,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The origin helper result 
+        /// Dispatch a raw origin helper by name. Dispatch a raw origin helper by name.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -459,7 +474,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The origin helper result 
+        /// Dispatch a raw origin helper by name. Dispatch a raw origin helper by name.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -503,7 +518,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The origin helper result 
+        /// Dispatch a raw origin helper by name. Dispatch a raw origin helper by name.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -516,7 +531,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The origin helper result 
+        /// Dispatch a raw origin helper by name. Dispatch a raw origin helper by name.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -564,7 +579,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Origin.getOriginVector helper result 
+        /// Return an anchor origin&#39;s offset vector for an image size. Return an anchor origin&#39;s offset vector for an image size.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -576,7 +591,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Origin.getOriginVector helper result 
+        /// Return an anchor origin&#39;s offset vector for an image size. Return an anchor origin&#39;s offset vector for an image size.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -620,7 +635,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Origin.getOriginVector helper result 
+        /// Return an anchor origin&#39;s offset vector for an image size. Return an anchor origin&#39;s offset vector for an image size.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -633,7 +648,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Origin.getOriginVector helper result 
+        /// Return an anchor origin&#39;s offset vector for an image size. Return an anchor origin&#39;s offset vector for an image size.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -681,7 +696,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Origin.inScreenBounds helper result 
+        /// Check whether a rotated sprite&#39;s bounds intersect the screen. Check whether a rotated sprite&#39;s bounds intersect the screen.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -693,7 +708,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Origin.inScreenBounds helper result 
+        /// Check whether a rotated sprite&#39;s bounds intersect the screen. Check whether a rotated sprite&#39;s bounds intersect the screen.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -737,7 +752,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Origin.inScreenBounds helper result 
+        /// Check whether a rotated sprite&#39;s bounds intersect the screen. Check whether a rotated sprite&#39;s bounds intersect the screen.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -750,7 +765,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Origin.inScreenBounds helper result 
+        /// Check whether a rotated sprite&#39;s bounds intersect the screen. Check whether a rotated sprite&#39;s bounds intersect the screen.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -798,7 +813,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Origin.resolveAnchor helper result 
+        /// Resolve a 2D anchor point relative to an image size and origin. Resolve a 2D anchor point relative to an image size and origin.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -810,7 +825,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Origin.resolveAnchor helper result 
+        /// Resolve a 2D anchor point relative to an image size and origin. Resolve a 2D anchor point relative to an image size and origin.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -854,7 +869,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Origin.resolveAnchor helper result 
+        /// Resolve a 2D anchor point relative to an image size and origin. Resolve a 2D anchor point relative to an image size and origin.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -867,7 +882,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Origin.resolveAnchor helper result 
+        /// Resolve a 2D anchor point relative to an image size and origin. Resolve a 2D anchor point relative to an image size and origin.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -915,7 +930,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Origin.resolveAnchor3d helper result 
+        /// Resolve a 3D anchor point relative to an image size and origin. Resolve a 3D anchor point relative to an image size and origin.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -927,7 +942,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Origin.resolveAnchor3d helper result 
+        /// Resolve a 3D anchor point relative to an image size and origin. Resolve a 3D anchor point relative to an image size and origin.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -971,7 +986,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Origin.resolveAnchor3d helper result 
+        /// Resolve a 3D anchor point relative to an image size and origin. Resolve a 3D anchor point relative to an image size and origin.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>
@@ -984,7 +999,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Origin.resolveAnchor3d helper result 
+        /// Resolve a 3D anchor point relative to an image size and origin. Resolve a 3D anchor point relative to an image size and origin.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="originHelperRequest"></param>

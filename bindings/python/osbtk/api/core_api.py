@@ -61,8 +61,9 @@ class CoreAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> EasingResult:
-        """The eased value
+        """Evaluate a named easing function at a normalized time in 0..1.
 
+        Evaluate a named easing function at a normalized time in 0..1.
 
         :param apply_easing_request: (required)
         :type apply_easing_request: ApplyEasingRequest
@@ -127,8 +128,9 @@ class CoreAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[EasingResult]:
-        """The eased value
+        """Evaluate a named easing function at a normalized time in 0..1.
 
+        Evaluate a named easing function at a normalized time in 0..1.
 
         :param apply_easing_request: (required)
         :type apply_easing_request: ApplyEasingRequest
@@ -193,8 +195,9 @@ class CoreAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The eased value
+        """Evaluate a named easing function at a normalized time in 0..1.
 
+        Evaluate a named easing function at a normalized time in 0..1.
 
         :param apply_easing_request: (required)
         :type apply_easing_request: ApplyEasingRequest
@@ -331,8 +334,9 @@ class CoreAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> EasingResult:
-        """The eased value (named easing or cubic-bezier)
+        """Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
 
+        Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
 
         :param easing_value_request: (required)
         :type easing_value_request: EasingValueRequest
@@ -397,8 +401,9 @@ class CoreAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[EasingResult]:
-        """The eased value (named easing or cubic-bezier)
+        """Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
 
+        Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
 
         :param easing_value_request: (required)
         :type easing_value_request: EasingValueRequest
@@ -463,8 +468,9 @@ class CoreAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The eased value (named easing or cubic-bezier)
+        """Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
 
+        Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
 
         :param easing_value_request: (required)
         :type easing_value_request: EasingValueRequest
@@ -601,8 +607,9 @@ class CoreAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Vector2:
-        """The anchor offset for the origin
+        """Return the anchor offset vector for an osu! origin at the given image size.
 
+        Return the anchor offset vector for an osu! origin at the given image size.
 
         :param get_origin_vector_request: (required)
         :type get_origin_vector_request: GetOriginVectorRequest
@@ -667,8 +674,9 @@ class CoreAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Vector2]:
-        """The anchor offset for the origin
+        """Return the anchor offset vector for an osu! origin at the given image size.
 
+        Return the anchor offset vector for an osu! origin at the given image size.
 
         :param get_origin_vector_request: (required)
         :type get_origin_vector_request: GetOriginVectorRequest
@@ -733,8 +741,9 @@ class CoreAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The anchor offset for the origin
+        """Return the anchor offset vector for an osu! origin at the given image size.
 
+        Return the anchor offset vector for an osu! origin at the given image size.
 
         :param get_origin_vector_request: (required)
         :type get_origin_vector_request: GetOriginVectorRequest
@@ -871,8 +880,9 @@ class CoreAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> BoolResult:
-        """Whether the sprite's bounds intersect the screen
+        """Check whether a rotated sprite's bounds intersect the screen.
 
+        Check whether a rotated sprite's bounds intersect the screen.
 
         :param in_screen_bounds_request: (required)
         :type in_screen_bounds_request: InScreenBoundsRequest
@@ -937,8 +947,9 @@ class CoreAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[BoolResult]:
-        """Whether the sprite's bounds intersect the screen
+        """Check whether a rotated sprite's bounds intersect the screen.
 
+        Check whether a rotated sprite's bounds intersect the screen.
 
         :param in_screen_bounds_request: (required)
         :type in_screen_bounds_request: InScreenBoundsRequest
@@ -1003,8 +1014,9 @@ class CoreAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Whether the sprite's bounds intersect the screen
+        """Check whether a rotated sprite's bounds intersect the screen.
 
+        Check whether a rotated sprite's bounds intersect the screen.
 
         :param in_screen_bounds_request: (required)
         :type in_screen_bounds_request: InScreenBoundsRequest
@@ -1141,8 +1153,9 @@ class CoreAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> MathResult:
-        """The stateless math result
+        """Evaluate a scalar or vector math operation through the stateless math surface.
 
+        Evaluate a scalar or vector math operation through the stateless math surface.
 
         :param math_request: (required)
         :type math_request: MathRequest
@@ -1207,8 +1220,9 @@ class CoreAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[MathResult]:
-        """The stateless math result
+        """Evaluate a scalar or vector math operation through the stateless math surface.
 
+        Evaluate a scalar or vector math operation through the stateless math surface.
 
         :param math_request: (required)
         :type math_request: MathRequest
@@ -1273,8 +1287,9 @@ class CoreAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The stateless math result
+        """Evaluate a scalar or vector math operation through the stateless math surface.
 
+        Evaluate a scalar or vector math operation through the stateless math surface.
 
         :param math_request: (required)
         :type math_request: MathRequest
@@ -1410,8 +1425,9 @@ class CoreAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> VersionResult:
-        """The runtime version
+        """Return the native osbTK engine version string.
 
+        Return the native osbTK engine version string.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1472,8 +1488,9 @@ class CoreAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[VersionResult]:
-        """The runtime version
+        """Return the native osbTK engine version string.
 
+        Return the native osbTK engine version string.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -1534,8 +1551,9 @@ class CoreAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """The runtime version
+        """Return the native osbTK engine version string.
 
+        Return the native osbTK engine version string.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

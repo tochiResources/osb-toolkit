@@ -28,7 +28,7 @@ class Storyboard(BaseModel):
     """
     The whole storyboard, in draw order.
     """ # noqa: E501
-    layers: List[StoryboardLayer] = Field(description="The layers/segments in draw order.")
+    layers: List[StoryboardLayer] = Field(description="The layers and groups in draw order.")
     __properties: ClassVar[List[str]] = ["layers"]
 
     model_config = ConfigDict(

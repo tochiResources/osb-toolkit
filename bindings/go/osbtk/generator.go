@@ -37,7 +37,9 @@ func (r GeneratorAPIAddDependencyRequest) Execute() (*OkResult, *http.Response, 
 }
 
 /*
-AddDependency Acknowledged
+AddDependency Register a project-relative path as a generator dependency for host watching.
+
+Register a project-relative path as a generator dependency for host watching.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIAddDependencyRequest
@@ -140,7 +142,9 @@ func (r GeneratorAPIAudioDurationRequest) Execute() (*AudioDurationResult, *http
 }
 
 /*
-AudioDuration The loaded audio duration in milliseconds
+AudioDuration Return the duration of the runtime's loaded audio in milliseconds.
+
+Return the duration of the runtime's loaded audio in milliseconds.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIAudioDurationRequest
@@ -238,7 +242,9 @@ func (r GeneratorAPIBeatmapRequest) Execute() (*Beatmap, *http.Response, error) 
 }
 
 /*
-Beatmap The loaded beatmap, or null
+Beatmap Return the currently selected beatmap, or null when none is loaded.
+
+Return the currently selected beatmap, or null when none is loaded.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIBeatmapRequest
@@ -336,7 +342,9 @@ func (r GeneratorAPIBeatmapCountRequest) Execute() (*ScalarResult, *http.Respons
 }
 
 /*
-BeatmapCount The number of loaded beatmaps
+BeatmapCount Return the number of beatmaps loaded into the generator context.
+
+Return the number of beatmaps loaded into the generator context.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIBeatmapCountRequest
@@ -434,7 +442,9 @@ func (r GeneratorAPIBeatmapsRequest) Execute() (*BeatmapsResult, *http.Response,
 }
 
 /*
-Beatmaps The loaded beatmaps
+Beatmaps Return every beatmap loaded into the generator context.
+
+Return every beatmap loaded into the generator context.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIBeatmapsRequest
@@ -532,7 +542,9 @@ func (r GeneratorAPIBeginTransactionRequest) Execute() (*OkResult, *http.Respons
 }
 
 /*
-BeginTransaction Acknowledged
+BeginTransaction Snapshot the current storyboard so later changes can be rolled back.
+
+Snapshot the current storyboard so later changes can be rolled back.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIBeginTransactionRequest
@@ -630,7 +642,9 @@ func (r GeneratorAPICommitTransactionRequest) Execute() (*BoolResult, *http.Resp
 }
 
 /*
-CommitTransaction Whether a transaction was committed
+CommitTransaction Accept the most recent transaction snapshot and keep its changes.
+
+Accept the most recent transaction snapshot and keep its changes.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPICommitTransactionRequest
@@ -734,7 +748,9 @@ func (r GeneratorAPIConfigureContextRequest) Execute() (*GeneratorContextInfo, *
 }
 
 /*
-ConfigureContext The updated generator context metadata
+ConfigureContext Update the generator context paths, name, storyboard folder and RNG seed.
+
+Update the generator context paths, name, storyboard folder and RNG seed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIConfigureContextRequest
@@ -837,7 +853,9 @@ func (r GeneratorAPIContextInfoRequest) Execute() (*GeneratorContextInfo, *http.
 }
 
 /*
-ContextInfo The generator context metadata
+ContextInfo Return the generator context metadata, log and tracked dependencies.
+
+Return the generator context metadata, log and tracked dependencies.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIContextInfoRequest
@@ -941,7 +959,9 @@ func (r GeneratorAPIControlPointAtRequest) Execute() (*ControlPoint, *http.Respo
 }
 
 /*
-ControlPointAt The active control point, or null
+ControlPointAt Return the control point active in the loaded beatmap at a time.
+
+Return the control point active in the loaded beatmap at a time.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIControlPointAtRequest
@@ -1044,7 +1064,9 @@ func (r GeneratorAPIControlPointsRequest) Execute() (*ControlPointsResult, *http
 }
 
 /*
-ControlPoints The active beatmap's control points
+ControlPoints Return all control points from the loaded beatmap.
+
+Return all control points from the loaded beatmap.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIControlPointsRequest
@@ -1148,7 +1170,9 @@ func (r GeneratorAPICreateCameraRequest) Execute() (*SceneCameraValue, *http.Res
 }
 
 /*
-CreateCamera A new 2D or 3D camera value
+CreateCamera Create a 2D or 3D camera reference value for use in a scene.
+
+Create a 2D or 3D camera reference value for use in a scene.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPICreateCameraRequest
@@ -1241,6 +1265,117 @@ func (a *GeneratorService) createCameraExecute(r GeneratorAPICreateCameraRequest
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
+type GeneratorAPICreateGroupRequest struct {
+	ctx                   context.Context
+	ApiService            *GeneratorService
+	generatorGroupRequest *GeneratorGroupRequest
+}
+
+func (r GeneratorAPICreateGroupRequest) GeneratorGroupRequest(generatorGroupRequest GeneratorGroupRequest) GeneratorAPICreateGroupRequest {
+	r.generatorGroupRequest = &generatorGroupRequest
+	return r
+}
+
+func (r GeneratorAPICreateGroupRequest) Execute() (*LayerHandle, *http.Response, error) {
+	return r.ApiService.createGroupExecute(r)
+}
+
+/*
+CreateGroup Create an anonymous nested child group beneath the specified parent layer or group.
+
+Create an anonymous nested child group beneath the specified parent layer or group.
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return GeneratorAPICreateGroupRequest
+*/
+func (a *GeneratorService) CreateGroup(ctx context.Context) GeneratorAPICreateGroupRequest {
+	return GeneratorAPICreateGroupRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return LayerHandle
+func (a *GeneratorService) createGroupExecute(r GeneratorAPICreateGroupRequest) (*LayerHandle, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *LayerHandle
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.CreateGroup")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/runtime/Generator.createGroup"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.generatorGroupRequest == nil {
+		return localVarReturnValue, nil, reportError("generatorGroupRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.generatorGroupRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}
+
 type GeneratorAPICreateLayerRequest struct {
 	ctx                context.Context
 	ApiService         *GeneratorService
@@ -1257,7 +1392,9 @@ func (r GeneratorAPICreateLayerRequest) Execute() (*LayerHandle, *http.Response,
 }
 
 /*
-CreateLayer The layer handle
+CreateLayer Create a named layer with an optional osu! layer assignment and reject duplicate names.
+
+Create a named layer with an optional osu! layer assignment and reject duplicate names.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPICreateLayerRequest
@@ -1366,7 +1503,9 @@ func (r GeneratorAPICreateLineRequest) Execute() (*Node3dInput, *http.Response, 
 }
 
 /*
-CreateLine A new 3D line node
+CreateLine Create a 3D line node referencing a line texture and optional thickness metadata.
+
+Create a 3D line node referencing a line texture and optional thickness metadata.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPICreateLineRequest
@@ -1475,7 +1614,9 @@ func (r GeneratorAPICreateMeshRequest) Execute() (*Node3dInput, *http.Response, 
 }
 
 /*
-CreateMesh A new 3D mesh node
+CreateMesh Create a 3D mesh node referencing a mesh texture and optional bitmap size.
+
+Create a 3D mesh node referencing a mesh texture and optional bitmap size.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPICreateMeshRequest
@@ -1584,7 +1725,9 @@ func (r GeneratorAPICreateNodeRequest) Execute() (*SceneNodeValue, *http.Respons
 }
 
 /*
-CreateNode A new 2D or 3D node value
+CreateNode Create a 2D or 3D scene node value of the requested dimension.
+
+Create a 2D or 3D scene node value of the requested dimension.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPICreateNodeRequest
@@ -1693,7 +1836,9 @@ func (r GeneratorAPICreateSceneRequest) Execute() (*SceneInput, *http.Response, 
 }
 
 /*
-CreateScene An empty scene value
+CreateScene Create an empty 2D or 3D scene value for building a baked storyboard.
+
+Create an empty 2D or 3D scene value for building a baked storyboard.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPICreateSceneRequest
@@ -1786,115 +1931,6 @@ func (a *GeneratorService) createSceneExecute(r GeneratorAPICreateSceneRequest) 
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
 
-type GeneratorAPICreateSegmentRequest struct {
-	ctx                     context.Context
-	ApiService              *GeneratorService
-	generatorSegmentRequest *GeneratorSegmentRequest
-}
-
-func (r GeneratorAPICreateSegmentRequest) GeneratorSegmentRequest(generatorSegmentRequest GeneratorSegmentRequest) GeneratorAPICreateSegmentRequest {
-	r.generatorSegmentRequest = &generatorSegmentRequest
-	return r
-}
-
-func (r GeneratorAPICreateSegmentRequest) Execute() (*LayerHandle, *http.Response, error) {
-	return r.ApiService.createSegmentExecute(r)
-}
-
-/*
-CreateSegment The new segment handle
-
-	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
-	@return GeneratorAPICreateSegmentRequest
-*/
-func (a *GeneratorService) CreateSegment(ctx context.Context) GeneratorAPICreateSegmentRequest {
-	return GeneratorAPICreateSegmentRequest{
-		ApiService: a,
-		ctx:        ctx,
-	}
-}
-
-// Execute executes the request
-//
-//	@return LayerHandle
-func (a *GeneratorService) createSegmentExecute(r GeneratorAPICreateSegmentRequest) (*LayerHandle, *http.Response, error) {
-	var (
-		localVarHTTPMethod  = http.MethodPost
-		localVarPostBody    interface{}
-		formFiles           []formFile
-		localVarReturnValue *LayerHandle
-	)
-
-	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.CreateSegment")
-	if err != nil {
-		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
-	}
-
-	localVarPath := localBasePath + "/runtime/Generator.createSegment"
-
-	localVarHeaderParams := make(map[string]string)
-	localVarQueryParams := url.Values{}
-	localVarFormParams := url.Values{}
-	if r.generatorSegmentRequest == nil {
-		return localVarReturnValue, nil, reportError("generatorSegmentRequest is required and must be specified")
-	}
-
-	// to determine the Content-Type header
-	localVarHTTPContentTypes := []string{"application/json"}
-
-	// set Content-Type header
-	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
-	if localVarHTTPContentType != "" {
-		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
-	}
-
-	// to determine the Accept header
-	localVarHTTPHeaderAccepts := []string{"application/json"}
-
-	// set Accept header
-	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
-	if localVarHTTPHeaderAccept != "" {
-		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
-	}
-	// body params
-	localVarPostBody = r.generatorSegmentRequest
-	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
-	if err != nil {
-		return localVarReturnValue, nil, err
-	}
-
-	localVarHTTPResponse, err := a.client.callAPI(req)
-	if err != nil || localVarHTTPResponse == nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
-	localVarHTTPResponse.Body.Close()
-	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
-	if err != nil {
-		return localVarReturnValue, localVarHTTPResponse, err
-	}
-
-	if localVarHTTPResponse.StatusCode >= 300 {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: localVarHTTPResponse.Status,
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
-	if err != nil {
-		newErr := &GenericOpenAPIError{
-			body:  localVarBody,
-			error: err.Error(),
-		}
-		return localVarReturnValue, localVarHTTPResponse, newErr
-	}
-
-	return localVarReturnValue, localVarHTTPResponse, nil
-}
-
 type GeneratorAPICreateSpriteRequest struct {
 	ctx                          context.Context
 	ApiService                   *GeneratorService
@@ -1911,7 +1947,9 @@ func (r GeneratorAPICreateSpriteRequest) Execute() (*SceneNodeValue, *http.Respo
 }
 
 /*
-CreateSprite A new 2D or 3D sprite node value
+CreateSprite Create a 2D or 3D sprite node value of the requested dimension.
+
+Create a 2D or 3D sprite node value of the requested dimension.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPICreateSpriteRequest
@@ -2020,7 +2058,9 @@ func (r GeneratorAPICreateTriangleRequest) Execute() (*Node3dInput, *http.Respon
 }
 
 /*
-CreateTriangle A new 3D triangle node
+CreateTriangle Create a 3D triangle node referencing a triangle texture.
+
+Create a 3D triangle node referencing a triangle texture.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPICreateTriangleRequest
@@ -2129,7 +2169,9 @@ func (r GeneratorAPICreateWorldRequest) Execute() (*SceneInput, *http.Response, 
 }
 
 /*
-CreateWorld An empty world value
+CreateWorld Create an empty world value for composing scene geometry.
+
+Create an empty world value for composing scene geometry.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPICreateWorldRequest
@@ -2232,7 +2274,9 @@ func (r GeneratorAPIGenerateRequest) Execute() (*Storyboard, *http.Response, err
 }
 
 /*
-Generate The built storyboard model
+Generate Build and return the storyboard model authored through the generator runtime.
+
+Build and return the storyboard model authored through the generator runtime.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIGenerateRequest
@@ -2336,7 +2380,9 @@ func (r GeneratorAPIGenerateSceneRequest) Execute() (*Storyboard, *http.Response
 }
 
 /*
-GenerateScene The baked storyboard model
+GenerateScene Bake a 2D or 3D scene into a storyboard model.
+
+Bake a 2D or 3D scene into a storyboard model.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIGenerateSceneRequest
@@ -2445,7 +2491,9 @@ func (r GeneratorAPIGetBeatmapRequest) Execute() (*Beatmap, *http.Response, erro
 }
 
 /*
-GetBeatmap The named beatmap, or null
+GetBeatmap Return a loaded beatmap by difficulty name, or null when it is missing.
+
+Return a loaded beatmap by difficulty name, or null when it is missing.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIGetBeatmapRequest
@@ -2554,7 +2602,9 @@ func (r GeneratorAPIGetBitmapRequest) Execute() (*BitmapInfo, *http.Response, er
 }
 
 /*
-GetBitmap The image dimensions at an arbitrary path
+GetBitmap Read image dimensions and metadata from an arbitrary file path.
+
+Read image dimensions and metadata from an arbitrary file path.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIGetBitmapRequest
@@ -2663,7 +2713,9 @@ func (r GeneratorAPIGetFftRequest) Execute() (*FftResult, *http.Response, error)
 }
 
 /*
-GetFft The FFT magnitudes
+GetFft Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
+
+Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIGetFftRequest
@@ -2772,7 +2824,9 @@ func (r GeneratorAPIGetFftFrequencyRequest) Execute() (*ScalarResult, *http.Resp
 }
 
 /*
-GetFftFrequency The FFT frequency in hertz
+GetFftFrequency Return the dominant or custom FFT frequency for the loaded audio.
+
+Return the dominant or custom FFT frequency for the loaded audio.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIGetFftFrequencyRequest
@@ -2881,7 +2935,9 @@ func (r GeneratorAPIGetLayerRequest) Execute() (*LayerHandle, *http.Response, er
 }
 
 /*
-GetLayer The layer handle
+GetLayer Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
+
+Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIGetLayerRequest
@@ -2990,7 +3046,9 @@ func (r GeneratorAPIGetMapsetBitmapRequest) Execute() (*BitmapInfo, *http.Respon
 }
 
 /*
-GetMapsetBitmap The mapset image dimensions
+GetMapsetBitmap Read image dimensions from a path relative to the mapset root.
+
+Read image dimensions from a path relative to the mapset root.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIGetMapsetBitmapRequest
@@ -3099,7 +3157,9 @@ func (r GeneratorAPIGetProjectBitmapRequest) Execute() (*BitmapInfo, *http.Respo
 }
 
 /*
-GetProjectBitmap The project image dimensions
+GetProjectBitmap Read image dimensions from a path relative to the project root.
+
+Read image dimensions from a path relative to the project root.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIGetProjectBitmapRequest
@@ -3202,7 +3262,9 @@ func (r GeneratorAPIHitObjectsRequest) Execute() (*HitObjectsResult, *http.Respo
 }
 
 /*
-HitObjects The active beatmap's hit objects
+HitObjects Return the hit objects from the loaded beatmap.
+
+Return the hit objects from the loaded beatmap.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIHitObjectsRequest
@@ -3306,7 +3368,9 @@ func (r GeneratorAPIImportOsbRequest) Execute() (*ImportOsbResult, *http.Respons
 }
 
 /*
-ImportOsb The sprite count after import
+ImportOsb Import .osb storyboard text into the active storyboard and return its sprite count.
+
+Import .osb storyboard text into the active storyboard and return its sprite count.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIImportOsbRequest
@@ -3415,7 +3479,9 @@ func (r GeneratorAPIIsWatchedRequest) Execute() (*BoolResult, *http.Response, er
 }
 
 /*
-IsWatched Whether the path is a registered dependency
+IsWatched Return whether a path is registered as a generator dependency.
+
+Return whether a path is registered as a generator dependency.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIIsWatchedRequest
@@ -3524,7 +3590,9 @@ func (r GeneratorAPILayerHandleRequest) Execute() (*LayerHandle, *http.Response,
 }
 
 /*
-LayerHandle The layer handle
+LayerHandle Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
+
+Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPILayerHandleRequest
@@ -3633,7 +3701,9 @@ func (r GeneratorAPILoadAudioRequest) Execute() (*AudioDurationResult, *http.Res
 }
 
 /*
-LoadAudio The loaded audio duration in milliseconds
+LoadAudio Load a WAV audio file into the generator context and return its duration.
+
+Load a WAV audio file into the generator context and return its duration.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPILoadAudioRequest
@@ -3742,7 +3812,9 @@ func (r GeneratorAPILoadBeatmapRequest) Execute() (*LoadBeatmapResult, *http.Res
 }
 
 /*
-LoadBeatmap A summary of the loaded beatmap
+LoadBeatmap Parse .osu text and make it the active beatmap.
+
+Parse .osu text and make it the active beatmap.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPILoadBeatmapRequest
@@ -3851,7 +3923,9 @@ func (r GeneratorAPILoadBeatmapFileRequest) Execute() (*LoadBeatmapResult, *http
 }
 
 /*
-LoadBeatmapFile A summary of the loaded beatmap
+LoadBeatmapFile Parse a .osu file and make it the active beatmap.
+
+Parse a .osu file and make it the active beatmap.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPILoadBeatmapFileRequest
@@ -3960,7 +4034,9 @@ func (r GeneratorAPILoadMapsetRequest) Execute() (*BeatmapsResult, *http.Respons
 }
 
 /*
-LoadMapset The beatmaps loaded from the mapset directory
+LoadMapset Load every .osu file from a mapset directory into the context.
+
+Load every .osu file from a mapset directory into the context.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPILoadMapsetRequest
@@ -4069,7 +4145,9 @@ func (r GeneratorAPILogRequest) Execute() (*OkResult, *http.Response, error) {
 }
 
 /*
-Log Acknowledged
+Log Append a line to the generator log.
+
+Append a line to the generator log.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPILogRequest
@@ -4172,7 +4250,9 @@ func (r GeneratorAPILogTextRequest) Execute() (*StringResult, *http.Response, er
 }
 
 /*
-LogText The generator log text
+LogText Return the accumulated generator log text.
+
+Return the accumulated generator log text.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPILogTextRequest
@@ -4276,7 +4356,9 @@ func (r GeneratorAPIRandomRequest) Execute() (*RandomResult, *http.Response, err
 }
 
 /*
-Random A deterministic random value
+Random Return a deterministic random number in the requested range.
+
+Return a deterministic random number in the requested range.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIRandomRequest
@@ -4385,7 +4467,9 @@ func (r GeneratorAPIRandomIntRequest) Execute() (*IntResult, *http.Response, err
 }
 
 /*
-RandomInt A deterministic random integer in min..max
+RandomInt Return a deterministic random 64-bit integer in the requested range.
+
+Return a deterministic random 64-bit integer in the requested range.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIRandomIntRequest
@@ -4488,7 +4572,9 @@ func (r GeneratorAPIRandomSeedRequest) Execute() (*SeedResult, *http.Response, e
 }
 
 /*
-RandomSeed The current RNG seed
+RandomSeed Return the current deterministic RNG seed.
+
+Return the current deterministic RNG seed.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIRandomSeedRequest
@@ -4592,7 +4678,9 @@ func (r GeneratorAPIReadMapsetFileRequest) Execute() (*StringResult, *http.Respo
 }
 
 /*
-ReadMapsetFile The mapset file's text contents
+ReadMapsetFile Read a text file relative to the mapset root.
+
+Read a text file relative to the mapset root.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIReadMapsetFileRequest
@@ -4701,7 +4789,9 @@ func (r GeneratorAPIReadProjectFileRequest) Execute() (*StringResult, *http.Resp
 }
 
 /*
-ReadProjectFile The project file's text contents
+ReadProjectFile Read a text file relative to the project root.
+
+Read a text file relative to the project root.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIReadProjectFileRequest
@@ -4804,7 +4894,9 @@ func (r GeneratorAPIRollbackTransactionRequest) Execute() (*BoolResult, *http.Re
 }
 
 /*
-RollbackTransaction Whether a transaction was rolled back
+RollbackTransaction Restore the storyboard to the most recent transaction snapshot.
+
+Restore the storyboard to the most recent transaction snapshot.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIRollbackTransactionRequest
@@ -4908,7 +5000,9 @@ func (r GeneratorAPISeedRequest) Execute() (*SeedResult, *http.Response, error) 
 }
 
 /*
-Seed The applied RNG seed
+Seed Set the generator's deterministic RNG seed and return it.
+
+Set the generator's deterministic RNG seed and return it.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPISeedRequest
@@ -5017,7 +5111,9 @@ func (r GeneratorAPISelectBeatmapRequest) Execute() (*BoolResult, *http.Response
 }
 
 /*
-SelectBeatmap Whether a beatmap with the name exists and is now active
+SelectBeatmap Select a loaded beatmap by difficulty name and report whether it exists.
+
+Select a loaded beatmap by difficulty name and report whether it exists.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPISelectBeatmapRequest
@@ -5126,7 +5222,9 @@ func (r GeneratorAPISetLogRequest) Execute() (*OkResult, *http.Response, error) 
 }
 
 /*
-SetLog Acknowledged
+SetLog Replace the generator log text.
+
+Replace the generator log text.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPISetLogRequest
@@ -5229,7 +5327,9 @@ func (r GeneratorAPISpriteCountRequest) Execute() (*SpriteCountResult, *http.Res
 }
 
 /*
-SpriteCount The storyboard sprite count
+SpriteCount Return the number of sprites in the generated storyboard.
+
+Return the number of sprites in the generated storyboard.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPISpriteCountRequest
@@ -5327,7 +5427,9 @@ func (r GeneratorAPIStoryboardRequest) Execute() (*Storyboard, *http.Response, e
 }
 
 /*
-Storyboard The built storyboard model
+Storyboard Return the current storyboard model built by the generator.
+
+Return the current storyboard model built by the generator.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIStoryboardRequest
@@ -5431,7 +5533,9 @@ func (r GeneratorAPITimingPointAtRequest) Execute() (*ControlPoint, *http.Respon
 }
 
 /*
-TimingPointAt The active red timing point
+TimingPointAt Return the red timing point active in the loaded beatmap at a time.
+
+Return the red timing point active in the loaded beatmap at a time.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPITimingPointAtRequest
@@ -5534,7 +5638,9 @@ func (r GeneratorAPITimingPointsRequest) Execute() (*TimingPointsResult, *http.R
 }
 
 /*
-TimingPoints The active beatmap's red timing points
+TimingPoints Return the red timing points from the loaded beatmap.
+
+Return the red timing points from the loaded beatmap.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPITimingPointsRequest
@@ -5638,7 +5744,9 @@ func (r GeneratorAPITimingTicksRequest) Execute() (*TimingTicksResult, *http.Res
 }
 
 /*
-TimingTicks The timing ticks in the requested range
+TimingTicks Generate timing ticks over a span using the loaded beatmap.
+
+Generate timing ticks over a span using the loaded beatmap.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPITimingTicksRequest

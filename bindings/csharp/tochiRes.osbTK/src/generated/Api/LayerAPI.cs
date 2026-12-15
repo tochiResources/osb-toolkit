@@ -30,259 +30,304 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// Acknowledged
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentAddIndexRequest"></param>
-        /// <returns>OkResult</returns>
-        OkResult AddIndex(SegmentAddIndexRequest segmentAddIndexRequest);
-
-        /// <summary>
-        /// Acknowledged
+        /// Record a depth index on the layer or group for ordering diagnostics and exports.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Record a depth index on the layer or group for ordering diagnostics and exports.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentAddIndexRequest"></param>
+        /// <param name="groupAddIndexRequest"></param>
+        /// <returns>OkResult</returns>
+        OkResult AddIndex(GroupAddIndexRequest groupAddIndexRequest);
+
+        /// <summary>
+        /// Record a depth index on the layer or group for ordering diagnostics and exports.
+        /// </summary>
+        /// <remarks>
+        /// Record a depth index on the layer or group for ordering diagnostics and exports.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupAddIndexRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
-        /// Acknowledged
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentChangePositionRequest"></param>
-        /// <returns>OkResult</returns>
-        OkResult ChangePosition(SegmentChangePositionRequest segmentChangePositionRequest);
-
-        /// <summary>
-        /// Acknowledged
+        /// Move the layer or group to a different standard osu! layer.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Move the layer or group to a different standard osu! layer.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentChangePositionRequest"></param>
+        /// <param name="groupChangePositionRequest"></param>
+        /// <returns>OkResult</returns>
+        OkResult ChangePosition(GroupChangePositionRequest groupChangePositionRequest);
+
+        /// <summary>
+        /// Move the layer or group to a different standard osu! layer.
+        /// </summary>
+        /// <remarks>
+        /// Move the layer or group to a different standard osu! layer.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupChangePositionRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
-        /// The number of sprites removed
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
-        /// <returns>SegmentCleanResult</returns>
-        SegmentCleanResult Clean(SegmentRequest segmentRequest);
-
-        /// <summary>
-        /// The number of sprites removed
+        /// Remove zero-duration sprites from the layer or group and return the removed count.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Remove zero-duration sprites from the layer or group and return the removed count.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
-        /// <returns>ApiResponse of SegmentCleanResult</returns>
+        /// <param name="groupRequest"></param>
+        /// <returns>GroupCleanResult</returns>
+        GroupCleanResult Clean(GroupRequest groupRequest);
+
         /// <summary>
-        /// The new animation handle
+        /// Remove zero-duration sprites from the layer or group and return the removed count.
         /// </summary>
+        /// <remarks>
+        /// Remove zero-duration sprites from the layer or group and return the removed count.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupRequest"></param>
+        /// <returns>ApiResponse of GroupCleanResult</returns>
+        /// <summary>
+        /// Create an animation sprite on a layer or group and return its layer/sprite handle.
+        /// </summary>
+        /// <remarks>
+        /// Create an animation sprite on a layer or group and return its layer/sprite handle.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createAnimationRequest"></param>
         /// <returns>Handle</returns>
         Handle CreateAnimation(CreateAnimationRequest createAnimationRequest);
 
         /// <summary>
-        /// The new animation handle
+        /// Create an animation sprite on a layer or group and return its layer/sprite handle.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create an animation sprite on a layer or group and return its layer/sprite handle.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createAnimationRequest"></param>
         /// <returns>ApiResponse of Handle</returns>
         /// <summary>
-        /// The new sample handle
+        /// Create a nested child group under this layer or group and return its handle.
         /// </summary>
+        /// <remarks>
+        /// Create a nested child group under this layer or group and return its handle.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupRequest"></param>
+        /// <returns>LayerHandle</returns>
+        LayerHandle CreateGroup(GroupRequest groupRequest);
+
+        /// <summary>
+        /// Create a nested child group under this layer or group and return its handle.
+        /// </summary>
+        /// <remarks>
+        /// Create a nested child group under this layer or group and return its handle.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupRequest"></param>
+        /// <returns>ApiResponse of LayerHandle</returns>
+        /// <summary>
+        /// Create a sound sample on a layer or group and return its layer/sample handle.
+        /// </summary>
+        /// <remarks>
+        /// Create a sound sample on a layer or group and return its layer/sample handle.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSampleRequest"></param>
         /// <returns>SampleHandle</returns>
         SampleHandle CreateSample(CreateSampleRequest createSampleRequest);
 
         /// <summary>
-        /// The new sample handle
+        /// Create a sound sample on a layer or group and return its layer/sample handle.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create a sound sample on a layer or group and return its layer/sample handle.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSampleRequest"></param>
         /// <returns>ApiResponse of SampleHandle</returns>
         /// <summary>
-        /// The new segment handle
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
-        /// <returns>LayerHandle</returns>
-        LayerHandle CreateSegment(SegmentRequest segmentRequest);
-
-        /// <summary>
-        /// The new segment handle
+        /// Create a sprite on a layer or group and return its layer/sprite handle.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create a sprite on a layer or group and return its layer/sprite handle.
         /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
-        /// <returns>ApiResponse of LayerHandle</returns>
-        /// <summary>
-        /// The new sprite handle
-        /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSpriteRequest"></param>
         /// <returns>Handle</returns>
         Handle CreateSprite(CreateSpriteRequest createSpriteRequest);
 
         /// <summary>
-        /// The new sprite handle
+        /// Create a sprite on a layer or group and return its layer/sprite handle.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create a sprite on a layer or group and return its layer/sprite handle.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSpriteRequest"></param>
         /// <returns>ApiResponse of Handle</returns>
         /// <summary>
-        /// The remaining top-level layer count
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
-        /// <returns>SegmentDiscardResult</returns>
-        SegmentDiscardResult Discard(SegmentRequest segmentRequest);
-
-        /// <summary>
-        /// The remaining top-level layer count
+        /// Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
-        /// <returns>ApiResponse of SegmentDiscardResult</returns>
+        /// <param name="groupRequest"></param>
+        /// <returns>GroupDiscardResult</returns>
+        GroupDiscardResult Discard(GroupRequest groupRequest);
+
         /// <summary>
-        /// Whether the sprite was discarded
+        /// Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
         /// </summary>
+        /// <remarks>
+        /// Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupRequest"></param>
+        /// <returns>ApiResponse of GroupDiscardResult</returns>
+        /// <summary>
+        /// Exclude a sprite from storyboard output and report whether it existed.
+        /// </summary>
+        /// <remarks>
+        /// Exclude a sprite from storyboard output and report whether it existed.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
         /// <returns>BoolResult</returns>
         BoolResult DiscardSprite(HandleRequest handleRequest);
 
         /// <summary>
-        /// Whether the sprite was discarded
+        /// Exclude a sprite from storyboard output and report whether it existed.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Exclude a sprite from storyboard output and report whether it existed.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
         /// <returns>ApiResponse of BoolResult</returns>
         /// <summary>
-        /// The segment&#39;s indexes and bounds
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
-        /// <returns>SegmentIndexesResult</returns>
-        SegmentIndexesResult Indexes(SegmentRequest segmentRequest);
-
-        /// <summary>
-        /// The segment&#39;s indexes and bounds
+        /// Return the layer or group&#39;s recorded depth indexes with their lowest and highest bounds.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return the layer or group&#39;s recorded depth indexes with their lowest and highest bounds.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
-        /// <returns>ApiResponse of SegmentIndexesResult</returns>
+        /// <param name="groupRequest"></param>
+        /// <returns>GroupIndexesResult</returns>
+        GroupIndexesResult Indexes(GroupRequest groupRequest);
+
         /// <summary>
-        /// Acknowledged
+        /// Return the layer or group&#39;s recorded depth indexes with their lowest and highest bounds.
         /// </summary>
+        /// <remarks>
+        /// Return the layer or group&#39;s recorded depth indexes with their lowest and highest bounds.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
+        /// <returns>ApiResponse of GroupIndexesResult</returns>
+        /// <summary>
+        /// Move the layer or group first among its siblings so it draws below them.
+        /// </summary>
+        /// <remarks>
+        /// Move the layer or group first among its siblings so it draws below them.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupRequest"></param>
         /// <returns>OkResult</returns>
-        OkResult MoveToBottom(SegmentRequest segmentRequest);
+        OkResult MoveToBottom(GroupRequest groupRequest);
 
         /// <summary>
-        /// Acknowledged
+        /// Move the layer or group first among its siblings so it draws below them.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Move the layer or group first among its siblings so it draws below them.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
-        /// Acknowledged
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
-        /// <returns>OkResult</returns>
-        OkResult MoveToTop(SegmentRequest segmentRequest);
-
-        /// <summary>
-        /// Acknowledged
+        /// Move the layer or group last among its siblings so it draws above them.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Move the layer or group last among its siblings so it draws above them.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
-        /// <returns>ApiResponse of OkResult</returns>
-        /// <summary>
-        /// Acknowledged
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentReverseDepthRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <returns>OkResult</returns>
-        OkResult ReverseDepth(SegmentReverseDepthRequest segmentReverseDepthRequest);
+        OkResult MoveToTop(GroupRequest groupRequest);
 
         /// <summary>
-        /// Acknowledged
+        /// Move the layer or group last among its siblings so it draws above them.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Move the layer or group last among its siblings so it draws above them.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentReverseDepthRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
-        /// The layer&#39;s sound samples
+        /// Set whether the layer or group emits its children in reverse depth order.
         /// </summary>
+        /// <remarks>
+        /// Set whether the layer or group emits its children in reverse depth order.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupReverseDepthRequest"></param>
+        /// <returns>OkResult</returns>
+        OkResult ReverseDepth(GroupReverseDepthRequest groupReverseDepthRequest);
+
+        /// <summary>
+        /// Set whether the layer or group emits its children in reverse depth order.
+        /// </summary>
+        /// <remarks>
+        /// Set whether the layer or group emits its children in reverse depth order.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupReverseDepthRequest"></param>
+        /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
+        /// Return the sound samples attached to the layer or group.
+        /// </summary>
+        /// <remarks>
+        /// Return the sound samples attached to the layer or group.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupRequest"></param>
         /// <returns>SamplesResult</returns>
-        SamplesResult Samples(SegmentRequest segmentRequest);
+        SamplesResult Samples(GroupRequest groupRequest);
 
         /// <summary>
-        /// The layer&#39;s sound samples
+        /// Return the sound samples attached to the layer or group.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return the sound samples attached to the layer or group.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <returns>ApiResponse of SamplesResult</returns>
         /// <summary>
-        /// The layer&#39;s sprites
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
-        /// <returns>SpritesResult</returns>
-        SpritesResult Sprites(SegmentRequest segmentRequest);
-
-        /// <summary>
-        /// The layer&#39;s sprites
+        /// Return the sprites attached to the layer or group.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return the sprites attached to the layer or group.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
+        /// <returns>SpritesResult</returns>
+        SpritesResult Sprites(GroupRequest groupRequest);
+
+        /// <summary>
+        /// Return the sprites attached to the layer or group.
+        /// </summary>
+        /// <remarks>
+        /// Return the sprites attached to the layer or group.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupRequest"></param>
         /// <returns>ApiResponse of SpritesResult</returns>
         #endregion Synchronous Operations
     }
@@ -294,76 +339,76 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// Acknowledged
+        /// Record a depth index on the layer or group for ordering diagnostics and exports.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Record a depth index on the layer or group for ordering diagnostics and exports.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentAddIndexRequest"></param>
+        /// <param name="groupAddIndexRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of OkResult</returns>
-        System.Threading.Tasks.Task<OkResult> AddIndexAsync(SegmentAddIndexRequest segmentAddIndexRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<OkResult> AddIndexAsync(GroupAddIndexRequest groupAddIndexRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Acknowledged
+        /// Record a depth index on the layer or group for ordering diagnostics and exports.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Record a depth index on the layer or group for ordering diagnostics and exports.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentAddIndexRequest"></param>
+        /// <param name="groupAddIndexRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
-        /// Acknowledged
+        /// Move the layer or group to a different standard osu! layer.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Move the layer or group to a different standard osu! layer.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentChangePositionRequest"></param>
+        /// <param name="groupChangePositionRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of OkResult</returns>
-        System.Threading.Tasks.Task<OkResult> ChangePositionAsync(SegmentChangePositionRequest segmentChangePositionRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<OkResult> ChangePositionAsync(GroupChangePositionRequest groupChangePositionRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Acknowledged
+        /// Move the layer or group to a different standard osu! layer.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Move the layer or group to a different standard osu! layer.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentChangePositionRequest"></param>
+        /// <param name="groupChangePositionRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
-        /// The number of sprites removed
+        /// Remove zero-duration sprites from the layer or group and return the removed count.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Remove zero-duration sprites from the layer or group and return the removed count.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of SegmentCleanResult</returns>
-        System.Threading.Tasks.Task<SegmentCleanResult> CleanAsync(SegmentRequest segmentRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of GroupCleanResult</returns>
+        System.Threading.Tasks.Task<GroupCleanResult> CleanAsync(GroupRequest groupRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The number of sprites removed
+        /// Remove zero-duration sprites from the layer or group and return the removed count.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Remove zero-duration sprites from the layer or group and return the removed count.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (SegmentCleanResult)</returns>
+        /// <returns>Task of ApiResponse (GroupCleanResult)</returns>
         /// <summary>
-        /// The new animation handle
+        /// Create an animation sprite on a layer or group and return its layer/sprite handle.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create an animation sprite on a layer or group and return its layer/sprite handle.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createAnimationRequest"></param>
@@ -372,20 +417,42 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Handle> CreateAnimationAsync(CreateAnimationRequest createAnimationRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The new animation handle
+        /// Create an animation sprite on a layer or group and return its layer/sprite handle.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create an animation sprite on a layer or group and return its layer/sprite handle.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createAnimationRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Handle)</returns>
         /// <summary>
-        /// The new sample handle
+        /// Create a nested child group under this layer or group and return its handle.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create a nested child group under this layer or group and return its handle.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of LayerHandle</returns>
+        System.Threading.Tasks.Task<LayerHandle> CreateGroupAsync(GroupRequest groupRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Create a nested child group under this layer or group and return its handle.
+        /// </summary>
+        /// <remarks>
+        /// Create a nested child group under this layer or group and return its handle.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (LayerHandle)</returns>
+        /// <summary>
+        /// Create a sound sample on a layer or group and return its layer/sample handle.
+        /// </summary>
+        /// <remarks>
+        /// Create a sound sample on a layer or group and return its layer/sample handle.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSampleRequest"></param>
@@ -394,42 +461,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<SampleHandle> CreateSampleAsync(CreateSampleRequest createSampleRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The new sample handle
+        /// Create a sound sample on a layer or group and return its layer/sample handle.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create a sound sample on a layer or group and return its layer/sample handle.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSampleRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SampleHandle)</returns>
         /// <summary>
-        /// The new segment handle
+        /// Create a sprite on a layer or group and return its layer/sprite handle.
         /// </summary>
         /// <remarks>
-        /// 
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of LayerHandle</returns>
-        System.Threading.Tasks.Task<LayerHandle> CreateSegmentAsync(SegmentRequest segmentRequest, System.Threading.CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// The new segment handle
-        /// </summary>
-        /// <remarks>
-        /// 
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (LayerHandle)</returns>
-        /// <summary>
-        /// The new sprite handle
-        /// </summary>
-        /// <remarks>
-        /// 
+        /// Create a sprite on a layer or group and return its layer/sprite handle.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSpriteRequest"></param>
@@ -438,42 +483,42 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Handle> CreateSpriteAsync(CreateSpriteRequest createSpriteRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The new sprite handle
+        /// Create a sprite on a layer or group and return its layer/sprite handle.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create a sprite on a layer or group and return its layer/sprite handle.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSpriteRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Handle)</returns>
         /// <summary>
-        /// The remaining top-level layer count
+        /// Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of SegmentDiscardResult</returns>
-        System.Threading.Tasks.Task<SegmentDiscardResult> DiscardAsync(SegmentRequest segmentRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of GroupDiscardResult</returns>
+        System.Threading.Tasks.Task<GroupDiscardResult> DiscardAsync(GroupRequest groupRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The remaining top-level layer count
+        /// Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (SegmentDiscardResult)</returns>
+        /// <returns>Task of ApiResponse (GroupDiscardResult)</returns>
         /// <summary>
-        /// Whether the sprite was discarded
+        /// Exclude a sprite from storyboard output and report whether it existed.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Exclude a sprite from storyboard output and report whether it existed.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -482,145 +527,145 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<BoolResult> DiscardSpriteAsync(HandleRequest handleRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Whether the sprite was discarded
+        /// Exclude a sprite from storyboard output and report whether it existed.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Exclude a sprite from storyboard output and report whether it existed.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BoolResult)</returns>
         /// <summary>
-        /// The segment&#39;s indexes and bounds
+        /// Return the layer or group&#39;s recorded depth indexes with their lowest and highest bounds.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return the layer or group&#39;s recorded depth indexes with their lowest and highest bounds.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of SegmentIndexesResult</returns>
-        System.Threading.Tasks.Task<SegmentIndexesResult> IndexesAsync(SegmentRequest segmentRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of GroupIndexesResult</returns>
+        System.Threading.Tasks.Task<GroupIndexesResult> IndexesAsync(GroupRequest groupRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The segment&#39;s indexes and bounds
+        /// Return the layer or group&#39;s recorded depth indexes with their lowest and highest bounds.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return the layer or group&#39;s recorded depth indexes with their lowest and highest bounds.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (SegmentIndexesResult)</returns>
+        /// <returns>Task of ApiResponse (GroupIndexesResult)</returns>
         /// <summary>
-        /// Acknowledged
+        /// Move the layer or group first among its siblings so it draws below them.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Move the layer or group first among its siblings so it draws below them.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of OkResult</returns>
-        System.Threading.Tasks.Task<OkResult> MoveToBottomAsync(SegmentRequest segmentRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<OkResult> MoveToBottomAsync(GroupRequest groupRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Acknowledged
+        /// Move the layer or group first among its siblings so it draws below them.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Move the layer or group first among its siblings so it draws below them.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
-        /// Acknowledged
+        /// Move the layer or group last among its siblings so it draws above them.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Move the layer or group last among its siblings so it draws above them.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of OkResult</returns>
-        System.Threading.Tasks.Task<OkResult> MoveToTopAsync(SegmentRequest segmentRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<OkResult> MoveToTopAsync(GroupRequest groupRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Acknowledged
+        /// Move the layer or group last among its siblings so it draws above them.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Move the layer or group last among its siblings so it draws above them.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
-        /// Acknowledged
+        /// Set whether the layer or group emits its children in reverse depth order.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Set whether the layer or group emits its children in reverse depth order.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentReverseDepthRequest"></param>
+        /// <param name="groupReverseDepthRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of OkResult</returns>
-        System.Threading.Tasks.Task<OkResult> ReverseDepthAsync(SegmentReverseDepthRequest segmentReverseDepthRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<OkResult> ReverseDepthAsync(GroupReverseDepthRequest groupReverseDepthRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Acknowledged
+        /// Set whether the layer or group emits its children in reverse depth order.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Set whether the layer or group emits its children in reverse depth order.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentReverseDepthRequest"></param>
+        /// <param name="groupReverseDepthRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
-        /// The layer&#39;s sound samples
+        /// Return the sound samples attached to the layer or group.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return the sound samples attached to the layer or group.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SamplesResult</returns>
-        System.Threading.Tasks.Task<SamplesResult> SamplesAsync(SegmentRequest segmentRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<SamplesResult> SamplesAsync(GroupRequest groupRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The layer&#39;s sound samples
+        /// Return the sound samples attached to the layer or group.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return the sound samples attached to the layer or group.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SamplesResult)</returns>
         /// <summary>
-        /// The layer&#39;s sprites
+        /// Return the sprites attached to the layer or group.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return the sprites attached to the layer or group.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SpritesResult</returns>
-        System.Threading.Tasks.Task<SpritesResult> SpritesAsync(SegmentRequest segmentRequest, System.Threading.CancellationToken cancellationToken = default);
+        System.Threading.Tasks.Task<SpritesResult> SpritesAsync(GroupRequest groupRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The layer&#39;s sprites
+        /// Return the sprites attached to the layer or group.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return the sprites attached to the layer or group.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SpritesResult)</returns>
         #endregion Asynchronous Operations
@@ -837,28 +882,28 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Acknowledged 
+        /// Record a depth index on the layer or group for ordering diagnostics and exports. Record a depth index on the layer or group for ordering diagnostics and exports.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentAddIndexRequest"></param>
+        /// <param name="groupAddIndexRequest"></param>
         /// <returns>OkResult</returns>
-        public OkResult AddIndex(SegmentAddIndexRequest segmentAddIndexRequest)
+        public OkResult AddIndex(GroupAddIndexRequest groupAddIndexRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _AddIndexWithHttpInfo(segmentAddIndexRequest);
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _AddIndexWithHttpInfo(groupAddIndexRequest);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Acknowledged 
+        /// Record a depth index on the layer or group for ordering diagnostics and exports. Record a depth index on the layer or group for ordering diagnostics and exports.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentAddIndexRequest"></param>
+        /// <param name="groupAddIndexRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _AddIndexWithHttpInfo(SegmentAddIndexRequest segmentAddIndexRequest)
+        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _AddIndexWithHttpInfo(GroupAddIndexRequest groupAddIndexRequest)
         {
-            // verify the required parameter 'segmentAddIndexRequest' is set
-            if (segmentAddIndexRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'segmentAddIndexRequest' when calling LayerAPI->AddIndex");
+            // verify the required parameter 'groupAddIndexRequest' is set
+            if (groupAddIndexRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'groupAddIndexRequest' when calling LayerAPI->AddIndex");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -877,7 +922,7 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = segmentAddIndexRequest;
+            localVarRequestOptions.Data = groupAddIndexRequest;
 
 
             // make the HTTP request
@@ -893,30 +938,30 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Acknowledged 
+        /// Record a depth index on the layer or group for ordering diagnostics and exports. Record a depth index on the layer or group for ordering diagnostics and exports.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentAddIndexRequest"></param>
+        /// <param name="groupAddIndexRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of OkResult</returns>
-        public async System.Threading.Tasks.Task<OkResult> AddIndexAsync(SegmentAddIndexRequest segmentAddIndexRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<OkResult> AddIndexAsync(GroupAddIndexRequest groupAddIndexRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _AddIndexWithHttpInfoAsync(segmentAddIndexRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _AddIndexWithHttpInfoAsync(groupAddIndexRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Acknowledged 
+        /// Record a depth index on the layer or group for ordering diagnostics and exports. Record a depth index on the layer or group for ordering diagnostics and exports.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentAddIndexRequest"></param>
+        /// <param name="groupAddIndexRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _AddIndexWithHttpInfoAsync(SegmentAddIndexRequest segmentAddIndexRequest, System.Threading.CancellationToken cancellationToken = default)
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _AddIndexWithHttpInfoAsync(GroupAddIndexRequest groupAddIndexRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'segmentAddIndexRequest' is set
-            if (segmentAddIndexRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'segmentAddIndexRequest' when calling LayerAPI->AddIndex");
+            // verify the required parameter 'groupAddIndexRequest' is set
+            if (groupAddIndexRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'groupAddIndexRequest' when calling LayerAPI->AddIndex");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -937,7 +982,7 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = segmentAddIndexRequest;
+            localVarRequestOptions.Data = groupAddIndexRequest;
 
 
             // make the HTTP request
@@ -954,28 +999,28 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Acknowledged 
+        /// Move the layer or group to a different standard osu! layer. Move the layer or group to a different standard osu! layer.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentChangePositionRequest"></param>
+        /// <param name="groupChangePositionRequest"></param>
         /// <returns>OkResult</returns>
-        public OkResult ChangePosition(SegmentChangePositionRequest segmentChangePositionRequest)
+        public OkResult ChangePosition(GroupChangePositionRequest groupChangePositionRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _ChangePositionWithHttpInfo(segmentChangePositionRequest);
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _ChangePositionWithHttpInfo(groupChangePositionRequest);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Acknowledged 
+        /// Move the layer or group to a different standard osu! layer. Move the layer or group to a different standard osu! layer.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentChangePositionRequest"></param>
+        /// <param name="groupChangePositionRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _ChangePositionWithHttpInfo(SegmentChangePositionRequest segmentChangePositionRequest)
+        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _ChangePositionWithHttpInfo(GroupChangePositionRequest groupChangePositionRequest)
         {
-            // verify the required parameter 'segmentChangePositionRequest' is set
-            if (segmentChangePositionRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'segmentChangePositionRequest' when calling LayerAPI->ChangePosition");
+            // verify the required parameter 'groupChangePositionRequest' is set
+            if (groupChangePositionRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'groupChangePositionRequest' when calling LayerAPI->ChangePosition");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -994,7 +1039,7 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = segmentChangePositionRequest;
+            localVarRequestOptions.Data = groupChangePositionRequest;
 
 
             // make the HTTP request
@@ -1010,30 +1055,30 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Acknowledged 
+        /// Move the layer or group to a different standard osu! layer. Move the layer or group to a different standard osu! layer.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentChangePositionRequest"></param>
+        /// <param name="groupChangePositionRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of OkResult</returns>
-        public async System.Threading.Tasks.Task<OkResult> ChangePositionAsync(SegmentChangePositionRequest segmentChangePositionRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<OkResult> ChangePositionAsync(GroupChangePositionRequest groupChangePositionRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _ChangePositionWithHttpInfoAsync(segmentChangePositionRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _ChangePositionWithHttpInfoAsync(groupChangePositionRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Acknowledged 
+        /// Move the layer or group to a different standard osu! layer. Move the layer or group to a different standard osu! layer.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentChangePositionRequest"></param>
+        /// <param name="groupChangePositionRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _ChangePositionWithHttpInfoAsync(SegmentChangePositionRequest segmentChangePositionRequest, System.Threading.CancellationToken cancellationToken = default)
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _ChangePositionWithHttpInfoAsync(GroupChangePositionRequest groupChangePositionRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'segmentChangePositionRequest' is set
-            if (segmentChangePositionRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'segmentChangePositionRequest' when calling LayerAPI->ChangePosition");
+            // verify the required parameter 'groupChangePositionRequest' is set
+            if (groupChangePositionRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'groupChangePositionRequest' when calling LayerAPI->ChangePosition");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -1054,7 +1099,7 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = segmentChangePositionRequest;
+            localVarRequestOptions.Data = groupChangePositionRequest;
 
 
             // make the HTTP request
@@ -1071,28 +1116,28 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The number of sprites removed 
+        /// Remove zero-duration sprites from the layer or group and return the removed count. Remove zero-duration sprites from the layer or group and return the removed count.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
-        /// <returns>SegmentCleanResult</returns>
-        public SegmentCleanResult Clean(SegmentRequest segmentRequest)
+        /// <param name="groupRequest"></param>
+        /// <returns>GroupCleanResult</returns>
+        public GroupCleanResult Clean(GroupRequest groupRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<SegmentCleanResult> localVarResponse = _CleanWithHttpInfo(segmentRequest);
+            tochiRes.osbTK.Client.ApiResponse<GroupCleanResult> localVarResponse = _CleanWithHttpInfo(groupRequest);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// The number of sprites removed 
+        /// Remove zero-duration sprites from the layer or group and return the removed count. Remove zero-duration sprites from the layer or group and return the removed count.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
-        /// <returns>ApiResponse of SegmentCleanResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<SegmentCleanResult> _CleanWithHttpInfo(SegmentRequest segmentRequest)
+        /// <param name="groupRequest"></param>
+        /// <returns>ApiResponse of GroupCleanResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<GroupCleanResult> _CleanWithHttpInfo(GroupRequest groupRequest)
         {
-            // verify the required parameter 'segmentRequest' is set
-            if (segmentRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'segmentRequest' when calling LayerAPI->Clean");
+            // verify the required parameter 'groupRequest' is set
+            if (groupRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'groupRequest' when calling LayerAPI->Clean");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -1111,11 +1156,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = segmentRequest;
+            localVarRequestOptions.Data = groupRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<SegmentCleanResult>("/runtime/Layer.clean", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<GroupCleanResult>("/runtime/Layer.clean", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1127,30 +1172,30 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The number of sprites removed 
+        /// Remove zero-duration sprites from the layer or group and return the removed count. Remove zero-duration sprites from the layer or group and return the removed count.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of SegmentCleanResult</returns>
-        public async System.Threading.Tasks.Task<SegmentCleanResult> CleanAsync(SegmentRequest segmentRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of GroupCleanResult</returns>
+        public async System.Threading.Tasks.Task<GroupCleanResult> CleanAsync(GroupRequest groupRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<SegmentCleanResult> localVarResponse = await _CleanWithHttpInfoAsync(segmentRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<GroupCleanResult> localVarResponse = await _CleanWithHttpInfoAsync(groupRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// The number of sprites removed 
+        /// Remove zero-duration sprites from the layer or group and return the removed count. Remove zero-duration sprites from the layer or group and return the removed count.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (SegmentCleanResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<SegmentCleanResult>> _CleanWithHttpInfoAsync(SegmentRequest segmentRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (GroupCleanResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<GroupCleanResult>> _CleanWithHttpInfoAsync(GroupRequest groupRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'segmentRequest' is set
-            if (segmentRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'segmentRequest' when calling LayerAPI->Clean");
+            // verify the required parameter 'groupRequest' is set
+            if (groupRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'groupRequest' when calling LayerAPI->Clean");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -1171,12 +1216,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = segmentRequest;
+            localVarRequestOptions.Data = groupRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<SegmentCleanResult>("/runtime/Layer.clean", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<GroupCleanResult>("/runtime/Layer.clean", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -1188,7 +1233,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The new animation handle 
+        /// Create an animation sprite on a layer or group and return its layer/sprite handle. Create an animation sprite on a layer or group and return its layer/sprite handle.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createAnimationRequest"></param>
@@ -1200,7 +1245,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The new animation handle 
+        /// Create an animation sprite on a layer or group and return its layer/sprite handle. Create an animation sprite on a layer or group and return its layer/sprite handle.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createAnimationRequest"></param>
@@ -1244,7 +1289,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The new animation handle 
+        /// Create an animation sprite on a layer or group and return its layer/sprite handle. Create an animation sprite on a layer or group and return its layer/sprite handle.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createAnimationRequest"></param>
@@ -1257,7 +1302,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The new animation handle 
+        /// Create an animation sprite on a layer or group and return its layer/sprite handle. Create an animation sprite on a layer or group and return its layer/sprite handle.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createAnimationRequest"></param>
@@ -1305,7 +1350,124 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The new sample handle 
+        /// Create a nested child group under this layer or group and return its handle. Create a nested child group under this layer or group and return its handle.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupRequest"></param>
+        /// <returns>LayerHandle</returns>
+        public LayerHandle CreateGroup(GroupRequest groupRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<LayerHandle> localVarResponse = _CreateGroupWithHttpInfo(groupRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create a nested child group under this layer or group and return its handle. Create a nested child group under this layer or group and return its handle.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupRequest"></param>
+        /// <returns>ApiResponse of LayerHandle</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<LayerHandle> _CreateGroupWithHttpInfo(GroupRequest groupRequest)
+        {
+            // verify the required parameter 'groupRequest' is set
+            if (groupRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'groupRequest' when calling LayerAPI->CreateGroup");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = groupRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<LayerHandle>("/runtime/Layer.createGroup", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateGroup", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create a nested child group under this layer or group and return its handle. Create a nested child group under this layer or group and return its handle.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of LayerHandle</returns>
+        public async System.Threading.Tasks.Task<LayerHandle> CreateGroupAsync(GroupRequest groupRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<LayerHandle> localVarResponse = await _CreateGroupWithHttpInfoAsync(groupRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create a nested child group under this layer or group and return its handle. Create a nested child group under this layer or group and return its handle.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="groupRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (LayerHandle)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<LayerHandle>> _CreateGroupWithHttpInfoAsync(GroupRequest groupRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'groupRequest' is set
+            if (groupRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'groupRequest' when calling LayerAPI->CreateGroup");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = groupRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<LayerHandle>("/runtime/Layer.createGroup", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateGroup", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create a sound sample on a layer or group and return its layer/sample handle. Create a sound sample on a layer or group and return its layer/sample handle.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSampleRequest"></param>
@@ -1317,7 +1479,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The new sample handle 
+        /// Create a sound sample on a layer or group and return its layer/sample handle. Create a sound sample on a layer or group and return its layer/sample handle.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSampleRequest"></param>
@@ -1361,7 +1523,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The new sample handle 
+        /// Create a sound sample on a layer or group and return its layer/sample handle. Create a sound sample on a layer or group and return its layer/sample handle.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSampleRequest"></param>
@@ -1374,7 +1536,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The new sample handle 
+        /// Create a sound sample on a layer or group and return its layer/sample handle. Create a sound sample on a layer or group and return its layer/sample handle.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSampleRequest"></param>
@@ -1422,124 +1584,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The new segment handle 
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
-        /// <returns>LayerHandle</returns>
-        public LayerHandle CreateSegment(SegmentRequest segmentRequest)
-        {
-            tochiRes.osbTK.Client.ApiResponse<LayerHandle> localVarResponse = _CreateSegmentWithHttpInfo(segmentRequest);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// The new segment handle 
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
-        /// <returns>ApiResponse of LayerHandle</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<LayerHandle> _CreateSegmentWithHttpInfo(SegmentRequest segmentRequest)
-        {
-            // verify the required parameter 'segmentRequest' is set
-            if (segmentRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'segmentRequest' when calling LayerAPI->CreateSegment");
-
-            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = segmentRequest;
-
-
-            // make the HTTP request
-            var localVarResponse = this.Client.Post<LayerHandle>("/runtime/Layer.createSegment", localVarRequestOptions, this.Configuration);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("CreateSegment", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// The new segment handle 
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of LayerHandle</returns>
-        public async System.Threading.Tasks.Task<LayerHandle> CreateSegmentAsync(SegmentRequest segmentRequest, System.Threading.CancellationToken cancellationToken = default)
-        {
-            tochiRes.osbTK.Client.ApiResponse<LayerHandle> localVarResponse = await _CreateSegmentWithHttpInfoAsync(segmentRequest, cancellationToken).ConfigureAwait(false);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// The new segment handle 
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (LayerHandle)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<LayerHandle>> _CreateSegmentWithHttpInfoAsync(SegmentRequest segmentRequest, System.Threading.CancellationToken cancellationToken = default)
-        {
-            // verify the required parameter 'segmentRequest' is set
-            if (segmentRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'segmentRequest' when calling LayerAPI->CreateSegment");
-
-
-            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-
-            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = segmentRequest;
-
-
-            // make the HTTP request
-
-            var localVarResponse = await this.AsynchronousClient.PostAsync<LayerHandle>("/runtime/Layer.createSegment", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("CreateSegment", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// The new sprite handle 
+        /// Create a sprite on a layer or group and return its layer/sprite handle. Create a sprite on a layer or group and return its layer/sprite handle.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSpriteRequest"></param>
@@ -1551,7 +1596,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The new sprite handle 
+        /// Create a sprite on a layer or group and return its layer/sprite handle. Create a sprite on a layer or group and return its layer/sprite handle.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSpriteRequest"></param>
@@ -1595,7 +1640,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The new sprite handle 
+        /// Create a sprite on a layer or group and return its layer/sprite handle. Create a sprite on a layer or group and return its layer/sprite handle.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSpriteRequest"></param>
@@ -1608,7 +1653,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The new sprite handle 
+        /// Create a sprite on a layer or group and return its layer/sprite handle. Create a sprite on a layer or group and return its layer/sprite handle.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="createSpriteRequest"></param>
@@ -1656,28 +1701,28 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The remaining top-level layer count 
+        /// Discard the layer or group and its contents from the storyboard, returning the top-level layer count. Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
-        /// <returns>SegmentDiscardResult</returns>
-        public SegmentDiscardResult Discard(SegmentRequest segmentRequest)
+        /// <param name="groupRequest"></param>
+        /// <returns>GroupDiscardResult</returns>
+        public GroupDiscardResult Discard(GroupRequest groupRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<SegmentDiscardResult> localVarResponse = _DiscardWithHttpInfo(segmentRequest);
+            tochiRes.osbTK.Client.ApiResponse<GroupDiscardResult> localVarResponse = _DiscardWithHttpInfo(groupRequest);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// The remaining top-level layer count 
+        /// Discard the layer or group and its contents from the storyboard, returning the top-level layer count. Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
-        /// <returns>ApiResponse of SegmentDiscardResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<SegmentDiscardResult> _DiscardWithHttpInfo(SegmentRequest segmentRequest)
+        /// <param name="groupRequest"></param>
+        /// <returns>ApiResponse of GroupDiscardResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<GroupDiscardResult> _DiscardWithHttpInfo(GroupRequest groupRequest)
         {
-            // verify the required parameter 'segmentRequest' is set
-            if (segmentRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'segmentRequest' when calling LayerAPI->Discard");
+            // verify the required parameter 'groupRequest' is set
+            if (groupRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'groupRequest' when calling LayerAPI->Discard");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -1696,11 +1741,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = segmentRequest;
+            localVarRequestOptions.Data = groupRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<SegmentDiscardResult>("/runtime/Layer.discard", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<GroupDiscardResult>("/runtime/Layer.discard", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1712,30 +1757,30 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The remaining top-level layer count 
+        /// Discard the layer or group and its contents from the storyboard, returning the top-level layer count. Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of SegmentDiscardResult</returns>
-        public async System.Threading.Tasks.Task<SegmentDiscardResult> DiscardAsync(SegmentRequest segmentRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of GroupDiscardResult</returns>
+        public async System.Threading.Tasks.Task<GroupDiscardResult> DiscardAsync(GroupRequest groupRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<SegmentDiscardResult> localVarResponse = await _DiscardWithHttpInfoAsync(segmentRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<GroupDiscardResult> localVarResponse = await _DiscardWithHttpInfoAsync(groupRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// The remaining top-level layer count 
+        /// Discard the layer or group and its contents from the storyboard, returning the top-level layer count. Discard the layer or group and its contents from the storyboard, returning the top-level layer count.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (SegmentDiscardResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<SegmentDiscardResult>> _DiscardWithHttpInfoAsync(SegmentRequest segmentRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (GroupDiscardResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<GroupDiscardResult>> _DiscardWithHttpInfoAsync(GroupRequest groupRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'segmentRequest' is set
-            if (segmentRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'segmentRequest' when calling LayerAPI->Discard");
+            // verify the required parameter 'groupRequest' is set
+            if (groupRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'groupRequest' when calling LayerAPI->Discard");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -1756,12 +1801,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = segmentRequest;
+            localVarRequestOptions.Data = groupRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<SegmentDiscardResult>("/runtime/Layer.discard", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<GroupDiscardResult>("/runtime/Layer.discard", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -1773,7 +1818,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Whether the sprite was discarded 
+        /// Exclude a sprite from storyboard output and report whether it existed. Exclude a sprite from storyboard output and report whether it existed.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -1785,7 +1830,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Whether the sprite was discarded 
+        /// Exclude a sprite from storyboard output and report whether it existed. Exclude a sprite from storyboard output and report whether it existed.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -1829,7 +1874,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Whether the sprite was discarded 
+        /// Exclude a sprite from storyboard output and report whether it existed. Exclude a sprite from storyboard output and report whether it existed.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -1842,7 +1887,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Whether the sprite was discarded 
+        /// Exclude a sprite from storyboard output and report whether it existed. Exclude a sprite from storyboard output and report whether it existed.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="handleRequest"></param>
@@ -1890,28 +1935,28 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The segment&#39;s indexes and bounds 
+        /// Return the layer or group&#39;s recorded depth indexes with their lowest and highest bounds. Return the layer or group&#39;s recorded depth indexes with their lowest and highest bounds.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
-        /// <returns>SegmentIndexesResult</returns>
-        public SegmentIndexesResult Indexes(SegmentRequest segmentRequest)
+        /// <param name="groupRequest"></param>
+        /// <returns>GroupIndexesResult</returns>
+        public GroupIndexesResult Indexes(GroupRequest groupRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<SegmentIndexesResult> localVarResponse = _IndexesWithHttpInfo(segmentRequest);
+            tochiRes.osbTK.Client.ApiResponse<GroupIndexesResult> localVarResponse = _IndexesWithHttpInfo(groupRequest);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// The segment&#39;s indexes and bounds 
+        /// Return the layer or group&#39;s recorded depth indexes with their lowest and highest bounds. Return the layer or group&#39;s recorded depth indexes with their lowest and highest bounds.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
-        /// <returns>ApiResponse of SegmentIndexesResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<SegmentIndexesResult> _IndexesWithHttpInfo(SegmentRequest segmentRequest)
+        /// <param name="groupRequest"></param>
+        /// <returns>ApiResponse of GroupIndexesResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<GroupIndexesResult> _IndexesWithHttpInfo(GroupRequest groupRequest)
         {
-            // verify the required parameter 'segmentRequest' is set
-            if (segmentRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'segmentRequest' when calling LayerAPI->Indexes");
+            // verify the required parameter 'groupRequest' is set
+            if (groupRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'groupRequest' when calling LayerAPI->Indexes");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -1930,11 +1975,11 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = segmentRequest;
+            localVarRequestOptions.Data = groupRequest;
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<SegmentIndexesResult>("/runtime/Layer.indexes", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<GroupIndexesResult>("/runtime/Layer.indexes", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1946,30 +1991,30 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The segment&#39;s indexes and bounds 
+        /// Return the layer or group&#39;s recorded depth indexes with their lowest and highest bounds. Return the layer or group&#39;s recorded depth indexes with their lowest and highest bounds.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of SegmentIndexesResult</returns>
-        public async System.Threading.Tasks.Task<SegmentIndexesResult> IndexesAsync(SegmentRequest segmentRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of GroupIndexesResult</returns>
+        public async System.Threading.Tasks.Task<GroupIndexesResult> IndexesAsync(GroupRequest groupRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<SegmentIndexesResult> localVarResponse = await _IndexesWithHttpInfoAsync(segmentRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<GroupIndexesResult> localVarResponse = await _IndexesWithHttpInfoAsync(groupRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// The segment&#39;s indexes and bounds 
+        /// Return the layer or group&#39;s recorded depth indexes with their lowest and highest bounds. Return the layer or group&#39;s recorded depth indexes with their lowest and highest bounds.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (SegmentIndexesResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<SegmentIndexesResult>> _IndexesWithHttpInfoAsync(SegmentRequest segmentRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (GroupIndexesResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<GroupIndexesResult>> _IndexesWithHttpInfoAsync(GroupRequest groupRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'segmentRequest' is set
-            if (segmentRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'segmentRequest' when calling LayerAPI->Indexes");
+            // verify the required parameter 'groupRequest' is set
+            if (groupRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'groupRequest' when calling LayerAPI->Indexes");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -1990,12 +2035,12 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = segmentRequest;
+            localVarRequestOptions.Data = groupRequest;
 
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<SegmentIndexesResult>("/runtime/Layer.indexes", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<GroupIndexesResult>("/runtime/Layer.indexes", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -2007,28 +2052,28 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Acknowledged 
+        /// Move the layer or group first among its siblings so it draws below them. Move the layer or group first among its siblings so it draws below them.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <returns>OkResult</returns>
-        public OkResult MoveToBottom(SegmentRequest segmentRequest)
+        public OkResult MoveToBottom(GroupRequest groupRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _MoveToBottomWithHttpInfo(segmentRequest);
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _MoveToBottomWithHttpInfo(groupRequest);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Acknowledged 
+        /// Move the layer or group first among its siblings so it draws below them. Move the layer or group first among its siblings so it draws below them.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _MoveToBottomWithHttpInfo(SegmentRequest segmentRequest)
+        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _MoveToBottomWithHttpInfo(GroupRequest groupRequest)
         {
-            // verify the required parameter 'segmentRequest' is set
-            if (segmentRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'segmentRequest' when calling LayerAPI->MoveToBottom");
+            // verify the required parameter 'groupRequest' is set
+            if (groupRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'groupRequest' when calling LayerAPI->MoveToBottom");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -2047,7 +2092,7 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = segmentRequest;
+            localVarRequestOptions.Data = groupRequest;
 
 
             // make the HTTP request
@@ -2063,30 +2108,30 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Acknowledged 
+        /// Move the layer or group first among its siblings so it draws below them. Move the layer or group first among its siblings so it draws below them.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of OkResult</returns>
-        public async System.Threading.Tasks.Task<OkResult> MoveToBottomAsync(SegmentRequest segmentRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<OkResult> MoveToBottomAsync(GroupRequest groupRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _MoveToBottomWithHttpInfoAsync(segmentRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _MoveToBottomWithHttpInfoAsync(groupRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Acknowledged 
+        /// Move the layer or group first among its siblings so it draws below them. Move the layer or group first among its siblings so it draws below them.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _MoveToBottomWithHttpInfoAsync(SegmentRequest segmentRequest, System.Threading.CancellationToken cancellationToken = default)
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _MoveToBottomWithHttpInfoAsync(GroupRequest groupRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'segmentRequest' is set
-            if (segmentRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'segmentRequest' when calling LayerAPI->MoveToBottom");
+            // verify the required parameter 'groupRequest' is set
+            if (groupRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'groupRequest' when calling LayerAPI->MoveToBottom");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2107,7 +2152,7 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = segmentRequest;
+            localVarRequestOptions.Data = groupRequest;
 
 
             // make the HTTP request
@@ -2124,28 +2169,28 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Acknowledged 
+        /// Move the layer or group last among its siblings so it draws above them. Move the layer or group last among its siblings so it draws above them.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <returns>OkResult</returns>
-        public OkResult MoveToTop(SegmentRequest segmentRequest)
+        public OkResult MoveToTop(GroupRequest groupRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _MoveToTopWithHttpInfo(segmentRequest);
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _MoveToTopWithHttpInfo(groupRequest);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Acknowledged 
+        /// Move the layer or group last among its siblings so it draws above them. Move the layer or group last among its siblings so it draws above them.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _MoveToTopWithHttpInfo(SegmentRequest segmentRequest)
+        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _MoveToTopWithHttpInfo(GroupRequest groupRequest)
         {
-            // verify the required parameter 'segmentRequest' is set
-            if (segmentRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'segmentRequest' when calling LayerAPI->MoveToTop");
+            // verify the required parameter 'groupRequest' is set
+            if (groupRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'groupRequest' when calling LayerAPI->MoveToTop");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -2164,7 +2209,7 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = segmentRequest;
+            localVarRequestOptions.Data = groupRequest;
 
 
             // make the HTTP request
@@ -2180,30 +2225,30 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Acknowledged 
+        /// Move the layer or group last among its siblings so it draws above them. Move the layer or group last among its siblings so it draws above them.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of OkResult</returns>
-        public async System.Threading.Tasks.Task<OkResult> MoveToTopAsync(SegmentRequest segmentRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<OkResult> MoveToTopAsync(GroupRequest groupRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _MoveToTopWithHttpInfoAsync(segmentRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _MoveToTopWithHttpInfoAsync(groupRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Acknowledged 
+        /// Move the layer or group last among its siblings so it draws above them. Move the layer or group last among its siblings so it draws above them.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _MoveToTopWithHttpInfoAsync(SegmentRequest segmentRequest, System.Threading.CancellationToken cancellationToken = default)
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _MoveToTopWithHttpInfoAsync(GroupRequest groupRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'segmentRequest' is set
-            if (segmentRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'segmentRequest' when calling LayerAPI->MoveToTop");
+            // verify the required parameter 'groupRequest' is set
+            if (groupRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'groupRequest' when calling LayerAPI->MoveToTop");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2224,7 +2269,7 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = segmentRequest;
+            localVarRequestOptions.Data = groupRequest;
 
 
             // make the HTTP request
@@ -2241,28 +2286,28 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Acknowledged 
+        /// Set whether the layer or group emits its children in reverse depth order. Set whether the layer or group emits its children in reverse depth order.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentReverseDepthRequest"></param>
+        /// <param name="groupReverseDepthRequest"></param>
         /// <returns>OkResult</returns>
-        public OkResult ReverseDepth(SegmentReverseDepthRequest segmentReverseDepthRequest)
+        public OkResult ReverseDepth(GroupReverseDepthRequest groupReverseDepthRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _ReverseDepthWithHttpInfo(segmentReverseDepthRequest);
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _ReverseDepthWithHttpInfo(groupReverseDepthRequest);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Acknowledged 
+        /// Set whether the layer or group emits its children in reverse depth order. Set whether the layer or group emits its children in reverse depth order.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentReverseDepthRequest"></param>
+        /// <param name="groupReverseDepthRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _ReverseDepthWithHttpInfo(SegmentReverseDepthRequest segmentReverseDepthRequest)
+        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _ReverseDepthWithHttpInfo(GroupReverseDepthRequest groupReverseDepthRequest)
         {
-            // verify the required parameter 'segmentReverseDepthRequest' is set
-            if (segmentReverseDepthRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'segmentReverseDepthRequest' when calling LayerAPI->ReverseDepth");
+            // verify the required parameter 'groupReverseDepthRequest' is set
+            if (groupReverseDepthRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'groupReverseDepthRequest' when calling LayerAPI->ReverseDepth");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -2281,7 +2326,7 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = segmentReverseDepthRequest;
+            localVarRequestOptions.Data = groupReverseDepthRequest;
 
 
             // make the HTTP request
@@ -2297,30 +2342,30 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Acknowledged 
+        /// Set whether the layer or group emits its children in reverse depth order. Set whether the layer or group emits its children in reverse depth order.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentReverseDepthRequest"></param>
+        /// <param name="groupReverseDepthRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of OkResult</returns>
-        public async System.Threading.Tasks.Task<OkResult> ReverseDepthAsync(SegmentReverseDepthRequest segmentReverseDepthRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<OkResult> ReverseDepthAsync(GroupReverseDepthRequest groupReverseDepthRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _ReverseDepthWithHttpInfoAsync(segmentReverseDepthRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _ReverseDepthWithHttpInfoAsync(groupReverseDepthRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// Acknowledged 
+        /// Set whether the layer or group emits its children in reverse depth order. Set whether the layer or group emits its children in reverse depth order.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentReverseDepthRequest"></param>
+        /// <param name="groupReverseDepthRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _ReverseDepthWithHttpInfoAsync(SegmentReverseDepthRequest segmentReverseDepthRequest, System.Threading.CancellationToken cancellationToken = default)
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _ReverseDepthWithHttpInfoAsync(GroupReverseDepthRequest groupReverseDepthRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'segmentReverseDepthRequest' is set
-            if (segmentReverseDepthRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'segmentReverseDepthRequest' when calling LayerAPI->ReverseDepth");
+            // verify the required parameter 'groupReverseDepthRequest' is set
+            if (groupReverseDepthRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'groupReverseDepthRequest' when calling LayerAPI->ReverseDepth");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2341,7 +2386,7 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = segmentReverseDepthRequest;
+            localVarRequestOptions.Data = groupReverseDepthRequest;
 
 
             // make the HTTP request
@@ -2358,28 +2403,28 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The layer&#39;s sound samples 
+        /// Return the sound samples attached to the layer or group. Return the sound samples attached to the layer or group.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <returns>SamplesResult</returns>
-        public SamplesResult Samples(SegmentRequest segmentRequest)
+        public SamplesResult Samples(GroupRequest groupRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<SamplesResult> localVarResponse = _SamplesWithHttpInfo(segmentRequest);
+            tochiRes.osbTK.Client.ApiResponse<SamplesResult> localVarResponse = _SamplesWithHttpInfo(groupRequest);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// The layer&#39;s sound samples 
+        /// Return the sound samples attached to the layer or group. Return the sound samples attached to the layer or group.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <returns>ApiResponse of SamplesResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<SamplesResult> _SamplesWithHttpInfo(SegmentRequest segmentRequest)
+        protected tochiRes.osbTK.Client.ApiResponse<SamplesResult> _SamplesWithHttpInfo(GroupRequest groupRequest)
         {
-            // verify the required parameter 'segmentRequest' is set
-            if (segmentRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'segmentRequest' when calling LayerAPI->Samples");
+            // verify the required parameter 'groupRequest' is set
+            if (groupRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'groupRequest' when calling LayerAPI->Samples");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -2398,7 +2443,7 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = segmentRequest;
+            localVarRequestOptions.Data = groupRequest;
 
 
             // make the HTTP request
@@ -2414,30 +2459,30 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The layer&#39;s sound samples 
+        /// Return the sound samples attached to the layer or group. Return the sound samples attached to the layer or group.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SamplesResult</returns>
-        public async System.Threading.Tasks.Task<SamplesResult> SamplesAsync(SegmentRequest segmentRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<SamplesResult> SamplesAsync(GroupRequest groupRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<SamplesResult> localVarResponse = await _SamplesWithHttpInfoAsync(segmentRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<SamplesResult> localVarResponse = await _SamplesWithHttpInfoAsync(groupRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// The layer&#39;s sound samples 
+        /// Return the sound samples attached to the layer or group. Return the sound samples attached to the layer or group.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SamplesResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<SamplesResult>> _SamplesWithHttpInfoAsync(SegmentRequest segmentRequest, System.Threading.CancellationToken cancellationToken = default)
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<SamplesResult>> _SamplesWithHttpInfoAsync(GroupRequest groupRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'segmentRequest' is set
-            if (segmentRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'segmentRequest' when calling LayerAPI->Samples");
+            // verify the required parameter 'groupRequest' is set
+            if (groupRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'groupRequest' when calling LayerAPI->Samples");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2458,7 +2503,7 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = segmentRequest;
+            localVarRequestOptions.Data = groupRequest;
 
 
             // make the HTTP request
@@ -2475,28 +2520,28 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The layer&#39;s sprites 
+        /// Return the sprites attached to the layer or group. Return the sprites attached to the layer or group.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <returns>SpritesResult</returns>
-        public SpritesResult Sprites(SegmentRequest segmentRequest)
+        public SpritesResult Sprites(GroupRequest groupRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<SpritesResult> localVarResponse = _SpritesWithHttpInfo(segmentRequest);
+            tochiRes.osbTK.Client.ApiResponse<SpritesResult> localVarResponse = _SpritesWithHttpInfo(groupRequest);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// The layer&#39;s sprites 
+        /// Return the sprites attached to the layer or group. Return the sprites attached to the layer or group.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <returns>ApiResponse of SpritesResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<SpritesResult> _SpritesWithHttpInfo(SegmentRequest segmentRequest)
+        protected tochiRes.osbTK.Client.ApiResponse<SpritesResult> _SpritesWithHttpInfo(GroupRequest groupRequest)
         {
-            // verify the required parameter 'segmentRequest' is set
-            if (segmentRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'segmentRequest' when calling LayerAPI->Sprites");
+            // verify the required parameter 'groupRequest' is set
+            if (groupRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'groupRequest' when calling LayerAPI->Sprites");
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -2515,7 +2560,7 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = segmentRequest;
+            localVarRequestOptions.Data = groupRequest;
 
 
             // make the HTTP request
@@ -2531,30 +2576,30 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The layer&#39;s sprites 
+        /// Return the sprites attached to the layer or group. Return the sprites attached to the layer or group.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of SpritesResult</returns>
-        public async System.Threading.Tasks.Task<SpritesResult> SpritesAsync(SegmentRequest segmentRequest, System.Threading.CancellationToken cancellationToken = default)
+        public async System.Threading.Tasks.Task<SpritesResult> SpritesAsync(GroupRequest groupRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<SpritesResult> localVarResponse = await _SpritesWithHttpInfoAsync(segmentRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<SpritesResult> localVarResponse = await _SpritesWithHttpInfoAsync(groupRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
         /// <summary>
-        /// The layer&#39;s sprites 
+        /// Return the sprites attached to the layer or group. Return the sprites attached to the layer or group.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="segmentRequest"></param>
+        /// <param name="groupRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SpritesResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<SpritesResult>> _SpritesWithHttpInfoAsync(SegmentRequest segmentRequest, System.Threading.CancellationToken cancellationToken = default)
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<SpritesResult>> _SpritesWithHttpInfoAsync(GroupRequest groupRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            // verify the required parameter 'segmentRequest' is set
-            if (segmentRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'segmentRequest' when calling LayerAPI->Sprites");
+            // verify the required parameter 'groupRequest' is set
+            if (groupRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'groupRequest' when calling LayerAPI->Sprites");
 
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -2575,7 +2620,7 @@ namespace tochiRes.osbTK.Api
             var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
             if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
 
-            localVarRequestOptions.Data = segmentRequest;
+            localVarRequestOptions.Data = groupRequest;
 
 
             // make the HTTP request

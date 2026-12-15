@@ -36,7 +36,7 @@ public final class Color {
     }
 
     /**
-     * The Color.adjustHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @return The Color.adjustHue helper result
      */
@@ -45,7 +45,7 @@ public final class Color {
     }
 
     /**
-     * The Color.adjustHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      *
@@ -56,7 +56,7 @@ public final class Color {
     }
 
     /**
-     * The Color.adjustHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -68,7 +68,7 @@ public final class Color {
     }
 
     /**
-     * The Color.adjustHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -81,7 +81,7 @@ public final class Color {
     }
 
     /**
-     * The Color.adjustHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -95,7 +95,7 @@ public final class Color {
     }
 
     /**
-     * The Color.adjustHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -110,7 +110,7 @@ public final class Color {
     }
 
     /**
-     * The Color.adjustHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -126,7 +126,7 @@ public final class Color {
     }
 
     /**
-     * The Color.adjustHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -143,7 +143,7 @@ public final class Color {
     }
 
     /**
-     * The Color.adjustHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -161,7 +161,7 @@ public final class Color {
     }
 
     /**
-     * The Color.adjustHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -180,7 +180,7 @@ public final class Color {
     }
 
     /**
-     * The Color.adjustHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -200,7 +200,7 @@ public final class Color {
     }
 
     /**
-     * The Color.adjustHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -221,7 +221,7 @@ public final class Color {
     }
 
     /**
-     * The Color.adjustHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -243,7 +243,7 @@ public final class Color {
     }
 
     /**
-     * The Color.adjustHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -266,7 +266,7 @@ public final class Color {
     }
 
     /**
-     * The Color.adjustHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -290,7 +290,7 @@ public final class Color {
     }
 
     /**
-     * The Color.adjustHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -315,7 +315,7 @@ public final class Color {
     }
 
     /**
-     * The Color.adjustHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -341,7 +341,7 @@ public final class Color {
     }
 
     /**
-     * The Color.adjustHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -368,7 +368,7 @@ public final class Color {
     }
 
     /**
-     * The Color.adjustHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -396,7 +396,7 @@ public final class Color {
     }
 
     /**
-     * The Color.adjustHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -425,7 +425,7 @@ public final class Color {
     }
 
     /**
-     * The Color.adjustHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -455,7 +455,7 @@ public final class Color {
     }
 
     /**
-     * The Color.adjustHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -486,7 +486,7 @@ public final class Color {
     }
 
     /**
-     * The Color.adjustHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -518,7 +518,7 @@ public final class Color {
     }
 
     /**
-     * The Color.adjustHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param options A color helper's typed input.
      *
@@ -551,7 +551,7 @@ public final class Color {
     }
 
     /**
-     * The Color.apply helper result
+     * Apply a named color operation to a single color.
      *
      * @return The Color.apply helper result
      */
@@ -560,7 +560,7 @@ public final class Color {
     }
 
     /**
-     * The Color.apply helper result
+     * Apply a named color operation to a single color.
      *
      * @param alpha The target alpha.
      *
@@ -571,7 +571,7 @@ public final class Color {
     }
 
     /**
-     * The Color.apply helper result
+     * Apply a named color operation to a single color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -583,7 +583,7 @@ public final class Color {
     }
 
     /**
-     * The Color.apply helper result
+     * Apply a named color operation to a single color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -596,7 +596,7 @@ public final class Color {
     }
 
     /**
-     * The Color.apply helper result
+     * Apply a named color operation to a single color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -610,7 +610,7 @@ public final class Color {
     }
 
     /**
-     * The Color.apply helper result
+     * Apply a named color operation to a single color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -625,7 +625,7 @@ public final class Color {
     }
 
     /**
-     * The Color.apply helper result
+     * Apply a named color operation to a single color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -641,7 +641,7 @@ public final class Color {
     }
 
     /**
-     * The Color.apply helper result
+     * Apply a named color operation to a single color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -658,7 +658,7 @@ public final class Color {
     }
 
     /**
-     * The Color.apply helper result
+     * Apply a named color operation to a single color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -676,7 +676,7 @@ public final class Color {
     }
 
     /**
-     * The Color.apply helper result
+     * Apply a named color operation to a single color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -695,7 +695,7 @@ public final class Color {
     }
 
     /**
-     * The Color.apply helper result
+     * Apply a named color operation to a single color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -715,7 +715,7 @@ public final class Color {
     }
 
     /**
-     * The Color.apply helper result
+     * Apply a named color operation to a single color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -736,7 +736,7 @@ public final class Color {
     }
 
     /**
-     * The Color.apply helper result
+     * Apply a named color operation to a single color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -758,7 +758,7 @@ public final class Color {
     }
 
     /**
-     * The Color.apply helper result
+     * Apply a named color operation to a single color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -781,7 +781,7 @@ public final class Color {
     }
 
     /**
-     * The Color.apply helper result
+     * Apply a named color operation to a single color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -805,7 +805,7 @@ public final class Color {
     }
 
     /**
-     * The Color.apply helper result
+     * Apply a named color operation to a single color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -830,7 +830,7 @@ public final class Color {
     }
 
     /**
-     * The Color.apply helper result
+     * Apply a named color operation to a single color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -856,7 +856,7 @@ public final class Color {
     }
 
     /**
-     * The Color.apply helper result
+     * Apply a named color operation to a single color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -883,7 +883,7 @@ public final class Color {
     }
 
     /**
-     * The Color.apply helper result
+     * Apply a named color operation to a single color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -911,7 +911,7 @@ public final class Color {
     }
 
     /**
-     * The Color.apply helper result
+     * Apply a named color operation to a single color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -940,7 +940,7 @@ public final class Color {
     }
 
     /**
-     * The Color.apply helper result
+     * Apply a named color operation to a single color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -970,7 +970,7 @@ public final class Color {
     }
 
     /**
-     * The Color.apply helper result
+     * Apply a named color operation to a single color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1001,7 +1001,7 @@ public final class Color {
     }
 
     /**
-     * The Color.apply helper result
+     * Apply a named color operation to a single color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1033,7 +1033,7 @@ public final class Color {
     }
 
     /**
-     * The Color.apply helper result
+     * Apply a named color operation to a single color.
      *
      * @param options A color helper's typed input.
      *
@@ -1066,7 +1066,7 @@ public final class Color {
     }
 
     /**
-     * The Color.applyChannel helper result
+     * Apply a named color operation to every keyframe in a color channel.
      *
      * @return The Color.applyChannel helper result
      */
@@ -1075,7 +1075,7 @@ public final class Color {
     }
 
     /**
-     * The Color.applyChannel helper result
+     * Apply a named color operation to every keyframe in a color channel.
      *
      * @param alpha The target alpha.
      *
@@ -1086,7 +1086,7 @@ public final class Color {
     }
 
     /**
-     * The Color.applyChannel helper result
+     * Apply a named color operation to every keyframe in a color channel.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1098,7 +1098,7 @@ public final class Color {
     }
 
     /**
-     * The Color.applyChannel helper result
+     * Apply a named color operation to every keyframe in a color channel.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1111,7 +1111,7 @@ public final class Color {
     }
 
     /**
-     * The Color.applyChannel helper result
+     * Apply a named color operation to every keyframe in a color channel.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1125,7 +1125,7 @@ public final class Color {
     }
 
     /**
-     * The Color.applyChannel helper result
+     * Apply a named color operation to every keyframe in a color channel.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1140,7 +1140,7 @@ public final class Color {
     }
 
     /**
-     * The Color.applyChannel helper result
+     * Apply a named color operation to every keyframe in a color channel.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1156,7 +1156,7 @@ public final class Color {
     }
 
     /**
-     * The Color.applyChannel helper result
+     * Apply a named color operation to every keyframe in a color channel.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1173,7 +1173,7 @@ public final class Color {
     }
 
     /**
-     * The Color.applyChannel helper result
+     * Apply a named color operation to every keyframe in a color channel.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1191,7 +1191,7 @@ public final class Color {
     }
 
     /**
-     * The Color.applyChannel helper result
+     * Apply a named color operation to every keyframe in a color channel.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1210,7 +1210,7 @@ public final class Color {
     }
 
     /**
-     * The Color.applyChannel helper result
+     * Apply a named color operation to every keyframe in a color channel.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1230,7 +1230,7 @@ public final class Color {
     }
 
     /**
-     * The Color.applyChannel helper result
+     * Apply a named color operation to every keyframe in a color channel.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1251,7 +1251,7 @@ public final class Color {
     }
 
     /**
-     * The Color.applyChannel helper result
+     * Apply a named color operation to every keyframe in a color channel.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1273,7 +1273,7 @@ public final class Color {
     }
 
     /**
-     * The Color.applyChannel helper result
+     * Apply a named color operation to every keyframe in a color channel.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1296,7 +1296,7 @@ public final class Color {
     }
 
     /**
-     * The Color.applyChannel helper result
+     * Apply a named color operation to every keyframe in a color channel.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1320,7 +1320,7 @@ public final class Color {
     }
 
     /**
-     * The Color.applyChannel helper result
+     * Apply a named color operation to every keyframe in a color channel.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1345,7 +1345,7 @@ public final class Color {
     }
 
     /**
-     * The Color.applyChannel helper result
+     * Apply a named color operation to every keyframe in a color channel.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1371,7 +1371,7 @@ public final class Color {
     }
 
     /**
-     * The Color.applyChannel helper result
+     * Apply a named color operation to every keyframe in a color channel.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1398,7 +1398,7 @@ public final class Color {
     }
 
     /**
-     * The Color.applyChannel helper result
+     * Apply a named color operation to every keyframe in a color channel.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1426,7 +1426,7 @@ public final class Color {
     }
 
     /**
-     * The Color.applyChannel helper result
+     * Apply a named color operation to every keyframe in a color channel.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1455,7 +1455,7 @@ public final class Color {
     }
 
     /**
-     * The Color.applyChannel helper result
+     * Apply a named color operation to every keyframe in a color channel.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1485,7 +1485,7 @@ public final class Color {
     }
 
     /**
-     * The Color.applyChannel helper result
+     * Apply a named color operation to every keyframe in a color channel.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1516,7 +1516,7 @@ public final class Color {
     }
 
     /**
-     * The Color.applyChannel helper result
+     * Apply a named color operation to every keyframe in a color channel.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1548,7 +1548,7 @@ public final class Color {
     }
 
     /**
-     * The Color.applyChannel helper result
+     * Apply a named color operation to every keyframe in a color channel.
      *
      * @param options A color helper's typed input.
      *
@@ -1581,7 +1581,7 @@ public final class Color {
     }
 
     /**
-     * The color helper result
+     * Dispatch a raw color helper by name.
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      *
@@ -1592,7 +1592,7 @@ public final class Color {
     }
 
     /**
-     * The color helper result
+     * Dispatch a raw color helper by name.
      *
      * @param name The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
      * @param input The helper's input (a keyframe channel, a command list, or its parameters).
@@ -1604,7 +1604,7 @@ public final class Color {
     }
 
     /**
-     * The color helper result
+     * Dispatch a raw color helper by name.
      *
      * @param options A motion-graphics helper call: a helper `name` plus its input.
      *
@@ -1617,7 +1617,7 @@ public final class Color {
     }
 
     /**
-     * The Color.complement helper result
+     * Return the color with its HSL hue rotated by 180 degrees.
      *
      * @return The Color.complement helper result
      */
@@ -1626,7 +1626,7 @@ public final class Color {
     }
 
     /**
-     * The Color.complement helper result
+     * Return the color with its HSL hue rotated by 180 degrees.
      *
      * @param alpha The target alpha.
      *
@@ -1637,7 +1637,7 @@ public final class Color {
     }
 
     /**
-     * The Color.complement helper result
+     * Return the color with its HSL hue rotated by 180 degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1649,7 +1649,7 @@ public final class Color {
     }
 
     /**
-     * The Color.complement helper result
+     * Return the color with its HSL hue rotated by 180 degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1662,7 +1662,7 @@ public final class Color {
     }
 
     /**
-     * The Color.complement helper result
+     * Return the color with its HSL hue rotated by 180 degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1676,7 +1676,7 @@ public final class Color {
     }
 
     /**
-     * The Color.complement helper result
+     * Return the color with its HSL hue rotated by 180 degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1691,7 +1691,7 @@ public final class Color {
     }
 
     /**
-     * The Color.complement helper result
+     * Return the color with its HSL hue rotated by 180 degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1707,7 +1707,7 @@ public final class Color {
     }
 
     /**
-     * The Color.complement helper result
+     * Return the color with its HSL hue rotated by 180 degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1724,7 +1724,7 @@ public final class Color {
     }
 
     /**
-     * The Color.complement helper result
+     * Return the color with its HSL hue rotated by 180 degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1742,7 +1742,7 @@ public final class Color {
     }
 
     /**
-     * The Color.complement helper result
+     * Return the color with its HSL hue rotated by 180 degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1761,7 +1761,7 @@ public final class Color {
     }
 
     /**
-     * The Color.complement helper result
+     * Return the color with its HSL hue rotated by 180 degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1781,7 +1781,7 @@ public final class Color {
     }
 
     /**
-     * The Color.complement helper result
+     * Return the color with its HSL hue rotated by 180 degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1802,7 +1802,7 @@ public final class Color {
     }
 
     /**
-     * The Color.complement helper result
+     * Return the color with its HSL hue rotated by 180 degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1824,7 +1824,7 @@ public final class Color {
     }
 
     /**
-     * The Color.complement helper result
+     * Return the color with its HSL hue rotated by 180 degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1847,7 +1847,7 @@ public final class Color {
     }
 
     /**
-     * The Color.complement helper result
+     * Return the color with its HSL hue rotated by 180 degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1871,7 +1871,7 @@ public final class Color {
     }
 
     /**
-     * The Color.complement helper result
+     * Return the color with its HSL hue rotated by 180 degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1896,7 +1896,7 @@ public final class Color {
     }
 
     /**
-     * The Color.complement helper result
+     * Return the color with its HSL hue rotated by 180 degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1922,7 +1922,7 @@ public final class Color {
     }
 
     /**
-     * The Color.complement helper result
+     * Return the color with its HSL hue rotated by 180 degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1949,7 +1949,7 @@ public final class Color {
     }
 
     /**
-     * The Color.complement helper result
+     * Return the color with its HSL hue rotated by 180 degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -1977,7 +1977,7 @@ public final class Color {
     }
 
     /**
-     * The Color.complement helper result
+     * Return the color with its HSL hue rotated by 180 degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2006,7 +2006,7 @@ public final class Color {
     }
 
     /**
-     * The Color.complement helper result
+     * Return the color with its HSL hue rotated by 180 degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2036,7 +2036,7 @@ public final class Color {
     }
 
     /**
-     * The Color.complement helper result
+     * Return the color with its HSL hue rotated by 180 degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2067,7 +2067,7 @@ public final class Color {
     }
 
     /**
-     * The Color.complement helper result
+     * Return the color with its HSL hue rotated by 180 degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2099,7 +2099,7 @@ public final class Color {
     }
 
     /**
-     * The Color.complement helper result
+     * Return the color with its HSL hue rotated by 180 degrees.
      *
      * @param options A color helper's typed input.
      *
@@ -2132,7 +2132,7 @@ public final class Color {
     }
 
     /**
-     * The Color.darken helper result
+     * Reduce a color's HSL lightness by the given amount.
      *
      * @return The Color.darken helper result
      */
@@ -2141,7 +2141,7 @@ public final class Color {
     }
 
     /**
-     * The Color.darken helper result
+     * Reduce a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      *
@@ -2152,7 +2152,7 @@ public final class Color {
     }
 
     /**
-     * The Color.darken helper result
+     * Reduce a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2164,7 +2164,7 @@ public final class Color {
     }
 
     /**
-     * The Color.darken helper result
+     * Reduce a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2177,7 +2177,7 @@ public final class Color {
     }
 
     /**
-     * The Color.darken helper result
+     * Reduce a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2191,7 +2191,7 @@ public final class Color {
     }
 
     /**
-     * The Color.darken helper result
+     * Reduce a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2206,7 +2206,7 @@ public final class Color {
     }
 
     /**
-     * The Color.darken helper result
+     * Reduce a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2222,7 +2222,7 @@ public final class Color {
     }
 
     /**
-     * The Color.darken helper result
+     * Reduce a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2239,7 +2239,7 @@ public final class Color {
     }
 
     /**
-     * The Color.darken helper result
+     * Reduce a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2257,7 +2257,7 @@ public final class Color {
     }
 
     /**
-     * The Color.darken helper result
+     * Reduce a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2276,7 +2276,7 @@ public final class Color {
     }
 
     /**
-     * The Color.darken helper result
+     * Reduce a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2296,7 +2296,7 @@ public final class Color {
     }
 
     /**
-     * The Color.darken helper result
+     * Reduce a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2317,7 +2317,7 @@ public final class Color {
     }
 
     /**
-     * The Color.darken helper result
+     * Reduce a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2339,7 +2339,7 @@ public final class Color {
     }
 
     /**
-     * The Color.darken helper result
+     * Reduce a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2362,7 +2362,7 @@ public final class Color {
     }
 
     /**
-     * The Color.darken helper result
+     * Reduce a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2386,7 +2386,7 @@ public final class Color {
     }
 
     /**
-     * The Color.darken helper result
+     * Reduce a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2411,7 +2411,7 @@ public final class Color {
     }
 
     /**
-     * The Color.darken helper result
+     * Reduce a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2437,7 +2437,7 @@ public final class Color {
     }
 
     /**
-     * The Color.darken helper result
+     * Reduce a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2464,7 +2464,7 @@ public final class Color {
     }
 
     /**
-     * The Color.darken helper result
+     * Reduce a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2492,7 +2492,7 @@ public final class Color {
     }
 
     /**
-     * The Color.darken helper result
+     * Reduce a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2521,7 +2521,7 @@ public final class Color {
     }
 
     /**
-     * The Color.darken helper result
+     * Reduce a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2551,7 +2551,7 @@ public final class Color {
     }
 
     /**
-     * The Color.darken helper result
+     * Reduce a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2582,7 +2582,7 @@ public final class Color {
     }
 
     /**
-     * The Color.darken helper result
+     * Reduce a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2614,7 +2614,7 @@ public final class Color {
     }
 
     /**
-     * The Color.darken helper result
+     * Reduce a color's HSL lightness by the given amount.
      *
      * @param options A color helper's typed input.
      *
@@ -2647,7 +2647,7 @@ public final class Color {
     }
 
     /**
-     * The Color.desaturate helper result
+     * Reduce a color's HSL saturation by the given amount.
      *
      * @return The Color.desaturate helper result
      */
@@ -2656,7 +2656,7 @@ public final class Color {
     }
 
     /**
-     * The Color.desaturate helper result
+     * Reduce a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      *
@@ -2667,7 +2667,7 @@ public final class Color {
     }
 
     /**
-     * The Color.desaturate helper result
+     * Reduce a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2679,7 +2679,7 @@ public final class Color {
     }
 
     /**
-     * The Color.desaturate helper result
+     * Reduce a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2692,7 +2692,7 @@ public final class Color {
     }
 
     /**
-     * The Color.desaturate helper result
+     * Reduce a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2706,7 +2706,7 @@ public final class Color {
     }
 
     /**
-     * The Color.desaturate helper result
+     * Reduce a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2721,7 +2721,7 @@ public final class Color {
     }
 
     /**
-     * The Color.desaturate helper result
+     * Reduce a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2737,7 +2737,7 @@ public final class Color {
     }
 
     /**
-     * The Color.desaturate helper result
+     * Reduce a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2754,7 +2754,7 @@ public final class Color {
     }
 
     /**
-     * The Color.desaturate helper result
+     * Reduce a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2772,7 +2772,7 @@ public final class Color {
     }
 
     /**
-     * The Color.desaturate helper result
+     * Reduce a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2791,7 +2791,7 @@ public final class Color {
     }
 
     /**
-     * The Color.desaturate helper result
+     * Reduce a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2811,7 +2811,7 @@ public final class Color {
     }
 
     /**
-     * The Color.desaturate helper result
+     * Reduce a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2832,7 +2832,7 @@ public final class Color {
     }
 
     /**
-     * The Color.desaturate helper result
+     * Reduce a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2854,7 +2854,7 @@ public final class Color {
     }
 
     /**
-     * The Color.desaturate helper result
+     * Reduce a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2877,7 +2877,7 @@ public final class Color {
     }
 
     /**
-     * The Color.desaturate helper result
+     * Reduce a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2901,7 +2901,7 @@ public final class Color {
     }
 
     /**
-     * The Color.desaturate helper result
+     * Reduce a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2926,7 +2926,7 @@ public final class Color {
     }
 
     /**
-     * The Color.desaturate helper result
+     * Reduce a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2952,7 +2952,7 @@ public final class Color {
     }
 
     /**
-     * The Color.desaturate helper result
+     * Reduce a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -2979,7 +2979,7 @@ public final class Color {
     }
 
     /**
-     * The Color.desaturate helper result
+     * Reduce a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3007,7 +3007,7 @@ public final class Color {
     }
 
     /**
-     * The Color.desaturate helper result
+     * Reduce a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3036,7 +3036,7 @@ public final class Color {
     }
 
     /**
-     * The Color.desaturate helper result
+     * Reduce a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3066,7 +3066,7 @@ public final class Color {
     }
 
     /**
-     * The Color.desaturate helper result
+     * Reduce a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3097,7 +3097,7 @@ public final class Color {
     }
 
     /**
-     * The Color.desaturate helper result
+     * Reduce a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3129,7 +3129,7 @@ public final class Color {
     }
 
     /**
-     * The Color.desaturate helper result
+     * Reduce a color's HSL saturation by the given amount.
      *
      * @param options A color helper's typed input.
      *
@@ -3162,7 +3162,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fade helper result
+     * Set a color's alpha channel to the given alpha value.
      *
      * @return The Color.fade helper result
      */
@@ -3171,7 +3171,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fade helper result
+     * Set a color's alpha channel to the given alpha value.
      *
      * @param alpha The target alpha.
      *
@@ -3182,7 +3182,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fade helper result
+     * Set a color's alpha channel to the given alpha value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3194,7 +3194,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fade helper result
+     * Set a color's alpha channel to the given alpha value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3207,7 +3207,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fade helper result
+     * Set a color's alpha channel to the given alpha value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3221,7 +3221,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fade helper result
+     * Set a color's alpha channel to the given alpha value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3236,7 +3236,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fade helper result
+     * Set a color's alpha channel to the given alpha value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3252,7 +3252,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fade helper result
+     * Set a color's alpha channel to the given alpha value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3269,7 +3269,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fade helper result
+     * Set a color's alpha channel to the given alpha value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3287,7 +3287,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fade helper result
+     * Set a color's alpha channel to the given alpha value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3306,7 +3306,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fade helper result
+     * Set a color's alpha channel to the given alpha value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3326,7 +3326,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fade helper result
+     * Set a color's alpha channel to the given alpha value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3347,7 +3347,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fade helper result
+     * Set a color's alpha channel to the given alpha value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3369,7 +3369,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fade helper result
+     * Set a color's alpha channel to the given alpha value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3392,7 +3392,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fade helper result
+     * Set a color's alpha channel to the given alpha value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3416,7 +3416,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fade helper result
+     * Set a color's alpha channel to the given alpha value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3441,7 +3441,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fade helper result
+     * Set a color's alpha channel to the given alpha value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3467,7 +3467,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fade helper result
+     * Set a color's alpha channel to the given alpha value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3494,7 +3494,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fade helper result
+     * Set a color's alpha channel to the given alpha value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3522,7 +3522,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fade helper result
+     * Set a color's alpha channel to the given alpha value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3551,7 +3551,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fade helper result
+     * Set a color's alpha channel to the given alpha value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3581,7 +3581,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fade helper result
+     * Set a color's alpha channel to the given alpha value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3612,7 +3612,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fade helper result
+     * Set a color's alpha channel to the given alpha value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3644,7 +3644,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fade helper result
+     * Set a color's alpha channel to the given alpha value.
      *
      * @param options A color helper's typed input.
      *
@@ -3677,7 +3677,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeIn helper result
+     * Raise a color's alpha channel by the given amount.
      *
      * @return The Color.fadeIn helper result
      */
@@ -3686,7 +3686,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeIn helper result
+     * Raise a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      *
@@ -3697,7 +3697,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeIn helper result
+     * Raise a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3709,7 +3709,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeIn helper result
+     * Raise a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3722,7 +3722,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeIn helper result
+     * Raise a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3736,7 +3736,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeIn helper result
+     * Raise a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3751,7 +3751,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeIn helper result
+     * Raise a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3767,7 +3767,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeIn helper result
+     * Raise a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3784,7 +3784,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeIn helper result
+     * Raise a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3802,7 +3802,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeIn helper result
+     * Raise a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3821,7 +3821,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeIn helper result
+     * Raise a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3841,7 +3841,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeIn helper result
+     * Raise a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3862,7 +3862,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeIn helper result
+     * Raise a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3884,7 +3884,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeIn helper result
+     * Raise a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3907,7 +3907,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeIn helper result
+     * Raise a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3931,7 +3931,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeIn helper result
+     * Raise a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3956,7 +3956,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeIn helper result
+     * Raise a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -3982,7 +3982,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeIn helper result
+     * Raise a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4009,7 +4009,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeIn helper result
+     * Raise a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4037,7 +4037,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeIn helper result
+     * Raise a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4066,7 +4066,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeIn helper result
+     * Raise a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4096,7 +4096,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeIn helper result
+     * Raise a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4127,7 +4127,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeIn helper result
+     * Raise a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4159,7 +4159,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeIn helper result
+     * Raise a color's alpha channel by the given amount.
      *
      * @param options A color helper's typed input.
      *
@@ -4192,7 +4192,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeOut helper result
+     * Lower a color's alpha channel by the given amount.
      *
      * @return The Color.fadeOut helper result
      */
@@ -4201,7 +4201,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeOut helper result
+     * Lower a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      *
@@ -4212,7 +4212,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeOut helper result
+     * Lower a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4224,7 +4224,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeOut helper result
+     * Lower a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4237,7 +4237,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeOut helper result
+     * Lower a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4251,7 +4251,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeOut helper result
+     * Lower a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4266,7 +4266,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeOut helper result
+     * Lower a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4282,7 +4282,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeOut helper result
+     * Lower a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4299,7 +4299,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeOut helper result
+     * Lower a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4317,7 +4317,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeOut helper result
+     * Lower a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4336,7 +4336,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeOut helper result
+     * Lower a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4356,7 +4356,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeOut helper result
+     * Lower a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4377,7 +4377,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeOut helper result
+     * Lower a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4399,7 +4399,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeOut helper result
+     * Lower a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4422,7 +4422,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeOut helper result
+     * Lower a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4446,7 +4446,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeOut helper result
+     * Lower a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4471,7 +4471,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeOut helper result
+     * Lower a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4497,7 +4497,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeOut helper result
+     * Lower a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4524,7 +4524,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeOut helper result
+     * Lower a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4552,7 +4552,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeOut helper result
+     * Lower a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4581,7 +4581,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeOut helper result
+     * Lower a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4611,7 +4611,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeOut helper result
+     * Lower a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4642,7 +4642,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeOut helper result
+     * Lower a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4674,7 +4674,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fadeOut helper result
+     * Lower a color's alpha channel by the given amount.
      *
      * @param options A color helper's typed input.
      *
@@ -4707,7 +4707,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fromSpace helper result
+     * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      *
      * @return The Color.fromSpace helper result
      */
@@ -4716,7 +4716,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fromSpace helper result
+     * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      *
      * @param alpha The target alpha.
      *
@@ -4727,7 +4727,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fromSpace helper result
+     * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4739,7 +4739,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fromSpace helper result
+     * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4752,7 +4752,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fromSpace helper result
+     * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4766,7 +4766,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fromSpace helper result
+     * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4781,7 +4781,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fromSpace helper result
+     * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4797,7 +4797,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fromSpace helper result
+     * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4814,7 +4814,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fromSpace helper result
+     * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4832,7 +4832,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fromSpace helper result
+     * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4851,7 +4851,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fromSpace helper result
+     * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4871,7 +4871,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fromSpace helper result
+     * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4892,7 +4892,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fromSpace helper result
+     * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4914,7 +4914,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fromSpace helper result
+     * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4937,7 +4937,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fromSpace helper result
+     * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4961,7 +4961,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fromSpace helper result
+     * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -4986,7 +4986,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fromSpace helper result
+     * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5012,7 +5012,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fromSpace helper result
+     * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5039,7 +5039,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fromSpace helper result
+     * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5067,7 +5067,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fromSpace helper result
+     * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5096,7 +5096,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fromSpace helper result
+     * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5126,7 +5126,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fromSpace helper result
+     * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5157,7 +5157,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fromSpace helper result
+     * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5189,7 +5189,7 @@ public final class Color {
     }
 
     /**
-     * The Color.fromSpace helper result
+     * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      *
      * @param options A color helper's typed input.
      *
@@ -5222,7 +5222,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradient helper result
+     * Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
      * @return The Color.gradient helper result
      */
@@ -5231,7 +5231,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradient helper result
+     * Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
      * @param alpha The target alpha.
      *
@@ -5242,7 +5242,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradient helper result
+     * Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5254,7 +5254,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradient helper result
+     * Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5267,7 +5267,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradient helper result
+     * Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5281,7 +5281,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradient helper result
+     * Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5296,7 +5296,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradient helper result
+     * Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5312,7 +5312,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradient helper result
+     * Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5329,7 +5329,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradient helper result
+     * Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5347,7 +5347,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradient helper result
+     * Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5366,7 +5366,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradient helper result
+     * Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5386,7 +5386,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradient helper result
+     * Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5407,7 +5407,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradient helper result
+     * Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5429,7 +5429,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradient helper result
+     * Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5452,7 +5452,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradient helper result
+     * Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5476,7 +5476,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradient helper result
+     * Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5501,7 +5501,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradient helper result
+     * Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5527,7 +5527,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradient helper result
+     * Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5554,7 +5554,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradient helper result
+     * Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5582,7 +5582,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradient helper result
+     * Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5611,7 +5611,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradient helper result
+     * Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5641,7 +5641,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradient helper result
+     * Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5672,7 +5672,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradient helper result
+     * Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5704,7 +5704,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradient helper result
+     * Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
      * @param options A color helper's typed input.
      *
@@ -5737,7 +5737,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradientChannel helper result
+     * Build a color keyframe channel by sampling a gradient across a time range.
      *
      * @return The Color.gradientChannel helper result
      */
@@ -5746,7 +5746,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradientChannel helper result
+     * Build a color keyframe channel by sampling a gradient across a time range.
      *
      * @param alpha The target alpha.
      *
@@ -5757,7 +5757,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradientChannel helper result
+     * Build a color keyframe channel by sampling a gradient across a time range.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5769,7 +5769,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradientChannel helper result
+     * Build a color keyframe channel by sampling a gradient across a time range.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5782,7 +5782,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradientChannel helper result
+     * Build a color keyframe channel by sampling a gradient across a time range.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5796,7 +5796,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradientChannel helper result
+     * Build a color keyframe channel by sampling a gradient across a time range.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5811,7 +5811,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradientChannel helper result
+     * Build a color keyframe channel by sampling a gradient across a time range.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5827,7 +5827,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradientChannel helper result
+     * Build a color keyframe channel by sampling a gradient across a time range.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5844,7 +5844,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradientChannel helper result
+     * Build a color keyframe channel by sampling a gradient across a time range.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5862,7 +5862,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradientChannel helper result
+     * Build a color keyframe channel by sampling a gradient across a time range.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5881,7 +5881,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradientChannel helper result
+     * Build a color keyframe channel by sampling a gradient across a time range.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5901,7 +5901,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradientChannel helper result
+     * Build a color keyframe channel by sampling a gradient across a time range.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5922,7 +5922,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradientChannel helper result
+     * Build a color keyframe channel by sampling a gradient across a time range.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5944,7 +5944,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradientChannel helper result
+     * Build a color keyframe channel by sampling a gradient across a time range.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5967,7 +5967,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradientChannel helper result
+     * Build a color keyframe channel by sampling a gradient across a time range.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -5991,7 +5991,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradientChannel helper result
+     * Build a color keyframe channel by sampling a gradient across a time range.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6016,7 +6016,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradientChannel helper result
+     * Build a color keyframe channel by sampling a gradient across a time range.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6042,7 +6042,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradientChannel helper result
+     * Build a color keyframe channel by sampling a gradient across a time range.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6069,7 +6069,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradientChannel helper result
+     * Build a color keyframe channel by sampling a gradient across a time range.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6097,7 +6097,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradientChannel helper result
+     * Build a color keyframe channel by sampling a gradient across a time range.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6126,7 +6126,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradientChannel helper result
+     * Build a color keyframe channel by sampling a gradient across a time range.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6156,7 +6156,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradientChannel helper result
+     * Build a color keyframe channel by sampling a gradient across a time range.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6187,7 +6187,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradientChannel helper result
+     * Build a color keyframe channel by sampling a gradient across a time range.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6219,7 +6219,7 @@ public final class Color {
     }
 
     /**
-     * The Color.gradientChannel helper result
+     * Build a color keyframe channel by sampling a gradient across a time range.
      *
      * @param options A color helper's typed input.
      *
@@ -6252,7 +6252,7 @@ public final class Color {
     }
 
     /**
-     * The Color.grayscale helper result
+     * Drop HSL saturation to zero while preserving lightness and alpha.
      *
      * @return The Color.grayscale helper result
      */
@@ -6261,7 +6261,7 @@ public final class Color {
     }
 
     /**
-     * The Color.grayscale helper result
+     * Drop HSL saturation to zero while preserving lightness and alpha.
      *
      * @param alpha The target alpha.
      *
@@ -6272,7 +6272,7 @@ public final class Color {
     }
 
     /**
-     * The Color.grayscale helper result
+     * Drop HSL saturation to zero while preserving lightness and alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6284,7 +6284,7 @@ public final class Color {
     }
 
     /**
-     * The Color.grayscale helper result
+     * Drop HSL saturation to zero while preserving lightness and alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6297,7 +6297,7 @@ public final class Color {
     }
 
     /**
-     * The Color.grayscale helper result
+     * Drop HSL saturation to zero while preserving lightness and alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6311,7 +6311,7 @@ public final class Color {
     }
 
     /**
-     * The Color.grayscale helper result
+     * Drop HSL saturation to zero while preserving lightness and alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6326,7 +6326,7 @@ public final class Color {
     }
 
     /**
-     * The Color.grayscale helper result
+     * Drop HSL saturation to zero while preserving lightness and alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6342,7 +6342,7 @@ public final class Color {
     }
 
     /**
-     * The Color.grayscale helper result
+     * Drop HSL saturation to zero while preserving lightness and alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6359,7 +6359,7 @@ public final class Color {
     }
 
     /**
-     * The Color.grayscale helper result
+     * Drop HSL saturation to zero while preserving lightness and alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6377,7 +6377,7 @@ public final class Color {
     }
 
     /**
-     * The Color.grayscale helper result
+     * Drop HSL saturation to zero while preserving lightness and alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6396,7 +6396,7 @@ public final class Color {
     }
 
     /**
-     * The Color.grayscale helper result
+     * Drop HSL saturation to zero while preserving lightness and alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6416,7 +6416,7 @@ public final class Color {
     }
 
     /**
-     * The Color.grayscale helper result
+     * Drop HSL saturation to zero while preserving lightness and alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6437,7 +6437,7 @@ public final class Color {
     }
 
     /**
-     * The Color.grayscale helper result
+     * Drop HSL saturation to zero while preserving lightness and alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6459,7 +6459,7 @@ public final class Color {
     }
 
     /**
-     * The Color.grayscale helper result
+     * Drop HSL saturation to zero while preserving lightness and alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6482,7 +6482,7 @@ public final class Color {
     }
 
     /**
-     * The Color.grayscale helper result
+     * Drop HSL saturation to zero while preserving lightness and alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6506,7 +6506,7 @@ public final class Color {
     }
 
     /**
-     * The Color.grayscale helper result
+     * Drop HSL saturation to zero while preserving lightness and alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6531,7 +6531,7 @@ public final class Color {
     }
 
     /**
-     * The Color.grayscale helper result
+     * Drop HSL saturation to zero while preserving lightness and alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6557,7 +6557,7 @@ public final class Color {
     }
 
     /**
-     * The Color.grayscale helper result
+     * Drop HSL saturation to zero while preserving lightness and alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6584,7 +6584,7 @@ public final class Color {
     }
 
     /**
-     * The Color.grayscale helper result
+     * Drop HSL saturation to zero while preserving lightness and alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6612,7 +6612,7 @@ public final class Color {
     }
 
     /**
-     * The Color.grayscale helper result
+     * Drop HSL saturation to zero while preserving lightness and alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6641,7 +6641,7 @@ public final class Color {
     }
 
     /**
-     * The Color.grayscale helper result
+     * Drop HSL saturation to zero while preserving lightness and alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6671,7 +6671,7 @@ public final class Color {
     }
 
     /**
-     * The Color.grayscale helper result
+     * Drop HSL saturation to zero while preserving lightness and alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6702,7 +6702,7 @@ public final class Color {
     }
 
     /**
-     * The Color.grayscale helper result
+     * Drop HSL saturation to zero while preserving lightness and alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6734,7 +6734,7 @@ public final class Color {
     }
 
     /**
-     * The Color.grayscale helper result
+     * Drop HSL saturation to zero while preserving lightness and alpha.
      *
      * @param options A color helper's typed input.
      *
@@ -6767,7 +6767,7 @@ public final class Color {
     }
 
     /**
-     * The Color.invert helper result
+     * Invert RGB channels while keeping alpha unchanged.
      *
      * @return The Color.invert helper result
      */
@@ -6776,7 +6776,7 @@ public final class Color {
     }
 
     /**
-     * The Color.invert helper result
+     * Invert RGB channels while keeping alpha unchanged.
      *
      * @param alpha The target alpha.
      *
@@ -6787,7 +6787,7 @@ public final class Color {
     }
 
     /**
-     * The Color.invert helper result
+     * Invert RGB channels while keeping alpha unchanged.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6799,7 +6799,7 @@ public final class Color {
     }
 
     /**
-     * The Color.invert helper result
+     * Invert RGB channels while keeping alpha unchanged.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6812,7 +6812,7 @@ public final class Color {
     }
 
     /**
-     * The Color.invert helper result
+     * Invert RGB channels while keeping alpha unchanged.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6826,7 +6826,7 @@ public final class Color {
     }
 
     /**
-     * The Color.invert helper result
+     * Invert RGB channels while keeping alpha unchanged.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6841,7 +6841,7 @@ public final class Color {
     }
 
     /**
-     * The Color.invert helper result
+     * Invert RGB channels while keeping alpha unchanged.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6857,7 +6857,7 @@ public final class Color {
     }
 
     /**
-     * The Color.invert helper result
+     * Invert RGB channels while keeping alpha unchanged.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6874,7 +6874,7 @@ public final class Color {
     }
 
     /**
-     * The Color.invert helper result
+     * Invert RGB channels while keeping alpha unchanged.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6892,7 +6892,7 @@ public final class Color {
     }
 
     /**
-     * The Color.invert helper result
+     * Invert RGB channels while keeping alpha unchanged.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6911,7 +6911,7 @@ public final class Color {
     }
 
     /**
-     * The Color.invert helper result
+     * Invert RGB channels while keeping alpha unchanged.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6931,7 +6931,7 @@ public final class Color {
     }
 
     /**
-     * The Color.invert helper result
+     * Invert RGB channels while keeping alpha unchanged.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6952,7 +6952,7 @@ public final class Color {
     }
 
     /**
-     * The Color.invert helper result
+     * Invert RGB channels while keeping alpha unchanged.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6974,7 +6974,7 @@ public final class Color {
     }
 
     /**
-     * The Color.invert helper result
+     * Invert RGB channels while keeping alpha unchanged.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -6997,7 +6997,7 @@ public final class Color {
     }
 
     /**
-     * The Color.invert helper result
+     * Invert RGB channels while keeping alpha unchanged.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7021,7 +7021,7 @@ public final class Color {
     }
 
     /**
-     * The Color.invert helper result
+     * Invert RGB channels while keeping alpha unchanged.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7046,7 +7046,7 @@ public final class Color {
     }
 
     /**
-     * The Color.invert helper result
+     * Invert RGB channels while keeping alpha unchanged.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7072,7 +7072,7 @@ public final class Color {
     }
 
     /**
-     * The Color.invert helper result
+     * Invert RGB channels while keeping alpha unchanged.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7099,7 +7099,7 @@ public final class Color {
     }
 
     /**
-     * The Color.invert helper result
+     * Invert RGB channels while keeping alpha unchanged.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7127,7 +7127,7 @@ public final class Color {
     }
 
     /**
-     * The Color.invert helper result
+     * Invert RGB channels while keeping alpha unchanged.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7156,7 +7156,7 @@ public final class Color {
     }
 
     /**
-     * The Color.invert helper result
+     * Invert RGB channels while keeping alpha unchanged.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7186,7 +7186,7 @@ public final class Color {
     }
 
     /**
-     * The Color.invert helper result
+     * Invert RGB channels while keeping alpha unchanged.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7217,7 +7217,7 @@ public final class Color {
     }
 
     /**
-     * The Color.invert helper result
+     * Invert RGB channels while keeping alpha unchanged.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7249,7 +7249,7 @@ public final class Color {
     }
 
     /**
-     * The Color.invert helper result
+     * Invert RGB channels while keeping alpha unchanged.
      *
      * @param options A color helper's typed input.
      *
@@ -7282,7 +7282,7 @@ public final class Color {
     }
 
     /**
-     * The Color.lighten helper result
+     * Raise a color's HSL lightness by the given amount.
      *
      * @return The Color.lighten helper result
      */
@@ -7291,7 +7291,7 @@ public final class Color {
     }
 
     /**
-     * The Color.lighten helper result
+     * Raise a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      *
@@ -7302,7 +7302,7 @@ public final class Color {
     }
 
     /**
-     * The Color.lighten helper result
+     * Raise a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7314,7 +7314,7 @@ public final class Color {
     }
 
     /**
-     * The Color.lighten helper result
+     * Raise a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7327,7 +7327,7 @@ public final class Color {
     }
 
     /**
-     * The Color.lighten helper result
+     * Raise a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7341,7 +7341,7 @@ public final class Color {
     }
 
     /**
-     * The Color.lighten helper result
+     * Raise a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7356,7 +7356,7 @@ public final class Color {
     }
 
     /**
-     * The Color.lighten helper result
+     * Raise a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7372,7 +7372,7 @@ public final class Color {
     }
 
     /**
-     * The Color.lighten helper result
+     * Raise a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7389,7 +7389,7 @@ public final class Color {
     }
 
     /**
-     * The Color.lighten helper result
+     * Raise a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7407,7 +7407,7 @@ public final class Color {
     }
 
     /**
-     * The Color.lighten helper result
+     * Raise a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7426,7 +7426,7 @@ public final class Color {
     }
 
     /**
-     * The Color.lighten helper result
+     * Raise a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7446,7 +7446,7 @@ public final class Color {
     }
 
     /**
-     * The Color.lighten helper result
+     * Raise a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7467,7 +7467,7 @@ public final class Color {
     }
 
     /**
-     * The Color.lighten helper result
+     * Raise a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7489,7 +7489,7 @@ public final class Color {
     }
 
     /**
-     * The Color.lighten helper result
+     * Raise a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7512,7 +7512,7 @@ public final class Color {
     }
 
     /**
-     * The Color.lighten helper result
+     * Raise a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7536,7 +7536,7 @@ public final class Color {
     }
 
     /**
-     * The Color.lighten helper result
+     * Raise a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7561,7 +7561,7 @@ public final class Color {
     }
 
     /**
-     * The Color.lighten helper result
+     * Raise a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7587,7 +7587,7 @@ public final class Color {
     }
 
     /**
-     * The Color.lighten helper result
+     * Raise a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7614,7 +7614,7 @@ public final class Color {
     }
 
     /**
-     * The Color.lighten helper result
+     * Raise a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7642,7 +7642,7 @@ public final class Color {
     }
 
     /**
-     * The Color.lighten helper result
+     * Raise a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7671,7 +7671,7 @@ public final class Color {
     }
 
     /**
-     * The Color.lighten helper result
+     * Raise a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7701,7 +7701,7 @@ public final class Color {
     }
 
     /**
-     * The Color.lighten helper result
+     * Raise a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7732,7 +7732,7 @@ public final class Color {
     }
 
     /**
-     * The Color.lighten helper result
+     * Raise a color's HSL lightness by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7764,7 +7764,7 @@ public final class Color {
     }
 
     /**
-     * The Color.lighten helper result
+     * Raise a color's HSL lightness by the given amount.
      *
      * @param options A color helper's typed input.
      *
@@ -7797,7 +7797,7 @@ public final class Color {
     }
 
     /**
-     * The Color.mix helper result
+     * Blend two colors using a weighted mix that accounts for alpha.
      *
      * @return The Color.mix helper result
      */
@@ -7806,7 +7806,7 @@ public final class Color {
     }
 
     /**
-     * The Color.mix helper result
+     * Blend two colors using a weighted mix that accounts for alpha.
      *
      * @param alpha The target alpha.
      *
@@ -7817,7 +7817,7 @@ public final class Color {
     }
 
     /**
-     * The Color.mix helper result
+     * Blend two colors using a weighted mix that accounts for alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7829,7 +7829,7 @@ public final class Color {
     }
 
     /**
-     * The Color.mix helper result
+     * Blend two colors using a weighted mix that accounts for alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7842,7 +7842,7 @@ public final class Color {
     }
 
     /**
-     * The Color.mix helper result
+     * Blend two colors using a weighted mix that accounts for alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7856,7 +7856,7 @@ public final class Color {
     }
 
     /**
-     * The Color.mix helper result
+     * Blend two colors using a weighted mix that accounts for alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7871,7 +7871,7 @@ public final class Color {
     }
 
     /**
-     * The Color.mix helper result
+     * Blend two colors using a weighted mix that accounts for alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7887,7 +7887,7 @@ public final class Color {
     }
 
     /**
-     * The Color.mix helper result
+     * Blend two colors using a weighted mix that accounts for alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7904,7 +7904,7 @@ public final class Color {
     }
 
     /**
-     * The Color.mix helper result
+     * Blend two colors using a weighted mix that accounts for alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7922,7 +7922,7 @@ public final class Color {
     }
 
     /**
-     * The Color.mix helper result
+     * Blend two colors using a weighted mix that accounts for alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7941,7 +7941,7 @@ public final class Color {
     }
 
     /**
-     * The Color.mix helper result
+     * Blend two colors using a weighted mix that accounts for alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7961,7 +7961,7 @@ public final class Color {
     }
 
     /**
-     * The Color.mix helper result
+     * Blend two colors using a weighted mix that accounts for alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -7982,7 +7982,7 @@ public final class Color {
     }
 
     /**
-     * The Color.mix helper result
+     * Blend two colors using a weighted mix that accounts for alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8004,7 +8004,7 @@ public final class Color {
     }
 
     /**
-     * The Color.mix helper result
+     * Blend two colors using a weighted mix that accounts for alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8027,7 +8027,7 @@ public final class Color {
     }
 
     /**
-     * The Color.mix helper result
+     * Blend two colors using a weighted mix that accounts for alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8051,7 +8051,7 @@ public final class Color {
     }
 
     /**
-     * The Color.mix helper result
+     * Blend two colors using a weighted mix that accounts for alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8076,7 +8076,7 @@ public final class Color {
     }
 
     /**
-     * The Color.mix helper result
+     * Blend two colors using a weighted mix that accounts for alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8102,7 +8102,7 @@ public final class Color {
     }
 
     /**
-     * The Color.mix helper result
+     * Blend two colors using a weighted mix that accounts for alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8129,7 +8129,7 @@ public final class Color {
     }
 
     /**
-     * The Color.mix helper result
+     * Blend two colors using a weighted mix that accounts for alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8157,7 +8157,7 @@ public final class Color {
     }
 
     /**
-     * The Color.mix helper result
+     * Blend two colors using a weighted mix that accounts for alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8186,7 +8186,7 @@ public final class Color {
     }
 
     /**
-     * The Color.mix helper result
+     * Blend two colors using a weighted mix that accounts for alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8216,7 +8216,7 @@ public final class Color {
     }
 
     /**
-     * The Color.mix helper result
+     * Blend two colors using a weighted mix that accounts for alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8247,7 +8247,7 @@ public final class Color {
     }
 
     /**
-     * The Color.mix helper result
+     * Blend two colors using a weighted mix that accounts for alpha.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8279,7 +8279,7 @@ public final class Color {
     }
 
     /**
-     * The Color.mix helper result
+     * Blend two colors using a weighted mix that accounts for alpha.
      *
      * @param options A color helper's typed input.
      *
@@ -8312,7 +8312,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offset helper result
+     * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      *
      * @return The Color.offset helper result
      */
@@ -8321,7 +8321,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offset helper result
+     * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      *
      * @param alpha The target alpha.
      *
@@ -8332,7 +8332,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offset helper result
+     * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8344,7 +8344,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offset helper result
+     * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8357,7 +8357,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offset helper result
+     * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8371,7 +8371,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offset helper result
+     * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8386,7 +8386,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offset helper result
+     * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8402,7 +8402,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offset helper result
+     * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8419,7 +8419,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offset helper result
+     * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8437,7 +8437,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offset helper result
+     * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8456,7 +8456,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offset helper result
+     * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8476,7 +8476,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offset helper result
+     * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8497,7 +8497,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offset helper result
+     * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8519,7 +8519,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offset helper result
+     * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8542,7 +8542,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offset helper result
+     * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8566,7 +8566,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offset helper result
+     * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8591,7 +8591,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offset helper result
+     * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8617,7 +8617,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offset helper result
+     * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8644,7 +8644,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offset helper result
+     * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8672,7 +8672,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offset helper result
+     * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8701,7 +8701,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offset helper result
+     * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8731,7 +8731,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offset helper result
+     * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8762,7 +8762,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offset helper result
+     * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8794,7 +8794,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offset helper result
+     * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      *
      * @param options A color helper's typed input.
      *
@@ -8827,7 +8827,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offsetChannel helper result
+     * Offset every keyframe in a color channel by a per-component delta.
      *
      * @return The Color.offsetChannel helper result
      */
@@ -8836,7 +8836,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offsetChannel helper result
+     * Offset every keyframe in a color channel by a per-component delta.
      *
      * @param alpha The target alpha.
      *
@@ -8847,7 +8847,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offsetChannel helper result
+     * Offset every keyframe in a color channel by a per-component delta.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8859,7 +8859,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offsetChannel helper result
+     * Offset every keyframe in a color channel by a per-component delta.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8872,7 +8872,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offsetChannel helper result
+     * Offset every keyframe in a color channel by a per-component delta.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8886,7 +8886,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offsetChannel helper result
+     * Offset every keyframe in a color channel by a per-component delta.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8901,7 +8901,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offsetChannel helper result
+     * Offset every keyframe in a color channel by a per-component delta.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8917,7 +8917,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offsetChannel helper result
+     * Offset every keyframe in a color channel by a per-component delta.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8934,7 +8934,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offsetChannel helper result
+     * Offset every keyframe in a color channel by a per-component delta.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8952,7 +8952,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offsetChannel helper result
+     * Offset every keyframe in a color channel by a per-component delta.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8971,7 +8971,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offsetChannel helper result
+     * Offset every keyframe in a color channel by a per-component delta.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -8991,7 +8991,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offsetChannel helper result
+     * Offset every keyframe in a color channel by a per-component delta.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9012,7 +9012,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offsetChannel helper result
+     * Offset every keyframe in a color channel by a per-component delta.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9034,7 +9034,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offsetChannel helper result
+     * Offset every keyframe in a color channel by a per-component delta.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9057,7 +9057,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offsetChannel helper result
+     * Offset every keyframe in a color channel by a per-component delta.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9081,7 +9081,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offsetChannel helper result
+     * Offset every keyframe in a color channel by a per-component delta.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9106,7 +9106,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offsetChannel helper result
+     * Offset every keyframe in a color channel by a per-component delta.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9132,7 +9132,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offsetChannel helper result
+     * Offset every keyframe in a color channel by a per-component delta.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9159,7 +9159,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offsetChannel helper result
+     * Offset every keyframe in a color channel by a per-component delta.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9187,7 +9187,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offsetChannel helper result
+     * Offset every keyframe in a color channel by a per-component delta.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9216,7 +9216,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offsetChannel helper result
+     * Offset every keyframe in a color channel by a per-component delta.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9246,7 +9246,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offsetChannel helper result
+     * Offset every keyframe in a color channel by a per-component delta.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9277,7 +9277,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offsetChannel helper result
+     * Offset every keyframe in a color channel by a per-component delta.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9309,7 +9309,7 @@ public final class Color {
     }
 
     /**
-     * The Color.offsetChannel helper result
+     * Offset every keyframe in a color channel by a per-component delta.
      *
      * @param options A color helper's typed input.
      *
@@ -9342,7 +9342,7 @@ public final class Color {
     }
 
     /**
-     * The Color.opacify helper result
+     * Increase a color's alpha channel by the given amount.
      *
      * @return The Color.opacify helper result
      */
@@ -9351,7 +9351,7 @@ public final class Color {
     }
 
     /**
-     * The Color.opacify helper result
+     * Increase a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      *
@@ -9362,7 +9362,7 @@ public final class Color {
     }
 
     /**
-     * The Color.opacify helper result
+     * Increase a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9374,7 +9374,7 @@ public final class Color {
     }
 
     /**
-     * The Color.opacify helper result
+     * Increase a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9387,7 +9387,7 @@ public final class Color {
     }
 
     /**
-     * The Color.opacify helper result
+     * Increase a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9401,7 +9401,7 @@ public final class Color {
     }
 
     /**
-     * The Color.opacify helper result
+     * Increase a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9416,7 +9416,7 @@ public final class Color {
     }
 
     /**
-     * The Color.opacify helper result
+     * Increase a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9432,7 +9432,7 @@ public final class Color {
     }
 
     /**
-     * The Color.opacify helper result
+     * Increase a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9449,7 +9449,7 @@ public final class Color {
     }
 
     /**
-     * The Color.opacify helper result
+     * Increase a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9467,7 +9467,7 @@ public final class Color {
     }
 
     /**
-     * The Color.opacify helper result
+     * Increase a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9486,7 +9486,7 @@ public final class Color {
     }
 
     /**
-     * The Color.opacify helper result
+     * Increase a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9506,7 +9506,7 @@ public final class Color {
     }
 
     /**
-     * The Color.opacify helper result
+     * Increase a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9527,7 +9527,7 @@ public final class Color {
     }
 
     /**
-     * The Color.opacify helper result
+     * Increase a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9549,7 +9549,7 @@ public final class Color {
     }
 
     /**
-     * The Color.opacify helper result
+     * Increase a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9572,7 +9572,7 @@ public final class Color {
     }
 
     /**
-     * The Color.opacify helper result
+     * Increase a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9596,7 +9596,7 @@ public final class Color {
     }
 
     /**
-     * The Color.opacify helper result
+     * Increase a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9621,7 +9621,7 @@ public final class Color {
     }
 
     /**
-     * The Color.opacify helper result
+     * Increase a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9647,7 +9647,7 @@ public final class Color {
     }
 
     /**
-     * The Color.opacify helper result
+     * Increase a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9674,7 +9674,7 @@ public final class Color {
     }
 
     /**
-     * The Color.opacify helper result
+     * Increase a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9702,7 +9702,7 @@ public final class Color {
     }
 
     /**
-     * The Color.opacify helper result
+     * Increase a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9731,7 +9731,7 @@ public final class Color {
     }
 
     /**
-     * The Color.opacify helper result
+     * Increase a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9761,7 +9761,7 @@ public final class Color {
     }
 
     /**
-     * The Color.opacify helper result
+     * Increase a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9792,7 +9792,7 @@ public final class Color {
     }
 
     /**
-     * The Color.opacify helper result
+     * Increase a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9824,7 +9824,7 @@ public final class Color {
     }
 
     /**
-     * The Color.opacify helper result
+     * Increase a color's alpha channel by the given amount.
      *
      * @param options A color helper's typed input.
      *
@@ -9857,7 +9857,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomize helper result
+     * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
      * @return The Color.randomize helper result
      */
@@ -9866,7 +9866,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomize helper result
+     * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
      * @param alpha The target alpha.
      *
@@ -9877,7 +9877,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomize helper result
+     * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9889,7 +9889,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomize helper result
+     * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9902,7 +9902,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomize helper result
+     * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9916,7 +9916,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomize helper result
+     * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9931,7 +9931,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomize helper result
+     * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9947,7 +9947,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomize helper result
+     * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9964,7 +9964,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomize helper result
+     * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -9982,7 +9982,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomize helper result
+     * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10001,7 +10001,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomize helper result
+     * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10021,7 +10021,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomize helper result
+     * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10042,7 +10042,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomize helper result
+     * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10064,7 +10064,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomize helper result
+     * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10087,7 +10087,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomize helper result
+     * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10111,7 +10111,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomize helper result
+     * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10136,7 +10136,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomize helper result
+     * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10162,7 +10162,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomize helper result
+     * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10189,7 +10189,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomize helper result
+     * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10217,7 +10217,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomize helper result
+     * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10246,7 +10246,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomize helper result
+     * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10276,7 +10276,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomize helper result
+     * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10307,7 +10307,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomize helper result
+     * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10339,7 +10339,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomize helper result
+     * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
      * @param options A color helper's typed input.
      *
@@ -10372,7 +10372,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomizeChannel helper result
+     * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
      * @return The Color.randomizeChannel helper result
      */
@@ -10381,7 +10381,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomizeChannel helper result
+     * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
      * @param alpha The target alpha.
      *
@@ -10392,7 +10392,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomizeChannel helper result
+     * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10404,7 +10404,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomizeChannel helper result
+     * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10417,7 +10417,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomizeChannel helper result
+     * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10431,7 +10431,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomizeChannel helper result
+     * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10446,7 +10446,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomizeChannel helper result
+     * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10462,7 +10462,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomizeChannel helper result
+     * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10479,7 +10479,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomizeChannel helper result
+     * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10497,7 +10497,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomizeChannel helper result
+     * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10516,7 +10516,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomizeChannel helper result
+     * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10536,7 +10536,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomizeChannel helper result
+     * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10557,7 +10557,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomizeChannel helper result
+     * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10579,7 +10579,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomizeChannel helper result
+     * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10602,7 +10602,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomizeChannel helper result
+     * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10626,7 +10626,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomizeChannel helper result
+     * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10651,7 +10651,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomizeChannel helper result
+     * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10677,7 +10677,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomizeChannel helper result
+     * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10704,7 +10704,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomizeChannel helper result
+     * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10732,7 +10732,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomizeChannel helper result
+     * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10761,7 +10761,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomizeChannel helper result
+     * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10791,7 +10791,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomizeChannel helper result
+     * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10822,7 +10822,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomizeChannel helper result
+     * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10854,7 +10854,7 @@ public final class Color {
     }
 
     /**
-     * The Color.randomizeChannel helper result
+     * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
      * @param options A color helper's typed input.
      *
@@ -10887,7 +10887,7 @@ public final class Color {
     }
 
     /**
-     * The Color.rotateHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @return The Color.rotateHue helper result
      */
@@ -10896,7 +10896,7 @@ public final class Color {
     }
 
     /**
-     * The Color.rotateHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      *
@@ -10907,7 +10907,7 @@ public final class Color {
     }
 
     /**
-     * The Color.rotateHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10919,7 +10919,7 @@ public final class Color {
     }
 
     /**
-     * The Color.rotateHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10932,7 +10932,7 @@ public final class Color {
     }
 
     /**
-     * The Color.rotateHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10946,7 +10946,7 @@ public final class Color {
     }
 
     /**
-     * The Color.rotateHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10961,7 +10961,7 @@ public final class Color {
     }
 
     /**
-     * The Color.rotateHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10977,7 +10977,7 @@ public final class Color {
     }
 
     /**
-     * The Color.rotateHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -10994,7 +10994,7 @@ public final class Color {
     }
 
     /**
-     * The Color.rotateHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11012,7 +11012,7 @@ public final class Color {
     }
 
     /**
-     * The Color.rotateHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11031,7 +11031,7 @@ public final class Color {
     }
 
     /**
-     * The Color.rotateHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11051,7 +11051,7 @@ public final class Color {
     }
 
     /**
-     * The Color.rotateHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11072,7 +11072,7 @@ public final class Color {
     }
 
     /**
-     * The Color.rotateHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11094,7 +11094,7 @@ public final class Color {
     }
 
     /**
-     * The Color.rotateHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11117,7 +11117,7 @@ public final class Color {
     }
 
     /**
-     * The Color.rotateHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11141,7 +11141,7 @@ public final class Color {
     }
 
     /**
-     * The Color.rotateHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11166,7 +11166,7 @@ public final class Color {
     }
 
     /**
-     * The Color.rotateHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11192,7 +11192,7 @@ public final class Color {
     }
 
     /**
-     * The Color.rotateHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11219,7 +11219,7 @@ public final class Color {
     }
 
     /**
-     * The Color.rotateHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11247,7 +11247,7 @@ public final class Color {
     }
 
     /**
-     * The Color.rotateHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11276,7 +11276,7 @@ public final class Color {
     }
 
     /**
-     * The Color.rotateHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11306,7 +11306,7 @@ public final class Color {
     }
 
     /**
-     * The Color.rotateHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11337,7 +11337,7 @@ public final class Color {
     }
 
     /**
-     * The Color.rotateHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11369,7 +11369,7 @@ public final class Color {
     }
 
     /**
-     * The Color.rotateHue helper result
+     * Rotate a color's HSL hue by the given angle in degrees.
      *
      * @param options A color helper's typed input.
      *
@@ -11402,7 +11402,7 @@ public final class Color {
     }
 
     /**
-     * The Color.saturate helper result
+     * Raise a color's HSL saturation by the given amount.
      *
      * @return The Color.saturate helper result
      */
@@ -11411,7 +11411,7 @@ public final class Color {
     }
 
     /**
-     * The Color.saturate helper result
+     * Raise a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      *
@@ -11422,7 +11422,7 @@ public final class Color {
     }
 
     /**
-     * The Color.saturate helper result
+     * Raise a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11434,7 +11434,7 @@ public final class Color {
     }
 
     /**
-     * The Color.saturate helper result
+     * Raise a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11447,7 +11447,7 @@ public final class Color {
     }
 
     /**
-     * The Color.saturate helper result
+     * Raise a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11461,7 +11461,7 @@ public final class Color {
     }
 
     /**
-     * The Color.saturate helper result
+     * Raise a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11476,7 +11476,7 @@ public final class Color {
     }
 
     /**
-     * The Color.saturate helper result
+     * Raise a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11492,7 +11492,7 @@ public final class Color {
     }
 
     /**
-     * The Color.saturate helper result
+     * Raise a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11509,7 +11509,7 @@ public final class Color {
     }
 
     /**
-     * The Color.saturate helper result
+     * Raise a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11527,7 +11527,7 @@ public final class Color {
     }
 
     /**
-     * The Color.saturate helper result
+     * Raise a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11546,7 +11546,7 @@ public final class Color {
     }
 
     /**
-     * The Color.saturate helper result
+     * Raise a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11566,7 +11566,7 @@ public final class Color {
     }
 
     /**
-     * The Color.saturate helper result
+     * Raise a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11587,7 +11587,7 @@ public final class Color {
     }
 
     /**
-     * The Color.saturate helper result
+     * Raise a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11609,7 +11609,7 @@ public final class Color {
     }
 
     /**
-     * The Color.saturate helper result
+     * Raise a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11632,7 +11632,7 @@ public final class Color {
     }
 
     /**
-     * The Color.saturate helper result
+     * Raise a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11656,7 +11656,7 @@ public final class Color {
     }
 
     /**
-     * The Color.saturate helper result
+     * Raise a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11681,7 +11681,7 @@ public final class Color {
     }
 
     /**
-     * The Color.saturate helper result
+     * Raise a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11707,7 +11707,7 @@ public final class Color {
     }
 
     /**
-     * The Color.saturate helper result
+     * Raise a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11734,7 +11734,7 @@ public final class Color {
     }
 
     /**
-     * The Color.saturate helper result
+     * Raise a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11762,7 +11762,7 @@ public final class Color {
     }
 
     /**
-     * The Color.saturate helper result
+     * Raise a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11791,7 +11791,7 @@ public final class Color {
     }
 
     /**
-     * The Color.saturate helper result
+     * Raise a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11821,7 +11821,7 @@ public final class Color {
     }
 
     /**
-     * The Color.saturate helper result
+     * Raise a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11852,7 +11852,7 @@ public final class Color {
     }
 
     /**
-     * The Color.saturate helper result
+     * Raise a color's HSL saturation by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11884,7 +11884,7 @@ public final class Color {
     }
 
     /**
-     * The Color.saturate helper result
+     * Raise a color's HSL saturation by the given amount.
      *
      * @param options A color helper's typed input.
      *
@@ -11917,7 +11917,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scale helper result
+     * Multiply a color's components by a per-component factor in the chosen color space.
      *
      * @return The Color.scale helper result
      */
@@ -11926,7 +11926,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scale helper result
+     * Multiply a color's components by a per-component factor in the chosen color space.
      *
      * @param alpha The target alpha.
      *
@@ -11937,7 +11937,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scale helper result
+     * Multiply a color's components by a per-component factor in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11949,7 +11949,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scale helper result
+     * Multiply a color's components by a per-component factor in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11962,7 +11962,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scale helper result
+     * Multiply a color's components by a per-component factor in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11976,7 +11976,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scale helper result
+     * Multiply a color's components by a per-component factor in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -11991,7 +11991,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scale helper result
+     * Multiply a color's components by a per-component factor in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12007,7 +12007,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scale helper result
+     * Multiply a color's components by a per-component factor in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12024,7 +12024,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scale helper result
+     * Multiply a color's components by a per-component factor in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12042,7 +12042,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scale helper result
+     * Multiply a color's components by a per-component factor in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12061,7 +12061,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scale helper result
+     * Multiply a color's components by a per-component factor in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12081,7 +12081,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scale helper result
+     * Multiply a color's components by a per-component factor in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12102,7 +12102,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scale helper result
+     * Multiply a color's components by a per-component factor in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12124,7 +12124,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scale helper result
+     * Multiply a color's components by a per-component factor in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12147,7 +12147,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scale helper result
+     * Multiply a color's components by a per-component factor in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12171,7 +12171,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scale helper result
+     * Multiply a color's components by a per-component factor in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12196,7 +12196,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scale helper result
+     * Multiply a color's components by a per-component factor in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12222,7 +12222,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scale helper result
+     * Multiply a color's components by a per-component factor in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12249,7 +12249,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scale helper result
+     * Multiply a color's components by a per-component factor in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12277,7 +12277,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scale helper result
+     * Multiply a color's components by a per-component factor in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12306,7 +12306,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scale helper result
+     * Multiply a color's components by a per-component factor in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12336,7 +12336,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scale helper result
+     * Multiply a color's components by a per-component factor in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12367,7 +12367,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scale helper result
+     * Multiply a color's components by a per-component factor in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12399,7 +12399,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scale helper result
+     * Multiply a color's components by a per-component factor in the chosen color space.
      *
      * @param options A color helper's typed input.
      *
@@ -12432,7 +12432,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scaleChannel helper result
+     * Multiply every keyframe of a color channel by a per-component factor.
      *
      * @return The Color.scaleChannel helper result
      */
@@ -12441,7 +12441,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scaleChannel helper result
+     * Multiply every keyframe of a color channel by a per-component factor.
      *
      * @param alpha The target alpha.
      *
@@ -12452,7 +12452,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scaleChannel helper result
+     * Multiply every keyframe of a color channel by a per-component factor.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12464,7 +12464,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scaleChannel helper result
+     * Multiply every keyframe of a color channel by a per-component factor.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12477,7 +12477,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scaleChannel helper result
+     * Multiply every keyframe of a color channel by a per-component factor.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12491,7 +12491,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scaleChannel helper result
+     * Multiply every keyframe of a color channel by a per-component factor.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12506,7 +12506,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scaleChannel helper result
+     * Multiply every keyframe of a color channel by a per-component factor.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12522,7 +12522,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scaleChannel helper result
+     * Multiply every keyframe of a color channel by a per-component factor.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12539,7 +12539,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scaleChannel helper result
+     * Multiply every keyframe of a color channel by a per-component factor.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12557,7 +12557,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scaleChannel helper result
+     * Multiply every keyframe of a color channel by a per-component factor.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12576,7 +12576,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scaleChannel helper result
+     * Multiply every keyframe of a color channel by a per-component factor.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12596,7 +12596,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scaleChannel helper result
+     * Multiply every keyframe of a color channel by a per-component factor.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12617,7 +12617,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scaleChannel helper result
+     * Multiply every keyframe of a color channel by a per-component factor.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12639,7 +12639,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scaleChannel helper result
+     * Multiply every keyframe of a color channel by a per-component factor.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12662,7 +12662,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scaleChannel helper result
+     * Multiply every keyframe of a color channel by a per-component factor.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12686,7 +12686,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scaleChannel helper result
+     * Multiply every keyframe of a color channel by a per-component factor.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12711,7 +12711,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scaleChannel helper result
+     * Multiply every keyframe of a color channel by a per-component factor.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12737,7 +12737,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scaleChannel helper result
+     * Multiply every keyframe of a color channel by a per-component factor.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12764,7 +12764,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scaleChannel helper result
+     * Multiply every keyframe of a color channel by a per-component factor.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12792,7 +12792,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scaleChannel helper result
+     * Multiply every keyframe of a color channel by a per-component factor.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12821,7 +12821,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scaleChannel helper result
+     * Multiply every keyframe of a color channel by a per-component factor.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12851,7 +12851,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scaleChannel helper result
+     * Multiply every keyframe of a color channel by a per-component factor.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12882,7 +12882,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scaleChannel helper result
+     * Multiply every keyframe of a color channel by a per-component factor.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12914,7 +12914,7 @@ public final class Color {
     }
 
     /**
-     * The Color.scaleChannel helper result
+     * Multiply every keyframe of a color channel by a per-component factor.
      *
      * @param options A color helper's typed input.
      *
@@ -12947,7 +12947,7 @@ public final class Color {
     }
 
     /**
-     * The Color.setComponent helper result
+     * Replace one component of a color in the chosen color space.
      *
      * @return The Color.setComponent helper result
      */
@@ -12956,7 +12956,7 @@ public final class Color {
     }
 
     /**
-     * The Color.setComponent helper result
+     * Replace one component of a color in the chosen color space.
      *
      * @param alpha The target alpha.
      *
@@ -12967,7 +12967,7 @@ public final class Color {
     }
 
     /**
-     * The Color.setComponent helper result
+     * Replace one component of a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12979,7 +12979,7 @@ public final class Color {
     }
 
     /**
-     * The Color.setComponent helper result
+     * Replace one component of a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -12992,7 +12992,7 @@ public final class Color {
     }
 
     /**
-     * The Color.setComponent helper result
+     * Replace one component of a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13006,7 +13006,7 @@ public final class Color {
     }
 
     /**
-     * The Color.setComponent helper result
+     * Replace one component of a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13021,7 +13021,7 @@ public final class Color {
     }
 
     /**
-     * The Color.setComponent helper result
+     * Replace one component of a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13037,7 +13037,7 @@ public final class Color {
     }
 
     /**
-     * The Color.setComponent helper result
+     * Replace one component of a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13054,7 +13054,7 @@ public final class Color {
     }
 
     /**
-     * The Color.setComponent helper result
+     * Replace one component of a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13072,7 +13072,7 @@ public final class Color {
     }
 
     /**
-     * The Color.setComponent helper result
+     * Replace one component of a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13091,7 +13091,7 @@ public final class Color {
     }
 
     /**
-     * The Color.setComponent helper result
+     * Replace one component of a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13111,7 +13111,7 @@ public final class Color {
     }
 
     /**
-     * The Color.setComponent helper result
+     * Replace one component of a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13132,7 +13132,7 @@ public final class Color {
     }
 
     /**
-     * The Color.setComponent helper result
+     * Replace one component of a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13154,7 +13154,7 @@ public final class Color {
     }
 
     /**
-     * The Color.setComponent helper result
+     * Replace one component of a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13177,7 +13177,7 @@ public final class Color {
     }
 
     /**
-     * The Color.setComponent helper result
+     * Replace one component of a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13201,7 +13201,7 @@ public final class Color {
     }
 
     /**
-     * The Color.setComponent helper result
+     * Replace one component of a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13226,7 +13226,7 @@ public final class Color {
     }
 
     /**
-     * The Color.setComponent helper result
+     * Replace one component of a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13252,7 +13252,7 @@ public final class Color {
     }
 
     /**
-     * The Color.setComponent helper result
+     * Replace one component of a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13279,7 +13279,7 @@ public final class Color {
     }
 
     /**
-     * The Color.setComponent helper result
+     * Replace one component of a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13307,7 +13307,7 @@ public final class Color {
     }
 
     /**
-     * The Color.setComponent helper result
+     * Replace one component of a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13336,7 +13336,7 @@ public final class Color {
     }
 
     /**
-     * The Color.setComponent helper result
+     * Replace one component of a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13366,7 +13366,7 @@ public final class Color {
     }
 
     /**
-     * The Color.setComponent helper result
+     * Replace one component of a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13397,7 +13397,7 @@ public final class Color {
     }
 
     /**
-     * The Color.setComponent helper result
+     * Replace one component of a color in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13429,7 +13429,7 @@ public final class Color {
     }
 
     /**
-     * The Color.setComponent helper result
+     * Replace one component of a color in the chosen color space.
      *
      * @param options A color helper's typed input.
      *
@@ -13462,7 +13462,7 @@ public final class Color {
     }
 
     /**
-     * The Color.shade helper result
+     * Mix a color toward black by the given weight.
      *
      * @return The Color.shade helper result
      */
@@ -13471,7 +13471,7 @@ public final class Color {
     }
 
     /**
-     * The Color.shade helper result
+     * Mix a color toward black by the given weight.
      *
      * @param alpha The target alpha.
      *
@@ -13482,7 +13482,7 @@ public final class Color {
     }
 
     /**
-     * The Color.shade helper result
+     * Mix a color toward black by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13494,7 +13494,7 @@ public final class Color {
     }
 
     /**
-     * The Color.shade helper result
+     * Mix a color toward black by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13507,7 +13507,7 @@ public final class Color {
     }
 
     /**
-     * The Color.shade helper result
+     * Mix a color toward black by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13521,7 +13521,7 @@ public final class Color {
     }
 
     /**
-     * The Color.shade helper result
+     * Mix a color toward black by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13536,7 +13536,7 @@ public final class Color {
     }
 
     /**
-     * The Color.shade helper result
+     * Mix a color toward black by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13552,7 +13552,7 @@ public final class Color {
     }
 
     /**
-     * The Color.shade helper result
+     * Mix a color toward black by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13569,7 +13569,7 @@ public final class Color {
     }
 
     /**
-     * The Color.shade helper result
+     * Mix a color toward black by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13587,7 +13587,7 @@ public final class Color {
     }
 
     /**
-     * The Color.shade helper result
+     * Mix a color toward black by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13606,7 +13606,7 @@ public final class Color {
     }
 
     /**
-     * The Color.shade helper result
+     * Mix a color toward black by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13626,7 +13626,7 @@ public final class Color {
     }
 
     /**
-     * The Color.shade helper result
+     * Mix a color toward black by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13647,7 +13647,7 @@ public final class Color {
     }
 
     /**
-     * The Color.shade helper result
+     * Mix a color toward black by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13669,7 +13669,7 @@ public final class Color {
     }
 
     /**
-     * The Color.shade helper result
+     * Mix a color toward black by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13692,7 +13692,7 @@ public final class Color {
     }
 
     /**
-     * The Color.shade helper result
+     * Mix a color toward black by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13716,7 +13716,7 @@ public final class Color {
     }
 
     /**
-     * The Color.shade helper result
+     * Mix a color toward black by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13741,7 +13741,7 @@ public final class Color {
     }
 
     /**
-     * The Color.shade helper result
+     * Mix a color toward black by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13767,7 +13767,7 @@ public final class Color {
     }
 
     /**
-     * The Color.shade helper result
+     * Mix a color toward black by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13794,7 +13794,7 @@ public final class Color {
     }
 
     /**
-     * The Color.shade helper result
+     * Mix a color toward black by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13822,7 +13822,7 @@ public final class Color {
     }
 
     /**
-     * The Color.shade helper result
+     * Mix a color toward black by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13851,7 +13851,7 @@ public final class Color {
     }
 
     /**
-     * The Color.shade helper result
+     * Mix a color toward black by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13881,7 +13881,7 @@ public final class Color {
     }
 
     /**
-     * The Color.shade helper result
+     * Mix a color toward black by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13912,7 +13912,7 @@ public final class Color {
     }
 
     /**
-     * The Color.shade helper result
+     * Mix a color toward black by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -13944,7 +13944,7 @@ public final class Color {
     }
 
     /**
-     * The Color.shade helper result
+     * Mix a color toward black by the given weight.
      *
      * @param options A color helper's typed input.
      *
@@ -13977,7 +13977,7 @@ public final class Color {
     }
 
     /**
-     * The Color.tint helper result
+     * Mix a color toward white by the given weight.
      *
      * @return The Color.tint helper result
      */
@@ -13986,7 +13986,7 @@ public final class Color {
     }
 
     /**
-     * The Color.tint helper result
+     * Mix a color toward white by the given weight.
      *
      * @param alpha The target alpha.
      *
@@ -13997,7 +13997,7 @@ public final class Color {
     }
 
     /**
-     * The Color.tint helper result
+     * Mix a color toward white by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14009,7 +14009,7 @@ public final class Color {
     }
 
     /**
-     * The Color.tint helper result
+     * Mix a color toward white by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14022,7 +14022,7 @@ public final class Color {
     }
 
     /**
-     * The Color.tint helper result
+     * Mix a color toward white by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14036,7 +14036,7 @@ public final class Color {
     }
 
     /**
-     * The Color.tint helper result
+     * Mix a color toward white by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14051,7 +14051,7 @@ public final class Color {
     }
 
     /**
-     * The Color.tint helper result
+     * Mix a color toward white by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14067,7 +14067,7 @@ public final class Color {
     }
 
     /**
-     * The Color.tint helper result
+     * Mix a color toward white by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14084,7 +14084,7 @@ public final class Color {
     }
 
     /**
-     * The Color.tint helper result
+     * Mix a color toward white by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14102,7 +14102,7 @@ public final class Color {
     }
 
     /**
-     * The Color.tint helper result
+     * Mix a color toward white by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14121,7 +14121,7 @@ public final class Color {
     }
 
     /**
-     * The Color.tint helper result
+     * Mix a color toward white by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14141,7 +14141,7 @@ public final class Color {
     }
 
     /**
-     * The Color.tint helper result
+     * Mix a color toward white by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14162,7 +14162,7 @@ public final class Color {
     }
 
     /**
-     * The Color.tint helper result
+     * Mix a color toward white by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14184,7 +14184,7 @@ public final class Color {
     }
 
     /**
-     * The Color.tint helper result
+     * Mix a color toward white by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14207,7 +14207,7 @@ public final class Color {
     }
 
     /**
-     * The Color.tint helper result
+     * Mix a color toward white by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14231,7 +14231,7 @@ public final class Color {
     }
 
     /**
-     * The Color.tint helper result
+     * Mix a color toward white by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14256,7 +14256,7 @@ public final class Color {
     }
 
     /**
-     * The Color.tint helper result
+     * Mix a color toward white by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14282,7 +14282,7 @@ public final class Color {
     }
 
     /**
-     * The Color.tint helper result
+     * Mix a color toward white by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14309,7 +14309,7 @@ public final class Color {
     }
 
     /**
-     * The Color.tint helper result
+     * Mix a color toward white by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14337,7 +14337,7 @@ public final class Color {
     }
 
     /**
-     * The Color.tint helper result
+     * Mix a color toward white by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14366,7 +14366,7 @@ public final class Color {
     }
 
     /**
-     * The Color.tint helper result
+     * Mix a color toward white by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14396,7 +14396,7 @@ public final class Color {
     }
 
     /**
-     * The Color.tint helper result
+     * Mix a color toward white by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14427,7 +14427,7 @@ public final class Color {
     }
 
     /**
-     * The Color.tint helper result
+     * Mix a color toward white by the given weight.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14459,7 +14459,7 @@ public final class Color {
     }
 
     /**
-     * The Color.tint helper result
+     * Mix a color toward white by the given weight.
      *
      * @param options A color helper's typed input.
      *
@@ -14492,7 +14492,7 @@ public final class Color {
     }
 
     /**
-     * The Color.toSpace helper result
+     * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      *
      * @return The Color.toSpace helper result
      */
@@ -14501,7 +14501,7 @@ public final class Color {
     }
 
     /**
-     * The Color.toSpace helper result
+     * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      *
      * @param alpha The target alpha.
      *
@@ -14512,7 +14512,7 @@ public final class Color {
     }
 
     /**
-     * The Color.toSpace helper result
+     * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14524,7 +14524,7 @@ public final class Color {
     }
 
     /**
-     * The Color.toSpace helper result
+     * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14537,7 +14537,7 @@ public final class Color {
     }
 
     /**
-     * The Color.toSpace helper result
+     * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14551,7 +14551,7 @@ public final class Color {
     }
 
     /**
-     * The Color.toSpace helper result
+     * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14566,7 +14566,7 @@ public final class Color {
     }
 
     /**
-     * The Color.toSpace helper result
+     * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14582,7 +14582,7 @@ public final class Color {
     }
 
     /**
-     * The Color.toSpace helper result
+     * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14599,7 +14599,7 @@ public final class Color {
     }
 
     /**
-     * The Color.toSpace helper result
+     * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14617,7 +14617,7 @@ public final class Color {
     }
 
     /**
-     * The Color.toSpace helper result
+     * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14636,7 +14636,7 @@ public final class Color {
     }
 
     /**
-     * The Color.toSpace helper result
+     * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14656,7 +14656,7 @@ public final class Color {
     }
 
     /**
-     * The Color.toSpace helper result
+     * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14677,7 +14677,7 @@ public final class Color {
     }
 
     /**
-     * The Color.toSpace helper result
+     * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14699,7 +14699,7 @@ public final class Color {
     }
 
     /**
-     * The Color.toSpace helper result
+     * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14722,7 +14722,7 @@ public final class Color {
     }
 
     /**
-     * The Color.toSpace helper result
+     * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14746,7 +14746,7 @@ public final class Color {
     }
 
     /**
-     * The Color.toSpace helper result
+     * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14771,7 +14771,7 @@ public final class Color {
     }
 
     /**
-     * The Color.toSpace helper result
+     * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14797,7 +14797,7 @@ public final class Color {
     }
 
     /**
-     * The Color.toSpace helper result
+     * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14824,7 +14824,7 @@ public final class Color {
     }
 
     /**
-     * The Color.toSpace helper result
+     * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14852,7 +14852,7 @@ public final class Color {
     }
 
     /**
-     * The Color.toSpace helper result
+     * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14881,7 +14881,7 @@ public final class Color {
     }
 
     /**
-     * The Color.toSpace helper result
+     * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14911,7 +14911,7 @@ public final class Color {
     }
 
     /**
-     * The Color.toSpace helper result
+     * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14942,7 +14942,7 @@ public final class Color {
     }
 
     /**
-     * The Color.toSpace helper result
+     * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -14974,7 +14974,7 @@ public final class Color {
     }
 
     /**
-     * The Color.toSpace helper result
+     * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      *
      * @param options A color helper's typed input.
      *
@@ -15007,7 +15007,7 @@ public final class Color {
     }
 
     /**
-     * The Color.transparentize helper result
+     * Decrease a color's alpha channel by the given amount.
      *
      * @return The Color.transparentize helper result
      */
@@ -15016,7 +15016,7 @@ public final class Color {
     }
 
     /**
-     * The Color.transparentize helper result
+     * Decrease a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      *
@@ -15027,7 +15027,7 @@ public final class Color {
     }
 
     /**
-     * The Color.transparentize helper result
+     * Decrease a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15039,7 +15039,7 @@ public final class Color {
     }
 
     /**
-     * The Color.transparentize helper result
+     * Decrease a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15052,7 +15052,7 @@ public final class Color {
     }
 
     /**
-     * The Color.transparentize helper result
+     * Decrease a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15066,7 +15066,7 @@ public final class Color {
     }
 
     /**
-     * The Color.transparentize helper result
+     * Decrease a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15081,7 +15081,7 @@ public final class Color {
     }
 
     /**
-     * The Color.transparentize helper result
+     * Decrease a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15097,7 +15097,7 @@ public final class Color {
     }
 
     /**
-     * The Color.transparentize helper result
+     * Decrease a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15114,7 +15114,7 @@ public final class Color {
     }
 
     /**
-     * The Color.transparentize helper result
+     * Decrease a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15132,7 +15132,7 @@ public final class Color {
     }
 
     /**
-     * The Color.transparentize helper result
+     * Decrease a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15151,7 +15151,7 @@ public final class Color {
     }
 
     /**
-     * The Color.transparentize helper result
+     * Decrease a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15171,7 +15171,7 @@ public final class Color {
     }
 
     /**
-     * The Color.transparentize helper result
+     * Decrease a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15192,7 +15192,7 @@ public final class Color {
     }
 
     /**
-     * The Color.transparentize helper result
+     * Decrease a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15214,7 +15214,7 @@ public final class Color {
     }
 
     /**
-     * The Color.transparentize helper result
+     * Decrease a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15237,7 +15237,7 @@ public final class Color {
     }
 
     /**
-     * The Color.transparentize helper result
+     * Decrease a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15261,7 +15261,7 @@ public final class Color {
     }
 
     /**
-     * The Color.transparentize helper result
+     * Decrease a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15286,7 +15286,7 @@ public final class Color {
     }
 
     /**
-     * The Color.transparentize helper result
+     * Decrease a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15312,7 +15312,7 @@ public final class Color {
     }
 
     /**
-     * The Color.transparentize helper result
+     * Decrease a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15339,7 +15339,7 @@ public final class Color {
     }
 
     /**
-     * The Color.transparentize helper result
+     * Decrease a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15367,7 +15367,7 @@ public final class Color {
     }
 
     /**
-     * The Color.transparentize helper result
+     * Decrease a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15396,7 +15396,7 @@ public final class Color {
     }
 
     /**
-     * The Color.transparentize helper result
+     * Decrease a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15426,7 +15426,7 @@ public final class Color {
     }
 
     /**
-     * The Color.transparentize helper result
+     * Decrease a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15457,7 +15457,7 @@ public final class Color {
     }
 
     /**
-     * The Color.transparentize helper result
+     * Decrease a color's alpha channel by the given amount.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15489,7 +15489,7 @@ public final class Color {
     }
 
     /**
-     * The Color.transparentize helper result
+     * Decrease a color's alpha channel by the given amount.
      *
      * @param options A color helper's typed input.
      *
@@ -15522,7 +15522,7 @@ public final class Color {
     }
 
     /**
-     * The Color.withAlpha helper result
+     * Return a color with its alpha channel set to the given value.
      *
      * @return The Color.withAlpha helper result
      */
@@ -15531,7 +15531,7 @@ public final class Color {
     }
 
     /**
-     * The Color.withAlpha helper result
+     * Return a color with its alpha channel set to the given value.
      *
      * @param alpha The target alpha.
      *
@@ -15542,7 +15542,7 @@ public final class Color {
     }
 
     /**
-     * The Color.withAlpha helper result
+     * Return a color with its alpha channel set to the given value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15554,7 +15554,7 @@ public final class Color {
     }
 
     /**
-     * The Color.withAlpha helper result
+     * Return a color with its alpha channel set to the given value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15567,7 +15567,7 @@ public final class Color {
     }
 
     /**
-     * The Color.withAlpha helper result
+     * Return a color with its alpha channel set to the given value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15581,7 +15581,7 @@ public final class Color {
     }
 
     /**
-     * The Color.withAlpha helper result
+     * Return a color with its alpha channel set to the given value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15596,7 +15596,7 @@ public final class Color {
     }
 
     /**
-     * The Color.withAlpha helper result
+     * Return a color with its alpha channel set to the given value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15612,7 +15612,7 @@ public final class Color {
     }
 
     /**
-     * The Color.withAlpha helper result
+     * Return a color with its alpha channel set to the given value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15629,7 +15629,7 @@ public final class Color {
     }
 
     /**
-     * The Color.withAlpha helper result
+     * Return a color with its alpha channel set to the given value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15647,7 +15647,7 @@ public final class Color {
     }
 
     /**
-     * The Color.withAlpha helper result
+     * Return a color with its alpha channel set to the given value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15666,7 +15666,7 @@ public final class Color {
     }
 
     /**
-     * The Color.withAlpha helper result
+     * Return a color with its alpha channel set to the given value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15686,7 +15686,7 @@ public final class Color {
     }
 
     /**
-     * The Color.withAlpha helper result
+     * Return a color with its alpha channel set to the given value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15707,7 +15707,7 @@ public final class Color {
     }
 
     /**
-     * The Color.withAlpha helper result
+     * Return a color with its alpha channel set to the given value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15729,7 +15729,7 @@ public final class Color {
     }
 
     /**
-     * The Color.withAlpha helper result
+     * Return a color with its alpha channel set to the given value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15752,7 +15752,7 @@ public final class Color {
     }
 
     /**
-     * The Color.withAlpha helper result
+     * Return a color with its alpha channel set to the given value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15776,7 +15776,7 @@ public final class Color {
     }
 
     /**
-     * The Color.withAlpha helper result
+     * Return a color with its alpha channel set to the given value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15801,7 +15801,7 @@ public final class Color {
     }
 
     /**
-     * The Color.withAlpha helper result
+     * Return a color with its alpha channel set to the given value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15827,7 +15827,7 @@ public final class Color {
     }
 
     /**
-     * The Color.withAlpha helper result
+     * Return a color with its alpha channel set to the given value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15854,7 +15854,7 @@ public final class Color {
     }
 
     /**
-     * The Color.withAlpha helper result
+     * Return a color with its alpha channel set to the given value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15882,7 +15882,7 @@ public final class Color {
     }
 
     /**
-     * The Color.withAlpha helper result
+     * Return a color with its alpha channel set to the given value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15911,7 +15911,7 @@ public final class Color {
     }
 
     /**
-     * The Color.withAlpha helper result
+     * Return a color with its alpha channel set to the given value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15941,7 +15941,7 @@ public final class Color {
     }
 
     /**
-     * The Color.withAlpha helper result
+     * Return a color with its alpha channel set to the given value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -15972,7 +15972,7 @@ public final class Color {
     }
 
     /**
-     * The Color.withAlpha helper result
+     * Return a color with its alpha channel set to the given value.
      *
      * @param alpha The target alpha.
      * @param amount The operation amount/weight.
@@ -16004,7 +16004,7 @@ public final class Color {
     }
 
     /**
-     * The Color.withAlpha helper result
+     * Return a color with its alpha channel set to the given value.
      *
      * @param options A color helper's typed input.
      *

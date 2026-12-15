@@ -21,7 +21,7 @@ export class Triangle2d {
     }
 
     /**
-     * A new 2D triangle node
+     * Create a 2D triangle node with optional texture, origin and bitmap size.
      *
      * @param texturePath The triangle texture path.
      *
@@ -29,7 +29,7 @@ export class Triangle2d {
      */
     async create(texturePath: string): Promise<Node2dInput>;
     /**
-     * A new 2D triangle node
+     * Create a 2D triangle node with optional texture, origin and bitmap size.
      *
      * @param texturePath The triangle texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -38,7 +38,7 @@ export class Triangle2d {
      */
     async create(texturePath: string, bitmapSize: number[] | null): Promise<Node2dInput>;
     /**
-     * A new 2D triangle node
+     * Create a 2D triangle node with optional texture, origin and bitmap size.
      *
      * @param texturePath The triangle texture path.
      * @param bitmapSize The texture size used for scale conversion.
@@ -48,7 +48,7 @@ export class Triangle2d {
      */
     async create(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null): Promise<Node2dInput>;
     /**
-     * A new 2D triangle node
+     * Create a 2D triangle node with optional texture, origin and bitmap size.
      *
      * @param options A `Triangle2d.create` request.
      *
@@ -56,7 +56,7 @@ export class Triangle2d {
      */
     async create(options: Triangle2dCreateOptions): Promise<Node2dInput>;
     /**
-     * A new 2D triangle node
+     * Create a 2D triangle node with optional texture, origin and bitmap size.
      *
      * @param options A `Triangle2d.create` request.
      *

@@ -30,35 +30,41 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// The image&#39;s metadata
+        /// Read an image&#39;s dimensions and format metadata from a file path.
         /// </summary>
+        /// <remarks>
+        /// Read an image&#39;s dimensions and format metadata from a file path.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
         /// <returns>ImageInfo</returns>
         ImageInfo Info(PathRequest pathRequest);
 
         /// <summary>
-        /// The image&#39;s metadata
+        /// Read an image&#39;s dimensions and format metadata from a file path.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Read an image&#39;s dimensions and format metadata from a file path.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
         /// <returns>ApiResponse of ImageInfo</returns>
         /// <summary>
-        /// The processed image&#39;s metadata
+        /// Apply image filters, transforms and effects and write the result to an output path.
         /// </summary>
+        /// <remarks>
+        /// Apply image filters, transforms and effects and write the result to an output path.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="imageProcessRequest"></param>
         /// <returns>ImageInfo</returns>
         ImageInfo Process(ImageProcessRequest imageProcessRequest);
 
         /// <summary>
-        /// The processed image&#39;s metadata
+        /// Apply image filters, transforms and effects and write the result to an output path.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Apply image filters, transforms and effects and write the result to an output path.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="imageProcessRequest"></param>
@@ -73,10 +79,10 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// The image&#39;s metadata
+        /// Read an image&#39;s dimensions and format metadata from a file path.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Read an image&#39;s dimensions and format metadata from a file path.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -85,20 +91,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<ImageInfo> InfoAsync(PathRequest pathRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The image&#39;s metadata
+        /// Read an image&#39;s dimensions and format metadata from a file path.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Read an image&#39;s dimensions and format metadata from a file path.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ImageInfo)</returns>
         /// <summary>
-        /// The processed image&#39;s metadata
+        /// Apply image filters, transforms and effects and write the result to an output path.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Apply image filters, transforms and effects and write the result to an output path.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="imageProcessRequest"></param>
@@ -107,10 +113,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<ImageInfo> ProcessAsync(ImageProcessRequest imageProcessRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The processed image&#39;s metadata
+        /// Apply image filters, transforms and effects and write the result to an output path.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Apply image filters, transforms and effects and write the result to an output path.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="imageProcessRequest"></param>
@@ -330,7 +336,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The image&#39;s metadata 
+        /// Read an image&#39;s dimensions and format metadata from a file path. Read an image&#39;s dimensions and format metadata from a file path.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -342,7 +348,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The image&#39;s metadata 
+        /// Read an image&#39;s dimensions and format metadata from a file path. Read an image&#39;s dimensions and format metadata from a file path.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -386,7 +392,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The image&#39;s metadata 
+        /// Read an image&#39;s dimensions and format metadata from a file path. Read an image&#39;s dimensions and format metadata from a file path.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -399,7 +405,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The image&#39;s metadata 
+        /// Read an image&#39;s dimensions and format metadata from a file path. Read an image&#39;s dimensions and format metadata from a file path.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
@@ -447,7 +453,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The processed image&#39;s metadata 
+        /// Apply image filters, transforms and effects and write the result to an output path. Apply image filters, transforms and effects and write the result to an output path.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="imageProcessRequest"></param>
@@ -459,7 +465,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The processed image&#39;s metadata 
+        /// Apply image filters, transforms and effects and write the result to an output path. Apply image filters, transforms and effects and write the result to an output path.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="imageProcessRequest"></param>
@@ -503,7 +509,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The processed image&#39;s metadata 
+        /// Apply image filters, transforms and effects and write the result to an output path. Apply image filters, transforms and effects and write the result to an output path.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="imageProcessRequest"></param>
@@ -516,7 +522,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The processed image&#39;s metadata 
+        /// Apply image filters, transforms and effects and write the result to an output path. Apply image filters, transforms and effects and write the result to an output path.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="imageProcessRequest"></param>

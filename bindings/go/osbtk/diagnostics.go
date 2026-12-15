@@ -37,7 +37,9 @@ func (r DiagnosticsAPIDiagnoseBeatmapRequest) Execute() (*DiagnosticReport, *htt
 }
 
 /*
-DiagnoseBeatmap Diagnostics for the beatmap model
+DiagnoseBeatmap Diagnose a beatmap model for timing, structure and metadata issues.
+
+Diagnose a beatmap model for timing, structure and metadata issues.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return DiagnosticsAPIDiagnoseBeatmapRequest
@@ -146,7 +148,9 @@ func (r DiagnosticsAPIDiagnoseOsbRequest) Execute() (*DiagnosticReport, *http.Re
 }
 
 /*
-DiagnoseOsb Diagnostics for an `.osb` storyboard
+DiagnoseOsb Diagnose .osb storyboard text for parse and authoring issues.
+
+Diagnose .osb storyboard text for parse and authoring issues.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return DiagnosticsAPIDiagnoseOsbRequest
@@ -255,7 +259,9 @@ func (r DiagnosticsAPIDiagnoseOsuRequest) Execute() (*DiagnosticReport, *http.Re
 }
 
 /*
-DiagnoseOsu Diagnostics for an `.osu` beatmap
+DiagnoseOsu Diagnose .osu beatmap text for timing and structure issues.
+
+Diagnose .osu beatmap text for timing and structure issues.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return DiagnosticsAPIDiagnoseOsuRequest
@@ -364,7 +370,9 @@ func (r DiagnosticsAPIDiagnoseStoryboardRequest) Execute() (*DiagnosticReport, *
 }
 
 /*
-DiagnoseStoryboard Diagnostics for the storyboard model
+DiagnoseStoryboard Diagnose a storyboard model for command, timing and overlap issues.
+
+Diagnose a storyboard model for command, timing and overlap issues.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return DiagnosticsAPIDiagnoseStoryboardRequest

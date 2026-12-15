@@ -30,290 +30,341 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// The Timeline.add helper result
+        /// Add a keyframe channel clip to a timeline at a start time.
         /// </summary>
+        /// <remarks>
+        /// Add a keyframe channel clip to a timeline at a start time.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <returns>HelperResult</returns>
         HelperResult Add(TimelineRequest timelineRequest);
 
         /// <summary>
-        /// The Timeline.add helper result
+        /// Add a keyframe channel clip to a timeline at a start time.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Add a keyframe channel clip to a timeline at a start time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// The Timeline.allClips helper result
+        /// Return every clip in a timeline tree in shared time coordinates.
         /// </summary>
+        /// <remarks>
+        /// Return every clip in a timeline tree in shared time coordinates.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <returns>HelperResult</returns>
         HelperResult AllClips(TimelineRequest timelineRequest);
 
         /// <summary>
-        /// The Timeline.allClips helper result
+        /// Return every clip in a timeline tree in shared time coordinates.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return every clip in a timeline tree in shared time coordinates.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// The timeline helper result
+        /// Dispatch a raw timeline helper by name.
         /// </summary>
+        /// <remarks>
+        /// Dispatch a raw timeline helper by name.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
         /// <returns>HelperResult</returns>
         HelperResult Call(HelperRequest helperRequest);
 
         /// <summary>
-        /// The timeline helper result
+        /// Dispatch a raw timeline helper by name.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Dispatch a raw timeline helper by name.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// The Timeline.new helper result
+        /// Create an empty timeline model.
         /// </summary>
+        /// <remarks>
+        /// Create an empty timeline model.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <returns>HelperResult</returns>
         HelperResult CallNew(TimelineRequest timelineRequest);
 
         /// <summary>
-        /// The Timeline.new helper result
+        /// Create an empty timeline model.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create an empty timeline model.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// The Timeline.childCount helper result
+        /// Return the number of direct child timelines.
         /// </summary>
+        /// <remarks>
+        /// Return the number of direct child timelines.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <returns>HelperResult</returns>
         HelperResult ChildCount(TimelineRequest timelineRequest);
 
         /// <summary>
-        /// The Timeline.childCount helper result
+        /// Return the number of direct child timelines.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return the number of direct child timelines.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// The Timeline.clipCount helper result
+        /// Return the total number of clips across a timeline tree.
         /// </summary>
+        /// <remarks>
+        /// Return the total number of clips across a timeline tree.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <returns>HelperResult</returns>
         HelperResult ClipCount(TimelineRequest timelineRequest);
 
         /// <summary>
-        /// The Timeline.clipCount helper result
+        /// Return the total number of clips across a timeline tree.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return the total number of clips across a timeline tree.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// The Timeline.duration helper result
+        /// Return a timeline tree&#39;s latest clip end time.
         /// </summary>
+        /// <remarks>
+        /// Return a timeline tree&#39;s latest clip end time.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <returns>HelperResult</returns>
         HelperResult Duration(TimelineRequest timelineRequest);
 
         /// <summary>
-        /// The Timeline.duration helper result
+        /// Return a timeline tree&#39;s latest clip end time.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return a timeline tree&#39;s latest clip end time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// The Timeline.flush helper result
+        /// Flatten a timeline tree and resolve every clip to absolute time.
         /// </summary>
+        /// <remarks>
+        /// Flatten a timeline tree and resolve every clip to absolute time.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <returns>HelperResult</returns>
         HelperResult Flush(TimelineRequest timelineRequest);
 
         /// <summary>
-        /// The Timeline.flush helper result
+        /// Flatten a timeline tree and resolve every clip to absolute time.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Flatten a timeline tree and resolve every clip to absolute time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// The Timeline.group helper result
+        /// Add a child timeline group and return the updated timeline.
         /// </summary>
+        /// <remarks>
+        /// Add a child timeline group and return the updated timeline.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <returns>HelperResult</returns>
         HelperResult Group(TimelineRequest timelineRequest);
 
         /// <summary>
-        /// The Timeline.group helper result
+        /// Add a child timeline group and return the updated timeline.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Add a child timeline group and return the updated timeline.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// The Timeline.merge helper result
+        /// Overlay another timeline&#39;s clips and children onto a timeline.
         /// </summary>
+        /// <remarks>
+        /// Overlay another timeline&#39;s clips and children onto a timeline.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <returns>HelperResult</returns>
         HelperResult Merge(TimelineRequest timelineRequest);
 
         /// <summary>
-        /// The Timeline.merge helper result
+        /// Overlay another timeline&#39;s clips and children onto a timeline.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Overlay another timeline&#39;s clips and children onto a timeline.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// The Timeline.repeat helper result
+        /// Tile a timeline several times, optionally ping-ponging alternate copies.
         /// </summary>
+        /// <remarks>
+        /// Tile a timeline several times, optionally ping-ponging alternate copies.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <returns>HelperResult</returns>
         HelperResult Repeat(TimelineRequest timelineRequest);
 
         /// <summary>
-        /// The Timeline.repeat helper result
+        /// Tile a timeline several times, optionally ping-ponging alternate copies.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Tile a timeline several times, optionally ping-ponging alternate copies.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// The Timeline.reverse helper result
+        /// Reverse a timeline in time about a start and end time.
         /// </summary>
+        /// <remarks>
+        /// Reverse a timeline in time about a start and end time.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <returns>HelperResult</returns>
         HelperResult Reverse(TimelineRequest timelineRequest);
 
         /// <summary>
-        /// The Timeline.reverse helper result
+        /// Reverse a timeline in time about a start and end time.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Reverse a timeline in time about a start and end time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// The Timeline.scale helper result
+        /// Scale a timeline in time about an anchor by a factor.
         /// </summary>
+        /// <remarks>
+        /// Scale a timeline in time about an anchor by a factor.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <returns>HelperResult</returns>
         HelperResult Scale(TimelineRequest timelineRequest);
 
         /// <summary>
-        /// The Timeline.scale helper result
+        /// Scale a timeline in time about an anchor by a factor.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Scale a timeline in time about an anchor by a factor.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// The Timeline.shift helper result
+        /// Shift a timeline and its children by a delta in milliseconds.
         /// </summary>
+        /// <remarks>
+        /// Shift a timeline and its children by a delta in milliseconds.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <returns>HelperResult</returns>
         HelperResult Shift(TimelineRequest timelineRequest);
 
         /// <summary>
-        /// The Timeline.shift helper result
+        /// Shift a timeline and its children by a delta in milliseconds.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Shift a timeline and its children by a delta in milliseconds.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// The Timeline.slice helper result
+        /// Extract a sub-timeline over a time range and rebase it to zero.
         /// </summary>
+        /// <remarks>
+        /// Extract a sub-timeline over a time range and rebase it to zero.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <returns>HelperResult</returns>
         HelperResult Slice(TimelineRequest timelineRequest);
 
         /// <summary>
-        /// The Timeline.slice helper result
+        /// Extract a sub-timeline over a time range and rebase it to zero.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Extract a sub-timeline over a time range and rebase it to zero.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// The Timeline.stagger helper result
+        /// Offset each clip in a timeline by an index times a step.
         /// </summary>
+        /// <remarks>
+        /// Offset each clip in a timeline by an index times a step.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <returns>HelperResult</returns>
         HelperResult Stagger(TimelineRequest timelineRequest);
 
         /// <summary>
-        /// The Timeline.stagger helper result
+        /// Offset each clip in a timeline by an index times a step.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Offset each clip in a timeline by an index times a step.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <returns>ApiResponse of HelperResult</returns>
         /// <summary>
-        /// The Timeline.timeRange helper result
+        /// Return a timeline&#39;s occupied start and end time, or null when empty.
         /// </summary>
+        /// <remarks>
+        /// Return a timeline&#39;s occupied start and end time, or null when empty.
+        /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <returns>HelperResult</returns>
         HelperResult TimeRange(TimelineRequest timelineRequest);
 
         /// <summary>
-        /// The Timeline.timeRange helper result
+        /// Return a timeline&#39;s occupied start and end time, or null when empty.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return a timeline&#39;s occupied start and end time, or null when empty.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -328,10 +379,10 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// The Timeline.add helper result
+        /// Add a keyframe channel clip to a timeline at a start time.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Add a keyframe channel clip to a timeline at a start time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -340,20 +391,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> AddAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The Timeline.add helper result
+        /// Add a keyframe channel clip to a timeline at a start time.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Add a keyframe channel clip to a timeline at a start time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// The Timeline.allClips helper result
+        /// Return every clip in a timeline tree in shared time coordinates.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return every clip in a timeline tree in shared time coordinates.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -362,20 +413,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> AllClipsAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The Timeline.allClips helper result
+        /// Return every clip in a timeline tree in shared time coordinates.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return every clip in a timeline tree in shared time coordinates.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// The timeline helper result
+        /// Dispatch a raw timeline helper by name.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Dispatch a raw timeline helper by name.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -384,20 +435,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> CallAsync(HelperRequest helperRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The timeline helper result
+        /// Dispatch a raw timeline helper by name.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Dispatch a raw timeline helper by name.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// The Timeline.new helper result
+        /// Create an empty timeline model.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create an empty timeline model.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -406,20 +457,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> CallNewAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The Timeline.new helper result
+        /// Create an empty timeline model.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Create an empty timeline model.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// The Timeline.childCount helper result
+        /// Return the number of direct child timelines.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return the number of direct child timelines.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -428,20 +479,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> ChildCountAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The Timeline.childCount helper result
+        /// Return the number of direct child timelines.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return the number of direct child timelines.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// The Timeline.clipCount helper result
+        /// Return the total number of clips across a timeline tree.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return the total number of clips across a timeline tree.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -450,20 +501,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> ClipCountAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The Timeline.clipCount helper result
+        /// Return the total number of clips across a timeline tree.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return the total number of clips across a timeline tree.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// The Timeline.duration helper result
+        /// Return a timeline tree&#39;s latest clip end time.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return a timeline tree&#39;s latest clip end time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -472,20 +523,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> DurationAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The Timeline.duration helper result
+        /// Return a timeline tree&#39;s latest clip end time.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return a timeline tree&#39;s latest clip end time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// The Timeline.flush helper result
+        /// Flatten a timeline tree and resolve every clip to absolute time.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Flatten a timeline tree and resolve every clip to absolute time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -494,20 +545,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> FlushAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The Timeline.flush helper result
+        /// Flatten a timeline tree and resolve every clip to absolute time.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Flatten a timeline tree and resolve every clip to absolute time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// The Timeline.group helper result
+        /// Add a child timeline group and return the updated timeline.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Add a child timeline group and return the updated timeline.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -516,20 +567,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> GroupAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The Timeline.group helper result
+        /// Add a child timeline group and return the updated timeline.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Add a child timeline group and return the updated timeline.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// The Timeline.merge helper result
+        /// Overlay another timeline&#39;s clips and children onto a timeline.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Overlay another timeline&#39;s clips and children onto a timeline.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -538,20 +589,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> MergeAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The Timeline.merge helper result
+        /// Overlay another timeline&#39;s clips and children onto a timeline.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Overlay another timeline&#39;s clips and children onto a timeline.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// The Timeline.repeat helper result
+        /// Tile a timeline several times, optionally ping-ponging alternate copies.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Tile a timeline several times, optionally ping-ponging alternate copies.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -560,20 +611,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> RepeatAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The Timeline.repeat helper result
+        /// Tile a timeline several times, optionally ping-ponging alternate copies.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Tile a timeline several times, optionally ping-ponging alternate copies.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// The Timeline.reverse helper result
+        /// Reverse a timeline in time about a start and end time.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Reverse a timeline in time about a start and end time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -582,20 +633,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> ReverseAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The Timeline.reverse helper result
+        /// Reverse a timeline in time about a start and end time.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Reverse a timeline in time about a start and end time.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// The Timeline.scale helper result
+        /// Scale a timeline in time about an anchor by a factor.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Scale a timeline in time about an anchor by a factor.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -604,20 +655,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> ScaleAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The Timeline.scale helper result
+        /// Scale a timeline in time about an anchor by a factor.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Scale a timeline in time about an anchor by a factor.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// The Timeline.shift helper result
+        /// Shift a timeline and its children by a delta in milliseconds.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Shift a timeline and its children by a delta in milliseconds.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -626,20 +677,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> ShiftAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The Timeline.shift helper result
+        /// Shift a timeline and its children by a delta in milliseconds.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Shift a timeline and its children by a delta in milliseconds.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// The Timeline.slice helper result
+        /// Extract a sub-timeline over a time range and rebase it to zero.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Extract a sub-timeline over a time range and rebase it to zero.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -648,20 +699,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> SliceAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The Timeline.slice helper result
+        /// Extract a sub-timeline over a time range and rebase it to zero.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Extract a sub-timeline over a time range and rebase it to zero.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// The Timeline.stagger helper result
+        /// Offset each clip in a timeline by an index times a step.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Offset each clip in a timeline by an index times a step.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -670,20 +721,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> StaggerAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The Timeline.stagger helper result
+        /// Offset each clip in a timeline by an index times a step.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Offset each clip in a timeline by an index times a step.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (HelperResult)</returns>
         /// <summary>
-        /// The Timeline.timeRange helper result
+        /// Return a timeline&#39;s occupied start and end time, or null when empty.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return a timeline&#39;s occupied start and end time, or null when empty.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -692,10 +743,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<HelperResult> TimeRangeAsync(TimelineRequest timelineRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// The Timeline.timeRange helper result
+        /// Return a timeline&#39;s occupied start and end time, or null when empty.
         /// </summary>
         /// <remarks>
-        /// 
+        /// Return a timeline&#39;s occupied start and end time, or null when empty.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -915,7 +966,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.add helper result 
+        /// Add a keyframe channel clip to a timeline at a start time. Add a keyframe channel clip to a timeline at a start time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -927,7 +978,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.add helper result 
+        /// Add a keyframe channel clip to a timeline at a start time. Add a keyframe channel clip to a timeline at a start time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -971,7 +1022,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.add helper result 
+        /// Add a keyframe channel clip to a timeline at a start time. Add a keyframe channel clip to a timeline at a start time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -984,7 +1035,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.add helper result 
+        /// Add a keyframe channel clip to a timeline at a start time. Add a keyframe channel clip to a timeline at a start time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -1032,7 +1083,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.allClips helper result 
+        /// Return every clip in a timeline tree in shared time coordinates. Return every clip in a timeline tree in shared time coordinates.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -1044,7 +1095,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.allClips helper result 
+        /// Return every clip in a timeline tree in shared time coordinates. Return every clip in a timeline tree in shared time coordinates.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -1088,7 +1139,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.allClips helper result 
+        /// Return every clip in a timeline tree in shared time coordinates. Return every clip in a timeline tree in shared time coordinates.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -1101,7 +1152,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.allClips helper result 
+        /// Return every clip in a timeline tree in shared time coordinates. Return every clip in a timeline tree in shared time coordinates.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -1149,7 +1200,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The timeline helper result 
+        /// Dispatch a raw timeline helper by name. Dispatch a raw timeline helper by name.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -1161,7 +1212,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The timeline helper result 
+        /// Dispatch a raw timeline helper by name. Dispatch a raw timeline helper by name.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -1205,7 +1256,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The timeline helper result 
+        /// Dispatch a raw timeline helper by name. Dispatch a raw timeline helper by name.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -1218,7 +1269,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The timeline helper result 
+        /// Dispatch a raw timeline helper by name. Dispatch a raw timeline helper by name.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="helperRequest"></param>
@@ -1266,7 +1317,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.new helper result 
+        /// Create an empty timeline model. Create an empty timeline model.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -1278,7 +1329,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.new helper result 
+        /// Create an empty timeline model. Create an empty timeline model.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -1322,7 +1373,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.new helper result 
+        /// Create an empty timeline model. Create an empty timeline model.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -1335,7 +1386,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.new helper result 
+        /// Create an empty timeline model. Create an empty timeline model.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -1383,7 +1434,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.childCount helper result 
+        /// Return the number of direct child timelines. Return the number of direct child timelines.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -1395,7 +1446,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.childCount helper result 
+        /// Return the number of direct child timelines. Return the number of direct child timelines.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -1439,7 +1490,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.childCount helper result 
+        /// Return the number of direct child timelines. Return the number of direct child timelines.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -1452,7 +1503,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.childCount helper result 
+        /// Return the number of direct child timelines. Return the number of direct child timelines.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -1500,7 +1551,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.clipCount helper result 
+        /// Return the total number of clips across a timeline tree. Return the total number of clips across a timeline tree.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -1512,7 +1563,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.clipCount helper result 
+        /// Return the total number of clips across a timeline tree. Return the total number of clips across a timeline tree.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -1556,7 +1607,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.clipCount helper result 
+        /// Return the total number of clips across a timeline tree. Return the total number of clips across a timeline tree.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -1569,7 +1620,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.clipCount helper result 
+        /// Return the total number of clips across a timeline tree. Return the total number of clips across a timeline tree.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -1617,7 +1668,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.duration helper result 
+        /// Return a timeline tree&#39;s latest clip end time. Return a timeline tree&#39;s latest clip end time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -1629,7 +1680,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.duration helper result 
+        /// Return a timeline tree&#39;s latest clip end time. Return a timeline tree&#39;s latest clip end time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -1673,7 +1724,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.duration helper result 
+        /// Return a timeline tree&#39;s latest clip end time. Return a timeline tree&#39;s latest clip end time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -1686,7 +1737,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.duration helper result 
+        /// Return a timeline tree&#39;s latest clip end time. Return a timeline tree&#39;s latest clip end time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -1734,7 +1785,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.flush helper result 
+        /// Flatten a timeline tree and resolve every clip to absolute time. Flatten a timeline tree and resolve every clip to absolute time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -1746,7 +1797,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.flush helper result 
+        /// Flatten a timeline tree and resolve every clip to absolute time. Flatten a timeline tree and resolve every clip to absolute time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -1790,7 +1841,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.flush helper result 
+        /// Flatten a timeline tree and resolve every clip to absolute time. Flatten a timeline tree and resolve every clip to absolute time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -1803,7 +1854,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.flush helper result 
+        /// Flatten a timeline tree and resolve every clip to absolute time. Flatten a timeline tree and resolve every clip to absolute time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -1851,7 +1902,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.group helper result 
+        /// Add a child timeline group and return the updated timeline. Add a child timeline group and return the updated timeline.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -1863,7 +1914,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.group helper result 
+        /// Add a child timeline group and return the updated timeline. Add a child timeline group and return the updated timeline.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -1907,7 +1958,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.group helper result 
+        /// Add a child timeline group and return the updated timeline. Add a child timeline group and return the updated timeline.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -1920,7 +1971,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.group helper result 
+        /// Add a child timeline group and return the updated timeline. Add a child timeline group and return the updated timeline.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -1968,7 +2019,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.merge helper result 
+        /// Overlay another timeline&#39;s clips and children onto a timeline. Overlay another timeline&#39;s clips and children onto a timeline.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -1980,7 +2031,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.merge helper result 
+        /// Overlay another timeline&#39;s clips and children onto a timeline. Overlay another timeline&#39;s clips and children onto a timeline.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -2024,7 +2075,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.merge helper result 
+        /// Overlay another timeline&#39;s clips and children onto a timeline. Overlay another timeline&#39;s clips and children onto a timeline.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -2037,7 +2088,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.merge helper result 
+        /// Overlay another timeline&#39;s clips and children onto a timeline. Overlay another timeline&#39;s clips and children onto a timeline.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -2085,7 +2136,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.repeat helper result 
+        /// Tile a timeline several times, optionally ping-ponging alternate copies. Tile a timeline several times, optionally ping-ponging alternate copies.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -2097,7 +2148,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.repeat helper result 
+        /// Tile a timeline several times, optionally ping-ponging alternate copies. Tile a timeline several times, optionally ping-ponging alternate copies.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -2141,7 +2192,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.repeat helper result 
+        /// Tile a timeline several times, optionally ping-ponging alternate copies. Tile a timeline several times, optionally ping-ponging alternate copies.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -2154,7 +2205,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.repeat helper result 
+        /// Tile a timeline several times, optionally ping-ponging alternate copies. Tile a timeline several times, optionally ping-ponging alternate copies.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -2202,7 +2253,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.reverse helper result 
+        /// Reverse a timeline in time about a start and end time. Reverse a timeline in time about a start and end time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -2214,7 +2265,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.reverse helper result 
+        /// Reverse a timeline in time about a start and end time. Reverse a timeline in time about a start and end time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -2258,7 +2309,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.reverse helper result 
+        /// Reverse a timeline in time about a start and end time. Reverse a timeline in time about a start and end time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -2271,7 +2322,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.reverse helper result 
+        /// Reverse a timeline in time about a start and end time. Reverse a timeline in time about a start and end time.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -2319,7 +2370,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.scale helper result 
+        /// Scale a timeline in time about an anchor by a factor. Scale a timeline in time about an anchor by a factor.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -2331,7 +2382,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.scale helper result 
+        /// Scale a timeline in time about an anchor by a factor. Scale a timeline in time about an anchor by a factor.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -2375,7 +2426,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.scale helper result 
+        /// Scale a timeline in time about an anchor by a factor. Scale a timeline in time about an anchor by a factor.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -2388,7 +2439,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.scale helper result 
+        /// Scale a timeline in time about an anchor by a factor. Scale a timeline in time about an anchor by a factor.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -2436,7 +2487,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.shift helper result 
+        /// Shift a timeline and its children by a delta in milliseconds. Shift a timeline and its children by a delta in milliseconds.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -2448,7 +2499,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.shift helper result 
+        /// Shift a timeline and its children by a delta in milliseconds. Shift a timeline and its children by a delta in milliseconds.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -2492,7 +2543,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.shift helper result 
+        /// Shift a timeline and its children by a delta in milliseconds. Shift a timeline and its children by a delta in milliseconds.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -2505,7 +2556,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.shift helper result 
+        /// Shift a timeline and its children by a delta in milliseconds. Shift a timeline and its children by a delta in milliseconds.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -2553,7 +2604,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.slice helper result 
+        /// Extract a sub-timeline over a time range and rebase it to zero. Extract a sub-timeline over a time range and rebase it to zero.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -2565,7 +2616,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.slice helper result 
+        /// Extract a sub-timeline over a time range and rebase it to zero. Extract a sub-timeline over a time range and rebase it to zero.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -2609,7 +2660,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.slice helper result 
+        /// Extract a sub-timeline over a time range and rebase it to zero. Extract a sub-timeline over a time range and rebase it to zero.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -2622,7 +2673,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.slice helper result 
+        /// Extract a sub-timeline over a time range and rebase it to zero. Extract a sub-timeline over a time range and rebase it to zero.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -2670,7 +2721,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.stagger helper result 
+        /// Offset each clip in a timeline by an index times a step. Offset each clip in a timeline by an index times a step.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -2682,7 +2733,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.stagger helper result 
+        /// Offset each clip in a timeline by an index times a step. Offset each clip in a timeline by an index times a step.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -2726,7 +2777,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.stagger helper result 
+        /// Offset each clip in a timeline by an index times a step. Offset each clip in a timeline by an index times a step.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -2739,7 +2790,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.stagger helper result 
+        /// Offset each clip in a timeline by an index times a step. Offset each clip in a timeline by an index times a step.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -2787,7 +2838,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.timeRange helper result 
+        /// Return a timeline&#39;s occupied start and end time, or null when empty. Return a timeline&#39;s occupied start and end time, or null when empty.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -2799,7 +2850,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.timeRange helper result 
+        /// Return a timeline&#39;s occupied start and end time, or null when empty. Return a timeline&#39;s occupied start and end time, or null when empty.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -2843,7 +2894,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.timeRange helper result 
+        /// Return a timeline&#39;s occupied start and end time, or null when empty. Return a timeline&#39;s occupied start and end time, or null when empty.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>
@@ -2856,7 +2907,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// The Timeline.timeRange helper result 
+        /// Return a timeline&#39;s occupied start and end time, or null when empty. Return a timeline&#39;s occupied start and end time, or null when empty.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineRequest"></param>

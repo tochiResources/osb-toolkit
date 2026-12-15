@@ -1,7 +1,7 @@
 //! The generated Rust SDK: models from the OpenAPI contract driven through the
 //! native bridge, with the shared golden corpus for parity.
 
-use osb_sdk::models::{Easing, HitObjectKind, OsbOrigin, Vector2};
+use osb_sdk::models::{Easing, HitObjectKind, OsbLayer, OsbOrigin, Vector2};
 use osb_sdk::{Client, Runtime};
 
 const OSU: &str = "osu file format v14\n\n[General]\nAudioFilename: song.mp3\nMode: 0\n\
@@ -68,14 +68,55 @@ fn drives_the_storyboard_through_the_bridge() {
 }
 
 #[test]
-fn nests_segments_through_the_object_facade() {
+fn creates_layers_with_osb_layer_and_rejects_duplicates() {
+    let mut runtime = Runtime::new(640.0, 480.0);
+    let lyrics = runtime
+        .create_layer("Lyrics", Some(OsbLayer::Overlay))
+        .unwrap();
+    runtime
+        .create_sprite("Lyrics", "sb/lyrics.png", OsbOrigin::Centre)
+        .unwrap();
+    let storyboard = runtime.storyboard().unwrap();
+    let created = storyboard
+        .layers
+        .iter()
+        .find(|layer| layer.identifier == "Lyrics")
+        .expect("created layer");
+    assert_eq!(created.osb_layer, OsbLayer::Overlay);
+    assert_eq!(created.sprites.len(), 1);
+
+    let duplicate = runtime
+        .create_layer("Lyrics", Some(OsbLayer::Pass))
+        .unwrap_err();
+    assert!(duplicate.to_string().contains("already exists"));
+    assert!(runtime.create_layer("Foreground", None).is_err());
+    assert!(lyrics.layer >= 0);
+
+    runtime
+        .layer_with_osb_layer("Hud", Some(OsbLayer::Pass))
+        .unwrap();
+    let handles = runtime
+        .layer_handle_with_osb_layer("Hud", Some(OsbLayer::Fail))
+        .unwrap();
+    let storyboard = runtime.storyboard().unwrap();
+    let hud = storyboard
+        .layers
+        .iter()
+        .find(|layer| layer.identifier == "Hud")
+        .expect("hud layer");
+    assert_eq!(hud.osb_layer, OsbLayer::Pass);
+    assert_eq!(handles.layer, runtime.layer_handle("Hud").unwrap().layer);
+}
+
+#[test]
+fn nests_groups_through_the_object_facade() {
     let mut runtime = Runtime::new(640.0, 480.0);
     {
         let mut group = runtime.layer("Group").unwrap();
         group
             .create_sprite("sb/group.png", OsbOrigin::Centre)
             .unwrap();
-        let mut child = group.create_segment().unwrap();
+        let mut child = group.create_group().unwrap();
         child
             .create_sprite("sb/child.png", OsbOrigin::Centre)
             .unwrap();
@@ -91,9 +132,37 @@ fn nests_segments_through_the_object_facade() {
     {
         let group = runtime.layer("Group").unwrap();
         let child = group.handle();
-        runtime.segment_discard(&child).unwrap();
+        runtime.group_discard(&child).unwrap();
     }
     assert_eq!(runtime.sprite_count().unwrap(), 1);
+}
+
+#[test]
+fn group_transforms_reach_descendant_sprites() {
+    let mut runtime = Runtime::new(640.0, 480.0);
+    let (handle, group_rotation) = {
+        let mut foreground = runtime.layer("Foreground").unwrap();
+        let mut group = foreground.create_group().unwrap();
+        group
+            .command(
+                "rotate",
+                0.0,
+                1000.0,
+                Easing::None,
+                serde_json::json!(0.0),
+                serde_json::json!(std::f64::consts::FRAC_PI_2),
+            )
+            .unwrap();
+        let sprite = group
+            .create_sprite_at("sb/dot.png", OsbOrigin::Centre, Vector2::new(10.0, 0.0))
+            .unwrap();
+        let state = group.state_at(500.0).unwrap();
+        (sprite, state.rotation)
+    };
+    assert!((group_rotation - std::f64::consts::FRAC_PI_4).abs() < 1e-6);
+    let state = runtime.sprite_state_at(&handle, 500.0).unwrap();
+    assert!((state.position.x - 10.0 * std::f64::consts::FRAC_PI_4.cos()).abs() < 1e-6);
+    assert!((state.position.y - 10.0 * std::f64::consts::FRAC_PI_4.sin()).abs() < 1e-6);
 }
 
 #[test]

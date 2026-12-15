@@ -24,7 +24,7 @@ func IsNode2d(value any) bool {
 	return ok
 }
 
-// AddChild: The updated 2D node
+// AddChild: Append a child node to a 2D group node and return the updated node.
 //
 // ctx: The request context.
 // options: A `Node2d.addChild` request.
@@ -35,7 +35,7 @@ func (c *Node2d) AddChild(ctx context.Context, options osbClient.Node2dAddChildO
 	return c.api.AddChild(ctx).Node2dAddChildRequest(*body).Execute()
 }
 
-// Create: An empty 2D group node
+// Create: Create an empty 2D group node with an optional name and layer.
 //
 // ctx: The request context.
 // options: A `Node2d.create` request.
@@ -52,7 +52,7 @@ func (c *Node2d) Create(ctx context.Context, options osbClient.Node2dCreateOptio
 	return c.api.Create(ctx).Node2dCreateRequest(*body).Execute()
 }
 
-// TimeRange: The node's keyframed span
+// TimeRange: Return the 2D node subtree's keyframed time span.
 //
 // ctx: The request context.
 // options: A `Node2d.timeRange` request.

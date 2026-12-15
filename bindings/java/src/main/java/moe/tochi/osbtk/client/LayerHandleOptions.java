@@ -1,18 +1,24 @@
 package moe.tochi.osbtk.client;
 
+import moe.tochi.osbtk.model.OsbLayer;
 import java.util.List;
 
 /**
- * Resolve (or create) a layer by name.
+ * Create or resolve a layer by name.
  */
 public final class LayerHandleOptions {
     /**
      * The layer name.
      */
     public final String name;
+    /**
+     * The `osbLayer` value.
+     */
+    public final OsbLayer osbLayer;
 
     private LayerHandleOptions(Builder builder) {
         this.name = builder.name;
+        this.osbLayer = builder.osbLayer;
     }
 
     /**
@@ -29,12 +35,21 @@ public final class LayerHandleOptions {
      */
     public static final class Builder {
         private String name;
+        private OsbLayer osbLayer;
 
         /**
          * The layer name.
          */
         public Builder name(String value) {
             this.name = value;
+            return this;
+        }
+
+        /**
+         * The `osbLayer` value.
+         */
+        public Builder osbLayer(OsbLayer value) {
+            this.osbLayer = value;
             return this;
         }
 

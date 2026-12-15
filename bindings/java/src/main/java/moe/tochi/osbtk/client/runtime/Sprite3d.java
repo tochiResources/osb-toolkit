@@ -33,7 +33,7 @@ public final class Sprite3d {
     }
 
     /**
-     * A new 3D sprite node
+     * Create a 3D sprite node with a texture path, origin and optional additive flag.
      *
      * @param texturePath The sprite texture path.
      *
@@ -44,7 +44,7 @@ public final class Sprite3d {
     }
 
     /**
-     * A new 3D sprite node
+     * Create a 3D sprite node with a texture path, origin and optional additive flag.
      *
      * @param texturePath The sprite texture path.
      * @param additive Whether the sprite composites additively.
@@ -56,7 +56,7 @@ public final class Sprite3d {
     }
 
     /**
-     * A new 3D sprite node
+     * Create a 3D sprite node with a texture path, origin and optional additive flag.
      *
      * @param texturePath The sprite texture path.
      * @param additive Whether the sprite composites additively.
@@ -69,7 +69,7 @@ public final class Sprite3d {
     }
 
     /**
-     * A new 3D sprite node
+     * Create a 3D sprite node with a texture path, origin and optional additive flag.
      *
      * @param options A `Sprite3d.create` request.
      *
