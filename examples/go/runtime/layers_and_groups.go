@@ -18,137 +18,138 @@ import (
 
 func main() {
 	ctx := context.Background()
-	rt, err := clientkit.NewRuntime(640, 480)
-	if err != nil {
-		panic(err)
-	}
-	defer rt.Close()
+	err := clientkit.CreateStoryboard(func(rt *clientkit.Runtime) error {
 
-	foreground, err := rt.Layer("Foreground")
-	if err != nil {
-		panic(err)
-	}
-	sprite, _, err := foreground.CreateSprite(ctx, options.CreateSpriteOptions{
-		Path:     "sb/dot.png",
-		Origin:   osbtk.OSBORIGIN_CENTRE,
-		Position: &osbtk.Vector2{X: 320, Y: 240},
-	})
-	if err != nil {
-		panic(err)
-	}
-	spriteInfo, _, err := sprite.Info(ctx)
-	if err != nil {
-		panic(err)
-	}
-	animation, _, err := foreground.CreateAnimation(ctx, options.CreateAnimationOptions{
-		Path:       "sb/frame.png",
-		Frames:     4,
-		FrameDelay: 50,
-		LoopType:   osbtk.OSBLOOPTYPE_LOOP_FOREVER,
-		Origin:     osbtk.OSBORIGIN_CENTRE,
-		Position:   osbtk.Vector2{X: 100, Y: 100},
-	})
-	if err != nil {
-		panic(err)
-	}
-	animationInfo, _, err := animation.Info(ctx)
-	if err != nil {
-		panic(err)
-	}
-	animationSprite := rt.Sprite(animationInfo.Layer, animationInfo.Sprite)
-	if _, err := animationSprite.Command(ctx, options.CommandOptions{
-		Kind: "fade", StartTime: 0, EndTime: 1000, Easing: osbtk.EASING_NONE,
-		StartValue: shared.Ptr(shared.ScalarCommandValue(0)),
-		EndValue:   shared.Ptr(shared.ScalarCommandValue(1)),
-	}); err != nil {
-		panic(err)
-	}
-	if _, _, err := foreground.CreateSample(ctx, options.CreateSampleOptions{
-		Path: "audio/hit.wav", Time: 500, Volume: shared.Ptr(80.0),
-	}); err != nil {
-		panic(err)
-	}
+		foreground, err := rt.Layer("Foreground")
+		if err != nil {
+			panic(err)
+		}
+		sprite, _, err := foreground.CreateSprite(ctx, options.CreateSpriteOptions{
+			Path:     "sb/dot.png",
+			Origin:   osbtk.OSBORIGIN_CENTRE,
+			Position: &osbtk.Vector2{X: 320, Y: 240},
+		})
+		if err != nil {
+			panic(err)
+		}
+		spriteInfo, _, err := sprite.Info(ctx)
+		if err != nil {
+			panic(err)
+		}
+		animation, _, err := foreground.CreateAnimation(ctx, options.CreateAnimationOptions{
+			Path:       "sb/frame.png",
+			Frames:     4,
+			FrameDelay: 50,
+			LoopType:   osbtk.OSBLOOPTYPE_LOOP_FOREVER,
+			Origin:     osbtk.OSBORIGIN_CENTRE,
+			Position:   osbtk.Vector2{X: 100, Y: 100},
+		})
+		if err != nil {
+			panic(err)
+		}
+		animationInfo, _, err := animation.Info(ctx)
+		if err != nil {
+			panic(err)
+		}
+		animationSprite := rt.Sprite(animationInfo.Layer, animationInfo.Sprite)
+		if _, err := animationSprite.Command(ctx, options.CommandOptions{
+			Kind: "fade", StartTime: 0, EndTime: 1000, Easing: osbtk.EASING_NONE,
+			StartValue: shared.Ptr(shared.ScalarCommandValue(0)),
+			EndValue:   shared.Ptr(shared.ScalarCommandValue(1)),
+		}); err != nil {
+			panic(err)
+		}
+		if _, _, err := foreground.CreateSample(ctx, options.CreateSampleOptions{
+			Path: "audio/hit.wav", Time: 500, Volume: shared.Ptr(80.0),
+		}); err != nil {
+			panic(err)
+		}
 
-	sprites, _, err := foreground.Sprites(ctx)
-	if err != nil {
-		panic(err)
-	}
-	samples, _, err := foreground.Samples(ctx)
-	if err != nil {
-		panic(err)
-	}
-	indexesBefore, _, err := foreground.Indexes(ctx)
-	if err != nil {
-		panic(err)
-	}
-	if _, err := foreground.MoveToTop(ctx); err != nil {
-		panic(err)
-	}
-	if _, err := foreground.MoveToBottom(ctx); err != nil {
-		panic(err)
-	}
-	if _, err := foreground.ReverseDepth(ctx, options.GroupReverseDepthOptions{Value: true}); err != nil {
-		panic(err)
-	}
-	if _, err := foreground.ChangePosition(ctx, options.GroupChangePositionOptions{
-		OsbLayer: osbtk.OSBLAYER_FOREGROUND,
-	}); err != nil {
-		panic(err)
-	}
-	group, _, err := foreground.CreateGroup(ctx)
-	if err != nil {
-		panic(err)
-	}
-	if _, err := group.AddIndex(ctx, options.GroupAddIndexOptions{Index: 2}); err != nil {
-		panic(err)
-	}
-	groupIndexes, _, err := group.Indexes(ctx)
-	if err != nil {
-		panic(err)
-	}
-	flushed, _, err := foreground.Flush(ctx)
-	if err != nil {
-		panic(err)
-	}
-	discardTarget, _, err := foreground.CreateSprite(ctx, options.CreateSpriteOptions{
-		Path: "sb/extra.png", Origin: osbtk.OSBORIGIN_CENTRE,
-	})
-	if err != nil {
-		panic(err)
-	}
-	discardTargetInfo, _, err := discardTarget.Info(ctx)
-	if err != nil {
-		panic(err)
-	}
-	discardedSprite, _, err := foreground.DiscardSprite(ctx, discardTargetInfo.Sprite)
-	if err != nil {
-		panic(err)
-	}
-	groupChild, _, err := group.CreateSprite(ctx, options.CreateSpriteOptions{
-		Path: "sb/group.png", Origin: osbtk.OSBORIGIN_CENTRE,
-	})
-	if err != nil {
-		panic(err)
-	}
-	groupChildInfo, _, err := groupChild.Info(ctx)
-	if err != nil {
-		panic(err)
-	}
-	discardedLayerCount, _, err := group.Discard(ctx)
-	if err != nil {
-		panic(err)
-	}
+		sprites, _, err := foreground.Sprites(ctx)
+		if err != nil {
+			panic(err)
+		}
+		samples, _, err := foreground.Samples(ctx)
+		if err != nil {
+			panic(err)
+		}
+		indexesBefore, _, err := foreground.Indexes(ctx)
+		if err != nil {
+			panic(err)
+		}
+		if _, err := foreground.MoveToTop(ctx); err != nil {
+			panic(err)
+		}
+		if _, err := foreground.MoveToBottom(ctx); err != nil {
+			panic(err)
+		}
+		if _, err := foreground.ReverseDepth(ctx, options.GroupReverseDepthOptions{Value: true}); err != nil {
+			panic(err)
+		}
+		if _, err := foreground.ChangePosition(ctx, options.GroupChangePositionOptions{
+			OsbLayer: osbtk.OSBLAYER_FOREGROUND,
+		}); err != nil {
+			panic(err)
+		}
+		group, _, err := foreground.CreateGroup(ctx)
+		if err != nil {
+			panic(err)
+		}
+		if _, err := group.AddIndex(ctx, options.GroupAddIndexOptions{Index: 2}); err != nil {
+			panic(err)
+		}
+		groupIndexes, _, err := group.Indexes(ctx)
+		if err != nil {
+			panic(err)
+		}
+		flushed, _, err := foreground.Flush(ctx)
+		if err != nil {
+			panic(err)
+		}
+		discardTarget, _, err := foreground.CreateSprite(ctx, options.CreateSpriteOptions{
+			Path: "sb/extra.png", Origin: osbtk.OSBORIGIN_CENTRE,
+		})
+		if err != nil {
+			panic(err)
+		}
+		discardTargetInfo, _, err := discardTarget.Info(ctx)
+		if err != nil {
+			panic(err)
+		}
+		discardedSprite, _, err := foreground.DiscardSprite(ctx, discardTargetInfo.Sprite)
+		if err != nil {
+			panic(err)
+		}
+		groupChild, _, err := group.CreateSprite(ctx, options.CreateSpriteOptions{
+			Path: "sb/group.png", Origin: osbtk.OSBORIGIN_CENTRE,
+		})
+		if err != nil {
+			panic(err)
+		}
+		groupChildInfo, _, err := groupChild.Info(ctx)
+		if err != nil {
+			panic(err)
+		}
+		discardedLayerCount, _, err := group.Discard(ctx)
+		if err != nil {
+			panic(err)
+		}
 
-	shared.Print(map[string]any{
-		"spriteName":          spriteInfo.Name,
-		"animation":           animationInfo.TexturePath,
-		"sprites":             len(sprites.Sprites),
-		"samples":             len(samples.Samples),
-		"indexesBefore":       indexesBefore,
-		"groupIndexes":        groupIndexes,
-		"flushed":             flushed,
-		"discardedSprite":     discardedSprite,
-		"groupChild":          groupChildInfo.TexturePath,
-		"discardedLayerCount": discardedLayerCount,
+		shared.Print(map[string]any{
+			"spriteName":          spriteInfo.Name,
+			"animation":           animationInfo.TexturePath,
+			"sprites":             len(sprites.Sprites),
+			"samples":             len(samples.Samples),
+			"indexesBefore":       indexesBefore,
+			"groupIndexes":        groupIndexes,
+			"flushed":             flushed,
+			"discardedSprite":     discardedSprite,
+			"groupChild":          groupChildInfo.TexturePath,
+			"discardedLayerCount": discardedLayerCount,
+		})
+		return nil
 	})
+	if err != nil {
+		panic(err)
+	}
 }

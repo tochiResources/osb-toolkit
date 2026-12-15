@@ -23,74 +23,72 @@ public static class SimpleStoryboard
 {
     public static void Main()
     {
-        var effect = new SimpleEffect();
-        try
-        {
-            effect.Generate();
+        Storyboarding.CreateStoryboard(
+            new Storyboarding.StoryboardOptions { Width = 640, Height = 480 },
+            runtime =>
+            {
+                SimpleEffect.Generate(runtime);
 
-            // Inspect the live model and helper-created handles.
-            StoryboardModel storyboard = effect.Storyboard;
-            int spriteCount = effect.SpriteCount;
-            DiagnosticReport report = Diagnostics.DiagnoseStoryboard(storyboard);
+                // Inspect the live model and helper-created handles.
+                StoryboardModel storyboard = runtime.Storyboard;
+                int spriteCount = runtime.SpriteCount;
+                DiagnosticReport report = Diagnostics.DiagnoseStoryboard(storyboard);
 
-            // Lossless `.osb` export from the live model.
-            OptimizeResult exported = Optimize.OptimizeStoryboard(
-                new OptimizeStoryboardOptions
-                {
-                    Storyboard = storyboard,
-                    Options = new OptimizeOptionsInput(),
-                    ExportSettings = new ExportSettingsInput(
-                        useFloatForTime: false,
-                        numberPrecision: 3
-                    ),
-                }
-            );
-            ParseOsbResult parsed = Parsing.ParseOsb(exported.Osb);
-
-            // Round-trip `.osu` text through the parser/exporter, and load it into the
-            // live generator context.
-            Beatmap beatmap = Parsing.ParseOsu(ExampleHelpers.Osu);
-            LoadBeatmapResult loaded = effect.Runtime.Generator.LoadBeatmap(ExampleHelpers.Osu);
-            double beatmapCount = effect.Runtime.Generator.BeatmapCount();
-
-            // Write the generated `.osb` with the host filesystem.
-            string outputPath = Path.Combine(
-                Path.GetTempPath(),
-                "osbtk-cs-simple-storyboard.osb"
-            );
-            File.WriteAllText(outputPath, exported.Osb);
-            long bytes = new FileInfo(outputPath).Length;
-
-            ExampleHelpers.Print(
-                new
-                {
-                    outputPath,
-                    sprites = spriteCount,
-                    parsedSprites = parsed.SpriteCount,
-                    parsedBeatmap = beatmap.AudioFilename,
-                    loadedHitObjects = loaded.HitObjects,
-                    beatmapCount,
-                    diagnostics = new
+                // Lossless `.osb` export from the live model.
+                OptimizeResult exported = Optimize.OptimizeStoryboard(
+                    new OptimizeStoryboardOptions
                     {
-                        errors = report.ErrorCount,
-                        warnings = report.WarningCount,
-                    },
-                    stats = exported.Stats,
-                    bytes,
-                }
-            );
-        }
-        finally
-        {
-            effect.Runtime.Dispose();
-        }
+                        Storyboard = storyboard,
+                        Options = new OptimizeOptionsInput(),
+                        ExportSettings = new ExportSettingsInput(
+                            useFloatForTime: false,
+                            numberPrecision: 3
+                        ),
+                    }
+                );
+                ParseOsbResult parsed = Parsing.ParseOsb(exported.Osb);
+
+                // Round-trip `.osu` text through the parser/exporter, and load it
+                // into the live generator context.
+                Beatmap beatmap = Parsing.ParseOsu(ExampleHelpers.Osu);
+                LoadBeatmapResult loaded = runtime.Generator.LoadBeatmap(ExampleHelpers.Osu);
+                double beatmapCount = runtime.Generator.BeatmapCount();
+
+                // Write the generated `.osb` with the host filesystem.
+                string outputPath = Path.Combine(
+                    Path.GetTempPath(),
+                    "osbtk-cs-simple-storyboard.osb"
+                );
+                File.WriteAllText(outputPath, exported.Osb);
+                long bytes = new FileInfo(outputPath).Length;
+
+                ExampleHelpers.Print(
+                    new
+                    {
+                        outputPath,
+                        sprites = spriteCount,
+                        parsedSprites = parsed.SpriteCount,
+                        parsedBeatmap = beatmap.AudioFilename,
+                        loadedHitObjects = loaded.HitObjects,
+                        beatmapCount,
+                        diagnostics = new
+                        {
+                            errors = report.ErrorCount,
+                            warnings = report.WarningCount,
+                        },
+                        stats = exported.Stats,
+                        bytes,
+                    }
+                );
+            }
+        );
     }
 
-    private sealed class SimpleEffect : Generator
+    private static class SimpleEffect
     {
-        public override void Generate()
+        public static void Generate(Storyboarding.Runtime runtime)
         {
-            Layer background = GetLayer("Background");
+            Layer background = runtime.Layer("Background");
             Sprite backdrop = background.CreateSprite(
                 "sb/bg.png",
                 OsbOrigin.Centre,
@@ -106,7 +104,7 @@ public static class SimpleStoryboard
                 new Vector2(320, 235)
             );
 
-            Layer foreground = GetLayer("Foreground");
+            Layer foreground = runtime.Layer("Foreground");
             Sprite title = foreground.CreateSprite(
                 "sb/title.png",
                 OsbOrigin.Centre,
@@ -154,7 +152,7 @@ public static class SimpleStoryboard
             foreground.CreateSample("audio/hit.wav", 2500, 80);
 
             // A nested group with a transform, reversed depth and custom indices.
-            Layer group = GetLayer("Group");
+            Layer group = runtime.Layer("Group");
             Group child = group.CreateGroup();
             child.Rotate(Easing.InOutSine, 0, 1500, 0, 0.35);
             child.Fade(Easing.OutQuad, 0, 1500, 1, 0.8);

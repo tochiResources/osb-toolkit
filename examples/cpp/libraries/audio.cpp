@@ -23,10 +23,12 @@ int main() {
         }
 
         const auto audio_frequency = examples::attempt("Audio.getFftFrequency", [&] {
-            osbtk::osb_client::Runtime runtime(lib);
-            osbtk::osb_client::FftFrequencyOptions options;
-            options.custom_frequency = 800.0;
-            return runtime.audio().get_fft_frequency(options);
+            return osbtk::osb_client::create_storyboard(
+                lib, [&](osbtk::osb_client::Runtime& runtime) {
+                    osbtk::osb_client::FftFrequencyOptions options;
+                    options.custom_frequency = 800.0;
+                    return runtime.audio().get_fft_frequency(options);
+                });
         });
         if (audio_frequency.ok) {
             examples::print_field("audioFrequency", audio_frequency.value);

@@ -3,12 +3,14 @@ bridge transport, with the shared golden corpus for parity."""
 
 from __future__ import annotations
 
+import asyncio
 import json
 import math
 import unittest
 from pathlib import Path
+from typing import Any
 
-from osbtk import Generator, Runtime, osb
+from osbtk import Generator, Runtime, StoryboardOptions, create_storyboard, osb
 from osbtk.api.easing_api import EasingAPI
 from osbtk.client import (
     Animation as OsbClientAnimation,
@@ -111,6 +113,47 @@ class SdkTests(unittest.TestCase):
             self.assertAlmostEqual(state.position.x, 50.0, places=4)
         finally:
             runtime.close()
+
+    def test_create_storyboard_scopes_and_closes_the_runtime(self) -> None:
+        captured: dict[str, Runtime] = {}
+
+        def author(runtime: Runtime) -> Any:
+            captured["sync"] = runtime
+            runtime.layer.create_sprite(
+                CreateSpriteRequest(layer="Foreground", path="sb/dot.png", origin="Centre")
+            )
+            return runtime.generator.storyboard()
+
+        storyboard = create_storyboard(author)
+        foreground = next(layer for layer in storyboard.layers if layer.identifier == "Foreground")
+        self.assertEqual(len(foreground.sprites), 1)
+        self.assertTrue(captured["sync"].closed)
+
+        def author_with_options(runtime: Runtime) -> None:
+            captured["options"] = runtime
+            runtime.layer.create_sprite(
+                CreateSpriteRequest(layer="Foreground", path="sb/custom.png", origin="Centre")
+            )
+            runtime.close()
+            self.assertTrue(runtime.closed)
+
+        create_storyboard(StoryboardOptions(width=800, height=600), author_with_options)
+
+        def fail(runtime: Runtime) -> None:
+            captured["throw"] = runtime
+            raise ValueError("callback failure")
+
+        with self.assertRaisesRegex(ValueError, "callback failure"):
+            create_storyboard(fail)
+        self.assertTrue(captured["throw"].closed)
+
+        async def reject(runtime: Runtime) -> None:
+            captured["reject"] = runtime
+            raise RuntimeError("async failure")
+
+        with self.assertRaisesRegex(RuntimeError, "async failure"):
+            asyncio.run(create_storyboard(StoryboardOptions(), reject))
+        self.assertTrue(captured["reject"].closed)
 
     def test_rolls_back_and_commits_transactions(self) -> None:
         runtime = Runtime()

@@ -7,9 +7,9 @@ its own runnable file. Shared fixtures and host helpers live in
 
 ## Storyboard
 
-| File                                                        | What it shows                                                                                                                                                                        |
-| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| [`simple-storyboard.ts`](./storyboard/simple-storyboard.ts) | A runnable minimal storyboard: generator subclass, layers, sprites, typed animation/sample handles, commands, loop/trigger groups, nested groups, diagnostics, `.osb` export and IO. |
+| File                                                        | What it shows                                                                                                                                                                              |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`simple-storyboard.ts`](./storyboard/simple-storyboard.ts) | A runnable minimal storyboard: `createStoryboard` scope, layers, sprites, typed animation/sample handles, commands, loop/trigger groups, nested groups, diagnostics, `.osb` export and IO. |
 
 ## Runtime
 

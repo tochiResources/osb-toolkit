@@ -625,6 +625,39 @@ ${inits.join('\n')}
 	}, nil
 }
 
+// StoryboardOptions holds the global options for the runtime initialized by
+// CreateStoryboard. Zero values use the defaults (640x480).
+type StoryboardOptions = osbtk.StoryboardOptions
+
+// CreateStoryboard creates a runtime, runs callback with it and always closes
+// the runtime afterwards, including when callback returns an error or panics.
+func CreateStoryboard(callback func(*Runtime) error) error {
+	return CreateStoryboardWithOptions(StoryboardOptions{Width: 640, Height: 480}, callback)
+}
+
+// CreateStoryboardWithOptions creates a runtime with options, runs callback
+// with it and always closes the runtime afterwards, including when callback
+// returns an error or panics.
+func CreateStoryboardWithOptions(options StoryboardOptions, callback func(*Runtime) error) error {
+	if callback == nil {
+		return errors.New("osbtk: createStoryboard requires a callback")
+	}
+	width := options.Width
+	if width == 0 {
+		width = 640
+	}
+	height := options.Height
+	if height == 0 {
+		height = 480
+	}
+	instance, err := NewRuntime(width, height)
+	if err != nil {
+		return err
+	}
+	defer instance.Close()
+	return callback(instance)
+}
+
 // Runtime is a live storyboard runtime with the OsbClient generator/audio clients
 // and helpers that bind Layer/Sprite handles.
 type Runtime struct {

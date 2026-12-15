@@ -28,7 +28,9 @@ pub use libraries::{
     animations, audio, curve, diagnostics, image, image_gen, media, optimize, storyboarding,
     storyboarding3d,
 };
-pub use runtime::{Group, Runtime, Transaction};
+pub use runtime::{
+    create_storyboard, create_storyboard_with, Group, Runtime, StoryboardOptions, Transaction,
+};
 
 /// The shared file-operations API (`osb-io`): the single place the toolkit talks
 /// to the filesystem. Re-exported so SDK consumers use the canonical paths,

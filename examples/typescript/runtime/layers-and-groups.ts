@@ -3,11 +3,10 @@
 // Run from the repository root:
 //   yarn tsx examples/typescript/runtime/layers-and-groups.ts
 
-import { Easing, OsbLoopType, OsbLayer, OsbOrigin, Runtime } from '@tochii/osb-sdk-js';
+import { Easing, OsbLoopType, OsbLayer, OsbOrigin, createStoryboard } from '@tochii/osb-sdk-js';
 
 async function main(): Promise<void> {
-  const runtime = new Runtime(640, 480);
-  try {
+  await createStoryboard({ width: 640, height: 480 }, async runtime => {
     const foreground = await runtime.layer('Foreground');
     const sprite = await foreground.createSprite('sb/dot.png', OsbOrigin.Centre, {
       x: 320,
@@ -56,9 +55,7 @@ async function main(): Promise<void> {
       groupChild: groupChildInfo.texturePath,
       discardedLayerCount,
     });
-  } finally {
-    runtime.dispose();
-  }
+  });
 }
 
 await main();

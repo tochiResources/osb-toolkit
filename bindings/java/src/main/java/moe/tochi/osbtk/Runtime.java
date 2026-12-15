@@ -24,6 +24,7 @@ public final class Runtime implements AutoCloseable {
     private final LayerAPI layer;
     private final SpriteAPI sprite;
     private final moe.tochi.osbtk.client.runtime.Audio audio;
+    private volatile boolean closed;
 
     public Runtime() {
         this(640, 480);
@@ -92,8 +93,17 @@ public final class Runtime implements AutoCloseable {
         return json;
     }
 
+    /** Whether {@link #close()} has released this runtime. */
+    public boolean isClosed() {
+        return closed;
+    }
+
     @Override
     public void close() {
+        if (closed) {
+            return;
+        }
+        closed = true;
         cleanable.clean();
     }
 

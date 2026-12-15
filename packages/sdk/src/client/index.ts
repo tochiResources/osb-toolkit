@@ -98,7 +98,14 @@ export * from '../lib/client/options';
 export * from '../lib/models';
 export type { FetchAPI } from '../lib/runtime';
 
-export { Generator, Runtime, run } from './generator';
+export {
+  createStoryboard,
+  Generator,
+  Runtime,
+  run,
+  type StoryboardCallback,
+  type StoryboardOptions,
+} from './generator';
 export * from './helpers';
 export * from './io';
 

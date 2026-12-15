@@ -3,11 +3,10 @@
 // Run from the repository root:
 //   yarn tsx examples/typescript/runtime/transactions.ts
 
-import { OsbOrigin, Runtime } from '@tochii/osb-sdk-js';
+import { OsbOrigin, createStoryboard } from '@tochii/osb-sdk-js';
 
 async function main(): Promise<void> {
-  const runtime = new Runtime(640, 480);
-  try {
+  await createStoryboard({ width: 640, height: 480 }, async runtime => {
     const foreground = await runtime.layer('Foreground');
 
     runtime.beginTransaction();
@@ -24,9 +23,7 @@ async function main(): Promise<void> {
     const generatorCommitted = await runtime.generator.commitTransaction();
 
     console.log({ rolledBack, committed, generatorRolledBack, generatorCommitted });
-  } finally {
-    runtime.dispose();
-  }
+  });
 }
 
 await main();

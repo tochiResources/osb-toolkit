@@ -62,6 +62,34 @@ int main() {
         return fail("easing: " + std::to_string(eased));
     }
 
+    int created = osbtk::sdk::create_storyboard(lib, [](osbtk::sdk::Runtime& runtime) {
+        return runtime.create_sprite("Foreground", "sb/dot.png").sprite;
+    });
+    if (created < 0) {
+        return fail("create_storyboard result");
+    }
+    osbtk::sdk::StoryboardOptions options;
+    options.width = 800.0;
+    options.height = 600.0;
+    int custom = osbtk::sdk::create_storyboard(lib, options, [](osbtk::sdk::Runtime& runtime) {
+        return runtime.sprite_count();
+    });
+    if (custom != 0) {
+        return fail("create_storyboard options");
+    }
+    bool callback_threw = false;
+    try {
+        osbtk::sdk::create_storyboard(lib, [](osbtk::sdk::Runtime& runtime) {
+            runtime.create_sprite("Foreground", "sb/throw.png");
+            throw std::runtime_error("callback failure");
+        });
+    } catch (const std::runtime_error&) {
+        callback_threw = true;
+    }
+    if (!callback_threw) {
+        return fail("create_storyboard error propagation");
+    }
+
     // M28: the 3D library reuses the storyboarding surface.
     osbtk::sdk::Scene3d scene3d(lib);
     osbtk::sdk::Beatmap reused = scene3d.parse_beatmap(

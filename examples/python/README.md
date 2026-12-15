@@ -9,9 +9,9 @@ file staging and host helpers live in
 
 ## Storyboard
 
-| File                                                        | What it shows                                                                                                                                                                             |
-| ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`simple_storyboard.py`](./storyboard/simple_storyboard.py) | A runnable minimal storyboard: generator subclass, layers, sprites, typed animation/sample handles, commands, loop/trigger groups, nested groups, diagnostics, `.osb` export and parsing. |
+| File                                                        | What it shows                                                                                                                                                                                    |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`simple_storyboard.py`](./storyboard/simple_storyboard.py) | A runnable minimal storyboard: `create_storyboard` scope, layers, sprites, typed animation/sample handles, commands, loop/trigger groups, nested groups, diagnostics, `.osb` export and parsing. |
 
 ## Runtime
 

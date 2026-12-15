@@ -9,87 +9,92 @@
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { Easing, Generator, OsbLoopType, OsbOrigin, Parsing, osb } from '@tochii/osb-sdk-js';
+import {
+  Easing,
+  OsbLoopType,
+  OsbOrigin,
+  Parsing,
+  type Runtime,
+  createStoryboard,
+  osb,
+} from '@tochii/osb-sdk-js';
 
 import { OSU } from '../shared/helpers';
 
-class SimpleStoryboard extends Generator {
-  async generate(): Promise<void> {
-    const background = await this.getLayer('Background');
-    const backdrop = await background.createSprite('sb/bg.png', OsbOrigin.Centre, {
-      x: 320,
-      y: 240,
-    });
-    await backdrop.fade(Easing.OutQuad, 0, 800, 0, 1);
-    await backdrop.scale(Easing.OutSine, 0, 4000, 1.05, 1.0);
-    await backdrop.move(Easing.OutQuad, 0, 4000, { x: 320, y: 245 }, { x: 320, y: 235 });
+async function author(runtime: Runtime): Promise<void> {
+  const background = await runtime.layer('Background');
+  const backdrop = await background.createSprite('sb/bg.png', OsbOrigin.Centre, {
+    x: 320,
+    y: 240,
+  });
+  await backdrop.fade(Easing.OutQuad, 0, 800, 0, 1);
+  await backdrop.scale(Easing.OutSine, 0, 4000, 1.05, 1.0);
+  await backdrop.move(Easing.OutQuad, 0, 4000, { x: 320, y: 245 }, { x: 320, y: 235 });
 
-    const foreground = await this.getLayer('Foreground');
-    const title = await foreground.createSprite('sb/title.png', OsbOrigin.Centre, {
-      x: 320,
-      y: 220,
-    });
-    await title.fade(Easing.OutBack, 500, 1200, 0, 1);
-    await title.scaleVec(0, { x: 0.8, y: 0.8 });
-    await title.anchor(Easing.OutQuad, 500, 1200, { x: 0, y: 0 }, { x: 12, y: 6 });
+  const foreground = await runtime.layer('Foreground');
+  const title = await foreground.createSprite('sb/title.png', OsbOrigin.Centre, {
+    x: 320,
+    y: 220,
+  });
+  await title.fade(Easing.OutBack, 500, 1200, 0, 1);
+  await title.scaleVec(0, { x: 0.8, y: 0.8 });
+  await title.anchor(Easing.OutQuad, 500, 1200, { x: 0, y: 0 }, { x: 12, y: 6 });
 
-    // A looping pulse, then a trigger-group flash.
-    await title.startLoopGroup(1500, 3);
-    await title.fade(Easing.OutQuad, 0, 250, 1, 0.35);
-    await title.fade(Easing.InQuad, 250, 500, 0.35, 1);
-    await title.endGroup();
+  // A looping pulse, then a trigger-group flash.
+  await title.startLoopGroup(1500, 3);
+  await title.fade(Easing.OutQuad, 0, 250, 1, 0.35);
+  await title.fade(Easing.InQuad, 250, 500, 0.35, 1);
+  await title.endGroup();
 
-    await title.startTriggerGroup('Passing', 2500, 3200, 1);
-    await title.fade(Easing.None, 0, 150, 1, 0);
-    await title.fade(Easing.None, 150, 300, 0, 1);
-    await title.endGroup();
+  await title.startTriggerGroup('Passing', 2500, 3200, 1);
+  await title.fade(Easing.None, 0, 150, 1, 0);
+  await title.fade(Easing.None, 150, 300, 0, 1);
+  await title.endGroup();
 
-    // A typed animation handle plus a typed sound sample.
-    const particle = await foreground.createAnimation({
-      path: 'sb/particle.png',
-      frames: 4,
-      frameDelay: 50,
-      loopType: OsbLoopType.LoopForever,
-      origin: OsbOrigin.Centre,
-      position: { x: 160, y: 320 },
-    });
-    await particle.move(Easing.OutExpo, 0, 3000, { x: 160, y: 320 }, { x: 500, y: 120 });
-    await particle.scale(Easing.InQuad, 0, 3000, 1, 0);
-    await particle.additive(0, 3000);
-    await foreground.createSample('audio/hit.wav', 2500, 80);
+  // A typed animation handle plus a typed sound sample.
+  const particle = await foreground.createAnimation({
+    path: 'sb/particle.png',
+    frames: 4,
+    frameDelay: 50,
+    loopType: OsbLoopType.LoopForever,
+    origin: OsbOrigin.Centre,
+    position: { x: 160, y: 320 },
+  });
+  await particle.move(Easing.OutExpo, 0, 3000, { x: 160, y: 320 }, { x: 500, y: 120 });
+  await particle.scale(Easing.InQuad, 0, 3000, 1, 0);
+  await particle.additive(0, 3000);
+  await foreground.createSample('audio/hit.wav', 2500, 80);
 
-    // A nested group with a transform, reversed depth and custom indices.
-    const group = await this.getLayer('Group');
-    const child = await group.createGroup();
-    await child.reverseDepth(true);
-    await child.addIndex(3);
-    await child.addIndex(-1);
-    await child.rotate(Easing.InOutSine, 0, 1500, 0, 0.35);
-    await child.fade(Easing.OutQuad, 0, 1500, 1, 0.8);
-    const accent = await child.createSprite('sb/accent.png', OsbOrigin.Centre, {
-      x: 320,
-      y: 360,
-    });
-    await accent.command({
-      kind: 'move',
-      startTime: 0,
-      endTime: 1500,
-      easing: Easing.None,
-      start: { x: 320, y: 360 },
-      end: { x: 320, y: 300 },
-      cubicBezier: [0.42, 0, 0.58, 1],
-    });
-  }
+  // A nested group with a transform, reversed depth and custom indices.
+  const group = await runtime.layer('Group');
+  const child = await group.createGroup();
+  await child.reverseDepth(true);
+  await child.addIndex(3);
+  await child.addIndex(-1);
+  await child.rotate(Easing.InOutSine, 0, 1500, 0, 0.35);
+  await child.fade(Easing.OutQuad, 0, 1500, 1, 0.8);
+  const accent = await child.createSprite('sb/accent.png', OsbOrigin.Centre, {
+    x: 320,
+    y: 360,
+  });
+  await accent.command({
+    kind: 'move',
+    startTime: 0,
+    endTime: 1500,
+    easing: Easing.None,
+    start: { x: 320, y: 360 },
+    end: { x: 320, y: 300 },
+    cubicBezier: [0.42, 0, 0.58, 1],
+  });
 }
 
 async function main(): Promise<void> {
-  const effect = new SimpleStoryboard();
-  try {
-    await effect.generate();
+  await createStoryboard(async runtime => {
+    await author(runtime);
 
     // Inspect the live model and helper-created handles.
-    const storyboard = await effect.storyboard();
-    const spriteCount = await effect.spriteCount();
+    const storyboard = await runtime.generator.storyboard();
+    const spriteCount = await runtime.generator.spriteCount();
     const report = await osb.diagnostics.diagnoseStoryboard(storyboard);
 
     // Lossless `.osb` export from the live model.
@@ -103,8 +108,8 @@ async function main(): Promise<void> {
     // Round-trip `.osu` text through the parser/exporter, and load it into the
     // live generator context.
     const beatmap = await Parsing.parseOsu({ text: OSU });
-    const loaded = await effect.runtime.generator.loadBeatmap({ text: OSU });
-    const beatmapCount = await effect.runtime.generator.beatmapCount();
+    const loaded = await runtime.generator.loadBeatmap({ text: OSU });
+    const beatmapCount = await runtime.generator.beatmapCount();
 
     // Write the generated `.osb` with the toolkit IO surface.
     const outputPath = join(tmpdir(), 'osbtk-simple-storyboard.osb');
@@ -124,9 +129,7 @@ async function main(): Promise<void> {
       stats: exported.stats,
       bytes: osb.io.fileSize(outputPath),
     });
-  } finally {
-    effect.dispose();
-  }
+  });
 }
 
 await main();

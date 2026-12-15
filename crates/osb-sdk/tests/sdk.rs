@@ -68,6 +68,54 @@ fn drives_the_storyboard_through_the_bridge() {
 }
 
 #[test]
+fn create_storyboard_scopes_the_runtime() {
+    let storyboard = osb_sdk::create_storyboard(|runtime| {
+        let handle = runtime.create_sprite("Foreground", "sb/dot.png", OsbOrigin::Centre)?;
+        runtime.move_(
+            &handle,
+            0.0,
+            1000.0,
+            Vector2::new(0.0, 0.0),
+            Vector2::new(100.0, 0.0),
+            Easing::None,
+        )?;
+        runtime.storyboard()
+    })
+    .unwrap();
+    let foreground = storyboard
+        .layers
+        .iter()
+        .find(|layer| layer.identifier == "Foreground")
+        .expect("foreground layer");
+    assert_eq!(foreground.sprites.len(), 1);
+    assert!(!foreground.sprites[0].commands.is_empty());
+
+    let custom = osb_sdk::create_storyboard_with(
+        osb_sdk::StoryboardOptions {
+            width: 800.0,
+            height: 600.0,
+        },
+        |runtime| runtime.storyboard(),
+    )
+    .unwrap();
+    assert!(custom.layers.iter().all(|layer| layer.sprites.is_empty()));
+
+    let failed: Result<osb_sdk::models::Storyboard, _> = osb_sdk::create_storyboard(|runtime| {
+        runtime
+            .create_layer("Foreground", None)
+            .map(|_| unreachable!())
+    });
+    assert!(failed.is_err());
+
+    let panicked = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
+        let _ = osb_sdk::create_storyboard(|_runtime| -> Result<(), osb_sdk::Error> {
+            panic!("callback panic");
+        });
+    }));
+    assert!(panicked.is_err());
+}
+
+#[test]
 fn creates_layers_with_osb_layer_and_rejects_duplicates() {
     let mut runtime = Runtime::new(640.0, 480.0);
     let lyrics = runtime

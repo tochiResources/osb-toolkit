@@ -8,7 +8,7 @@ mod helpers;
 
 use helpers::{attempt, create_temp_root, describe, write_wav};
 use osb_sdk::io;
-use osb_sdk::osb_client::{Client, FftFrequencyOptions, FftOptions, Runtime};
+use osb_sdk::osb_client::{Client, FftFrequencyOptions, FftOptions};
 use serde_json::json;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -37,21 +37,23 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             .map_err(|error| error.to_string())
     });
 
-    let mut runtime = Runtime::new(640.0, 480.0);
-    let audio_frequency = attempt("Audio.getFftFrequency", || {
-        runtime
-            .audio()
-            .get_fft_frequency(FftFrequencyOptions {
-                custom_frequency: Some(800.0),
-                path: None,
-            })
-            .map_err(|error| error.to_string())
-    });
+    let summary = osb_sdk::osb_client::create_storyboard(|runtime| -> Result<serde_json::Value, Box<dyn std::error::Error>> {
+        let audio_frequency = attempt("Audio.getFftFrequency", || {
+            runtime
+                .audio()
+                .get_fft_frequency(FftFrequencyOptions {
+                    custom_frequency: Some(800.0),
+                    path: None,
+                })
+                .map_err(|error| error.to_string())
+        });
 
-    let summary = json!({
-        "audioFft": describe(&audio_fft),
-        "audioFrequency": describe(&audio_frequency),
-    });
+        let summary = json!({
+            "audioFft": describe(&audio_fft),
+            "audioFrequency": describe(&audio_frequency),
+        });
+        Ok(summary)
+    })?;
     println!("{}", serde_json::to_string_pretty(&summary)?);
 
     io::remove_dir_all(&root)?;

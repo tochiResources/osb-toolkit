@@ -8,8 +8,10 @@ parsers/command helpers, the 3D bake and the shared motion-graphics helpers.
 
 from __future__ import annotations
 
+import inspect
 import json
-from typing import Any
+from dataclasses import dataclass
+from typing import Any, Callable
 
 from osbtk import models  # noqa: F401  (re-export the generated models)
 from osbtk._native import bake3d, exec, fft, parse_osb, parse_osu, version
@@ -58,6 +60,8 @@ from osbtk.facade import Group, Layer, Sprite
 __all__ = [
     "osb",
     "Runtime",
+    "StoryboardOptions",
+    "create_storyboard",
     "Generator",
     "Group",
     "Layer",
@@ -109,6 +113,7 @@ class Runtime:
     def __init__(self, width: float = 640, height: float = 480) -> None:
         from osbtk._native import Runtime as _NativeRuntime
 
+        self._closed = False
         self._native = _NativeRuntime(width, height)
         self.bridge = lambda request: self._native.exec(json.dumps(request))
         client = ApiClient()
@@ -118,7 +123,16 @@ class Runtime:
         self.sprite = SpriteAPI(client)
         self.audio = AudioClient(AudioAPI(client))
 
+    @property
+    def closed(self) -> bool:
+        """Whether :meth:`close` has released this runtime."""
+        return self._closed
+
     def close(self) -> None:
+        """Releases the native runtime. Safe to call more than once."""
+        if self._closed:
+            return
+        self._closed = True
         self._native.close()
 
     def begin_transaction(self) -> None:
@@ -149,6 +163,55 @@ class Runtime:
 
     def __del__(self) -> None:
         self.close()
+
+
+@dataclass
+class StoryboardOptions:
+    """Global options for the runtime initialized by :func:`create_storyboard`."""
+
+    width: float = 640.0
+    height: float = 480.0
+
+
+def create_storyboard(
+    callback_or_options: Callable[[Runtime], Any] | StoryboardOptions,
+    callback: Callable[[Runtime], Any] | None = None,
+) -> Any:
+    """Creates a runtime, runs a callback with it and always closes it.
+
+    Accepts ``create_storyboard(callback)`` or
+    ``create_storyboard(options, callback)``. The runtime is closed after normal
+    completion and when the callback raises, and an awaitable callback result is
+    awaited before closing. Returns the callback's result.
+    """
+    if callable(callback_or_options):
+        options = StoryboardOptions()
+        body = callback_or_options
+    else:
+        options = callback_or_options
+        body = callback
+    if not isinstance(options, StoryboardOptions):
+        raise TypeError("create_storyboard options must be a StoryboardOptions instance")
+    if not callable(body):
+        raise TypeError("create_storyboard requires a callback function")
+
+    runtime = Runtime(options.width, options.height)
+    try:
+        result = body(runtime)
+    except BaseException:
+        runtime.close()
+        raise
+    if inspect.isawaitable(result):
+
+        async def await_result() -> Any:
+            try:
+                return await result
+            finally:
+                runtime.close()
+
+        return await_result()
+    runtime.close()
+    return result
 
 
 class Generator:

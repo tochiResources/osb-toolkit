@@ -18,62 +18,63 @@ import (
 
 func main() {
 	ctx := context.Background()
-	rt, err := clientkit.NewRuntime(640, 480)
-	if err != nil {
-		panic(err)
-	}
-	defer rt.Close()
+	err := clientkit.CreateStoryboard(func(rt *clientkit.Runtime) error {
 
-	foreground, err := rt.Layer("Foreground")
-	if err != nil {
-		panic(err)
-	}
+		foreground, err := rt.Layer("Foreground")
+		if err != nil {
+			panic(err)
+		}
 
-	if err := rt.BeginTransaction(); err != nil {
-		panic(err)
-	}
-	if _, _, err := foreground.CreateSprite(ctx, options.CreateSpriteOptions{
-		Path: "sb/temporary.png", Origin: osbtk.OSBORIGIN_CENTRE,
-	}); err != nil {
-		panic(err)
-	}
-	rolledBack, err := rt.RollbackTransaction()
-	if err != nil {
-		panic(err)
-	}
+		if err := rt.BeginTransaction(); err != nil {
+			panic(err)
+		}
+		if _, _, err := foreground.CreateSprite(ctx, options.CreateSpriteOptions{
+			Path: "sb/temporary.png", Origin: osbtk.OSBORIGIN_CENTRE,
+		}); err != nil {
+			panic(err)
+		}
+		rolledBack, err := rt.RollbackTransaction()
+		if err != nil {
+			panic(err)
+		}
 
-	if err := rt.BeginTransaction(); err != nil {
-		panic(err)
-	}
-	if _, _, err := foreground.CreateSprite(ctx, options.CreateSpriteOptions{
-		Path: "sb/committed.png", Origin: osbtk.OSBORIGIN_CENTRE,
-	}); err != nil {
-		panic(err)
-	}
-	committed, err := rt.CommitTransaction()
-	if err != nil {
-		panic(err)
-	}
+		if err := rt.BeginTransaction(); err != nil {
+			panic(err)
+		}
+		if _, _, err := foreground.CreateSprite(ctx, options.CreateSpriteOptions{
+			Path: "sb/committed.png", Origin: osbtk.OSBORIGIN_CENTRE,
+		}); err != nil {
+			panic(err)
+		}
+		committed, err := rt.CommitTransaction()
+		if err != nil {
+			panic(err)
+		}
 
-	if _, err := rt.Generator.BeginTransaction(ctx); err != nil {
-		panic(err)
-	}
-	generatorRolledBack, _, err := rt.Generator.RollbackTransaction(ctx)
-	if err != nil {
-		panic(err)
-	}
-	if _, err := rt.Generator.BeginTransaction(ctx); err != nil {
-		panic(err)
-	}
-	generatorCommitted, _, err := rt.Generator.CommitTransaction(ctx)
-	if err != nil {
-		panic(err)
-	}
+		if _, err := rt.Generator.BeginTransaction(ctx); err != nil {
+			panic(err)
+		}
+		generatorRolledBack, _, err := rt.Generator.RollbackTransaction(ctx)
+		if err != nil {
+			panic(err)
+		}
+		if _, err := rt.Generator.BeginTransaction(ctx); err != nil {
+			panic(err)
+		}
+		generatorCommitted, _, err := rt.Generator.CommitTransaction(ctx)
+		if err != nil {
+			panic(err)
+		}
 
-	shared.Print(map[string]any{
-		"rolledBack":          rolledBack,
-		"committed":           committed,
-		"generatorRolledBack": generatorRolledBack,
-		"generatorCommitted":  generatorCommitted,
+		shared.Print(map[string]any{
+			"rolledBack":          rolledBack,
+			"committed":           committed,
+			"generatorRolledBack": generatorRolledBack,
+			"generatorCommitted":  generatorCommitted,
+		})
+		return nil
 	})
+	if err != nil {
+		panic(err)
+	}
 }

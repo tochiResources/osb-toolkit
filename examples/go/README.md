@@ -14,9 +14,9 @@ Build the native library first (`cargo build -p osb-native --release` or
 
 ## Storyboard
 
-| File                                                        | Run command                                | What it shows                                                                                                                                                    |
-| ----------------------------------------------------------- | ------------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`simple_storyboard.go`](./storyboard/simple_storyboard.go) | `go run ./storyboard/simple_storyboard.go` | A runnable minimal storyboard: layers, sprites, typed animation/sample handles, commands, loop/trigger groups, nested groups, diagnostics, `.osb` export and IO. |
+| File                                                        | Run command                                | What it shows                                                                                                                                                                              |
+| ----------------------------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`simple_storyboard.go`](./storyboard/simple_storyboard.go) | `go run ./storyboard/simple_storyboard.go` | A runnable minimal storyboard: `CreateStoryboard` scope, layers, sprites, typed animation/sample handles, commands, loop/trigger groups, nested groups, diagnostics, `.osb` export and IO. |
 
 ## Runtime
 

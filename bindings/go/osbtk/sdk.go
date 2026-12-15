@@ -131,13 +131,59 @@ func (instance *Runtime) callExec(request string) (string, error) {
 	return text, nil
 }
 
-// Close frees the underlying native runtime.
+// Close frees the underlying native runtime. Safe to call more than once.
 func (instance *Runtime) Close() {
 	if instance.handle != 0 {
 		runtime.SetFinalizer(instance, nil)
 		instance.library.runtimeFree(instance.handle)
 		instance.handle = 0
 	}
+}
+
+// IsClosed reports whether Close has released the underlying native runtime.
+func (instance *Runtime) IsClosed() bool {
+	return instance.handle == 0
+}
+
+// StoryboardOptions holds the global options for the runtime initialized by
+// CreateStoryboard. Zero values use the defaults (640x480).
+type StoryboardOptions struct {
+	Width  float64
+	Height float64
+}
+
+// DefaultStoryboardOptions returns the default storyboard options (640x480).
+func DefaultStoryboardOptions() StoryboardOptions {
+	return StoryboardOptions{Width: 640, Height: 480}
+}
+
+// CreateStoryboard creates a runtime, runs callback with it and always closes
+// the runtime afterwards, including when callback returns an error or panics.
+func CreateStoryboard(callback func(*Runtime) error) error {
+	return CreateStoryboardWithOptions(DefaultStoryboardOptions(), callback)
+}
+
+// CreateStoryboardWithOptions creates a runtime with options, runs callback
+// with it and always closes the runtime afterwards, including when callback
+// returns an error or panics.
+func CreateStoryboardWithOptions(options StoryboardOptions, callback func(*Runtime) error) error {
+	if callback == nil {
+		return fmt.Errorf("osbtk: createStoryboard requires a callback")
+	}
+	width := options.Width
+	if width == 0 {
+		width = 640
+	}
+	height := options.Height
+	if height == 0 {
+		height = 480
+	}
+	instance, err := NewRuntime(width, height)
+	if err != nil {
+		return err
+	}
+	defer instance.Close()
+	return callback(instance)
 }
 
 // Generator is a storyboard generator (the StoryboardObjectGenerator

@@ -24,261 +24,262 @@ import (
 
 func main() {
 	ctx := context.Background()
-	rt, err := clientkit.NewRuntime(640, 480)
-	if err != nil {
-		panic(err)
-	}
-	defer rt.Close()
+	err := clientkit.CreateStoryboard(func(rt *clientkit.Runtime) error {
 
-	client, err := clientkit.New()
-	if err != nil {
-		panic(err)
-	}
-
-	command := func(sprite *osbRuntime.Sprite, opts options.CommandOptions) {
-		if _, err := sprite.Command(ctx, opts); err != nil {
+		client, err := clientkit.New()
+		if err != nil {
 			panic(err)
 		}
-	}
 
-	background, err := rt.Layer("Background")
-	if err != nil {
-		panic(err)
-	}
-	backdrop, _, err := background.CreateSprite(ctx, options.CreateSpriteOptions{
-		Path:     "sb/bg.png",
-		Origin:   osbtk.OSBORIGIN_CENTRE,
-		Position: &osbtk.Vector2{X: 320, Y: 240},
-	})
-	if err != nil {
-		panic(err)
-	}
-	command(backdrop, options.CommandOptions{
-		Kind: "fade", StartTime: 0, EndTime: 800, Easing: osbtk.EASING_OUT_QUAD,
-		StartValue: shared.Ptr(shared.ScalarCommandValue(0)),
-		EndValue:   shared.Ptr(shared.ScalarCommandValue(1)),
-	})
-	command(backdrop, options.CommandOptions{
-		Kind: "scale", StartTime: 0, EndTime: 4000, Easing: osbtk.EASING_OUT_SINE,
-		StartValue: shared.Ptr(shared.ScalarCommandValue(1.05)),
-		EndValue:   shared.Ptr(shared.ScalarCommandValue(1.0)),
-	})
-	command(backdrop, options.CommandOptions{
-		Kind: "move", StartTime: 0, EndTime: 4000, Easing: osbtk.EASING_OUT_QUAD,
-		StartValue: shared.Ptr(shared.VectorCommandValue(320, 245)),
-		EndValue:   shared.Ptr(shared.VectorCommandValue(320, 235)),
-	})
+		command := func(sprite *osbRuntime.Sprite, opts options.CommandOptions) {
+			if _, err := sprite.Command(ctx, opts); err != nil {
+				panic(err)
+			}
+		}
 
-	foreground, err := rt.Layer("Foreground")
-	if err != nil {
-		panic(err)
-	}
-	title, _, err := foreground.CreateSprite(ctx, options.CreateSpriteOptions{
-		Path:     "sb/title.png",
-		Origin:   osbtk.OSBORIGIN_CENTRE,
-		Position: &osbtk.Vector2{X: 320, Y: 220},
-	})
-	if err != nil {
-		panic(err)
-	}
-	command(title, options.CommandOptions{
-		Kind: "fade", StartTime: 500, EndTime: 1200, Easing: osbtk.EASING_OUT_BACK,
-		StartValue: shared.Ptr(shared.ScalarCommandValue(0)),
-		EndValue:   shared.Ptr(shared.ScalarCommandValue(1)),
-	})
-	command(title, options.CommandOptions{
-		Kind: "scaleVec", StartTime: 0, EndTime: 0, Easing: osbtk.EASING_NONE,
-		StartValue: shared.Ptr(shared.VectorCommandValue(0.8, 0.8)),
-		EndValue:   shared.Ptr(shared.VectorCommandValue(0.8, 0.8)),
-	})
-	command(title, options.CommandOptions{
-		Kind: "anchor", StartTime: 500, EndTime: 1200, Easing: osbtk.EASING_OUT_QUAD,
-		StartValue: shared.Ptr(shared.VectorCommandValue(0, 0)),
-		EndValue:   shared.Ptr(shared.VectorCommandValue(12, 6)),
-	})
+		background, err := rt.Layer("Background")
+		if err != nil {
+			panic(err)
+		}
+		backdrop, _, err := background.CreateSprite(ctx, options.CreateSpriteOptions{
+			Path:     "sb/bg.png",
+			Origin:   osbtk.OSBORIGIN_CENTRE,
+			Position: &osbtk.Vector2{X: 320, Y: 240},
+		})
+		if err != nil {
+			panic(err)
+		}
+		command(backdrop, options.CommandOptions{
+			Kind: "fade", StartTime: 0, EndTime: 800, Easing: osbtk.EASING_OUT_QUAD,
+			StartValue: shared.Ptr(shared.ScalarCommandValue(0)),
+			EndValue:   shared.Ptr(shared.ScalarCommandValue(1)),
+		})
+		command(backdrop, options.CommandOptions{
+			Kind: "scale", StartTime: 0, EndTime: 4000, Easing: osbtk.EASING_OUT_SINE,
+			StartValue: shared.Ptr(shared.ScalarCommandValue(1.05)),
+			EndValue:   shared.Ptr(shared.ScalarCommandValue(1.0)),
+		})
+		command(backdrop, options.CommandOptions{
+			Kind: "move", StartTime: 0, EndTime: 4000, Easing: osbtk.EASING_OUT_QUAD,
+			StartValue: shared.Ptr(shared.VectorCommandValue(320, 245)),
+			EndValue:   shared.Ptr(shared.VectorCommandValue(320, 235)),
+		})
 
-	if _, err := title.StartLoopGroup(ctx, options.StartLoopGroupOptions{StartTime: 1500, Count: 3}); err != nil {
-		panic(err)
-	}
-	command(title, options.CommandOptions{
-		Kind: "fade", StartTime: 0, EndTime: 250, Easing: osbtk.EASING_OUT_QUAD,
-		StartValue: shared.Ptr(shared.ScalarCommandValue(1)),
-		EndValue:   shared.Ptr(shared.ScalarCommandValue(0.35)),
-	})
-	command(title, options.CommandOptions{
-		Kind: "fade", StartTime: 250, EndTime: 500, Easing: osbtk.EASING_IN_QUAD,
-		StartValue: shared.Ptr(shared.ScalarCommandValue(0.35)),
-		EndValue:   shared.Ptr(shared.ScalarCommandValue(1)),
-	})
-	if _, err := title.EndGroup(ctx); err != nil {
-		panic(err)
-	}
+		foreground, err := rt.Layer("Foreground")
+		if err != nil {
+			panic(err)
+		}
+		title, _, err := foreground.CreateSprite(ctx, options.CreateSpriteOptions{
+			Path:     "sb/title.png",
+			Origin:   osbtk.OSBORIGIN_CENTRE,
+			Position: &osbtk.Vector2{X: 320, Y: 220},
+		})
+		if err != nil {
+			panic(err)
+		}
+		command(title, options.CommandOptions{
+			Kind: "fade", StartTime: 500, EndTime: 1200, Easing: osbtk.EASING_OUT_BACK,
+			StartValue: shared.Ptr(shared.ScalarCommandValue(0)),
+			EndValue:   shared.Ptr(shared.ScalarCommandValue(1)),
+		})
+		command(title, options.CommandOptions{
+			Kind: "scaleVec", StartTime: 0, EndTime: 0, Easing: osbtk.EASING_NONE,
+			StartValue: shared.Ptr(shared.VectorCommandValue(0.8, 0.8)),
+			EndValue:   shared.Ptr(shared.VectorCommandValue(0.8, 0.8)),
+		})
+		command(title, options.CommandOptions{
+			Kind: "anchor", StartTime: 500, EndTime: 1200, Easing: osbtk.EASING_OUT_QUAD,
+			StartValue: shared.Ptr(shared.VectorCommandValue(0, 0)),
+			EndValue:   shared.Ptr(shared.VectorCommandValue(12, 6)),
+		})
 
-	if _, err := title.StartTriggerGroup(ctx, options.StartTriggerGroupOptions{
-		Name: "Passing", StartTime: 2500, EndTime: 3200, Group: 1,
-	}); err != nil {
-		panic(err)
-	}
-	command(title, options.CommandOptions{
-		Kind: "fade", StartTime: 0, EndTime: 150, Easing: osbtk.EASING_NONE,
-		StartValue: shared.Ptr(shared.ScalarCommandValue(1)),
-		EndValue:   shared.Ptr(shared.ScalarCommandValue(0)),
-	})
-	command(title, options.CommandOptions{
-		Kind: "fade", StartTime: 150, EndTime: 300, Easing: osbtk.EASING_NONE,
-		StartValue: shared.Ptr(shared.ScalarCommandValue(0)),
-		EndValue:   shared.Ptr(shared.ScalarCommandValue(1)),
-	})
-	if _, err := title.EndGroup(ctx); err != nil {
-		panic(err)
-	}
+		if _, err := title.StartLoopGroup(ctx, options.StartLoopGroupOptions{StartTime: 1500, Count: 3}); err != nil {
+			panic(err)
+		}
+		command(title, options.CommandOptions{
+			Kind: "fade", StartTime: 0, EndTime: 250, Easing: osbtk.EASING_OUT_QUAD,
+			StartValue: shared.Ptr(shared.ScalarCommandValue(1)),
+			EndValue:   shared.Ptr(shared.ScalarCommandValue(0.35)),
+		})
+		command(title, options.CommandOptions{
+			Kind: "fade", StartTime: 250, EndTime: 500, Easing: osbtk.EASING_IN_QUAD,
+			StartValue: shared.Ptr(shared.ScalarCommandValue(0.35)),
+			EndValue:   shared.Ptr(shared.ScalarCommandValue(1)),
+		})
+		if _, err := title.EndGroup(ctx); err != nil {
+			panic(err)
+		}
 
-	particle, _, err := foreground.CreateAnimation(ctx, options.CreateAnimationOptions{
-		Path:       "sb/particle.png",
-		Frames:     4,
-		FrameDelay: 50,
-		LoopType:   osbtk.OSBLOOPTYPE_LOOP_FOREVER,
-		Origin:     osbtk.OSBORIGIN_CENTRE,
-		Position:   osbtk.Vector2{X: 160, Y: 320},
-	})
-	if err != nil {
-		panic(err)
-	}
-	particleInfo, _, err := particle.Info(ctx)
-	if err != nil {
-		panic(err)
-	}
-	particleRuntime := rt.Sprite(particleInfo.Layer, particleInfo.Sprite)
-	command(particleRuntime, options.CommandOptions{
-		Kind: "move", StartTime: 0, EndTime: 3000, Easing: osbtk.EASING_OUT_EXPO,
-		StartValue: shared.Ptr(shared.VectorCommandValue(160, 320)),
-		EndValue:   shared.Ptr(shared.VectorCommandValue(500, 120)),
-	})
-	command(particleRuntime, options.CommandOptions{
-		Kind: "scale", StartTime: 0, EndTime: 3000, Easing: osbtk.EASING_IN_QUAD,
-		StartValue: shared.Ptr(shared.ScalarCommandValue(1)),
-		EndValue:   shared.Ptr(shared.ScalarCommandValue(0)),
-	})
-	command(particleRuntime, options.CommandOptions{
-		Kind: "additive", StartTime: 0, EndTime: 3000, Easing: osbtk.EASING_NONE,
-		StartValue: shared.Ptr(shared.ScalarCommandValue(1)),
-		EndValue:   shared.Ptr(shared.ScalarCommandValue(1)),
-	})
-	if _, _, err := foreground.CreateSample(ctx, options.CreateSampleOptions{
-		Path: "audio/hit.wav", Time: 2500, Volume: shared.Ptr(80.0),
-	}); err != nil {
-		panic(err)
-	}
+		if _, err := title.StartTriggerGroup(ctx, options.StartTriggerGroupOptions{
+			Name: "Passing", StartTime: 2500, EndTime: 3200, Group: 1,
+		}); err != nil {
+			panic(err)
+		}
+		command(title, options.CommandOptions{
+			Kind: "fade", StartTime: 0, EndTime: 150, Easing: osbtk.EASING_NONE,
+			StartValue: shared.Ptr(shared.ScalarCommandValue(1)),
+			EndValue:   shared.Ptr(shared.ScalarCommandValue(0)),
+		})
+		command(title, options.CommandOptions{
+			Kind: "fade", StartTime: 150, EndTime: 300, Easing: osbtk.EASING_NONE,
+			StartValue: shared.Ptr(shared.ScalarCommandValue(0)),
+			EndValue:   shared.Ptr(shared.ScalarCommandValue(1)),
+		})
+		if _, err := title.EndGroup(ctx); err != nil {
+			panic(err)
+		}
 
-	group, err := rt.Layer("Group")
-	if err != nil {
-		panic(err)
-	}
-	child, _, err := group.CreateGroup(ctx)
-	if err != nil {
-		panic(err)
-	}
-	if _, err := child.Command(ctx, options.GroupCommandOptions{
-		Kind:       "rotate",
-		StartTime:  0,
-		EndTime:    1500,
-		Easing:     osbtk.EASING_NONE,
-		StartValue: shared.Ptr(shared.ScalarCommandValue(0)),
-		EndValue:   shared.Ptr(shared.ScalarCommandValue(0.35)),
-	}); err != nil {
-		panic(err)
-	}
-	if _, err := child.ReverseDepth(ctx, options.GroupReverseDepthOptions{Value: true}); err != nil {
-		panic(err)
-	}
-	if _, err := child.AddIndex(ctx, options.GroupAddIndexOptions{Index: 3}); err != nil {
-		panic(err)
-	}
-	if _, err := child.AddIndex(ctx, options.GroupAddIndexOptions{Index: -1}); err != nil {
-		panic(err)
-	}
-	accent, _, err := child.CreateSprite(ctx, options.CreateSpriteOptions{
-		Path:     "sb/accent.png",
-		Origin:   osbtk.OSBORIGIN_CENTRE,
-		Position: &osbtk.Vector2{X: 320, Y: 360},
+		particle, _, err := foreground.CreateAnimation(ctx, options.CreateAnimationOptions{
+			Path:       "sb/particle.png",
+			Frames:     4,
+			FrameDelay: 50,
+			LoopType:   osbtk.OSBLOOPTYPE_LOOP_FOREVER,
+			Origin:     osbtk.OSBORIGIN_CENTRE,
+			Position:   osbtk.Vector2{X: 160, Y: 320},
+		})
+		if err != nil {
+			panic(err)
+		}
+		particleInfo, _, err := particle.Info(ctx)
+		if err != nil {
+			panic(err)
+		}
+		particleRuntime := rt.Sprite(particleInfo.Layer, particleInfo.Sprite)
+		command(particleRuntime, options.CommandOptions{
+			Kind: "move", StartTime: 0, EndTime: 3000, Easing: osbtk.EASING_OUT_EXPO,
+			StartValue: shared.Ptr(shared.VectorCommandValue(160, 320)),
+			EndValue:   shared.Ptr(shared.VectorCommandValue(500, 120)),
+		})
+		command(particleRuntime, options.CommandOptions{
+			Kind: "scale", StartTime: 0, EndTime: 3000, Easing: osbtk.EASING_IN_QUAD,
+			StartValue: shared.Ptr(shared.ScalarCommandValue(1)),
+			EndValue:   shared.Ptr(shared.ScalarCommandValue(0)),
+		})
+		command(particleRuntime, options.CommandOptions{
+			Kind: "additive", StartTime: 0, EndTime: 3000, Easing: osbtk.EASING_NONE,
+			StartValue: shared.Ptr(shared.ScalarCommandValue(1)),
+			EndValue:   shared.Ptr(shared.ScalarCommandValue(1)),
+		})
+		if _, _, err := foreground.CreateSample(ctx, options.CreateSampleOptions{
+			Path: "audio/hit.wav", Time: 2500, Volume: shared.Ptr(80.0),
+		}); err != nil {
+			panic(err)
+		}
+
+		group, err := rt.Layer("Group")
+		if err != nil {
+			panic(err)
+		}
+		child, _, err := group.CreateGroup(ctx)
+		if err != nil {
+			panic(err)
+		}
+		if _, err := child.Command(ctx, options.GroupCommandOptions{
+			Kind:       "rotate",
+			StartTime:  0,
+			EndTime:    1500,
+			Easing:     osbtk.EASING_NONE,
+			StartValue: shared.Ptr(shared.ScalarCommandValue(0)),
+			EndValue:   shared.Ptr(shared.ScalarCommandValue(0.35)),
+		}); err != nil {
+			panic(err)
+		}
+		if _, err := child.ReverseDepth(ctx, options.GroupReverseDepthOptions{Value: true}); err != nil {
+			panic(err)
+		}
+		if _, err := child.AddIndex(ctx, options.GroupAddIndexOptions{Index: 3}); err != nil {
+			panic(err)
+		}
+		if _, err := child.AddIndex(ctx, options.GroupAddIndexOptions{Index: -1}); err != nil {
+			panic(err)
+		}
+		accent, _, err := child.CreateSprite(ctx, options.CreateSpriteOptions{
+			Path:     "sb/accent.png",
+			Origin:   osbtk.OSBORIGIN_CENTRE,
+			Position: &osbtk.Vector2{X: 320, Y: 360},
+		})
+		if err != nil {
+			panic(err)
+		}
+		command(accent, options.CommandOptions{
+			Kind: "move", StartTime: 0, EndTime: 1500, Easing: osbtk.EASING_NONE,
+			StartValue:  shared.Ptr(shared.VectorCommandValue(320, 360)),
+			EndValue:    shared.Ptr(shared.VectorCommandValue(320, 300)),
+			CubicBezier: osbtk.NewCubicBezierEasing(0.42, 0, 0.58, 1),
+		})
+
+		storyboard, _, err := rt.Generator.Storyboard(ctx)
+		if err != nil {
+			panic(err)
+		}
+		spriteCount, _, err := rt.Generator.SpriteCount(ctx)
+		if err != nil {
+			panic(err)
+		}
+		report, _, err := client.Diagnostics.DiagnoseStoryboard(ctx, options.DiagnoseStoryboardOptions{
+			Storyboard: *storyboard,
+		})
+		if err != nil {
+			panic(err)
+		}
+
+		var exportSettings osbtk.ExportSettingsInput
+		exportSettings.SetUseFloatForTime(false)
+		exportSettings.SetNumberPrecision(3)
+		optimized, _, err := client.Optimize.OptimizeStoryboard(ctx, options.OptimizeStoryboardOptions{
+			Storyboard:     *storyboard,
+			Options:        osbtk.OptimizeOptionsInput{},
+			ExportSettings: &exportSettings,
+		})
+		if err != nil {
+			panic(err)
+		}
+		parsed, _, err := client.Parsing.ParseOsb(ctx, options.TextOptions{Text: optimized.Osb})
+		if err != nil {
+			panic(err)
+		}
+
+		beatmap, _, err := client.Parsing.ParseOsu(ctx, options.TextOptions{Text: shared.OSU})
+		if err != nil {
+			panic(err)
+		}
+		loaded, _, err := rt.Generator.LoadBeatmap(ctx, options.TextOptions{Text: shared.OSU})
+		if err != nil {
+			panic(err)
+		}
+		beatmapCount, _, err := rt.Generator.BeatmapCount(ctx)
+		if err != nil {
+			panic(err)
+		}
+
+		root := shared.CreateTempRoot("simple-storyboard")
+		defer shared.RemoveDirAll(root)
+		outputPath := filepath.Join(root, "output.osb")
+		if err := shared.WriteText(outputPath, optimized.Osb); err != nil {
+			panic(err)
+		}
+		fileInfo, err := os.Stat(outputPath)
+		if err != nil {
+			panic(err)
+		}
+
+		shared.Print(map[string]any{
+			"outputPath":       outputPath,
+			"sprites":          spriteCount,
+			"parsedSprites":    parsed.SpriteCount,
+			"parsedBeatmap":    beatmap.AudioFilename,
+			"loadedHitObjects": loaded.HitObjects,
+			"beatmapCount":     beatmapCount,
+			"diagnostics": map[string]any{
+				"errors":   report.ErrorCount,
+				"warnings": report.WarningCount,
+			},
+			"stats": optimized.Stats,
+			"bytes": fileInfo.Size(),
+		})
+		return nil
 	})
 	if err != nil {
 		panic(err)
 	}
-	command(accent, options.CommandOptions{
-		Kind: "move", StartTime: 0, EndTime: 1500, Easing: osbtk.EASING_NONE,
-		StartValue:  shared.Ptr(shared.VectorCommandValue(320, 360)),
-		EndValue:    shared.Ptr(shared.VectorCommandValue(320, 300)),
-		CubicBezier: osbtk.NewCubicBezierEasing(0.42, 0, 0.58, 1),
-	})
-
-	storyboard, _, err := rt.Generator.Storyboard(ctx)
-	if err != nil {
-		panic(err)
-	}
-	spriteCount, _, err := rt.Generator.SpriteCount(ctx)
-	if err != nil {
-		panic(err)
-	}
-	report, _, err := client.Diagnostics.DiagnoseStoryboard(ctx, options.DiagnoseStoryboardOptions{
-		Storyboard: *storyboard,
-	})
-	if err != nil {
-		panic(err)
-	}
-
-	var exportSettings osbtk.ExportSettingsInput
-	exportSettings.SetUseFloatForTime(false)
-	exportSettings.SetNumberPrecision(3)
-	optimized, _, err := client.Optimize.OptimizeStoryboard(ctx, options.OptimizeStoryboardOptions{
-		Storyboard:     *storyboard,
-		Options:        osbtk.OptimizeOptionsInput{},
-		ExportSettings: &exportSettings,
-	})
-	if err != nil {
-		panic(err)
-	}
-	parsed, _, err := client.Parsing.ParseOsb(ctx, options.TextOptions{Text: optimized.Osb})
-	if err != nil {
-		panic(err)
-	}
-
-	beatmap, _, err := client.Parsing.ParseOsu(ctx, options.TextOptions{Text: shared.OSU})
-	if err != nil {
-		panic(err)
-	}
-	loaded, _, err := rt.Generator.LoadBeatmap(ctx, options.TextOptions{Text: shared.OSU})
-	if err != nil {
-		panic(err)
-	}
-	beatmapCount, _, err := rt.Generator.BeatmapCount(ctx)
-	if err != nil {
-		panic(err)
-	}
-
-	root := shared.CreateTempRoot("simple-storyboard")
-	defer shared.RemoveDirAll(root)
-	outputPath := filepath.Join(root, "output.osb")
-	if err := shared.WriteText(outputPath, optimized.Osb); err != nil {
-		panic(err)
-	}
-	fileInfo, err := os.Stat(outputPath)
-	if err != nil {
-		panic(err)
-	}
-
-	shared.Print(map[string]any{
-		"outputPath":       outputPath,
-		"sprites":          spriteCount,
-		"parsedSprites":    parsed.SpriteCount,
-		"parsedBeatmap":    beatmap.AudioFilename,
-		"loadedHitObjects": loaded.HitObjects,
-		"beatmapCount":     beatmapCount,
-		"diagnostics": map[string]any{
-			"errors":   report.ErrorCount,
-			"warnings": report.WarningCount,
-		},
-		"stats": optimized.Stats,
-		"bytes": fileInfo.Size(),
-	})
 }

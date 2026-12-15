@@ -10,6 +10,47 @@ use crate::models::{
     SpriteCountResult, SpriteInfo, SpriteState, Vector2,
 };
 
+/// Global options for the runtime initialized by [`create_storyboard`].
+#[derive(Clone, Copy, Debug)]
+pub struct StoryboardOptions {
+    /// The storyboard width in pixels (default `640`).
+    pub width: f64,
+    /// The storyboard height in pixels (default `480`).
+    pub height: f64,
+}
+
+impl Default for StoryboardOptions {
+    fn default() -> Self {
+        StoryboardOptions {
+            width: 640.0,
+            height: 480.0,
+        }
+    }
+}
+
+/// Creates a runtime, runs `callback` with it and drops the runtime afterwards,
+/// including when the callback returns an error or panics. Returns the
+/// callback's result.
+pub fn create_storyboard<T, E, F>(callback: F) -> Result<T, E>
+where
+    E: From<Error>,
+    F: FnOnce(&mut Runtime) -> Result<T, E>,
+{
+    create_storyboard_with(StoryboardOptions::default(), callback)
+}
+
+/// Creates a runtime with `options`, runs `callback` with it and drops the
+/// runtime afterwards, including when the callback returns an error or panics.
+/// Returns the callback's result.
+pub fn create_storyboard_with<T, E, F>(options: StoryboardOptions, callback: F) -> Result<T, E>
+where
+    E: From<Error>,
+    F: FnOnce(&mut Runtime) -> Result<T, E>,
+{
+    let mut runtime = Runtime::new(options.width as f32, options.height as f32);
+    callback(&mut runtime)
+}
+
 /// A live storyboard runtime bound to the native engine.
 pub struct Runtime {
     inner: osb_native::OsbTKRuntime,

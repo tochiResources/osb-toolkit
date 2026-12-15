@@ -19,6 +19,7 @@ import {
   CoreKeyframe,
   CoreOrigin,
   CoreTimeline,
+  createStoryboard,
   Curve,
   CurveKind,
   CubicBezierEasing,
@@ -126,6 +127,52 @@ describe('@tochii/osb-sdk-js', () => {
     } finally {
       runtime.dispose();
     }
+  });
+
+  it('scopes a runtime with createStoryboard and disposes it automatically', async () => {
+    let captured: Runtime | undefined;
+    const storyboard = await createStoryboard(async runtime => {
+      captured = runtime;
+      expect(runtime).toBeInstanceOf(Runtime);
+      const layer = await runtime.layer('Foreground');
+      await layer.createSprite('sb/dot.png', OsbOrigin.Centre);
+      return runtime.generator.storyboard();
+    });
+    expect(
+      storyboard.layers.find(layer => layer.identifier === 'Foreground')?.sprites
+    ).toHaveLength(1);
+    expect(captured?.isDisposed).toBe(true);
+
+    const custom = await createStoryboard({ width: 800, height: 600 }, async runtime => {
+      captured = runtime;
+      await (await runtime.layer('Foreground')).createSprite('sb/custom.png', OsbOrigin.Centre);
+      // A manual dispose inside the callback is harmless; the helper disposes again.
+      runtime.dispose();
+      return runtime.isDisposed;
+    });
+    expect(custom).toBe(true);
+    expect(captured?.isDisposed).toBe(true);
+  });
+
+  it('disposes the runtime when a createStoryboard callback throws or rejects', async () => {
+    let syncRuntime: Runtime | undefined;
+    await expect(
+      createStoryboard(runtime => {
+        syncRuntime = runtime;
+        throw new Error('sync failure');
+      })
+    ).rejects.toThrow('sync failure');
+    expect(syncRuntime?.isDisposed).toBe(true);
+
+    let asyncRuntime: Runtime | undefined;
+    await expect(
+      createStoryboard({ width: 640, height: 480 }, async runtime => {
+        asyncRuntime = runtime;
+        await runtime.layer('Foreground');
+        throw new Error('async failure');
+      })
+    ).rejects.toThrow('async failure');
+    expect(asyncRuntime?.isDisposed).toBe(true);
   });
 
   it('accepts inline and amplified cubic-bezier command easings', async () => {

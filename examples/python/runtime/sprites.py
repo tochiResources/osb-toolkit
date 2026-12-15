@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from shared.helpers import runtime_layer
 
-from osbtk import Runtime
+from osbtk import Runtime, StoryboardOptions, create_storyboard
 from osbtk.client.options import (
     CommandOptions,
     CreateSpriteOptions,
@@ -37,8 +37,8 @@ from osbtk.models import (
 
 
 def main() -> None:
-    runtime = Runtime(640, 480)
-    try:
+
+    def author(runtime: Runtime) -> None:
         foreground = runtime_layer(runtime, "Foreground")
         sprite = foreground.create_sprite(
             CreateSpriteOptions(
@@ -151,8 +151,8 @@ def main() -> None:
                 "flipVAt": sampled.flip_v,
             }
         )
-    finally:
-        runtime.close()
+
+    create_storyboard(StoryboardOptions(width=640, height=480), author)
 
 
 if __name__ == "__main__":

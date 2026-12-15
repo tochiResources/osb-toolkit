@@ -108,6 +108,22 @@ type storyboardingLib struct {
 // stateless origin/screen-bound queries.
 var Storyboarding = storyboardingLib{}
 
+// CreateStoryboard creates a runtime, runs callback with it and always closes
+// the runtime afterwards, including when callback returns an error or panics.
+func (storyboardingLib) CreateStoryboard(callback func(*Runtime) error) error {
+	return CreateStoryboard(callback)
+}
+
+// CreateStoryboardWithOptions creates a runtime with options, runs callback
+// with it and always closes the runtime afterwards, including when callback
+// returns an error or panics.
+func (storyboardingLib) CreateStoryboardWithOptions(
+	options StoryboardOptions,
+	callback func(*Runtime) error,
+) error {
+	return CreateStoryboardWithOptions(options, callback)
+}
+
 // ParseOsu parses a `.osu` beatmap into the typed model.
 func (storyboardingLib) ParseOsu(text string) (*Beatmap, error) {
 	return decodeBridge[*Beatmap](map[string]any{"op": "Parsing.parseOsu", "text": text})

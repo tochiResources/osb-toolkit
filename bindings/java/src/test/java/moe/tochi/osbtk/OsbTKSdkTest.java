@@ -117,6 +117,49 @@ class OsbTKSdkTest {
     }
 
     @Test
+    void createStoryboardScopesAndClosesTheRuntime() throws Exception {
+        Runtime[] captured = new Runtime[1];
+        Storyboard storyboard =
+                osb.Storyboarding.createStoryboard(
+                        runtime -> {
+                            captured[0] = runtime;
+                            new Layer(
+                                            runtime.layer(),
+                                            runtime.sprite(),
+                                            runtime.generator().layerHandle("Foreground"))
+                                    .createSprite("sb/dot.png", OsbOrigin.CENTRE);
+                        });
+        assertTrue(storyboard.getLayers().stream().anyMatch(layer -> layer.getIdentifier().equals("Foreground")));
+        assertTrue(captured[0].isClosed());
+
+        Runtime[] custom = new Runtime[1];
+        Storyboard customStoryboard =
+                osb.Storyboarding.createStoryboard(
+                        StoryboardOptions.builder().width(800).height(600).build(),
+                        runtime -> {
+                            custom[0] = runtime;
+                            new Layer(
+                                            runtime.layer(),
+                                            runtime.sprite(),
+                                            runtime.generator().layerHandle("Foreground"))
+                                    .createSprite("sb/custom.png", OsbOrigin.CENTRE);
+                        });
+        assertTrue(customStoryboard.getLayers().stream().anyMatch(layer -> layer.getIdentifier().equals("Foreground")));
+        assertTrue(custom[0].isClosed());
+
+        Runtime[] throwing = new Runtime[1];
+        assertThrows(
+                IllegalStateException.class,
+                () ->
+                        osb.Storyboarding.createStoryboard(
+                                runtime -> {
+                                    throwing[0] = runtime;
+                                    throw new IllegalStateException("callback failure");
+                                }));
+        assertTrue(throwing[0].isClosed());
+    }
+
+    @Test
     void createsLayersWithOsbLayerAndRejectsDuplicates() throws Exception {
         try (Runtime runtime = new Runtime()) {
             int created = runtime

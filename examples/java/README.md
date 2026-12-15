@@ -7,9 +7,9 @@ live in [`shared/Examples.java`](./shared/Examples.java).
 
 ## Storyboard
 
-| File                                                          | What it shows                                                                                                                                                                                 |
-| ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`SimpleStoryboard.java`](./storyboard/SimpleStoryboard.java) | A runnable minimal storyboard: generator subclass, layers, sprites, typed animation/sample handles, commands, loop/trigger groups, nested groups, diagnostics, `.osb` export and file output. |
+| File                                                          | What it shows                                                                                                                                                                                       |
+| ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`SimpleStoryboard.java`](./storyboard/SimpleStoryboard.java) | A runnable minimal storyboard: `createStoryboard` scope, layers, sprites, typed animation/sample handles, commands, loop/trigger groups, nested groups, diagnostics, `.osb` export and file output. |
 
 ## Runtime
 

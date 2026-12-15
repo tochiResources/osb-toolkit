@@ -136,27 +136,33 @@ struct per request and one client per tag.
   \`osb_client::Runtime\`, which owns the hand-written \`Runtime\`.
 - \`Audio::fft\` works without a runtime; \`Runtime::audio()\` binds the same
   client to a runtime for \`get_fft\` and \`audio_duration\`.
+- \`osb_client::create_storyboard\` / \`create_storyboard_with\` run a callback with
+  a live runtime and drop it afterwards, including on errors and panics.
 
 \`\`\`rust
 use osb_sdk::osb_client::*;
 use osb_sdk::models;
 
-let mut runtime = Runtime::new(640.0, 480.0);
-let mut layer = runtime.layer("Foreground")?;
-let mut sprite = layer.create_sprite(CreateSpriteOptions {
-    path: "sb/dot.png".to_string(),
-    origin: models::OsbOrigin::Centre,
-    position: None,
-    layer: None,
-})?;
-sprite.command(CommandOptions {
-    kind: "move".to_string(),
-    start_time: 0.0,
-    end_time: 1000.0,
-    easing: models::Easing::None,
-    start: Some(serde_json::json!({ "x": 0.0, "y": 0.0 })),
-    end: Some(serde_json::json!({ "x": 100.0, "y": 0.0 })),
-    parameter: None,
+let storyboard = osb_sdk::osb_client::create_storyboard(|runtime| {
+    let mut layer = runtime.layer("Foreground")?;
+    let mut sprite = layer.create_sprite(CreateSpriteOptions {
+        path: "sb/dot.png".to_string(),
+        origin: models::OsbOrigin::Centre,
+        position: None,
+        layer: None,
+    })?;
+    sprite.command(CommandOptions {
+        kind: "move".to_string(),
+        start_time: 0.0,
+        end_time: 1000.0,
+        easing: models::Easing::None,
+        start: Some(serde_json::json!({ "x": 0.0, "y": 0.0 })),
+        end: Some(serde_json::json!({ "x": 100.0, "y": 0.0 })),
+        parameter: None,
+    })?;
+    drop(sprite);
+    drop(layer);
+    runtime.generator().storyboard()
 })?;
 \`\`\`
 `;
@@ -176,15 +182,18 @@ const cppDoc = `# C++ osb_client header
   values stay JSON strings (command \`start_json\`/\`end_json\`, helper
   \`input_json\` and the \`Scene3d.generate\` scene \`input_json\`).
 - Optional fields are \`std::optional\` where the contract makes them optional.
+- \`osbtk::osb_client::create_storyboard\` runs a callback with a live runtime and
+  destroys it afterwards, including when the callback throws.
 
 \`\`\`cpp
 osbtk::Library library(path);
-osbtk::osb_client::Runtime runtime(library);
-osbtk::osb_client::Layer layer = runtime.layer("Foreground");
-osbtk::osb_client::Sprite sprite =
-    layer.create_sprite({"sb/dot.png", osbtk::sdk::OsbOrigin::Centre});
-sprite.command(
-    {"move", 0.0, 1000.0, "None", R"({"x":0,"y":0})", R"({"x":100,"y":0})", ""});
+osbtk::osb_client::create_storyboard(library, [](osbtk::osb_client::Runtime& runtime) {
+    osbtk::osb_client::Layer layer = runtime.layer("Foreground");
+    osbtk::osb_client::Sprite sprite =
+        layer.create_sprite({"sb/dot.png", osbtk::sdk::OsbOrigin::Centre});
+    sprite.command(
+        {"move", 0.0, 1000.0, "None", R"({"x":0,"y":0})", R"({"x":100,"y":0})", ""});
+});
 \`\`\`
 `;
 

@@ -13,13 +13,16 @@
   values stay JSON strings (command `start_json`/`end_json`, helper
   `input_json` and the `Scene3d.generate` scene `input_json`).
 - Optional fields are `std::optional` where the contract makes them optional.
+- `osbtk::osb_client::create_storyboard` runs a callback with a live runtime and
+  destroys it afterwards, including when the callback throws.
 
 ```cpp
 osbtk::Library library(path);
-osbtk::osb_client::Runtime runtime(library);
-osbtk::osb_client::Layer layer = runtime.layer("Foreground");
-osbtk::osb_client::Sprite sprite =
-    layer.create_sprite({"sb/dot.png", osbtk::sdk::OsbOrigin::Centre});
-sprite.command(
-    {"move", 0.0, 1000.0, "None", R"({"x":0,"y":0})", R"({"x":100,"y":0})", ""});
+osbtk::osb_client::create_storyboard(library, [](osbtk::osb_client::Runtime& runtime) {
+    osbtk::osb_client::Layer layer = runtime.layer("Foreground");
+    osbtk::osb_client::Sprite sprite =
+        layer.create_sprite({"sb/dot.png", osbtk::sdk::OsbOrigin::Centre});
+    sprite.command(
+        {"move", 0.0, 1000.0, "None", R"({"x":0,"y":0})", R"({"x":100,"y":0})", ""});
+});
 ```

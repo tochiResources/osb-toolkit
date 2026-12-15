@@ -33,6 +33,7 @@ import {
  */
 export class Runtime {
   private readonly handle: native.Runtime;
+  private disposed = false;
 
   /** The osbClient generator client bound to this runtime. */
   readonly generator: GeneratorClient;
@@ -115,8 +116,17 @@ export class Runtime {
     return value;
   }
 
-  /** Releases the underlying native runtime. */
+  /** Whether {@link dispose} has released this runtime. */
+  get isDisposed(): boolean {
+    return this.disposed;
+  }
+
+  /** Releases the underlying native runtime. Safe to call more than once. */
   dispose(): void {
+    if (this.disposed) {
+      return;
+    }
+    this.disposed = true;
     runtimeFinalizer.unregister(this);
     this.handle.dispose();
   }
@@ -124,6 +134,46 @@ export class Runtime {
 
 /** Releases a runtime's native handle if `dispose()` was never called. */
 const runtimeFinalizer = new FinalizationRegistry<native.Runtime>(handle => handle.dispose());
+
+/** Global options for the runtime initialized by {@link createStoryboard}. */
+export interface StoryboardOptions {
+  /** The storyboard width in pixels (default `640`). */
+  width?: number;
+  /** The storyboard height in pixels (default `480`). */
+  height?: number;
+}
+
+/** A callback that authors against a live runtime before it is disposed. */
+export type StoryboardCallback<T> = (runtime: Runtime) => T | Promise<T>;
+
+/**
+ * Creates a runtime, runs `callback` with it and always disposes the runtime
+ * afterwards, including when the callback throws or rejects. Returns the
+ * callback's result so the built model (or another derived value) can escape
+ * the scope; pass `options` to set the global runtime options such as the
+ * storyboard resolution.
+ */
+export function createStoryboard<T>(callback: StoryboardCallback<T>): Promise<T>;
+export function createStoryboard<T>(
+  options: StoryboardOptions,
+  callback: StoryboardCallback<T>
+): Promise<T>;
+export async function createStoryboard<T>(
+  optionsOrCallback: StoryboardOptions | StoryboardCallback<T>,
+  maybeCallback?: StoryboardCallback<T>
+): Promise<T> {
+  const callback = typeof optionsOrCallback === 'function' ? optionsOrCallback : maybeCallback;
+  if (typeof callback !== 'function') {
+    throw new TypeError('createStoryboard requires a callback function');
+  }
+  const options = typeof optionsOrCallback === 'function' ? {} : (optionsOrCallback ?? {});
+  const runtime = new Runtime(options.width, options.height);
+  try {
+    return await callback(runtime);
+  } finally {
+    runtime.dispose();
+  }
+}
 
 /**
  * A storyboard generator (the `StoryboardObjectGenerator` equivalent).

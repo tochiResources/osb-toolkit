@@ -3,6 +3,8 @@ package osbtk
 import (
 	"context"
 	"encoding/json"
+	"errors"
+	"fmt"
 	"testing"
 )
 
@@ -116,6 +118,82 @@ func TestRuntime(t *testing.T) {
 	}
 	if !state.FlipH || !state.FlipV {
 		t.Fatalf("state flips: %v/%v", state.FlipH, state.FlipV)
+	}
+}
+
+func TestCreateStoryboardScopesAndClosesRuntime(t *testing.T) {
+	var captured *Runtime
+	err := CreateStoryboard(func(instance *Runtime) error {
+		captured = instance
+		request := CreateSpriteRequest{Path: "sb/dot.png", Origin: OSBORIGIN_CENTRE}
+		request.SetLayer("Foreground")
+		handle, _, err := instance.Layer().CreateSprite(context.Background()).
+			CreateSpriteRequest(request).
+			Execute()
+		if err != nil {
+			return err
+		}
+		state, _, err := instance.Sprite().StateAt(context.Background()).
+			SpriteTimeRequest(SpriteTimeRequest{Layer: handle.Layer, Sprite: handle.Sprite, Time: 0}).
+			Execute()
+		if err != nil {
+			return err
+		}
+		if state == nil {
+			t.Fatal("nil sprite state")
+		}
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !captured.IsClosed() {
+		t.Fatal("runtime was not closed after createStoryboard")
+	}
+
+	var withOptions *Runtime
+	err = CreateStoryboardWithOptions(StoryboardOptions{Width: 800, Height: 600}, func(instance *Runtime) error {
+		withOptions = instance
+		return nil
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !withOptions.IsClosed() {
+		t.Fatal("runtime was not closed after CreateStoryboardWithOptions")
+	}
+
+	var thrown *Runtime
+	sentinel := fmt.Errorf("callback failure")
+	err = CreateStoryboard(func(instance *Runtime) error {
+		thrown = instance
+		return sentinel
+	})
+	if !errors.Is(err, sentinel) {
+		t.Fatalf("callback error: %v", err)
+	}
+	if !thrown.IsClosed() {
+		t.Fatal("runtime was not closed after callback error")
+	}
+
+	var panicked *Runtime
+	recovered := false
+	func() {
+		defer func() {
+			if recover() != nil {
+				recovered = true
+			}
+		}()
+		_ = CreateStoryboard(func(instance *Runtime) error {
+			panicked = instance
+			panic("callback panic")
+		})
+	}()
+	if !recovered {
+		t.Fatal("callback panic did not propagate")
+	}
+	if panicked == nil || !panicked.IsClosed() {
+		t.Fatal("runtime was not closed after callback panic")
 	}
 }
 

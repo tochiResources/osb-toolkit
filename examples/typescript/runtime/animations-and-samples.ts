@@ -3,11 +3,17 @@
 // Run from the repository root:
 //   yarn tsx examples/typescript/runtime/animations-and-samples.ts
 
-import { Animation, OsbLoopType, OsbOrigin, Runtime, Sample, Sprite } from '@tochii/osb-sdk-js';
+import {
+  Animation,
+  OsbLoopType,
+  OsbOrigin,
+  createStoryboard,
+  Sample,
+  Sprite,
+} from '@tochii/osb-sdk-js';
 
 async function main(): Promise<void> {
-  const runtime = new Runtime(640, 480);
-  try {
+  await createStoryboard({ width: 640, height: 480 }, async runtime => {
     const foreground = await runtime.layer('Foreground');
 
     const animation = await foreground.createAnimation({
@@ -47,9 +53,7 @@ async function main(): Promise<void> {
       sample: { info: sampleInfo.path, line: sampleLine },
       guards,
     });
-  } finally {
-    runtime.dispose();
-  }
+  });
 }
 
 await main();

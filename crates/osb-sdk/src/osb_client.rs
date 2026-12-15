@@ -2019,6 +2019,31 @@ impl Runtime {
     }
 }
 
+/// Creates an osb_client runtime, runs `callback` with it and drops the runtime
+/// afterwards, including when the callback returns an error or panics.
+pub fn create_storyboard<T, E, F>(callback: F) -> Result<T, E>
+where
+    E: From<Error>,
+    F: FnOnce(&mut Runtime) -> Result<T, E>,
+{
+    create_storyboard_with(crate::StoryboardOptions::default(), callback)
+}
+
+/// Creates an osb_client runtime with `options`, runs `callback` with it and
+/// drops the runtime afterwards, including when the callback returns an error
+/// or panics.
+pub fn create_storyboard_with<T, E, F>(
+    options: crate::StoryboardOptions,
+    callback: F,
+) -> Result<T, E>
+where
+    E: From<Error>,
+    F: FnOnce(&mut Runtime) -> Result<T, E>,
+{
+    let mut runtime = Runtime::new(options.width, options.height);
+    callback(&mut runtime)
+}
+
 fn helper(op: &str, options: HelperOptions) -> Result<Value, Error> {
     let result: models::HelperResult = crate::client::call(json!({
         "op": op,

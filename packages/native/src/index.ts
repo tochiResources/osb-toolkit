@@ -190,9 +190,15 @@ export interface SpriteHandle {
 /** A live runtime (storyboard + context) - the storyboard API. */
 export class Runtime {
   private readonly inner: Wasm.Runtime;
+  private disposed = false;
 
   constructor(width = 640, height = 480) {
     this.inner = new wasm.Runtime(width, height);
+  }
+
+  /** Whether {@link dispose} has released the underlying native runtime. */
+  get isDisposed(): boolean {
+    return this.disposed;
   }
 
   /** Runs a JSON request against this runtime. */
@@ -205,8 +211,12 @@ export class Runtime {
     return this.exec({ op: 'Layer.createSprite', layer, path, origin }) as SpriteHandle;
   }
 
-  /** Releases the underlying native runtime. */
+  /** Releases the underlying native runtime. Safe to call more than once. */
   dispose(): void {
+    if (this.disposed) {
+      return;
+    }
+    this.disposed = true;
     this.inner.free();
   }
 }

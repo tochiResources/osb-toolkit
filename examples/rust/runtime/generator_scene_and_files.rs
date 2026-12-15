@@ -9,7 +9,6 @@ mod helpers;
 use helpers::{attempt, create_temp_root, describe, OSU};
 use osb_sdk::io;
 use osb_sdk::models::{BitmapInfo, GeneratorContextInfo, ScalarResult, Storyboard, StringResult};
-use osb_sdk::Runtime;
 use serde_json::json;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -25,92 +24,94 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let project_text = project.to_string_lossy().to_string();
     let mapset_text = mapset.to_string_lossy().to_string();
-    let mut runtime = Runtime::new(640.0, 480.0);
-    let _: GeneratorContextInfo = runtime.exec(json!({
-        "op": "Generator.configureContext",
-        "projectPath": project_text,
-        "mapsetPath": mapset_text,
-    }))?;
+    let summary = osb_sdk::create_storyboard(|runtime| -> Result<serde_json::Value, Box<dyn std::error::Error>> {
+        let _: GeneratorContextInfo = runtime.exec(json!({
+            "op": "Generator.configureContext",
+            "projectPath": project_text,
+            "mapsetPath": mapset_text,
+        }))?;
 
-    let generated: Storyboard = runtime.exec(json!({ "op": "Generator.generate" }))?;
-    let parent = runtime.layer_handle("Foreground")?;
-    let group_handle = runtime.create_group(&parent)?;
-    let created_layer = runtime.create_layer("Lyrics", Some(osb_sdk::models::OsbLayer::Overlay))?;
-    let got_layer = runtime.layer_handle("Lyrics")?;
-    let imported = runtime.import_osb(
-        "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n F,0,0,1000,0,1\n",
-    )?;
-    let storyboard = runtime.storyboard()?;
-    let sprite_count = runtime.sprite_count()?;
-    let audio_duration = runtime.audio_duration()?;
-    let generator_fft_frequency: ScalarResult = runtime.exec(json!({
-        "op": "Audio.getFftFrequency",
-        "customFrequency": 1000.0,
-    }))?;
+        let generated: Storyboard = runtime.exec(json!({ "op": "Generator.generate" }))?;
+        let parent = runtime.layer_handle("Foreground")?;
+        let group_handle = runtime.create_group(&parent)?;
+        let created_layer = runtime.create_layer("Lyrics", Some(osb_sdk::models::OsbLayer::Overlay))?;
+        let got_layer = runtime.layer_handle("Lyrics")?;
+        let imported = runtime.import_osb(
+            "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n F,0,0,1000,0,1\n",
+        )?;
+        let storyboard = runtime.storyboard()?;
+        let sprite_count = runtime.sprite_count()?;
+        let audio_duration = runtime.audio_duration()?;
+        let generator_fft_frequency: ScalarResult = runtime.exec(json!({
+            "op": "Audio.getFftFrequency",
+            "customFrequency": 1000.0,
+        }))?;
 
-    let mapset_result = attempt("Generator.loadMapset", || {
-        runtime
-            .exec::<osb_sdk::models::BeatmapsResult>(json!({
-                "op": "Generator.loadMapset",
-                "path": mapset_text,
-            }))
-            .map(|result| result.count.to_string())
-            .map_err(|error| error.to_string())
-    });
-    let mapset_file = attempt("Generator.readMapsetFile", || {
-        runtime
-            .exec::<StringResult>(json!({
-                "op": "Generator.readMapsetFile",
-                "path": "map.osu",
-            }))
-            .map(|result| result.value.len().to_string())
-            .map_err(|error| error.to_string())
-    });
-    let mapset_bitmap = attempt("Generator.getMapsetBitmap", || {
-        runtime
-            .exec::<BitmapInfo>(json!({
-                "op": "Generator.getMapsetBitmap",
-                "path": "bg.png",
-            }))
-            .map(|bitmap| format!("found={} {}x{}", bitmap.found, bitmap.width, bitmap.height))
-            .map_err(|error| error.to_string())
-    });
-    let project_bitmap = attempt("Generator.getProjectBitmap", || {
-        runtime
-            .exec::<BitmapInfo>(json!({
-                "op": "Generator.getProjectBitmap",
-                "path": "project.txt",
-            }))
-            .map(|bitmap| format!("found={} {}x{}", bitmap.found, bitmap.width, bitmap.height))
-            .map_err(|error| error.to_string())
-    });
-    let any_bitmap = attempt("Generator.getBitmap", || {
-        runtime
-            .exec::<BitmapInfo>(json!({
-                "op": "Generator.getBitmap",
-                "path": osu_path.to_string_lossy(),
-            }))
-            .map(|bitmap| format!("found={} {}x{}", bitmap.found, bitmap.width, bitmap.height))
-            .map_err(|error| error.to_string())
-    });
+        let mapset_result = attempt("Generator.loadMapset", || {
+            runtime
+                .exec::<osb_sdk::models::BeatmapsResult>(json!({
+                    "op": "Generator.loadMapset",
+                    "path": mapset_text,
+                }))
+                .map(|result| result.count.to_string())
+                .map_err(|error| error.to_string())
+        });
+        let mapset_file = attempt("Generator.readMapsetFile", || {
+            runtime
+                .exec::<StringResult>(json!({
+                    "op": "Generator.readMapsetFile",
+                    "path": "map.osu",
+                }))
+                .map(|result| result.value.len().to_string())
+                .map_err(|error| error.to_string())
+        });
+        let mapset_bitmap = attempt("Generator.getMapsetBitmap", || {
+            runtime
+                .exec::<BitmapInfo>(json!({
+                    "op": "Generator.getMapsetBitmap",
+                    "path": "bg.png",
+                }))
+                .map(|bitmap| format!("found={} {}x{}", bitmap.found, bitmap.width, bitmap.height))
+                .map_err(|error| error.to_string())
+        });
+        let project_bitmap = attempt("Generator.getProjectBitmap", || {
+            runtime
+                .exec::<BitmapInfo>(json!({
+                    "op": "Generator.getProjectBitmap",
+                    "path": "project.txt",
+                }))
+                .map(|bitmap| format!("found={} {}x{}", bitmap.found, bitmap.width, bitmap.height))
+                .map_err(|error| error.to_string())
+        });
+        let any_bitmap = attempt("Generator.getBitmap", || {
+            runtime
+                .exec::<BitmapInfo>(json!({
+                    "op": "Generator.getBitmap",
+                    "path": osu_path.to_string_lossy(),
+                }))
+                .map(|bitmap| format!("found={} {}x{}", bitmap.found, bitmap.width, bitmap.height))
+                .map_err(|error| error.to_string())
+        });
 
-    let summary = json!({
-        "generated": generated.layers.len(),
-        "groupHandle": group_handle.layer,
-        "layerHandle": parent.layer,
-        "createdLayer": created_layer.layer,
-        "gotLayer": got_layer.layer,
-        "imported": imported.sprite_count,
-        "storyboard": storyboard.layers.len(),
-        "spriteCount": sprite_count,
-        "audioDuration": audio_duration,
-        "generatorFftFrequency": generator_fft_frequency.value,
-        "mapset": describe(&mapset_result),
-        "mapsetFileBytes": describe(&mapset_file),
-        "mapsetBitmap": describe(&mapset_bitmap),
-        "projectBitmap": describe(&project_bitmap),
-        "anyBitmap": describe(&any_bitmap),
-    });
+        let summary = json!({
+            "generated": generated.layers.len(),
+            "groupHandle": group_handle.layer,
+            "layerHandle": parent.layer,
+            "createdLayer": created_layer.layer,
+            "gotLayer": got_layer.layer,
+            "imported": imported.sprite_count,
+            "storyboard": storyboard.layers.len(),
+            "spriteCount": sprite_count,
+            "audioDuration": audio_duration,
+            "generatorFftFrequency": generator_fft_frequency.value,
+            "mapset": describe(&mapset_result),
+            "mapsetFileBytes": describe(&mapset_file),
+            "mapsetBitmap": describe(&mapset_bitmap),
+            "projectBitmap": describe(&project_bitmap),
+            "anyBitmap": describe(&any_bitmap),
+        });
+        Ok(summary)
+    })?;
     println!("{}", serde_json::to_string_pretty(&summary)?);
 
     io::remove_dir_all(&root)?;

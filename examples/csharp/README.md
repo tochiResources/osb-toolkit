@@ -16,9 +16,9 @@ point. A small build target stamps the selected entry point so incremental
 
 ## Storyboard
 
-| File                                                      | What it shows                                                                                                                                                                             |
-| --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`SimpleStoryboard.cs`](./storyboard/SimpleStoryboard.cs) | A runnable minimal storyboard: generator subclass, layers, sprites, typed animation/sample handles, commands, loop/trigger groups, nested groups, diagnostics, `.osb` export and host IO. |
+| File                                                      | What it shows                                                                                                                                                                                   |
+| --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| [`SimpleStoryboard.cs`](./storyboard/SimpleStoryboard.cs) | A runnable minimal storyboard: `CreateStoryboard` scope, layers, sprites, typed animation/sample handles, commands, loop/trigger groups, nested groups, diagnostics, `.osb` export and host IO. |
 
 ## Runtime
 

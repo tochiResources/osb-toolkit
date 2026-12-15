@@ -3,7 +3,8 @@ package runtime;
 import java.nio.file.Files;
 import java.nio.file.Path;
 
-import moe.tochi.osbtk.Runtime;
+import moe.tochi.osbtk.StoryboardOptions;
+import moe.tochi.osbtk.osb;
 import moe.tochi.osbtk.client.FftFrequencyOptions;
 import moe.tochi.osbtk.client.GeneratorContextOptions;
 import moe.tochi.osbtk.client.GetFftOptions;
@@ -29,70 +30,72 @@ public final class GeneratorContext {
             Path projectFile = root.resolve("project.txt");
             Files.writeString(projectFile, "project metadata");
 
-            try (Runtime runtime = new Runtime(640, 480)) {
-                GeneratorContextInfo context =
-                        runtime.generator()
-                                .configureContext(
-                                        GeneratorContextOptions.builder()
-                                                .name("ExampleEffect")
-                                                .baseName("map")
-                                                .storyboardFolder("sb")
-                                                .multithreaded(false)
-                                                .randomSeed(42L)
-                                                .projectPath(root.toString())
-                                                .mapsetPath(root.toString())
-                                                .build());
-                GeneratorContextInfo info = runtime.generator().contextInfo();
-                runtime.generator().log("runtime example");
-                runtime.generator().log(TextOptions.builder().text("second line").build());
-                String logText = runtime.generator().logText();
-                runtime.generator().setLog("reset");
-                runtime.generator().addDependency("dep.txt");
-                boolean watched = runtime.generator().isWatched("dep.txt");
-                SeedResult seeded = runtime.generator().seed(123L);
-                SeedResult seed = runtime.generator().randomSeed();
-                double random =
-                        runtime.generator()
-                                .random(RandomOptions.builder().max(10.0).min(0.0).build());
-                IntResult randomInt =
-                        runtime.generator()
-                                .randomInt(RandomIntOptions.builder().max(10L).min(0L).build());
-                Object audioDuration =
-                        Examples.attempt(
-                                "Generator.loadAudio",
-                                () -> runtime.generator().loadAudio(wavPath.toString()));
-                FftResult fft =
-                        runtime.generator()
-                                .getFft(GetFftOptions.builder().time(0.0).magnitudes(4).build());
-                Object fftFrequency =
-                        Examples.attempt(
-                                "Generator.getFftFrequency",
-                                () ->
-                                        runtime.generator()
-                                                .getFftFrequency(
-                                                        FftFrequencyOptions.builder()
-                                                                .customFrequency(800.0)
-                                                                .build()));
-                Object projectText =
-                        Examples.attempt(
-                                "Generator.readProjectFile",
-                                () -> runtime.generator().readProjectFile(projectFile.toString()));
+            osb.Storyboarding.createStoryboard(
+                    StoryboardOptions.builder().width(640.0).height(480.0).build(),
+                    runtime -> {
+                        GeneratorContextInfo context =
+                                runtime.generator()
+                                        .configureContext(
+                                                GeneratorContextOptions.builder()
+                                                        .name("ExampleEffect")
+                                                        .baseName("map")
+                                                        .storyboardFolder("sb")
+                                                        .multithreaded(false)
+                                                        .randomSeed(42L)
+                                                        .projectPath(root.toString())
+                                                        .mapsetPath(root.toString())
+                                                        .build());
+                        GeneratorContextInfo info = runtime.generator().contextInfo();
+                        runtime.generator().log("runtime example");
+                        runtime.generator().log(TextOptions.builder().text("second line").build());
+                        String logText = runtime.generator().logText();
+                        runtime.generator().setLog("reset");
+                        runtime.generator().addDependency("dep.txt");
+                        boolean watched = runtime.generator().isWatched("dep.txt");
+                        SeedResult seeded = runtime.generator().seed(123L);
+                        SeedResult seed = runtime.generator().randomSeed();
+                        double random =
+                                runtime.generator()
+                                        .random(RandomOptions.builder().max(10.0).min(0.0).build());
+                        IntResult randomInt =
+                                runtime.generator()
+                                        .randomInt(RandomIntOptions.builder().max(10L).min(0L).build());
+                        Object audioDuration =
+                                Examples.attempt(
+                                        "Generator.loadAudio",
+                                        () -> runtime.generator().loadAudio(wavPath.toString()));
+                        FftResult fft =
+                                runtime.generator()
+                                        .getFft(GetFftOptions.builder().time(0.0).magnitudes(4).build());
+                        Object fftFrequency =
+                                Examples.attempt(
+                                        "Generator.getFftFrequency",
+                                        () ->
+                                                runtime.generator()
+                                                        .getFftFrequency(
+                                                                FftFrequencyOptions.builder()
+                                                                        .customFrequency(800.0)
+                                                                        .build()));
+                        Object projectText =
+                                Examples.attempt(
+                                        "Generator.readProjectFile",
+                                        () -> runtime.generator().readProjectFile(projectFile.toString()));
 
-                System.out.println(
-                        Examples.map(
-                                "context", context.getName(),
-                                "info", info.getName(),
-                                "logText", logText,
-                                "watched", watched,
-                                "seeded", seeded.getSeed(),
-                                "seed", seed.getSeed(),
-                                "random", random,
-                                "randomInt", randomInt.getValue(),
-                                "audioDuration", audioDuration,
-                                "fftBins", fft.getMagnitudes().size(),
-                                "fftFrequency", fftFrequency,
-                                "projectText", projectText));
-            }
+                        System.out.println(
+                                Examples.map(
+                                        "context", context.getName(),
+                                        "info", info.getName(),
+                                        "logText", logText,
+                                        "watched", watched,
+                                        "seeded", seeded.getSeed(),
+                                        "seed", seed.getSeed(),
+                                        "random", random,
+                                        "randomInt", randomInt.getValue(),
+                                        "audioDuration", audioDuration,
+                                        "fftBins", fft.getMagnitudes().size(),
+                                        "fftFrequency", fftFrequency,
+                                        "projectText", projectText));
+            });
         } finally {
             Examples.removeDir(root);
         }

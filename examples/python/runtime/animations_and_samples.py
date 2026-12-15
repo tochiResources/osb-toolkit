@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from shared.helpers import runtime_layer
 
-from osbtk import Runtime
+from osbtk import Runtime, StoryboardOptions, create_storyboard
 from osbtk.client import Animation, Sample, Sprite
 from osbtk.client.options import (
     CreateAnimationOptions,
@@ -25,8 +25,8 @@ from osbtk.models import OsbLoopType, OsbOrigin, Vector2
 
 
 def main() -> None:
-    runtime = Runtime(640, 480)
-    try:
+
+    def author(runtime: Runtime) -> None:
         foreground = runtime_layer(runtime, "Foreground")
 
         animation = foreground.create_animation(
@@ -79,9 +79,7 @@ def main() -> None:
                 "guards": guards,
             }
         )
-    finally:
-        runtime.close()
 
-
+    create_storyboard(StoryboardOptions(width=640, height=480), author)
 if __name__ == "__main__":
     main()

@@ -733,6 +733,47 @@ public class SdkTests
         Assert.Throws<osbTKException>(() => Entry.Media.Info("does-not-exist.mp4"));
 
     [Fact]
+    public void ScopesAndDisposesTheRuntimeWithCreateStoryboard()
+    {
+        Entry.Storyboarding.Runtime? captured = null;
+        Storyboard storyboard = Entry.Storyboarding.CreateStoryboard(runtime =>
+        {
+            captured = runtime;
+            runtime.Layer("Foreground").CreateSprite("sb/dot.png", OsbOrigin.Centre);
+            return runtime.Storyboard;
+        });
+        Assert.Single(storyboard.Layers.Single(layer => layer.Identifier == "Foreground").Sprites);
+        Assert.NotNull(captured);
+        Assert.True(captured!.IsDisposed);
+
+        Entry.Storyboarding.Runtime? actionRuntime = null;
+        Entry.Storyboarding.CreateStoryboard(
+            new Entry.Storyboarding.StoryboardOptions { Width = 800, Height = 600 },
+            runtime =>
+            {
+                actionRuntime = runtime;
+                runtime.Layer("Foreground").CreateSprite("sb/custom.png", OsbOrigin.Centre);
+            }
+        );
+        Assert.NotNull(actionRuntime);
+        Assert.True(actionRuntime!.IsDisposed);
+
+        Entry.Storyboarding.Runtime? throwingRuntime = null;
+        Assert.Throws<InvalidOperationException>(() =>
+            Entry.Storyboarding.CreateStoryboard(
+                new Entry.Storyboarding.StoryboardOptions(),
+                runtime =>
+                {
+                    throwingRuntime = runtime;
+                    throw new InvalidOperationException("callback failure");
+                }
+            )
+        );
+        Assert.NotNull(throwingRuntime);
+        Assert.True(throwingRuntime!.IsDisposed);
+    }
+
+    [Fact]
     public void RunsAnEffectScript()
     {
         Pulse effect = new();

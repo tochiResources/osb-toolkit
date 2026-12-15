@@ -1729,6 +1729,32 @@ private:
     }
 };
 
+/// Global options for the runtime initialized by `create_storyboard`.
+struct StoryboardOptions {
+    /// The storyboard width in pixels (default `640`).
+    double width = 640.0;
+    /// The storyboard height in pixels (default `480`).
+    double height = 480.0;
+};
+
+/// Creates a runtime with `options`, runs `callback` with it and destroys the
+/// runtime afterwards, including when `callback` throws. Returns the callback's
+/// result.
+template <typename Callback>
+auto create_storyboard(const Library& library, const StoryboardOptions& options, Callback&& callback)
+    -> decltype(callback(std::declval<Runtime&>())) {
+    Runtime runtime(library, options.width, options.height);
+    return callback(runtime);
+}
+
+/// Creates a runtime, runs `callback` with it and destroys the runtime
+/// afterwards, including when `callback` throws. Returns the callback's result.
+template <typename Callback>
+auto create_storyboard(const Library& library, Callback&& callback)
+    -> decltype(callback(std::declval<Runtime&>())) {
+    return create_storyboard(library, StoryboardOptions{}, std::forward<Callback>(callback));
+}
+
 /// A storyboard sprite (`OsbSprite`).
 class Sprite {
 public:

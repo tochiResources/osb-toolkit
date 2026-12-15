@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from shared.helpers import attempt, create_temp_root, remove_tree, write_text, write_wav
 
-from osbtk import Runtime
+from osbtk import Runtime, StoryboardOptions, create_storyboard
 from osbtk.client.options import (
     FftFrequencyOptions,
     GeneratorContextOptions,
@@ -33,8 +33,7 @@ def main() -> None:
     project_file = root / "project.txt"
     write_text(project_file, "project metadata")
 
-    runtime = Runtime(640, 480)
-    try:
+    def author(runtime: Runtime) -> None:
         generator = runtime.generator
         context = generator.configure_context(
             GeneratorContextOptions(
@@ -91,8 +90,12 @@ def main() -> None:
                 "projectText": project_text,
             }
         )
+
+    try:
+        create_storyboard(
+            StoryboardOptions(width=640, height=480), author
+        )
     finally:
-        runtime.close()
         remove_tree(root)
 
 

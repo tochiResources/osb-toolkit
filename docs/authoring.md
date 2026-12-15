@@ -12,20 +12,37 @@ built live model is read back with `Generator.storyboard()`.
 
 ## TypeScript authoring
 
+The safe authoring path is `createStoryboard(callback)` or
+`createStoryboard(options, callback)`. It creates the runtime, passes it to the
+callback and always disposes it afterwards, including when the callback throws or
+rejects. The options set the global runtime options such as `width` and `height`;
+the callback's result (for example the built storyboard model) is returned.
+
 ```ts
-import { Easing, OsbOrigin, Runtime } from '@tochii/osb-sdk-js';
+import { Easing, OsbOrigin, createStoryboard } from '@tochii/osb-sdk-js';
 
-const runtime = new Runtime(640, 480);
-const layer = await runtime.layer('Foreground');
-const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre, { x: 320, y: 240 });
-await sprite.move(Easing.OutQuad, 0, 1000, { x: 320, y: 240 }, { x: 320, y: 100 });
-await sprite.fade([0.42, 0, 0.58, 1], 0, 1000, 0, 1);
-await sprite.endGroup();
+const storyboard = await createStoryboard(async runtime => {
+  const layer = await runtime.layer('Foreground');
+  const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre, {
+    x: 320,
+    y: 240,
+  });
+  await sprite.move(Easing.OutQuad, 0, 1000, { x: 320, y: 240 }, { x: 320, y: 100 });
+  await sprite.fade([0.42, 0, 0.58, 1], 0, 1000, 0, 1);
+  await sprite.endGroup();
+  return runtime.generator.storyboard();
+});
 
-const storyboard = await runtime.generator.storyboard();
 console.log(`layers: ${storyboard.layers.length}`);
-runtime.dispose();
+
+// Global runtime options are passed as the first argument:
+const custom = await createStoryboard({ width: 800, height: 600 }, async runtime => {
+  return runtime.generator.storyboard();
+});
 ```
+
+Explicit `new Runtime(...)` / `runtime.dispose()` remains available for hosts
+that need to manage the runtime lifetime themselves.
 
 ## `.osb` parsing and export
 
@@ -70,23 +87,35 @@ The same operations are `Parsing.ParseOsb` / `Optimize.OptimizeOsb` (C#),
 
 ## Rust
 
+`create_storyboard(|runtime| ...)` scopes a runtime and drops it when the
+callback returns, errors or panics; `create_storyboard_with(options, callback)`
+takes the global runtime options. The callback returns a `Result`, so the built
+model or another derived value can escape the scope:
+
 ```rust
-use osb_sdk::osb_client::{CreateSpriteOptions, Runtime};
 use osb_sdk::models::{Easing, OsbOrigin, Vector2};
 
-let mut runtime = Runtime::new(640.0, 480.0);
-let mut layer = runtime.layer("Foreground")?;
-let mut sprite = layer.create_sprite(CreateSpriteOptions {
-    path: "sb/dot.png".into(),
-    origin: OsbOrigin::Centre,
-    position: Some(Vector2 { x: 320.0, y: 240.0 }),
-    layer: None,
+let storyboard = osb_sdk::create_storyboard(|runtime| {
+    let handle = runtime.create_sprite_at(
+        "Foreground",
+        "sb/dot.png",
+        OsbOrigin::Centre,
+        Vector2 { x: 320.0, y: 240.0 },
+    )?;
+    runtime.move_(
+        &handle,
+        0.0,
+        1000.0,
+        Vector2 { x: 320.0, y: 240.0 },
+        Vector2 { x: 320.0, y: 100.0 },
+        Easing::OutQuad,
+    )?;
+    runtime.storyboard()
 })?;
-sprite.move_(0.0, 1000.0, Vector2 { x: 320.0, y: 240.0 }, Vector2 { x: 320.0, y: 100.0 }, Easing::OutQuad)?;
-sprite.end_group()?;
-
-let storyboard = runtime.generator().storyboard()?;
 ```
+
+`create_storyboard_with(osb_sdk::StoryboardOptions { width: 800.0, height: 600.0 }, |runtime| ...)`
+passes non-default options.
 
 For `.osb` text use `Optimize::optimize_osb` (lossless when every option is
 false) and `Parsing::parse_osb`/`parse_osu` for input. The runtime's scene bake
@@ -94,10 +123,64 @@ is `Scene3d.generate` / `Scene2d.generate`; those return the baked model.
 
 ## C# / Java / Python / Go / C++
 
-The same flow uses `Entry.Storyboarding.Runtime` (C#), `osb.Generator` (Java),
-`Generator` (Python), `clientkit.NewRuntime` (Go) and `osbtk::sdk::Runtime`
-(C++). Read the built model with `Storyboard`/`storyboard()`; parse and export
-with each SDK's `Parsing` and `Optimize` clients.
+The safe scoped helper is available in every SDK; it initializes the runtime,
+passes it to the callback and always releases it afterwards (including on
+errors): `osb.Storyboarding.CreateStoryboard` (C#),
+`osb.Storyboarding.createStoryboard` (Java), `create_storyboard` (Python),
+`osbtk.CreateStoryboard`/`clientkit.CreateStoryboard` (Go) and
+`osbtk::sdk::create_storyboard` (C++). Each also has an options overload/value
+form for the global runtime options such as resolution:
+
+```csharp
+Storyboard storyboard = osb.Storyboarding.CreateStoryboard(runtime =>
+{
+    runtime.Layer("Foreground").CreateSprite("sb/dot.png", OsbOrigin.Centre);
+    return runtime.Storyboard;
+});
+```
+
+```java
+Storyboard storyboard = osb.Storyboarding.createStoryboard(runtime -> {
+    new Layer(runtime.layer(), runtime.sprite(), runtime.generator().layerHandle("Foreground"))
+        .createSprite("sb/dot.png", OsbOrigin.CENTRE);
+});
+```
+
+```python
+def author(runtime):
+    runtime.layer.create_sprite(
+        CreateSpriteRequest(layer="Foreground", path="sb/dot.png", origin="Centre")
+    )
+    return runtime.generator.storyboard()
+
+
+storyboard = create_storyboard(author)
+```
+
+```go
+err := clientkit.CreateStoryboard(func(runtime *clientkit.Runtime) error {
+    layer, err := runtime.Layer("Foreground")
+    if err != nil {
+        return err
+    }
+    _, _, err = layer.CreateSprite(ctx, options.CreateSpriteOptions{
+        Path: "sb/dot.png", Origin: osbtk.OSBORIGIN_CENTRE,
+    })
+    return err
+})
+```
+
+```cpp
+osbtk::sdk::create_storyboard(library, [](osbtk::sdk::Runtime& runtime) {
+    runtime.create_sprite("Foreground", "sb/dot.png");
+});
+```
+
+The underlying explicit runtime classes remain available (`Entry.Storyboarding.Runtime`
+in C#, `Runtime` in Java/Python/Go/C++, `osb_client::Runtime` / `osb_sdk::Runtime` in
+Rust) for hosts that manage the lifetime themselves. Read the built model with
+`Storyboard`/`storyboard()`; parse and export with each SDK's `Parsing` and
+`Optimize` clients.
 
 ## Scene values
 

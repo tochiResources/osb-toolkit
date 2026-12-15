@@ -162,6 +162,9 @@ public static partial class osb
                 return response;
             }
 
+            /// <summary>Whether <see cref="Dispose"/> has released this runtime.</summary>
+            public bool IsDisposed => _disposed;
+
             /// <summary>Releases the native runtime.</summary>
             public void Dispose()
             {
@@ -176,6 +179,56 @@ public static partial class osb
 
             /// <summary>Frees the native runtime if <see cref="Dispose"/> was not called.</summary>
             ~Runtime() => Dispose();
+        }
+
+        /// <summary>Global options for the runtime initialized by <see cref="CreateStoryboard(Action{Runtime})"/>.</summary>
+        public sealed class StoryboardOptions
+        {
+            /// <summary>The storyboard width in pixels (default <c>640</c>).</summary>
+            public double Width { get; set; } = 640;
+
+            /// <summary>The storyboard height in pixels (default <c>480</c>).</summary>
+            public double Height { get; set; } = 480;
+        }
+
+        /// <summary>
+        /// Creates a runtime, runs <paramref name="callback"/> with it and always
+        /// disposes the runtime afterwards, including when the callback throws.
+        /// </summary>
+        public static void CreateStoryboard(Action<Runtime> callback) =>
+            CreateStoryboard(new StoryboardOptions(), callback);
+
+        /// <summary>
+        /// Creates a runtime, runs <paramref name="callback"/> with it and always
+        /// disposes the runtime afterwards, returning the callback's result.
+        /// </summary>
+        public static T CreateStoryboard<T>(Func<Runtime, T> callback) =>
+            CreateStoryboard(new StoryboardOptions(), callback);
+
+        /// <summary>
+        /// Creates a runtime with <paramref name="options"/>, runs
+        /// <paramref name="callback"/> with it and always disposes the runtime
+        /// afterwards, including when the callback throws.
+        /// </summary>
+        public static void CreateStoryboard(StoryboardOptions options, Action<Runtime> callback)
+        {
+            ArgumentNullException.ThrowIfNull(options);
+            ArgumentNullException.ThrowIfNull(callback);
+            using Runtime runtime = new(options.Width, options.Height);
+            callback(runtime);
+        }
+
+        /// <summary>
+        /// Creates a runtime with <paramref name="options"/>, runs
+        /// <paramref name="callback"/> with it and always disposes the runtime
+        /// afterwards, returning the callback's result.
+        /// </summary>
+        public static T CreateStoryboard<T>(StoryboardOptions options, Func<Runtime, T> callback)
+        {
+            ArgumentNullException.ThrowIfNull(options);
+            ArgumentNullException.ThrowIfNull(callback);
+            using Runtime runtime = new(options.Width, options.Height);
+            return callback(runtime);
         }
 
         /// <summary>

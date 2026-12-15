@@ -5,6 +5,8 @@ import java.nio.file.Path;
 import java.util.Map;
 
 import moe.tochi.osbtk.ApiException;
+import moe.tochi.osbtk.Runtime;
+import moe.tochi.osbtk.StoryboardOptions;
 import moe.tochi.osbtk.api.DiagnosticsAPI;
 import moe.tochi.osbtk.api.OptimizeAPI;
 import moe.tochi.osbtk.client.CommandOptions;
@@ -32,16 +34,15 @@ import moe.tochi.osbtk.model.Vector2;
 import moe.tochi.osbtk.osb;
 import shared.Examples;
 
-/** A runnable minimal storyboard authored through the Java generator runtime client. */
-final class SimpleStoryboard extends osb.Generator {
-    private Layer boundLayer(String name) throws ApiException {
+/** A runnable minimal storyboard authored through the scoped Java runtime client. */
+final class SimpleStoryboard {
+    private static Layer boundLayer(Runtime runtime, String name) throws ApiException {
         return new Layer(
                 runtime.layer(), runtime.sprite(), runtime.generator().layerHandle(name));
     }
 
-    @Override
-    public void generate() throws ApiException {
-        Layer background = boundLayer("Background");
+    public static void generate(Runtime runtime) throws ApiException {
+        Layer background = boundLayer(runtime, "Background");
         Sprite backdrop =
                 background.createSprite(
                         "sb/bg.png", OsbOrigin.CENTRE, new Vector2().x(320.0).y(240.0));
@@ -54,7 +55,7 @@ final class SimpleStoryboard extends osb.Generator {
                 new Vector2().x(320.0).y(245.0),
                 new Vector2().x(320.0).y(235.0));
 
-        Layer foreground = boundLayer("Foreground");
+        Layer foreground = boundLayer(runtime, "Foreground");
         Sprite title =
                 foreground.createSprite(
                         "sb/title.png", OsbOrigin.CENTRE, new Vector2().x(320.0).y(220.0));
@@ -113,7 +114,7 @@ final class SimpleStoryboard extends osb.Generator {
         sample.setExclude(false);
 
         // A nested group with a transform, reversed depth and custom indices.
-        Layer group = boundLayer("Group");
+        Layer group = boundLayer(runtime, "Group");
         Group child = group.createGroup();
         child.rotate(Easing.IN_OUT_SINE, 0.0, 1500.0, 0.0, 0.35);
         child.fade(Easing.OUT_QUAD, 0.0, 1500.0, 1.0, 0.8);
@@ -137,62 +138,67 @@ final class SimpleStoryboard extends osb.Generator {
 
     public static void main(String[] args) throws Exception {
         Path root = Examples.createTempRoot("simple-storyboard");
-        SimpleStoryboard effect = new SimpleStoryboard();
         try {
-            effect.generate();
+            osb.Storyboarding.createStoryboard(
+                    StoryboardOptions.builder().width(640.0).height(480.0).build(),
+                    runtime -> {
+                        SimpleStoryboard.generate(runtime);
 
-            // Inspect the live model and helper-created handles.
-            Storyboard storyboard = effect.storyboard();
-            int spriteCount = effect.spriteCount();
-            DiagnosticReport report =
-                    new moe.tochi.osbtk.client.libraries.Diagnostics(
-                                    new DiagnosticsAPI(Examples.statelessClient()))
-                            .diagnoseStoryboard(storyboard);
+                        // Inspect the live model and helper-created handles.
+                        Storyboard storyboard = runtime.generator().storyboard();
+                        int spriteCount = runtime.generator().spriteCount();
+                        DiagnosticReport report =
+                                new moe.tochi.osbtk.client.libraries.Diagnostics(
+                                                new DiagnosticsAPI(Examples.statelessClient()))
+                                        .diagnoseStoryboard(storyboard);
 
-            // Lossless `.osb` export from the live model.
-            OptimizeResult exported =
-                    new moe.tochi.osbtk.client.libraries.Optimize(
-                                    new OptimizeAPI(Examples.statelessClient()))
-                            .optimizeStoryboard(
-                                    OptimizeStoryboardOptions.builder()
-                                            .storyboard(storyboard)
-                                            .options(new OptimizeOptionsInput())
-                                            .exportSettings(
-                                                    new ExportSettingsInput()
-                                                            .useFloatForTime(false)
-                                                            .numberPrecision(3))
-                                            .build());
-            ParseOsbResult parsed = osb.Parsing.parseOsb(exported.getOsb());
+                        // Lossless `.osb` export from the live model.
+                        OptimizeResult exported =
+                                new moe.tochi.osbtk.client.libraries.Optimize(
+                                                new OptimizeAPI(Examples.statelessClient()))
+                                        .optimizeStoryboard(
+                                                OptimizeStoryboardOptions.builder()
+                                                        .storyboard(storyboard)
+                                                        .options(new OptimizeOptionsInput())
+                                                        .exportSettings(
+                                                                new ExportSettingsInput()
+                                                                        .useFloatForTime(false)
+                                                                        .numberPrecision(3))
+                                                        .build());
+                        ParseOsbResult parsed = osb.Parsing.parseOsb(exported.getOsb());
 
-            // Round-trip `.osu` text through the parser, and load it into the
-            // live generator context.
-            var beatmap = osb.Parsing.parseOsu(Examples.OSU);
-            LoadBeatmapResult loaded = effect.runtime.generator().loadBeatmap(Examples.OSU);
-            double beatmapCount = effect.runtime.generator().beatmapCount();
+                        // Round-trip `.osu` text through the parser, and load it
+                        // into the live generator context.
+                        var beatmap = osb.Parsing.parseOsu(Examples.OSU);
+                        LoadBeatmapResult loaded =
+                                runtime.generator().loadBeatmap(Examples.OSU);
+                        double beatmapCount = runtime.generator().beatmapCount();
 
-            // Write the generated `.osb` with the host filesystem.
-            Path outputPath = root.resolve("simple-storyboard.osb");
-            Files.writeString(outputPath, exported.getOsb());
+                        // Write the generated `.osb` with the host filesystem.
+                        Path outputPath = root.resolve("simple-storyboard.osb");
+                        Files.writeString(outputPath, exported.getOsb());
 
-            System.out.println(
-                    Examples.map(
-                            "outputFile", outputPath.getFileName().toString(),
-                            "sprites", spriteCount,
-                            "parsedSprites", parsed.getSpriteCount(),
-                            "parsedBeatmap", beatmap.getAudioFilename(),
-                            "loadedHitObjects", loaded.getHitObjects(),
-                            "beatmapCount", beatmapCount,
-                            "diagnostics",
-                                    Examples.map(
-                                            "errors", report.getErrorCount(),
-                                            "warnings", report.getWarningCount()),
-                            "stats",
-                                    Examples.map(
-                                            "commandsBefore", exported.getStats().getCommandsBefore(),
-                                            "commandsAfter", exported.getStats().getCommandsAfter()),
-                            "bytes", Files.size(outputPath)));
+                        System.out.println(
+                                Examples.map(
+                                        "outputFile", outputPath.getFileName().toString(),
+                                        "sprites", spriteCount,
+                                        "parsedSprites", parsed.getSpriteCount(),
+                                        "parsedBeatmap", beatmap.getAudioFilename(),
+                                        "loadedHitObjects", loaded.getHitObjects(),
+                                        "beatmapCount", beatmapCount,
+                                        "diagnostics",
+                                                Examples.map(
+                                                        "errors", report.getErrorCount(),
+                                                        "warnings", report.getWarningCount()),
+                                        "stats",
+                                                Examples.map(
+                                                        "commandsBefore",
+                                                        exported.getStats().getCommandsBefore(),
+                                                        "commandsAfter",
+                                                        exported.getStats().getCommandsAfter()),
+                                        "bytes", Files.size(outputPath)));
+                    });
         } finally {
-            effect.close();
             Examples.removeDir(root);
         }
     }

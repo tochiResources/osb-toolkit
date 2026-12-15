@@ -3,6 +3,7 @@ package clientkit_test
 import (
 	"context"
 	"encoding/json"
+	"errors"
 	"math"
 	"os"
 	"strings"
@@ -21,6 +22,57 @@ func newClient(t *testing.T) *clientkit.Client {
 		t.Fatal(err)
 	}
 	return client
+}
+
+func TestCreateStoryboardScopesAndClosesRuntime(t *testing.T) {
+	ctx := context.Background()
+	var captured *clientkit.Runtime
+	err := clientkit.CreateStoryboard(func(instance *clientkit.Runtime) error {
+		captured = instance
+		layer, err := instance.Layer("Foreground")
+		if err != nil {
+			return err
+		}
+		_, _, err = layer.CreateSprite(ctx, osbClient.CreateSpriteOptions{
+			Path:   "sb/dot.png",
+			Origin: osbtk.OSBORIGIN_CENTRE,
+		})
+		return err
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if captured == nil || !captured.IsClosed() {
+		t.Fatal("runtime was not closed after clientkit.CreateStoryboard")
+	}
+
+	var custom *clientkit.Runtime
+	err = clientkit.CreateStoryboardWithOptions(
+		clientkit.StoryboardOptions{Width: 800, Height: 600},
+		func(instance *clientkit.Runtime) error {
+			custom = instance
+			return nil
+		},
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if custom == nil || !custom.IsClosed() {
+		t.Fatal("runtime was not closed after CreateStoryboardWithOptions")
+	}
+
+	var throwing *clientkit.Runtime
+	sentinel := errors.New("callback failure")
+	err = clientkit.CreateStoryboard(func(instance *clientkit.Runtime) error {
+		throwing = instance
+		return sentinel
+	})
+	if !errors.Is(err, sentinel) {
+		t.Fatalf("callback error: %v", err)
+	}
+	if throwing == nil || !throwing.IsClosed() {
+		t.Fatal("runtime was not closed after callback error")
+	}
 }
 
 func TestScene2dValueOps(t *testing.T) {
