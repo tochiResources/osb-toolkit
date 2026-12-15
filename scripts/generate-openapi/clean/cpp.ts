@@ -425,17 +425,98 @@ const sdkModels = new Set(['Vector2', 'Vector3', 'Vector4', 'Color4']);
 
 /** C++ keywords that cannot be used as method/field identifiers. */
 const CPC_RESERVED = new Set([
-  'alignas', 'alignof', 'and', 'and_eq', 'asm', 'auto', 'bitand', 'bitor', 'bool', 'break',
-  'case', 'catch', 'char', 'char8_t', 'char16_t', 'char32_t', 'class', 'compl', 'concept',
-  'const', 'consteval', 'constexpr', 'constinit', 'const_cast', 'continue', 'co_await',
-  'co_return', 'co_yield', 'decltype', 'default', 'delete', 'do', 'double', 'dynamic_cast',
-  'else', 'enum', 'explicit', 'export', 'extern', 'false', 'float', 'for', 'friend', 'goto',
-  'if', 'inline', 'int', 'long', 'mutable', 'namespace', 'new', 'noexcept', 'not', 'not_eq',
-  'nullptr', 'operator', 'or', 'or_eq', 'private', 'protected', 'public', 'register',
-  'reinterpret_cast', 'requires', 'return', 'short', 'signed', 'sizeof', 'static',
-  'static_assert', 'static_cast', 'struct', 'switch', 'template', 'this', 'thread_local',
-  'throw', 'true', 'try', 'typedef', 'typeid', 'typename', 'union', 'unsigned', 'using',
-  'virtual', 'void', 'volatile', 'wchar_t', 'while', 'xor', 'xor_eq',
+  'alignas',
+  'alignof',
+  'and',
+  'and_eq',
+  'asm',
+  'auto',
+  'bitand',
+  'bitor',
+  'bool',
+  'break',
+  'case',
+  'catch',
+  'char',
+  'char8_t',
+  'char16_t',
+  'char32_t',
+  'class',
+  'compl',
+  'concept',
+  'const',
+  'consteval',
+  'constexpr',
+  'constinit',
+  'const_cast',
+  'continue',
+  'co_await',
+  'co_return',
+  'co_yield',
+  'decltype',
+  'default',
+  'delete',
+  'do',
+  'double',
+  'dynamic_cast',
+  'else',
+  'enum',
+  'explicit',
+  'export',
+  'extern',
+  'false',
+  'float',
+  'for',
+  'friend',
+  'goto',
+  'if',
+  'inline',
+  'int',
+  'long',
+  'mutable',
+  'namespace',
+  'new',
+  'noexcept',
+  'not',
+  'not_eq',
+  'nullptr',
+  'operator',
+  'or',
+  'or_eq',
+  'private',
+  'protected',
+  'public',
+  'register',
+  'reinterpret_cast',
+  'requires',
+  'return',
+  'short',
+  'signed',
+  'sizeof',
+  'static',
+  'static_assert',
+  'static_cast',
+  'struct',
+  'switch',
+  'template',
+  'this',
+  'thread_local',
+  'throw',
+  'true',
+  'try',
+  'typedef',
+  'typeid',
+  'typename',
+  'union',
+  'unsigned',
+  'using',
+  'virtual',
+  'void',
+  'volatile',
+  'wchar_t',
+  'while',
+  'xor',
+  'xor_eq',
 ]);
 
 function cppIdentifier(name: string): string {
@@ -453,23 +534,9 @@ function cppModelName(name: string): string {
 }
 
 /** Enums the hand-written C++ SDK already provides together with `to_string`. */
-const sdkEnums = new Set([
-  'OsbOrigin',
-  'OsbLoopType',
-  'OsbLayer',
-  'CurveKind',
-  'BooleanOperation',
-]);
+const sdkEnums = new Set(['OsbOrigin', 'OsbLoopType', 'OsbLayer', 'CurveKind', 'BooleanOperation']);
 
-type TypedKind =
-  | 'string'
-  | 'int'
-  | 'double'
-  | 'bool'
-  | 'enum'
-  | 'model'
-  | 'vector'
-  | 'raw';
+type TypedKind = 'string' | 'int' | 'double' | 'bool' | 'enum' | 'model' | 'vector' | 'raw';
 
 interface TypedType {
   base: string;
@@ -632,7 +699,10 @@ function snakeToCamel(name: string): string {
   return name.replace(/_([a-z0-9])/g, (_, char: string) => char.toUpperCase());
 }
 
-function legacyFieldKey(option: OptionModel, fieldName: string): { key: string; required: boolean } {
+function legacyFieldKey(
+  option: OptionModel,
+  fieldName: string
+): { key: string; required: boolean } {
   const base = fieldName.replace(/_json$/, '');
   const property = option.properties.find(candidate => snake(candidate.name) === base);
   return {
@@ -1288,7 +1358,8 @@ function cppPrivateMembers(tag: string): string {
     case 'Scene3d':
       return '    const Library* library_;';
     default:
-      if (cppLegacyCleanTags.has(tag)) return `    const Library* library_;\n    sdk::${tag} impl_;`;
+      if (cppLegacyCleanTags.has(tag))
+        return `    const Library* library_;\n    sdk::${tag} impl_;`;
       return '    const Library* library_;';
   }
 }
@@ -1327,24 +1398,41 @@ function genericOptionBody(option: OptionModel | undefined): string {
 }
 
 function genericCleanBody(tag: string, op: Operation, option: OptionModel | undefined): string {
-  const callExpression = tag === 'Audio' && (op.name === 'audioDuration' || op.name === 'getFft' || op.name === 'getFftFrequency')
-    ? `detail::call_runtime(runtime_, "${tag}.${op.name}", ${genericOptionBody(option)})`
-    : `detail::call(*library_, "${tag}.${op.name}", ${genericOptionBody(option)})`;
+  const callExpression =
+    tag === 'Audio' &&
+    (op.name === 'audioDuration' || op.name === 'getFft' || op.name === 'getFftFrequency')
+      ? `detail::call_runtime(runtime_, "${tag}.${op.name}", ${genericOptionBody(option)})`
+      : `detail::call(*library_, "${tag}.${op.name}", ${genericOptionBody(option)})`;
   return genericResult(tag, op, callExpression);
 }
 
 function genericRuntimeBody(tag: string, op: Operation, option: OptionModel | undefined): string {
-  if (tag === 'Generator' && ['createScene', 'createWorld', 'generateScene', 'createNode', 'createSprite', 'createCamera', 'createLine', 'createTriangle', 'createMesh'].includes(op.name)) {
+  if (
+    tag === 'Generator' &&
+    [
+      'createScene',
+      'createWorld',
+      'generateScene',
+      'createNode',
+      'createSprite',
+      'createCamera',
+      'createLine',
+      'createTriangle',
+      'createMesh',
+    ].includes(op.name)
+  ) {
     const callExpression = `detail::call_library(library_, "${tag}.${op.name}", ${genericOptionBody(option)})`;
     return genericResult(tag, op, callExpression);
   }
   let base = '"{}"';
   if (tag === 'Sprite' || tag === 'Animation') {
-    base = '"{\\"layer\\":" + std::to_string(layer_) + ",\\"sprite\\":" + std::to_string(sprite_) + "}"';
+    base =
+      '"{\\"layer\\":" + std::to_string(layer_) + ",\\"sprite\\":" + std::to_string(sprite_) + "}"';
   } else if (tag === 'Layer') {
     base = '"{\\"layer\\":" + std::to_string(handle_) + "}"';
   } else if (tag === 'Sample' && op.name !== 'create') {
-    base = '"{\\"layer\\":" + std::to_string(layer_) + ",\\"sample\\":" + std::to_string(sample_) + "}"';
+    base =
+      '"{\\"layer\\":" + std::to_string(layer_) + ",\\"sample\\":" + std::to_string(sample_) + "}"';
   }
   const body =
     (option?.properties.length ?? 0) > 0
@@ -1384,9 +1472,7 @@ function cppMethod(tag: string, op: Operation, option: OptionModel | undefined):
 
 function emitClass(tag: string, operations: Operation[], contract: Contract): string {
   const className = cppClassName(tag);
-  const methods = operations
-    .map(op => cppMethod(tag, op, optionFor(contract, op)))
-    .join('\n\n');
+  const methods = operations.map(op => cppMethod(tag, op, optionFor(contract, op))).join('\n\n');
   const doc =
     tag === 'Core'
       ? '/// The clean non-runtime `Core` client: version, parsers, easing and math.\n'
@@ -1612,8 +1698,7 @@ export function emitCppClean(): void {
     .join(',\n');
   const members = cppCleanTags
     .map(
-      tag =>
-        `    /// The clean \`${tag}\` client.\n    ${cppClassName(tag)} ${cppFieldName(tag)};`
+      tag => `    /// The clean \`${tag}\` client.\n    ${cppClassName(tag)} ${cppFieldName(tag)};`
     )
     .join('\n');
 

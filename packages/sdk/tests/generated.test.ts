@@ -81,10 +81,7 @@ function hasXmlDocAbove(lines: string[], index: number): boolean {
 
 function hasTripleSlashDocAbove(lines: string[], index: number): boolean {
   let cursor = index - 1;
-  while (
-    cursor >= 0 &&
-    (lines[cursor].trim() === '' || lines[cursor].trim().startsWith('[['))
-  ) {
+  while (cursor >= 0 && (lines[cursor].trim() === '' || lines[cursor].trim().startsWith('[['))) {
     cursor--;
   }
   if (cursor < 0 || !lines[cursor].trim().startsWith('///')) return false;
@@ -302,10 +299,7 @@ describe('generated clean TS/C# documentation', () => {
   });
 
   it('documents every public clean Go client member and option', () => {
-    const roots = [
-      join(bindings, 'go/osbtk/client'),
-      join(bindings, 'go/osbtk/clientkit'),
-    ];
+    const roots = [join(bindings, 'go/osbtk/client'), join(bindings, 'go/osbtk/clientkit')];
     const missing: string[] = [];
     for (const dir of roots) {
       for (const file of filesUnder(dir).filter(
@@ -519,9 +513,7 @@ describe('generated clean client coverage', () => {
       const goSource = goByTag.get(tag);
       if (!goSource) missing.push(`Go client missing tag ${tag} for ${operation.operationId}`);
       else if (
-        !new RegExp(
-          `\\bfunc\\s+\\([^)]*\\)\\s+${escapeRegExp(pascal(name))}\\s*\\(`
-        ).test(goSource)
+        !new RegExp(`\\bfunc\\s+\\([^)]*\\)\\s+${escapeRegExp(pascal(name))}\\s*\\(`).test(goSource)
       ) {
         missing.push(`Go ${tag}.${name} missing from clean client`);
       }

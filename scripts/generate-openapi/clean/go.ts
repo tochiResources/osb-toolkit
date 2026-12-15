@@ -510,15 +510,22 @@ function emitGoClientkit(contract: Contract): void {
       !coreTags.includes(tag) && !clientkitRuntime.has(tag) && tag !== 'Layer' && tag !== 'Sprite'
   );
 
-  const fields: string[] = ['\t// API is the low-level stateless bridge client.', '\tAPI *osbtk.ClientAPI', ''];
+  const fields: string[] = [
+    '\t// API is the low-level stateless bridge client.',
+    '\tAPI *osbtk.ClientAPI',
+    '',
+  ];
   if (coreTags.length > 0) {
     if (hasCore) fields.push('\t// Core is the Core clean client.', '\tCore *core.Core');
-    for (const tag of coreExtra) fields.push(`\t// ${tag} is the ${tag} clean client.`, `\t${tag} *core.${tag}`);
+    for (const tag of coreExtra)
+      fields.push(`\t// ${tag} is the ${tag} clean client.`, `\t${tag} *core.${tag}`);
     fields.push('');
   }
-  for (const tag of runtime) fields.push(`\t// ${tag} is the ${tag} clean client.`, `\t${tag} *cleanruntime.${tag}`);
+  for (const tag of runtime)
+    fields.push(`\t// ${tag} is the ${tag} clean client.`, `\t${tag} *cleanruntime.${tag}`);
   if (runtime.length > 0 && libraries.length > 0) fields.push('');
-  for (const tag of libraries) fields.push(`\t// ${tag} is the ${tag} clean client.`, `\t${tag} *libraries.${tag}`);
+  for (const tag of libraries)
+    fields.push(`\t// ${tag} is the ${tag} clean client.`, `\t${tag} *libraries.${tag}`);
 
   const inits: string[] = ['\t\tAPI: api,'];
   if (coreTags.length > 0) {

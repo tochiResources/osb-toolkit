@@ -156,10 +156,7 @@ function emitPythonOptions(dir: string, contract: Contract): void {
             property: property.schema,
             required: property.required,
           });
-          const doc = pythonDoc(
-            property.description ?? `The \`${property.name}\` value.`,
-            '    '
-          );
+          const doc = pythonDoc(property.description ?? `The \`${property.name}\` value.`, '    ');
           const identifier = pythonIdentifier(property.name);
           const declaration = `    ${identifier}: ${type}${property.required ? '' : ' = None'}`;
           return `${doc}\n${declaration}`;
