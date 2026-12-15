@@ -60,7 +60,10 @@ pub enum ExportItem<'a> {
 /// sample) in draw order.
 pub enum ExportItemOwned {
     /// A resolved sprite on an osu! layer.
-    Sprite { layer: OsbLayer, sprite: OsbSprite },
+    Sprite {
+        layer: OsbLayer,
+        sprite: Box<OsbSprite>,
+    },
     /// A sound sample on an osu! layer.
     Sample { layer: OsbLayer, sample: OsbSample },
 }
@@ -861,7 +864,7 @@ impl Storyboard {
                         };
                         out.push(ExportItemOwned::Sprite {
                             layer: container.osb_layer(),
-                            sprite: self.resolve_sprite(handle),
+                            sprite: Box::new(self.resolve_sprite(handle)),
                         });
                     }
                 }

@@ -516,7 +516,11 @@ pub fn export_osb_with_settings(storyboard: &Storyboard, settings: &ExportSettin
     for item in storyboard.resolved_export_items() {
         match item {
             ExportItemOwned::Sprite { layer, sprite } => {
-                out.push_str(&export_sprite_text(layer.name(), &sprite, &formatter));
+                out.push_str(&export_sprite_text(
+                    layer.name(),
+                    sprite.as_ref(),
+                    &formatter,
+                ));
             }
             ExportItemOwned::Sample { layer, sample } => {
                 out.push_str(&export_sample_text(layer.name(), &sample, &formatter));
