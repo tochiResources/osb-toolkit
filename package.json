@@ -16,11 +16,13 @@
     ],
     "scripts": {
         "build": "yarn clean:rust:if-large && dbx run -r build",
+        "build:native": "yarn clean:rust:if-large && tsx scripts/cargo.ts build -p osb-native --release",
+        "fmt": "dbx fmt && yarn fmt:rust",
+        "fmt:rust": "cargo fmt --all",
         "lint": "dbx lint --fix && yarn lint:rust",
         "lint:rust": "yarn clean:rust:if-large && cargo fmt --all -- --check && tsx scripts/cargo.ts clippy --workspace --all-targets -- -D warnings",
         "typecheck": "dbx run -r typecheck",
         "test": "yarn clean:rust:if-large && dbx run -r test",
-        "build:native": "yarn clean:rust:if-large && tsx scripts/cargo.ts build -p osb-native --release",
         "openapi": "yarn clean:rust:if-large && tsx scripts/generate-openapi/index.ts",
         "clean": "tsx scripts/clean.ts",
         "clean:rust": "tsx scripts/clean.ts --rust",
@@ -40,9 +42,7 @@
         "dbx:watch": "dbx watch",
         "commitlint": "commitlint",
         "postinstall": "vp hooks enable",
-        "w:docs": "yarn workspace @tochii/osb-toolkit-docs",
-        "fmt": "dbx fmt && yarn fmt:rust",
-        "fmt:rust": "cargo fmt --all"
+        "docs": "yarn workspace @tochii/osb-toolkit-docs"
     },
     "packageManager": "yarn@4.17.1",
     "engines": {

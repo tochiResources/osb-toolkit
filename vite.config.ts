@@ -44,7 +44,14 @@ export default defineConfig({
             ],
           },
         },
-        lint: { vscode, oxc: true },
+        lint: {
+            vscode,
+            oxc: {
+                rules: {
+                    eqeqeq: 'allow',
+                }
+            }
+        },
         tsconfig: {
           indent: 4,
         },

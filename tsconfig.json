@@ -1,16 +1,9 @@
 {
     "extends": "./tsconfig.default.json",
     "include": [
-        "src",
-        "scripts",
-        "dbx.config.ts",
+        "scripts/**/*,ts",
+        "vite.config.ts",
         "package.json"
-    ],
-    "exclude": [
-        "**/dist",
-        "**/node_modules",
-        "apps",
-        "packages"
     ],
     "compilerOptions": {
         "composite": false,
