@@ -1,0 +1,46 @@
+package libraries;
+
+import java.util.List;
+
+import moe.tochi.osbtk.api.LoopAPI;
+import moe.tochi.osbtk.client.LoopDetectOptions;
+import moe.tochi.osbtk.model.LoopDetectionOutput;
+import moe.tochi.osbtk.model.LoopDetectResult;
+import moe.tochi.osbtk.model.LoopSampleInput;
+import shared.Examples;
+
+/** Loop library: detecting periodic signals in sampled values. */
+public final class Loop {
+    private Loop() {}
+
+    public static void main(String[] args) throws Exception {
+        var loop =
+                new moe.tochi.osbtk.client.libraries.Loop(new LoopAPI(Examples.statelessClient()));
+        List<LoopSampleInput> samples =
+                List.of(
+                        new LoopSampleInput().time(0.0).value(0.0),
+                        new LoopSampleInput().time(10.0).value(0.5),
+                        new LoopSampleInput().time(20.0).value(0.0),
+                        new LoopSampleInput().time(30.0).value(0.5),
+                        new LoopSampleInput().time(40.0).value(0.0));
+        LoopDetectResult result =
+                loop.detect(
+                        LoopDetectOptions.builder()
+                                .samples(samples)
+                                .minPeriod(10.0)
+                                .maxPeriod(40.0)
+                                .tolerance(0.01)
+                                .build());
+        LoopDetectionOutput detection = result.getDetection();
+
+        System.out.println(
+                Examples.map(
+                        "detection",
+                        detection == null
+                                ? null
+                                : Examples.map(
+                                        "period", detection.getPeriod(),
+                                        "error", detection.getError(),
+                                        "phase", detection.getPhase())));
+    }
+}

@@ -1,0 +1,87 @@
+"""Typed Animation and Sample handles: helpers, metadata and class guards.
+
+Run from the repository root:
+    python examples/python/runtime/animations_and_samples.py
+"""
+
+from __future__ import annotations
+
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from shared.helpers import runtime_layer
+
+from osbtk import Runtime
+from osbtk.client import Animation, Sample, Sprite
+from osbtk.client.options import (
+    CreateAnimationOptions,
+    CreateSampleOptions,
+    ExportSettingsInput,
+    SampleWriteOsbOptions,
+)
+from osbtk.models import OsbLoopType, OsbOrigin, Vector2
+
+
+def main() -> None:
+    runtime = Runtime(640, 480)
+    try:
+        foreground = runtime_layer(runtime, "Foreground")
+
+        animation = foreground.create_animation(
+            CreateAnimationOptions(
+                path="sb/frame.png",
+                frames=4,
+                frameDelay=50,
+                loopType=OsbLoopType.LOOPFOREVER,
+                origin=OsbOrigin.CENTRE,
+                position=Vector2(x=100, y=100),
+            )
+        )
+        animation_end = animation.end_time()
+        animation_frame = animation.frame_at(100)
+        animation_info = animation.info()
+        loop_duration = animation.loop_duration()
+        texture_path = animation.texture_path_at(100)
+
+        sample = foreground.create_sample(
+            CreateSampleOptions(path="audio/hit.wav", time=500, volume=80)
+        )
+        sample_info = sample.info()
+        sample.set_exclude(False)
+        sample_line = sample.write_osb(
+            SampleWriteOsbOptions(
+                exportSettings=ExportSettingsInput(numberPrecision=2)
+            )
+        )
+        sample2 = sample.create("audio/hit.wav", 750, 70, "Foreground")
+        guards = [
+            Animation.instance_of(animation),
+            Sample.instance_of(sample),
+            Sprite.instance_of(animation),
+            Sample.instance_of(sample2),
+        ]
+
+        print(
+            {
+                "animation": {
+                    "end": animation_end,
+                    "frame": animation_frame.frame,
+                    "info": animation_info.name,
+                    "loopDuration": loop_duration,
+                    "texturePath": texture_path,
+                },
+                "sample": {
+                    "info": sample_info.path,
+                    "line": sample_line,
+                },
+                "guards": guards,
+            }
+        )
+    finally:
+        runtime.close()
+
+
+if __name__ == "__main__":
+    main()

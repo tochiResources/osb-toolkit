@@ -1,0 +1,202 @@
+// Sprite commands, loop/trigger groups, state queries and command editing.
+#include "../shared/helpers.hpp"
+
+using osbtk::osb_client::CommandOptions;
+using osbtk::osb_client::Sprite;
+
+namespace {
+
+std::string point_json(osbtk::sdk::Vector2 point) {
+    return "{\"x\":" + osbtk::sdk::detail::number(point.x) + ",\"y\":" +
+           osbtk::sdk::detail::number(point.y) + "}";
+}
+
+std::string color_json(osbtk::sdk::Color4 color) {
+    return "{\"r\":" + osbtk::sdk::detail::number(color.r) + ",\"g\":" +
+           osbtk::sdk::detail::number(color.g) + ",\"b\":" +
+           osbtk::sdk::detail::number(color.b) + ",\"a\":" +
+           osbtk::sdk::detail::number(color.a) + "}";
+}
+
+void scalar_command(Sprite& sprite, const std::string& kind, double start, double end,
+                    const std::string& easing, double from, double to) {
+    CommandOptions command;
+    command.kind = kind;
+    command.start_time = start;
+    command.end_time = end;
+    command.easing = easing;
+    command.start_json = osbtk::sdk::detail::number(from);
+    command.end_json = osbtk::sdk::detail::number(to);
+    sprite.command(command);
+}
+
+void vector_command(Sprite& sprite, const std::string& kind, double start, double end,
+                    const std::string& easing, osbtk::sdk::Vector2 from,
+                    osbtk::sdk::Vector2 to) {
+    CommandOptions command;
+    command.kind = kind;
+    command.start_time = start;
+    command.end_time = end;
+    command.easing = easing;
+    command.start_json = point_json(from);
+    command.end_json = point_json(to);
+    sprite.command(command);
+}
+
+void color_command(Sprite& sprite, const std::string& kind, double time,
+                   osbtk::sdk::Color4 value) {
+    CommandOptions command;
+    command.kind = kind;
+    command.start_time = time;
+    command.end_time = time;
+    command.easing = "None";
+    command.start_json = color_json(value);
+    command.end_json = color_json(value);
+    sprite.command(command);
+}
+
+void parameter_command(Sprite& sprite, const std::string& kind, const std::string& parameter,
+                       double start, double end, const std::string& easing) {
+    CommandOptions command;
+    command.kind = kind;
+    command.parameter = parameter;
+    command.start_time = start;
+    command.end_time = end;
+    command.easing = easing;
+    command.start_json = "1";
+    command.end_json = "1";
+    sprite.command(command);
+}
+
+}  // namespace
+
+int main() {
+    try {
+        examples::Library lib(examples::find_library());
+        osbtk::osb_client::Runtime runtime(lib);
+        auto foreground = runtime.layer("Foreground");
+        osbtk::osb_client::CreateSpriteOptions sprite_options;
+        sprite_options.path = "sb/dot.png";
+        sprite_options.origin = osbtk::sdk::OsbOrigin::Centre;
+        sprite_options.position = osbtk::sdk::Vector2{320.0, 240.0};
+        Sprite sprite = foreground.create_sprite(sprite_options);
+
+        vector_command(sprite, "move", 0.0, 1000.0, "OutQuad", {0.0, 0.0}, {100.0, 0.0});
+        // Custom cubic-bezier fade via the raw runtime request.
+        runtime.native().exec(
+            "Sprite.command",
+            "{\"kind\":\"fade\",\"layer\":" + std::to_string(sprite.layer()) +
+                ",\"sprite\":" + std::to_string(sprite.sprite()) +
+                ",\"startTime\":0,\"endTime\":1000,\"easing\":\"None\",\"start\":0,"
+                "\"end\":1,\"cubicBezier\":[0.42,0,0.58,1]}");
+        vector_command(sprite, "move", 0.0, 1000.0, "OutQuad", {0.0, 0.0}, {200.0, 0.0});
+        scalar_command(sprite, "moveX", 0.0, 0.0, "None", 10.0, 10.0);
+        scalar_command(sprite, "moveY", 0.0, 0.0, "None", 20.0, 20.0);
+        scalar_command(sprite, "scale", 0.0, 0.0, "None", 1.2, 1.2);
+        vector_command(sprite, "scaleVec", 0.0, 1000.0, "None", {1.0, 1.0}, {2.0, 2.0});
+        scalar_command(sprite, "rotate", 0.0, 0.0, "None", 0.5, 0.5);
+        scalar_command(sprite, "fade", 0.0, 0.0, "None", 1.0, 1.0);
+        color_command(sprite, "color", 0.0, osbtk::sdk::Color4{1.0, 1.0, 1.0, 1.0});
+        color_command(sprite, "colorHsb", 0.0, osbtk::sdk::Color4{1.0, 0.0, 0.0, 1.0});
+        vector_command(sprite, "anchor", 0.0, 0.0, "None", {10.0, 10.0}, {10.0, 10.0});
+        parameter_command(sprite, "additive", "Additive", 0.0, 500.0, "None");
+        parameter_command(sprite, "flipH", "FlipHorizontal", 0.0, 500.0, "None");
+        parameter_command(sprite, "flipV", "FlipVertical", 0.0, 500.0, "None");
+        parameter_command(sprite, "parameter", "Additive", 0.0, 500.0, "None");
+
+        osbtk::osb_client::StartLoopGroupOptions loop;
+        loop.start_time = 1000.0;
+        loop.count = 2.0;
+        sprite.start_loop_group(loop);
+        scalar_command(sprite, "fade", 0.0, 0.0, "None", 0.0, 1.0);
+        sprite.end_group();
+
+        osbtk::osb_client::StartTriggerGroupOptions trigger;
+        trigger.name = "Passing";
+        trigger.start_time = 1000.0;
+        trigger.end_time = 2000.0;
+        trigger.group = 1;
+        sprite.start_trigger_group(trigger);
+        scalar_command(sprite, "fade", 0.0, 0.0, "None", 0.0, 1.0);
+        sprite.end_group();
+
+        const osbtk::sdk::SpriteState state =
+            sprite.state_at(osbtk::osb_client::SpriteTimeOptions{500.0});
+        const osbtk::sdk::Json sprite_info = sprite.info();
+        const osbtk::sdk::Json sprite_commands = sprite.commands();
+        const osbtk::sdk::Json sprite_stats = sprite.command_stats();
+        const osbtk::sdk::Json sprite_time_range = sprite.time_range();
+        const bool active = sprite.is_active(osbtk::osb_client::SpriteTimeOptions{500.0});
+        osbtk::osb_client::SpriteBoundsOptions bounds;
+        bounds.size = osbtk::sdk::Vector2{100.0, 100.0};
+        bounds.time = 500.0;
+        const bool in_bounds = sprite.in_screen_bounds(bounds);
+
+        osbtk::osb_client::SpriteInitialStateOptions initial;
+        initial.name = "Dot";
+        initial.position = osbtk::sdk::Vector2{320.0, 240.0};
+        initial.exclude = false;
+        const osbtk::sdk::Json initial_state = sprite.set_initial_state(initial);
+        osbtk::osb_client::SpriteNameOptions name_options;
+        name_options.name = "DotRenamed";
+        sprite.set_name(name_options);
+        osbtk::osb_client::SpriteExcludeOptions exclude;
+        exclude.exclude = false;
+        sprite.set_exclude(exclude);
+
+        osbtk::osb_client::SpriteWriteOsbOptions write_options;
+        osbtk::osb_client::ExportSettingsInput settings;
+        settings.number_precision = 3;
+        write_options.export_settings = settings;
+        const std::string osb_text = sprite.write_osb(write_options);
+
+        osbtk::osb_client::SpriteClearCommandsOptions clear_commands;
+        clear_commands.kind = "fade";
+        clear_commands.clean_cut = true;
+        clear_commands.from_time = 0.0;
+        clear_commands.to_time = 500.0;
+        sprite.clear_commands(clear_commands);
+        osbtk::osb_client::SpriteClearOptions clear_all;
+        sprite.clear_all_commands(clear_all);
+
+        const osbtk::sdk::SpriteState zero =
+            sprite.state_at(osbtk::osb_client::SpriteTimeOptions{0.0});
+        const osbtk::sdk::Json zero_json = runtime.native().exec(
+            "Sprite.stateAt", "{\"layer\":" + std::to_string(sprite.layer()) +
+                                  ",\"sprite\":" + std::to_string(sprite.sprite()) +
+                                  ",\"time\":0}");
+        vector_command(sprite, "anchor", 0.0, 0.0, "None", zero.anchor, zero.anchor);
+
+        examples::print_field("state", state.position);
+        examples::print_field("info", sprite_info.at("name").string());
+        examples::print_field(
+            "commands",
+            static_cast<int>(sprite_commands.at("commands").array().size()));
+        examples::print_field("stats", sprite_stats.at("commandCount").number());
+        examples::print_field("timeRange", sprite_time_range);
+        examples::print_field("active", active);
+        examples::print_field("inBounds", in_bounds);
+        examples::print_field("initialState", initial_state.at("name").string());
+        examples::print_field("writeOsbBytes", static_cast<int>(osb_text.size()));
+        examples::print_field("anchor", zero.anchor);
+        examples::print_field("positionAt", zero.position);
+        examples::print_field("scaleAt", zero.scale);
+        examples::print_field("rotateAt", zero.rotation);
+        examples::print_field("opacityAt", zero.opacity);
+        examples::print_field("colorAt", "{\"r\":" +
+                                             osbtk::sdk::detail::number(zero.color.r) +
+                                             ",\"g\":" +
+                                             osbtk::sdk::detail::number(zero.color.g) +
+                                             ",\"b\":" +
+                                             osbtk::sdk::detail::number(zero.color.b) +
+                                             ",\"a\":" +
+                                             osbtk::sdk::detail::number(zero.color.a) + "}");
+        examples::print_field("additiveAt", zero.additive);
+        examples::print_field("flipHAt", zero_json.at("flipH").boolean());
+        examples::print_field("flipVAt", zero_json.at("flipV").boolean());
+    } catch (const std::exception& error) {
+        std::cerr << "FAIL: " << error.what() << "\n";
+        return 1;
+    }
+    return 0;
+}

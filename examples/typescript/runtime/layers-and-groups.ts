@@ -1,7 +1,7 @@
-// Layer listings, depth/index controls, clean/discard and nested segments.
+// Layer listings, depth/index controls, clean/discard and nested groups.
 //
 // Run from the repository root:
-//   yarn tsx examples/typescript/runtime/layers-and-segments.ts
+//   yarn tsx examples/typescript/runtime/layers-and-groups.ts
 
 import { Easing, OsbLoopType, OsbLayer, OsbOrigin, Runtime } from '@tochii/osb-sdk-js';
 
@@ -33,16 +33,16 @@ async function main(): Promise<void> {
     await foreground.moveToBottom();
     await foreground.reverseDepth(true);
     await foreground.changePosition(OsbLayer.Foreground);
-    const segment = await foreground.createSegment();
-    await segment.addIndex(2);
-    const segmentIndexes = await segment.indexes();
+    const group = await foreground.createGroup();
+    await group.addIndex(2);
+    const groupIndexes = await group.indexes();
     const cleaned = await foreground.clean();
     const discardTarget = await foreground.createSprite('sb/extra.png', OsbOrigin.Centre);
     const discardTargetInfo = await discardTarget.info();
     const discardedSprite = await foreground.discardSprite(discardTargetInfo.sprite);
-    const segmentChild = await segment.createSprite('sb/segment.png', OsbOrigin.Centre);
-    const segmentChildInfo = await segmentChild.info();
-    const discardedLayerCount = await segment.discard();
+    const groupChild = await group.createSprite('sb/group.png', OsbOrigin.Centre);
+    const groupChildInfo = await groupChild.info();
+    const discardedLayerCount = await group.discard();
 
     console.log({
       spriteName: spriteInfo.name,
@@ -50,10 +50,10 @@ async function main(): Promise<void> {
       sprites: sprites.sprites.length,
       samples: samples.samples.length,
       indexesBefore,
-      segmentIndexes,
+      groupIndexes,
       cleaned,
       discardedSprite,
-      segmentChild: segmentChildInfo.texturePath,
+      groupChild: groupChildInfo.texturePath,
       discardedLayerCount,
     });
   } finally {

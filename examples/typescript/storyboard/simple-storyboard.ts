@@ -11,24 +11,7 @@ import { join } from 'node:path';
 
 import { Easing, Generator, OsbLoopType, OsbOrigin, Parsing, osb } from '@tochii/osb-sdk-js';
 
-const BEATMAP = `osu file format v14
-
-[General]
-AudioFilename: audio/song.mp3
-Mode: 0
-
-[Metadata]
-Title:Simple Storyboard
-Artist:osbTK
-Creator:T0chi
-Version:Normal
-
-[TimingPoints]
-0,500,4,2,1,100,1,0
-
-[HitObjects]
-256,192,1000,1,0
-`;
+import { OSU } from '../shared/helpers';
 
 class SimpleStoryboard extends Generator {
   async generate(): Promise<void> {
@@ -75,12 +58,14 @@ class SimpleStoryboard extends Generator {
     await particle.additive(0, 3000);
     await foreground.createSample('audio/hit.wav', 2500, 80);
 
-    // A nested segment with reversed depth and custom indices.
+    // A nested group with a transform, reversed depth and custom indices.
     const group = await this.getLayer('Group');
-    const child = await group.createSegment();
+    const child = await group.createGroup();
     await child.reverseDepth(true);
     await child.addIndex(3);
     await child.addIndex(-1);
+    await child.rotate(Easing.InOutSine, 0, 1500, 0, 0.35);
+    await child.fade(Easing.OutQuad, 0, 1500, 1, 0.8);
     const accent = await child.createSprite('sb/accent.png', OsbOrigin.Centre, {
       x: 320,
       y: 360,
@@ -117,8 +102,8 @@ async function main(): Promise<void> {
 
     // Round-trip `.osu` text through the parser/exporter, and load it into the
     // live generator context.
-    const beatmap = await Parsing.parseOsu({ text: BEATMAP });
-    const loaded = await effect.runtime.generator.loadBeatmap({ text: BEATMAP });
+    const beatmap = await Parsing.parseOsu({ text: OSU });
+    const loaded = await effect.runtime.generator.loadBeatmap({ text: OSU });
     const beatmapCount = await effect.runtime.generator.beatmapCount();
 
     // Write the generated `.osb` with the toolkit IO surface.

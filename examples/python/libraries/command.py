@@ -1,0 +1,166 @@
+"""Command helper client: selection, transforms, easing, quantization and generic call.
+
+Run from the repository root:
+    python examples/python/libraries/command.py
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from pathlib import Path
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
+
+from shared.helpers import STATELESS
+
+from osbtk.api.command_api import CommandAPI
+from osbtk.client import Command as CommandClient
+from osbtk.client.options import CommandHelperOptions, HelperOptions
+from osbtk.models import (
+    CommandValue,
+    Easing,
+    StoryboardCommand,
+    StoryboardCommandKind,
+)
+
+
+def scalar(value: float | int) -> CommandValue:
+    return CommandValue.from_json(
+        json.dumps({"kind": "scalar", "value": value})
+    )
+
+
+def fade_command(
+    start_time: float,
+    end_time: float,
+    start: float,
+    end: float,
+) -> StoryboardCommand:
+    return StoryboardCommand(
+        kind=StoryboardCommandKind.FADE,
+        startTime=start_time,
+        endTime=end_time,
+        easing=Easing.NONE,
+        start=scalar(start),
+        end=scalar(end),
+    )
+
+
+def main() -> None:
+    command_client = CommandClient(CommandAPI(STATELESS))
+    commands = [
+        fade_command(0, 100, 0, 1),
+        fade_command(200, 300, 1, 0),
+    ]
+    results = {
+        "align": command_client.align_commands(
+            CommandHelperOptions(
+                commands=commands,
+                beat=500,
+                offset=0,
+                subdivision=4,
+                valueStep=0,
+            )
+        ),
+        "applyBezier": command_client.apply_bezier(
+            CommandHelperOptions(
+                commands=commands,
+                kind=StoryboardCommandKind.FADE,
+                x1=0.42,
+                y1=0,
+                x2=0.58,
+                y2=1,
+                samples=4,
+            )
+        ),
+        "applyEasing": command_client.apply_easing(
+            CommandHelperOptions(
+                commands=commands,
+                kind=StoryboardCommandKind.FADE,
+                easing=Easing.OUTQUAD,
+                samples=4,
+            )
+        ),
+        "call": command_client.call(
+            HelperOptions(
+                name="command.shiftCommands",
+                input={
+                    "commands": [command.to_dict() for command in commands],
+                    "delta": 50,
+                },
+            )
+        ),
+        "duplicate": command_client.duplicate_commands(
+            CommandHelperOptions(commands=commands, offset=1000, count=2)
+        ),
+        "filter": command_client.filter_commands(
+            CommandHelperOptions(
+                commands=commands,
+                kind=StoryboardCommandKind.FADE,
+                start=0,
+                end=150,
+            )
+        ),
+        "flatten": command_client.flatten_commands(
+            CommandHelperOptions(commands=commands, mode="mean")
+        ),
+        "map": command_client.map_commands(
+            CommandHelperOptions(
+                commands=commands,
+                kind=StoryboardCommandKind.FADE,
+                valueScale=2,
+                valueOffset=0,
+            )
+        ),
+        "merge": command_client.merge_commands(
+            CommandHelperOptions(commands=commands, tolerance=0)
+        ),
+        "quantize": command_client.quantize_commands(
+            CommandHelperOptions(
+                commands=commands,
+                timeStep=50,
+                valueStep=0.1,
+            )
+        ),
+        "randomize": command_client.randomize_commands(
+            CommandHelperOptions(
+                commands=commands,
+                seed=1,
+                min=0,
+                max=1,
+            )
+        ),
+        "remove": command_client.remove_commands(
+            CommandHelperOptions(
+                commands=commands,
+                kind=StoryboardCommandKind.FADE,
+                start=0,
+                end=100,
+            )
+        ),
+        "reverse": command_client.reverse_commands(
+            CommandHelperOptions(commands=commands)
+        ),
+        "scale": command_client.scale_commands(
+            CommandHelperOptions(commands=commands, factor=2, anchor=0)
+        ),
+        "select": command_client.select_commands(
+            CommandHelperOptions(commands=commands, start=150)
+        ),
+        "setEasing": command_client.set_easing(
+            CommandHelperOptions(commands=commands, easing=Easing.OUTQUAD)
+        ),
+        "shift": command_client.shift_commands(
+            CommandHelperOptions(commands=commands, delta=100)
+        ),
+        "split": command_client.split_commands(
+            CommandHelperOptions(commands=commands, at=150)
+        ),
+    }
+
+    print(results)
+
+
+if __name__ == "__main__":
+    main()

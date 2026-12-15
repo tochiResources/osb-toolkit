@@ -1,0 +1,41 @@
+// Audio library: FFT magnitudes and frequency queries.
+#include "../shared/helpers.hpp"
+
+int main() {
+    try {
+        examples::Library lib(examples::find_library());
+        osbtk::osb_client::Client client(lib);
+        examples::TempDir temp("libraries-audio");
+        const std::string wav_path = temp.file("tone.wav");
+        examples::write_wav(wav_path);
+
+        const auto audio_fft = examples::attempt("Audio.fft", [&] {
+            osbtk::osb_client::FftOptions options;
+            options.path = wav_path;
+            options.magnitudes = 4;
+            return client.audio.fft(options);
+        });
+        if (audio_fft.ok) {
+            examples::print_field(
+                "audioFft", static_cast<int>(audio_fft.value.at("magnitudes").array().size()));
+        } else {
+            examples::print_field("audioFft", audio_fft.error);
+        }
+
+        const auto audio_frequency = examples::attempt("Audio.getFftFrequency", [&] {
+            osbtk::osb_client::Runtime runtime(lib);
+            osbtk::osb_client::FftFrequencyOptions options;
+            options.custom_frequency = 800.0;
+            return runtime.audio().get_fft_frequency(options);
+        });
+        if (audio_frequency.ok) {
+            examples::print_field("audioFrequency", audio_frequency.value);
+        } else {
+            examples::print_field("audioFrequency", audio_frequency.error);
+        }
+    } catch (const std::exception& error) {
+        std::cerr << "FAIL: " << error.what() << "\n";
+        return 1;
+    }
+    return 0;
+}

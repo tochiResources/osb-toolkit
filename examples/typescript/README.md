@@ -7,9 +7,9 @@ its own runnable file. Shared fixtures and host helpers live in
 
 ## Storyboard
 
-| File                                                        | What it shows                                                                                                                                                                          |
-| ----------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| [`simple-storyboard.ts`](./storyboard/simple-storyboard.ts) | A runnable minimal storyboard: generator subclass, layers, sprites, typed animation/sample handles, commands, loop/trigger groups, nested segments, diagnostics, `.osb` export and IO. |
+| File                                                        | What it shows                                                                                                                                                                        |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`simple-storyboard.ts`](./storyboard/simple-storyboard.ts) | A runnable minimal storyboard: generator subclass, layers, sprites, typed animation/sample handles, commands, loop/trigger groups, nested groups, diagnostics, `.osb` export and IO. |
 
 ## Runtime
 
@@ -19,7 +19,7 @@ its own runnable file. Shared fixtures and host helpers live in
 | [`beatmaps.ts`](./runtime/beatmaps.ts)                                   | Beatmap loading, mapset context queries and the Beatmap/ControlPoint clients.   |
 | [`sprites.ts`](./runtime/sprites.ts)                                     | Sprite commands, loop/trigger groups, state queries and command editing.        |
 | [`animations-and-samples.ts`](./runtime/animations-and-samples.ts)       | Typed Animation and Sample handles, helpers, metadata and class guards.         |
-| [`layers-and-segments.ts`](./runtime/layers-and-segments.ts)             | Layer listings, depth/index controls, clean/discard and nested segments.        |
+| [`layers-and-groups.ts`](./runtime/layers-and-groups.ts)                 | Layer listings, depth/index controls, clean/discard and nested groups.          |
 | [`transactions.ts`](./runtime/transactions.ts)                           | Runtime and generator transaction rollback/commit behavior.                     |
 | [`value-clients-2d.ts`](./runtime/value-clients-2d.ts)                   | 2D scene value clients: sprite, triangle, line, mesh, node and object.          |
 | [`value-clients-3d.ts`](./runtime/value-clients-3d.ts)                   | 3D scene value clients: sprite, triangle, line, mesh, node and object.          |

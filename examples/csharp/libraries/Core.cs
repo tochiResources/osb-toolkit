@@ -1,0 +1,55 @@
+// Core concepts: version, easing, origin vectors, bounds and raw math.
+
+using tochiRes.osbTK;
+using tochiRes.osbTK.Client;
+using tochiRes.osbTK.Model;
+
+using OsbExamples.Shared;
+
+using EasingValue = tochiRes.osbTK.Model.Easing;
+
+namespace OsbExamples.Libraries;
+
+public static class Core
+{
+    public static void Main()
+    {
+        string version = osb.Version;
+        double eased = osb.Core.ApplyEasing(EasingValue.InQuad, 0.5);
+        double customEased = osb.Core.EasingValue(
+            new EasingValueOptions
+            {
+                T = 0.5,
+                CubicBezier = [0.42, 0, 0.58, 1],
+            }
+        );
+        Vector2 originVector = osb.Core.GetOriginVector(
+            new GetOriginVectorOptions
+            {
+                Origin = OsbOrigin.Centre,
+                Width = 100,
+                Height = 100,
+            }
+        );
+        bool inBounds = osb.Core.InScreenBounds(
+            new InScreenBoundsOptions
+            {
+                Position = new Vector2(427, 240),
+                Size = new Vector2(100, 100),
+                Rotation = 0,
+                Origin = originVector,
+            }
+        );
+        MathResult math = osb.Core.Math(
+            new MathOptions
+            {
+                Name = "vec2.add",
+                Args = [new Vector2(1, 2), new Vector2(3, 4)],
+            }
+        );
+
+        ExampleHelpers.Print(
+            new { version, eased, customEased, originVector, inBounds, math }
+        );
+    }
+}

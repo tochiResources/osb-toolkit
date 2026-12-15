@@ -1,0 +1,154 @@
+//go:build ignore
+
+// Layer listings, depth/index controls, clean/discard and nested groups.
+//
+// Run from examples/go:
+//   go run ./runtime/layers_and_groups.go
+
+package main
+
+import (
+	"context"
+
+	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
+	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
+	"github.com/tochiResources/osb-toolkit/examples/go/shared"
+)
+
+func main() {
+	ctx := context.Background()
+	rt, err := clientkit.NewRuntime(640, 480)
+	if err != nil {
+		panic(err)
+	}
+	defer rt.Close()
+
+	foreground, err := rt.Layer("Foreground")
+	if err != nil {
+		panic(err)
+	}
+	sprite, _, err := foreground.CreateSprite(ctx, options.CreateSpriteOptions{
+		Path:     "sb/dot.png",
+		Origin:   osbtk.OSBORIGIN_CENTRE,
+		Position: &osbtk.Vector2{X: 320, Y: 240},
+	})
+	if err != nil {
+		panic(err)
+	}
+	spriteInfo, _, err := sprite.Info(ctx)
+	if err != nil {
+		panic(err)
+	}
+	animation, _, err := foreground.CreateAnimation(ctx, options.CreateAnimationOptions{
+		Path:       "sb/frame.png",
+		Frames:     4,
+		FrameDelay: 50,
+		LoopType:   osbtk.OSBLOOPTYPE_LOOP_FOREVER,
+		Origin:     osbtk.OSBORIGIN_CENTRE,
+		Position:   osbtk.Vector2{X: 100, Y: 100},
+	})
+	if err != nil {
+		panic(err)
+	}
+	animationInfo, _, err := animation.Info(ctx)
+	if err != nil {
+		panic(err)
+	}
+	animationSprite := rt.Sprite(animationInfo.Layer, animationInfo.Sprite)
+	if _, err := animationSprite.Command(ctx, options.CommandOptions{
+		Kind: "fade", StartTime: 0, EndTime: 1000, Easing: osbtk.EASING_NONE,
+		StartValue: shared.Ptr(shared.ScalarCommandValue(0)),
+		EndValue:   shared.Ptr(shared.ScalarCommandValue(1)),
+	}); err != nil {
+		panic(err)
+	}
+	if _, _, err := foreground.CreateSample(ctx, options.CreateSampleOptions{
+		Path: "audio/hit.wav", Time: 500, Volume: shared.Ptr(80.0),
+	}); err != nil {
+		panic(err)
+	}
+
+	sprites, _, err := foreground.Sprites(ctx)
+	if err != nil {
+		panic(err)
+	}
+	samples, _, err := foreground.Samples(ctx)
+	if err != nil {
+		panic(err)
+	}
+	indexesBefore, _, err := foreground.Indexes(ctx)
+	if err != nil {
+		panic(err)
+	}
+	if _, err := foreground.MoveToTop(ctx); err != nil {
+		panic(err)
+	}
+	if _, err := foreground.MoveToBottom(ctx); err != nil {
+		panic(err)
+	}
+	if _, err := foreground.ReverseDepth(ctx, options.GroupReverseDepthOptions{Value: true}); err != nil {
+		panic(err)
+	}
+	if _, err := foreground.ChangePosition(ctx, options.GroupChangePositionOptions{
+		OsbLayer: osbtk.OSBLAYER_FOREGROUND,
+	}); err != nil {
+		panic(err)
+	}
+	group, _, err := foreground.CreateGroup(ctx)
+	if err != nil {
+		panic(err)
+	}
+	if _, err := group.AddIndex(ctx, options.GroupAddIndexOptions{Index: 2}); err != nil {
+		panic(err)
+	}
+	groupIndexes, _, err := group.Indexes(ctx)
+	if err != nil {
+		panic(err)
+	}
+	cleaned, _, err := foreground.Clean(ctx)
+	if err != nil {
+		panic(err)
+	}
+	discardTarget, _, err := foreground.CreateSprite(ctx, options.CreateSpriteOptions{
+		Path: "sb/extra.png", Origin: osbtk.OSBORIGIN_CENTRE,
+	})
+	if err != nil {
+		panic(err)
+	}
+	discardTargetInfo, _, err := discardTarget.Info(ctx)
+	if err != nil {
+		panic(err)
+	}
+	discardedSprite, _, err := foreground.DiscardSprite(ctx, discardTargetInfo.Sprite)
+	if err != nil {
+		panic(err)
+	}
+	groupChild, _, err := group.CreateSprite(ctx, options.CreateSpriteOptions{
+		Path: "sb/group.png", Origin: osbtk.OSBORIGIN_CENTRE,
+	})
+	if err != nil {
+		panic(err)
+	}
+	groupChildInfo, _, err := groupChild.Info(ctx)
+	if err != nil {
+		panic(err)
+	}
+	discardedLayerCount, _, err := group.Discard(ctx)
+	if err != nil {
+		panic(err)
+	}
+
+	shared.Print(map[string]any{
+		"spriteName":          spriteInfo.Name,
+		"animation":           animationInfo.TexturePath,
+		"sprites":             len(sprites.Sprites),
+		"samples":             len(samples.Samples),
+		"indexesBefore":       indexesBefore,
+		"groupIndexes":        groupIndexes,
+		"cleaned":             cleaned,
+		"discardedSprite":     discardedSprite,
+		"groupChild":          groupChildInfo.TexturePath,
+		"discardedLayerCount": discardedLayerCount,
+	})
+}

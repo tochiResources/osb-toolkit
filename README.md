@@ -4,7 +4,7 @@
 >
 > - The architecture can be seen in the mermaid files at [docs/architecture/](./docs/architecture).
 
-SDKs that provides useful tools for osu! storyboarding development in `C#`, `Java`, `JavaScript`/`TypeScript`, `Go`, `Rust`, `Python`, and `C++`.
+SDKs that provides useful tools for osu! storyboarding development in `C#`, `Java`, `JS`/`TS`, `Go`, `Rust`, `Python`, and `C++`.
 
 See the full docs at [osb-toolkit.tochi.moe/docs](https://osb-toolkit.tochi.moe/docs).
 
@@ -17,21 +17,33 @@ See the full docs at [osb-toolkit.tochi.moe/docs](https://osb-toolkit.tochi.moe/
 
 ## SDKs
 
-| Language              | Package                      |
-| --------------------- | ---------------------------- |
-| JavaScript/TypeScript | `@tochii/osb-sdk-js`         |
-| C#                    | `tochiRes.osbTK`             |
-| Python                | `osbtk`                      |
-| Go                    | `bindings/go`                |
-| Java                  | `moe.tochi.osbtk`            |
-| C++                   | `bindings/cpp` (header-only) |
-| Rust                  | `osb-sdk`                    |
+| Language | Package                      |
+| -------- | ---------------------------- |
+| C#       | `tochiRes.osbTK`             |
+| JS/TS    | `@tochii/osb-sdk-js`         |
+| Python   | `osbtk`                      |
+| Go       | `bindings/go`                |
+| Java     | `moe.tochi.osbtk`            |
+| C++      | `bindings/cpp` (header-only) |
+| Rust     | `osb-sdk`                    |
 
 The SDKs are generated from one OpenAPI 3.1 contract ([bindings/openapi/osbtk.openapi.json](osbtk.openapi.json)).
 
 The SDK clients uses a small per-language interceptor that routes them to the native JSON bridge (`osbtk_exec` / `osbtk_runtime_exec`).
 
 Go has no overloading, so it's SDK client stay options-only unlike the other SDKs.
+
+## Examples
+
+Runnable, category-split examples are available for every SDK:
+
+- [C#](./examples/csharp/README.md)
+- [JS/TS](./examples/typescript/README.md)
+- [Python](./examples/python/README.md)
+- [Go](./examples/go/README.md)
+- [Java](./examples/java/README.md)
+- [C++](./examples/cpp/README.md)
+- [Rust](./examples/rust/README.md)
 
 ## Development
 

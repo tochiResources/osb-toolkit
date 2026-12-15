@@ -1,0 +1,86 @@
+// Generator scene-value factories and stateless scene baking through the
+// Scene2d/Scene3d clients.
+//
+// Run from the repository root:
+//   cargo run --manifest-path examples/rust/Cargo.toml --example scene_values
+
+use osb_sdk::models::{
+    BakeOptionsInput, Camera3dInput, Keyframe3, OsbLayer, OsbOrigin, Scene3dInput,
+};
+use osb_sdk::osb_client::{
+    Client, Node3dCreateOptions, Scene2dAddChildOptions, Scene2dCreateNodeOptions,
+    Scene2dCreateSpriteOptions, Scene2dGenerateOptions, Scene3dAddChildOptions,
+    Scene3dCreateSpriteOptions, Scene3dGenerateOptions,
+};
+use serde_json::json;
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let client = Client::new();
+
+    let root = client.scene2d.create_node(Scene2dCreateNodeOptions {
+        layer: Some(OsbLayer::Foreground),
+        name: Some("root".to_string()),
+    })?;
+    let sprite = client.scene2d.create_sprite(Scene2dCreateSpriteOptions {
+        texture_path: "sb/dot.png".to_string(),
+        origin: OsbOrigin::Centre,
+        additive: None,
+    })?;
+    let scene2d = client.scene2d.add_child(Scene2dAddChildOptions {
+        child: sprite,
+        scene: osb_sdk::models::Scene2dInput {
+            root: Some(Box::new(root)),
+            ..Default::default()
+        },
+    })?;
+    let generated_scene = client
+        .scene2d
+        .generate(Scene2dGenerateOptions { input: scene2d })?;
+
+    let node = client.scene3d.create_node(Node3dCreateOptions {
+        layer: Some(OsbLayer::Foreground),
+        name: Some("root3d".to_string()),
+    })?;
+    let world_sprite = client.scene3d.create_sprite(Scene3dCreateSpriteOptions {
+        texture_path: "sb/dot3d.png".to_string(),
+        origin: Some(4),
+        additive: Some(false),
+    })?;
+    let world = client.scene3d.add_child(Scene3dAddChildOptions {
+        child: node,
+        scene: Scene3dInput::default(),
+    })?;
+    let world = client.scene3d.add_child(Scene3dAddChildOptions {
+        child: world_sprite,
+        scene: world,
+    })?;
+    let world = Scene3dInput {
+        camera: Some(Box::new(Camera3dInput {
+            position: Some(vec![Keyframe3 {
+                time: 0.0,
+                value: vec![0.0, 0.0, 5.0],
+            }]),
+            ..Default::default()
+        })),
+        options: Some(Box::new(BakeOptionsInput {
+            end_time: Some(Some(0.0)),
+            ..Default::default()
+        })),
+        ..world
+    };
+    let baked_world = client
+        .scene3d
+        .generate(Scene3dGenerateOptions { input: world })?;
+
+    let summary = json!({
+        "generatedScene": generated_scene.layers.len(),
+        "worldSprites": baked_world.sprites.len(),
+        "worldPaths": baked_world
+            .sprites
+            .iter()
+            .map(|sprite| sprite.sprite_path.clone())
+            .collect::<Vec<_>>(),
+    });
+    println!("{}", serde_json::to_string_pretty(&summary)?);
+    Ok(())
+}

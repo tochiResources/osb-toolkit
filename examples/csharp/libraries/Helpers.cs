@@ -1,0 +1,114 @@
+// Typed motion-graphics helper namespaces and the generated Helpers client.
+
+using Newtonsoft.Json.Linq;
+
+using tochiRes.osbTK;
+using tochiRes.osbTK.Client;
+using tochiRes.osbTK.Model;
+
+using OsbExamples.Shared;
+
+using EasingValue = tochiRes.osbTK.Model.Easing;
+
+namespace OsbExamples.Libraries;
+
+public static class Helpers
+{
+    public static void Main()
+    {
+        JObject channel = JObject.Parse(ExampleHelpers.ChannelJson);
+        List<StoryboardCommand> commands = ExampleHelpers.FadeCommands();
+        JObject timeline = JObject.Parse("""{"clips":[]}""");
+
+        var helperResults = new
+        {
+            call = osb.Helpers.Call(
+                "easing.stretchEasing",
+                new JObject
+                {
+                    ["easing"] = JToken.FromObject(EasingValue.InQuad),
+                    ["t"] = 50,
+                    ["from"] = 0,
+                    ["to"] = 100,
+                }
+            ),
+            keyframeCall = osb.Keyframe.ScaleKeyframes(
+                new KeyframeOptions { Channel = channel, Factor = 2 }
+            ),
+            commandCall = osb.Command.ShiftCommands(
+                new CommandHelperOptions { Commands = commands, Delta = 50 }
+            ),
+            colorCall = osb.Color.Lighten(
+                new ColorOptions { Color = ExampleHelpers.Rgb, Amount = 0.2 }
+            ),
+            originCall = osb.Helpers.ResolveAnchor(
+                OsbOrigin.Centre,
+                new Vector2(10, -5),
+                100,
+                100
+            ),
+            easingCall = osb.EasingHelpers.StretchEasing(
+                new EasingHelperOptions
+                {
+                    Easing = EasingValue.InQuad,
+                    T = 50,
+                    From = 0,
+                    To = 100,
+                }
+            ),
+            timelineCall = osb.Helpers.TimelineDuration(timeline),
+            scene2dCall = osb.Helpers.ResolveScene2d(
+                new JObject
+                {
+                    ["root"] = new JObject
+                    {
+                        ["name"] = "root",
+                        ["children"] = new JArray(),
+                    },
+                }
+            ),
+            scene3dCall = osb.Storyboarding3d.Helpers.Orbit(
+                radiusX: 10,
+                radiusY: 10,
+                count: 5
+            ),
+        };
+
+        var helperService = new
+        {
+            call = osb.HelpersClient.Call(
+                new HelperOptions
+                {
+                    Name = "easing.stretchEasing",
+                    Input = new JObject
+                    {
+                        ["easing"] = JToken.FromObject(EasingValue.InQuad),
+                        ["t"] = 50,
+                        ["from"] = 0,
+                        ["to"] = 100,
+                    },
+                }
+            ),
+            commands = osb.HelpersClient.Commands(
+                new HelperOptions
+                {
+                    Name = "command.shiftCommands",
+                    Input = new JObject
+                    {
+                        ["commands"] = JArray.FromObject(commands),
+                        ["delta"] = 50,
+                    },
+                }
+            ),
+            keyframes = osb.HelpersClient.Keyframes(
+                new HelperOptions
+                {
+                    Name = "keyframe.scaleKeyframes",
+                    Input = new JObject { ["channel"] = channel, ["factor"] = 2 },
+                }
+            ),
+        };
+
+        ExampleHelpers.Print(new { helperResults, helperService });
+    }
+}

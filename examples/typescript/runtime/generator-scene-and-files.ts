@@ -5,7 +5,7 @@
 
 import { join } from 'node:path';
 
-import { Runtime, osb } from '@tochii/osb-sdk-js';
+import { OsbLayer, Runtime, osb } from '@tochii/osb-sdk-js';
 
 import { OSU, attempt, createTempRoot } from '../shared/helpers';
 
@@ -19,11 +19,14 @@ async function main(): Promise<void> {
   try {
     const generated = await runtime.generator.generate();
     const layerHandle = await runtime.generator.layerHandle('Foreground');
-    const segmentHandle = await runtime.generator.createSegment({
+    const groupHandle = await runtime.generator.createGroup({
       parent: { layer: layerHandle },
     });
-    const createdLayer = await runtime.generator.createLayer('Overlay');
-    const gotLayer = await runtime.generator.getLayer('Overlay');
+    const createdLayer = await runtime.generator.createLayer({
+      name: 'Lyrics',
+      osbLayer: OsbLayer.Overlay,
+    });
+    const gotLayer = await runtime.generator.getLayer('Lyrics');
     const imported = await runtime.generator.importOsb(
       '[Events]\nSprite,Foreground,Centre,"sb/dot.png",320,240\n F,0,0,100,0,1\n'
     );
@@ -49,7 +52,7 @@ async function main(): Promise<void> {
 
     console.log({
       generated: generated.layers.length,
-      segmentHandle,
+      groupHandle,
       layerHandle,
       createdLayer,
       gotLayer,

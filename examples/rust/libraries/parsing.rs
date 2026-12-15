@@ -1,0 +1,95 @@
+// Parsing library: inline/file parsing, simplification, `.osu` export and `.osz`
+// archives.
+//
+// Run from the repository root:
+//   cargo run --manifest-path examples/rust/Cargo.toml --example parsing
+
+#[path = "../shared/helpers.rs"]
+mod helpers;
+
+use helpers::{attempt, create_temp_root, describe, OSB, OSU};
+use osb_sdk::io;
+use osb_sdk::osb_client::{
+    Client, ExportOsuOptions, OszExportOptions, OszImportOptions, SimplifyOptions, TextOptions,
+};
+use serde_json::json;
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let root = create_temp_root("libraries-parsing")?;
+    let osu_path = root.join("map.osu");
+    io::write_string(&osu_path, OSU)?;
+    let osz_path = root.join("map.osz");
+    let osz_dir = root.join("osz");
+    io::create_dir_all(&osz_dir)?;
+    let client = Client::new();
+
+    let beatmap = client.parsing.parse_osu(TextOptions {
+        text: OSU.to_string(),
+    })?;
+    let audio = beatmap.audio_filename.clone();
+    let parsed_file = attempt("Parsing.parseOsuFile", || {
+        let text = io::read_string(&osu_path).map_err(|error| error.to_string())?;
+        client
+            .parsing
+            .parse_osu(TextOptions { text })
+            .map(|beatmap| beatmap.title)
+            .map_err(|error| error.to_string())
+    });
+    let parsed_osb = client.parsing.parse_osb(TextOptions {
+        text: OSB.to_string(),
+    })?;
+    let simplified = client.parsing.simplify(SimplifyOptions {
+        points: vec![
+            helpers::v2(0.0, 0.0),
+            helpers::v2(1.0, 0.05),
+            helpers::v2(2.0, 0.0),
+        ],
+        tolerance: 0.1,
+    })?;
+    let exported_osu = client.parsing.export_osu(ExportOsuOptions { beatmap })?;
+
+    let osz_path_text = osz_path.to_string_lossy().to_string();
+    let osz_dir_text = osz_dir.to_string_lossy().to_string();
+    let osu_path_text = osu_path.to_string_lossy().to_string();
+    let export_archive = attempt("Parsing.exportOsz", || {
+        client
+            .parsing
+            .export_osz(OszExportOptions {
+                output: osz_path_text.clone(),
+                files: vec![osu_path_text],
+            })
+            .map(|manifest| manifest.files.join(","))
+            .map_err(|error| error.to_string())
+    });
+    let import_archive = attempt("Parsing.importOsz", || {
+        client
+            .parsing
+            .import_osz(OszImportOptions {
+                path: osz_path_text,
+                output_dir: osz_dir_text,
+            })
+            .map(|manifest| {
+                let has_osu = manifest
+                    .osu_text
+                    .as_ref()
+                    .and_then(|text| text.as_ref())
+                    .is_some();
+                format!("files={};osuText={has_osu}", manifest.files.join(","))
+            })
+            .map_err(|error| error.to_string())
+    });
+
+    let summary = json!({
+        "audio": audio,
+        "parsedFile": describe(&parsed_file),
+        "parsedOsb": parsed_osb.sprite_count,
+        "simplified": simplified.points.len(),
+        "exportedOsu": exported_osu.text.len(),
+        "exportArchive": describe(&export_archive),
+        "importArchive": describe(&import_archive),
+    });
+    println!("{}", serde_json::to_string_pretty(&summary)?);
+
+    io::remove_dir_all(&root)?;
+    Ok(())
+}

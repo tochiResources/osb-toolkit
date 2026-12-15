@@ -1,0 +1,51 @@
+// Core concepts: version, easing, origin vectors and screen bounds.
+//
+// Run from the repository root:
+//   cargo run --manifest-path examples/rust/Cargo.toml --example core
+
+#[path = "../shared/helpers.rs"]
+mod helpers;
+
+use helpers::v2;
+use osb_sdk::models::{Easing, OsbOrigin};
+use osb_sdk::osb_client::{
+    ApplyEasingOptions, Client, EasingValueOptions, GetOriginVectorOptions, InScreenBoundsOptions,
+};
+use serde_json::json;
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let client = Client::new();
+    let version = client.core.version()?;
+    let eased = client.core.apply_easing(ApplyEasingOptions {
+        easing: Easing::InQuad,
+        t: 0.5,
+    })?;
+    let custom_eased = client.core.easing_value(EasingValueOptions {
+        t: 0.5,
+        easing: None,
+        cubic_bezier: Some(vec![0.42, 0.0, 0.58, 1.0]),
+    })?;
+    let origin_vector = client.core.get_origin_vector(GetOriginVectorOptions {
+        origin: OsbOrigin::Centre,
+        width: 100.0,
+        height: 100.0,
+    })?;
+    let in_bounds = client.core.in_screen_bounds(InScreenBoundsOptions {
+        position: v2(427.0, 240.0),
+        size: v2(100.0, 100.0),
+        rotation: 0.0,
+        origin: origin_vector.clone(),
+    })?;
+    let static_cubic = osb_sdk::Client::apply_cubic_bezier(0.42, 0.0, 0.58, 1.0, 0.5)?;
+
+    let summary = json!({
+        "version": version,
+        "eased": eased,
+        "customEased": custom_eased,
+        "staticCubic": static_cubic,
+        "originVector": origin_vector,
+        "inBounds": in_bounds,
+    });
+    println!("{}", serde_json::to_string_pretty(&summary)?);
+    Ok(())
+}

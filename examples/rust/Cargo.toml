@@ -1,0 +1,131 @@
+[package]
+name = "osb-sdk-examples"
+version = "0.0.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+osb-sdk = { path = "../../crates/osb-sdk" }
+serde_json = "1"
+
+[[example]]
+name = "simple_storyboard"
+path = "storyboard/simple_storyboard.rs"
+
+[[example]]
+name = "generator_context"
+path = "runtime/generator_context.rs"
+
+[[example]]
+name = "beatmaps"
+path = "runtime/beatmaps.rs"
+
+[[example]]
+name = "sprites"
+path = "runtime/sprites.rs"
+
+[[example]]
+name = "animations_and_samples"
+path = "runtime/animations_and_samples.rs"
+
+[[example]]
+name = "layers_and_groups"
+path = "runtime/layers_and_groups.rs"
+
+[[example]]
+name = "transactions"
+path = "runtime/transactions.rs"
+
+[[example]]
+name = "value_clients_2d"
+path = "runtime/value_clients_2d.rs"
+
+[[example]]
+name = "value_clients_3d"
+path = "runtime/value_clients_3d.rs"
+
+[[example]]
+name = "scene_values"
+path = "runtime/scene_values.rs"
+
+[[example]]
+name = "generator_scene_and_files"
+path = "runtime/generator_scene_and_files.rs"
+
+[[example]]
+name = "core"
+path = "libraries/core.rs"
+
+[[example]]
+name = "curve"
+path = "libraries/curve.rs"
+
+[[example]]
+name = "parsing"
+path = "libraries/parsing.rs"
+
+[[example]]
+name = "keyframe"
+path = "libraries/keyframe.rs"
+
+[[example]]
+name = "timeline"
+path = "libraries/timeline.rs"
+
+[[example]]
+name = "color"
+path = "libraries/color.rs"
+
+[[example]]
+name = "command"
+path = "libraries/command.rs"
+
+[[example]]
+name = "origin"
+path = "libraries/origin.rs"
+
+[[example]]
+name = "easing"
+path = "libraries/easing.rs"
+
+[[example]]
+name = "helpers"
+path = "libraries/helpers.rs"
+
+[[example]]
+name = "audio"
+path = "libraries/audio.rs"
+
+[[example]]
+name = "diagnostics"
+path = "libraries/diagnostics.rs"
+
+[[example]]
+name = "optimize"
+path = "libraries/optimize.rs"
+
+[[example]]
+name = "image"
+path = "libraries/image.rs"
+
+[[example]]
+name = "media"
+path = "libraries/media.rs"
+
+[[example]]
+name = "text"
+path = "libraries/text.rs"
+
+[[example]]
+name = "scene2d"
+path = "libraries/scene2d.rs"
+
+[[example]]
+name = "scene3d"
+path = "libraries/scene3d.rs"
+
+[[example]]
+name = "io"
+path = "libraries/io.rs"

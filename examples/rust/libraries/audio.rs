@@ -1,0 +1,59 @@
+// Audio library: FFT magnitudes and frequency queries.
+//
+// Run from the repository root:
+//   cargo run --manifest-path examples/rust/Cargo.toml --example audio
+
+#[path = "../shared/helpers.rs"]
+mod helpers;
+
+use helpers::{attempt, create_temp_root, describe, write_wav};
+use osb_sdk::io;
+use osb_sdk::osb_client::{Client, FftFrequencyOptions, FftOptions, Runtime};
+use serde_json::json;
+
+fn main() -> Result<(), Box<dyn std::error::Error>> {
+    let root = create_temp_root("libraries-audio")?;
+    let wav_path = root.join("tone.wav");
+    write_wav(&wav_path)?;
+    let wav_text = wav_path.to_string_lossy().to_string();
+    let client = Client::new();
+
+    let audio_fft = attempt("Audio.fft", || {
+        client
+            .audio
+            .fft(FftOptions {
+                path: wav_text.clone(),
+                cutoff: None,
+                easing: None,
+                floating_point_values: None,
+                frequency_cutoff: None,
+                length_multiplier: None,
+                magnitudes: Some(4),
+                split_channels: None,
+                stretch: None,
+                time: Some(0.0),
+            })
+            .map(|result| result.magnitudes.len())
+            .map_err(|error| error.to_string())
+    });
+
+    let mut runtime = Runtime::new(640.0, 480.0);
+    let audio_frequency = attempt("Audio.getFftFrequency", || {
+        runtime
+            .audio()
+            .get_fft_frequency(FftFrequencyOptions {
+                custom_frequency: Some(800.0),
+                path: None,
+            })
+            .map_err(|error| error.to_string())
+    });
+
+    let summary = json!({
+        "audioFft": describe(&audio_fft),
+        "audioFrequency": describe(&audio_frequency),
+    });
+    println!("{}", serde_json::to_string_pretty(&summary)?);
+
+    io::remove_dir_all(&root)?;
+    Ok(())
+}

@@ -1,0 +1,129 @@
+// Sprite commands, loop/trigger groups, state queries and command editing.
+
+using tochiRes.osbTK.Client;
+using tochiRes.osbTK.Model;
+
+using static tochiRes.osbTK.osb;
+
+using Sprite = tochiRes.osbTK.Client.Runtime.Sprite;
+
+using OsbExamples.Shared;
+
+namespace OsbExamples.Runtime;
+
+public static class Sprites
+{
+    public static void Main()
+    {
+        using var runtime = new Storyboarding.Runtime(640, 480);
+        tochiRes.osbTK.Client.Runtime.Layer foreground = runtime.Layer("Foreground");
+        Sprite sprite = foreground.CreateSprite(
+            "sb/dot.png",
+            OsbOrigin.Centre,
+            new Vector2(320, 240)
+        );
+
+        sprite.Command("move", 0, 1000, Easing.OutQuad, new Vector2(0, 0), new Vector2(100, 0));
+        sprite.Command(
+            new CommandOptions
+            {
+                Kind = "fade",
+                StartTime = 0,
+                EndTime = 1000,
+                Easing = Easing.None,
+                Start = 0.0,
+                End = 1.0,
+                CubicBezier = [0.42, 0, 0.58, 1],
+            }
+        );
+        sprite.Move(Easing.OutQuad, 0, 1000, new Vector2(0, 0), new Vector2(200, 0));
+        sprite.MoveX(0, 10);
+        sprite.MoveY(0, 20);
+        sprite.Scale(0, 1.2);
+        sprite.ScaleVec(Easing.None, 0, 1000, new Vector2(1, 1), new Vector2(2, 2));
+        sprite.Rotate(0, 0.5);
+        sprite.Fade(0, 1);
+        sprite.Color(0, new Color4(a: 1, b: 1, g: 1, r: 1));
+        sprite.ColorHsb(0, new Color4(a: 1, b: 0, g: 0, r: 1));
+        sprite.Anchor(0, new Vector2(10, 10));
+        sprite.Additive(0, 500);
+        sprite.FlipH(0, 500);
+        sprite.FlipV(0, 500);
+        sprite.Parameter(Easing.None, 0, 500, ParameterType.Additive);
+        sprite.StartLoopGroup(1000, 2);
+        sprite.Fade(0, 1);
+        sprite.EndGroup();
+        sprite.StartTriggerGroup("Passing", 1000, 2000, 1);
+        sprite.Fade(0, 1);
+        sprite.EndGroup();
+
+        SpriteState state = sprite.StateAt(500);
+        SpriteInfo spriteInfo = sprite.Info();
+        SpriteCommandsResult spriteCommands = sprite.Commands();
+        SpriteCommandStats spriteStats = sprite.CommandStats();
+        TimeRangeResult spriteTimeRange = sprite.TimeRange();
+        bool active = sprite.IsActive(500);
+        bool inBounds = sprite.InScreenBounds(new Vector2(100, 100), 500);
+        SpriteInfo initialState = sprite.SetInitialState(
+            new SpriteInitialStateOptions
+            {
+                Name = "Dot",
+                Position = new Vector2(320, 240),
+                Exclude = false,
+            }
+        );
+        sprite.SetName("DotRenamed");
+        sprite.SetExclude(false);
+        string osbText = sprite.WriteOsb(
+            new SpriteWriteOsbOptions
+            {
+                ExportSettings = new ExportSettingsInput(numberPrecision: 3),
+            }
+        );
+        sprite.ClearCommands(
+            new SpriteClearCommandsOptions
+            {
+                Kind = StoryboardCommandKind.Fade,
+                CleanCut = true,
+                FromTime = 0,
+                ToTime = 500,
+            }
+        );
+        sprite.ClearAllCommands();
+
+        Vector2 anchor = sprite.AnchorAt(0);
+        sprite.SetAnchor(anchor);
+        Vector2 positionAt = sprite.PositionAt(0);
+        Vector2 scaleAt = sprite.ScaleAt(0);
+        double rotateAt = sprite.RotationAt(0);
+        double opacityAt = sprite.OpacityAt(0);
+        Color4 colorAt = sprite.ColorAt(0);
+        bool additiveAt = sprite.AdditiveAt(0);
+        bool flipHAt = sprite.FlipHAt(0);
+        bool flipVAt = sprite.FlipVAt(0);
+
+        ExampleHelpers.Print(
+            new
+            {
+                state = state.Position,
+                info = spriteInfo.Name,
+                commands = spriteCommands.Commands.Count,
+                stats = spriteStats.CommandCount,
+                timeRange = spriteTimeRange,
+                active,
+                inBounds,
+                initialState = initialState.Name,
+                writeOsbBytes = osbText.Length,
+                anchor,
+                positionAt,
+                scaleAt,
+                rotateAt,
+                opacityAt,
+                colorAt,
+                additiveAt,
+                flipHAt,
+                flipVAt,
+            }
+        );
+    }
+}
