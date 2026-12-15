@@ -11390,14 +11390,35 @@ private:
     sdk::OsbRuntime native_;
 };
 
+namespace detail {
+
+/// Owns a storyboard runtime for one callback scope.
+struct StoryboardRuntimeGuard {
+    /// The runtime to manage.
+    OsbRuntime* runtime;
+    /// Whether to delete the runtime on scope exit.
+    bool dispose;
+    /// Deletes the runtime when dispose is true.
+    ~StoryboardRuntimeGuard() {
+        if (dispose) {
+            delete runtime;
+        }
+    }
+};
+
+} // namespace detail
+
 /// Creates a runtime with `options`, runs `callback` with it and destroys the
-/// runtime afterwards, including when `callback` throws. Returns the callback's
-/// result.
+/// runtime afterwards unless `options.dispose` is false, including when
+/// `callback` throws. Returns the callback's result.
 template <typename Callback>
 auto create_storyboard(const Library& library, const sdk::StoryboardOptions& options, Callback&& callback)
     -> decltype(callback(std::declval<OsbRuntime&>())) {
-    OsbRuntime sb(library, options.width, options.height);
-    return callback(sb);
+    detail::StoryboardRuntimeGuard guard{
+        new OsbRuntime(library, options.width, options.height),
+        options.dispose,
+    };
+    return callback(*guard.runtime);
 }
 
 /// Creates a runtime, runs `callback` with it and destroys the runtime

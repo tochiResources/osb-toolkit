@@ -7,7 +7,7 @@ namespace tochiRes.osbTK;
 /// Subclass it, override <see cref="Generate"/> and drive the storyboard through
 /// the effect-script API exposed by <see cref="osb.Storyboarding.OsbRuntime"/>.
 /// </summary>
-public abstract class OsbGenerator
+public abstract class OsbGenerator : IOsbGenerator
 {
     /// <summary>The live storyboard runtime.</summary>
     public osb.Storyboarding.OsbRuntime Sb { get; }
@@ -41,6 +41,9 @@ public abstract class OsbGenerator
 
     /// <summary>The built storyboard model.</summary>
     public Storyboard Storyboard => Sb.Storyboard;
+
+    /// <summary>Releases the underlying runtime.</summary>
+    public void Dispose() => Sb.Dispose();
 
     /// <summary>Builds the storyboard (the effect entry point).</summary>
     public abstract void Generate();

@@ -17,6 +17,9 @@ pub struct StoryboardOptions {
     pub width: f64,
     /// The storyboard height in pixels (default `480`).
     pub height: f64,
+    /// Whether to dispose the runtime after the callback completes (default
+    /// `true`). Set to `false` to keep the runtime alive for the caller.
+    pub dispose: bool,
 }
 
 impl Default for StoryboardOptions {
@@ -24,6 +27,30 @@ impl Default for StoryboardOptions {
         StoryboardOptions {
             width: 640.0,
             height: 480.0,
+            dispose: true,
+        }
+    }
+}
+
+/// An SDK object that owns native resources and can be explicitly disposed.
+pub trait Disposable {
+    /// Releases the object's resources. Equivalent to dropping it.
+    fn dispose(self);
+}
+
+struct StoryboardRuntimeGuard {
+    runtime: Option<OsbRuntime>,
+    dispose: bool,
+}
+
+impl Drop for StoryboardRuntimeGuard {
+    fn drop(&mut self) {
+        if let Some(runtime) = self.runtime.take() {
+            if self.dispose {
+                drop(runtime);
+            } else {
+                std::mem::forget(runtime);
+            }
         }
     }
 }
@@ -40,20 +67,29 @@ where
 }
 
 /// Creates a runtime with `options`, runs `callback` with it and drops the
-/// runtime afterwards, including when the callback returns an error or panics.
-/// Returns the callback's result.
+/// runtime afterwards unless `options.dispose` is false, including when the
+/// callback returns an error or panics. Returns the callback's result.
 pub fn create_storyboard_with<T, E, F>(options: StoryboardOptions, callback: F) -> Result<T, E>
 where
     E: From<Error>,
     F: FnOnce(&mut OsbRuntime) -> Result<T, E>,
 {
-    let mut sb = OsbRuntime::new(options.width as f32, options.height as f32);
-    callback(&mut sb)
+    let mut guard = StoryboardRuntimeGuard {
+        runtime: Some(OsbRuntime::new(options.width as f32, options.height as f32)),
+        dispose: options.dispose,
+    };
+    callback(guard.runtime.as_mut().expect("storyboard runtime"))
 }
 
 /// A live storyboard runtime bound to the native engine.
 pub struct OsbRuntime {
     inner: osb_native::OsbTKRuntime,
+}
+
+impl Disposable for OsbRuntime {
+    fn dispose(self) {
+        let _ = self;
+    }
 }
 
 impl OsbRuntime {

@@ -11,7 +11,8 @@ struct per request and one client per tag.
 - `Audio::fft` works without a runtime; `OsbRuntime::audio()` binds the same
   client to a runtime for `get_fft` and `audio_duration`.
 - `osb_client::create_storyboard` / `create_storyboard_with` run a callback with
-  a live runtime and drop it afterwards, including on errors and panics.
+  a live runtime and drop it afterwards unless `dispose: false` is set on
+  `StoryboardOptions`, including on errors and panics.
 
 ```rust
 use osb_sdk::osb_client::*;

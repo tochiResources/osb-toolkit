@@ -73,6 +73,44 @@ func TestCreateStoryboardScopesAndClosesRuntime(t *testing.T) {
 	if throwing == nil || !throwing.IsClosed() {
 		t.Fatal("runtime was not closed after callback error")
 	}
+
+	keepDispose := false
+	var kept *clientkit.OsbRuntime
+	err = clientkit.CreateStoryboardWithOptions(
+		clientkit.StoryboardOptions{Width: 640, Height: 480, Dispose: &keepDispose},
+		func(instance *clientkit.OsbRuntime) error {
+			kept = instance
+			var disposable clientkit.Disposable = instance
+			_ = disposable
+			return nil
+		},
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if kept == nil || kept.IsClosed() {
+		t.Fatal("runtime was closed despite Dispose=false")
+	}
+	kept.Close()
+	if !kept.IsClosed() {
+		t.Fatal("runtime was not closed manually")
+	}
+
+	var keptOnError *clientkit.OsbRuntime
+	err = clientkit.CreateStoryboardWithOptions(
+		clientkit.StoryboardOptions{Dispose: &keepDispose},
+		func(instance *clientkit.OsbRuntime) error {
+			keptOnError = instance
+			return sentinel
+		},
+	)
+	if !errors.Is(err, sentinel) {
+		t.Fatalf("keep callback error: %v", err)
+	}
+	if keptOnError == nil || keptOnError.IsClosed() {
+		t.Fatal("runtime was closed on error despite Dispose=false")
+	}
+	keptOnError.Close()
 }
 
 func TestScene2dValueOps(t *testing.T) {

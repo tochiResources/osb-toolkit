@@ -11,9 +11,17 @@ public final class StoryboardOptions {
     /** The storyboard height in pixels (default {@code 480}). */
     public final double height;
 
+    /**
+     * Whether to close the runtime after the callback completes (default
+     * {@code true}). Set to {@code false} to keep the runtime alive for the
+     * caller to close explicitly.
+     */
+    public final boolean dispose;
+
     private StoryboardOptions(Builder builder) {
         this.width = builder.width;
         this.height = builder.height;
+        this.dispose = builder.dispose;
     }
 
     /** Creates options with the default storyboard resolution. */
@@ -30,6 +38,7 @@ public final class StoryboardOptions {
     public static final class Builder {
         private double width = 640.0;
         private double height = 480.0;
+        private boolean dispose = true;
 
         /** Sets the storyboard width in pixels. */
         public Builder width(double value) {
@@ -40,6 +49,12 @@ public final class StoryboardOptions {
         /** Sets the storyboard height in pixels. */
         public Builder height(double value) {
             this.height = value;
+            return this;
+        }
+
+        /** Sets whether to close the runtime after the callback completes. */
+        public Builder dispose(boolean value) {
+            this.dispose = value;
             return this;
         }
 

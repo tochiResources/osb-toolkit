@@ -160,6 +160,43 @@ class OsbTKSdkTest {
     }
 
     @Test
+    void createStoryboardCanLeaveTheRuntimeOpen() throws Exception {
+        OsbRuntime[] kept = new OsbRuntime[1];
+        Storyboard storyboard =
+                osb.Storyboarding.createStoryboard(
+                        StoryboardOptions.builder()
+                                .width(640)
+                                .height(480)
+                                .dispose(false)
+                                .build(),
+                        sb -> {
+                            kept[0] = sb;
+                            new Layer(
+                                            sb.layer(),
+                                            sb.sprite(),
+                                            sb.generator().layerHandle("Foreground"))
+                                    .createSprite("sb/kept.png", OsbOrigin.CENTRE);
+                        });
+        assertTrue(storyboard.getLayers().stream().anyMatch(layer -> layer.getIdentifier().equals("Foreground")));
+        assertFalse(kept[0].isClosed());
+        kept[0].close();
+        assertTrue(kept[0].isClosed());
+
+        OsbRuntime[] thrown = new OsbRuntime[1];
+        assertThrows(
+                IllegalStateException.class,
+                () ->
+                        osb.Storyboarding.createStoryboard(
+                                StoryboardOptions.builder().dispose(false).build(),
+                                sb -> {
+                                    thrown[0] = sb;
+                                    throw new IllegalStateException("kept failure");
+                                }));
+        assertFalse(thrown[0].isClosed());
+        thrown[0].close();
+    }
+
+    @Test
     void createsLayersWithOsbLayerAndRejectsDuplicates() throws Exception {
         try (OsbRuntime sb = new OsbRuntime()) {
             int created = sb

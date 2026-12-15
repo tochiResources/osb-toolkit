@@ -19,6 +19,12 @@ pub struct OsbGenerator {
     height: f64,
 }
 
+impl crate::Disposable for OsbGenerator {
+    fn dispose(self) {
+        let _ = self;
+    }
+}
+
 impl OsbGenerator {
     /// Creates a generator for a storyboard of the given resolution.
     pub fn new(width: f64, height: f64) -> Self {

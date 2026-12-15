@@ -29,7 +29,8 @@ pub use libraries::{
     storyboarding3d,
 };
 pub use runtime::{
-    create_storyboard, create_storyboard_with, Group, OsbRuntime, StoryboardOptions, Transaction,
+    create_storyboard, create_storyboard_with, Disposable, Group, OsbRuntime, StoryboardOptions,
+    Transaction,
 };
 
 /// The shared file-operations API (`osb-io`): the single place the toolkit talks

@@ -14,7 +14,8 @@
   `input_json` and the `Scene3d.generate` scene `input_json`).
 - Optional fields are `std::optional` where the contract makes them optional.
 - `osbtk::osb_client::create_storyboard` runs a callback with a live runtime and
-  destroys it afterwards, including when the callback throws.
+  destroys it afterwards unless `dispose: false` is set on the options,
+  including when the callback throws.
 
 ```cpp
 osbtk::Library library(path);

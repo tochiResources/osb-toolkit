@@ -655,16 +655,22 @@ public final class osb {
 
         /**
          * Creates a runtime with {@code options}, runs {@code action} with it
-         * and always closes the runtime afterwards, including when the action
-         * throws. Returns the storyboard model built by the action.
+         * and closes the runtime afterwards unless {@code options.dispose} is
+         * false, including when the action throws. Returns the storyboard model
+         * built by the action.
          */
         public static moe.tochi.osbtk.model.Storyboard createStoryboard(
                 StoryboardOptions options, StoryboardAction action) throws Exception {
             java.util.Objects.requireNonNull(options, "options");
             java.util.Objects.requireNonNull(action, "action");
-            try (OsbRuntime sb = new OsbRuntime(options.width, options.height)) {
+            OsbRuntime sb = new OsbRuntime(options.width, options.height);
+            try {
                 action.accept(sb);
                 return sb.generator().storyboard();
+            } finally {
+                if (options.dispose) {
+                    sb.close();
+                }
             }
         }
 
@@ -1466,7 +1472,7 @@ public final class osb {
      * A storyboard generator (the {@code StoryboardObjectGenerator} equivalent).
      * Subclass it and override {@link #generate()}.
      */
-    public abstract static class OsbGenerator {
+    public abstract static class OsbGenerator implements AutoCloseable {
         /** The live storyboard runtime. */
         public final OsbRuntime sb;
 
@@ -1519,6 +1525,7 @@ public final class osb {
 
 
         /** Frees the underlying runtime. */
+        @Override
         public void close() {
             sb.close();
         }

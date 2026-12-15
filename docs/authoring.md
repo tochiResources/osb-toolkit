@@ -14,9 +14,11 @@ built live model is read back with `Generator.storyboard()`.
 
 The safe authoring path is `createStoryboard(callback)` or
 `createStoryboard(options, callback)`. It creates the runtime, passes it to the
-callback and always disposes it afterwards, including when the callback throws or
-rejects. The options set the global runtime options such as `width` and `height`;
-the callback's result (for example the built storyboard model) is returned.
+callback and disposes it afterwards by default, including when the callback
+throws or rejects. The options set the global runtime options such as `width`
+and `height`, plus `dispose` (default `true`). Set `dispose: false` to keep the
+runtime alive after the callback for explicit cleanup; the callback's result
+(for example the built storyboard model) is returned.
 
 ```ts
 import { Easing, OsbOrigin, createStoryboard } from '@tochii/osb-sdk-js';
@@ -114,8 +116,8 @@ let storyboard = osb_sdk::create_storyboard(|sb| {
 })?;
 ```
 
-`create_storyboard_with(osb_sdk::StoryboardOptions { width: 800.0, height: 600.0 }, |sb| ...)`
-passes non-default options.
+`create_storyboard_with(osb_sdk::StoryboardOptions { width: 800.0, height: 600.0, ..Default::default() }, |sb| ...)`
+passes non-default options; set `dispose: false` to leave the runtime alive.
 
 For `.osb` text use `Optimize::optimize_osb` (lossless when every option is
 false) and `Parsing::parse_osb`/`parse_osu` for input. The runtime's scene bake
@@ -129,7 +131,11 @@ errors): `osb.Storyboarding.CreateStoryboard` (C#),
 `osb.Storyboarding.createStoryboard` (Java), `create_storyboard` (Python),
 `osbtk.CreateStoryboard`/`clientkit.CreateStoryboard` (Go) and
 `osbtk::sdk::create_storyboard` (C++). Each also has an options overload/value
-form for the global runtime options such as resolution:
+form for the global runtime options such as resolution. All of them default
+`dispose` to `true`; pass `Dispose = false` (C#), `.dispose(false)` (Java),
+`StoryboardOptions(dispose=False)` (Python), a false `Dispose` pointer (Go),
+`dispose: false` (Rust) or `dispose = false` (C++) to keep the runtime alive
+after the callback and dispose or close it explicitly later.
 
 ```csharp
 Storyboard storyboard = osb.Storyboarding.CreateStoryboard(sb =>

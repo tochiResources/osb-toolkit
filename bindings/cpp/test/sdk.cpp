@@ -77,6 +77,18 @@ int main() {
     if (custom != 0) {
         return fail("create_storyboard options");
     }
+    osbtk::sdk::StoryboardOptions keep_options;
+    keep_options.dispose = false;
+    osbtk::sdk::OsbRuntime* kept_runtime = nullptr;
+    int kept_count = osbtk::sdk::create_storyboard(lib, keep_options, [&](osbtk::sdk::OsbRuntime& sb) {
+        kept_runtime = &sb;
+        sb.create_sprite("Foreground", "sb/kept.png");
+        return sb.sprite_count();
+    });
+    if (kept_runtime == nullptr || kept_count != 1 || kept_runtime->sprite_count() != 1) {
+        return fail("create_storyboard dispose=false");
+    }
+    delete kept_runtime;
     bool callback_threw = false;
     try {
         osbtk::sdk::create_storyboard(lib, [](osbtk::sdk::OsbRuntime& sb) {

@@ -37,7 +37,7 @@ public static partial class osb
         /// drives the generated clients through the bridge transport. Dispose it
         /// when done (a finalizer frees it as a fallback).
         /// </summary>
-        public class OsbRuntime : IDisposable
+        public class OsbRuntime : IOsbRuntime
         {
             private readonly NativeOsbRuntime _native;
             private readonly Client.Runtime.OsbGenerator _generator;
@@ -189,6 +189,13 @@ public static partial class osb
 
             /// <summary>The storyboard height in pixels (default <c>480</c>).</summary>
             public double Height { get; set; } = 480;
+
+            /// <summary>
+            /// Whether to dispose the runtime after the callback completes
+            /// (default <c>true</c>). Set to <c>false</c> to keep the runtime
+            /// alive for the caller to dispose explicitly.
+            /// </summary>
+            public bool Dispose { get; set; } = true;
         }
 
         /// <summary>
@@ -214,8 +221,18 @@ public static partial class osb
         {
             ArgumentNullException.ThrowIfNull(options);
             ArgumentNullException.ThrowIfNull(callback);
-            using OsbRuntime sb = new(options.Width, options.Height);
-            callback(sb);
+            OsbRuntime sb = new(options.Width, options.Height);
+            try
+            {
+                callback(sb);
+            }
+            finally
+            {
+                if (options.Dispose)
+                {
+                    sb.Dispose();
+                }
+            }
         }
 
         /// <summary>
@@ -227,8 +244,18 @@ public static partial class osb
         {
             ArgumentNullException.ThrowIfNull(options);
             ArgumentNullException.ThrowIfNull(callback);
-            using OsbRuntime sb = new(options.Width, options.Height);
-            return callback(sb);
+            OsbRuntime sb = new(options.Width, options.Height);
+            try
+            {
+                return callback(sb);
+            }
+            finally
+            {
+                if (options.Dispose)
+                {
+                    sb.Dispose();
+                }
+            }
         }
 
         /// <summary>

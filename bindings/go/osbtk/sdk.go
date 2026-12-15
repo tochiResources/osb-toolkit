@@ -24,12 +24,20 @@ func Client() (*ClientAPI, error) {
 	return NewClientAPI(configuration), nil
 }
 
+// Disposable is implemented by SDK objects that own native resources and can
+// release them with Close.
+type Disposable interface {
+	Close()
+}
+
 // OsbRuntime is a live storyboard runtime bound to a native handle.
 type OsbRuntime struct {
 	library *nativeLibrary
 	handle  uintptr
 	client  *ClientAPI
 }
+
+var _ Disposable = (*OsbRuntime)(nil)
 
 // NewOsbRuntime creates a runtime of the given storyboard resolution.
 func NewOsbRuntime(width, height float64) (*OsbRuntime, error) {
@@ -146,10 +154,14 @@ func (instance *OsbRuntime) IsClosed() bool {
 }
 
 // StoryboardOptions holds the global options for the runtime initialized by
-// CreateStoryboard. Zero values use the defaults (640x480).
+// CreateStoryboard. Zero values use the defaults (640x480, Dispose true).
 type StoryboardOptions struct {
 	Width  float64
 	Height float64
+	// Dispose controls whether the runtime is closed after the callback
+	// completes. Nil uses the default (true); set to false to keep the runtime
+	// alive for the caller to close explicitly.
+	Dispose *bool
 }
 
 // DefaultStoryboardOptions returns the default storyboard options (640x480).
@@ -157,15 +169,15 @@ func DefaultStoryboardOptions() StoryboardOptions {
 	return StoryboardOptions{Width: 640, Height: 480}
 }
 
-// CreateStoryboard creates a runtime, runs callback with it and always closes
-// the runtime afterwards, including when callback returns an error or panics.
+// CreateStoryboard creates a runtime, runs callback with it and closes the
+// runtime afterwards, including when callback returns an error or panics.
 func CreateStoryboard(callback func(*OsbRuntime) error) error {
 	return CreateStoryboardWithOptions(DefaultStoryboardOptions(), callback)
 }
 
 // CreateStoryboardWithOptions creates a runtime with options, runs callback
-// with it and always closes the runtime afterwards, including when callback
-// returns an error or panics.
+// with it and closes the runtime afterwards unless options.Dispose is false,
+// including when callback returns an error or panics.
 func CreateStoryboardWithOptions(options StoryboardOptions, callback func(*OsbRuntime) error) error {
 	if callback == nil {
 		return fmt.Errorf("osbtk: createStoryboard requires a callback")
@@ -182,7 +194,9 @@ func CreateStoryboardWithOptions(options StoryboardOptions, callback func(*OsbRu
 	if err != nil {
 		return err
 	}
-	defer instance.Close()
+	if options.Dispose == nil || *options.Dispose {
+		defer instance.Close()
+	}
 	return callback(instance)
 }
 
@@ -194,6 +208,8 @@ type OsbGenerator struct {
 	// Generate builds the storyboard (`Generate`).
 	Generate func(*OsbGenerator)
 }
+
+var _ Disposable = (*OsbGenerator)(nil)
 
 // NewOsbGenerator creates a generator for a storyboard of the given resolution.
 func NewOsbGenerator(width, height float64) (*OsbGenerator, error) {

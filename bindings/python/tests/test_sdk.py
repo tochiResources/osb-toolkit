@@ -10,7 +10,14 @@ import unittest
 from pathlib import Path
 from typing import Any
 
-from osbtk import OsbGenerator, OsbRuntime, StoryboardOptions, create_storyboard, osb
+from osbtk import (
+    Disposable,
+    OsbGenerator,
+    OsbRuntime,
+    StoryboardOptions,
+    create_storyboard,
+    osb,
+)
 from osbtk.api.easing_api import EasingAPI
 from osbtk.client import (
     Animation as OsbClientAnimation,
@@ -154,6 +161,32 @@ class SdkTests(unittest.TestCase):
         with self.assertRaisesRegex(RuntimeError, "async failure"):
             asyncio.run(create_storyboard(StoryboardOptions(), reject))
         self.assertTrue(captured["reject"].closed)
+
+    def test_create_storyboard_can_leave_the_runtime_open(self) -> None:
+        kept: dict[str, OsbRuntime] = {}
+
+        def author(sb: OsbRuntime) -> Any:
+            kept["sync"] = sb
+            sb.layer.create_sprite(
+                CreateSpriteRequest(layer="Foreground", path="sb/kept.png", origin="Centre")
+            )
+            return sb.generator.storyboard()
+
+        storyboard = create_storyboard(StoryboardOptions(dispose=False), author)
+        self.assertTrue(any(layer.identifier == "Foreground" for layer in storyboard.layers))
+        self.assertFalse(kept["sync"].closed)
+        self.assertIsInstance(kept["sync"], Disposable)
+        kept["sync"].close()
+        self.assertTrue(kept["sync"].closed)
+
+        def fail(sb: OsbRuntime) -> None:
+            kept["throw"] = sb
+            raise ValueError("kept failure")
+
+        with self.assertRaisesRegex(ValueError, "kept failure"):
+            create_storyboard(StoryboardOptions(dispose=False), fail)
+        self.assertFalse(kept["throw"].closed)
+        kept["throw"].close()
 
     def test_rolls_back_and_commits_transactions(self) -> None:
         sb = OsbRuntime()

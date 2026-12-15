@@ -103,6 +103,7 @@ export {
   OsbGenerator,
   OsbRuntime,
   run,
+  type Disposable,
   type StoryboardCallback,
   type StoryboardOptions,
 } from './generator';

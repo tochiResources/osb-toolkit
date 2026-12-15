@@ -154,6 +154,33 @@ describe('@tochii/osb-sdk-js', () => {
     expect(captured?.isDisposed).toBe(true);
   });
 
+  it('keeps the runtime alive when createStoryboard dispose is false', async () => {
+    let kept: OsbRuntime | undefined;
+    await createStoryboard({ width: 640, height: 480, dispose: false }, async sb => {
+      kept = sb;
+      await (await sb.layer('Foreground')).createSprite('sb/kept.png', OsbOrigin.Centre);
+    });
+    expect(kept?.isDisposed).toBe(false);
+    expect(
+      (await kept!.generator.storyboard()).layers.find(layer => layer.identifier === 'Foreground')
+        ?.sprites
+    ).toHaveLength(1);
+    kept!.dispose();
+    expect(kept?.isDisposed).toBe(true);
+
+    let rejected: OsbRuntime | undefined;
+    await expect(
+      createStoryboard({ dispose: false }, async sb => {
+        rejected = sb;
+        await sb.layer('Foreground');
+        throw new Error('kept failure');
+      })
+    ).rejects.toThrow('kept failure');
+    expect(rejected?.isDisposed).toBe(false);
+    rejected?.dispose();
+    expect(rejected?.isDisposed).toBe(true);
+  });
+
   it('disposes the runtime when a createStoryboard callback throws or rejects', async () => {
     let syncRuntime: OsbRuntime | undefined;
     await expect(

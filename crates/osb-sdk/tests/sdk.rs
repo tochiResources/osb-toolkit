@@ -93,11 +93,37 @@ fn create_storyboard_scopes_the_runtime() {
         osb_sdk::StoryboardOptions {
             width: 800.0,
             height: 600.0,
+            ..Default::default()
         },
         |sb| sb.storyboard(),
     )
     .unwrap();
     assert!(custom.layers.iter().all(|layer| layer.sprites.is_empty()));
+
+    let kept = osb_sdk::create_storyboard_with(
+        osb_sdk::StoryboardOptions {
+            dispose: false,
+            ..Default::default()
+        },
+        |sb| {
+            sb.create_sprite("Foreground", "sb/kept.png", OsbOrigin::Centre)?;
+            sb.storyboard()
+        },
+    )
+    .unwrap();
+    assert_eq!(
+        kept.layers
+            .iter()
+            .find(|layer| layer.identifier == "Foreground")
+            .expect("kept layer")
+            .sprites
+            .len(),
+        1
+    );
+
+    fn assert_disposable<T: osb_sdk::Disposable>() {}
+    assert_disposable::<osb_sdk::OsbRuntime>();
+    assert_disposable::<osb_sdk::OsbGenerator>();
 
     let failed: Result<osb_sdk::models::Storyboard, _> = osb_sdk::create_storyboard(|sb| {
         sb.create_layer("Foreground", None).map(|_| unreachable!())

@@ -774,9 +774,52 @@ public class SdkTests
     }
 
     [Fact]
+    public void CreateStoryboardCanLeaveTheRuntimeOpen()
+    {
+        Entry.Storyboarding.OsbRuntime? kept = null;
+        Storyboard storyboard = Entry.Storyboarding.CreateStoryboard(
+            new Entry.Storyboarding.StoryboardOptions
+            {
+                Width = 640,
+                Height = 480,
+                Dispose = false,
+            },
+            sb =>
+            {
+                kept = sb;
+                sb.Layer("Foreground").CreateSprite("sb/kept.png", OsbOrigin.Centre);
+                return sb.Storyboard;
+            }
+        );
+        Assert.NotNull(kept);
+        Assert.False(kept!.IsDisposed);
+        Assert.Single(storyboard.Layers.Single(layer => layer.Identifier == "Foreground").Sprites);
+        kept.Dispose();
+        Assert.True(kept.IsDisposed);
+
+        Entry.Storyboarding.OsbRuntime? throwingSb = null;
+        Assert.Throws<InvalidOperationException>(() =>
+            Entry.Storyboarding.CreateStoryboard(
+                new Entry.Storyboarding.StoryboardOptions { Dispose = false },
+                sb =>
+                {
+                    throwingSb = sb;
+                    throw new InvalidOperationException("kept failure");
+                }
+            )
+        );
+        Assert.NotNull(throwingSb);
+        Assert.False(throwingSb!.IsDisposed);
+        throwingSb.Dispose();
+    }
+
+    [Fact]
     public void RunsAnEffectScript()
     {
-        Pulse effect = new();
+        using Pulse effect = new();
+        Assert.IsAssignableFrom<IDisposable>(effect);
+        Assert.IsAssignableFrom<IOsbGenerator>(effect);
+        Assert.IsAssignableFrom<IOsbRuntime>(effect.Sb);
         effect.Generate();
         Assert.Equal(1, effect.SpriteCount);
     }

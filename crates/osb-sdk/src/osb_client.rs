@@ -2018,6 +2018,23 @@ impl OsbRuntime {
     }
 }
 
+struct StoryboardRuntimeGuard {
+    runtime: Option<OsbRuntime>,
+    dispose: bool,
+}
+
+impl Drop for StoryboardRuntimeGuard {
+    fn drop(&mut self) {
+        if let Some(runtime) = self.runtime.take() {
+            if self.dispose {
+                drop(runtime);
+            } else {
+                std::mem::forget(runtime);
+            }
+        }
+    }
+}
+
 /// Creates an osb_client runtime, runs `callback` with it and drops the runtime
 /// afterwards, including when the callback returns an error or panics.
 pub fn create_storyboard<T, E, F>(callback: F) -> Result<T, E>
@@ -2029,8 +2046,8 @@ where
 }
 
 /// Creates an osb_client runtime with `options`, runs `callback` with it and
-/// drops the runtime afterwards, including when the callback returns an error
-/// or panics.
+/// drops the runtime afterwards unless `options.dispose` is false, including
+/// when the callback returns an error or panics.
 pub fn create_storyboard_with<T, E, F>(
     options: crate::StoryboardOptions,
     callback: F,
@@ -2039,8 +2056,11 @@ where
     E: From<Error>,
     F: FnOnce(&mut OsbRuntime) -> Result<T, E>,
 {
-    let mut sb = OsbRuntime::new(options.width, options.height);
-    callback(&mut sb)
+    let mut guard = StoryboardRuntimeGuard {
+        runtime: Some(OsbRuntime::new(options.width, options.height)),
+        dispose: options.dispose,
+    };
+    callback(guard.runtime.as_mut().expect("osb_client runtime"))
 }
 
 fn helper(op: &str, options: HelperOptions) -> Result<Value, Error> {

@@ -630,19 +630,23 @@ ${inits.join('\n')}
 	}, nil
 }
 
+// Disposable is implemented by SDK objects that own native resources and can
+// release them with Close.
+type Disposable = osbtk.Disposable
+
 // StoryboardOptions holds the global options for the runtime initialized by
-// CreateStoryboard. Zero values use the defaults (640x480).
+// CreateStoryboard. Zero values use the defaults (640x480, Dispose true).
 type StoryboardOptions = osbtk.StoryboardOptions
 
-// CreateStoryboard creates a runtime, runs callback with it and always closes
-// the runtime afterwards, including when callback returns an error or panics.
+// CreateStoryboard creates a runtime, runs callback with it and closes the
+// runtime afterwards, including when callback returns an error or panics.
 func CreateStoryboard(callback func(*OsbRuntime) error) error {
-	return CreateStoryboardWithOptions(StoryboardOptions{Width: 640, Height: 480}, callback)
+	return CreateStoryboardWithOptions(osbtk.DefaultStoryboardOptions(), callback)
 }
 
 // CreateStoryboardWithOptions creates a runtime with options, runs callback
-// with it and always closes the runtime afterwards, including when callback
-// returns an error or panics.
+// with it and closes the runtime afterwards unless options.Dispose is false,
+// including when callback returns an error or panics.
 func CreateStoryboardWithOptions(options StoryboardOptions, callback func(*OsbRuntime) error) error {
 	if callback == nil {
 		return errors.New("osbtk: createStoryboard requires a callback")
@@ -659,7 +663,9 @@ func CreateStoryboardWithOptions(options StoryboardOptions, callback func(*OsbRu
 	if err != nil {
 		return err
 	}
-	defer instance.Close()
+	if options.Dispose == nil || *options.Dispose {
+		defer instance.Close()
+	}
 	return callback(instance)
 }
 
@@ -677,6 +683,8 @@ ${live.map(tag => `\t// ${tag} is the runtime-bound ${clientName(tag)} OsbClient
 	animations *osbtk.AnimationService
 	samples    *osbtk.SampleService
 }
+
+var _ Disposable = (*OsbRuntime)(nil)
 
 // NewOsbRuntime creates a runtime of the given storyboard resolution.
 func NewOsbRuntime(width, height float64) (*OsbRuntime, error) {

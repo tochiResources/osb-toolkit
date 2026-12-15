@@ -182,13 +182,17 @@ export function ioRemoveDirAll(path: string): void {
   wasm.ioRemoveDirAll(path);
 }
 
+export interface Disposable {
+  dispose(): void;
+}
+
 export interface SpriteHandle {
   layer: number;
   sprite: number;
 }
 
 /** A live runtime (storyboard + context) - the storyboard API. */
-export class OsbRuntime {
+export class OsbRuntime implements Disposable {
   private readonly inner: Wasm.OsbRuntime;
   private disposed = false;
 

@@ -10,6 +10,7 @@ from __future__ import annotations
 
 import inspect
 import json
+from abc import ABC, abstractmethod
 from dataclasses import dataclass
 from typing import Any, Callable
 
@@ -60,6 +61,7 @@ from osbtk.facade import Group, Layer, Sprite
 __all__ = [
     "osb",
     "OsbRuntime",
+    "Disposable",
     "StoryboardOptions",
     "create_storyboard",
     "OsbGenerator",
@@ -107,7 +109,15 @@ class _Osb:
 osb = _Osb()
 
 
-class OsbRuntime:
+class Disposable(ABC):
+    """An SDK object that owns native resources and releases them on close."""
+
+    @abstractmethod
+    def close(self) -> None:
+        """Releases the object's native resources."""
+
+
+class OsbRuntime(Disposable):
     """A live storyboard runtime bound to a native handle."""
 
     def __init__(self, width: float = 640, height: float = 480) -> None:
@@ -171,18 +181,20 @@ class StoryboardOptions:
 
     width: float = 640.0
     height: float = 480.0
+    dispose: bool = True
 
 
 def create_storyboard(
     callback_or_options: Callable[[OsbRuntime], Any] | StoryboardOptions,
     callback: Callable[[OsbRuntime], Any] | None = None,
 ) -> Any:
-    """Creates a runtime, runs a callback with it and always closes it.
+    """Creates a runtime, runs a callback with it and closes it by default.
 
     Accepts ``create_storyboard(callback)`` or
-    ``create_storyboard(options, callback)``. The runtime is closed after normal
-    completion and when the callback raises, and an awaitable callback result is
-    awaited before closing. Returns the callback's result.
+    ``create_storyboard(options, callback)``. Unless ``options.dispose`` is
+    false, the runtime is closed after normal completion and when the callback
+    raises, and an awaitable callback result is awaited before closing. Returns
+    the callback's result.
     """
     if callable(callback_or_options):
         options = StoryboardOptions()
@@ -196,10 +208,15 @@ def create_storyboard(
         raise TypeError("create_storyboard requires a callback function")
 
     sb = OsbRuntime(options.width, options.height)
+
+    def close() -> None:
+        if options.dispose:
+            sb.close()
+
     try:
         result = body(sb)
     except BaseException:
-        sb.close()
+        close()
         raise
     if inspect.isawaitable(result):
 
@@ -207,14 +224,14 @@ def create_storyboard(
             try:
                 return await result
             finally:
-                sb.close()
+                close()
 
         return await_result()
-    sb.close()
+    close()
     return result
 
 
-class OsbGenerator:
+class OsbGenerator(Disposable):
     """A storyboard generator (the ``StoryboardObjectGenerator`` equivalent).
     Subclass it and override ``generate()``."""
 
@@ -282,6 +299,12 @@ class OsbGenerator:
 
     def close(self) -> None:
         self.sb.close()
+
+    def __enter__(self) -> "OsbGenerator":
+        return self
+
+    def __exit__(self, *_: object) -> None:
+        self.close()
 
     def generate(self) -> None:
         raise NotImplementedError

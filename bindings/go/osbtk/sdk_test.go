@@ -195,6 +195,44 @@ func TestCreateStoryboardScopesAndClosesRuntime(t *testing.T) {
 	if panicked == nil || !panicked.IsClosed() {
 		t.Fatal("runtime was not closed after callback panic")
 	}
+
+	keptDispose := false
+	var kept *OsbRuntime
+	err = CreateStoryboardWithOptions(
+		StoryboardOptions{Width: 640, Height: 480, Dispose: &keptDispose},
+		func(instance *OsbRuntime) error {
+			kept = instance
+			var disposable Disposable = instance
+			_ = disposable
+			return nil
+		},
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if kept == nil || kept.IsClosed() {
+		t.Fatal("runtime was closed despite Dispose=false")
+	}
+	kept.Close()
+	if !kept.IsClosed() {
+		t.Fatal("runtime was not closed manually")
+	}
+
+	var keptOnError *OsbRuntime
+	err = CreateStoryboardWithOptions(
+		StoryboardOptions{Dispose: &keptDispose},
+		func(instance *OsbRuntime) error {
+			keptOnError = instance
+			return sentinel
+		},
+	)
+	if !errors.Is(err, sentinel) {
+		t.Fatalf("keep callback error: %v", err)
+	}
+	if keptOnError == nil || keptOnError.IsClosed() {
+		t.Fatal("runtime was closed on error despite Dispose=false")
+	}
+	keptOnError.Close()
 }
 
 func TestCubicBezierCommandEasings(t *testing.T) {

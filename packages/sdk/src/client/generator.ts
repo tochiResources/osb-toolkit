@@ -26,12 +26,18 @@ import {
   Sprite,
 } from '../lib/client';
 
+/** An SDK object that owns native resources and releases them when disposed. */
+export interface Disposable {
+  /** Releases the object's native resources. Safe to call more than once. */
+  dispose(): void;
+}
+
 /**
  * A live storyboard runtime bound to a WASM handle. Its clients are driven
  * through the bridge transport; `dispose()` releases the native runtime (called
  * automatically by the `FinalizationRegistry` if you forget).
  */
-export class OsbRuntime {
+export class OsbRuntime implements Disposable {
   private readonly handle: native.OsbRuntime;
   private disposed = false;
 
@@ -141,6 +147,11 @@ export interface StoryboardOptions {
   width?: number;
   /** The storyboard height in pixels (default `480`). */
   height?: number;
+  /**
+   * Whether to dispose the runtime after the callback completes (default
+   * `true`). Set to `false` to keep the runtime alive for the caller to manage.
+   */
+  dispose?: boolean;
 }
 
 /** A callback that authors against a live runtime before it is disposed. */
@@ -171,7 +182,9 @@ export async function createStoryboard<T>(
   try {
     return await callback(sb);
   } finally {
-    sb.dispose();
+    if (options.dispose !== false) {
+      sb.dispose();
+    }
   }
 }
 
@@ -180,7 +193,7 @@ export async function createStoryboard<T>(
  * Subclass it, override `generate()` and drive the storyboard through the
  * effect-script API.
  */
-export abstract class OsbGenerator {
+export abstract class OsbGenerator implements Disposable {
   /** The live storyboard runtime. */
   readonly sb: OsbRuntime;
 
