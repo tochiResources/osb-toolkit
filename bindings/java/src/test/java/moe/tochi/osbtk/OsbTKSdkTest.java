@@ -9,13 +9,25 @@ import static org.junit.jupiter.api.Assertions.assertTrue;
 import java.util.List;
 import java.util.Map;
 import com.google.gson.reflect.TypeToken;
+import moe.tochi.osbtk.api.EasingAPI;
+import moe.tochi.osbtk.api.TimelineAPI;
+import moe.tochi.osbtk.bridge.BridgeInterceptor;
+import moe.tochi.osbtk.bridge.NativeBridge;
+import moe.tochi.osbtk.client.BooleanOptions;
 import moe.tochi.osbtk.client.CommandOptions;
+import moe.tochi.osbtk.client.CreateAnimationOptions;
+import moe.tochi.osbtk.client.CreateSampleOptions;
 import moe.tochi.osbtk.client.CreateSpriteOptions;
+import moe.tochi.osbtk.client.EasingHelperOptions;
 import moe.tochi.osbtk.client.HelperOptions;
+import moe.tochi.osbtk.client.RandomIntOptions;
 import moe.tochi.osbtk.client.SpriteTimeOptions;
+import moe.tochi.osbtk.client.runtime.Animation;
 import moe.tochi.osbtk.client.runtime.Layer;
+import moe.tochi.osbtk.client.runtime.Sample;
 import moe.tochi.osbtk.client.runtime.Sprite;
 import moe.tochi.osbtk.model.Beatmap;
+import moe.tochi.osbtk.model.BooleanOperation;
 import moe.tochi.osbtk.model.BakeOptionsInput;
 import moe.tochi.osbtk.model.BakedStoryboard;
 import moe.tochi.osbtk.model.Camera3dInput;
@@ -25,11 +37,14 @@ import moe.tochi.osbtk.model.CurveKind;
 import moe.tochi.osbtk.model.CurveSpec;
 import moe.tochi.osbtk.model.DiagnosticReport;
 import moe.tochi.osbtk.model.Easing;
+import moe.tochi.osbtk.model.FftRequest;
 import moe.tochi.osbtk.model.Handle;
 import moe.tochi.osbtk.model.HitObjectKind;
 import moe.tochi.osbtk.model.ImageInfo;
+import moe.tochi.osbtk.model.IntResult;
 import moe.tochi.osbtk.model.Keyframe3;
 import moe.tochi.osbtk.model.Node3dInput;
+import moe.tochi.osbtk.model.OsbLoopType;
 import moe.tochi.osbtk.model.OsbOrigin;
 import moe.tochi.osbtk.model.OptimizeOptionsInput;
 import moe.tochi.osbtk.model.OptimizeResult;
@@ -43,6 +58,7 @@ import moe.tochi.osbtk.model.Node2dInput;
 import moe.tochi.osbtk.model.Shape;
 import moe.tochi.osbtk.model.ShapeKind;
 import moe.tochi.osbtk.model.Sprite2dInput;
+import moe.tochi.osbtk.model.SpriteInfo;
 import moe.tochi.osbtk.model.SpriteState;
 import moe.tochi.osbtk.model.SpriteTimeRequest;
 import moe.tochi.osbtk.model.Storyboard;
@@ -50,6 +66,7 @@ import moe.tochi.osbtk.model.StoryboardCommand;
 import moe.tochi.osbtk.model.StoryboardCommandKind;
 import moe.tochi.osbtk.model.Vector2;
 import moe.tochi.osbtk.model.Vector3;
+import okhttp3.OkHttpClient;
 import org.junit.jupiter.api.Test;
 
 /** The Java SDK: generated OpenAPI models and clients driven through the native bridge. */
@@ -58,6 +75,16 @@ class OsbTKSdkTest {
             "osu file format v14\n\n[General]\nAudioFilename: song.mp3\nMode: 0\n"
                     + "[TimingPoints]\n0,500,4,2,1,100,1,0\n"
                     + "[HitObjects]\n256,192,1000,1,0\n";
+
+    private static ApiClient statelessClient() {
+        OkHttpClient httpClient =
+                new OkHttpClient.Builder()
+                        .addInterceptor(new BridgeInterceptor(NativeBridge::exec))
+                        .build();
+        ApiClient apiClient = new ApiClient(httpClient);
+        apiClient.setBasePath("http://osbtk.invalid");
+        return apiClient;
+    }
 
     @Test
     void exposesTheNativeVersion() {
@@ -165,6 +192,105 @@ class OsbTKSdkTest {
             SpriteState state = sprite.stateAt(SpriteTimeOptions.builder().time(500.0).build());
             assertEquals(50.0, state.getPosition().getX(), 0.1);
         }
+    }
+
+    @Test
+    void drivesTypedAnimationAndSampleHandles() throws Exception {
+        try (Runtime runtime = new Runtime()) {
+            int handle = runtime.generator().layerHandle("Foreground");
+            Layer layer = new Layer(runtime.layer(), runtime.sprite(), handle);
+
+            Animation animation =
+                    layer.createAnimation(
+                            CreateAnimationOptions.builder()
+                                    .path("sb/anim.png")
+                                    .frames(2)
+                                    .frameDelay(100.0)
+                                    .loopType(OsbLoopType.LOOP_FOREVER)
+                                    .origin(OsbOrigin.CENTRE)
+                                    .position(new Vector2().x(0.0).y(0.0))
+                                    .build());
+            assertTrue(Animation.instanceOf(animation));
+            SpriteInfo info = animation.info();
+            assertEquals("sb/anim.png", info.getTexturePath());
+            assertNotNull(info.getAnimation());
+            assertEquals(2, info.getAnimation().getFrames().intValue());
+            assertEquals(1, animation.frameAt(125.0).getFrame().intValue());
+            assertEquals(200.0, animation.loopDuration(), 1e-4);
+            assertEquals(0.0, animation.endTime(), 1e-4);
+            assertEquals("sb/anim1.png", animation.texturePathAt(100.0));
+
+            Sample sample =
+                    layer.createSample(
+                            CreateSampleOptions.builder()
+                                    .path("audio/hit.wav")
+                                    .time(500.0)
+                                    .volume(80.0)
+                                    .build());
+            assertTrue(Sample.instanceOf(sample));
+            assertEquals("audio/hit.wav", sample.info().getPath());
+            assertEquals(80.0, sample.info().getVolume(), 1e-4);
+            assertFalse(sample.info().getExclude());
+            sample.setExclude(true);
+            assertEquals(1, layer.samples().getSamples().size());
+            assertTrue(layer.samples().getSamples().get(0).getExclude());
+            assertTrue(sample.writeOsb().contains("audio/hit.wav"));
+            assertEquals(1, layer.sprites().getSprites().size());
+            assertEquals("sb/anim.png", layer.sprites().getSprites().get(0).getTexturePath());
+        }
+    }
+
+    @Test
+    void handlesInt64FieldsAndReservedOperationNames() throws Exception {
+        try (Runtime runtime = new Runtime()) {
+            long seed = 1234567890123L;
+            assertEquals(seed, runtime.generator().seed(seed).getSeed());
+            assertEquals(seed, runtime.generator().randomSeed().getSeed().longValue());
+            long minimum = 1L << 40;
+            IntResult random =
+                    runtime.generator()
+                            .randomInt(
+                                    RandomIntOptions.builder()
+                                            .min(minimum)
+                                            .max(minimum + 10)
+                                            .build());
+            assertTrue(random.getValue() >= minimum);
+            assertTrue(random.getValue() < minimum + 10);
+        }
+
+        ApiClient client = statelessClient();
+        Object contours =
+                osb.Curve.booleanOp(
+                        BooleanOptions.builder()
+                                .subject(
+                                        List.of(
+                                                new Vector2().x(0.0).y(0.0),
+                                                new Vector2().x(10.0).y(0.0),
+                                                new Vector2().x(10.0).y(10.0)))
+                                .clip(
+                                        List.of(
+                                                new Vector2().x(0.0).y(0.0),
+                                                new Vector2().x(10.0).y(0.0),
+                                                new Vector2().x(10.0).y(10.0)))
+                                .operation(BooleanOperation.UNION)
+                                .build());
+        assertNotNull(contours);
+        Object timeline =
+                new moe.tochi.osbtk.client.core.Timeline(new TimelineAPI(client)).newOp();
+        assertNotNull(timeline);
+        Object eased =
+                new moe.tochi.osbtk.client.core.Easing(new EasingAPI(client))
+                        .stretchEasing(
+                                EasingHelperOptions.builder()
+                                        .easing(Easing.IN_QUAD)
+                                        .t(25.0)
+                                        .from(0.0)
+                                        .to(100.0)
+                                        .build());
+        assertEquals(0.0625, ((Number) eased).doubleValue(), 1e-6);
+        assertThrows(
+                ApiException.class,
+                () -> osb.Audio.fft(new FftRequest().path("does-not-exist.wav")));
     }
 
     @Test

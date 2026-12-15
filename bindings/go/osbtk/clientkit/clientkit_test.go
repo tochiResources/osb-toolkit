@@ -5,10 +5,12 @@ import (
 	"encoding/json"
 	"math"
 	"os"
+	"strings"
 	"testing"
 
 	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	cleanruntime "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/runtime"
 	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
 )
 
@@ -309,5 +311,171 @@ func TestScene3dEmbedsScene2d(t *testing.T) {
 	}
 	if !paths["sb/3d.png"] || !paths["sb/2d.png"] {
 		t.Fatalf("baked sprites: %+v", baked.Sprites)
+	}
+}
+
+func TestTypedAnimationAndSampleHandles(t *testing.T) {
+	ctx := context.Background()
+	runtime, err := clientkit.NewRuntime(640, 480)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer runtime.Close()
+
+	layer, err := runtime.Layer("Foreground")
+	if err != nil {
+		t.Fatal(err)
+	}
+	animation, _, err := layer.CreateAnimation(ctx, clean.CreateAnimationOptions{
+		Path:       "sb/anim.png",
+		Frames:     2,
+		FrameDelay: 100.0,
+		LoopType:   osbtk.OSBLOOPTYPE_LOOP_FOREVER,
+		Origin:     osbtk.OSBORIGIN_CENTRE,
+		Position:   osbtk.Vector2{X: 0, Y: 0},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !cleanruntime.IsAnimation(animation) {
+		t.Fatal("not an animation")
+	}
+	info, _, err := animation.Info(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if info.TexturePath != "sb/anim.png" || !info.HasAnimation() {
+		t.Fatalf("animation info: %+v", info)
+	}
+	if meta := info.GetAnimation(); meta.Frames != 2 || meta.FrameDelay != 100.0 {
+		t.Fatalf("animation meta: %+v", meta)
+	}
+	frame, _, err := animation.FrameAt(ctx, clean.SpriteTimeOptions{Time: 125.0})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if frame.Frame != 1 {
+		t.Fatalf("frame at 125: %d", frame.Frame)
+	}
+	loopDuration, _, err := animation.LoopDuration(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if loopDuration != 200.0 {
+		t.Fatalf("loop duration: %f", loopDuration)
+	}
+	endTime, _, err := animation.EndTime(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if endTime != 0.0 {
+		t.Fatalf("end time: %f", endTime)
+	}
+	texture, _, err := animation.TexturePathAt(ctx, clean.SpriteTimeOptions{Time: 100.0})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if texture != "sb/anim1.png" {
+		t.Fatalf("texture path: %s", texture)
+	}
+
+	volume := 80.0
+	sample, _, err := layer.CreateSample(ctx, clean.CreateSampleOptions{
+		Path:   "audio/hit.wav",
+		Time:   500.0,
+		Volume: &volume,
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !cleanruntime.IsSample(sample) {
+		t.Fatal("not a sample")
+	}
+	sampleInfo, _, err := sample.Info(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if sampleInfo.Path != "audio/hit.wav" || sampleInfo.Volume != 80.0 || sampleInfo.Exclude {
+		t.Fatalf("sample info: %+v", sampleInfo)
+	}
+	if _, err := sample.SetExclude(ctx, clean.SampleExcludeOptions{Exclude: true}); err != nil {
+		t.Fatal(err)
+	}
+	samples, _, err := layer.Samples(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(samples.Samples) != 1 || !samples.Samples[0].Exclude {
+		t.Fatalf("samples: %+v", samples.Samples)
+	}
+	line, _, err := sample.WriteOsb(ctx, clean.SampleWriteOsbOptions{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(line, "audio/hit.wav") {
+		t.Fatalf("sample line: %s", line)
+	}
+	sprites, _, err := layer.Sprites(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if len(sprites.Sprites) != 1 || sprites.Sprites[0].TexturePath != "sb/anim.png" {
+		t.Fatalf("sprites: %+v", sprites.Sprites)
+	}
+}
+
+func TestTypedInt64RandomAndReservedOperations(t *testing.T) {
+	ctx := context.Background()
+	runtime, err := clientkit.NewRuntime(640, 480)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer runtime.Close()
+
+	const seed int64 = 1234567890123
+	applied, _, err := runtime.Generator.Seed(ctx, clean.RandomSeedOptions{Seed: seed})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if applied.Seed != seed {
+		t.Fatalf("seed: %d", applied.Seed)
+	}
+	current, _, err := runtime.Generator.RandomSeed(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if current.Seed != seed {
+		t.Fatalf("current seed: %d", current.Seed)
+	}
+	const minimum int64 = 1 << 40
+	random, _, err := runtime.Generator.RandomInt(
+		ctx,
+		clean.RandomIntOptions{Min: minimum, Max: minimum + 10},
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if random.Value < minimum || random.Value >= minimum+10 {
+		t.Fatalf("random int: %d", random.Value)
+	}
+
+	client := newClient(t)
+	timeline, _, err := client.Timeline.New(ctx, clean.TimelineOptions{})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, ok := timeline.(map[string]any); !ok {
+		t.Fatalf("timeline: %T", timeline)
+	}
+	result, _, err := client.Curve.Boolean(ctx, clean.BooleanOptions{
+		Clip:      []osbtk.Vector2{{X: 0, Y: 0}, {X: 10, Y: 0}, {X: 10, Y: 10}},
+		Operation: osbtk.BOOLEANOPERATION_UNION,
+		Subject:   []osbtk.Vector2{{X: 0, Y: 0}, {X: 10, Y: 0}, {X: 10, Y: 10}},
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if result == nil || len(result.Contours) == 0 {
+		t.Fatalf("boolean result: %+v", result)
 	}
 }

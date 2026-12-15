@@ -8,8 +8,24 @@ import unittest
 from pathlib import Path
 
 from osbtk import Generator, Runtime, osb
-from osbtk.client import Layer as CleanLayer, Sprite as CleanSprite
-from osbtk.client.options import CommandOptions, CreateSpriteOptions, SpriteTimeOptions
+from osbtk.api.easing_api import EasingAPI
+from osbtk.client import (
+    Animation as CleanAnimation,
+    Easing as CleanEasing,
+    Layer as CleanLayer,
+    Sample as CleanSample,
+    Sprite as CleanSprite,
+)
+from osbtk.client.options import (
+    CommandOptions,
+    CreateAnimationOptions,
+    CreateSampleOptions,
+    CreateSpriteOptions,
+    EasingHelperOptions,
+    SpriteTimeOptions,
+    to_kwargs,
+)
+from osbtk.libraries._client import STATELESS
 from osbtk.exceptions import ApiException
 from osbtk.models import (
     Camera3dInput,
@@ -17,9 +33,11 @@ from osbtk.models import (
     CreateSpriteRequest,
     CurveKind,
     CurveSpec,
+    Easing,
     Keyframe3,
     Node2dInput,
     OptimizeOptionsInput,
+    OsbLoopType,
     OsbOrigin,
     RgbaColor,
     Scene2dInput,
@@ -149,6 +167,72 @@ class SdkTests(unittest.TestCase):
             self.assertAlmostEqual(zero.position.y, 240.0, places=4)
         finally:
             runtime.close()
+
+    def test_drives_typed_animation_and_sample_handles(self) -> None:
+        runtime = Runtime()
+        try:
+            handle = runtime.generator.layer_handle("Foreground")
+            layer = CleanLayer(runtime.layer, runtime.sprite, handle)
+            animation = layer.create_animation(
+                CreateAnimationOptions(
+                    path="sb/anim.png",
+                    frames=2,
+                    frameDelay=100.0,
+                    loopType=OsbLoopType.LOOPFOREVER,
+                    origin=OsbOrigin.CENTRE,
+                    position=Vector2(x=0.0, y=0.0),
+                )
+            )
+            self.assertTrue(CleanAnimation.instance_of(animation))
+            self.assertTrue(CleanSprite.instance_of(animation))
+            info = animation.info()
+            self.assertEqual(info.texture_path, "sb/anim.png")
+            self.assertIsNotNone(info.animation)
+            self.assertEqual(info.animation.frames, 2)
+            self.assertEqual(animation.frame_at(125.0).frame, 1)
+            self.assertAlmostEqual(animation.loop_duration(), 200.0, places=4)
+            self.assertAlmostEqual(animation.end_time(), 0.0, places=4)
+            self.assertEqual(animation.texture_path_at(100.0), "sb/anim1.png")
+
+            animation.command(
+                CommandOptions(
+                    kind="move",
+                    startTime=0,
+                    endTime=1000,
+                    easing="None",
+                    start={"x": 0, "y": 0},
+                    end={"x": 100, "y": 0},
+                )
+            )
+            self.assertAlmostEqual(
+                animation.state_at(SpriteTimeOptions(time=500)).position.x, 50.0, places=4
+            )
+
+            sample = layer.create_sample(
+                CreateSampleOptions(path="audio/hit.wav", time=500.0, volume=80.0)
+            )
+            self.assertTrue(CleanSample.instance_of(sample))
+            sample_info = sample.info()
+            self.assertEqual(sample_info.path, "audio/hit.wav")
+            self.assertAlmostEqual(sample_info.volume, 80.0, places=4)
+            self.assertFalse(sample_info.exclude)
+            sample.set_exclude(True)
+            samples = layer.samples()
+            self.assertEqual(len(samples.samples), 1)
+            self.assertTrue(samples.samples[0].exclude)
+            self.assertIn("audio/hit.wav", sample.write_osb())
+            sprites = layer.sprites()
+            self.assertEqual(len(sprites.sprites), 1)
+            self.assertEqual(sprites.sprites[0].texture_path, "sb/anim.png")
+        finally:
+            runtime.close()
+
+    def test_maps_reserved_option_names_to_wire_fields(self) -> None:
+        self.assertEqual(to_kwargs(EasingHelperOptions(from_=2.0)), {"from": 2.0})
+        eased = CleanEasing(EasingAPI(STATELESS)).stretch_easing(
+            EasingHelperOptions(easing=Easing.INQUAD, t=25.0, from_=0.0, to=100.0)
+        )
+        self.assertAlmostEqual(eased, 0.0625, places=6)
 
     def test_surfaces_native_errors(self) -> None:
         with self.assertRaises(ApiException):
