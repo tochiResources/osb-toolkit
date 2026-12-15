@@ -1271,13 +1271,6 @@ function cppRuntimeBody(tag: string, op: Operation): string {
       return 'return sb_->exec("Generator.controlPointAt", "{\\"time\\":" + sdk::detail::number(options.time) + "}");';
     case 'Generator.importOsb':
       return 'return static_cast<int>(sb_->exec("Generator.importOsb", "{\\"text\\":" + sdk::detail::quote(options.text) + "}").at("spriteCount").number());';
-    case 'Generator.layerHandle':
-      return [
-        'std::string body = "{\\"name\\":" + sdk::detail::quote(options.name);',
-        'if (options.osb_layer) body += ",\\"osbLayer\\":" + sdk::detail::quote(sdk::to_string(*options.osb_layer));',
-        'body += "}";',
-        'return static_cast<int>(sb_->exec("Generator.layerHandle", body).at("layer").number());',
-      ].join('\n');
     case 'Generator.loadBeatmap':
       return 'return sb_->exec("Generator.loadBeatmap", "{\\"text\\":" + sdk::detail::quote(options.text) + "}");';
     case 'Generator.random':
@@ -1495,23 +1488,6 @@ function genericOsbClientBody(tag: string, op: Operation, option: OptionModel | 
 }
 
 function genericRuntimeBody(tag: string, op: Operation, option: OptionModel | undefined): string {
-  if (
-    tag === 'Generator' &&
-    [
-      'createScene',
-      'createWorld',
-      'generateScene',
-      'createNode',
-      'createSprite',
-      'createCamera',
-      'createLine',
-      'createTriangle',
-      'createMesh',
-    ].includes(op.name)
-  ) {
-    const callExpression = `detail::call_library(library_, "${tag}.${op.name}", ${genericOptionBody(option)})`;
-    return genericResult(tag, op, callExpression);
-  }
   let base = '"{}"';
   if (tag === 'Sprite' || tag === 'Animation') {
     base =
@@ -1673,7 +1649,111 @@ function emitRuntimeClass(tag: string, operations: Operation[], contract: Contra
       break;
   }
   const memberSection = members ? `\n\n${access}\n${members}` : '';
-  return `${doc}class ${className}${inheritance} {\npublic:\n${constructor}\n\n${methods}${memberSection}\n};`;
+  const getterOverloads =
+    tag === 'Generator'
+      ? `
+
+    /// Resolve or create a layer by name.
+    int get_layer(const std::string& name, std::optional<sdk::OsbLayer> osb_layer = std::nullopt) {
+        LayerHandleOptions options;
+        options.name = name;
+        options.osb_layer = osb_layer;
+        return get_layer(options);
+    }
+
+    /// Resolve a layer by index with an optional osu! layer filter.
+    int get_layer(int index, std::optional<sdk::OsbLayer> osb_layer = std::nullopt) {
+        LayerHandleOptions options;
+        options.index = index;
+        options.osb_layer = osb_layer;
+        return get_layer(options);
+    }
+
+    /// Find a storyboard sprite by global index.
+    Json get_sprite(int index) {
+        GeneratorObjectOptions options;
+        options.index = index;
+        return get_sprite(options);
+    }
+
+    /// Find a storyboard sprite by name.
+    Json get_sprite(const std::string& name) {
+        GeneratorObjectOptions options;
+        options.name = name;
+        return get_sprite(options);
+    }
+
+    /// Find a generated line node by index.
+    Json get_line(int index) {
+        GeneratorObjectOptions options;
+        options.index = index;
+        return get_line(options);
+    }
+
+    /// Find a generated line node by name.
+    Json get_line(const std::string& name) {
+        GeneratorObjectOptions options;
+        options.name = name;
+        return get_line(options);
+    }
+
+    /// Find a generated triangle node by index.
+    Json get_triangle(int index) {
+        GeneratorObjectOptions options;
+        options.index = index;
+        return get_triangle(options);
+    }
+
+    /// Find a generated triangle node by name.
+    Json get_triangle(const std::string& name) {
+        GeneratorObjectOptions options;
+        options.name = name;
+        return get_triangle(options);
+    }
+
+    /// Find a generated mesh node by index.
+    Json get_mesh(int index) {
+        GeneratorObjectOptions options;
+        options.index = index;
+        return get_mesh(options);
+    }
+
+    /// Find a generated mesh node by name.
+    Json get_mesh(const std::string& name) {
+        GeneratorObjectOptions options;
+        options.name = name;
+        return get_mesh(options);
+    }
+
+    /// Find a generator scene by index.
+    Json get_scene(int index) {
+        GeneratorObjectOptions options;
+        options.index = index;
+        return get_scene(options);
+    }
+
+    /// Find a generator scene by name.
+    Json get_scene(const std::string& name) {
+        GeneratorObjectOptions options;
+        options.name = name;
+        return get_scene(options);
+    }
+
+    /// Find a generator or scene camera by index.
+    Json get_camera(int index) {
+        GeneratorObjectOptions options;
+        options.index = index;
+        return get_camera(options);
+    }
+
+    /// Find a generator or scene camera by name.
+    Json get_camera(const std::string& name) {
+        GeneratorObjectOptions options;
+        options.name = name;
+        return get_camera(options);
+    }`
+      : '';
+  return `${doc}class ${className}${inheritance} {\npublic:\n${constructor}\n\n${methods}${getterOverloads}${memberSection}\n};`;
 }
 
 function emitRuntime(): string {
@@ -1691,29 +1771,20 @@ public:
     Audio audio() { return Audio(*library_, native_); }
 
     /// Resolves (creating on first use) a layer by name.
-    Layer layer(const std::string& name) {
-        int handle = static_cast<int>(native_.exec("Generator.layerHandle",
-            "{\\"name\\":" + sdk::detail::quote(name) + "}").at("layer").number());
-        return Layer(native_, handle);
-    }
-
-    /// Resolves (creating on first use) a layer by name with an optional osu!
-    /// layer assignment.
-    Layer layer_with_osb_layer(const std::string& name, std::optional<sdk::OsbLayer> osb_layer) {
+    Layer get_layer(const std::string& name, std::optional<sdk::OsbLayer> osb_layer = std::nullopt) {
         std::string body = "{\\"name\\":" + sdk::detail::quote(name);
         if (osb_layer) body += ",\\"osbLayer\\":" + sdk::detail::quote(sdk::to_string(*osb_layer));
         body += "}";
-        int handle = static_cast<int>(native_.exec("Generator.layerHandle", body).at("layer").number());
+        int handle = static_cast<int>(native_.exec("Generator.getLayer", body).at("layer").number());
         return Layer(native_, handle);
     }
 
-    /// Creates a new named layer assigned to an osu! layer, failing on
-    /// duplicate layer names.
-    Layer create_layer(const std::string& name, std::optional<sdk::OsbLayer> osb_layer = std::nullopt) {
-        std::string body = "{\\"name\\":" + sdk::detail::quote(name);
+    /// Resolves a layer by index with an optional osu! layer filter.
+    Layer get_layer(int index, std::optional<sdk::OsbLayer> osb_layer = std::nullopt) {
+        std::string body = "{\\"index\\":" + std::to_string(index);
         if (osb_layer) body += ",\\"osbLayer\\":" + sdk::detail::quote(sdk::to_string(*osb_layer));
         body += "}";
-        int handle = static_cast<int>(native_.exec("Generator.createLayer", body).at("layer").number());
+        int handle = static_cast<int>(native_.exec("Generator.getLayer", body).at("layer").number());
         return Layer(native_, handle);
     }
 

@@ -992,13 +992,6 @@ export const OPERATIONS: OperationCoverage[] = [
     call: 'await sb.generator.createGroup(options)',
   },
   {
-    operation: 'Generator.createLayer',
-    tag: 'Generator',
-    client: 'sb.generator',
-    method: 'createLayer',
-    call: 'await sb.generator.createLayer(options)',
-  },
-  {
     operation: 'Generator.createLine',
     tag: 'Generator',
     client: 'sb.generator',
@@ -1137,13 +1130,6 @@ export const OPERATIONS: OperationCoverage[] = [
     client: 'sb.generator',
     method: 'isWatched',
     call: 'await sb.generator.isWatched(options)',
-  },
-  {
-    operation: 'Generator.layerHandle',
-    tag: 'Generator',
-    client: 'sb.generator',
-    method: 'layerHandle',
-    call: 'await sb.generator.layerHandle(options)',
   },
   {
     operation: 'Generator.loadAudio',

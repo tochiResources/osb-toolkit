@@ -7,10 +7,51 @@
 
 use crate::error::Error;
 use crate::models::{
-    Beatmap, ControlPoint, FftResult, Handle, LayerHandle, OsbLayer, OsbLoopType, OsbOrigin,
-    Vector2,
+    Beatmap, ControlPoint, FftResult, Handle, LayerHandle, Node3dInput, OsbLayer, OsbLoopType,
+    OsbOrigin, SceneCameraValue, SceneInput, Vector2,
 };
-use crate::runtime::OsbRuntime;
+use crate::runtime::{IntoLayerLookup, OsbRuntime};
+
+/// A generator object lookup key: a numeric index or a name.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum ObjectLookup {
+    /// Look up by numeric index.
+    Index(usize),
+    /// Look up by object name.
+    Name(String),
+}
+
+/// Converts a name or integer index into an [`ObjectLookup`].
+pub trait IntoObjectLookup {
+    /// Converts the value into an object lookup key.
+    fn into_object_lookup(self) -> ObjectLookup;
+}
+
+impl IntoObjectLookup for &str {
+    fn into_object_lookup(self) -> ObjectLookup {
+        ObjectLookup::Name(self.to_string())
+    }
+}
+impl IntoObjectLookup for String {
+    fn into_object_lookup(self) -> ObjectLookup {
+        ObjectLookup::Name(self)
+    }
+}
+impl IntoObjectLookup for &String {
+    fn into_object_lookup(self) -> ObjectLookup {
+        ObjectLookup::Name(self.clone())
+    }
+}
+macro_rules! impl_object_index_lookup {
+    ($($ty:ty),* $(,)?) => {
+        $(impl IntoObjectLookup for $ty {
+            fn into_object_lookup(self) -> ObjectLookup {
+                ObjectLookup::Index(self as usize)
+            }
+        })*
+    };
+}
+impl_object_index_lookup!(usize, isize, u8, u16, u32, u64, i8, i16, i32, i64);
 
 /// An effect-script storyboard generator.
 pub struct OsbGenerator {
@@ -45,27 +86,73 @@ impl OsbGenerator {
         self.height
     }
 
-    /// `GetLayer`: a layer handle by name (created on first use).
-    pub fn get_layer(&mut self, name: &str) -> Result<LayerHandle, Error> {
-        self.sb.layer_handle(name)
+    /// `GetLayer`: a layer handle by name (created on first use) or by index.
+    pub fn get_layer<L: IntoLayerLookup>(&mut self, key: L) -> Result<LayerHandle, Error> {
+        self.sb.get_layer(key)
     }
 
-    /// `GetLayer` with an optional osu! layer assignment for first-use creation.
-    pub fn get_layer_with_osb_layer(
+    /// `GetLayer` with an optional osu! layer assignment or index filter.
+    pub fn get_layer_with_osb_layer<L: IntoLayerLookup>(
         &mut self,
-        name: &str,
+        key: L,
         osb_layer: Option<OsbLayer>,
     ) -> Result<LayerHandle, Error> {
-        self.sb.layer_handle_with_osb_layer(name, osb_layer)
+        self.sb.get_layer_with_osb_layer(key, osb_layer)
     }
 
-    /// Creates a named layer assigned to an osu! layer, failing on duplicates.
-    pub fn create_layer(
-        &mut self,
-        name: &str,
-        osb_layer: Option<OsbLayer>,
-    ) -> Result<LayerHandle, Error> {
-        self.sb.create_layer(name, osb_layer)
+    fn object_request(op: &str, key: ObjectLookup) -> serde_json::Value {
+        let mut request = serde_json::json!({ "op": format!("Generator.{op}") });
+        match key {
+            ObjectLookup::Index(index) => request["index"] = serde_json::json!(index),
+            ObjectLookup::Name(name) => request["name"] = serde_json::json!(name),
+        }
+        request
+    }
+
+    /// Finds a storyboard sprite by global index or name.
+    pub fn get_sprite<L: IntoObjectLookup>(&mut self, key: L) -> Result<Handle, Error> {
+        self.sb
+            .call(Self::object_request("getSprite", key.into_object_lookup()))
+    }
+
+    /// Finds a generated line node by index or name.
+    pub fn get_line<L: IntoObjectLookup>(&mut self, key: L) -> Result<Node3dInput, Error> {
+        self.sb
+            .call(Self::object_request("getLine", key.into_object_lookup()))
+    }
+
+    /// Finds a generated triangle node by index or name.
+    pub fn get_triangle<L: IntoObjectLookup>(&mut self, key: L) -> Result<Node3dInput, Error> {
+        self.sb.call(Self::object_request(
+            "getTriangle",
+            key.into_object_lookup(),
+        ))
+    }
+
+    /// Finds a generated mesh node by index or name.
+    pub fn get_mesh<L: IntoObjectLookup>(&mut self, key: L) -> Result<Node3dInput, Error> {
+        self.sb
+            .call(Self::object_request("getMesh", key.into_object_lookup()))
+    }
+
+    /// Finds a generator scene by index or name.
+    pub fn get_scene<L: IntoObjectLookup>(&mut self, key: L) -> Result<SceneInput, Error> {
+        self.sb
+            .call(Self::object_request("getScene", key.into_object_lookup()))
+    }
+
+    /// Finds a generator or scene camera by index or name.
+    pub fn get_camera<L: IntoObjectLookup>(&mut self, key: L) -> Result<SceneCameraValue, Error> {
+        self.sb
+            .call(Self::object_request("getCamera", key.into_object_lookup()))
+    }
+
+    /// The loaded audio duration in milliseconds.
+    pub fn audio_duration(&mut self) -> Result<f64, Error> {
+        let result: crate::models::AudioDurationResult = self.sb.call(serde_json::json!({
+            "op": "Generator.audioDuration"
+        }))?;
+        Ok(result.audio_duration)
     }
 
     /// `CreateSprite`.

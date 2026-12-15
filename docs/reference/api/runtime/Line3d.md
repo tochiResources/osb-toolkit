@@ -13,7 +13,8 @@ Create a 3D line node referencing a line texture with optional origin and bitmap
 ```ts
 create(texturePath: string): Node3dInput
 create(texturePath: string, bitmapSize: number[] | null): Node3dInput
-create(texturePath: string, bitmapSize: number[] | null, origin: number | null): Node3dInput
+create(texturePath: string, bitmapSize: number[] | null, name: string | null): Node3dInput
+create(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Node3dInput
 create(options: Line3dCreateOptions): Node3dInput
 ```
 
@@ -25,6 +26,7 @@ Create a 3D line node referencing a line texture with optional origin and bitmap
 | --- | --- | --- | --- |
 | `texturePath` | `string` | yes | The line texture path. |
 | `bitmapSize` | `number[] | null` | no | The texture size used for scale conversion. |
+| `name` | `string | null` | no | An optional line node name for generator lookups. |
 | `origin` | `number | null` | no | The line anchor origin id (`0..8`). |
 
 ### `createEx`

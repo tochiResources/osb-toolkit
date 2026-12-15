@@ -138,7 +138,7 @@ func TestComposedRuntimeBindsLayers(t *testing.T) {
 	}
 	defer sb.Close()
 
-	layer, err := sb.Layer("Foreground")
+	layer, err := sb.GetLayer("Foreground")
 	if err != nil {
 		t.Fatal(err)
 	}

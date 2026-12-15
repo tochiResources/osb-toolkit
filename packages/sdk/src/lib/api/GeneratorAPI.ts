@@ -104,6 +104,11 @@ import {
     GeneratorNodeCreateRequestToJSON,
 } from '../models/GeneratorNodeCreateRequest';
 import {
+    type GeneratorObjectRequest,
+    GeneratorObjectRequestFromJSON,
+    GeneratorObjectRequestToJSON,
+} from '../models/GeneratorObjectRequest';
+import {
     type GeneratorSelectDifficultyRequest,
     GeneratorSelectDifficultyRequestFromJSON,
     GeneratorSelectDifficultyRequestToJSON,
@@ -138,6 +143,11 @@ import {
     GetFftRequestFromJSON,
     GetFftRequestToJSON,
 } from '../models/GetFftRequest';
+import {
+    type Handle,
+    HandleFromJSON,
+    HandleToJSON,
+} from '../models/Handle';
 import {
     type HitObjectsResult,
     HitObjectsResultFromJSON,
@@ -401,13 +411,6 @@ export interface ApiGeneratorAPICreateGroupRequest {
     generatorGroupRequest: GeneratorGroupRequest;
 }
 
-export interface ApiGeneratorAPICreateLayerRequest {
-    /**
-     * 
-     */
-    layerHandleRequest: LayerHandleRequest;
-}
-
 export interface ApiGeneratorAPICreateLineRequest {
     /**
      * 
@@ -485,6 +488,13 @@ export interface ApiGeneratorAPIGetBitmapRequest {
     pathRequest: PathRequest;
 }
 
+export interface ApiGeneratorAPIGetCameraRequest {
+    /**
+     * 
+     */
+    generatorObjectRequest: GeneratorObjectRequest;
+}
+
 export interface ApiGeneratorAPIGetFftOperationRequest {
     /**
      * 
@@ -506,6 +516,13 @@ export interface ApiGeneratorAPIGetLayerRequest {
     layerHandleRequest: LayerHandleRequest;
 }
 
+export interface ApiGeneratorAPIGetLineRequest {
+    /**
+     * 
+     */
+    generatorObjectRequest: GeneratorObjectRequest;
+}
+
 export interface ApiGeneratorAPIGetMapsetBitmapRequest {
     /**
      * 
@@ -513,11 +530,39 @@ export interface ApiGeneratorAPIGetMapsetBitmapRequest {
     pathRequest: PathRequest;
 }
 
+export interface ApiGeneratorAPIGetMeshRequest {
+    /**
+     * 
+     */
+    generatorObjectRequest: GeneratorObjectRequest;
+}
+
 export interface ApiGeneratorAPIGetProjectBitmapRequest {
     /**
      * 
      */
     pathRequest: PathRequest;
+}
+
+export interface ApiGeneratorAPIGetSceneRequest {
+    /**
+     * 
+     */
+    generatorObjectRequest: GeneratorObjectRequest;
+}
+
+export interface ApiGeneratorAPIGetSpriteRequest {
+    /**
+     * 
+     */
+    generatorObjectRequest: GeneratorObjectRequest;
+}
+
+export interface ApiGeneratorAPIGetTriangleRequest {
+    /**
+     * 
+     */
+    generatorObjectRequest: GeneratorObjectRequest;
 }
 
 export interface ApiGeneratorAPIImportOsbRequest {
@@ -532,13 +577,6 @@ export interface ApiGeneratorAPIIsWatchedRequest {
      * 
      */
     pathRequest: PathRequest;
-}
-
-export interface ApiGeneratorAPILayerHandleOperationRequest {
-    /**
-     * 
-     */
-    layerHandleRequest: LayerHandleRequest;
 }
 
 export interface ApiGeneratorAPILoadAudioRequest {
@@ -1517,55 +1555,6 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Creates request options for createLayer without sending the request
-     */
-    protected async _createLayerRequestOpts(requestParameters: ApiGeneratorAPICreateLayerRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layerHandleRequest'] == null) {
-            throw new runtime.RequiredError(
-                'layerHandleRequest',
-                'Required parameter "layerHandleRequest" was null or undefined when calling createLayer().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.createLayer`;
-
-        return {
-            path: urlPath,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: LayerHandleRequestToJSON(requestParameters['layerHandleRequest']),
-        };
-    }
-
-    /**
-     * Create a named layer with an optional osu! layer assignment and reject duplicate names.
-     * Create a named layer with an optional osu! layer assignment and reject duplicate names.
-     */
-    protected async _createLayerRaw(requestParameters: ApiGeneratorAPICreateLayerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LayerHandle>> {
-        const requestOptions = await this._createLayerRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => LayerHandleFromJSON(jsonValue));
-    }
-
-    /**
-     * Create a named layer with an optional osu! layer assignment and reject duplicate names.
-     * Create a named layer with an optional osu! layer assignment and reject duplicate names.
-     */
-    async createLayer(layerHandleRequest: LayerHandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LayerHandle> {
-        const response = await this._createLayerRaw({ layerHandleRequest: layerHandleRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
      * Creates request options for createLine without sending the request
      */
     protected async _createLineRequestOpts(requestParameters: ApiGeneratorAPICreateLineRequest): Promise<runtime.RequestOpts> {
@@ -2144,6 +2133,55 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for getCamera without sending the request
+     */
+    protected async _getCameraRequestOpts(requestParameters: ApiGeneratorAPIGetCameraRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['generatorObjectRequest'] == null) {
+            throw new runtime.RequiredError(
+                'generatorObjectRequest',
+                'Required parameter "generatorObjectRequest" was null or undefined when calling getCamera().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.getCamera`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
+        };
+    }
+
+    /**
+     * Find a generator or scene camera by index or name.
+     * Find a generator or scene camera by index or name.
+     */
+    protected async _getCameraRaw(requestParameters: ApiGeneratorAPIGetCameraRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SceneCameraValue>> {
+        const requestOptions = await this._getCameraRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SceneCameraValueFromJSON(jsonValue));
+    }
+
+    /**
+     * Find a generator or scene camera by index or name.
+     * Find a generator or scene camera by index or name.
+     */
+    async getCamera(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SceneCameraValue> {
+        const response = await this._getCameraRaw({ generatorObjectRequest: generatorObjectRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for getFft without sending the request
      */
     protected async _getFftRequestOpts(requestParameters: ApiGeneratorAPIGetFftOperationRequest): Promise<runtime.RequestOpts> {
@@ -2271,8 +2309,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
-     * Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
+     * Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
+     * Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
      */
     protected async _getLayerRaw(requestParameters: ApiGeneratorAPIGetLayerRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LayerHandle>> {
         const requestOptions = await this._getLayerRequestOpts(requestParameters);
@@ -2282,11 +2320,60 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
-     * Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
+     * Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
+     * Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
      */
     async getLayer(layerHandleRequest: LayerHandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LayerHandle> {
         const response = await this._getLayerRaw({ layerHandleRequest: layerHandleRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getLine without sending the request
+     */
+    protected async _getLineRequestOpts(requestParameters: ApiGeneratorAPIGetLineRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['generatorObjectRequest'] == null) {
+            throw new runtime.RequiredError(
+                'generatorObjectRequest',
+                'Required parameter "generatorObjectRequest" was null or undefined when calling getLine().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.getLine`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
+        };
+    }
+
+    /**
+     * Find a created or scene-contained line node by index or name.
+     * Find a created or scene-contained line node by index or name.
+     */
+    protected async _getLineRaw(requestParameters: ApiGeneratorAPIGetLineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
+        const requestOptions = await this._getLineRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dInputFromJSON(jsonValue));
+    }
+
+    /**
+     * Find a created or scene-contained line node by index or name.
+     * Find a created or scene-contained line node by index or name.
+     */
+    async getLine(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
+        const response = await this._getLineRaw({ generatorObjectRequest: generatorObjectRequest }, initOverrides);
         return await response.value();
     }
 
@@ -2340,6 +2427,55 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for getMesh without sending the request
+     */
+    protected async _getMeshRequestOpts(requestParameters: ApiGeneratorAPIGetMeshRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['generatorObjectRequest'] == null) {
+            throw new runtime.RequiredError(
+                'generatorObjectRequest',
+                'Required parameter "generatorObjectRequest" was null or undefined when calling getMesh().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.getMesh`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
+        };
+    }
+
+    /**
+     * Find a created or scene-contained mesh node by index or name.
+     * Find a created or scene-contained mesh node by index or name.
+     */
+    protected async _getMeshRaw(requestParameters: ApiGeneratorAPIGetMeshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
+        const requestOptions = await this._getMeshRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dInputFromJSON(jsonValue));
+    }
+
+    /**
+     * Find a created or scene-contained mesh node by index or name.
+     * Find a created or scene-contained mesh node by index or name.
+     */
+    async getMesh(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
+        const response = await this._getMeshRaw({ generatorObjectRequest: generatorObjectRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for getProjectBitmap without sending the request
      */
     protected async _getProjectBitmapRequestOpts(requestParameters: ApiGeneratorAPIGetProjectBitmapRequest): Promise<runtime.RequestOpts> {
@@ -2385,6 +2521,153 @@ export class GeneratorAPI extends runtime.BaseAPI {
      */
     async getProjectBitmap(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BitmapInfo> {
         const response = await this._getProjectBitmapRaw({ pathRequest: pathRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getScene without sending the request
+     */
+    protected async _getSceneRequestOpts(requestParameters: ApiGeneratorAPIGetSceneRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['generatorObjectRequest'] == null) {
+            throw new runtime.RequiredError(
+                'generatorObjectRequest',
+                'Required parameter "generatorObjectRequest" was null or undefined when calling getScene().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.getScene`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
+        };
+    }
+
+    /**
+     * Find a generator scene by index or name.
+     * Find a generator scene by index or name.
+     */
+    protected async _getSceneRaw(requestParameters: ApiGeneratorAPIGetSceneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SceneInput>> {
+        const requestOptions = await this._getSceneRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => SceneInputFromJSON(jsonValue));
+    }
+
+    /**
+     * Find a generator scene by index or name.
+     * Find a generator scene by index or name.
+     */
+    async getScene(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SceneInput> {
+        const response = await this._getSceneRaw({ generatorObjectRequest: generatorObjectRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getSprite without sending the request
+     */
+    protected async _getSpriteRequestOpts(requestParameters: ApiGeneratorAPIGetSpriteRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['generatorObjectRequest'] == null) {
+            throw new runtime.RequiredError(
+                'generatorObjectRequest',
+                'Required parameter "generatorObjectRequest" was null or undefined when calling getSprite().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.getSprite`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
+        };
+    }
+
+    /**
+     * Find a storyboard sprite by global index or name across all layers.
+     * Find a storyboard sprite by global index or name across all layers.
+     */
+    protected async _getSpriteRaw(requestParameters: ApiGeneratorAPIGetSpriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Handle>> {
+        const requestOptions = await this._getSpriteRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => HandleFromJSON(jsonValue));
+    }
+
+    /**
+     * Find a storyboard sprite by global index or name across all layers.
+     * Find a storyboard sprite by global index or name across all layers.
+     */
+    async getSprite(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Handle> {
+        const response = await this._getSpriteRaw({ generatorObjectRequest: generatorObjectRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for getTriangle without sending the request
+     */
+    protected async _getTriangleRequestOpts(requestParameters: ApiGeneratorAPIGetTriangleRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['generatorObjectRequest'] == null) {
+            throw new runtime.RequiredError(
+                'generatorObjectRequest',
+                'Required parameter "generatorObjectRequest" was null or undefined when calling getTriangle().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/runtime/Generator.getTriangle`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: GeneratorObjectRequestToJSON(requestParameters['generatorObjectRequest']),
+        };
+    }
+
+    /**
+     * Find a created or scene-contained triangle node by index or name.
+     * Find a created or scene-contained triangle node by index or name.
+     */
+    protected async _getTriangleRaw(requestParameters: ApiGeneratorAPIGetTriangleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
+        const requestOptions = await this._getTriangleRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dInputFromJSON(jsonValue));
+    }
+
+    /**
+     * Find a created or scene-contained triangle node by index or name.
+     * Find a created or scene-contained triangle node by index or name.
+     */
+    async getTriangle(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
+        const response = await this._getTriangleRaw({ generatorObjectRequest: generatorObjectRequest }, initOverrides);
         return await response.value();
     }
 
@@ -2522,55 +2805,6 @@ export class GeneratorAPI extends runtime.BaseAPI {
      */
     async isWatched(pathRequest: PathRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BoolResult> {
         const response = await this._isWatchedRaw({ pathRequest: pathRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for layerHandle without sending the request
-     */
-    protected async _layerHandleRequestOpts(requestParameters: ApiGeneratorAPILayerHandleOperationRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['layerHandleRequest'] == null) {
-            throw new runtime.RequiredError(
-                'layerHandleRequest',
-                'Required parameter "layerHandleRequest" was null or undefined when calling layerHandle().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/runtime/Generator.layerHandle`;
-
-        return {
-            path: urlPath,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: LayerHandleRequestToJSON(requestParameters['layerHandleRequest']),
-        };
-    }
-
-    /**
-     * Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
-     * Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
-     */
-    protected async _layerHandleRaw(requestParameters: ApiGeneratorAPILayerHandleOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<LayerHandle>> {
-        const requestOptions = await this._layerHandleRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => LayerHandleFromJSON(jsonValue));
-    }
-
-    /**
-     * Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
-     * Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
-     */
-    async layerHandle(layerHandleRequest: LayerHandleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<LayerHandle> {
-        const response = await this._layerHandleRaw({ layerHandleRequest: layerHandleRequest }, initOverrides);
         return await response.value();
     }
 

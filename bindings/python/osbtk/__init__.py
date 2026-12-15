@@ -129,7 +129,7 @@ class OsbRuntime(Disposable):
         client = ApiClient()
         client.rest_client = BridgeRestClient(self._native.exec)
         self.generator = GeneratorClient(GeneratorAPI(client))
-        self.layer = LayerAPI(client)
+        self._layer = LayerAPI(client)
         self.sprite = SpriteAPI(client)
         self.audio = AudioClient(AudioAPI(client))
 
@@ -144,6 +144,28 @@ class OsbRuntime(Disposable):
             return
         self._closed = True
         self._native.close()
+
+    def get_layer(
+        self,
+        name_or_index: Any = None,
+        osb_layer: Any = None,
+        *,
+        index: int | None = None,
+    ) -> Layer:
+        """Resolves (or creates) a layer by name or index and binds its handle."""
+        from osbtk.client.options import LayerHandleOptions
+
+        if isinstance(name_or_index, LayerHandleOptions):
+            options = name_or_index
+        elif index is not None:
+            options = LayerHandleOptions(index=index, osbLayer=osb_layer)
+        elif isinstance(name_or_index, int) and not isinstance(name_or_index, bool):
+            options = LayerHandleOptions(index=name_or_index, osbLayer=osb_layer)
+        else:
+            options = LayerHandleOptions(name=name_or_index, osbLayer=osb_layer)
+        handle = self.generator.get_layer(options)
+        name = options.name or ""
+        return Layer(self.bridge, name, handle)
 
     def begin_transaction(self) -> None:
         """Starts a transaction: changes can be rolled back or committed."""
@@ -239,32 +261,55 @@ class OsbGenerator(Disposable):
         self.sb = OsbRuntime(width, height)
 
     def create_sprite(self, layer: str, path: str, origin: str = "Centre") -> Any:
-        return self.sb.layer.create_sprite(
-            CreateSpriteRequest(layer=layer, path=path, origin=origin)
-        )
+        return self.get_layer(layer).create_sprite(path, origin)
 
-    def get_layer(self, name: str, osb_layer: Any = None) -> Layer:
-        """Returns a layer that creates sprites/animations/samples.
+    def get_layer(
+        self,
+        name_or_index: Any = None,
+        osb_layer: Any = None,
+        *,
+        index: int | None = None,
+    ) -> Layer:
+        """Resolves (or creates) a layer by name or index.
 
-        When the layer is created on first use, ``osb_layer`` assigns its osu!
-        layer. Existing layers keep their current assignment.
+        When a named layer is created on first use, ``osb_layer`` assigns its
+        osu! layer. Existing layers keep their current assignment.
         """
-        if osb_layer is None:
-            handle = self.sb.generator.layer_handle(name)
-        else:
-            handle = self.sb.generator.layer_handle(name, osb_layer)
-        return Layer(self.sb.bridge, name, handle)
+        return self.sb.get_layer(name_or_index, osb_layer, index=index)
 
-    def create_layer(self, name: str, osb_layer: Any = None) -> Layer:
-        """Creates a new layer assigned to an osu! layer.
+    def _object_options(self, index_or_name: Any) -> Any:
+        from osbtk.client.options import GeneratorObjectOptions
 
-        Raises when a layer with the same name already exists.
-        """
-        if osb_layer is None:
-            handle = self.sb.generator.create_layer(name)
-        else:
-            handle = self.sb.generator.create_layer(name, osb_layer)
-        return Layer(self.sb.bridge, name, handle)
+        if isinstance(index_or_name, GeneratorObjectOptions):
+            return index_or_name
+        if isinstance(index_or_name, int) and not isinstance(index_or_name, bool):
+            return GeneratorObjectOptions(index=index_or_name)
+        return GeneratorObjectOptions(name=index_or_name)
+
+    def get_sprite(self, index_or_name: Any) -> Any:
+        """Finds a storyboard sprite by global index or name."""
+        handle = self.sb.generator.get_sprite(self._object_options(index_or_name))
+        return Sprite(self.sb.bridge, handle.layer, handle.sprite)
+
+    def get_line(self, index_or_name: Any) -> Any:
+        """Finds a generated line node by index or name."""
+        return self.sb.generator.get_line(self._object_options(index_or_name))
+
+    def get_triangle(self, index_or_name: Any) -> Any:
+        """Finds a generated triangle node by index or name."""
+        return self.sb.generator.get_triangle(self._object_options(index_or_name))
+
+    def get_mesh(self, index_or_name: Any) -> Any:
+        """Finds a generated mesh node by index or name."""
+        return self.sb.generator.get_mesh(self._object_options(index_or_name))
+
+    def get_scene(self, index_or_name: Any) -> Any:
+        """Finds a generator scene by index or name."""
+        return self.sb.generator.get_scene(self._object_options(index_or_name))
+
+    def get_camera(self, index_or_name: Any) -> Any:
+        """Finds a generator or scene camera by index or name."""
+        return self.sb.generator.get_camera(self._object_options(index_or_name))
 
     def create_group(self, parent: int) -> Group:
         """Creates an anonymous group nested in the given parent handle."""
@@ -274,12 +319,16 @@ class OsbGenerator(Disposable):
         return Group(self.sb.bridge, "", response["layer"])
 
     def create_animation(self, request: Any) -> Any:
-        return self.sb.layer.create_animation(request)
+        return self.sb._layer.create_animation(request)
 
     def create_sample(self, layer: str, path: str, time: float, volume: float) -> Any:
-        return self.sb.layer.create_sample(
+        return self.sb._layer.create_sample(
             CreateSampleRequest(layer=layer, path=path, time=time, volume=volume)
         )
+
+    def audio_duration(self) -> float:
+        """The loaded audio duration in milliseconds."""
+        return self.sb.generator.audio_duration()
 
     def get_beatmap(self) -> Any:
         return self.sb.generator.beatmap()

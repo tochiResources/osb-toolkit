@@ -22,7 +22,7 @@ import {
 import { OSU } from '../shared/helpers';
 
 async function author(sb: OsbRuntime): Promise<void> {
-  const background = await sb.layer('Background');
+  const background = await sb.getLayer('Background');
   const backdrop = await background.createSprite('sb/bg.png', OsbOrigin.Centre, {
     x: 320,
     y: 240,
@@ -31,7 +31,7 @@ async function author(sb: OsbRuntime): Promise<void> {
   await backdrop.scale(Easing.OutSine, 0, 4000, 1.05, 1.0);
   await backdrop.move(Easing.OutQuad, 0, 4000, { x: 320, y: 245 }, { x: 320, y: 235 });
 
-  const foreground = await sb.layer('Foreground');
+  const foreground = await sb.getLayer('Foreground');
   const title = await foreground.createSprite('sb/title.png', OsbOrigin.Centre, {
     x: 320,
     y: 220,
@@ -66,7 +66,7 @@ async function author(sb: OsbRuntime): Promise<void> {
   await foreground.createSample('audio/hit.wav', 2500, 80);
 
   // A nested group with a transform, reversed depth and custom indices.
-  const group = await sb.layer('Group');
+  const group = await sb.getLayer('Group');
   const child = await group.createGroup();
   await child.reverseDepth(true);
   await child.addIndex(3);

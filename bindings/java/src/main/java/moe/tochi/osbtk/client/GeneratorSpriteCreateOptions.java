@@ -17,6 +17,10 @@ public final class GeneratorSpriteCreateOptions {
      */
     public final SceneKind dimension;
     /**
+     * An optional sprite node name for generator lookups.
+     */
+    public final String name;
+    /**
      * The 2D anchor origin (used for `scene2d`).
      */
     public final OsbOrigin origin;
@@ -32,6 +36,7 @@ public final class GeneratorSpriteCreateOptions {
     private GeneratorSpriteCreateOptions(Builder builder) {
         this.additive = builder.additive;
         this.dimension = builder.dimension;
+        this.name = builder.name;
         this.origin = builder.origin;
         this.origin3d = builder.origin3d;
         this.texturePath = builder.texturePath;
@@ -52,6 +57,7 @@ public final class GeneratorSpriteCreateOptions {
     public static final class Builder {
         private Boolean additive;
         private SceneKind dimension;
+        private String name;
         private OsbOrigin origin;
         private Integer origin3d;
         private String texturePath;
@@ -69,6 +75,14 @@ public final class GeneratorSpriteCreateOptions {
          */
         public Builder dimension(SceneKind value) {
             this.dimension = value;
+            return this;
+        }
+
+        /**
+         * An optional sprite node name for generator lookups.
+         */
+        public Builder name(String value) {
+            this.name = value;
             return this;
         }
 

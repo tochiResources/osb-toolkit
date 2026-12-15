@@ -3,6 +3,7 @@ using Newtonsoft.Json.Linq;
 using System.Collections.Generic;
 
 using tochiRes.osbTK.Api;
+using tochiRes.osbTK.Client;
 using tochiRes.osbTK.Model;
 
 using AnimationApi = tochiRes.osbTK.Api.AnimationAPI;
@@ -77,9 +78,6 @@ public static partial class osb
             /// <summary>The built storyboard model.</summary>
             public Storyboard Storyboard => _generator.Storyboard();
 
-            /// <summary>The loaded audio duration in milliseconds.</summary>
-            public double AudioDuration => _audio.AudioDuration();
-
             /// <summary>The loaded beatmap, or <c>null</c>.</summary>
             public Beatmap? Beatmap => _generator.Beatmap();
 
@@ -106,36 +104,38 @@ public static partial class osb
             /// <summary>A deterministic random value in <c>[min, max)</c>.</summary>
             public double Random(double min, double max) => _generator.Random(max, min);
 
+            private Client.Runtime.Layer BindLayer(int handle) =>
+                new(_layer, _sprite, _animation, _sample, handle);
+
+            /// <summary>Binds an existing layer/sprite handle pair to a sprite client.</summary>
+            public Client.Runtime.Sprite Sprite(int layer, int sprite) => new(_sprite, layer, sprite);
+
             /// <summary>
-            /// Returns (creating on first use) the generated OsbClient layer by
+            /// Resolves (creating on first use) the generated OsbClient layer by
             /// name, optionally assigning the osu! layer used on first creation.
             /// </summary>
-            public Client.Runtime.Layer Layer(string name, OsbLayer? osbLayer = null)
+            public Client.Runtime.Layer GetLayer(string name, OsbLayer? osbLayer = null)
             {
                 ArgumentException.ThrowIfNullOrEmpty(name);
-                int handle = osbLayer is null ? _generator.LayerHandle(name) : _generator.LayerHandle(name, osbLayer);
-                return new Client.Runtime.Layer(_layer, _sprite, _animation, _sample, handle);
+                int handle = osbLayer is null ? _generator.GetLayer(name) : _generator.GetLayer(name, osbLayer);
+                return BindLayer(handle);
             }
 
-            /// <summary>Returns a standard osu! layer.</summary>
-            public Client.Runtime.Layer Layer(OsbLayer layer) => Layer(layer.ToString());
-
-            /// <summary>
-            /// Creates a new layer assigned to the given osu! layer. Throws when a
-            /// layer with the same name already exists.
-            /// </summary>
-            public Client.Runtime.Layer CreateLayer(string name, OsbLayer? osbLayer = null)
+            /// <summary>Resolves a layer by index with an optional osu! layer filter.</summary>
+            public Client.Runtime.Layer GetLayer(int index, OsbLayer? osbLayer = null)
             {
-                ArgumentException.ThrowIfNullOrEmpty(name);
-                int handle = osbLayer is null ? _generator.CreateLayer(name) : _generator.CreateLayer(name, osbLayer);
-                return new Client.Runtime.Layer(_layer, _sprite, _animation, _sample, handle);
+                int handle = osbLayer is null ? _generator.GetLayer(index) : _generator.GetLayer(index, osbLayer);
+                return BindLayer(handle);
             }
 
-            /// <summary>Returns (creating on first use) the generated OsbClient layer by name.</summary>
-            public Client.Runtime.Layer GetLayer(string name, OsbLayer? osbLayer = null) => Layer(name, osbLayer);
+            /// <summary>Resolves a layer by name or index using options.</summary>
+            public Client.Runtime.Layer GetLayer(LayerHandleOptions options) =>
+                options.Index is { } index
+                    ? GetLayer(index, options.OsbLayer)
+                    : GetLayer(options.Name ?? string.Empty, options.OsbLayer);
 
-            /// <summary>Returns a standard osu! layer.</summary>
-            public Client.Runtime.Layer GetLayer(OsbLayer layer) => Layer(layer);
+            /// <summary>Resolves a standard osu! layer.</summary>
+            public Client.Runtime.Layer GetLayer(OsbLayer layer) => GetLayer(layer.ToString());
 
             /// <summary>Reads FFT magnitudes from the runtime's loaded audio.</summary>
             public FftResult GetFft(double time, int magnitudes = 64, Easing easing = Easing.None, double cutoff = 0) =>

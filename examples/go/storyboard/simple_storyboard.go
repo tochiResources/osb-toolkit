@@ -37,7 +37,7 @@ func main() {
 			}
 		}
 
-		background, err := sb.Layer("Background")
+		background, err := sb.GetLayer("Background")
 		if err != nil {
 			panic(err)
 		}
@@ -65,7 +65,7 @@ func main() {
 			EndValue:   shared.Ptr(shared.VectorCommandValue(320, 235)),
 		})
 
-		foreground, err := sb.Layer("Foreground")
+		foreground, err := sb.GetLayer("Foreground")
 		if err != nil {
 			panic(err)
 		}
@@ -166,7 +166,7 @@ func main() {
 			panic(err)
 		}
 
-		group, err := sb.Layer("Group")
+		group, err := sb.GetLayer("Group")
 		if err != nil {
 			panic(err)
 		}

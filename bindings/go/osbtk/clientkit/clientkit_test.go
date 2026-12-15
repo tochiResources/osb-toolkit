@@ -29,7 +29,7 @@ func TestCreateStoryboardScopesAndClosesRuntime(t *testing.T) {
 	var captured *clientkit.OsbRuntime
 	err := clientkit.CreateStoryboard(func(instance *clientkit.OsbRuntime) error {
 		captured = instance
-		layer, err := instance.Layer("Foreground")
+		layer, err := instance.GetLayer("Foreground")
 		if err != nil {
 			return err
 		}
@@ -410,7 +410,7 @@ func TestScene3dEmbedsScene2d(t *testing.T) {
 	}
 }
 
-func TestCreatesLayersWithOsbLayerAndRejectsDuplicates(t *testing.T) {
+func TestResolvesLayersThroughGetLayer(t *testing.T) {
 	ctx := context.Background()
 	sb, err := clientkit.NewOsbRuntime(640, 480)
 	if err != nil {
@@ -419,7 +419,7 @@ func TestCreatesLayersWithOsbLayerAndRejectsDuplicates(t *testing.T) {
 	defer sb.Close()
 
 	overlay := osbtk.OSBLAYER_OVERLAY
-	layer, err := sb.CreateLayer("Lyrics", &overlay)
+	layer, err := sb.GetLayer("Lyrics", overlay)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -445,25 +445,9 @@ func TestCreatesLayersWithOsbLayerAndRejectsDuplicates(t *testing.T) {
 	}
 
 	pass := osbtk.OSBLAYER_PASS
-	if _, _, err := sb.Generator.CreateLayer(
+	hud, _, err := sb.Generator.GetLayer(
 		ctx,
-		osbClient.LayerHandleOptions{Name: "Lyrics", OsbLayer: &pass},
-	); err == nil {
-		t.Fatal("expected duplicate layer error")
-	}
-	if _, _, err := sb.Generator.CreateLayer(
-		ctx,
-		osbClient.LayerHandleOptions{Name: "Foreground"},
-	); err == nil {
-		t.Fatal("expected duplicate standard layer error")
-	}
-	if _, err := sb.CreateLayer("Lyrics", nil); err == nil {
-		t.Fatal("expected duplicate runtime layer error")
-	}
-
-	hud, _, err := sb.Generator.LayerHandle(
-		ctx,
-		osbClient.LayerHandleOptions{Name: "Hud", OsbLayer: &pass},
+		osbClient.LayerHandleOptions{Name: stringPtr("Hud"), OsbLayer: &pass},
 	)
 	if err != nil {
 		t.Fatal(err)
@@ -471,7 +455,7 @@ func TestCreatesLayersWithOsbLayerAndRejectsDuplicates(t *testing.T) {
 	fail := osbtk.OSBLAYER_FAIL
 	hudAgain, _, err := sb.Generator.GetLayer(
 		ctx,
-		osbClient.LayerHandleOptions{Name: "Hud", OsbLayer: &fail},
+		osbClient.LayerHandleOptions{Name: stringPtr("Hud"), OsbLayer: &fail},
 	)
 	if err != nil {
 		t.Fatal(err)
@@ -493,7 +477,41 @@ func TestCreatesLayersWithOsbLayerAndRejectsDuplicates(t *testing.T) {
 	if hudLayer == nil || hudLayer.OsbLayer != osbtk.OSBLAYER_PASS {
 		t.Fatalf("resolved layer: %+v", hudLayer)
 	}
+	background, _, err := sb.Generator.GetLayer(ctx, osbClient.LayerHandleOptions{Index: int32Ptr(0)})
+	if err != nil {
+		t.Fatal(err)
+	}
+	backgroundByName, _, err := sb.Generator.GetLayer(
+		ctx,
+		osbClient.LayerHandleOptions{Name: stringPtr("Background")},
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if background != backgroundByName {
+		t.Fatalf("index lookup: %d vs %d", background, backgroundByName)
+	}
+	foreground, _, err := sb.Generator.GetLayer(
+		ctx,
+		osbClient.LayerHandleOptions{Index: int32Ptr(0), OsbLayer: &[]osbtk.OsbLayer{osbtk.OSBLAYER_FOREGROUND}[0]},
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+	foregroundByName, _, err := sb.Generator.GetLayer(
+		ctx,
+		osbClient.LayerHandleOptions{Name: stringPtr("Foreground")},
+	)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if foreground != foregroundByName {
+		t.Fatalf("filtered index lookup: %d vs %d", foreground, foregroundByName)
+	}
 }
+
+func stringPtr(value string) *string { return &value }
+func int32Ptr(value int32) *int32    { return &value }
 
 func TestTypedAnimationAndSampleHandles(t *testing.T) {
 	ctx := context.Background()
@@ -503,7 +521,7 @@ func TestTypedAnimationAndSampleHandles(t *testing.T) {
 	}
 	defer sb.Close()
 
-	layer, err := sb.Layer("Foreground")
+	layer, err := sb.GetLayer("Foreground")
 	if err != nil {
 		t.Fatal(err)
 	}

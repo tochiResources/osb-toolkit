@@ -16,15 +16,17 @@ func TestHandleBoundOsbClient(t *testing.T) {
 	}
 	defer sb.Close()
 
+	request := osbtk.NewLayerHandleRequest()
+	request.SetName("Foreground")
 	handle, _, err := sb.Generator().
-		LayerHandle(context.Background()).
-		LayerHandleRequest(osbtk.LayerHandleRequest{Name: "Foreground"}).
+		GetLayer(context.Background()).
+		LayerHandleRequest(*request).
 		Execute()
 	if err != nil {
 		t.Fatal(err)
 	}
 
-	layer := osbClientRuntime.NewLayer(sb.Layer(), sb.Sprite(), handle.Layer)
+	layer := osbClientRuntime.NewLayer(sb.LayerAPI(), sb.Sprite(), handle.Layer)
 	if !osbClientRuntime.IsLayer(layer) {
 		t.Fatal("not a layer")
 	}

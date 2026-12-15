@@ -20,7 +20,7 @@ func main() {
 	ctx := context.Background()
 	err := clientkit.CreateStoryboard(func(sb *clientkit.OsbRuntime) error {
 
-		foreground, err := sb.Layer("Foreground")
+		foreground, err := sb.GetLayer("Foreground")
 		if err != nil {
 			panic(err)
 		}

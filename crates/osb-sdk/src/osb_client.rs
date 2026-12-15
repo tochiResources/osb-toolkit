@@ -298,6 +298,15 @@ pub struct FitOptions {
     pub tolerance: f64,
 }
 
+/// Locate a generator layer, sprite, node, scene or camera by index or name.
+#[derive(Clone, Debug)]
+pub struct GeneratorObjectOptions {
+    /// The object index to look up.
+    pub index: Option<i32>,
+    /// The object name to look up. Objects without a name never match.
+    pub name: Option<String>,
+}
+
 /// An FFT request against the runtime's loaded audio.
 #[derive(Clone, Debug)]
 pub struct GetFftOptions {
@@ -480,13 +489,15 @@ pub struct InScreenBoundsOptions {
     pub origin: models::Vector2,
 }
 
-/// Create or resolve a layer by name.
+/// Resolve or create a layer by name or index.
 #[derive(Clone, Debug)]
 pub struct LayerHandleOptions {
-    /// The layer name.
-    pub name: String,
-    /// The standard osu! layer to assign when creating a custom layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.
+    /// The layer name. When supplied without an index, the layer is created on first use.
+    pub name: Option<String>,
+    /// The standard osu! layer to assign when creating a custom layer, or to constrain an index lookup to layers on that osu! layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.
     pub osb_layer: Option<models::OsbLayer>,
+    /// The layer index to look up, optionally constrained by `osbLayer`.
+    pub index: Option<i32>,
 }
 
 /// Create a 2D line node referencing a line texture with optional origin and bitmap size.
@@ -1326,6 +1337,13 @@ pub struct OsbGenerator<'a> {
 }
 
 impl<'a> OsbGenerator<'a> {
+    /// Return the duration of the runtime's loaded audio in milliseconds.
+    pub fn audio_duration(&mut self) -> Result<f64, Error> {
+        let result: models::AudioDurationResult =
+            self.sb.exec(json!({ "op": "Generator.audioDuration" }))?;
+        Ok(result.audio_duration)
+    }
+
     /// Return the currently selected beatmap, or null when none is loaded.
     pub fn beatmap(&mut self) -> Result<Option<models::Beatmap>, Error> {
         self.sb.exec(json!({ "op": "Generator.beatmap" }))
@@ -1340,9 +1358,30 @@ impl<'a> OsbGenerator<'a> {
             .exec(json!({ "op": "Generator.controlPointAt", "time": options.time }))
     }
 
-    /// Create a named layer with an optional osu! layer assignment and reject duplicate names.
-    pub fn create_layer(&mut self, options: LayerHandleOptions) -> Result<i32, Error> {
-        let mut request = json!({ "op": "Generator.createLayer", "name": options.name });
+    /// Find a generator or scene camera by index or name.
+    pub fn get_camera(
+        &mut self,
+        options: GeneratorObjectOptions,
+    ) -> Result<models::SceneCameraValue, Error> {
+        let mut request = json!({ "op": "Generator.getCamera" });
+        if let Some(index) = options.index {
+            request["index"] = json!(index);
+        }
+        if let Some(name) = options.name {
+            request["name"] = json!(name);
+        }
+        self.sb.exec(request)
+    }
+
+    /// Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
+    pub fn get_layer(&mut self, options: LayerHandleOptions) -> Result<i32, Error> {
+        let mut request = json!({ "op": "Generator.getLayer" });
+        if let Some(name) = options.name {
+            request["name"] = json!(name);
+        }
+        if let Some(index) = options.index {
+            request["index"] = json!(index);
+        }
         if let Some(osb_layer) = options.osb_layer {
             request["osbLayer"] = json!(osb_layer);
         }
@@ -1350,14 +1389,76 @@ impl<'a> OsbGenerator<'a> {
         Ok(result.layer)
     }
 
-    /// Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
-    pub fn get_layer(&mut self, options: LayerHandleOptions) -> Result<i32, Error> {
-        let mut request = json!({ "op": "Generator.getLayer", "name": options.name });
-        if let Some(osb_layer) = options.osb_layer {
-            request["osbLayer"] = json!(osb_layer);
+    /// Find a created or scene-contained line node by index or name.
+    pub fn get_line(
+        &mut self,
+        options: GeneratorObjectOptions,
+    ) -> Result<models::Node3dInput, Error> {
+        let mut request = json!({ "op": "Generator.getLine" });
+        if let Some(index) = options.index {
+            request["index"] = json!(index);
         }
-        let result: models::LayerHandle = self.sb.exec(request)?;
-        Ok(result.layer)
+        if let Some(name) = options.name {
+            request["name"] = json!(name);
+        }
+        self.sb.exec(request)
+    }
+
+    /// Find a created or scene-contained mesh node by index or name.
+    pub fn get_mesh(
+        &mut self,
+        options: GeneratorObjectOptions,
+    ) -> Result<models::Node3dInput, Error> {
+        let mut request = json!({ "op": "Generator.getMesh" });
+        if let Some(index) = options.index {
+            request["index"] = json!(index);
+        }
+        if let Some(name) = options.name {
+            request["name"] = json!(name);
+        }
+        self.sb.exec(request)
+    }
+
+    /// Find a generator scene by index or name.
+    pub fn get_scene(
+        &mut self,
+        options: GeneratorObjectOptions,
+    ) -> Result<models::SceneInput, Error> {
+        let mut request = json!({ "op": "Generator.getScene" });
+        if let Some(index) = options.index {
+            request["index"] = json!(index);
+        }
+        if let Some(name) = options.name {
+            request["name"] = json!(name);
+        }
+        self.sb.exec(request)
+    }
+
+    /// Find a storyboard sprite by global index or name across all layers.
+    pub fn get_sprite(&mut self, options: GeneratorObjectOptions) -> Result<models::Handle, Error> {
+        let mut request = json!({ "op": "Generator.getSprite" });
+        if let Some(index) = options.index {
+            request["index"] = json!(index);
+        }
+        if let Some(name) = options.name {
+            request["name"] = json!(name);
+        }
+        self.sb.exec(request)
+    }
+
+    /// Find a created or scene-contained triangle node by index or name.
+    pub fn get_triangle(
+        &mut self,
+        options: GeneratorObjectOptions,
+    ) -> Result<models::Node3dInput, Error> {
+        let mut request = json!({ "op": "Generator.getTriangle" });
+        if let Some(index) = options.index {
+            request["index"] = json!(index);
+        }
+        if let Some(name) = options.name {
+            request["name"] = json!(name);
+        }
+        self.sb.exec(request)
     }
 
     /// Import .osb storyboard text into the active storyboard and return its sprite count.
@@ -1366,16 +1467,6 @@ impl<'a> OsbGenerator<'a> {
             .sb
             .exec(json!({ "op": "Generator.importOsb", "text": options.text }))?;
         Ok(result.sprite_count)
-    }
-
-    /// Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
-    pub fn layer_handle(&mut self, options: LayerHandleOptions) -> Result<i32, Error> {
-        let mut request = json!({ "op": "Generator.layerHandle", "name": options.name });
-        if let Some(osb_layer) = options.osb_layer {
-            request["osbLayer"] = json!(osb_layer);
-        }
-        let result: models::LayerHandle = self.sb.exec(request)?;
-        Ok(result.layer)
     }
 
     /// Parse .osu text and make it the active beatmap.
@@ -1964,37 +2055,23 @@ impl OsbRuntime {
         }
     }
 
-    /// Resolves (or creates) a layer by name and binds its handle.
-    pub fn layer(&mut self, name: &str) -> Result<Layer<'_>, Error> {
-        let handle = self.inner.layer_handle(name)?;
+    /// Resolves (or creates) a layer by name or index and binds its handle.
+    pub fn get_layer<L: crate::IntoLayerLookup>(&mut self, key: L) -> Result<Layer<'_>, Error> {
+        let handle = self.inner.get_layer(key)?;
         Ok(Layer {
             sb: &mut self.inner,
             handle,
         })
     }
 
-    /// Resolves (or creates) a layer by name with an optional osu! layer
-    /// assignment and binds its handle.
-    pub fn layer_with_osb_layer(
+    /// Resolves (or creates) a layer by name or index with an optional osu!
+    /// layer assignment or filter, and binds its handle.
+    pub fn get_layer_with_osb_layer<L: crate::IntoLayerLookup>(
         &mut self,
-        name: &str,
+        key: L,
         osb_layer: Option<models::OsbLayer>,
     ) -> Result<Layer<'_>, Error> {
-        let handle = self.inner.layer_handle_with_osb_layer(name, osb_layer)?;
-        Ok(Layer {
-            sb: &mut self.inner,
-            handle,
-        })
-    }
-
-    /// Creates a new named layer assigned to an osu! layer, failing on
-    /// duplicate layer names, and binds its handle.
-    pub fn create_layer(
-        &mut self,
-        name: &str,
-        osb_layer: Option<models::OsbLayer>,
-    ) -> Result<Layer<'_>, Error> {
-        let handle = self.inner.create_layer(name, osb_layer)?;
+        let handle = self.inner.get_layer_with_osb_layer(key, osb_layer)?;
         Ok(Layer {
             sb: &mut self.inner,
             handle,

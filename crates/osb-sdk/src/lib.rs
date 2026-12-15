@@ -23,14 +23,14 @@ pub mod osb_client;
 
 pub use client::Client;
 pub use error::Error;
-pub use generator::{run, Generate, OsbGenerator};
+pub use generator::{run, Generate, IntoObjectLookup, ObjectLookup, OsbGenerator};
 pub use libraries::{
     animations, audio, curve, diagnostics, image, image_gen, media, optimize, storyboarding,
     storyboarding3d,
 };
 pub use runtime::{
-    create_storyboard, create_storyboard_with, Disposable, Group, OsbRuntime, StoryboardOptions,
-    Transaction,
+    create_storyboard, create_storyboard_with, Disposable, Group, IntoLayerLookup, LayerLookup,
+    OsbRuntime, StoryboardOptions, Transaction,
 };
 
 /// The shared file-operations API (`osb-io`): the single place the toolkit talks

@@ -20,9 +20,6 @@ public interface IOsbRuntime : IDisposable
     /// <summary>The built storyboard model.</summary>
     Storyboard Storyboard { get; }
 
-    /// <summary>The loaded audio duration in milliseconds.</summary>
-    double AudioDuration { get; }
-
     /// <summary>The loaded beatmap, or <c>null</c>.</summary>
     Beatmap? Beatmap { get; }
 
@@ -44,20 +41,20 @@ public interface IOsbRuntime : IDisposable
     /// <summary>A deterministic random value in <c>[min, max)</c>.</summary>
     double Random(double min, double max);
 
-    /// <summary>Returns (creating on first use) the generated OsbClient layer by name.</summary>
-    Client.Runtime.Layer Layer(string name, OsbLayer? osbLayer = null);
-
-    /// <summary>Returns a standard osu! layer.</summary>
-    Client.Runtime.Layer Layer(OsbLayer layer);
-
-    /// <summary>Creates a new layer assigned to the given osu! layer, failing on duplicate names.</summary>
-    Client.Runtime.Layer CreateLayer(string name, OsbLayer? osbLayer = null);
-
-    /// <summary>Returns (creating on first use) the generated OsbClient layer by name.</summary>
+    /// <summary>Resolves (creating on first use) the generated OsbClient layer by name.</summary>
     Client.Runtime.Layer GetLayer(string name, OsbLayer? osbLayer = null);
+
+    /// <summary>Resolves a layer by index with an optional osu! layer filter.</summary>
+    Client.Runtime.Layer GetLayer(int index, OsbLayer? osbLayer = null);
+
+    /// <summary>Resolves a layer by options.</summary>
+    Client.Runtime.Layer GetLayer(Client.LayerHandleOptions options);
 
     /// <summary>Returns a standard osu! layer.</summary>
     Client.Runtime.Layer GetLayer(OsbLayer layer);
+
+    /// <summary>Binds an existing layer/sprite handle pair to a sprite client.</summary>
+    Client.Runtime.Sprite Sprite(int layer, int sprite);
 
     /// <summary>Reads FFT magnitudes from the runtime's loaded audio.</summary>
     FftResult GetFft(

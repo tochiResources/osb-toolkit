@@ -18,15 +18,15 @@ async function main(): Promise<void> {
   try {
     await createStoryboard({ width: 640, height: 480 }, async sb => {
       const generated = await sb.generator.generate();
-      const layerHandle = await sb.generator.layerHandle('Foreground');
+      const layerHandle = await sb.generator.getLayer('Foreground');
       const groupHandle = await sb.generator.createGroup({
         parent: { layer: layerHandle },
       });
-      const createdLayer = await sb.generator.createLayer({
+      const createdLayer = await sb.generator.getLayer({
         name: 'Lyrics',
         osbLayer: OsbLayer.Overlay,
       });
-      const gotLayer = await sb.generator.getLayer('Lyrics');
+      const gotLayer = await sb.generator.getLayer(createdLayer);
       const imported = await sb.generator.importOsb(
         '[Events]\nSprite,Foreground,Centre,"sb/dot.png",320,240\n F,0,0,100,0,1\n'
       );

@@ -9,10 +9,14 @@ import {
   type ControlPoint,
   type FftResult,
   GeneratorAPI,
+  type Handle,
   LayerAPI,
+  type Node3dInput,
   type OsbLayer,
   type OsbOrigin,
   SampleAPI,
+  type SceneCameraValue,
+  type SceneInput,
   SpriteAPI,
   type Storyboard,
 } from '../lib';
@@ -20,8 +24,10 @@ import {
   Animation,
   Audio,
   type CreateAnimationOptions,
+  type GeneratorObjectOptions,
   OsbGenerator as GeneratorClient,
   Layer,
+  type LayerHandleOptions,
   Sample,
   Sprite,
 } from '../lib/client';
@@ -66,31 +72,30 @@ export class OsbRuntime implements Disposable {
     sbFinalizer.register(this, this.handle, this);
   }
 
-  /** The loaded audio duration in milliseconds. */
-  audioDuration(): Promise<number> {
-    return this.audio.audioDuration();
-  }
-
-  /**
-   * Resolves (or creates) a layer by name and binds its handle. When the layer
-   * is created on first use, `osbLayer` assigns its osu! layer.
-   */
-  async layer(name: string, osbLayer?: OsbLayer | null): Promise<Layer> {
-    const handle = await this.generator.layerHandle(
-      osbLayer === null || osbLayer === undefined ? { name } : { name, osbLayer }
-    );
+  /** Binds a layer handle to a typed layer facade. */
+  bindLayer(handle: number): Layer {
     return new Layer(this.layerApi, this.spriteApi, this.animationApi, this.sampleApi, handle);
   }
 
   /**
-   * Creates a new layer assigned to an osu! layer and binds its handle.
-   * Throws when a layer with the same name already exists.
+   * Resolves (or creates) a layer by name or index. When a named layer is
+   * created on first use, `osbLayer` assigns its osu! layer.
    */
-  async createLayer(name: string, osbLayer?: OsbLayer | null): Promise<Layer> {
-    const handle = await this.generator.createLayer(
-      osbLayer === null || osbLayer === undefined ? { name } : { name, osbLayer }
-    );
-    return new Layer(this.layerApi, this.spriteApi, this.animationApi, this.sampleApi, handle);
+  getLayer(name: string, osbLayer?: OsbLayer | null): Promise<Layer>;
+  getLayer(index: number, osbLayer?: OsbLayer | null): Promise<Layer>;
+  getLayer(options: LayerHandleOptions): Promise<Layer>;
+  async getLayer(
+    nameOrIndex: string | number | LayerHandleOptions,
+    osbLayer?: OsbLayer | null
+  ): Promise<Layer> {
+    const options: LayerHandleOptions =
+      typeof nameOrIndex === 'string'
+        ? { name: nameOrIndex, ...(osbLayer != null ? { osbLayer } : {}) }
+        : typeof nameOrIndex === 'number'
+          ? { index: nameOrIndex, ...(osbLayer != null ? { osbLayer } : {}) }
+          : nameOrIndex;
+    const handle = await this.generator.getLayer(options);
+    return this.bindLayer(handle);
   }
 
   /** Binds an existing layer/sprite pair. */
@@ -207,14 +212,75 @@ export abstract class OsbGenerator implements Disposable {
     return (await this.getLayer(layer)).createSprite(path, origin);
   }
 
-  /** Returns a layer that creates sprites/animations/samples. */
-  getLayer(name: string, osbLayer?: OsbLayer | null): Promise<Layer> {
-    return this.sb.layer(name, osbLayer);
+  /** Resolves (or creates) a layer by name or index. */
+  getLayer(name: string, osbLayer?: OsbLayer | null): Promise<Layer>;
+  getLayer(index: number, osbLayer?: OsbLayer | null): Promise<Layer>;
+  getLayer(options: LayerHandleOptions): Promise<Layer>;
+  getLayer(
+    nameOrIndex: string | number | LayerHandleOptions,
+    osbLayer?: OsbLayer | null
+  ): Promise<Layer> {
+    const options: LayerHandleOptions =
+      typeof nameOrIndex === 'string'
+        ? { name: nameOrIndex, ...(osbLayer != null ? { osbLayer } : {}) }
+        : typeof nameOrIndex === 'number'
+          ? { index: nameOrIndex, ...(osbLayer != null ? { osbLayer } : {}) }
+          : nameOrIndex;
+    return this.sb.getLayer(options);
   }
 
-  /** Creates a new layer with an optional osu! layer assignment. */
-  createLayer(name: string, osbLayer?: OsbLayer | null): Promise<Layer> {
-    return this.sb.createLayer(name, osbLayer);
+  /** Finds a storyboard sprite by global index or name. */
+  getSprite(index: number): Promise<Sprite>;
+  getSprite(name: string): Promise<Sprite>;
+  getSprite(options: GeneratorObjectOptions): Promise<Sprite>;
+  async getSprite(indexOrName: number | string | GeneratorObjectOptions): Promise<Sprite> {
+    const handle: Handle = await this.sb.generator.getSprite(objectLookup(indexOrName));
+    return this.sb.sprite(handle.layer, handle.sprite);
+  }
+
+  /** Finds a generated line node by index or name. */
+  getLine(index: number): Promise<Node3dInput>;
+  getLine(name: string): Promise<Node3dInput>;
+  getLine(options: GeneratorObjectOptions): Promise<Node3dInput>;
+  getLine(indexOrName: number | string | GeneratorObjectOptions): Promise<Node3dInput> {
+    return this.sb.generator.getLine(objectLookup(indexOrName));
+  }
+
+  /** Finds a generated triangle node by index or name. */
+  getTriangle(index: number): Promise<Node3dInput>;
+  getTriangle(name: string): Promise<Node3dInput>;
+  getTriangle(options: GeneratorObjectOptions): Promise<Node3dInput>;
+  getTriangle(indexOrName: number | string | GeneratorObjectOptions): Promise<Node3dInput> {
+    return this.sb.generator.getTriangle(objectLookup(indexOrName));
+  }
+
+  /** Finds a generated mesh node by index or name. */
+  getMesh(index: number): Promise<Node3dInput>;
+  getMesh(name: string): Promise<Node3dInput>;
+  getMesh(options: GeneratorObjectOptions): Promise<Node3dInput>;
+  getMesh(indexOrName: number | string | GeneratorObjectOptions): Promise<Node3dInput> {
+    return this.sb.generator.getMesh(objectLookup(indexOrName));
+  }
+
+  /** Finds a generator scene by index or name. */
+  getScene(index: number): Promise<SceneInput>;
+  getScene(name: string): Promise<SceneInput>;
+  getScene(options: GeneratorObjectOptions): Promise<SceneInput>;
+  getScene(indexOrName: number | string | GeneratorObjectOptions): Promise<SceneInput> {
+    return this.sb.generator.getScene(objectLookup(indexOrName));
+  }
+
+  /** Finds a generator or scene camera by index or name. */
+  getCamera(index: number): Promise<SceneCameraValue>;
+  getCamera(name: string): Promise<SceneCameraValue>;
+  getCamera(options: GeneratorObjectOptions): Promise<SceneCameraValue>;
+  getCamera(indexOrName: number | string | GeneratorObjectOptions): Promise<SceneCameraValue> {
+    return this.sb.generator.getCamera(objectLookup(indexOrName));
+  }
+
+  /** The loaded audio duration in milliseconds. */
+  audioDuration(): Promise<number> {
+    return this.sb.generator.audioDuration();
   }
 
   /** Creates an animation sprite on a layer. */
@@ -262,6 +328,12 @@ export abstract class OsbGenerator implements Disposable {
 
   /** Builds the storyboard (the effect entry point). */
   abstract generate(): Promise<void>;
+}
+
+function objectLookup(value: number | string | GeneratorObjectOptions): GeneratorObjectOptions {
+  if (typeof value === 'number') return { index: value };
+  if (typeof value === 'string') return { name: value };
+  return value;
 }
 
 /** Runs an effect's `generate()` against a fresh generator. */

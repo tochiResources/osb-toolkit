@@ -37,9 +37,9 @@ public final class Sprites {
                 sb -> {
                     Layer foreground =
                             new Layer(
-                                    sb.layer(),
+                                    sb.layerApi(),
                                     sb.sprite(),
-                                    sb.generator().layerHandle("Foreground"));
+                                    sb.generator().getLayer("Foreground"));
                     Sprite sprite =
                             foreground.createSprite(
                                     "sb/dot.png", OsbOrigin.CENTRE, new Vector2().x(320.0).y(240.0));

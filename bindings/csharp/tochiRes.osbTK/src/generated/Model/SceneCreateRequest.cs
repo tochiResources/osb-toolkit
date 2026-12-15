@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A &#x60;Generator.createScene&#x60; request: the scene dimension.
+    /// A &#x60;Generator.createScene&#x60; request: the scene dimension and optional metadata.
     /// </summary>
     [DataContract(Name = "SceneCreateRequest")]
     public partial class SceneCreateRequest : IValidatableObject
@@ -49,11 +49,29 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="SceneCreateRequest" /> class.
         /// </summary>
+        /// <param name="index">An optional scene selection index..</param>
         /// <param name="kind">The dimension of the empty scene. (required).</param>
-        public SceneCreateRequest(SceneKind kind = default)
+        /// <param name="name">An optional scene name for generator lookups..</param>
+        public SceneCreateRequest(long? index = default, SceneKind kind = default, string name = default)
         {
             this.Kind = kind;
+            this.Index = index;
+            this.Name = name;
         }
+
+        /// <summary>
+        /// An optional scene selection index.
+        /// </summary>
+        /// <value>An optional scene selection index.</value>
+        [DataMember(Name = "index", EmitDefaultValue = true)]
+        public long? Index { get; set; }
+
+        /// <summary>
+        /// An optional scene name for generator lookups.
+        /// </summary>
+        /// <value>An optional scene name for generator lookups.</value>
+        [DataMember(Name = "name", EmitDefaultValue = true)]
+        public string Name { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -63,7 +81,9 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class SceneCreateRequest {\n");
+            sb.Append("  Index: ").Append(Index).Append("\n");
             sb.Append("  Kind: ").Append(Kind).Append("\n");
+            sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

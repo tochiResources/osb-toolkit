@@ -6,6 +6,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 | **bitmapSize** | **List** | The texture size used for scale conversion. | [optional] [default to null] |
+| **name** | **String** | An optional triangle node name for generator lookups. | [optional] [default to null] |
 | **origin** | **Integer** | The triangle anchor origin id (&#x60;0..8&#x60;). | [optional] [default to null] |
 | **texturePath** | **String** | The triangle texture path. | [default to null] |
 

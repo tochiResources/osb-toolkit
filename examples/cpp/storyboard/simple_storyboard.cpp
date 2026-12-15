@@ -92,7 +92,7 @@ public:
         auto layer_for = [&](const std::string& name) {
             osbtk::osb_client::LayerHandleOptions options;
             options.name = name;
-            return Layer(sb(), generator.layer_handle(options));
+            return Layer(sb(), generator.get_layer(options));
         };
 
         Layer background = layer_for("Background");

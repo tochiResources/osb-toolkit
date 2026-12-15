@@ -8,7 +8,7 @@ int main() {
             lib,
             osbtk::sdk::StoryboardOptions{640.0, 480.0},
             [&](osbtk::osb_client::OsbRuntime& sb) {
-                auto foreground = sb.layer("Foreground");
+                auto foreground = sb.get_layer("Foreground");
 
                 osbtk::osb_client::CreateSpriteOptions sprite_options;
                 sprite_options.path = "sb/dot.png";

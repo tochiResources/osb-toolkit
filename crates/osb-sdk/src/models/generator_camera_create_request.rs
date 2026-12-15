@@ -17,6 +17,14 @@ pub struct GeneratorCameraCreateRequest {
     /// The scene dimension.
     #[serde(rename = "dimension")]
     pub dimension: models::SceneKind,
+    /// An optional camera selection index.
+    #[serde(
+        rename = "index",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub index: Option<Option<i64>>,
     /// The 3D projection kind (ignored for 2D cameras).
     #[serde(
         rename = "kind",
@@ -25,6 +33,14 @@ pub struct GeneratorCameraCreateRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub kind: Option<Option<models::Camera3dKind>>,
+    /// An optional camera name for generator lookups.
+    #[serde(
+        rename = "name",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub name: Option<Option<String>>,
 }
 
 impl GeneratorCameraCreateRequest {
@@ -32,7 +48,9 @@ impl GeneratorCameraCreateRequest {
     pub fn new(dimension: models::SceneKind) -> GeneratorCameraCreateRequest {
         GeneratorCameraCreateRequest {
             dimension,
+            index: None,
             kind: None,
+            name: None,
         }
     }
 }

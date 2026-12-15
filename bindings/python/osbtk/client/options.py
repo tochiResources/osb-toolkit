@@ -1117,8 +1117,12 @@ class GeneratorCameraCreateOptions:
     """Create a 2D or 3D camera reference value for use in a scene."""
     # The scene dimension.
     dimension: SceneKind
+    # An optional camera selection index.
+    index: Optional[int] = None
     # The 3D projection kind (ignored for 2D cameras).
     kind: Optional[Camera3dKind] = None
+    # An optional camera name for generator lookups.
+    name: Optional[str] = None
 
 @dataclass
 class GeneratorContextOptions:
@@ -1155,6 +1159,14 @@ class GeneratorNodeCreateOptions:
     name: Optional[str] = None
 
 @dataclass
+class GeneratorObjectOptions:
+    """Locate a generator layer, sprite, node, scene or camera by index or name."""
+    # The object index to look up.
+    index: Optional[int] = None
+    # The object name to look up. Objects without a name never match.
+    name: Optional[str] = None
+
+@dataclass
 class GeneratorSelectDifficultyOptions:
     """A generator runtime difficulty selection request."""
     # The difficulty name (`.osu` `version`) to activate.
@@ -1181,6 +1193,8 @@ class GeneratorSpriteCreateOptions:
     texturePath: str
     # Whether the sprite composites additively.
     additive: Optional[bool] = None
+    # An optional sprite node name for generator lookups.
+    name: Optional[str] = None
     # The 2D anchor origin (used for `scene2d`).
     origin: Optional[OsbOrigin] = None
     # The 3D anchor origin id (used for `scene3d`).
@@ -1632,13 +1646,17 @@ class KeyframeStaggerOptions:
 
 @dataclass
 class LayerHandleOptions:
-    """Create or resolve a layer by name."""
-    # The layer name.
-    name: str
-    # The standard osu! layer to assign when creating a custom layer. When
-    # omitted, standard layer names keep their matching layer and custom
-    # names default to `Foreground`.
+    """Resolve or create a layer by name or index."""
+    # The layer name. When supplied without an index, the layer is created on
+    # first use.
+    name: Optional[str] = None
+    # The standard osu! layer to assign when creating a custom layer, or to
+    # constrain an index lookup to layers on that osu! layer. When omitted,
+    # standard layer names keep their matching layer and custom names default
+    # to `Foreground`.
     osbLayer: Optional[OsbLayer] = None
+    # The layer index to look up, optionally constrained by `osbLayer`.
+    index: Optional[int] = None
 
 @dataclass
 class Line2dCreateOptions:
@@ -1657,6 +1675,8 @@ class Line3dCreateOptions:
     texturePath: str
     # The texture size used for scale conversion.
     bitmapSize: Optional[List[float]] = None
+    # An optional line node name for generator lookups.
+    name: Optional[str] = None
     # The line anchor origin id (`0..8`).
     origin: Optional[int] = None
 
@@ -2072,9 +2092,13 @@ class Scene3dTimeRangeOptions:
 
 @dataclass
 class SceneCreateOptions:
-    """A `Generator.createScene` request: the scene dimension."""
+    """A `Generator.createScene` request: the scene dimension and optional metadata."""
     # The dimension of the empty scene.
     kind: SceneKind
+    # An optional scene selection index.
+    index: Optional[int] = None
+    # An optional scene name for generator lookups.
+    name: Optional[str] = None
 
 @dataclass
 class SceneGenerateOptions:
@@ -2527,6 +2551,8 @@ class Triangle3dCreateOptions:
     texturePath: str
     # The texture size used for scale conversion.
     bitmapSize: Optional[List[float]] = None
+    # An optional triangle node name for generator lookups.
+    name: Optional[str] = None
     # The triangle anchor origin id (`0..8`).
     origin: Optional[int] = None
 

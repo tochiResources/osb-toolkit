@@ -231,12 +231,26 @@ public final class Scene3d {
      *
      * @param texturePath The line texture path.
      * @param bitmapSize The texture size used for scale conversion.
+     * @param name An optional line node name for generator lookups.
+     *
+     * @return A new 3D line node
+     */
+    public moe.tochi.osbtk.model.Node3dInput createLine(String texturePath, List<Double> bitmapSize, String name) throws ApiException {
+        return createLine(Line3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).name(name).build());
+    }
+
+    /**
+     * Create a 3D line node for a scene with optional thickness and bitmap size.
+     *
+     * @param texturePath The line texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param name An optional line node name for generator lookups.
      * @param origin The line anchor origin id (`0..8`).
      *
      * @return A new 3D line node
      */
-    public moe.tochi.osbtk.model.Node3dInput createLine(String texturePath, List<Double> bitmapSize, Integer origin) throws ApiException {
-        return createLine(Line3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).origin(origin).build());
+    public moe.tochi.osbtk.model.Node3dInput createLine(String texturePath, List<Double> bitmapSize, String name, Integer origin) throws ApiException {
+        return createLine(Line3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).name(name).origin(origin).build());
     }
 
     /**
@@ -249,6 +263,7 @@ public final class Scene3d {
     public moe.tochi.osbtk.model.Node3dInput createLine(Line3dCreateOptions options) throws ApiException {
         return api.createLine(new Line3dCreateRequest()
             .bitmapSize(options.bitmapSize)
+            .name(options.name)
             .origin(options.origin)
             .texturePath(options.texturePath));
     }
@@ -358,12 +373,26 @@ public final class Scene3d {
      *
      * @param texturePath The triangle texture path.
      * @param bitmapSize The texture size used for scale conversion.
+     * @param name An optional triangle node name for generator lookups.
+     *
+     * @return A new 3D triangle node
+     */
+    public moe.tochi.osbtk.model.Node3dInput createTriangle(String texturePath, List<Double> bitmapSize, String name) throws ApiException {
+        return createTriangle(Triangle3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).name(name).build());
+    }
+
+    /**
+     * Create a 3D triangle node for a scene with a texture path and optional origin.
+     *
+     * @param texturePath The triangle texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param name An optional triangle node name for generator lookups.
      * @param origin The triangle anchor origin id (`0..8`).
      *
      * @return A new 3D triangle node
      */
-    public moe.tochi.osbtk.model.Node3dInput createTriangle(String texturePath, List<Double> bitmapSize, Integer origin) throws ApiException {
-        return createTriangle(Triangle3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).origin(origin).build());
+    public moe.tochi.osbtk.model.Node3dInput createTriangle(String texturePath, List<Double> bitmapSize, String name, Integer origin) throws ApiException {
+        return createTriangle(Triangle3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).name(name).origin(origin).build());
     }
 
     /**
@@ -376,6 +405,7 @@ public final class Scene3d {
     public moe.tochi.osbtk.model.Node3dInput createTriangle(Triangle3dCreateOptions options) throws ApiException {
         return api.createTriangle(new Triangle3dCreateRequest()
             .bitmapSize(options.bitmapSize)
+            .name(options.name)
             .origin(options.origin)
             .texturePath(options.texturePath));
     }

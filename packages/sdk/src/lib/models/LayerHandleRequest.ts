@@ -22,19 +22,25 @@ import {
 } from './OsbLayer';
 
 /**
- * Create or resolve a layer by name.
+ * Resolve or create a layer by name or index.
  * @export
  * @interface LayerHandleRequest
  */
 export interface LayerHandleRequest {
     /**
-     * The layer name.
+     * The layer index to look up, optionally constrained by `osbLayer`.
      */
-    name: string;
+    index?: number | null;
     /**
-     * The standard osu! layer to assign when creating a custom layer. When
-     * omitted, standard layer names keep their matching layer and custom
-     * names default to `Foreground`.
+     * The layer name. When supplied without an index, the layer is created on
+     * first use.
+     */
+    name?: string | null;
+    /**
+     * The standard osu! layer to assign when creating a custom layer, or to
+     * constrain an index lookup to layers on that osu! layer. When omitted,
+     * standard layer names keep their matching layer and custom names default
+     * to `Foreground`.
      */
     osbLayer?: OsbLayer | null;
 }
@@ -45,7 +51,6 @@ export interface LayerHandleRequest {
  * Check if a given object implements the LayerHandleRequest interface.
  */
 export function instanceOfLayerHandleRequest(value: object): value is LayerHandleRequest {
-    if (!('name' in value) || value['name'] === undefined) return false;
     return true;
 }
 
@@ -65,7 +70,8 @@ export function LayerHandleRequestFromJSONTyped(json: any, ignoreDiscriminator: 
     }
     return {
         
-        'name': json['name'],
+        'index': json['index'] === undefined ? undefined : json['index'] === null ? null : json['index'],
+        'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
         'osbLayer': json['osbLayer'] === undefined ? undefined : json['osbLayer'] === null ? null : OsbLayerFromJSON(json['osbLayer']),
     };
 }
@@ -87,6 +93,7 @@ export function LayerHandleRequestToJSONTyped(value?: LayerHandleRequest | null,
 
     return {
         
+        'index': value['index'],
         'name': value['name'],
         'osbLayer': OsbLayerToJSON(value['osbLayer']),
     };

@@ -35,7 +35,7 @@ func main() {
 		if err != nil {
 			panic(err)
 		}
-		layerHandle, _, err := sb.Generator.LayerHandle(ctx, options.LayerHandleOptions{Name: "Foreground"})
+		layerHandle, _, err := sb.Generator.GetLayer(ctx, options.LayerHandleOptions{Name: shared.Ptr("Foreground")})
 		if err != nil {
 			panic(err)
 		}
@@ -46,14 +46,14 @@ func main() {
 			panic(err)
 		}
 		overlay := osbtk.OSBLAYER_OVERLAY
-		createdLayer, _, err := sb.Generator.CreateLayer(ctx, options.LayerHandleOptions{
-			Name:     "Lyrics",
+		createdLayer, _, err := sb.Generator.GetLayer(ctx, options.LayerHandleOptions{
+			Name:     shared.Ptr("Lyrics"),
 			OsbLayer: &overlay,
 		})
 		if err != nil {
 			panic(err)
 		}
-		gotLayer, _, err := sb.Generator.GetLayer(ctx, options.LayerHandleOptions{Name: "Lyrics"})
+		gotLayer, _, err := sb.Generator.GetLayer(ctx, options.LayerHandleOptions{Name: shared.Ptr("Lyrics")})
 		if err != nil {
 			panic(err)
 		}

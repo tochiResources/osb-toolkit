@@ -96,6 +96,9 @@ func (c *Scene3d) CreateLine(ctx context.Context, options osbClient.Line3dCreate
 	if options.BitmapSize != nil {
 		body.SetBitmapSize(options.BitmapSize)
 	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
+	}
 	if options.Origin != nil {
 		body.SetOrigin(*options.Origin)
 	}
@@ -143,6 +146,9 @@ func (c *Scene3d) CreateTriangle(ctx context.Context, options osbClient.Triangle
 	body := osbtk.NewTriangle3dCreateRequest(options.TexturePath)
 	if options.BitmapSize != nil {
 		body.SetBitmapSize(options.BitmapSize)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
 	}
 	if options.Origin != nil {
 		body.SetOrigin(*options.Origin)

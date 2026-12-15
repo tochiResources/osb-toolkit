@@ -62,12 +62,26 @@ public final class Line3d {
      *
      * @param texturePath The line texture path.
      * @param bitmapSize The texture size used for scale conversion.
+     * @param name An optional line node name for generator lookups.
+     *
+     * @return A new 3D line node
+     */
+    public moe.tochi.osbtk.model.Node3dInput create(String texturePath, List<Double> bitmapSize, String name) throws ApiException {
+        return create(Line3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).name(name).build());
+    }
+
+    /**
+     * Create a 3D line node referencing a line texture with optional origin and bitmap size.
+     *
+     * @param texturePath The line texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param name An optional line node name for generator lookups.
      * @param origin The line anchor origin id (`0..8`).
      *
      * @return A new 3D line node
      */
-    public moe.tochi.osbtk.model.Node3dInput create(String texturePath, List<Double> bitmapSize, Integer origin) throws ApiException {
-        return create(Line3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).origin(origin).build());
+    public moe.tochi.osbtk.model.Node3dInput create(String texturePath, List<Double> bitmapSize, String name, Integer origin) throws ApiException {
+        return create(Line3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).name(name).origin(origin).build());
     }
 
     /**
@@ -80,6 +94,7 @@ public final class Line3d {
     public moe.tochi.osbtk.model.Node3dInput create(Line3dCreateOptions options) throws ApiException {
         return api.create(new Line3dCreateRequest()
             .bitmapSize(options.bitmapSize)
+            .name(options.name)
             .origin(options.origin)
             .texturePath(options.texturePath));
     }

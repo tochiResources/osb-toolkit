@@ -43,9 +43,10 @@ namespace tochiRes.osbTK.Model
         /// Initializes a new instance of the <see cref="Triangle3dCreateRequest" /> class.
         /// </summary>
         /// <param name="bitmapSize">The texture size used for scale conversion..</param>
+        /// <param name="name">An optional triangle node name for generator lookups..</param>
         /// <param name="origin">The triangle anchor origin id (&#x60;0..8&#x60;)..</param>
         /// <param name="texturePath">The triangle texture path. (required).</param>
-        public Triangle3dCreateRequest(List<double> bitmapSize = default, int? origin = default, string texturePath = default)
+        public Triangle3dCreateRequest(List<double> bitmapSize = default, string name = default, int? origin = default, string texturePath = default)
         {
             // to ensure "texturePath" is required (not null)
             if (texturePath == null)
@@ -54,6 +55,7 @@ namespace tochiRes.osbTK.Model
             }
             this.TexturePath = texturePath;
             this.BitmapSize = bitmapSize;
+            this.Name = name;
             this.Origin = origin;
         }
 
@@ -63,6 +65,13 @@ namespace tochiRes.osbTK.Model
         /// <value>The texture size used for scale conversion.</value>
         [DataMember(Name = "bitmapSize", EmitDefaultValue = true)]
         public List<double> BitmapSize { get; set; }
+
+        /// <summary>
+        /// An optional triangle node name for generator lookups.
+        /// </summary>
+        /// <value>An optional triangle node name for generator lookups.</value>
+        [DataMember(Name = "name", EmitDefaultValue = true)]
+        public string Name { get; set; }
 
         /// <summary>
         /// The triangle anchor origin id (&#x60;0..8&#x60;).
@@ -87,6 +96,7 @@ namespace tochiRes.osbTK.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class Triangle3dCreateRequest {\n");
             sb.Append("  BitmapSize: ").Append(BitmapSize).Append("\n");
+            sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  Origin: ").Append(Origin).Append("\n");
             sb.Append("  TexturePath: ").Append(TexturePath).Append("\n");
             sb.Append("}\n");

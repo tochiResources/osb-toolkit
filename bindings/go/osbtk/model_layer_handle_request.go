@@ -11,31 +11,28 @@ API version: 0.1.0
 package osbtk
 
 import (
-	"bytes"
 	"encoding/json"
-	"fmt"
 )
 
 // checks if the LayerHandleRequest type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &LayerHandleRequest{}
 
-// LayerHandleRequest Create or resolve a layer by name.
+// LayerHandleRequest Resolve or create a layer by name or index.
 type LayerHandleRequest struct {
-	// The layer name.
-	Name string `json:"name"`
-	// The standard osu! layer to assign when creating a custom layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.
+	// The layer index to look up, optionally constrained by `osbLayer`.
+	Index NullableInt32 `json:"index,omitempty"`
+	// The layer name. When supplied without an index, the layer is created on first use.
+	Name NullableString `json:"name,omitempty"`
+	// The standard osu! layer to assign when creating a custom layer, or to constrain an index lookup to layers on that osu! layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.
 	OsbLayer NullableOsbLayer `json:"osbLayer,omitempty"`
 }
-
-type _LayerHandleRequest LayerHandleRequest
 
 // NewLayerHandleRequest instantiates a new LayerHandleRequest object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewLayerHandleRequest(name string) *LayerHandleRequest {
+func NewLayerHandleRequest() *LayerHandleRequest {
 	this := LayerHandleRequest{}
-	this.Name = name
 	return &this
 }
 
@@ -47,28 +44,90 @@ func NewLayerHandleRequestWithDefaults() *LayerHandleRequest {
 	return &this
 }
 
-// GetName returns the Name field value
-func (o *LayerHandleRequest) GetName() string {
+// GetIndex returns the Index field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *LayerHandleRequest) GetIndex() int32 {
+	if o == nil || IsNil(o.Index.Get()) {
+		var ret int32
+		return ret
+	}
+	return *o.Index.Get()
+}
+
+// GetIndexOk returns a tuple with the Index field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *LayerHandleRequest) GetIndexOk() (*int32, bool) {
 	if o == nil {
+		return nil, false
+	}
+	return o.Index.Get(), o.Index.IsSet()
+}
+
+// HasIndex returns a boolean if a field has been set.
+func (o *LayerHandleRequest) HasIndex() bool {
+	if o != nil && o.Index.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetIndex gets a reference to the given NullableInt32 and assigns it to the Index field.
+func (o *LayerHandleRequest) SetIndex(v int32) {
+	o.Index.Set(&v)
+}
+
+// SetIndexNil sets the value for Index to be an explicit nil
+func (o *LayerHandleRequest) SetIndexNil() {
+	o.Index.Set(nil)
+}
+
+// UnsetIndex ensures that no value is present for Index, not even an explicit nil
+func (o *LayerHandleRequest) UnsetIndex() {
+	o.Index.Unset()
+}
+
+// GetName returns the Name field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *LayerHandleRequest) GetName() string {
+	if o == nil || IsNil(o.Name.Get()) {
 		var ret string
 		return ret
 	}
-
-	return o.Name
+	return *o.Name.Get()
 }
 
-// GetNameOk returns a tuple with the Name field value
+// GetNameOk returns a tuple with the Name field value if set, nil otherwise
 // and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
 func (o *LayerHandleRequest) GetNameOk() (*string, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return &o.Name, true
+	return o.Name.Get(), o.Name.IsSet()
 }
 
-// SetName sets field value
+// HasName returns a boolean if a field has been set.
+func (o *LayerHandleRequest) HasName() bool {
+	if o != nil && o.Name.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetName gets a reference to the given NullableString and assigns it to the Name field.
 func (o *LayerHandleRequest) SetName(v string) {
-	o.Name = v
+	o.Name.Set(&v)
+}
+
+// SetNameNil sets the value for Name to be an explicit nil
+func (o *LayerHandleRequest) SetNameNil() {
+	o.Name.Set(nil)
+}
+
+// UnsetName ensures that no value is present for Name, not even an explicit nil
+func (o *LayerHandleRequest) UnsetName() {
+	o.Name.Unset()
 }
 
 // GetOsbLayer returns the OsbLayer field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -124,48 +183,16 @@ func (o LayerHandleRequest) MarshalJSON() ([]byte, error) {
 
 func (o LayerHandleRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	toSerialize["name"] = o.Name
+	if o.Index.IsSet() {
+		toSerialize["index"] = o.Index.Get()
+	}
+	if o.Name.IsSet() {
+		toSerialize["name"] = o.Name.Get()
+	}
 	if o.OsbLayer.IsSet() {
 		toSerialize["osbLayer"] = o.OsbLayer.Get()
 	}
 	return toSerialize, nil
-}
-
-func (o *LayerHandleRequest) UnmarshalJSON(data []byte) (err error) {
-	// This validates that all required properties are included in the JSON object
-	// by unmarshalling the object into a generic map with string keys and checking
-	// that every required field exists as a key in the generic map.
-	requiredProperties := []string{
-		"name",
-	}
-
-	allProperties := make(map[string]interface{})
-
-	err = json.Unmarshal(data, &allProperties)
-
-	if err != nil {
-		return err
-	}
-
-	for _, requiredProperty := range requiredProperties {
-		if _, exists := allProperties[requiredProperty]; !exists {
-			return fmt.Errorf("no value given for required property %v", requiredProperty)
-		}
-	}
-
-	varLayerHandleRequest := _LayerHandleRequest{}
-
-	decoder := json.NewDecoder(bytes.NewReader(data))
-	decoder.DisallowUnknownFields()
-	err = decoder.Decode(&varLayerHandleRequest)
-
-	if err != nil {
-		return err
-	}
-
-	*o = LayerHandleRequest(varLayerHandleRequest)
-
-	return err
 }
 
 type NullableLayerHandleRequest struct {

@@ -4,11 +4,52 @@ use serde_json::{json, Value};
 use crate::client::parse;
 use crate::error::Error;
 use crate::models::{
-    AudioDurationResult, Beatmap, BoolResult, Color4, ControlPoint, Easing, FftResult,
-    GroupDiscardResult, GroupFlushResult, GroupIndexesResult, Handle, ImportOsbResult, LayerHandle,
-    LoadBeatmapResult, OkResult, OsbLayer, OsbLoopType, OsbOrigin, ParameterType, RandomResult,
-    SpriteCountResult, SpriteInfo, SpriteState, Vector2,
+    Beatmap, BoolResult, Color4, ControlPoint, Easing, FftResult, GroupDiscardResult,
+    GroupFlushResult, GroupIndexesResult, Handle, ImportOsbResult, LayerHandle, LoadBeatmapResult,
+    OkResult, OsbLayer, OsbLoopType, OsbOrigin, ParameterType, RandomResult, SpriteCountResult,
+    SpriteInfo, SpriteState, Vector2,
 };
+
+/// A layer lookup key: a layer name or a numeric layer index.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub enum LayerLookup {
+    /// A layer name (resolve or create on first use).
+    Name(String),
+    /// A layer index (optionally constrained by an osu! layer).
+    Index(usize),
+}
+
+/// Converts a layer name or integer index into a [`LayerLookup`].
+pub trait IntoLayerLookup {
+    /// Converts the value into a layer lookup key.
+    fn into_layer_lookup(self) -> LayerLookup;
+}
+
+impl IntoLayerLookup for &str {
+    fn into_layer_lookup(self) -> LayerLookup {
+        LayerLookup::Name(self.to_string())
+    }
+}
+impl IntoLayerLookup for String {
+    fn into_layer_lookup(self) -> LayerLookup {
+        LayerLookup::Name(self)
+    }
+}
+impl IntoLayerLookup for &String {
+    fn into_layer_lookup(self) -> LayerLookup {
+        LayerLookup::Name(self.clone())
+    }
+}
+macro_rules! impl_layer_index_lookup {
+    ($($ty:ty),* $(,)?) => {
+        $(impl IntoLayerLookup for $ty {
+            fn into_layer_lookup(self) -> LayerLookup {
+                LayerLookup::Index(self as usize)
+            }
+        })*
+    };
+}
+impl_layer_index_lookup!(usize, isize, u8, u16, u32, u64, i8, i16, i32, i64);
 
 /// Global options for the runtime initialized by [`create_storyboard`].
 #[derive(Clone, Copy, Debug)]
@@ -112,13 +153,6 @@ impl OsbRuntime {
         self.call(json!({ "op": "Generator.storyboard" }))
     }
 
-    /// The loaded audio duration in milliseconds.
-    pub fn audio_duration(&mut self) -> Result<f64, Error> {
-        Ok(self
-            .call::<AudioDurationResult>(json!({ "op": "Audio.audioDuration" }))?
-            .audio_duration)
-    }
-
     /// Imports a `.osb` storyboard (`ImportOsb`).
     pub fn import_osb(&mut self, text: &str) -> Result<ImportOsbResult, Error> {
         self.call(json!({ "op": "Generator.importOsb", "text": text }))
@@ -154,66 +188,32 @@ impl OsbRuntime {
         }
     }
 
-    /// Returns (creating on first use) a layer handle by name.
-    pub fn layer_handle(&mut self, name: &str) -> Result<LayerHandle, Error> {
-        self.call(json!({ "op": "Generator.layerHandle", "name": name }))
+    /// Resolves (or creates) a layer by name or index using `Generator.getLayer`.
+    pub fn get_layer<L: IntoLayerLookup>(&mut self, key: L) -> Result<LayerHandle, Error> {
+        self.get_layer_with_osb_layer(key, None)
     }
 
-    /// Returns (creating on first use) a layer handle by name, assigning
-    /// `osb_layer` when the named layer is created.
-    pub fn layer_handle_with_osb_layer(
+    /// Binds a layer handle to a group/layer authoring view.
+    pub fn group(&mut self, handle: LayerHandle) -> Group<'_> {
+        Group { sb: self, handle }
+    }
+
+    /// Resolves (or creates) a layer by name or index, optionally assigning or
+    /// filtering by an osu! layer.
+    pub fn get_layer_with_osb_layer<L: IntoLayerLookup>(
         &mut self,
-        name: &str,
+        key: L,
         osb_layer: Option<OsbLayer>,
     ) -> Result<LayerHandle, Error> {
-        let mut request = json!({ "op": "Generator.layerHandle", "name": name });
+        let mut request = json!({ "op": "Generator.getLayer" });
+        match key.into_layer_lookup() {
+            LayerLookup::Name(name) => request["name"] = json!(name),
+            LayerLookup::Index(index) => request["index"] = json!(index),
+        }
         if let Some(osb_layer) = osb_layer {
             request["osbLayer"] = json!(osb_layer);
         }
         self.call(request)
-    }
-
-    /// Creates a named layer assigned to an osu! layer, failing on duplicate
-    /// layer names.
-    pub fn create_layer(
-        &mut self,
-        name: &str,
-        osb_layer: Option<OsbLayer>,
-    ) -> Result<LayerHandle, Error> {
-        let mut request = json!({ "op": "Generator.createLayer", "name": name });
-        if let Some(osb_layer) = osb_layer {
-            request["osbLayer"] = json!(osb_layer);
-        }
-        self.call(request)
-    }
-
-    /// Returns a [`Group`] view for a layer (creating it on first use), with the
-    /// handle kept implicit behind the object.
-    pub fn layer(&mut self, name: &str) -> Result<Group<'_>, Error> {
-        let handle = self.layer_handle(name)?;
-        Ok(Group { sb: self, handle })
-    }
-
-    /// Returns a [`Group`] view for a layer, assigning `osb_layer` when the
-    /// named layer is created on first use.
-    pub fn layer_with_osb_layer(
-        &mut self,
-        name: &str,
-        osb_layer: Option<OsbLayer>,
-    ) -> Result<Group<'_>, Error> {
-        let handle = self.layer_handle_with_osb_layer(name, osb_layer)?;
-        Ok(Group { sb: self, handle })
-    }
-
-    /// Creates a named layer view assigned to an osu! layer, failing when the
-    /// name already exists.
-    pub fn create_layer_view(
-        &mut self,
-        name: &str,
-        osb_layer: Option<OsbLayer>,
-    ) -> Result<Group<'_>, Error> {
-        let handle = self.create_layer(name, osb_layer)?;
-        Ok(Group { sb: self, handle })
     }
 
     /// A deterministic random value in `[min, max)`.
@@ -764,7 +764,7 @@ impl OsbRuntime {
         self.call(request)
     }
 
-    fn call<T: DeserializeOwned>(&mut self, request: Value) -> Result<T, Error> {
+    pub(crate) fn call<T: DeserializeOwned>(&mut self, request: Value) -> Result<T, Error> {
         parse(&osb_native::runtime_exec(
             &mut self.inner,
             &request.to_string(),

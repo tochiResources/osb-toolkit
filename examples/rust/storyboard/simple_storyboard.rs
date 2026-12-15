@@ -23,7 +23,8 @@ impl Generate for SimpleStoryboard {
         let sb = generator.sb();
 
         {
-            let mut background = sb.layer("Background")?;
+            let background_handle = sb.get_layer("Background")?;
+            let mut background = sb.group(background_handle);
             let backdrop =
                 background.create_sprite_at("sb/bg.png", OsbOrigin::Centre, v2(320.0, 240.0))?;
             let sb = background.sb();
@@ -40,7 +41,8 @@ impl Generate for SimpleStoryboard {
         }
 
         {
-            let mut foreground = sb.layer("Foreground")?;
+            let foreground_handle = sb.get_layer("Foreground")?;
+            let mut foreground = sb.group(foreground_handle);
             let title =
                 foreground.create_sprite_at("sb/title.png", OsbOrigin::Centre, v2(320.0, 220.0))?;
             let sb = foreground.sb();
@@ -97,7 +99,8 @@ impl Generate for SimpleStoryboard {
 
         // A nested group with a transform, reversed depth and custom indices.
         {
-            let mut group = sb.layer("Group")?;
+            let group_handle = sb.get_layer("Group")?;
+            let mut group = sb.group(group_handle);
             let mut child = group.create_group()?;
             child.command(
                 "rotate",

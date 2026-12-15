@@ -58,9 +58,14 @@ func (instance *OsbRuntime) Generator() *GeneratorService {
 	return instance.client.GeneratorAPI
 }
 
-// Layer is the generated layer client bound to this runtime.
-func (instance *OsbRuntime) Layer() *LayerService {
+// LayerAPI is the generated layer client bound to this runtime.
+func (instance *OsbRuntime) LayerAPI() *LayerService {
 	return instance.client.LayerAPI
+}
+
+// GetLayer resolves (or creates) a layer by name, or looks one up by index.
+func (instance *OsbRuntime) GetLayer(value any, osbLayer ...OsbLayer) (*Layer, error) {
+	return getLayerFromBridge(sbBridge(instance), value, osbLayer...)
 }
 
 // Group is the generated group client bound to this runtime.
@@ -220,20 +225,209 @@ func NewOsbGenerator(width, height float64) (*OsbGenerator, error) {
 	return &OsbGenerator{sb: instance, bridge: sbBridge(instance)}, nil
 }
 
-// GetLayer returns a layer that creates sprites/animations/samples (`GetLayer`).
-func (g *OsbGenerator) GetLayer(name string) (*Layer, error) {
-	response, err := g.bridge(map[string]any{"op": "Generator.layerHandle", "name": name})
+func getLayerFromBridge(bridge bridgeFunc, value any, osbLayer ...OsbLayer) (*Layer, error) {
+	request := map[string]any{"op": "Generator.getLayer"}
+	name := ""
+	switch typed := value.(type) {
+	case string:
+		request["name"] = typed
+		name = typed
+	case int:
+		request["index"] = typed
+	case int8:
+		request["index"] = int(typed)
+	case int16:
+		request["index"] = int(typed)
+	case int32:
+		request["index"] = int(typed)
+	case int64:
+		request["index"] = int(typed)
+	case uint:
+		request["index"] = int(typed)
+	case uint8:
+		request["index"] = int(typed)
+	case uint16:
+		request["index"] = int(typed)
+	case uint32:
+		request["index"] = int(typed)
+	case uint64:
+		request["index"] = int(typed)
+	default:
+		return nil, fmt.Errorf("osbtk: layer name or index is required")
+	}
+	if len(osbLayer) > 0 {
+		request["osbLayer"] = osbLayer[0]
+	}
+	response, err := bridge(request)
 	if err != nil {
 		return nil, err
 	}
-	return &Layer{bridge: g.bridge, name: name, handle: asInt(response["layer"])}, nil
+	return &Layer{bridge: bridge, name: name, handle: asInt(response["layer"])}, nil
+}
+
+func objectRequest(kind string, value any) (map[string]any, error) {
+	request := map[string]any{"op": "Generator." + kind}
+	switch typed := value.(type) {
+	case string:
+		request["name"] = typed
+	case int:
+		request["index"] = typed
+	case int8:
+		request["index"] = int(typed)
+	case int16:
+		request["index"] = int(typed)
+	case int32:
+		request["index"] = int(typed)
+	case int64:
+		request["index"] = int(typed)
+	case uint:
+		request["index"] = int(typed)
+	case uint8:
+		request["index"] = int(typed)
+	case uint16:
+		request["index"] = int(typed)
+	case uint32:
+		request["index"] = int(typed)
+	case uint64:
+		request["index"] = int(typed)
+	default:
+		return nil, fmt.Errorf("osbtk: object index or name is required")
+	}
+	return request, nil
+}
+
+func decodeResponse(response map[string]any, target any) error {
+	data, err := json.Marshal(response)
+	if err != nil {
+		return err
+	}
+	return json.Unmarshal(data, target)
+}
+
+// GetLayer returns a layer that creates sprites/animations/samples (`GetLayer`).
+func (g *OsbGenerator) GetLayer(value any, osbLayer ...OsbLayer) (*Layer, error) {
+	return getLayerFromBridge(g.bridge, value, osbLayer...)
+}
+
+// GetSprite finds a storyboard sprite by global index or name.
+func (g *OsbGenerator) GetSprite(value any) (*Sprite, error) {
+	request, err := objectRequest("getSprite", value)
+	if err != nil {
+		return nil, err
+	}
+	response, err := g.bridge(request)
+	if err != nil {
+		return nil, err
+	}
+	return &Sprite{
+		bridge: g.bridge,
+		layer:  asInt(response["layer"]),
+		sprite: asInt(response["sprite"]),
+	}, nil
+}
+
+// GetLine finds a generated line node by index or name.
+func (g *OsbGenerator) GetLine(value any) (*Node3dInput, error) {
+	request, err := objectRequest("getLine", value)
+	if err != nil {
+		return nil, err
+	}
+	response, err := g.bridge(request)
+	if err != nil {
+		return nil, err
+	}
+	var result Node3dInput
+	if err := decodeResponse(response, &result); err != nil {
+		return nil, err
+	}
+	return &result, nil
+}
+
+// GetTriangle finds a generated triangle node by index or name.
+func (g *OsbGenerator) GetTriangle(value any) (*Node3dInput, error) {
+	request, err := objectRequest("getTriangle", value)
+	if err != nil {
+		return nil, err
+	}
+	response, err := g.bridge(request)
+	if err != nil {
+		return nil, err
+	}
+	var result Node3dInput
+	if err := decodeResponse(response, &result); err != nil {
+		return nil, err
+	}
+	return &result, nil
+}
+
+// GetMesh finds a generated mesh node by index or name.
+func (g *OsbGenerator) GetMesh(value any) (*Node3dInput, error) {
+	request, err := objectRequest("getMesh", value)
+	if err != nil {
+		return nil, err
+	}
+	response, err := g.bridge(request)
+	if err != nil {
+		return nil, err
+	}
+	var result Node3dInput
+	if err := decodeResponse(response, &result); err != nil {
+		return nil, err
+	}
+	return &result, nil
+}
+
+// GetScene finds a generator scene by index or name.
+func (g *OsbGenerator) GetScene(value any) (*SceneInput, error) {
+	request, err := objectRequest("getScene", value)
+	if err != nil {
+		return nil, err
+	}
+	response, err := g.bridge(request)
+	if err != nil {
+		return nil, err
+	}
+	var result SceneInput
+	if err := decodeResponse(response, &result); err != nil {
+		return nil, err
+	}
+	return &result, nil
+}
+
+// GetCamera finds a generator or scene camera by index or name.
+func (g *OsbGenerator) GetCamera(value any) (*SceneCameraValue, error) {
+	request, err := objectRequest("getCamera", value)
+	if err != nil {
+		return nil, err
+	}
+	response, err := g.bridge(request)
+	if err != nil {
+		return nil, err
+	}
+	var result SceneCameraValue
+	if err := decodeResponse(response, &result); err != nil {
+		return nil, err
+	}
+	return &result, nil
+}
+
+// AudioDuration returns the loaded audio duration in milliseconds.
+func (g *OsbGenerator) AudioDuration() (float64, error) {
+	response, err := g.bridge(map[string]any{"op": "Generator.audioDuration"})
+	if err != nil {
+		return 0, err
+	}
+	if value, ok := response["audioDuration"].(float64); ok {
+		return value, nil
+	}
+	return 0, nil
 }
 
 // CreateSprite creates a sprite on a layer (`CreateSprite`).
 func (g *OsbGenerator) CreateSprite(layer, path string, origin OsbOrigin) (*Handle, error) {
 	request := CreateSpriteRequest{Path: path, Origin: origin}
 	request.SetLayer(layer)
-	handle, _, err := g.sb.Layer().CreateSprite(context.Background()).
+	handle, _, err := g.sb.LayerAPI().CreateSprite(context.Background()).
 		CreateSpriteRequest(request).
 		Execute()
 	return handle, err
@@ -241,7 +435,7 @@ func (g *OsbGenerator) CreateSprite(layer, path string, origin OsbOrigin) (*Hand
 
 // CreateAnimation creates an animation sprite (`CreateAnimation`).
 func (g *OsbGenerator) CreateAnimation(request CreateAnimationRequest) (*Handle, error) {
-	handle, _, err := g.sb.Layer().CreateAnimation(context.Background()).
+	handle, _, err := g.sb.LayerAPI().CreateAnimation(context.Background()).
 		CreateAnimationRequest(request).
 		Execute()
 	return handle, err
@@ -255,7 +449,7 @@ func (g *OsbGenerator) CreateSample(layer, path string, time, volume float64) er
 		Volume: *NewNullableFloat64(&volume),
 	}
 	request.SetLayer(layer)
-	_, _, err := g.sb.Layer().CreateSample(context.Background()).
+	_, _, err := g.sb.LayerAPI().CreateSample(context.Background()).
 		CreateSampleRequest(request).
 		Execute()
 	return err

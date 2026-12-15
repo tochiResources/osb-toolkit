@@ -142,17 +142,28 @@ public sealed class Scene3d
     /// </summary>
     /// <param name="TexturePath">The line texture path.</param>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <param name="Name">An optional line node name for generator lookups.</param>
+    /// <returns>A new 3D line node</returns>
+    public Model.Node3dInput CreateLine(string TexturePath, List<double> BitmapSize, string Name) =>
+        this.CreateLine(new Line3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Name = Name });
+
+    /// <summary>
+    /// Create a 3D line node for a scene with optional thickness and bitmap size.
+    /// </summary>
+    /// <param name="TexturePath">The line texture path.</param>
+    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <param name="Name">An optional line node name for generator lookups.</param>
     /// <param name="Origin">The line anchor origin id (`0..8`).</param>
     /// <returns>A new 3D line node</returns>
-    public Model.Node3dInput CreateLine(string TexturePath, List<double> BitmapSize, int? Origin) =>
-        this.CreateLine(new Line3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Origin = Origin });
+    public Model.Node3dInput CreateLine(string TexturePath, List<double> BitmapSize, string Name, int? Origin) =>
+        this.CreateLine(new Line3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Name = Name, Origin = Origin });
 
     /// <summary>
     /// Create a 3D line node for a scene with optional thickness and bitmap size.
     /// </summary>
     /// <param name="options">Create a 3D line node referencing a line texture with optional origin and bitmap size.</param>
     /// <returns>A new 3D line node</returns>
-    public Model.Node3dInput CreateLine(Line3dCreateOptions options) => api.CreateLine(new Model.Line3dCreateRequest(options.BitmapSize, options.Origin, options.TexturePath));
+    public Model.Node3dInput CreateLine(Line3dCreateOptions options) => api.CreateLine(new Model.Line3dCreateRequest(options.BitmapSize, options.Name, options.Origin, options.TexturePath));
 
     /// <summary>
     /// Create a 3D mesh node for a scene with optional texture and bitmap size.
@@ -229,17 +240,28 @@ public sealed class Scene3d
     /// </summary>
     /// <param name="TexturePath">The triangle texture path.</param>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <param name="Name">An optional triangle node name for generator lookups.</param>
+    /// <returns>A new 3D triangle node</returns>
+    public Model.Node3dInput CreateTriangle(string TexturePath, List<double> BitmapSize, string Name) =>
+        this.CreateTriangle(new Triangle3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Name = Name });
+
+    /// <summary>
+    /// Create a 3D triangle node for a scene with a texture path and optional origin.
+    /// </summary>
+    /// <param name="TexturePath">The triangle texture path.</param>
+    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <param name="Name">An optional triangle node name for generator lookups.</param>
     /// <param name="Origin">The triangle anchor origin id (`0..8`).</param>
     /// <returns>A new 3D triangle node</returns>
-    public Model.Node3dInput CreateTriangle(string TexturePath, List<double> BitmapSize, int? Origin) =>
-        this.CreateTriangle(new Triangle3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Origin = Origin });
+    public Model.Node3dInput CreateTriangle(string TexturePath, List<double> BitmapSize, string Name, int? Origin) =>
+        this.CreateTriangle(new Triangle3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Name = Name, Origin = Origin });
 
     /// <summary>
     /// Create a 3D triangle node for a scene with a texture path and optional origin.
     /// </summary>
     /// <param name="options">Create a 3D triangle node with optional texture, origin and bitmap size.</param>
     /// <returns>A new 3D triangle node</returns>
-    public Model.Node3dInput CreateTriangle(Triangle3dCreateOptions options) => api.CreateTriangle(new Model.Triangle3dCreateRequest(options.BitmapSize, options.Origin, options.TexturePath));
+    public Model.Node3dInput CreateTriangle(Triangle3dCreateOptions options) => api.CreateTriangle(new Model.Triangle3dCreateRequest(options.BitmapSize, options.Name, options.Origin, options.TexturePath));
 
     /// <summary>
     /// Bake a 3D scene into a storyboard model with resolved command spans.

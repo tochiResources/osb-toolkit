@@ -273,8 +273,14 @@ func (c *OsbGenerator) ControlPoints(ctx context.Context) (*osbtk.ControlPointsR
 // returns: A new 2D or 3D camera value
 func (c *OsbGenerator) CreateCamera(ctx context.Context, options osbClient.GeneratorCameraCreateOptions) (*osbtk.SceneCameraValue, *http.Response, error) {
 	body := osbtk.NewGeneratorCameraCreateRequest(options.Dimension)
+	if options.Index != nil {
+		body.SetIndex(*options.Index)
+	}
 	if options.Kind != nil {
 		body.SetKind(*options.Kind)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
 	}
 	return c.api.CreateCamera(ctx).GeneratorCameraCreateRequest(*body).Execute()
 }
@@ -294,24 +300,6 @@ func (c *OsbGenerator) CreateGroup(ctx context.Context, options osbClient.Genera
 	return value.Layer, resp, nil
 }
 
-// CreateLayer: Create a named layer with an optional osu! layer assignment and reject duplicate names.
-//
-// ctx: The request context.
-// options: Create or resolve a layer by name.
-//
-// returns: The created layer handle
-func (c *OsbGenerator) CreateLayer(ctx context.Context, options osbClient.LayerHandleOptions) (int32, *http.Response, error) {
-	body := osbtk.NewLayerHandleRequest(options.Name)
-	if options.OsbLayer != nil {
-		body.SetOsbLayer(*options.OsbLayer)
-	}
-	value, resp, err := c.api.CreateLayer(ctx).LayerHandleRequest(*body).Execute()
-	if err != nil {
-		return 0, resp, err
-	}
-	return value.Layer, resp, nil
-}
-
 // CreateLine: Create a 3D line node referencing a line texture and optional thickness metadata.
 //
 // ctx: The request context.
@@ -322,6 +310,9 @@ func (c *OsbGenerator) CreateLine(ctx context.Context, options osbClient.Line3dC
 	body := osbtk.NewLine3dCreateRequest(options.TexturePath)
 	if options.BitmapSize != nil {
 		body.SetBitmapSize(options.BitmapSize)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
 	}
 	if options.Origin != nil {
 		body.SetOrigin(*options.Origin)
@@ -363,11 +354,17 @@ func (c *OsbGenerator) CreateNode(ctx context.Context, options osbClient.Generat
 // CreateScene: Create an empty 2D or 3D scene value for building a baked storyboard.
 //
 // ctx: The request context.
-// options: A `Generator.createScene` request: the scene dimension.
+// options: A `Generator.createScene` request: the scene dimension and optional metadata.
 //
 // returns: An empty scene value
 func (c *OsbGenerator) CreateScene(ctx context.Context, options osbClient.SceneCreateOptions) (*osbtk.SceneInput, *http.Response, error) {
 	body := osbtk.NewSceneCreateRequest(options.Kind)
+	if options.Index != nil {
+		body.SetIndex(*options.Index)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
+	}
 	return c.api.CreateScene(ctx).SceneCreateRequest(*body).Execute()
 }
 
@@ -381,6 +378,9 @@ func (c *OsbGenerator) CreateSprite(ctx context.Context, options osbClient.Gener
 	body := osbtk.NewGeneratorSpriteCreateRequest(options.Dimension, options.TexturePath)
 	if options.Additive != nil {
 		body.SetAdditive(*options.Additive)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
 	}
 	if options.Origin != nil {
 		body.SetOrigin(*options.Origin)
@@ -418,6 +418,9 @@ func (c *OsbGenerator) CreateTriangle(ctx context.Context, options osbClient.Tri
 	body := osbtk.NewTriangle3dCreateRequest(options.TexturePath)
 	if options.BitmapSize != nil {
 		body.SetBitmapSize(options.BitmapSize)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
 	}
 	if options.Origin != nil {
 		body.SetOrigin(*options.Origin)
@@ -487,6 +490,23 @@ func (c *OsbGenerator) GetBitmap(ctx context.Context, options osbClient.PathOpti
 	return c.api.GetBitmap(ctx).PathRequest(*body).Execute()
 }
 
+// GetCamera: Find a generator or scene camera by index or name.
+//
+// ctx: The request context.
+// options: Locate a generator layer, sprite, node, scene or camera by index or name.
+//
+// returns: The matching camera value
+func (c *OsbGenerator) GetCamera(ctx context.Context, options osbClient.GeneratorObjectOptions) (*osbtk.SceneCameraValue, *http.Response, error) {
+	body := osbtk.NewGeneratorObjectRequest()
+	if options.Index != nil {
+		body.SetIndex(*options.Index)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
+	}
+	return c.api.GetCamera(ctx).GeneratorObjectRequest(*body).Execute()
+}
+
 // GetFft: Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
 //
 // ctx: The request context.
@@ -543,14 +563,20 @@ func (c *OsbGenerator) GetFftFrequency(ctx context.Context, options osbClient.Ff
 	return value.Value, resp, nil
 }
 
-// GetLayer: Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
+// GetLayer: Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
 //
 // ctx: The request context.
-// options: Create or resolve a layer by name.
+// options: Resolve or create a layer by name or index.
 //
 // returns: The resolved layer handle
 func (c *OsbGenerator) GetLayer(ctx context.Context, options osbClient.LayerHandleOptions) (int32, *http.Response, error) {
-	body := osbtk.NewLayerHandleRequest(options.Name)
+	body := osbtk.NewLayerHandleRequest()
+	if options.Index != nil {
+		body.SetIndex(*options.Index)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
+	}
 	if options.OsbLayer != nil {
 		body.SetOsbLayer(*options.OsbLayer)
 	}
@@ -559,6 +585,23 @@ func (c *OsbGenerator) GetLayer(ctx context.Context, options osbClient.LayerHand
 		return 0, resp, err
 	}
 	return value.Layer, resp, nil
+}
+
+// GetLine: Find a created or scene-contained line node by index or name.
+//
+// ctx: The request context.
+// options: Locate a generator layer, sprite, node, scene or camera by index or name.
+//
+// returns: The matching line node
+func (c *OsbGenerator) GetLine(ctx context.Context, options osbClient.GeneratorObjectOptions) (*osbtk.Node3dInput, *http.Response, error) {
+	body := osbtk.NewGeneratorObjectRequest()
+	if options.Index != nil {
+		body.SetIndex(*options.Index)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
+	}
+	return c.api.GetLine(ctx).GeneratorObjectRequest(*body).Execute()
 }
 
 // GetMapsetBitmap: Read image dimensions from a path relative to the mapset root.
@@ -572,6 +615,23 @@ func (c *OsbGenerator) GetMapsetBitmap(ctx context.Context, options osbClient.Pa
 	return c.api.GetMapsetBitmap(ctx).PathRequest(*body).Execute()
 }
 
+// GetMesh: Find a created or scene-contained mesh node by index or name.
+//
+// ctx: The request context.
+// options: Locate a generator layer, sprite, node, scene or camera by index or name.
+//
+// returns: The matching mesh node
+func (c *OsbGenerator) GetMesh(ctx context.Context, options osbClient.GeneratorObjectOptions) (*osbtk.Node3dInput, *http.Response, error) {
+	body := osbtk.NewGeneratorObjectRequest()
+	if options.Index != nil {
+		body.SetIndex(*options.Index)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
+	}
+	return c.api.GetMesh(ctx).GeneratorObjectRequest(*body).Execute()
+}
+
 // GetProjectBitmap: Read image dimensions from a path relative to the project root.
 //
 // ctx: The request context.
@@ -581,6 +641,57 @@ func (c *OsbGenerator) GetMapsetBitmap(ctx context.Context, options osbClient.Pa
 func (c *OsbGenerator) GetProjectBitmap(ctx context.Context, options osbClient.PathOptions) (*osbtk.BitmapInfo, *http.Response, error) {
 	body := osbtk.NewPathRequest(options.Path)
 	return c.api.GetProjectBitmap(ctx).PathRequest(*body).Execute()
+}
+
+// GetScene: Find a generator scene by index or name.
+//
+// ctx: The request context.
+// options: Locate a generator layer, sprite, node, scene or camera by index or name.
+//
+// returns: The matching scene value
+func (c *OsbGenerator) GetScene(ctx context.Context, options osbClient.GeneratorObjectOptions) (*osbtk.SceneInput, *http.Response, error) {
+	body := osbtk.NewGeneratorObjectRequest()
+	if options.Index != nil {
+		body.SetIndex(*options.Index)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
+	}
+	return c.api.GetScene(ctx).GeneratorObjectRequest(*body).Execute()
+}
+
+// GetSprite: Find a storyboard sprite by global index or name across all layers.
+//
+// ctx: The request context.
+// options: Locate a generator layer, sprite, node, scene or camera by index or name.
+//
+// returns: The matching sprite handle
+func (c *OsbGenerator) GetSprite(ctx context.Context, options osbClient.GeneratorObjectOptions) (*osbtk.Handle, *http.Response, error) {
+	body := osbtk.NewGeneratorObjectRequest()
+	if options.Index != nil {
+		body.SetIndex(*options.Index)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
+	}
+	return c.api.GetSprite(ctx).GeneratorObjectRequest(*body).Execute()
+}
+
+// GetTriangle: Find a created or scene-contained triangle node by index or name.
+//
+// ctx: The request context.
+// options: Locate a generator layer, sprite, node, scene or camera by index or name.
+//
+// returns: The matching triangle node
+func (c *OsbGenerator) GetTriangle(ctx context.Context, options osbClient.GeneratorObjectOptions) (*osbtk.Node3dInput, *http.Response, error) {
+	body := osbtk.NewGeneratorObjectRequest()
+	if options.Index != nil {
+		body.SetIndex(*options.Index)
+	}
+	if options.Name != nil {
+		body.SetName(*options.Name)
+	}
+	return c.api.GetTriangle(ctx).GeneratorObjectRequest(*body).Execute()
 }
 
 // HitObjects: Return the hit objects from the loaded beatmap.
@@ -620,24 +731,6 @@ func (c *OsbGenerator) IsWatched(ctx context.Context, options osbClient.PathOpti
 		return false, resp, err
 	}
 	return value.Value, resp, nil
-}
-
-// LayerHandle: Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
-//
-// ctx: The request context.
-// options: Create or resolve a layer by name.
-//
-// returns: The resolved layer handle
-func (c *OsbGenerator) LayerHandle(ctx context.Context, options osbClient.LayerHandleOptions) (int32, *http.Response, error) {
-	body := osbtk.NewLayerHandleRequest(options.Name)
-	if options.OsbLayer != nil {
-		body.SetOsbLayer(*options.OsbLayer)
-	}
-	value, resp, err := c.api.LayerHandle(ctx).LayerHandleRequest(*body).Execute()
-	if err != nil {
-		return 0, resp, err
-	}
-	return value.Layer, resp, nil
 }
 
 // LoadAudio: Load a WAV audio file into the generator context and return its duration.

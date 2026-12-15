@@ -7,7 +7,7 @@ import { OsbOrigin, createStoryboard } from '@tochii/osb-sdk-js';
 
 async function main(): Promise<void> {
   await createStoryboard({ width: 640, height: 480 }, async sb => {
-    const foreground = await sb.layer('Foreground');
+    const foreground = await sb.getLayer('Foreground');
 
     sb.beginTransaction();
     await foreground.createSprite('sb/temporary.png', OsbOrigin.Centre);

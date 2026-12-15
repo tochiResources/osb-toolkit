@@ -8,6 +8,7 @@ import moe.tochi.osbtk.api.LayerAPI;
 import moe.tochi.osbtk.api.SpriteAPI;
 import moe.tochi.osbtk.bridge.BridgeInterceptor;
 import moe.tochi.osbtk.bridge.NativeBridge;
+import moe.tochi.osbtk.model.OsbLayer;
 import okhttp3.OkHttpClient;
 
 /**
@@ -21,7 +22,7 @@ public final class OsbRuntime implements AutoCloseable {
     private final Cleaner.Cleanable cleanable;
     private final MemorySegment handle;
     private final moe.tochi.osbtk.client.runtime.OsbGenerator generator;
-    private final LayerAPI layer;
+    private final LayerAPI layerApi;
     private final SpriteAPI sprite;
     private final moe.tochi.osbtk.client.runtime.Audio audio;
     private volatile boolean closed;
@@ -43,7 +44,7 @@ public final class OsbRuntime implements AutoCloseable {
         ApiClient apiClient = new ApiClient(httpClient);
         apiClient.setBasePath("http://osbtk.invalid");
         this.generator = new moe.tochi.osbtk.client.runtime.OsbGenerator(new GeneratorAPI(apiClient));
-        this.layer = new LayerAPI(apiClient);
+        this.layerApi = new LayerAPI(apiClient);
         this.sprite = new SpriteAPI(apiClient);
         this.audio = new moe.tochi.osbtk.client.runtime.Audio(new AudioAPI(apiClient));
     }
@@ -54,8 +55,34 @@ public final class OsbRuntime implements AutoCloseable {
     }
 
     /** The generated layer client bound to this runtime. */
-    public LayerAPI layer() {
-        return layer;
+    public LayerAPI layerApi() {
+        return layerApi;
+    }
+
+    /** Resolves or creates a layer by name. */
+    public osb.Layer getLayer(String name) throws ApiException {
+        return getLayer(name, null);
+    }
+
+    /** Resolves or creates a layer by name with an optional osu! layer assignment. */
+    public osb.Layer getLayer(String name, OsbLayer osbLayer) throws ApiException {
+        int handle = osbLayer == null
+                ? generator.getLayer(name)
+                : generator.getLayer(name, osbLayer);
+        return new osb.Layer(layerApi, sprite, name, handle);
+    }
+
+    /** Resolves a layer by index with an optional osu! layer filter. */
+    public osb.Layer getLayer(int index) throws ApiException {
+        return getLayer(index, null);
+    }
+
+    /** Resolves a layer by index with an optional osu! layer filter. */
+    public osb.Layer getLayer(int index, OsbLayer osbLayer) throws ApiException {
+        int handle = osbLayer == null
+                ? generator.getLayer(index)
+                : generator.getLayer(index, osbLayer);
+        return new osb.Layer(layerApi, sprite, "", handle);
     }
 
     /** The generated sprite client bound to this runtime. */

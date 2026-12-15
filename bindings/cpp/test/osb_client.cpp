@@ -87,42 +87,31 @@ int main() {
         return fail("client runtime initial sprite count");
     }
     osbtk::osb_client::Layer lyrics =
-        sb.create_layer("Lyrics", osbtk::sdk::OsbLayer::Overlay);
+        sb.get_layer("Lyrics", osbtk::sdk::OsbLayer::Overlay);
     if (sb.generator().storyboard().at("layers").array().back().at("identifier").string() !=
             "Lyrics" ||
         sb.generator().storyboard().at("layers").array().back().at("osbLayer").string() !=
             "Overlay") {
         return fail("client layer osb assignment");
     }
-    bool duplicate_layer = false;
-    try {
-        sb.create_layer("Lyrics", osbtk::sdk::OsbLayer::Pass);
-    } catch (const std::exception&) {
-        duplicate_layer = true;
-    }
-    if (!duplicate_layer) {
-        return fail("client duplicate layer not rejected");
-    }
-    bool standard_duplicate = false;
-    try {
-        sb.generator().create_layer({"Foreground"});
-    } catch (const std::exception&) {
-        standard_duplicate = true;
-    }
-    if (!standard_duplicate) {
-        return fail("client standard duplicate layer not rejected");
+    osbtk::osb_client::Layer lyrics_again = sb.get_layer("Lyrics");
+    (void)lyrics_again;
+    if (sb.generator().get_layer(0) != sb.generator().get_layer("Background") ||
+        sb.generator().get_layer(0, osbtk::sdk::OsbLayer::Foreground) !=
+            sb.generator().get_layer("Foreground")) {
+        return fail("client layer index lookup");
     }
     osbtk::osb_client::LayerHandleOptions hud_options;
     hud_options.name = "Hud";
     hud_options.osb_layer = osbtk::sdk::OsbLayer::Pass;
-    int hud = sb.generator().layer_handle(hud_options);
+    int hud = sb.generator().get_layer(hud_options);
     hud_options.osb_layer = osbtk::sdk::OsbLayer::Fail;
     if (sb.generator().get_layer(hud_options) != hud ||
         sb.generator().storyboard().at("layers").array().back().at("osbLayer").string() !=
             "Pass") {
         return fail("client first-use layer assignment");
     }
-    osbtk::osb_client::Layer layer = sb.layer("Foreground");
+    osbtk::osb_client::Layer layer = sb.get_layer("Foreground");
     osbtk::osb_client::Sprite sprite =
         layer.create_sprite({"sb/dot.png", osbtk::sdk::OsbOrigin::Centre});
     osbtk::osb_client::CommandOptions move_command;

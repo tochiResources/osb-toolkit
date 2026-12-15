@@ -62,6 +62,11 @@ import moe.tochi.osbtk.model.TextRequest;
 import moe.tochi.osbtk.model.TimeRequest;
 import moe.tochi.osbtk.model.Vector2;
 import moe.tochi.osbtk.model.CommandRequest;
+import moe.tochi.osbtk.model.Node3dInput;
+import moe.tochi.osbtk.model.SceneCameraValue;
+import moe.tochi.osbtk.model.SceneInput;
+import moe.tochi.osbtk.client.GeneratorObjectOptions;
+import moe.tochi.osbtk.client.LayerHandleOptions;
 import moe.tochi.osbtk.model.CreateAnimationRequest;
 import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.HandleRequest;
@@ -1486,14 +1491,14 @@ public final class osb {
 
         /** {@code CreateSprite}. */
         public Handle createSprite(String layer, String path, OsbOrigin origin) throws ApiException {
-            return sb.layer()
+            return sb.layerApi()
                     .createSprite(new CreateSpriteRequest().layer(layer).path(path).origin(origin));
         }
 
         /** {@code CreateSample}. */
         public void createSample(String layer, String path, double time, double volume)
                 throws ApiException {
-            sb.layer()
+            sb.layerApi()
                     .createSample(
                             new CreateSampleRequest().layer(layer).path(path).time(time).volume(volume));
         }
@@ -1532,20 +1537,139 @@ public final class osb {
 
         /** {@code GetLayer}: a layer that creates sprites/animations/samples. */
         public Layer getLayer(String name) throws ApiException {
-            int handle = sb.generator().layerHandle(name);
-            return new Layer(sb.layer(), sb.sprite(), name, handle);
+            return getLayer(LayerHandleOptions.builder().name(name).build());
         }
 
         /** {@code GetLayer}: creates a layer on first use with the given osu! layer assignment. */
         public Layer getLayer(String name, OsbLayer osbLayer) throws ApiException {
-            int handle = sb.generator().layerHandle(name, osbLayer);
-            return new Layer(sb.layer(), sb.sprite(), name, handle);
+            return getLayer(LayerHandleOptions.builder().name(name).osbLayer(osbLayer).build());
         }
 
-        /** Creates a new layer assigned to the given osu! layer, failing on duplicate names. */
-        public Layer createLayer(String name, OsbLayer osbLayer) throws ApiException {
-            int handle = sb.generator().createLayer(name, osbLayer);
-            return new Layer(sb.layer(), sb.sprite(), name, handle);
+        /** {@code GetLayer}: resolves a layer by index. */
+        public Layer getLayer(int index) throws ApiException {
+            return getLayer(LayerHandleOptions.builder().index(index).build());
+        }
+
+        /** {@code GetLayer}: resolves a layer by index constrained to an osu! layer. */
+        public Layer getLayer(int index, OsbLayer osbLayer) throws ApiException {
+            return getLayer(LayerHandleOptions.builder().index(index).osbLayer(osbLayer).build());
+        }
+
+        /** {@code GetLayer}: resolves a layer by name or index using options. */
+        public Layer getLayer(LayerHandleOptions options) throws ApiException {
+            int handle =
+                    options.index != null
+                            ? (options.osbLayer == null
+                                    ? sb.generator().getLayer(options.index)
+                                    : sb.generator().getLayer(options.index, options.osbLayer))
+                            : (options.osbLayer == null
+                                    ? sb.generator().getLayer(options.name)
+                                    : sb.generator().getLayer(options.name, options.osbLayer));
+            return new Layer(sb.layerApi(), sb.sprite(), options.name == null ? "" : options.name, handle);
+        }
+
+        private GeneratorObjectOptions objectOptions(int index, String name) {
+            return index >= 0
+                    ? GeneratorObjectOptions.builder().index(index).build()
+                    : GeneratorObjectOptions.builder().name(name).build();
+        }
+
+        /** Finds a storyboard sprite by global index. */
+        public Sprite getSprite(int index) throws ApiException {
+            Handle handle = sb.generator().getSprite(index);
+            return new Sprite(sb.sprite(), handle.getLayer(), handle.getSprite());
+        }
+
+        /** Finds a storyboard sprite by name. */
+        public Sprite getSprite(String name) throws ApiException {
+            Handle handle = sb.generator().getSprite(name);
+            return new Sprite(sb.sprite(), handle.getLayer(), handle.getSprite());
+        }
+
+        /** Finds a storyboard sprite by options. */
+        public Sprite getSprite(GeneratorObjectOptions options) throws ApiException {
+            Handle handle = sb.generator().getSprite(options);
+            return new Sprite(sb.sprite(), handle.getLayer(), handle.getSprite());
+        }
+
+        /** Finds a generated line node by index. */
+        public Node3dInput getLine(int index) throws ApiException {
+            return sb.generator().getLine(index);
+        }
+
+        /** Finds a generated line node by name. */
+        public Node3dInput getLine(String name) throws ApiException {
+            return sb.generator().getLine(name);
+        }
+
+        /** Finds a generated line node by options. */
+        public Node3dInput getLine(GeneratorObjectOptions options) throws ApiException {
+            return sb.generator().getLine(options);
+        }
+
+        /** Finds a generated triangle node by index. */
+        public Node3dInput getTriangle(int index) throws ApiException {
+            return sb.generator().getTriangle(index);
+        }
+
+        /** Finds a generated triangle node by name. */
+        public Node3dInput getTriangle(String name) throws ApiException {
+            return sb.generator().getTriangle(name);
+        }
+
+        /** Finds a generated triangle node by options. */
+        public Node3dInput getTriangle(GeneratorObjectOptions options) throws ApiException {
+            return sb.generator().getTriangle(options);
+        }
+
+        /** Finds a generated mesh node by index. */
+        public Node3dInput getMesh(int index) throws ApiException {
+            return sb.generator().getMesh(index);
+        }
+
+        /** Finds a generated mesh node by name. */
+        public Node3dInput getMesh(String name) throws ApiException {
+            return sb.generator().getMesh(name);
+        }
+
+        /** Finds a generated mesh node by options. */
+        public Node3dInput getMesh(GeneratorObjectOptions options) throws ApiException {
+            return sb.generator().getMesh(options);
+        }
+
+        /** Finds a generator scene by index. */
+        public SceneInput getScene(int index) throws ApiException {
+            return sb.generator().getScene(index);
+        }
+
+        /** Finds a generator scene by name. */
+        public SceneInput getScene(String name) throws ApiException {
+            return sb.generator().getScene(name);
+        }
+
+        /** Finds a generator scene by options. */
+        public SceneInput getScene(GeneratorObjectOptions options) throws ApiException {
+            return sb.generator().getScene(options);
+        }
+
+        /** Finds a generator or scene camera by index. */
+        public SceneCameraValue getCamera(int index) throws ApiException {
+            return sb.generator().getCamera(index);
+        }
+
+        /** Finds a generator or scene camera by name. */
+        public SceneCameraValue getCamera(String name) throws ApiException {
+            return sb.generator().getCamera(name);
+        }
+
+        /** Finds a generator or scene camera by options. */
+        public SceneCameraValue getCamera(GeneratorObjectOptions options) throws ApiException {
+            return sb.generator().getCamera(options);
+        }
+
+        /** The loaded audio duration in milliseconds. */
+        public double audioDuration() throws ApiException {
+            return sb.generator().audioDuration();
         }
 
         /** {@code Generate}: build the storyboard. */

@@ -167,6 +167,7 @@ export * from './GeneratorContextInfo';
 export * from './GeneratorContextRequest';
 export * from './GeneratorGroupRequest';
 export * from './GeneratorNodeCreateRequest';
+export * from './GeneratorObjectRequest';
 export * from './GeneratorSelectDifficultyRequest';
 export * from './GeneratorSelectMapsetRequest';
 export * from './GeneratorSpriteCreateRequest';

@@ -19,7 +19,7 @@ int main() {
 
                 osbtk::osb_client::LayerHandleOptions foreground_options;
                 foreground_options.name = "Foreground";
-                const int layer_handle = generator.layer_handle(foreground_options);
+                const int layer_handle = generator.get_layer(foreground_options);
 
                 osbtk::osb_client::GeneratorGroupOptions group_options;
                 group_options.parent.layer = layer_handle;
@@ -28,8 +28,8 @@ int main() {
                 osbtk::osb_client::LayerHandleOptions lyrics_options;
                 lyrics_options.name = "Lyrics";
                 lyrics_options.osb_layer = osbtk::sdk::OsbLayer::Overlay;
-                const int created_layer = generator.create_layer(lyrics_options);
-                const int got_layer = generator.get_layer(lyrics_options);
+                const int created_layer = generator.get_layer(lyrics_options);
+                const int got_layer = generator.get_layer(created_layer);
 
                 osbtk::osb_client::TextOptions import_text;
                 import_text.text =

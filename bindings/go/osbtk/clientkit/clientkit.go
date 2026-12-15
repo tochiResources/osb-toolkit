@@ -236,7 +236,7 @@ func NewOsbRuntime(width, height float64) (*OsbRuntime, error) {
 		OsbRuntime: instance,
 		Audio:      osbClientRuntime.NewAudio(instance.Audio()),
 		Generator:  osbClientRuntime.NewOsbGenerator(instance.Generator()),
-		layers:     instance.Layer(),
+		layers:     instance.LayerAPI(),
 		groups:     instance.Group(),
 		sprites:    instance.Sprite(),
 		animations: instance.Animation(),
@@ -244,38 +244,28 @@ func NewOsbRuntime(width, height float64) (*OsbRuntime, error) {
 	}, nil
 }
 
-// Layer resolves (creating on first use) a layer by name and binds its handle.
-func (r *OsbRuntime) Layer(name string) (*osbClientRuntime.Layer, error) {
-	return r.layerWithOptions(osbClient.LayerHandleOptions{Name: name})
-}
-
-// LayerWithOsbLayer resolves (creating on first use) a layer by name with an
-// osu! layer assignment applied when the layer is created.
-func (r *OsbRuntime) LayerWithOsbLayer(name string, osbLayer osbtk.OsbLayer) (*osbClientRuntime.Layer, error) {
-	return r.layerWithOptions(osbClient.LayerHandleOptions{Name: name, OsbLayer: &osbLayer})
-}
-
-// CreateLayer creates a new named layer assigned to an osu! layer, failing on
-// duplicate layer names.
-func (r *OsbRuntime) CreateLayer(name string, osbLayer *osbtk.OsbLayer) (*osbClientRuntime.Layer, error) {
-	if name == "" {
-		return nil, errors.New("osbtk: layer name is required")
+// GetLayer resolves (creating on first use) a layer by name or looks one up by
+// index, binding its handle to the OsbClient layer facade.
+func (r *OsbRuntime) GetLayer(value any, osbLayer ...osbtk.OsbLayer) (*osbClientRuntime.Layer, error) {
+	options := osbClient.LayerHandleOptions{}
+	switch typed := value.(type) {
+	case string:
+		if typed == "" {
+			return nil, errors.New("osbtk: layer name is required")
+		}
+		options.Name = &typed
+	case int:
+		index := int32(typed)
+		options.Index = &index
+	case int32:
+		options.Index = &typed
+	default:
+		return nil, errors.New("osbtk: layer name or index is required")
 	}
-	handle, _, err := r.Generator.CreateLayer(
-		context.Background(),
-		osbClient.LayerHandleOptions{Name: name, OsbLayer: osbLayer},
-	)
-	if err != nil {
-		return nil, err
+	if len(osbLayer) > 0 {
+		options.OsbLayer = &osbLayer[0]
 	}
-	return osbClientRuntime.NewLayerWithServices(r.layers, r.sprites, handle, r.animations, r.samples), nil
-}
-
-func (r *OsbRuntime) layerWithOptions(options osbClient.LayerHandleOptions) (*osbClientRuntime.Layer, error) {
-	if options.Name == "" {
-		return nil, errors.New("osbtk: layer name is required")
-	}
-	handle, _, err := r.Generator.LayerHandle(context.Background(), options)
+	handle, _, err := r.Generator.GetLayer(context.Background(), options)
 	if err != nil {
 		return nil, err
 	}

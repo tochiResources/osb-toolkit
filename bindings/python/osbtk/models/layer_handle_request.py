@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from osbtk.models.osb_layer import OsbLayer
 from typing import Optional, Set
 from typing_extensions import Self
@@ -26,11 +27,12 @@ from pydantic_core import to_jsonable_python
 
 class LayerHandleRequest(BaseModel):
     """
-    Create or resolve a layer by name.
+    Resolve or create a layer by name or index.
     """ # noqa: E501
-    name: StrictStr = Field(description="The layer name.")
-    osb_layer: Optional[OsbLayer] = Field(default=None, description="The standard osu! layer to assign when creating a custom layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.", alias="osbLayer")
-    __properties: ClassVar[List[str]] = ["name", "osbLayer"]
+    index: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The layer index to look up, optionally constrained by `osbLayer`.")
+    name: Optional[StrictStr] = Field(default=None, description="The layer name. When supplied without an index, the layer is created on first use.")
+    osb_layer: Optional[OsbLayer] = Field(default=None, description="The standard osu! layer to assign when creating a custom layer, or to constrain an index lookup to layers on that osu! layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.", alias="osbLayer")
+    __properties: ClassVar[List[str]] = ["index", "name", "osbLayer"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -71,6 +73,16 @@ class LayerHandleRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if index (nullable) is None
+        # and model_fields_set contains the field
+        if self.index is None and "index" in self.model_fields_set:
+            _dict['index'] = None
+
+        # set to None if name (nullable) is None
+        # and model_fields_set contains the field
+        if self.name is None and "name" in self.model_fields_set:
+            _dict['name'] = None
+
         # set to None if osb_layer (nullable) is None
         # and model_fields_set contains the field
         if self.osb_layer is None and "osb_layer" in self.model_fields_set:
@@ -88,6 +100,7 @@ class LayerHandleRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
+            "index": obj.get("index"),
             "name": obj.get("name"),
             "osbLayer": obj.get("osbLayer")
         })

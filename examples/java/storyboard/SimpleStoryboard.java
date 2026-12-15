@@ -38,7 +38,7 @@ import shared.Examples;
 final class SimpleStoryboard {
     private static Layer boundLayer(OsbRuntime sb, String name) throws ApiException {
         return new Layer(
-                sb.layer(), sb.sprite(), sb.generator().layerHandle(name));
+                sb.layerApi(), sb.sprite(), sb.generator().getLayer(name));
     }
 
     public static void generate(OsbRuntime sb) throws ApiException {

@@ -29,44 +29,43 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// Create or resolve a layer by name.
+    /// Resolve or create a layer by name or index.
     /// </summary>
     [DataContract(Name = "LayerHandleRequest")]
     public partial class LayerHandleRequest : IValidatableObject
     {
 
         /// <summary>
-        /// The standard osu! layer to assign when creating a custom layer. When omitted, standard layer names keep their matching layer and custom names default to &#x60;Foreground&#x60;.
+        /// The standard osu! layer to assign when creating a custom layer, or to constrain an index lookup to layers on that osu! layer. When omitted, standard layer names keep their matching layer and custom names default to &#x60;Foreground&#x60;.
         /// </summary>
-        /// <value>The standard osu! layer to assign when creating a custom layer. When omitted, standard layer names keep their matching layer and custom names default to &#x60;Foreground&#x60;.</value>
+        /// <value>The standard osu! layer to assign when creating a custom layer, or to constrain an index lookup to layers on that osu! layer. When omitted, standard layer names keep their matching layer and custom names default to &#x60;Foreground&#x60;.</value>
         [DataMember(Name = "osbLayer", EmitDefaultValue = true)]
         public OsbLayer? OsbLayer { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="LayerHandleRequest" /> class.
         /// </summary>
-        [JsonConstructorAttribute]
-        protected LayerHandleRequest() { }
-        /// <summary>
-        /// Initializes a new instance of the <see cref="LayerHandleRequest" /> class.
-        /// </summary>
-        /// <param name="name">The layer name. (required).</param>
-        /// <param name="osbLayer">The standard osu! layer to assign when creating a custom layer. When omitted, standard layer names keep their matching layer and custom names default to &#x60;Foreground&#x60;..</param>
-        public LayerHandleRequest(string name = default, OsbLayer? osbLayer = default)
+        /// <param name="index">The layer index to look up, optionally constrained by &#x60;osbLayer&#x60;..</param>
+        /// <param name="name">The layer name. When supplied without an index, the layer is created on first use..</param>
+        /// <param name="osbLayer">The standard osu! layer to assign when creating a custom layer, or to constrain an index lookup to layers on that osu! layer. When omitted, standard layer names keep their matching layer and custom names default to &#x60;Foreground&#x60;..</param>
+        public LayerHandleRequest(int? index = default, string name = default, OsbLayer? osbLayer = default)
         {
-            // to ensure "name" is required (not null)
-            if (name == null)
-            {
-                throw new ArgumentNullException("name is a required property for LayerHandleRequest and cannot be null");
-            }
+            this.Index = index;
             this.Name = name;
             this.OsbLayer = osbLayer;
         }
 
         /// <summary>
-        /// The layer name.
+        /// The layer index to look up, optionally constrained by &#x60;osbLayer&#x60;.
         /// </summary>
-        /// <value>The layer name.</value>
-        [DataMember(Name = "name", IsRequired = true, EmitDefaultValue = true)]
+        /// <value>The layer index to look up, optionally constrained by &#x60;osbLayer&#x60;.</value>
+        [DataMember(Name = "index", EmitDefaultValue = true)]
+        public int? Index { get; set; }
+
+        /// <summary>
+        /// The layer name. When supplied without an index, the layer is created on first use.
+        /// </summary>
+        /// <value>The layer name. When supplied without an index, the layer is created on first use.</value>
+        [DataMember(Name = "name", EmitDefaultValue = true)]
         public string Name { get; set; }
 
         /// <summary>
@@ -77,6 +76,7 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class LayerHandleRequest {\n");
+            sb.Append("  Index: ").Append(Index).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  OsbLayer: ").Append(OsbLayer).Append("\n");
             sb.Append("}\n");
@@ -99,6 +99,12 @@ namespace tochiRes.osbTK.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // Index (int?) minimum
+            if (this.Index < (int?)0)
+            {
+                yield return new ValidationResult("Invalid value for Index, must be a value greater than or equal to 0.", new [] { "Index" });
+            }
+
             yield break;
         }
     }

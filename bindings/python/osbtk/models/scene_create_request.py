@@ -17,8 +17,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
-from typing import Any, ClassVar, Dict, List
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional
 from osbtk.models.scene_kind import SceneKind
 from typing import Optional, Set
 from typing_extensions import Self
@@ -26,10 +26,12 @@ from pydantic_core import to_jsonable_python
 
 class SceneCreateRequest(BaseModel):
     """
-    A `Generator.createScene` request: the scene dimension.
+    A `Generator.createScene` request: the scene dimension and optional metadata.
     """ # noqa: E501
+    index: Optional[StrictInt] = Field(default=None, description="An optional scene selection index.")
     kind: SceneKind = Field(description="The dimension of the empty scene.")
-    __properties: ClassVar[List[str]] = ["kind"]
+    name: Optional[StrictStr] = Field(default=None, description="An optional scene name for generator lookups.")
+    __properties: ClassVar[List[str]] = ["index", "kind", "name"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -70,6 +72,16 @@ class SceneCreateRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if index (nullable) is None
+        # and model_fields_set contains the field
+        if self.index is None and "index" in self.model_fields_set:
+            _dict['index'] = None
+
+        # set to None if name (nullable) is None
+        # and model_fields_set contains the field
+        if self.name is None and "name" in self.model_fields_set:
+            _dict['name'] = None
+
         return _dict
 
     @classmethod
@@ -82,7 +94,9 @@ class SceneCreateRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "kind": obj.get("kind")
+            "index": obj.get("index"),
+            "kind": obj.get("kind"),
+            "name": obj.get("name")
         })
         return _obj
 

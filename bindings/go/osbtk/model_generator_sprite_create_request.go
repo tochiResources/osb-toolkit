@@ -25,6 +25,8 @@ type GeneratorSpriteCreateRequest struct {
 	Additive NullableBool `json:"additive,omitempty"`
 	// The scene dimension.
 	Dimension SceneKind `json:"dimension"`
+	// An optional sprite node name for generator lookups.
+	Name NullableString `json:"name,omitempty"`
 	// The 2D anchor origin (used for `scene2d`).
 	Origin NullableOsbOrigin `json:"origin,omitempty"`
 	// The 3D anchor origin id (used for `scene3d`).
@@ -119,6 +121,49 @@ func (o *GeneratorSpriteCreateRequest) GetDimensionOk() (*SceneKind, bool) {
 // SetDimension sets field value
 func (o *GeneratorSpriteCreateRequest) SetDimension(v SceneKind) {
 	o.Dimension = v
+}
+
+// GetName returns the Name field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GeneratorSpriteCreateRequest) GetName() string {
+	if o == nil || IsNil(o.Name.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Name.Get()
+}
+
+// GetNameOk returns a tuple with the Name field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GeneratorSpriteCreateRequest) GetNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Name.Get(), o.Name.IsSet()
+}
+
+// HasName returns a boolean if a field has been set.
+func (o *GeneratorSpriteCreateRequest) HasName() bool {
+	if o != nil && o.Name.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetName gets a reference to the given NullableString and assigns it to the Name field.
+func (o *GeneratorSpriteCreateRequest) SetName(v string) {
+	o.Name.Set(&v)
+}
+
+// SetNameNil sets the value for Name to be an explicit nil
+func (o *GeneratorSpriteCreateRequest) SetNameNil() {
+	o.Name.Set(nil)
+}
+
+// UnsetName ensures that no value is present for Name, not even an explicit nil
+func (o *GeneratorSpriteCreateRequest) UnsetName() {
+	o.Name.Unset()
 }
 
 // GetOrigin returns the Origin field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -245,6 +290,9 @@ func (o GeneratorSpriteCreateRequest) ToMap() (map[string]interface{}, error) {
 		toSerialize["additive"] = o.Additive.Get()
 	}
 	toSerialize["dimension"] = o.Dimension
+	if o.Name.IsSet() {
+		toSerialize["name"] = o.Name.Get()
+	}
 	if o.Origin.IsSet() {
 		toSerialize["origin"] = o.Origin.Get()
 	}

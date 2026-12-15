@@ -38,15 +38,15 @@ public final class GeneratorSceneAndFiles {
                     StoryboardOptions.builder().width(640.0).height(480.0).build(),
                     sb -> {
                         Storyboard generated = sb.generator().generate();
-                        int layerHandle = sb.generator().layerHandle("Foreground");
+                        int layerHandle = sb.generator().getLayer("Foreground");
                         int groupHandle =
                                 sb.generator()
                                         .createGroup(
                                                 GeneratorGroupOptions.builder()
                                                         .parent(new LayerHandle().layer(layerHandle))
                                                         .build());
-                        int createdLayer = sb.generator().createLayer("Lyrics", OsbLayer.OVERLAY);
-                        int gotLayer = sb.generator().getLayer("Lyrics");
+                        int createdLayer = sb.generator().getLayer("Lyrics", OsbLayer.OVERLAY);
+                        int gotLayer = sb.generator().getLayer(createdLayer);
                         int imported =
                                 sb.generator()
                                         .importOsb(

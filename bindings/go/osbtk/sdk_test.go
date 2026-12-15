@@ -63,7 +63,7 @@ func TestRuntime(t *testing.T) {
 	}
 	defer instance.Close()
 
-	layerClient := instance.Layer()
+	layerClient := instance.LayerAPI()
 	spriteClient := instance.Sprite()
 	request := CreateSpriteRequest{Path: "sb/dot.png", Origin: OSBORIGIN_CENTRE}
 	request.SetLayer("Foreground")
@@ -127,7 +127,7 @@ func TestCreateStoryboardScopesAndClosesRuntime(t *testing.T) {
 		captured = instance
 		request := CreateSpriteRequest{Path: "sb/dot.png", Origin: OSBORIGIN_CENTRE}
 		request.SetLayer("Foreground")
-		handle, _, err := instance.Layer().CreateSprite(context.Background()).
+		handle, _, err := instance.LayerAPI().CreateSprite(context.Background()).
 			CreateSpriteRequest(request).
 			Execute()
 		if err != nil {

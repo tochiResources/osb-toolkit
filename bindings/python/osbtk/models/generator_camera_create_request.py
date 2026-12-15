@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field
+from pydantic import BaseModel, ConfigDict, Field, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from osbtk.models.camera3d_kind import Camera3dKind
 from osbtk.models.scene_kind import SceneKind
@@ -30,8 +30,10 @@ class GeneratorCameraCreateRequest(BaseModel):
     Create a 2D or 3D camera reference value for use in a scene.
     """ # noqa: E501
     dimension: SceneKind = Field(description="The scene dimension.")
+    index: Optional[StrictInt] = Field(default=None, description="An optional camera selection index.")
     kind: Optional[Camera3dKind] = Field(default=None, description="The 3D projection kind (ignored for 2D cameras).")
-    __properties: ClassVar[List[str]] = ["dimension", "kind"]
+    name: Optional[StrictStr] = Field(default=None, description="An optional camera name for generator lookups.")
+    __properties: ClassVar[List[str]] = ["dimension", "index", "kind", "name"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -72,10 +74,20 @@ class GeneratorCameraCreateRequest(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
+        # set to None if index (nullable) is None
+        # and model_fields_set contains the field
+        if self.index is None and "index" in self.model_fields_set:
+            _dict['index'] = None
+
         # set to None if kind (nullable) is None
         # and model_fields_set contains the field
         if self.kind is None and "kind" in self.model_fields_set:
             _dict['kind'] = None
+
+        # set to None if name (nullable) is None
+        # and model_fields_set contains the field
+        if self.name is None and "name" in self.model_fields_set:
+            _dict['name'] = None
 
         return _dict
 
@@ -90,7 +102,9 @@ class GeneratorCameraCreateRequest(BaseModel):
 
         _obj = cls.model_validate({
             "dimension": obj.get("dimension"),
-            "kind": obj.get("kind")
+            "index": obj.get("index"),
+            "kind": obj.get("kind"),
+            "name": obj.get("name")
         })
         return _obj
 

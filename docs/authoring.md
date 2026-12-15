@@ -24,7 +24,7 @@ runtime alive after the callback for explicit cleanup; the callback's result
 import { Easing, OsbOrigin, createStoryboard } from '@tochii/osb-sdk-js';
 
 const storyboard = await createStoryboard(async sb => {
-  const layer = await sb.layer('Foreground');
+  const layer = await sb.getLayer('Foreground');
   const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre, {
     x: 320,
     y: 240,
@@ -140,23 +140,21 @@ after the callback and dispose or close it explicitly later.
 ```csharp
 Storyboard storyboard = osb.Storyboarding.CreateStoryboard(sb =>
 {
-    sb.Layer("Foreground").CreateSprite("sb/dot.png", OsbOrigin.Centre);
+    sb.GetLayer("Foreground").CreateSprite("sb/dot.png", OsbOrigin.Centre);
     return sb.Storyboard;
 });
 ```
 
 ```java
 Storyboard storyboard = osb.Storyboarding.createStoryboard(sb -> {
-    new Layer(sb.layer(), sb.sprite(), sb.generator().layerHandle("Foreground"))
+    new Layer(sb.layerApi(), sb.sprite(), sb.generator().getLayer("Foreground"))
         .createSprite("sb/dot.png", OsbOrigin.CENTRE);
 });
 ```
 
 ```python
 def author(sb):
-    sb.layer.create_sprite(
-        CreateSpriteRequest(layer="Foreground", path="sb/dot.png", origin="Centre")
-    )
+    sb.get_layer("Foreground").create_sprite("sb/dot.png", "Centre")
     return sb.generator.storyboard()
 
 
@@ -165,7 +163,7 @@ storyboard = create_storyboard(author)
 
 ```go
 err := clientkit.CreateStoryboard(func(sb *clientkit.OsbRuntime) error {
-    layer, err := sb.Layer("Foreground")
+    layer, err := sb.GetLayer("Foreground")
     if err != nil {
         return err
     }
@@ -235,19 +233,23 @@ const scene = await osb.generator.generateScene({
 
 `Object3d.parseObj`/`parseStl`/`parseGltf`, `Subdivision.sprite`,
 `Procedural.generate` and `Text.layout`/`plane` are generated library classes.
-Generator-level helpers are also generated (`createLayer`, `createGroup`,
+Generator-level helpers are also generated (`getLayer`, `createGroup`,
 `createScene`, `createWorld`, `createNode`, `createSprite`, `createLine`,
-`createTriangle`, `createMesh`, `createCamera`, `generateScene` and
-`beginTransaction`/`commitTransaction`/`rollbackTransaction`).
+`createTriangle`, `createMesh`, `createCamera`, `generateScene`,
+`beginTransaction`/`commitTransaction`/`rollbackTransaction` and
+`audioDuration`). Generator getters resolve existing objects by index or name:
+`getSprite`, `getLine`, `getTriangle`, `getMesh`, `getScene` and `getCamera`.
 
-`createLayer` accepts an optional `osbLayer` assignment for custom layers and
-rejects duplicate names, including the standard layers. `getLayer` /
-`layerHandle` resolve existing layers or create a named custom layer on first
-use with the same optional assignment:
+`getLayer` is the only layer get-or-create entry point. It accepts a `name`
+(resolving an existing layer or creating a named custom layer on first use with
+an optional `osbLayer` assignment) or an `index` (searching layers in draw order,
+optionally filtered by `osbLayer`):
 
 ```ts
-const lyrics = await sb.createLayer('Lyrics', OsbLayer.Overlay); // throws if taken
-const hud = await sb.layer('Hud', OsbLayer.Pass); // resolves or creates
+const lyrics = await sb.getLayer('Lyrics', OsbLayer.Overlay); // resolves or creates
+const hud = await sb.getLayer('Hud', OsbLayer.Pass); // resolves or creates
+const background = await sb.getLayer(0);
+const foreground = await sb.getLayer(0, OsbLayer.Foreground);
 ```
 
 Layers and groups can host nested groups. A `Group` exposes the layer container

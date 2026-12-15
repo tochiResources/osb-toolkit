@@ -58,10 +58,11 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="additive">Whether the sprite composites additively..</param>
         /// <param name="dimension">The scene dimension. (required).</param>
+        /// <param name="name">An optional sprite node name for generator lookups..</param>
         /// <param name="origin">The 2D anchor origin (used for &#x60;scene2d&#x60;)..</param>
         /// <param name="origin3d">The 3D anchor origin id (used for &#x60;scene3d&#x60;)..</param>
         /// <param name="texturePath">The sprite texture path. (required).</param>
-        public GeneratorSpriteCreateRequest(bool? additive = default, SceneKind dimension = default, OsbOrigin? origin = default, int? origin3d = default, string texturePath = default)
+        public GeneratorSpriteCreateRequest(bool? additive = default, SceneKind dimension = default, string name = default, OsbOrigin? origin = default, int? origin3d = default, string texturePath = default)
         {
             this.Dimension = dimension;
             // to ensure "texturePath" is required (not null)
@@ -71,6 +72,7 @@ namespace tochiRes.osbTK.Model
             }
             this.TexturePath = texturePath;
             this.Additive = additive;
+            this.Name = name;
             this.Origin = origin;
             this.Origin3d = origin3d;
         }
@@ -81,6 +83,13 @@ namespace tochiRes.osbTK.Model
         /// <value>Whether the sprite composites additively.</value>
         [DataMember(Name = "additive", EmitDefaultValue = true)]
         public bool? Additive { get; set; }
+
+        /// <summary>
+        /// An optional sprite node name for generator lookups.
+        /// </summary>
+        /// <value>An optional sprite node name for generator lookups.</value>
+        [DataMember(Name = "name", EmitDefaultValue = true)]
+        public string Name { get; set; }
 
         /// <summary>
         /// The 3D anchor origin id (used for &#x60;scene3d&#x60;).
@@ -106,6 +115,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("class GeneratorSpriteCreateRequest {\n");
             sb.Append("  Additive: ").Append(Additive).Append("\n");
             sb.Append("  Dimension: ").Append(Dimension).Append("\n");
+            sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  Origin: ").Append(Origin).Append("\n");
             sb.Append("  Origin3d: ").Append(Origin3d).Append("\n");
             sb.Append("  TexturePath: ").Append(TexturePath).Append("\n");

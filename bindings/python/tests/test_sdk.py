@@ -99,7 +99,7 @@ class SdkTests(unittest.TestCase):
     def test_drives_the_storyboard_through_the_generated_client(self) -> None:
         sb = OsbRuntime()
         try:
-            handle = sb.layer.create_sprite(
+            handle = sb._layer.create_sprite(
                 CreateSpriteRequest(layer="Foreground", path="sb/dot.png", origin="Centre")
             )
             sb.sprite.command(
@@ -126,7 +126,7 @@ class SdkTests(unittest.TestCase):
 
         def author(sb: OsbRuntime) -> Any:
             captured["sync"] = sb
-            sb.layer.create_sprite(
+            sb._layer.create_sprite(
                 CreateSpriteRequest(layer="Foreground", path="sb/dot.png", origin="Centre")
             )
             return sb.generator.storyboard()
@@ -138,7 +138,7 @@ class SdkTests(unittest.TestCase):
 
         def author_with_options(sb: OsbRuntime) -> None:
             captured["options"] = sb
-            sb.layer.create_sprite(
+            sb._layer.create_sprite(
                 CreateSpriteRequest(layer="Foreground", path="sb/custom.png", origin="Centre")
             )
             sb.close()
@@ -167,7 +167,7 @@ class SdkTests(unittest.TestCase):
 
         def author(sb: OsbRuntime) -> Any:
             kept["sync"] = sb
-            sb.layer.create_sprite(
+            sb._layer.create_sprite(
                 CreateSpriteRequest(layer="Foreground", path="sb/kept.png", origin="Centre")
             )
             return sb.generator.storyboard()
@@ -192,7 +192,7 @@ class SdkTests(unittest.TestCase):
         sb = OsbRuntime()
         try:
             sb.begin_transaction()
-            sb.layer.create_sprite(
+            sb._layer.create_sprite(
                 CreateSpriteRequest(layer="Foreground", path="sb/temporary.png", origin="Centre")
             )
             self.assertEqual(sb.generator.sprite_count(), 1)
@@ -200,7 +200,7 @@ class SdkTests(unittest.TestCase):
             self.assertEqual(sb.generator.sprite_count(), 0)
 
             sb.begin_transaction()
-            sb.layer.create_sprite(
+            sb._layer.create_sprite(
                 CreateSpriteRequest(layer="Foreground", path="sb/kept.png", origin="Centre")
             )
             self.assertTrue(sb.commit_transaction())
@@ -211,8 +211,8 @@ class SdkTests(unittest.TestCase):
     def test_drives_the_handle_bound_osb_client(self) -> None:
         sb = OsbRuntime()
         try:
-            handle = sb.generator.layer_handle("Foreground")
-            layer = OsbClientLayer(sb.layer, sb.sprite, handle)
+            handle = sb.generator.get_layer("Foreground")
+            layer = OsbClientLayer(sb._layer, sb.sprite, handle)
             self.assertTrue(OsbClientLayer.instance_of(layer))
 
             sprite = layer.create_sprite(
@@ -247,49 +247,74 @@ class SdkTests(unittest.TestCase):
         finally:
             sb.close()
 
-    def test_creates_layers_with_osb_layer_and_rejects_duplicates(self) -> None:
-        from osbtk.client.options import LayerHandleOptions
+    def test_resolves_layers_by_name_or_index_through_get_layer(self) -> None:
+        from osbtk.client.options import GeneratorObjectOptions, LayerHandleOptions
         from osbtk.models import OsbLayer
 
         sb = OsbRuntime()
         try:
-            created = sb.generator.create_layer(
-                LayerHandleOptions(name="Lyrics", osbLayer=OsbLayer.OVERLAY)
-            )
-            self.assertGreaterEqual(created, 0)
+            lyrics = sb.get_layer("Lyrics", OsbLayer.OVERLAY)
+            lyrics.create_sprite("sb/lyrics.png", "Centre")
             storyboard = sb.generator.storyboard()
-            lyrics = next(
-                layer for layer in storyboard.layers if layer.identifier == "Lyrics"
-            )
-            self.assertEqual(lyrics.osb_layer, OsbLayer.OVERLAY)
+            created = next(layer for layer in storyboard.layers if layer.identifier == "Lyrics")
+            self.assertEqual(created.osb_layer, OsbLayer.OVERLAY)
+            self.assertEqual(len(created.sprites), 1)
 
-            with self.assertRaises(ApiException):
-                sb.generator.create_layer(
-                    LayerHandleOptions(name="Lyrics", osbLayer=OsbLayer.PASS)
-                )
-            with self.assertRaises(ApiException):
-                sb.generator.create_layer(LayerHandleOptions(name="Foreground"))
-
-            hud = sb.generator.layer_handle(
-                LayerHandleOptions(name="Hud", osbLayer=OsbLayer.PASS)
+            again = sb.generator.get_layer(
+                LayerHandleOptions(name="Lyrics", osbLayer=OsbLayer.PASS)
             )
+            self.assertEqual(again, sb.generator.get_layer("Lyrics"))
+            unchanged = sb.generator.storyboard()
+            lyrics_layer = next(layer for layer in unchanged.layers if layer.identifier == "Lyrics")
+            self.assertEqual(lyrics_layer.osb_layer, OsbLayer.OVERLAY)
+
+            hud = sb.generator.get_layer(LayerHandleOptions(name="Hud", osbLayer=OsbLayer.PASS))
             hud_again = sb.generator.get_layer(
                 LayerHandleOptions(name="Hud", osbLayer=OsbLayer.FAIL)
             )
             self.assertEqual(hud, hud_again)
             storyboard = sb.generator.storyboard()
-            hud_layer = next(
-                layer for layer in storyboard.layers if layer.identifier == "Hud"
-            )
+            hud_layer = next(layer for layer in storyboard.layers if layer.identifier == "Hud")
             self.assertEqual(hud_layer.osb_layer, OsbLayer.PASS)
+
+            self.assertEqual(sb.generator.get_layer(0), sb.generator.get_layer("Background"))
+            self.assertEqual(
+                sb.generator.get_layer(0, OsbLayer.FOREGROUND),
+                sb.generator.get_layer("Foreground"),
+            )
+            foreground = sb.get_layer(0, OsbLayer.FOREGROUND)
+            indexed = foreground.create_sprite("sb/indexed.png", "Centre")
+            named = foreground.create_sprite("sb/named.png", "Centre")
+            doc = sb.generator.storyboard()
+            foreground_layer = next(layer for layer in doc.layers if layer.identifier == "Foreground")
+            self.assertEqual(
+                [sprite.texture_path for sprite in foreground_layer.sprites],
+                ["sb/indexed.png", "sb/named.png"],
+            )
+            self.assertEqual(indexed.sprite, 0)
+            self.assertEqual(named.sprite, 1)
+            sb.bridge(
+                {
+                    "op": "Sprite.setName",
+                    "layer": named.layer,
+                    "sprite": named.sprite,
+                    "name": "named-dot",
+                }
+            )
+            found = sb.generator.get_sprite(GeneratorObjectOptions(name="named-dot"))
+            self.assertEqual((found.layer, found.sprite), (named.layer, named.sprite))
+            self.assertEqual(
+                sb.generator.get_sprite(GeneratorObjectOptions(index=0)).sprite,
+                0,
+            )
         finally:
             sb.close()
 
     def test_drives_typed_animation_and_sample_handles(self) -> None:
         sb = OsbRuntime()
         try:
-            handle = sb.generator.layer_handle("Foreground")
-            layer = OsbClientLayer(sb.layer, sb.sprite, handle)
+            handle = sb.generator.get_layer("Foreground")
+            layer = OsbClientLayer(sb._layer, sb.sprite, handle)
             animation = layer.create_animation(
                 CreateAnimationOptions(
                     path="sb/anim.png",
@@ -358,7 +383,7 @@ class SdkTests(unittest.TestCase):
         self.assertEqual(CubicBezierEasing(0.42, 0.0, 0.58, 1.0).x2, 0.58)
         sb = OsbRuntime()
         try:
-            layer = OsbClientLayer(sb.layer, sb.sprite, sb.generator.layer_handle("Foreground"))
+            layer = OsbClientLayer(sb._layer, sb.sprite, sb.generator.get_layer("Foreground"))
             sprite = layer.create_sprite(CreateSpriteOptions(path="sb/dot.png", origin="Centre"))
             sprite.fade(CubicBezierEasing(0.42, 0.0, 0.58, 1.0, 2.0), 0, 1000, 0, 1)
             sprite.move_x([0.42, 0.0, 0.58, 1.0], 0, 1000, 0, 1)

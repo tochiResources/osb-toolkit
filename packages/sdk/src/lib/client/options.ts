@@ -2471,9 +2471,17 @@ export interface GeneratorCameraCreateOptions {
      */
     dimension: SceneKind;
     /**
+     * An optional camera selection index.
+     */
+    index?: number | null;
+    /**
      * The 3D projection kind (ignored for 2D cameras).
      */
     kind?: Camera3dKind | null;
+    /**
+     * An optional camera name for generator lookups.
+     */
+    name?: string | null;
 }
 
 /** Type guard for {@link GeneratorCameraCreateOptions}. */
@@ -2559,6 +2567,25 @@ export function isGeneratorNodeCreateOptions(value: unknown): value is Generator
 }
 
 /**
+ * Locate a generator layer, sprite, node, scene or camera by index or name.
+ */
+export interface GeneratorObjectOptions {
+    /**
+     * The object index to look up.
+     */
+    index?: number | null;
+    /**
+     * The object name to look up. Objects without a name never match.
+     */
+    name?: string | null;
+}
+
+/** Type guard for {@link GeneratorObjectOptions}. */
+export function isGeneratorObjectOptions(value: unknown): value is GeneratorObjectOptions {
+    return typeof value === 'object' && value !== null && ('index' in value || 'name' in value);
+}
+
+/**
  * A generator runtime difficulty selection request.
  */
 export interface GeneratorSelectDifficultyOptions {
@@ -2612,6 +2639,10 @@ export interface GeneratorSpriteCreateOptions {
      * The scene dimension.
      */
     dimension: SceneKind;
+    /**
+     * An optional sprite node name for generator lookups.
+     */
+    name?: string | null;
     /**
      * The 2D anchor origin (used for `scene2d`).
      */
@@ -3618,24 +3649,30 @@ export function isKeyframeStaggerOptions(value: unknown): value is KeyframeStagg
 }
 
 /**
- * Create or resolve a layer by name.
+ * Resolve or create a layer by name or index.
  */
 export interface LayerHandleOptions {
     /**
-     * The layer name.
+     * The layer index to look up, optionally constrained by `osbLayer`.
      */
-    name: string;
+    index?: number | null;
     /**
-     * The standard osu! layer to assign when creating a custom layer. When
-     * omitted, standard layer names keep their matching layer and custom
-     * names default to `Foreground`.
+     * The layer name. When supplied without an index, the layer is created on
+     * first use.
+     */
+    name?: string | null;
+    /**
+     * The standard osu! layer to assign when creating a custom layer, or to
+     * constrain an index lookup to layers on that osu! layer. When omitted,
+     * standard layer names keep their matching layer and custom names default
+     * to `Foreground`.
      */
     osbLayer?: OsbLayer | null;
 }
 
 /** Type guard for {@link LayerHandleOptions}. */
 export function isLayerHandleOptions(value: unknown): value is LayerHandleOptions {
-    return typeof value === 'object' && value !== null && ('name' in value);
+    return typeof value === 'object' && value !== null && ('index' in value || 'name' in value || 'osbLayer' in value);
 }
 
 /**
@@ -3669,6 +3706,10 @@ export interface Line3dCreateOptions {
      * The texture size used for scale conversion.
      */
     bitmapSize?: number[] | null;
+    /**
+     * An optional line node name for generator lookups.
+     */
+    name?: string | null;
     /**
      * The line anchor origin id (`0..8`).
      */
@@ -4646,13 +4687,21 @@ export function isScene3dTimeRangeOptions(value: unknown): value is Scene3dTimeR
 }
 
 /**
- * A `Generator.createScene` request: the scene dimension.
+ * A `Generator.createScene` request: the scene dimension and optional metadata.
  */
 export interface SceneCreateOptions {
+    /**
+     * An optional scene selection index.
+     */
+    index?: number | null;
     /**
      * The dimension of the empty scene.
      */
     kind: SceneKind;
+    /**
+     * An optional scene name for generator lookups.
+     */
+    name?: string | null;
 }
 
 /** Type guard for {@link SceneCreateOptions}. */
@@ -5694,6 +5743,10 @@ export interface Triangle3dCreateOptions {
      * The texture size used for scale conversion.
      */
     bitmapSize?: number[] | null;
+    /**
+     * An optional triangle node name for generator lookups.
+     */
+    name?: string | null;
     /**
      * The triangle anchor origin id (`0..8`).
      */

@@ -64,6 +64,11 @@ public class GeneratorSpriteCreateRequest {
   @javax.annotation.Nonnull
   private SceneKind dimension;
 
+  public static final String SERIALIZED_NAME_NAME = "name";
+  @SerializedName(SERIALIZED_NAME_NAME)
+  @javax.annotation.Nullable
+  private String name;
+
   public static final String SERIALIZED_NAME_ORIGIN = "origin";
   @SerializedName(SERIALIZED_NAME_ORIGIN)
   @javax.annotation.Nullable
@@ -117,6 +122,25 @@ public class GeneratorSpriteCreateRequest {
 
   public void setDimension(@javax.annotation.Nonnull SceneKind dimension) {
     this.dimension = dimension;
+  }
+
+
+  public GeneratorSpriteCreateRequest name(@javax.annotation.Nullable String name) {
+    this.name = name;
+    return this;
+  }
+
+  /**
+   * An optional sprite node name for generator lookups.
+   * @return name
+   */
+  @javax.annotation.Nullable
+  public String getName() {
+    return name;
+  }
+
+  public void setName(@javax.annotation.Nullable String name) {
+    this.name = name;
   }
 
 
@@ -190,6 +214,7 @@ public class GeneratorSpriteCreateRequest {
     GeneratorSpriteCreateRequest generatorSpriteCreateRequest = (GeneratorSpriteCreateRequest) o;
     return Objects.equals(this.additive, generatorSpriteCreateRequest.additive) &&
         Objects.equals(this.dimension, generatorSpriteCreateRequest.dimension) &&
+        Objects.equals(this.name, generatorSpriteCreateRequest.name) &&
         Objects.equals(this.origin, generatorSpriteCreateRequest.origin) &&
         Objects.equals(this.origin3d, generatorSpriteCreateRequest.origin3d) &&
         Objects.equals(this.texturePath, generatorSpriteCreateRequest.texturePath);
@@ -201,7 +226,7 @@ public class GeneratorSpriteCreateRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(additive, dimension, origin, origin3d, texturePath);
+    return Objects.hash(additive, dimension, name, origin, origin3d, texturePath);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -217,6 +242,7 @@ public class GeneratorSpriteCreateRequest {
     sb.append("class GeneratorSpriteCreateRequest {\n");
     sb.append("    additive: ").append(toIndentedString(additive)).append("\n");
     sb.append("    dimension: ").append(toIndentedString(dimension)).append("\n");
+    sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    origin: ").append(toIndentedString(origin)).append("\n");
     sb.append("    origin3d: ").append(toIndentedString(origin3d)).append("\n");
     sb.append("    texturePath: ").append(toIndentedString(texturePath)).append("\n");
@@ -238,7 +264,7 @@ public class GeneratorSpriteCreateRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("additive", "dimension", "origin", "origin3d", "texturePath"));
+    openapiFields = new HashSet<String>(Arrays.asList("additive", "dimension", "name", "origin", "origin3d", "texturePath"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("dimension", "texturePath"));
@@ -274,6 +300,9 @@ public class GeneratorSpriteCreateRequest {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the required field `dimension`
       SceneKind.validateJsonElement(jsonObj.get("dimension"));
+      if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
+      }
       // validate the optional field `origin`
       if (jsonObj.get("origin") != null && !jsonObj.get("origin").isJsonNull()) {
         OsbOrigin.validateJsonElement(jsonObj.get("origin"));

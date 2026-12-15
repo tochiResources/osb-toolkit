@@ -258,7 +258,9 @@ Create a 2D or 3D camera reference value for use in a scene.
 
 ```ts
 createCamera(dimension: SceneKind): SceneCameraValue
-createCamera(dimension: SceneKind, kind: Camera3dKind | null): SceneCameraValue
+createCamera(dimension: SceneKind, index: number | null): SceneCameraValue
+createCamera(dimension: SceneKind, index: number | null, kind: Camera3dKind | null): SceneCameraValue
+createCamera(dimension: SceneKind, index: number | null, kind: Camera3dKind | null, name: string | null): SceneCameraValue
 createCamera(options: GeneratorCameraCreateOptions): SceneCameraValue
 ```
 
@@ -269,7 +271,9 @@ Create a 2D or 3D camera reference value for use in a scene.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `dimension` | `SceneKind` | yes | The scene dimension. |
+| `index` | `number | null` | no | An optional camera selection index. |
 | `kind` | `Camera3dKind | null` | no | The 3D projection kind (ignored for 2D cameras). |
+| `name` | `string | null` | no | An optional camera name for generator lookups. |
 
 ### `createGroup`
 
@@ -288,27 +292,6 @@ Create an anonymous nested child group beneath the specified parent layer or gro
 | --- | --- | --- | --- |
 | `parent` | `LayerHandle` | yes | The parent layer or group handle. |
 
-### `createLayer`
-
-Create a named layer with an optional osu! layer assignment and reject duplicate names.
-
-```ts
-createLayer(name: string): number
-createLayer(name: string, osbLayer: OsbLayer | null): number
-createLayer(options: LayerHandleOptions): number
-```
-
-**Options — `LayerHandleOptions`**
-
-Create or resolve a layer by name.
-
-| Property | Type | Required | Description |
-| --- | --- | --- | --- |
-| `name` | `string` | yes | The layer name. |
-| `osbLayer` | `OsbLayer | null` | no | The standard osu! layer to assign when creating a custom layer. When
-omitted, standard layer names keep their matching layer and custom
-names default to `Foreground`. |
-
 ### `createLine`
 
 Create a 3D line node referencing a line texture and optional thickness metadata.
@@ -316,7 +299,8 @@ Create a 3D line node referencing a line texture and optional thickness metadata
 ```ts
 createLine(texturePath: string): Node3dInput
 createLine(texturePath: string, bitmapSize: number[] | null): Node3dInput
-createLine(texturePath: string, bitmapSize: number[] | null, origin: number | null): Node3dInput
+createLine(texturePath: string, bitmapSize: number[] | null, name: string | null): Node3dInput
+createLine(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Node3dInput
 createLine(options: Line3dCreateOptions): Node3dInput
 ```
 
@@ -328,6 +312,7 @@ Create a 3D line node referencing a line texture with optional origin and bitmap
 | --- | --- | --- | --- |
 | `texturePath` | `string` | yes | The line texture path. |
 | `bitmapSize` | `number[] | null` | no | The texture size used for scale conversion. |
+| `name` | `string | null` | no | An optional line node name for generator lookups. |
 | `origin` | `number | null` | no | The line anchor origin id (`0..8`). |
 
 ### `createMesh`
@@ -375,16 +360,20 @@ Create an empty 2D or 3D scene value for building a baked storyboard.
 
 ```ts
 createScene(kind: SceneKind): SceneInput
+createScene(kind: SceneKind, index: number | null): SceneInput
+createScene(kind: SceneKind, index: number | null, name: string | null): SceneInput
 createScene(options: SceneCreateOptions): SceneInput
 ```
 
 **Options — `SceneCreateOptions`**
 
-A `Generator.createScene` request: the scene dimension.
+A `Generator.createScene` request: the scene dimension and optional metadata.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `kind` | `SceneKind` | yes | The dimension of the empty scene. |
+| `index` | `number | null` | no | An optional scene selection index. |
+| `name` | `string | null` | no | An optional scene name for generator lookups. |
 
 ### `createSprite`
 
@@ -393,8 +382,9 @@ Create a 2D or 3D sprite node value of the requested dimension.
 ```ts
 createSprite(dimension: SceneKind, texturePath: string): SceneNodeValue
 createSprite(dimension: SceneKind, texturePath: string, additive: boolean | null): SceneNodeValue
-createSprite(dimension: SceneKind, texturePath: string, additive: boolean | null, origin: OsbOrigin | null): SceneNodeValue
-createSprite(dimension: SceneKind, texturePath: string, additive: boolean | null, origin: OsbOrigin | null, origin3d: number | null): SceneNodeValue
+createSprite(dimension: SceneKind, texturePath: string, additive: boolean | null, name: string | null): SceneNodeValue
+createSprite(dimension: SceneKind, texturePath: string, additive: boolean | null, name: string | null, origin: OsbOrigin | null): SceneNodeValue
+createSprite(dimension: SceneKind, texturePath: string, additive: boolean | null, name: string | null, origin: OsbOrigin | null, origin3d: number | null): SceneNodeValue
 createSprite(options: GeneratorSpriteCreateOptions): SceneNodeValue
 ```
 
@@ -407,6 +397,7 @@ Create a 2D or 3D sprite node value of the requested dimension.
 | `dimension` | `SceneKind` | yes | The scene dimension. |
 | `texturePath` | `string` | yes | The sprite texture path. |
 | `additive` | `boolean | null` | no | Whether the sprite composites additively. |
+| `name` | `string | null` | no | An optional sprite node name for generator lookups. |
 | `origin` | `OsbOrigin | null` | no | The 2D anchor origin (used for `scene2d`). |
 | `origin3d` | `number | null` | no | The 3D anchor origin id (used for `scene3d`). |
 
@@ -437,7 +428,8 @@ Create a 3D triangle node referencing a triangle texture.
 ```ts
 createTriangle(texturePath: string): Node3dInput
 createTriangle(texturePath: string, bitmapSize: number[] | null): Node3dInput
-createTriangle(texturePath: string, bitmapSize: number[] | null, origin: number | null): Node3dInput
+createTriangle(texturePath: string, bitmapSize: number[] | null, name: string | null): Node3dInput
+createTriangle(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Node3dInput
 createTriangle(options: Triangle3dCreateOptions): Node3dInput
 ```
 
@@ -449,6 +441,7 @@ Create a 3D triangle node with optional texture, origin and bitmap size.
 | --- | --- | --- | --- |
 | `texturePath` | `string` | yes | The triangle texture path. |
 | `bitmapSize` | `number[] | null` | no | The texture size used for scale conversion. |
+| `name` | `string | null` | no | An optional triangle node name for generator lookups. |
 | `origin` | `number | null` | no | The triangle anchor origin id (`0..8`). |
 
 ### `createWorld`
@@ -532,6 +525,25 @@ A request carrying a single file path.
 | --- | --- | --- | --- |
 | `path` | `string` | yes | The input file path. |
 
+### `getCamera`
+
+Find a generator or scene camera by index or name.
+
+```ts
+getCamera(index: number): SceneCameraValue
+getCamera(name: string): SceneCameraValue
+getCamera(options: GeneratorObjectOptions): SceneCameraValue
+```
+
+**Options — `GeneratorObjectOptions`**
+
+Locate a generator layer, sprite, node, scene or camera by index or name.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `index` | `number | null` | no | The object index to look up. |
+| `name` | `string | null` | no | The object name to look up. Objects without a name never match. |
+
 ### `getFft`
 
 Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
@@ -589,24 +601,48 @@ Query the FFT frequency for an audio path or custom override.
 
 ### `getLayer`
 
-Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
+Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
 
 ```ts
 getLayer(name: string): number
 getLayer(name: string, osbLayer: OsbLayer | null): number
+getLayer(index: number): number
+getLayer(index: number, osbLayer: OsbLayer | null): number
 getLayer(options: LayerHandleOptions): number
 ```
 
 **Options — `LayerHandleOptions`**
 
-Create or resolve a layer by name.
+Resolve or create a layer by name or index.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `name` | `string` | yes | The layer name. |
-| `osbLayer` | `OsbLayer | null` | no | The standard osu! layer to assign when creating a custom layer. When
-omitted, standard layer names keep their matching layer and custom
-names default to `Foreground`. |
+| `name` | `string | null` | no | The layer name. When supplied without an index, the layer is created on
+first use. |
+| `osbLayer` | `OsbLayer | null` | no | The standard osu! layer to assign when creating a custom layer, or to
+constrain an index lookup to layers on that osu! layer. When omitted,
+standard layer names keep their matching layer and custom names default
+to `Foreground`. |
+| `index` | `number | null` | no | The layer index to look up, optionally constrained by `osbLayer`. |
+
+### `getLine`
+
+Find a created or scene-contained line node by index or name.
+
+```ts
+getLine(index: number): Node3dInput
+getLine(name: string): Node3dInput
+getLine(options: GeneratorObjectOptions): Node3dInput
+```
+
+**Options — `GeneratorObjectOptions`**
+
+Locate a generator layer, sprite, node, scene or camera by index or name.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `index` | `number | null` | no | The object index to look up. |
+| `name` | `string | null` | no | The object name to look up. Objects without a name never match. |
 
 ### `getMapsetBitmap`
 
@@ -625,6 +661,25 @@ A request carrying a single file path.
 | --- | --- | --- | --- |
 | `path` | `string` | yes | The input file path. |
 
+### `getMesh`
+
+Find a created or scene-contained mesh node by index or name.
+
+```ts
+getMesh(index: number): Node3dInput
+getMesh(name: string): Node3dInput
+getMesh(options: GeneratorObjectOptions): Node3dInput
+```
+
+**Options — `GeneratorObjectOptions`**
+
+Locate a generator layer, sprite, node, scene or camera by index or name.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `index` | `number | null` | no | The object index to look up. |
+| `name` | `string | null` | no | The object name to look up. Objects without a name never match. |
+
 ### `getProjectBitmap`
 
 Read image dimensions from a path relative to the project root.
@@ -641,6 +696,63 @@ A request carrying a single file path.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `path` | `string` | yes | The input file path. |
+
+### `getScene`
+
+Find a generator scene by index or name.
+
+```ts
+getScene(index: number): SceneInput
+getScene(name: string): SceneInput
+getScene(options: GeneratorObjectOptions): SceneInput
+```
+
+**Options — `GeneratorObjectOptions`**
+
+Locate a generator layer, sprite, node, scene or camera by index or name.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `index` | `number | null` | no | The object index to look up. |
+| `name` | `string | null` | no | The object name to look up. Objects without a name never match. |
+
+### `getSprite`
+
+Find a storyboard sprite by global index or name across all layers.
+
+```ts
+getSprite(index: number): Handle
+getSprite(name: string): Handle
+getSprite(options: GeneratorObjectOptions): Handle
+```
+
+**Options — `GeneratorObjectOptions`**
+
+Locate a generator layer, sprite, node, scene or camera by index or name.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `index` | `number | null` | no | The object index to look up. |
+| `name` | `string | null` | no | The object name to look up. Objects without a name never match. |
+
+### `getTriangle`
+
+Find a created or scene-contained triangle node by index or name.
+
+```ts
+getTriangle(index: number): Node3dInput
+getTriangle(name: string): Node3dInput
+getTriangle(options: GeneratorObjectOptions): Node3dInput
+```
+
+**Options — `GeneratorObjectOptions`**
+
+Locate a generator layer, sprite, node, scene or camera by index or name.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `index` | `number | null` | no | The object index to look up. |
+| `name` | `string | null` | no | The object name to look up. Objects without a name never match. |
 
 ### `hitObjects`
 
@@ -683,27 +795,6 @@ A request carrying a single file path.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `path` | `string` | yes | The input file path. |
-
-### `layerHandle`
-
-Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
-
-```ts
-layerHandle(name: string): number
-layerHandle(name: string, osbLayer: OsbLayer | null): number
-layerHandle(options: LayerHandleOptions): number
-```
-
-**Options — `LayerHandleOptions`**
-
-Create or resolve a layer by name.
-
-| Property | Type | Required | Description |
-| --- | --- | --- | --- |
-| `name` | `string` | yes | The layer name. |
-| `osbLayer` | `OsbLayer | null` | no | The standard osu! layer to assign when creating a custom layer. When
-omitted, standard layer names keep their matching layer and custom
-names default to `Foreground`. |
 
 ### `loadAudio`
 

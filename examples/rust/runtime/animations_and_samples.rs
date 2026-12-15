@@ -19,7 +19,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         let layer_id;
         let animation_id;
         {
-            let mut layer = sb.layer("Foreground")?;
+            let layer_handle = sb.get_layer("Foreground")?;
+            let mut layer = sb.group(layer_handle);
             layer_id = layer.handle().layer;
             let animation = layer.create_animation(
                 "sb/frame.png",

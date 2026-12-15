@@ -41,11 +41,22 @@ export class Line3d {
      *
      * @param texturePath The line texture path.
      * @param bitmapSize The texture size used for scale conversion.
+     * @param name An optional line node name for generator lookups.
+     *
+     * @returns A new 3D line node
+     */
+    async create(texturePath: string, bitmapSize: number[] | null, name: string | null): Promise<Node3dInput>;
+    /**
+     * Create a 3D line node referencing a line texture with optional origin and bitmap size.
+     *
+     * @param texturePath The line texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param name An optional line node name for generator lookups.
      * @param origin The line anchor origin id (`0..8`).
      *
      * @returns A new 3D line node
      */
-    async create(texturePath: string, bitmapSize: number[] | null, origin: number | null): Promise<Node3dInput>;
+    async create(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Promise<Node3dInput>;
     /**
      * Create a 3D line node referencing a line texture with optional origin and bitmap size.
      *
@@ -61,10 +72,10 @@ export class Line3d {
      *
      * @returns A new 3D line node
      */
-    async create(optionsOrTexturePath?: Line3dCreateOptions | string, bitmapSize?: number[] | null, origin?: number | null): Promise<Node3dInput> {
+    async create(optionsOrTexturePath?: Line3dCreateOptions | string, bitmapSize?: number[] | null, name?: string | null, origin?: number | null): Promise<Node3dInput> {
         const options: Line3dCreateOptions = isLine3dCreateOptions(optionsOrTexturePath)
             ? optionsOrTexturePath
-            : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, origin: origin } as Line3dCreateOptions);
+            : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, name: name, origin: origin } as Line3dCreateOptions);
         return this.api.create(options);
     }
 

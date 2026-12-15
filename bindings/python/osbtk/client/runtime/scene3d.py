@@ -254,12 +254,27 @@ class Scene3d:
         ...
 
     @overload
-    def create_line(self, texturePath: str, bitmapSize: Optional[List[float]], origin: Optional[int]) -> Node3dInput:
+    def create_line(self, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str]) -> Node3dInput:
         """Create a 3D line node for a scene with optional thickness and bitmap size.
 
         Args:
             texturePath: The line texture path.
             bitmapSize: The texture size used for scale conversion.
+            name: An optional line node name for generator lookups.
+
+        Returns:
+            A new 3D line node
+        """
+        ...
+
+    @overload
+    def create_line(self, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str], origin: Optional[int]) -> Node3dInput:
+        """Create a 3D line node for a scene with optional thickness and bitmap size.
+
+        Args:
+            texturePath: The line texture path.
+            bitmapSize: The texture size used for scale conversion.
+            name: An optional line node name for generator lookups.
             origin: The line anchor origin id (`0..8`).
 
         Returns:
@@ -411,12 +426,27 @@ class Scene3d:
         ...
 
     @overload
-    def create_triangle(self, texturePath: str, bitmapSize: Optional[List[float]], origin: Optional[int]) -> Node3dInput:
+    def create_triangle(self, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str]) -> Node3dInput:
         """Create a 3D triangle node for a scene with a texture path and optional origin.
 
         Args:
             texturePath: The triangle texture path.
             bitmapSize: The texture size used for scale conversion.
+            name: An optional triangle node name for generator lookups.
+
+        Returns:
+            A new 3D triangle node
+        """
+        ...
+
+    @overload
+    def create_triangle(self, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str], origin: Optional[int]) -> Node3dInput:
+        """Create a 3D triangle node for a scene with a texture path and optional origin.
+
+        Args:
+            texturePath: The triangle texture path.
+            bitmapSize: The texture size used for scale conversion.
+            name: An optional triangle node name for generator lookups.
             origin: The triangle anchor origin id (`0..8`).
 
         Returns:

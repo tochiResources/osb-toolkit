@@ -180,6 +180,7 @@ from osbtk.models.generator_context_info import GeneratorContextInfo
 from osbtk.models.generator_context_request import GeneratorContextRequest
 from osbtk.models.generator_group_request import GeneratorGroupRequest
 from osbtk.models.generator_node_create_request import GeneratorNodeCreateRequest
+from osbtk.models.generator_object_request import GeneratorObjectRequest
 from osbtk.models.generator_select_difficulty_request import GeneratorSelectDifficultyRequest
 from osbtk.models.generator_select_mapset_request import GeneratorSelectMapsetRequest
 from osbtk.models.generator_sprite_create_request import GeneratorSpriteCreateRequest

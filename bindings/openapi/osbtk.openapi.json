@@ -8533,38 +8533,6 @@
         "summary": "Create an anonymous nested child group beneath the specified parent layer or group."
       }
     },
-    "/runtime/Generator.createLayer": {
-      "post": {
-        "tags": [
-          "Generator"
-        ],
-        "description": "Create a named layer with an optional osu! layer assignment and reject duplicate names.",
-        "operationId": "Generator.createLayer",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/LayerHandleRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "The created layer handle",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LayerHandle"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Create a named layer with an optional osu! layer assignment and reject duplicate names."
-      }
-    },
     "/runtime/Generator.createLine": {
       "post": {
         "tags": [
@@ -8939,6 +8907,38 @@
         "summary": "Read image dimensions and metadata from an arbitrary file path."
       }
     },
+    "/runtime/Generator.getCamera": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "description": "Find a generator or scene camera by index or name.",
+        "operationId": "Generator.getCamera",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GeneratorObjectRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The matching camera value",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SceneCameraValue"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Find a generator or scene camera by index or name."
+      }
+    },
     "/runtime/Generator.getFft": {
       "post": {
         "tags": [
@@ -9008,7 +9008,7 @@
         "tags": [
           "Generator"
         ],
-        "description": "Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.",
+        "description": "Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.",
         "operationId": "Generator.getLayer",
         "requestBody": {
           "content": {
@@ -9032,7 +9032,39 @@
             }
           }
         },
-        "summary": "Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment."
+        "summary": "Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer."
+      }
+    },
+    "/runtime/Generator.getLine": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "description": "Find a created or scene-contained line node by index or name.",
+        "operationId": "Generator.getLine",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GeneratorObjectRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The matching line node",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node3dInput"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Find a created or scene-contained line node by index or name."
       }
     },
     "/runtime/Generator.getMapsetBitmap": {
@@ -9067,6 +9099,38 @@
         "summary": "Read image dimensions from a path relative to the mapset root."
       }
     },
+    "/runtime/Generator.getMesh": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "description": "Find a created or scene-contained mesh node by index or name.",
+        "operationId": "Generator.getMesh",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GeneratorObjectRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The matching mesh node",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node3dInput"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Find a created or scene-contained mesh node by index or name."
+      }
+    },
     "/runtime/Generator.getProjectBitmap": {
       "post": {
         "tags": [
@@ -9097,6 +9161,102 @@
           }
         },
         "summary": "Read image dimensions from a path relative to the project root."
+      }
+    },
+    "/runtime/Generator.getScene": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "description": "Find a generator scene by index or name.",
+        "operationId": "Generator.getScene",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GeneratorObjectRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The matching scene value",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/SceneInput"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Find a generator scene by index or name."
+      }
+    },
+    "/runtime/Generator.getSprite": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "description": "Find a storyboard sprite by global index or name across all layers.",
+        "operationId": "Generator.getSprite",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GeneratorObjectRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The matching sprite handle",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Handle"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Find a storyboard sprite by global index or name across all layers."
+      }
+    },
+    "/runtime/Generator.getTriangle": {
+      "post": {
+        "tags": [
+          "Generator"
+        ],
+        "description": "Find a created or scene-contained triangle node by index or name.",
+        "operationId": "Generator.getTriangle",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/GeneratorObjectRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The matching triangle node",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node3dInput"
+                }
+              }
+            }
+          }
+        },
+        "summary": "Find a created or scene-contained triangle node by index or name."
       }
     },
     "/runtime/Generator.hitObjects": {
@@ -9183,38 +9343,6 @@
           }
         },
         "summary": "Return whether a path is registered as a generator dependency."
-      }
-    },
-    "/runtime/Generator.layerHandle": {
-      "post": {
-        "tags": [
-          "Generator"
-        ],
-        "description": "Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.",
-        "operationId": "Generator.layerHandle",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/LayerHandleRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "description": "The resolved layer handle",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/LayerHandle"
-                }
-              }
-            }
-          }
-        },
-        "summary": "Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment."
       }
     },
     "/runtime/Generator.loadAudio": {
@@ -16963,6 +17091,14 @@
             "$ref": "#/components/schemas/SceneKind",
             "description": "The scene dimension."
           },
+          "index": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "An optional camera selection index."
+          },
           "kind": {
             "oneOf": [
               {
@@ -16974,6 +17110,13 @@
               }
             ],
             "description": "The 3D projection kind (ignored for 2D cameras)."
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "An optional camera name for generator lookups."
           }
         }
       },
@@ -17152,6 +17295,27 @@
           }
         }
       },
+      "GeneratorObjectRequest": {
+        "type": "object",
+        "description": "Locate a generator layer, sprite, node, scene or camera by index or name.",
+        "properties": {
+          "index": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The object index to look up.",
+            "minimum": 0
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The object name to look up. Objects without a name never match."
+          }
+        }
+      },
       "GeneratorSelectDifficultyRequest": {
         "type": "object",
         "description": "A generator runtime difficulty selection request.",
@@ -17219,6 +17383,13 @@
           "dimension": {
             "$ref": "#/components/schemas/SceneKind",
             "description": "The scene dimension."
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "An optional sprite node name for generator lookups."
           },
           "origin": {
             "oneOf": [
@@ -19916,26 +20087,34 @@
       },
       "LayerHandleRequest": {
         "type": "object",
-        "description": "Create or resolve a layer by name.",
-        "required": [
-          "name"
-        ],
+        "description": "Resolve or create a layer by name or index.",
         "properties": {
+          "index": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "description": "The layer index to look up, optionally constrained by `osbLayer`.",
+            "minimum": 0
+          },
           "name": {
-            "type": "string",
-            "description": "The layer name."
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "The layer name. When supplied without an index, the layer is created on\nfirst use."
           },
           "osbLayer": {
             "oneOf": [
               {
                 "$ref": "#/components/schemas/OsbLayer",
-                "description": "The standard osu! layer to assign when creating a custom layer. When\nomitted, standard layer names keep their matching layer and custom\nnames default to `Foreground`."
+                "description": "The standard osu! layer to assign when creating a custom layer, or to\nconstrain an index lookup to layers on that osu! layer. When omitted,\nstandard layer names keep their matching layer and custom names default\nto `Foreground`."
               },
               {
                 "type": "null"
               }
             ],
-            "description": "The standard osu! layer to assign when creating a custom layer. When\nomitted, standard layer names keep their matching layer and custom\nnames default to `Foreground`."
+            "description": "The standard osu! layer to assign when creating a custom layer, or to\nconstrain an index lookup to layers on that osu! layer. When omitted,\nstandard layer names keep their matching layer and custom names default\nto `Foreground`."
           }
         }
       },
@@ -20066,6 +20245,13 @@
               "format": "double"
             },
             "description": "The texture size used for scale conversion."
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "An optional line node name for generator lookups."
           },
           "origin": {
             "type": [
@@ -23194,14 +23380,29 @@
       },
       "SceneCreateRequest": {
         "type": "object",
-        "description": "A `Generator.createScene` request: the scene dimension.",
+        "description": "A `Generator.createScene` request: the scene dimension and optional metadata.",
         "required": [
           "kind"
         ],
         "properties": {
+          "index": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int64",
+            "description": "An optional scene selection index."
+          },
           "kind": {
             "$ref": "#/components/schemas/SceneKind",
             "description": "The dimension of the empty scene."
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "An optional scene name for generator lookups."
           }
         }
       },
@@ -26664,6 +26865,13 @@
               "format": "double"
             },
             "description": "The texture size used for scale conversion."
+          },
+          "name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "An optional triangle node name for generator lookups."
           },
           "origin": {
             "type": [

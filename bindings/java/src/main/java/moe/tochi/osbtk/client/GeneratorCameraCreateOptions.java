@@ -13,13 +13,23 @@ public final class GeneratorCameraCreateOptions {
      */
     public final SceneKind dimension;
     /**
+     * An optional camera selection index.
+     */
+    public final Long index;
+    /**
      * The 3D projection kind (ignored for 2D cameras).
      */
     public final Camera3dKind kind;
+    /**
+     * An optional camera name for generator lookups.
+     */
+    public final String name;
 
     private GeneratorCameraCreateOptions(Builder builder) {
         this.dimension = builder.dimension;
+        this.index = builder.index;
         this.kind = builder.kind;
+        this.name = builder.name;
     }
 
     /**
@@ -36,7 +46,9 @@ public final class GeneratorCameraCreateOptions {
      */
     public static final class Builder {
         private SceneKind dimension;
+        private Long index;
         private Camera3dKind kind;
+        private String name;
 
         /**
          * The scene dimension.
@@ -47,10 +59,26 @@ public final class GeneratorCameraCreateOptions {
         }
 
         /**
+         * An optional camera selection index.
+         */
+        public Builder index(Long value) {
+            this.index = value;
+            return this;
+        }
+
+        /**
          * The 3D projection kind (ignored for 2D cameras).
          */
         public Builder kind(Camera3dKind value) {
             this.kind = value;
+            return this;
+        }
+
+        /**
+         * An optional camera name for generator lookups.
+         */
+        public Builder name(String value) {
+            this.name = value;
             return this;
         }
 

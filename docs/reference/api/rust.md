@@ -19,7 +19,7 @@ use osb_sdk::osb_client::*;
 use osb_sdk::models;
 
 let storyboard = osb_sdk::osb_client::create_storyboard(|sb| {
-    let mut layer = sb.layer("Foreground")?;
+    let mut layer = sb.get_layer("Foreground")?;
     let mut sprite = layer.create_sprite(CreateSpriteOptions {
         path: "sb/dot.png".to_string(),
         origin: models::OsbOrigin::Centre,

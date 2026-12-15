@@ -24,6 +24,10 @@ export interface Line3dCreateRequest {
      */
     bitmapSize?: Array<number> | null;
     /**
+     * An optional line node name for generator lookups.
+     */
+    name?: string | null;
+    /**
      * The line anchor origin id (`0..8`).
      */
     origin?: number | null;
@@ -58,6 +62,7 @@ export function Line3dCreateRequestFromJSONTyped(json: any, ignoreDiscriminator:
     return {
         
         'bitmapSize': json['bitmapSize'] === undefined ? undefined : json['bitmapSize'] === null ? null : json['bitmapSize'],
+        'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
         'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : json['origin'],
         'texturePath': json['texturePath'],
     };
@@ -81,6 +86,7 @@ export function Line3dCreateRequestToJSONTyped(value?: Line3dCreateRequest | nul
     return {
         
         'bitmapSize': value['bitmapSize'],
+        'name': value['name'],
         'origin': value['origin'],
         'texturePath': value['texturePath'],
     };

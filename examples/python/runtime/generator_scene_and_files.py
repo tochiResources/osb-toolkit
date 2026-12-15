@@ -41,14 +41,14 @@ def main() -> None:
             )
         )
         generated = generator.generate()
-        layer_handle = generator.layer_handle("Foreground")
+        layer_handle = generator.get_layer("Foreground")
         group_handle = generator.create_group(
             GeneratorGroupOptions(parent=LayerHandle(layer=layer_handle))
         )
-        created_layer = generator.create_layer(
+        created_layer = generator.get_layer(
             LayerHandleOptions(name="Lyrics", osbLayer=OsbLayer.OVERLAY)
         )
-        got_layer = generator.get_layer(LayerHandleOptions(name="Lyrics"))
+        got_layer = generator.get_layer(created_layer)
         imported = generator.import_osb(
             TextOptions(
                 text='[Events]\nSprite,Foreground,Centre,"sb/dot.png",320,240\n F,0,0,100,0,1\n'

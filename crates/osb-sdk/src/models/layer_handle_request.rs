@@ -11,13 +11,26 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// LayerHandleRequest : Create or resolve a layer by name.
+/// LayerHandleRequest : Resolve or create a layer by name or index.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct LayerHandleRequest {
-    /// The layer name.
-    #[serde(rename = "name")]
-    pub name: String,
-    /// The standard osu! layer to assign when creating a custom layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.
+    /// The layer index to look up, optionally constrained by `osbLayer`.
+    #[serde(
+        rename = "index",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub index: Option<Option<i32>>,
+    /// The layer name. When supplied without an index, the layer is created on first use.
+    #[serde(
+        rename = "name",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub name: Option<Option<String>>,
+    /// The standard osu! layer to assign when creating a custom layer, or to constrain an index lookup to layers on that osu! layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.
     #[serde(
         rename = "osbLayer",
         default,
@@ -28,10 +41,11 @@ pub struct LayerHandleRequest {
 }
 
 impl LayerHandleRequest {
-    /// Create or resolve a layer by name.
-    pub fn new(name: String) -> LayerHandleRequest {
+    /// Resolve or create a layer by name or index.
+    pub fn new() -> LayerHandleRequest {
         LayerHandleRequest {
-            name,
+            index: None,
+            name: None,
             osb_layer: None,
         }
     }

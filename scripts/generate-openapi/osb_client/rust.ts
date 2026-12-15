@@ -284,26 +284,61 @@ function rustOsbRuntimeBody(tag: string, op: Operation): string {
       return 'self.sb.exec(json!({ "op": "Generator.controlPointAt", "time": options.time }))';
     case 'Generator.importOsb':
       return 'let result: models::ImportOsbResult = self.sb.exec(json!({ "op": "Generator.importOsb", "text": options.text }))?;\n        Ok(result.sprite_count)';
-    case 'Generator.createLayer':
-      return [
-        'let mut request = json!({ "op": "Generator.createLayer", "name": options.name });',
-        'if let Some(osb_layer) = options.osb_layer { request["osbLayer"] = json!(osb_layer); }',
-        'let result: models::LayerHandle = self.sb.exec(request)?;',
-        'Ok(result.layer)',
-      ].join('\n');
     case 'Generator.getLayer':
       return [
-        'let mut request = json!({ "op": "Generator.getLayer", "name": options.name });',
+        'let mut request = json!({ "op": "Generator.getLayer" });',
+        'if let Some(name) = options.name { request["name"] = json!(name); }',
+        'if let Some(index) = options.index { request["index"] = json!(index); }',
         'if let Some(osb_layer) = options.osb_layer { request["osbLayer"] = json!(osb_layer); }',
         'let result: models::LayerHandle = self.sb.exec(request)?;',
         'Ok(result.layer)',
       ].join('\n');
-    case 'Generator.layerHandle':
+    case 'Generator.audioDuration':
       return [
-        'let mut request = json!({ "op": "Generator.layerHandle", "name": options.name });',
-        'if let Some(osb_layer) = options.osb_layer { request["osbLayer"] = json!(osb_layer); }',
-        'let result: models::LayerHandle = self.sb.exec(request)?;',
-        'Ok(result.layer)',
+        'let result: models::AudioDurationResult = self.sb.exec(json!({ "op": "Generator.audioDuration" }))?;',
+        'Ok(result.audio_duration)',
+      ].join('\n');
+    case 'Generator.getCamera':
+      return [
+        'let mut request = json!({ "op": "Generator.getCamera" });',
+        'if let Some(index) = options.index { request["index"] = json!(index); }',
+        'if let Some(name) = options.name { request["name"] = json!(name); }',
+        'self.sb.exec(request)',
+      ].join('\n');
+    case 'Generator.getLine':
+      return [
+        'let mut request = json!({ "op": "Generator.getLine" });',
+        'if let Some(index) = options.index { request["index"] = json!(index); }',
+        'if let Some(name) = options.name { request["name"] = json!(name); }',
+        'self.sb.exec(request)',
+      ].join('\n');
+    case 'Generator.getMesh':
+      return [
+        'let mut request = json!({ "op": "Generator.getMesh" });',
+        'if let Some(index) = options.index { request["index"] = json!(index); }',
+        'if let Some(name) = options.name { request["name"] = json!(name); }',
+        'self.sb.exec(request)',
+      ].join('\n');
+    case 'Generator.getScene':
+      return [
+        'let mut request = json!({ "op": "Generator.getScene" });',
+        'if let Some(index) = options.index { request["index"] = json!(index); }',
+        'if let Some(name) = options.name { request["name"] = json!(name); }',
+        'self.sb.exec(request)',
+      ].join('\n');
+    case 'Generator.getSprite':
+      return [
+        'let mut request = json!({ "op": "Generator.getSprite" });',
+        'if let Some(index) = options.index { request["index"] = json!(index); }',
+        'if let Some(name) = options.name { request["name"] = json!(name); }',
+        'self.sb.exec(request)',
+      ].join('\n');
+    case 'Generator.getTriangle':
+      return [
+        'let mut request = json!({ "op": "Generator.getTriangle" });',
+        'if let Some(index) = options.index { request["index"] = json!(index); }',
+        'if let Some(name) = options.name { request["name"] = json!(name); }',
+        'self.sb.exec(request)',
       ].join('\n');
     case 'Generator.loadBeatmap':
       return 'self.sb.exec(json!({ "op": "Generator.loadBeatmap", "text": options.text }))';
@@ -782,37 +817,23 @@ impl OsbRuntime {
         }
     }
 
-    /// Resolves (or creates) a layer by name and binds its handle.
-    pub fn layer(&mut self, name: &str) -> Result<Layer<'_>, Error> {
-        let handle = self.inner.layer_handle(name)?;
+    /// Resolves (or creates) a layer by name or index and binds its handle.
+    pub fn get_layer<L: crate::IntoLayerLookup>(&mut self, key: L) -> Result<Layer<'_>, Error> {
+        let handle = self.inner.get_layer(key)?;
         Ok(Layer {
             sb: &mut self.inner,
             handle,
         })
     }
 
-    /// Resolves (or creates) a layer by name with an optional osu! layer
-    /// assignment and binds its handle.
-    pub fn layer_with_osb_layer(
+    /// Resolves (or creates) a layer by name or index with an optional osu!
+    /// layer assignment or filter, and binds its handle.
+    pub fn get_layer_with_osb_layer<L: crate::IntoLayerLookup>(
         &mut self,
-        name: &str,
+        key: L,
         osb_layer: Option<models::OsbLayer>,
     ) -> Result<Layer<'_>, Error> {
-        let handle = self.inner.layer_handle_with_osb_layer(name, osb_layer)?;
-        Ok(Layer {
-            sb: &mut self.inner,
-            handle,
-        })
-    }
-
-    /// Creates a new named layer assigned to an osu! layer, failing on
-    /// duplicate layer names, and binds its handle.
-    pub fn create_layer(
-        &mut self,
-        name: &str,
-        osb_layer: Option<models::OsbLayer>,
-    ) -> Result<Layer<'_>, Error> {
-        let handle = self.inner.create_layer(name, osb_layer)?;
+        let handle = self.inner.get_layer_with_osb_layer(key, osb_layer)?;
         Ok(Layer {
             sb: &mut self.inner,
             handle,

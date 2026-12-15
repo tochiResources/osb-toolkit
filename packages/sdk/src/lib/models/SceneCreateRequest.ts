@@ -22,15 +22,23 @@ import {
 } from './SceneKind';
 
 /**
- * A `Generator.createScene` request: the scene dimension.
+ * A `Generator.createScene` request: the scene dimension and optional metadata.
  * @export
  * @interface SceneCreateRequest
  */
 export interface SceneCreateRequest {
     /**
+     * An optional scene selection index.
+     */
+    index?: number | null;
+    /**
      * The dimension of the empty scene.
      */
     kind: SceneKind;
+    /**
+     * An optional scene name for generator lookups.
+     */
+    name?: string | null;
 }
 
 
@@ -59,7 +67,9 @@ export function SceneCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: 
     }
     return {
         
+        'index': json['index'] === undefined ? undefined : json['index'] === null ? null : json['index'],
         'kind': SceneKindFromJSON(json['kind']),
+        'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
     };
 }
 
@@ -80,7 +90,9 @@ export function SceneCreateRequestToJSONTyped(value?: SceneCreateRequest | null,
 
     return {
         
+        'index': value['index'],
         'kind': SceneKindToJSON(value['kind']),
+        'name': value['name'],
     };
 }
 

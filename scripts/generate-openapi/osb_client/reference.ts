@@ -151,7 +151,7 @@ use osb_sdk::osb_client::*;
 use osb_sdk::models;
 
 let storyboard = osb_sdk::osb_client::create_storyboard(|sb| {
-    let mut layer = sb.layer("Foreground")?;
+    let mut layer = sb.get_layer("Foreground")?;
     let mut sprite = layer.create_sprite(CreateSpriteOptions {
         path: "sb/dot.png".to_string(),
         origin: models::OsbOrigin::Centre,
@@ -183,7 +183,7 @@ const cppDoc = `# C++ osb_client header
   \`ImageGen\`, \`Media\`, \`Scene3d\`, \`Helpers\`) are members of
   \`osbtk::osb_client::Client\`.
 - \`osbtk::osb_client::OsbRuntime\` owns an \`sdk::OsbRuntime\` and exposes \`generator()\`,
-  \`audio()\`, \`layer(name)\` and \`sprite(layer, sprite)\`.
+  \`audio()\`, \`get_layer(name|index)\` and \`sprite(layer, sprite)\`.
 - Complex request options are typed structs (\`ImageOptions\`, \`Shape\`,
   \`RgbaColor\`, \`ExtractFramesOptions\`, ...). Only the contract's free-form
   values stay JSON strings (command \`start_json\`/\`end_json\`, helper
@@ -196,7 +196,7 @@ const cppDoc = `# C++ osb_client header
 \`\`\`cpp
 osbtk::Library library(path);
 osbtk::osb_client::create_storyboard(library, [](osbtk::osb_client::OsbRuntime& sb) {
-    osbtk::osb_client::Layer layer = sb.layer("Foreground");
+    osbtk::osb_client::Layer layer = sb.get_layer("Foreground");
     osbtk::osb_client::Sprite sprite =
         layer.create_sprite({"sb/dot.png", osbtk::sdk::OsbOrigin::Centre});
     sprite.command(
@@ -258,7 +258,29 @@ export function emitOsbClientDocs(): void {
       const option = optionFor(contract, op);
       const result = tsResultType(tag, op);
       const signatures: string[] = [];
-      if (tag === 'Layer' && op.body === 'HandleRequest') {
+      const generatorObjectGetter = new Set([
+        'getSprite',
+        'getLine',
+        'getTriangle',
+        'getMesh',
+        'getScene',
+        'getCamera',
+      ]);
+      if (tag === 'Generator' && op.name === 'getLayer') {
+        signatures.push(
+          `getLayer(name: string): ${result}`,
+          `getLayer(name: string, osbLayer: OsbLayer | null): ${result}`,
+          `getLayer(index: number): ${result}`,
+          `getLayer(index: number, osbLayer: OsbLayer | null): ${result}`,
+          `getLayer(options: LayerHandleOptions): ${result}`
+        );
+      } else if (tag === 'Generator' && generatorObjectGetter.has(op.name)) {
+        signatures.push(
+          `${op.name}(index: number): ${result}`,
+          `${op.name}(name: string): ${result}`,
+          `${op.name}(options: GeneratorObjectOptions): ${result}`
+        );
+      } else if (tag === 'Layer' && op.body === 'HandleRequest') {
         signatures.push(`${op.name}(sprite: number): ${result}`);
       } else if (option && option.properties.length > 0) {
         const order = orderedProperties(option);

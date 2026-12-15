@@ -46,12 +46,27 @@ class Triangle3d:
         ...
 
     @overload
-    def create(self, texturePath: str, bitmapSize: Optional[List[float]], origin: Optional[int]) -> Node3dInput:
+    def create(self, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str]) -> Node3dInput:
         """Create a 3D triangle node with optional texture, origin and bitmap size.
 
         Args:
             texturePath: The triangle texture path.
             bitmapSize: The texture size used for scale conversion.
+            name: An optional triangle node name for generator lookups.
+
+        Returns:
+            A new 3D triangle node
+        """
+        ...
+
+    @overload
+    def create(self, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str], origin: Optional[int]) -> Node3dInput:
+        """Create a 3D triangle node with optional texture, origin and bitmap size.
+
+        Args:
+            texturePath: The triangle texture path.
+            bitmapSize: The texture size used for scale conversion.
+            name: An optional triangle node name for generator lookups.
             origin: The triangle anchor origin id (`0..8`).
 
         Returns:

@@ -60,7 +60,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 .map_err(|error| error.to_string())
         });
         let audio_duration_summary = if audio_duration.is_ok() {
-            json!(sb.audio_duration()?)
+            let result: AudioDurationResult =
+                sb.exec(json!({ "op": "Generator.audioDuration" }))?;
+            json!(result.audio_duration)
         } else {
             json!(describe(&audio_duration))
         };

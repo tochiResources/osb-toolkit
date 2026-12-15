@@ -28,9 +28,9 @@ public final class AnimationsAndSamples {
                 sb -> {
                     Layer foreground =
                             new Layer(
-                                    sb.layer(),
+                                    sb.layerApi(),
                                     sb.sprite(),
-                                    sb.generator().layerHandle("Foreground"));
+                                    sb.generator().getLayer("Foreground"));
 
                     Animation animation =
                             foreground.createAnimation(

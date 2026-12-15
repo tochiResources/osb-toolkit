@@ -780,6 +780,39 @@ impl Storyboard {
 
     // -- iteration ----------------------------------------------------------
 
+    /// The layers in draw order with their handles (each top-level layer
+    /// followed by its nested layers).
+    pub fn layer_handles(&self) -> Vec<(LayerHandle, &Layer)> {
+        self.draw_order()
+            .into_iter()
+            .map(|id| (LayerHandle(id), &self.layers[id]))
+            .collect()
+    }
+
+    /// The sprites across every layer in draw order with their handles.
+    pub fn sprite_handles(&self) -> Vec<(SpriteHandle, &OsbSprite)> {
+        let mut sprites = Vec::new();
+        for (handle, layer) in self.layer_handles() {
+            for (index, sprite) in layer.sprites().iter().enumerate() {
+                sprites.push((
+                    SpriteHandle {
+                        layer: handle.0,
+                        sprite: index,
+                    },
+                    sprite,
+                ));
+            }
+        }
+        sprites
+    }
+
+    /// Borrows a layer by its handle, or `None` when the handle is stale.
+    pub fn layer_by_handle(&self, handle: LayerHandle) -> Option<&Layer> {
+        self.layers
+            .get(handle.0)
+            .filter(|layer| !layer.identifier().is_empty() || layer.is_group())
+    }
+
     /// The layers in draw order (each top-level layer followed by its nested
     /// layers).
     pub fn layers(&self) -> impl Iterator<Item = &Layer> {

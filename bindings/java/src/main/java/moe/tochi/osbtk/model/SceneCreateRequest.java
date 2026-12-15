@@ -22,6 +22,7 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
 import moe.tochi.osbtk.model.SceneKind;
+import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -48,17 +49,46 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A &#x60;Generator.createScene&#x60; request: the scene dimension.
+ * A &#x60;Generator.createScene&#x60; request: the scene dimension and optional metadata.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class SceneCreateRequest {
+  public static final String SERIALIZED_NAME_INDEX = "index";
+  @SerializedName(SERIALIZED_NAME_INDEX)
+  @javax.annotation.Nullable
+  private Long index;
+
   public static final String SERIALIZED_NAME_KIND = "kind";
   @SerializedName(SERIALIZED_NAME_KIND)
   @javax.annotation.Nonnull
   private SceneKind kind;
 
+  public static final String SERIALIZED_NAME_NAME = "name";
+  @SerializedName(SERIALIZED_NAME_NAME)
+  @javax.annotation.Nullable
+  private String name;
+
   public SceneCreateRequest() {
   }
+
+  public SceneCreateRequest index(@javax.annotation.Nullable Long index) {
+    this.index = index;
+    return this;
+  }
+
+  /**
+   * An optional scene selection index.
+   * @return index
+   */
+  @javax.annotation.Nullable
+  public Long getIndex() {
+    return index;
+  }
+
+  public void setIndex(@javax.annotation.Nullable Long index) {
+    this.index = index;
+  }
+
 
   public SceneCreateRequest kind(@javax.annotation.Nonnull SceneKind kind) {
     this.kind = kind;
@@ -79,6 +109,25 @@ public class SceneCreateRequest {
   }
 
 
+  public SceneCreateRequest name(@javax.annotation.Nullable String name) {
+    this.name = name;
+    return this;
+  }
+
+  /**
+   * An optional scene name for generator lookups.
+   * @return name
+   */
+  @javax.annotation.Nullable
+  public String getName() {
+    return name;
+  }
+
+  public void setName(@javax.annotation.Nullable String name) {
+    this.name = name;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -89,19 +138,34 @@ public class SceneCreateRequest {
       return false;
     }
     SceneCreateRequest sceneCreateRequest = (SceneCreateRequest) o;
-    return Objects.equals(this.kind, sceneCreateRequest.kind);
+    return Objects.equals(this.index, sceneCreateRequest.index) &&
+        Objects.equals(this.kind, sceneCreateRequest.kind) &&
+        Objects.equals(this.name, sceneCreateRequest.name);
+  }
+
+  private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
+    return a == b || (a != null && b != null && a.isPresent() && b.isPresent() && Objects.deepEquals(a.get(), b.get()));
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(kind);
+    return Objects.hash(index, kind, name);
+  }
+
+  private static <T> int hashCodeNullable(JsonNullable<T> a) {
+    if (a == null) {
+      return 1;
+    }
+    return a.isPresent() ? Arrays.deepHashCode(new Object[]{a.get()}) : 31;
   }
 
   @Override
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class SceneCreateRequest {\n");
+    sb.append("    index: ").append(toIndentedString(index)).append("\n");
     sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
+    sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -120,7 +184,7 @@ public class SceneCreateRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("kind"));
+    openapiFields = new HashSet<String>(Arrays.asList("index", "kind", "name"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("kind"));
@@ -156,6 +220,9 @@ public class SceneCreateRequest {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the required field `kind`
       SceneKind.validateJsonElement(jsonObj.get("kind"));
+      if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
+      }
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

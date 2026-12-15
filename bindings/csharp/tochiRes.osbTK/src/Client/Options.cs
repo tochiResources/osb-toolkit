@@ -2244,9 +2244,19 @@ public sealed class GeneratorCameraCreateOptions
     public SceneKind Dimension { get; set; }
 
     /// <summary>
+    /// An optional camera selection index.
+    /// </summary>
+    public int? Index { get; set; }
+
+    /// <summary>
     /// The 3D projection kind (ignored for 2D cameras).
     /// </summary>
     public Camera3dKind? Kind { get; set; }
+
+    /// <summary>
+    /// An optional camera name for generator lookups.
+    /// </summary>
+    public string Name { get; set; }
 }
 
 /// <summary>
@@ -2323,6 +2333,22 @@ public sealed class GeneratorNodeCreateOptions
 }
 
 /// <summary>
+/// Locate a generator layer, sprite, node, scene or camera by index or name.
+/// </summary>
+public sealed class GeneratorObjectOptions
+{
+    /// <summary>
+    /// The object index to look up.
+    /// </summary>
+    public int? Index { get; set; }
+
+    /// <summary>
+    /// The object name to look up. Objects without a name never match.
+    /// </summary>
+    public string Name { get; set; }
+}
+
+/// <summary>
 /// A generator runtime difficulty selection request.
 /// </summary>
 public sealed class GeneratorSelectDifficultyOptions
@@ -2373,6 +2399,11 @@ public sealed class GeneratorSpriteCreateOptions
     /// The scene dimension.
     /// </summary>
     public SceneKind Dimension { get; set; }
+
+    /// <summary>
+    /// An optional sprite node name for generator lookups.
+    /// </summary>
+    public string Name { get; set; }
 
     /// <summary>
     /// The 2D anchor origin (used for `scene2d`).
@@ -3359,19 +3390,26 @@ public sealed class KeyframeStaggerOptions
 }
 
 /// <summary>
-/// Create or resolve a layer by name.
+/// Resolve or create a layer by name or index.
 /// </summary>
 public sealed class LayerHandleOptions
 {
     /// <summary>
-    /// The layer name.
+    /// The layer index to look up, optionally constrained by `osbLayer`.
+    /// </summary>
+    public int? Index { get; set; }
+
+    /// <summary>
+    /// The layer name. When supplied without an index, the layer is created on
+    /// first use.
     /// </summary>
     public string Name { get; set; }
 
     /// <summary>
-    /// The standard osu! layer to assign when creating a custom layer. When
-    /// omitted, standard layer names keep their matching layer and custom
-    /// names default to `Foreground`.
+    /// The standard osu! layer to assign when creating a custom layer, or to
+    /// constrain an index lookup to layers on that osu! layer. When omitted,
+    /// standard layer names keep their matching layer and custom names default
+    /// to `Foreground`.
     /// </summary>
     public OsbLayer? OsbLayer { get; set; }
 }
@@ -3406,6 +3444,11 @@ public sealed class Line3dCreateOptions
     /// The texture size used for scale conversion.
     /// </summary>
     public List<double> BitmapSize { get; set; }
+
+    /// <summary>
+    /// An optional line node name for generator lookups.
+    /// </summary>
+    public string Name { get; set; }
 
     /// <summary>
     /// The line anchor origin id (`0..8`).
@@ -4256,14 +4299,24 @@ public sealed class Scene3dTimeRangeOptions
 }
 
 /// <summary>
-/// A `Generator.createScene` request: the scene dimension.
+/// A `Generator.createScene` request: the scene dimension and optional metadata.
 /// </summary>
 public sealed class SceneCreateOptions
 {
     /// <summary>
+    /// An optional scene selection index.
+    /// </summary>
+    public int? Index { get; set; }
+
+    /// <summary>
     /// The dimension of the empty scene.
     /// </summary>
     public SceneKind Kind { get; set; }
+
+    /// <summary>
+    /// An optional scene name for generator lookups.
+    /// </summary>
+    public string Name { get; set; }
 }
 
 /// <summary>
@@ -5201,6 +5254,11 @@ public sealed class Triangle3dCreateOptions
     /// The texture size used for scale conversion.
     /// </summary>
     public List<double> BitmapSize { get; set; }
+
+    /// <summary>
+    /// An optional triangle node name for generator lookups.
+    /// </summary>
+    public string Name { get; set; }
 
     /// <summary>
     /// The triangle anchor origin id (`0..8`).

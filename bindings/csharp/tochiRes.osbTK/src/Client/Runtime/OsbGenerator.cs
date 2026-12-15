@@ -381,17 +381,38 @@ public sealed class OsbGenerator
     /// Create a 2D or 3D camera reference value for use in a scene.
     /// </summary>
     /// <param name="Dimension">The scene dimension.</param>
+    /// <param name="Index">An optional camera selection index.</param>
+    /// <returns>A new 2D or 3D camera value</returns>
+    public Model.SceneCameraValue CreateCamera(Model.SceneKind Dimension, int? Index) =>
+        this.CreateCamera(new GeneratorCameraCreateOptions { Dimension = Dimension, Index = Index });
+
+    /// <summary>
+    /// Create a 2D or 3D camera reference value for use in a scene.
+    /// </summary>
+    /// <param name="Dimension">The scene dimension.</param>
+    /// <param name="Index">An optional camera selection index.</param>
     /// <param name="Kind">The 3D projection kind (ignored for 2D cameras).</param>
     /// <returns>A new 2D or 3D camera value</returns>
-    public Model.SceneCameraValue CreateCamera(Model.SceneKind Dimension, Model.Camera3dKind? Kind) =>
-        this.CreateCamera(new GeneratorCameraCreateOptions { Dimension = Dimension, Kind = Kind });
+    public Model.SceneCameraValue CreateCamera(Model.SceneKind Dimension, int? Index, Model.Camera3dKind? Kind) =>
+        this.CreateCamera(new GeneratorCameraCreateOptions { Dimension = Dimension, Index = Index, Kind = Kind });
+
+    /// <summary>
+    /// Create a 2D or 3D camera reference value for use in a scene.
+    /// </summary>
+    /// <param name="Dimension">The scene dimension.</param>
+    /// <param name="Index">An optional camera selection index.</param>
+    /// <param name="Kind">The 3D projection kind (ignored for 2D cameras).</param>
+    /// <param name="Name">An optional camera name for generator lookups.</param>
+    /// <returns>A new 2D or 3D camera value</returns>
+    public Model.SceneCameraValue CreateCamera(Model.SceneKind Dimension, int? Index, Model.Camera3dKind? Kind, string Name) =>
+        this.CreateCamera(new GeneratorCameraCreateOptions { Dimension = Dimension, Index = Index, Kind = Kind, Name = Name });
 
     /// <summary>
     /// Create a 2D or 3D camera reference value for use in a scene.
     /// </summary>
     /// <param name="options">Create a 2D or 3D camera reference value for use in a scene.</param>
     /// <returns>A new 2D or 3D camera value</returns>
-    public Model.SceneCameraValue CreateCamera(GeneratorCameraCreateOptions options) => api.CreateCamera(new Model.GeneratorCameraCreateRequest(options.Dimension, options.Kind));
+    public Model.SceneCameraValue CreateCamera(GeneratorCameraCreateOptions options) => api.CreateCamera(new Model.GeneratorCameraCreateRequest(options.Dimension, options.Index, options.Kind, options.Name));
 
     /// <summary>
     /// Create an anonymous nested child group beneath the specified parent layer or group.
@@ -407,30 +428,6 @@ public sealed class OsbGenerator
     /// <param name="options">Create an anonymous nested child group beneath the specified parent layer or group.</param>
     /// <returns>The created group handle</returns>
     public int CreateGroup(GeneratorGroupOptions options) => api.CreateGroup(new Model.GeneratorGroupRequest(options.Parent)).Layer;
-
-    /// <summary>
-    /// Create a named layer with an optional osu! layer assignment and reject duplicate names.
-    /// </summary>
-    /// <param name="Name">The layer name.</param>
-    /// <returns>The created layer handle</returns>
-    public int CreateLayer(string Name) =>
-        this.CreateLayer(new LayerHandleOptions { Name = Name });
-
-    /// <summary>
-    /// Create a named layer with an optional osu! layer assignment and reject duplicate names.
-    /// </summary>
-    /// <param name="Name">The layer name.</param>
-    /// <param name="OsbLayer">The standard osu! layer to assign when creating a custom layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.</param>
-    /// <returns>The created layer handle</returns>
-    public int CreateLayer(string Name, Model.OsbLayer? OsbLayer) =>
-        this.CreateLayer(new LayerHandleOptions { Name = Name, OsbLayer = OsbLayer });
-
-    /// <summary>
-    /// Create a named layer with an optional osu! layer assignment and reject duplicate names.
-    /// </summary>
-    /// <param name="options">Create or resolve a layer by name.</param>
-    /// <returns>The created layer handle</returns>
-    public int CreateLayer(LayerHandleOptions options) => api.CreateLayer(new Model.LayerHandleRequest(options.Name, options.OsbLayer)).Layer;
 
     /// <summary>
     /// Create a 3D line node referencing a line texture and optional thickness metadata.
@@ -454,17 +451,28 @@ public sealed class OsbGenerator
     /// </summary>
     /// <param name="TexturePath">The line texture path.</param>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <param name="Name">An optional line node name for generator lookups.</param>
+    /// <returns>A new 3D line node</returns>
+    public Model.Node3dInput CreateLine(string TexturePath, List<double> BitmapSize, string Name) =>
+        this.CreateLine(new Line3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Name = Name });
+
+    /// <summary>
+    /// Create a 3D line node referencing a line texture and optional thickness metadata.
+    /// </summary>
+    /// <param name="TexturePath">The line texture path.</param>
+    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <param name="Name">An optional line node name for generator lookups.</param>
     /// <param name="Origin">The line anchor origin id (`0..8`).</param>
     /// <returns>A new 3D line node</returns>
-    public Model.Node3dInput CreateLine(string TexturePath, List<double> BitmapSize, int? Origin) =>
-        this.CreateLine(new Line3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Origin = Origin });
+    public Model.Node3dInput CreateLine(string TexturePath, List<double> BitmapSize, string Name, int? Origin) =>
+        this.CreateLine(new Line3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Name = Name, Origin = Origin });
 
     /// <summary>
     /// Create a 3D line node referencing a line texture and optional thickness metadata.
     /// </summary>
     /// <param name="options">Create a 3D line node referencing a line texture with optional origin and bitmap size.</param>
     /// <returns>A new 3D line node</returns>
-    public Model.Node3dInput CreateLine(Line3dCreateOptions options) => api.CreateLine(new Model.Line3dCreateRequest(options.BitmapSize, options.Origin, options.TexturePath));
+    public Model.Node3dInput CreateLine(Line3dCreateOptions options) => api.CreateLine(new Model.Line3dCreateRequest(options.BitmapSize, options.Name, options.Origin, options.TexturePath));
 
     /// <summary>
     /// Create a 3D mesh node referencing a mesh texture and optional bitmap size.
@@ -533,9 +541,28 @@ public sealed class OsbGenerator
     /// <summary>
     /// Create an empty 2D or 3D scene value for building a baked storyboard.
     /// </summary>
-    /// <param name="options">A `Generator.createScene` request: the scene dimension.</param>
+    /// <param name="Kind">The dimension of the empty scene.</param>
+    /// <param name="Index">An optional scene selection index.</param>
     /// <returns>An empty scene value</returns>
-    public Model.SceneInput CreateScene(SceneCreateOptions options) => api.CreateScene(new Model.SceneCreateRequest(options.Kind));
+    public Model.SceneInput CreateScene(Model.SceneKind Kind, int? Index) =>
+        this.CreateScene(new SceneCreateOptions { Kind = Kind, Index = Index });
+
+    /// <summary>
+    /// Create an empty 2D or 3D scene value for building a baked storyboard.
+    /// </summary>
+    /// <param name="Kind">The dimension of the empty scene.</param>
+    /// <param name="Index">An optional scene selection index.</param>
+    /// <param name="Name">An optional scene name for generator lookups.</param>
+    /// <returns>An empty scene value</returns>
+    public Model.SceneInput CreateScene(Model.SceneKind Kind, int? Index, string Name) =>
+        this.CreateScene(new SceneCreateOptions { Kind = Kind, Index = Index, Name = Name });
+
+    /// <summary>
+    /// Create an empty 2D or 3D scene value for building a baked storyboard.
+    /// </summary>
+    /// <param name="options">A `Generator.createScene` request: the scene dimension and optional metadata.</param>
+    /// <returns>An empty scene value</returns>
+    public Model.SceneInput CreateScene(SceneCreateOptions options) => api.CreateScene(new Model.SceneCreateRequest(options.Index, options.Kind, options.Name));
 
     /// <summary>
     /// Create a 2D or 3D sprite node value of the requested dimension.
@@ -562,10 +589,10 @@ public sealed class OsbGenerator
     /// <param name="Dimension">The scene dimension.</param>
     /// <param name="TexturePath">The sprite texture path.</param>
     /// <param name="Additive">Whether the sprite composites additively.</param>
-    /// <param name="Origin">The 2D anchor origin (used for `scene2d`).</param>
+    /// <param name="Name">An optional sprite node name for generator lookups.</param>
     /// <returns>A new 2D or 3D sprite node value</returns>
-    public Model.SceneNodeValue CreateSprite(Model.SceneKind Dimension, string TexturePath, bool? Additive, Model.OsbOrigin? Origin) =>
-        this.CreateSprite(new GeneratorSpriteCreateOptions { Dimension = Dimension, TexturePath = TexturePath, Additive = Additive, Origin = Origin });
+    public Model.SceneNodeValue CreateSprite(Model.SceneKind Dimension, string TexturePath, bool? Additive, string Name) =>
+        this.CreateSprite(new GeneratorSpriteCreateOptions { Dimension = Dimension, TexturePath = TexturePath, Additive = Additive, Name = Name });
 
     /// <summary>
     /// Create a 2D or 3D sprite node value of the requested dimension.
@@ -573,18 +600,31 @@ public sealed class OsbGenerator
     /// <param name="Dimension">The scene dimension.</param>
     /// <param name="TexturePath">The sprite texture path.</param>
     /// <param name="Additive">Whether the sprite composites additively.</param>
+    /// <param name="Name">An optional sprite node name for generator lookups.</param>
+    /// <param name="Origin">The 2D anchor origin (used for `scene2d`).</param>
+    /// <returns>A new 2D or 3D sprite node value</returns>
+    public Model.SceneNodeValue CreateSprite(Model.SceneKind Dimension, string TexturePath, bool? Additive, string Name, Model.OsbOrigin? Origin) =>
+        this.CreateSprite(new GeneratorSpriteCreateOptions { Dimension = Dimension, TexturePath = TexturePath, Additive = Additive, Name = Name, Origin = Origin });
+
+    /// <summary>
+    /// Create a 2D or 3D sprite node value of the requested dimension.
+    /// </summary>
+    /// <param name="Dimension">The scene dimension.</param>
+    /// <param name="TexturePath">The sprite texture path.</param>
+    /// <param name="Additive">Whether the sprite composites additively.</param>
+    /// <param name="Name">An optional sprite node name for generator lookups.</param>
     /// <param name="Origin">The 2D anchor origin (used for `scene2d`).</param>
     /// <param name="Origin3d">The 3D anchor origin id (used for `scene3d`).</param>
     /// <returns>A new 2D or 3D sprite node value</returns>
-    public Model.SceneNodeValue CreateSprite(Model.SceneKind Dimension, string TexturePath, bool? Additive, Model.OsbOrigin? Origin, int? Origin3d) =>
-        this.CreateSprite(new GeneratorSpriteCreateOptions { Dimension = Dimension, TexturePath = TexturePath, Additive = Additive, Origin = Origin, Origin3d = Origin3d });
+    public Model.SceneNodeValue CreateSprite(Model.SceneKind Dimension, string TexturePath, bool? Additive, string Name, Model.OsbOrigin? Origin, int? Origin3d) =>
+        this.CreateSprite(new GeneratorSpriteCreateOptions { Dimension = Dimension, TexturePath = TexturePath, Additive = Additive, Name = Name, Origin = Origin, Origin3d = Origin3d });
 
     /// <summary>
     /// Create a 2D or 3D sprite node value of the requested dimension.
     /// </summary>
     /// <param name="options">Create a 2D or 3D sprite node value of the requested dimension.</param>
     /// <returns>A new 2D or 3D sprite node value</returns>
-    public Model.SceneNodeValue CreateSprite(GeneratorSpriteCreateOptions options) => api.CreateSprite(new Model.GeneratorSpriteCreateRequest(options.Additive, options.Dimension, options.Origin, options.Origin3d, options.TexturePath));
+    public Model.SceneNodeValue CreateSprite(GeneratorSpriteCreateOptions options) => api.CreateSprite(new Model.GeneratorSpriteCreateRequest(options.Additive, options.Dimension, options.Name, options.Origin, options.Origin3d, options.TexturePath));
 
     /// <summary>
     /// Create a timeline context and append it to the runtime's world when one exists.
@@ -639,17 +679,28 @@ public sealed class OsbGenerator
     /// </summary>
     /// <param name="TexturePath">The triangle texture path.</param>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <param name="Name">An optional triangle node name for generator lookups.</param>
+    /// <returns>A new 3D triangle node</returns>
+    public Model.Node3dInput CreateTriangle(string TexturePath, List<double> BitmapSize, string Name) =>
+        this.CreateTriangle(new Triangle3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Name = Name });
+
+    /// <summary>
+    /// Create a 3D triangle node referencing a triangle texture.
+    /// </summary>
+    /// <param name="TexturePath">The triangle texture path.</param>
+    /// <param name="BitmapSize">The texture size used for scale conversion.</param>
+    /// <param name="Name">An optional triangle node name for generator lookups.</param>
     /// <param name="Origin">The triangle anchor origin id (`0..8`).</param>
     /// <returns>A new 3D triangle node</returns>
-    public Model.Node3dInput CreateTriangle(string TexturePath, List<double> BitmapSize, int? Origin) =>
-        this.CreateTriangle(new Triangle3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Origin = Origin });
+    public Model.Node3dInput CreateTriangle(string TexturePath, List<double> BitmapSize, string Name, int? Origin) =>
+        this.CreateTriangle(new Triangle3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Name = Name, Origin = Origin });
 
     /// <summary>
     /// Create a 3D triangle node referencing a triangle texture.
     /// </summary>
     /// <param name="options">Create a 3D triangle node with optional texture, origin and bitmap size.</param>
     /// <returns>A new 3D triangle node</returns>
-    public Model.Node3dInput CreateTriangle(Triangle3dCreateOptions options) => api.CreateTriangle(new Model.Triangle3dCreateRequest(options.BitmapSize, options.Origin, options.TexturePath));
+    public Model.Node3dInput CreateTriangle(Triangle3dCreateOptions options) => api.CreateTriangle(new Model.Triangle3dCreateRequest(options.BitmapSize, options.Name, options.Origin, options.TexturePath));
 
     /// <summary>
     /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
@@ -742,6 +793,29 @@ public sealed class OsbGenerator
     /// <param name="options">A request carrying a single file path.</param>
     /// <returns>The image dimensions at an arbitrary path</returns>
     public Model.BitmapInfo GetBitmap(PathOptions options) => api.GetBitmap(new Model.PathRequest(options.Path));
+
+    /// <summary>
+    /// Find a generator or scene camera by index or name.
+    /// </summary>
+    /// <param name="Index">The object index to look up.</param>
+    /// <returns>The matching camera value</returns>
+    public Model.SceneCameraValue GetCamera(int Index) =>
+        this.GetCamera(new GeneratorObjectOptions { Index = Index });
+
+    /// <summary>
+    /// Find a generator or scene camera by index or name.
+    /// </summary>
+    /// <param name="Name">The object name to look up.</param>
+    /// <returns>The matching camera value</returns>
+    public Model.SceneCameraValue GetCamera(string Name) =>
+        this.GetCamera(new GeneratorObjectOptions { Name = Name });
+
+    /// <summary>
+    /// Find a generator or scene camera by index or name.
+    /// </summary>
+    /// <param name="options">Locate a generator layer, sprite, node, scene or camera by index or name.</param>
+    /// <returns>The matching camera value</returns>
+    public Model.SceneCameraValue GetCamera(GeneratorObjectOptions options) => api.GetCamera(new Model.GeneratorObjectRequest { Index = options.Index, Name = options.Name });
 
     /// <summary>
     /// Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
@@ -899,7 +973,7 @@ public sealed class OsbGenerator
     public double GetFftFrequency(FftFrequencyOptions options) => api.GetFftFrequency(new Model.FftFrequencyRequest(options.CustomFrequency, options.Path)).Value;
 
     /// <summary>
-    /// Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
+    /// Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
     /// </summary>
     /// <param name="Name">The layer name.</param>
     /// <returns>The resolved layer handle</returns>
@@ -907,20 +981,60 @@ public sealed class OsbGenerator
         this.GetLayer(new LayerHandleOptions { Name = Name });
 
     /// <summary>
-    /// Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
+    /// Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
     /// </summary>
     /// <param name="Name">The layer name.</param>
-    /// <param name="OsbLayer">The standard osu! layer to assign when creating a custom layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.</param>
+    /// <param name="OsbLayer">The osu! layer assignment applied on first creation, or the osu! layer filter for an index lookup.</param>
     /// <returns>The resolved layer handle</returns>
     public int GetLayer(string Name, Model.OsbLayer? OsbLayer) =>
         this.GetLayer(new LayerHandleOptions { Name = Name, OsbLayer = OsbLayer });
 
     /// <summary>
-    /// Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
+    /// Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
     /// </summary>
-    /// <param name="options">Create or resolve a layer by name.</param>
+    /// <param name="Index">The index to look up.</param>
     /// <returns>The resolved layer handle</returns>
-    public int GetLayer(LayerHandleOptions options) => api.GetLayer(new Model.LayerHandleRequest(options.Name, options.OsbLayer)).Layer;
+    public int GetLayer(int Index) =>
+        this.GetLayer(new LayerHandleOptions { Index = Index });
+
+    /// <summary>
+    /// Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
+    /// </summary>
+    /// <param name="Index">The index to look up.</param>
+    /// <param name="OsbLayer">The osu! layer assignment applied on first creation, or the osu! layer filter for an index lookup.</param>
+    /// <returns>The resolved layer handle</returns>
+    public int GetLayer(int Index, Model.OsbLayer? OsbLayer) =>
+        this.GetLayer(new LayerHandleOptions { Index = Index, OsbLayer = OsbLayer });
+
+    /// <summary>
+    /// Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
+    /// </summary>
+    /// <param name="options">Resolve or create a layer by name or index.</param>
+    /// <returns>The resolved layer handle</returns>
+    public int GetLayer(LayerHandleOptions options) => api.GetLayer(new Model.LayerHandleRequest { Index = options.Index, Name = options.Name, OsbLayer = options.OsbLayer }).Layer;
+
+    /// <summary>
+    /// Find a created or scene-contained line node by index or name.
+    /// </summary>
+    /// <param name="Index">The object index to look up.</param>
+    /// <returns>The matching line node</returns>
+    public Model.Node3dInput GetLine(int Index) =>
+        this.GetLine(new GeneratorObjectOptions { Index = Index });
+
+    /// <summary>
+    /// Find a created or scene-contained line node by index or name.
+    /// </summary>
+    /// <param name="Name">The object name to look up.</param>
+    /// <returns>The matching line node</returns>
+    public Model.Node3dInput GetLine(string Name) =>
+        this.GetLine(new GeneratorObjectOptions { Name = Name });
+
+    /// <summary>
+    /// Find a created or scene-contained line node by index or name.
+    /// </summary>
+    /// <param name="options">Locate a generator layer, sprite, node, scene or camera by index or name.</param>
+    /// <returns>The matching line node</returns>
+    public Model.Node3dInput GetLine(GeneratorObjectOptions options) => api.GetLine(new Model.GeneratorObjectRequest { Index = options.Index, Name = options.Name });
 
     /// <summary>
     /// Read image dimensions from a path relative to the mapset root.
@@ -938,6 +1052,29 @@ public sealed class OsbGenerator
     public Model.BitmapInfo GetMapsetBitmap(PathOptions options) => api.GetMapsetBitmap(new Model.PathRequest(options.Path));
 
     /// <summary>
+    /// Find a created or scene-contained mesh node by index or name.
+    /// </summary>
+    /// <param name="Index">The object index to look up.</param>
+    /// <returns>The matching mesh node</returns>
+    public Model.Node3dInput GetMesh(int Index) =>
+        this.GetMesh(new GeneratorObjectOptions { Index = Index });
+
+    /// <summary>
+    /// Find a created or scene-contained mesh node by index or name.
+    /// </summary>
+    /// <param name="Name">The object name to look up.</param>
+    /// <returns>The matching mesh node</returns>
+    public Model.Node3dInput GetMesh(string Name) =>
+        this.GetMesh(new GeneratorObjectOptions { Name = Name });
+
+    /// <summary>
+    /// Find a created or scene-contained mesh node by index or name.
+    /// </summary>
+    /// <param name="options">Locate a generator layer, sprite, node, scene or camera by index or name.</param>
+    /// <returns>The matching mesh node</returns>
+    public Model.Node3dInput GetMesh(GeneratorObjectOptions options) => api.GetMesh(new Model.GeneratorObjectRequest { Index = options.Index, Name = options.Name });
+
+    /// <summary>
     /// Read image dimensions from a path relative to the project root.
     /// </summary>
     /// <param name="Path">The input file path.</param>
@@ -951,6 +1088,75 @@ public sealed class OsbGenerator
     /// <param name="options">A request carrying a single file path.</param>
     /// <returns>The project image dimensions</returns>
     public Model.BitmapInfo GetProjectBitmap(PathOptions options) => api.GetProjectBitmap(new Model.PathRequest(options.Path));
+
+    /// <summary>
+    /// Find a generator scene by index or name.
+    /// </summary>
+    /// <param name="Index">The object index to look up.</param>
+    /// <returns>The matching scene value</returns>
+    public Model.SceneInput GetScene(int Index) =>
+        this.GetScene(new GeneratorObjectOptions { Index = Index });
+
+    /// <summary>
+    /// Find a generator scene by index or name.
+    /// </summary>
+    /// <param name="Name">The object name to look up.</param>
+    /// <returns>The matching scene value</returns>
+    public Model.SceneInput GetScene(string Name) =>
+        this.GetScene(new GeneratorObjectOptions { Name = Name });
+
+    /// <summary>
+    /// Find a generator scene by index or name.
+    /// </summary>
+    /// <param name="options">Locate a generator layer, sprite, node, scene or camera by index or name.</param>
+    /// <returns>The matching scene value</returns>
+    public Model.SceneInput GetScene(GeneratorObjectOptions options) => api.GetScene(new Model.GeneratorObjectRequest { Index = options.Index, Name = options.Name });
+
+    /// <summary>
+    /// Find a storyboard sprite by global index or name across all layers.
+    /// </summary>
+    /// <param name="Index">The object index to look up.</param>
+    /// <returns>The matching sprite handle</returns>
+    public Model.Handle GetSprite(int Index) =>
+        this.GetSprite(new GeneratorObjectOptions { Index = Index });
+
+    /// <summary>
+    /// Find a storyboard sprite by global index or name across all layers.
+    /// </summary>
+    /// <param name="Name">The object name to look up.</param>
+    /// <returns>The matching sprite handle</returns>
+    public Model.Handle GetSprite(string Name) =>
+        this.GetSprite(new GeneratorObjectOptions { Name = Name });
+
+    /// <summary>
+    /// Find a storyboard sprite by global index or name across all layers.
+    /// </summary>
+    /// <param name="options">Locate a generator layer, sprite, node, scene or camera by index or name.</param>
+    /// <returns>The matching sprite handle</returns>
+    public Model.Handle GetSprite(GeneratorObjectOptions options) => api.GetSprite(new Model.GeneratorObjectRequest { Index = options.Index, Name = options.Name });
+
+    /// <summary>
+    /// Find a created or scene-contained triangle node by index or name.
+    /// </summary>
+    /// <param name="Index">The object index to look up.</param>
+    /// <returns>The matching triangle node</returns>
+    public Model.Node3dInput GetTriangle(int Index) =>
+        this.GetTriangle(new GeneratorObjectOptions { Index = Index });
+
+    /// <summary>
+    /// Find a created or scene-contained triangle node by index or name.
+    /// </summary>
+    /// <param name="Name">The object name to look up.</param>
+    /// <returns>The matching triangle node</returns>
+    public Model.Node3dInput GetTriangle(string Name) =>
+        this.GetTriangle(new GeneratorObjectOptions { Name = Name });
+
+    /// <summary>
+    /// Find a created or scene-contained triangle node by index or name.
+    /// </summary>
+    /// <param name="options">Locate a generator layer, sprite, node, scene or camera by index or name.</param>
+    /// <returns>The matching triangle node</returns>
+    public Model.Node3dInput GetTriangle(GeneratorObjectOptions options) => api.GetTriangle(new Model.GeneratorObjectRequest { Index = options.Index, Name = options.Name });
 
     /// <summary>
     /// Return the hit objects from the loaded beatmap.
@@ -987,30 +1193,6 @@ public sealed class OsbGenerator
     /// <param name="options">A request carrying a single file path.</param>
     /// <returns>Whether the path is a registered dependency</returns>
     public bool IsWatched(PathOptions options) => api.IsWatched(new Model.PathRequest(options.Path)).Value;
-
-    /// <summary>
-    /// Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
-    /// </summary>
-    /// <param name="Name">The layer name.</param>
-    /// <returns>The resolved layer handle</returns>
-    public int LayerHandle(string Name) =>
-        this.LayerHandle(new LayerHandleOptions { Name = Name });
-
-    /// <summary>
-    /// Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
-    /// </summary>
-    /// <param name="Name">The layer name.</param>
-    /// <param name="OsbLayer">The standard osu! layer to assign when creating a custom layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.</param>
-    /// <returns>The resolved layer handle</returns>
-    public int LayerHandle(string Name, Model.OsbLayer? OsbLayer) =>
-        this.LayerHandle(new LayerHandleOptions { Name = Name, OsbLayer = OsbLayer });
-
-    /// <summary>
-    /// Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
-    /// </summary>
-    /// <param name="options">Create or resolve a layer by name.</param>
-    /// <returns>The resolved layer handle</returns>
-    public int LayerHandle(LayerHandleOptions options) => api.LayerHandle(new Model.LayerHandleRequest(options.Name, options.OsbLayer)).Layer;
 
     /// <summary>
     /// Load a WAV audio file into the generator context and return its duration.

@@ -20,6 +20,7 @@ import moe.tochi.osbtk.model.GeneratorContextInfo;
 import moe.tochi.osbtk.model.GeneratorContextRequest;
 import moe.tochi.osbtk.model.GeneratorGroupRequest;
 import moe.tochi.osbtk.model.GeneratorNodeCreateRequest;
+import moe.tochi.osbtk.model.GeneratorObjectRequest;
 import moe.tochi.osbtk.model.GeneratorSelectDifficultyRequest;
 import moe.tochi.osbtk.model.GeneratorSelectMapsetRequest;
 import moe.tochi.osbtk.model.GeneratorSpriteCreateRequest;
@@ -27,6 +28,7 @@ import moe.tochi.osbtk.model.GeneratorTimelineCreateRequest;
 import moe.tochi.osbtk.model.GeneratorTimelineInfoRequest;
 import moe.tochi.osbtk.model.GeneratorTimelineSelectRequest;
 import moe.tochi.osbtk.model.GetFftRequest;
+import moe.tochi.osbtk.model.Handle;
 import moe.tochi.osbtk.model.HitObjectsResult;
 import moe.tochi.osbtk.model.IntResult;
 import moe.tochi.osbtk.model.LayerHandle;
@@ -71,6 +73,7 @@ import moe.tochi.osbtk.client.GeneratorCameraCreateOptions;
 import moe.tochi.osbtk.client.GeneratorContextOptions;
 import moe.tochi.osbtk.client.GeneratorGroupOptions;
 import moe.tochi.osbtk.client.GeneratorNodeCreateOptions;
+import moe.tochi.osbtk.client.GeneratorObjectOptions;
 import moe.tochi.osbtk.client.GeneratorSelectDifficultyOptions;
 import moe.tochi.osbtk.client.GeneratorSelectMapsetOptions;
 import moe.tochi.osbtk.client.GeneratorSpriteCreateOptions;
@@ -622,12 +625,39 @@ public final class OsbGenerator {
      * Create a 2D or 3D camera reference value for use in a scene.
      *
      * @param dimension The scene dimension.
+     * @param index An optional camera selection index.
+     *
+     * @return A new 2D or 3D camera value
+     */
+    public moe.tochi.osbtk.model.SceneCameraValue createCamera(SceneKind dimension, Long index) throws ApiException {
+        return createCamera(GeneratorCameraCreateOptions.builder().dimension(dimension).index(index).build());
+    }
+
+    /**
+     * Create a 2D or 3D camera reference value for use in a scene.
+     *
+     * @param dimension The scene dimension.
+     * @param index An optional camera selection index.
      * @param kind The 3D projection kind (ignored for 2D cameras).
      *
      * @return A new 2D or 3D camera value
      */
-    public moe.tochi.osbtk.model.SceneCameraValue createCamera(SceneKind dimension, Camera3dKind kind) throws ApiException {
-        return createCamera(GeneratorCameraCreateOptions.builder().dimension(dimension).kind(kind).build());
+    public moe.tochi.osbtk.model.SceneCameraValue createCamera(SceneKind dimension, Long index, Camera3dKind kind) throws ApiException {
+        return createCamera(GeneratorCameraCreateOptions.builder().dimension(dimension).index(index).kind(kind).build());
+    }
+
+    /**
+     * Create a 2D or 3D camera reference value for use in a scene.
+     *
+     * @param dimension The scene dimension.
+     * @param index An optional camera selection index.
+     * @param kind The 3D projection kind (ignored for 2D cameras).
+     * @param name An optional camera name for generator lookups.
+     *
+     * @return A new 2D or 3D camera value
+     */
+    public moe.tochi.osbtk.model.SceneCameraValue createCamera(SceneKind dimension, Long index, Camera3dKind kind, String name) throws ApiException {
+        return createCamera(GeneratorCameraCreateOptions.builder().dimension(dimension).index(index).kind(kind).name(name).build());
     }
 
     /**
@@ -640,7 +670,9 @@ public final class OsbGenerator {
     public moe.tochi.osbtk.model.SceneCameraValue createCamera(GeneratorCameraCreateOptions options) throws ApiException {
         return api.createCamera(new GeneratorCameraCreateRequest()
             .dimension(options.dimension)
-            .kind(options.kind));
+            .index(options.index)
+            .kind(options.kind)
+            .name(options.name));
     }
 
     /**
@@ -664,42 +696,6 @@ public final class OsbGenerator {
     public int createGroup(GeneratorGroupOptions options) throws ApiException {
         return api.createGroup(new GeneratorGroupRequest()
             .parent(options.parent)).getLayer();
-    }
-
-    /**
-     * Create a named layer with an optional osu! layer assignment and reject duplicate names.
-     *
-     * @param name The layer name.
-     *
-     * @return The created layer handle
-     */
-    public int createLayer(String name) throws ApiException {
-        return createLayer(LayerHandleOptions.builder().name(name).build());
-    }
-
-    /**
-     * Create a named layer with an optional osu! layer assignment and reject duplicate names.
-     *
-     * @param name The layer name.
-     * @param osbLayer The standard osu! layer to assign when creating a custom layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.
-     *
-     * @return The created layer handle
-     */
-    public int createLayer(String name, OsbLayer osbLayer) throws ApiException {
-        return createLayer(LayerHandleOptions.builder().name(name).osbLayer(osbLayer).build());
-    }
-
-    /**
-     * Create a named layer with an optional osu! layer assignment and reject duplicate names.
-     *
-     * @param options Create or resolve a layer by name.
-     *
-     * @return The created layer handle
-     */
-    public int createLayer(LayerHandleOptions options) throws ApiException {
-        return api.createLayer(new LayerHandleRequest()
-            .name(options.name)
-            .osbLayer(options.osbLayer)).getLayer();
     }
 
     /**
@@ -730,12 +726,26 @@ public final class OsbGenerator {
      *
      * @param texturePath The line texture path.
      * @param bitmapSize The texture size used for scale conversion.
+     * @param name An optional line node name for generator lookups.
+     *
+     * @return A new 3D line node
+     */
+    public moe.tochi.osbtk.model.Node3dInput createLine(String texturePath, List<Double> bitmapSize, String name) throws ApiException {
+        return createLine(Line3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).name(name).build());
+    }
+
+    /**
+     * Create a 3D line node referencing a line texture and optional thickness metadata.
+     *
+     * @param texturePath The line texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param name An optional line node name for generator lookups.
      * @param origin The line anchor origin id (`0..8`).
      *
      * @return A new 3D line node
      */
-    public moe.tochi.osbtk.model.Node3dInput createLine(String texturePath, List<Double> bitmapSize, Integer origin) throws ApiException {
-        return createLine(Line3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).origin(origin).build());
+    public moe.tochi.osbtk.model.Node3dInput createLine(String texturePath, List<Double> bitmapSize, String name, Integer origin) throws ApiException {
+        return createLine(Line3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).name(name).origin(origin).build());
     }
 
     /**
@@ -748,6 +758,7 @@ public final class OsbGenerator {
     public moe.tochi.osbtk.model.Node3dInput createLine(Line3dCreateOptions options) throws ApiException {
         return api.createLine(new Line3dCreateRequest()
             .bitmapSize(options.bitmapSize)
+            .name(options.name)
             .origin(options.origin)
             .texturePath(options.texturePath));
     }
@@ -848,13 +859,40 @@ public final class OsbGenerator {
     /**
      * Create an empty 2D or 3D scene value for building a baked storyboard.
      *
-     * @param options A `Generator.createScene` request: the scene dimension.
+     * @param kind The dimension of the empty scene.
+     * @param index An optional scene selection index.
+     *
+     * @return An empty scene value
+     */
+    public moe.tochi.osbtk.model.SceneInput createScene(SceneKind kind, Long index) throws ApiException {
+        return createScene(SceneCreateOptions.builder().kind(kind).index(index).build());
+    }
+
+    /**
+     * Create an empty 2D or 3D scene value for building a baked storyboard.
+     *
+     * @param kind The dimension of the empty scene.
+     * @param index An optional scene selection index.
+     * @param name An optional scene name for generator lookups.
+     *
+     * @return An empty scene value
+     */
+    public moe.tochi.osbtk.model.SceneInput createScene(SceneKind kind, Long index, String name) throws ApiException {
+        return createScene(SceneCreateOptions.builder().kind(kind).index(index).name(name).build());
+    }
+
+    /**
+     * Create an empty 2D or 3D scene value for building a baked storyboard.
+     *
+     * @param options A `Generator.createScene` request: the scene dimension and optional metadata.
      *
      * @return An empty scene value
      */
     public moe.tochi.osbtk.model.SceneInput createScene(SceneCreateOptions options) throws ApiException {
         return api.createScene(new SceneCreateRequest()
-            .kind(options.kind));
+            .index(options.index)
+            .kind(options.kind)
+            .name(options.name));
     }
 
     /**
@@ -888,12 +926,12 @@ public final class OsbGenerator {
      * @param dimension The scene dimension.
      * @param texturePath The sprite texture path.
      * @param additive Whether the sprite composites additively.
-     * @param origin The 2D anchor origin (used for `scene2d`).
+     * @param name An optional sprite node name for generator lookups.
      *
      * @return A new 2D or 3D sprite node value
      */
-    public moe.tochi.osbtk.model.SceneNodeValue createSprite(SceneKind dimension, String texturePath, Boolean additive, OsbOrigin origin) throws ApiException {
-        return createSprite(GeneratorSpriteCreateOptions.builder().dimension(dimension).texturePath(texturePath).additive(additive).origin(origin).build());
+    public moe.tochi.osbtk.model.SceneNodeValue createSprite(SceneKind dimension, String texturePath, Boolean additive, String name) throws ApiException {
+        return createSprite(GeneratorSpriteCreateOptions.builder().dimension(dimension).texturePath(texturePath).additive(additive).name(name).build());
     }
 
     /**
@@ -902,13 +940,29 @@ public final class OsbGenerator {
      * @param dimension The scene dimension.
      * @param texturePath The sprite texture path.
      * @param additive Whether the sprite composites additively.
+     * @param name An optional sprite node name for generator lookups.
+     * @param origin The 2D anchor origin (used for `scene2d`).
+     *
+     * @return A new 2D or 3D sprite node value
+     */
+    public moe.tochi.osbtk.model.SceneNodeValue createSprite(SceneKind dimension, String texturePath, Boolean additive, String name, OsbOrigin origin) throws ApiException {
+        return createSprite(GeneratorSpriteCreateOptions.builder().dimension(dimension).texturePath(texturePath).additive(additive).name(name).origin(origin).build());
+    }
+
+    /**
+     * Create a 2D or 3D sprite node value of the requested dimension.
+     *
+     * @param dimension The scene dimension.
+     * @param texturePath The sprite texture path.
+     * @param additive Whether the sprite composites additively.
+     * @param name An optional sprite node name for generator lookups.
      * @param origin The 2D anchor origin (used for `scene2d`).
      * @param origin3d The 3D anchor origin id (used for `scene3d`).
      *
      * @return A new 2D or 3D sprite node value
      */
-    public moe.tochi.osbtk.model.SceneNodeValue createSprite(SceneKind dimension, String texturePath, Boolean additive, OsbOrigin origin, Integer origin3d) throws ApiException {
-        return createSprite(GeneratorSpriteCreateOptions.builder().dimension(dimension).texturePath(texturePath).additive(additive).origin(origin).origin3d(origin3d).build());
+    public moe.tochi.osbtk.model.SceneNodeValue createSprite(SceneKind dimension, String texturePath, Boolean additive, String name, OsbOrigin origin, Integer origin3d) throws ApiException {
+        return createSprite(GeneratorSpriteCreateOptions.builder().dimension(dimension).texturePath(texturePath).additive(additive).name(name).origin(origin).origin3d(origin3d).build());
     }
 
     /**
@@ -922,6 +976,7 @@ public final class OsbGenerator {
         return api.createSprite(new GeneratorSpriteCreateRequest()
             .additive(options.additive)
             .dimension(options.dimension)
+            .name(options.name)
             .origin(options.origin)
             .origin3d(options.origin3d)
             .texturePath(options.texturePath));
@@ -1000,12 +1055,26 @@ public final class OsbGenerator {
      *
      * @param texturePath The triangle texture path.
      * @param bitmapSize The texture size used for scale conversion.
+     * @param name An optional triangle node name for generator lookups.
+     *
+     * @return A new 3D triangle node
+     */
+    public moe.tochi.osbtk.model.Node3dInput createTriangle(String texturePath, List<Double> bitmapSize, String name) throws ApiException {
+        return createTriangle(Triangle3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).name(name).build());
+    }
+
+    /**
+     * Create a 3D triangle node referencing a triangle texture.
+     *
+     * @param texturePath The triangle texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param name An optional triangle node name for generator lookups.
      * @param origin The triangle anchor origin id (`0..8`).
      *
      * @return A new 3D triangle node
      */
-    public moe.tochi.osbtk.model.Node3dInput createTriangle(String texturePath, List<Double> bitmapSize, Integer origin) throws ApiException {
-        return createTriangle(Triangle3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).origin(origin).build());
+    public moe.tochi.osbtk.model.Node3dInput createTriangle(String texturePath, List<Double> bitmapSize, String name, Integer origin) throws ApiException {
+        return createTriangle(Triangle3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).name(name).origin(origin).build());
     }
 
     /**
@@ -1018,6 +1087,7 @@ public final class OsbGenerator {
     public moe.tochi.osbtk.model.Node3dInput createTriangle(Triangle3dCreateOptions options) throws ApiException {
         return api.createTriangle(new Triangle3dCreateRequest()
             .bitmapSize(options.bitmapSize)
+            .name(options.name)
             .origin(options.origin)
             .texturePath(options.texturePath));
     }
@@ -1157,6 +1227,41 @@ public final class OsbGenerator {
     public moe.tochi.osbtk.model.BitmapInfo getBitmap(PathOptions options) throws ApiException {
         return api.getBitmap(new PathRequest()
             .path(options.path));
+    }
+
+    /**
+     * Find a generator or scene camera by index or name.
+     *
+     * @param index The object index to look up.
+     *
+     * @return The matching camera value
+     */
+    public moe.tochi.osbtk.model.SceneCameraValue getCamera(int index) throws ApiException {
+        return getCamera(GeneratorObjectOptions.builder().index(index).build());
+    }
+
+    /**
+     * Find a generator or scene camera by index or name.
+     *
+     * @param name The object name to look up.
+     *
+     * @return The matching camera value
+     */
+    public moe.tochi.osbtk.model.SceneCameraValue getCamera(String name) throws ApiException {
+        return getCamera(GeneratorObjectOptions.builder().name(name).build());
+    }
+
+    /**
+     * Find a generator or scene camera by index or name.
+     *
+     * @param options Locate a generator layer, sprite, node, scene or camera by index or name.
+     *
+     * @return The matching camera value
+     */
+    public moe.tochi.osbtk.model.SceneCameraValue getCamera(GeneratorObjectOptions options) throws ApiException {
+        return api.getCamera(new GeneratorObjectRequest()
+            .index(options.index)
+            .name(options.name));
     }
 
     /**
@@ -1370,7 +1475,7 @@ public final class OsbGenerator {
     }
 
     /**
-     * Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
+     * Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
      *
      * @param name The layer name.
      *
@@ -1381,10 +1486,10 @@ public final class OsbGenerator {
     }
 
     /**
-     * Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
+     * Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
      *
      * @param name The layer name.
-     * @param osbLayer The standard osu! layer to assign when creating a custom layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.
+     * @param osbLayer The osu! layer assignment applied on first creation, or the osu! layer filter for an index lookup.
      *
      * @return The resolved layer handle
      */
@@ -1393,16 +1498,75 @@ public final class OsbGenerator {
     }
 
     /**
-     * Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
+     * Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
      *
-     * @param options Create or resolve a layer by name.
+     * @param index The layer index to look up.
+     *
+     * @return The resolved layer handle
+     */
+    public int getLayer(int index) throws ApiException {
+        return getLayer(LayerHandleOptions.builder().index(index).build());
+    }
+
+    /**
+     * Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
+     *
+     * @param index The layer index to look up.
+     * @param osbLayer Optional osu! layer filter that constrains the index search.
+     *
+     * @return The resolved layer handle
+     */
+    public int getLayer(int index, OsbLayer osbLayer) throws ApiException {
+        return getLayer(LayerHandleOptions.builder().index(index).osbLayer(osbLayer).build());
+    }
+
+    /**
+     * Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
+     *
+     * @param options Resolve or create a layer by name or index.
      *
      * @return The resolved layer handle
      */
     public int getLayer(LayerHandleOptions options) throws ApiException {
         return api.getLayer(new LayerHandleRequest()
+            .index(options.index)
             .name(options.name)
             .osbLayer(options.osbLayer)).getLayer();
+    }
+
+    /**
+     * Find a created or scene-contained line node by index or name.
+     *
+     * @param index The object index to look up.
+     *
+     * @return The matching line node
+     */
+    public moe.tochi.osbtk.model.Node3dInput getLine(int index) throws ApiException {
+        return getLine(GeneratorObjectOptions.builder().index(index).build());
+    }
+
+    /**
+     * Find a created or scene-contained line node by index or name.
+     *
+     * @param name The object name to look up.
+     *
+     * @return The matching line node
+     */
+    public moe.tochi.osbtk.model.Node3dInput getLine(String name) throws ApiException {
+        return getLine(GeneratorObjectOptions.builder().name(name).build());
+    }
+
+    /**
+     * Find a created or scene-contained line node by index or name.
+     *
+     * @param options Locate a generator layer, sprite, node, scene or camera by index or name.
+     *
+     * @return The matching line node
+     */
+    public moe.tochi.osbtk.model.Node3dInput getLine(GeneratorObjectOptions options) throws ApiException {
+        return api.getLine(new GeneratorObjectRequest()
+            .index(options.index)
+            .name(options.name));
     }
 
     /**
@@ -1429,6 +1593,41 @@ public final class OsbGenerator {
     }
 
     /**
+     * Find a created or scene-contained mesh node by index or name.
+     *
+     * @param index The object index to look up.
+     *
+     * @return The matching mesh node
+     */
+    public moe.tochi.osbtk.model.Node3dInput getMesh(int index) throws ApiException {
+        return getMesh(GeneratorObjectOptions.builder().index(index).build());
+    }
+
+    /**
+     * Find a created or scene-contained mesh node by index or name.
+     *
+     * @param name The object name to look up.
+     *
+     * @return The matching mesh node
+     */
+    public moe.tochi.osbtk.model.Node3dInput getMesh(String name) throws ApiException {
+        return getMesh(GeneratorObjectOptions.builder().name(name).build());
+    }
+
+    /**
+     * Find a created or scene-contained mesh node by index or name.
+     *
+     * @param options Locate a generator layer, sprite, node, scene or camera by index or name.
+     *
+     * @return The matching mesh node
+     */
+    public moe.tochi.osbtk.model.Node3dInput getMesh(GeneratorObjectOptions options) throws ApiException {
+        return api.getMesh(new GeneratorObjectRequest()
+            .index(options.index)
+            .name(options.name));
+    }
+
+    /**
      * Read image dimensions from a path relative to the project root.
      *
      * @param path The input file path.
@@ -1449,6 +1648,111 @@ public final class OsbGenerator {
     public moe.tochi.osbtk.model.BitmapInfo getProjectBitmap(PathOptions options) throws ApiException {
         return api.getProjectBitmap(new PathRequest()
             .path(options.path));
+    }
+
+    /**
+     * Find a generator scene by index or name.
+     *
+     * @param index The object index to look up.
+     *
+     * @return The matching scene value
+     */
+    public moe.tochi.osbtk.model.SceneInput getScene(int index) throws ApiException {
+        return getScene(GeneratorObjectOptions.builder().index(index).build());
+    }
+
+    /**
+     * Find a generator scene by index or name.
+     *
+     * @param name The object name to look up.
+     *
+     * @return The matching scene value
+     */
+    public moe.tochi.osbtk.model.SceneInput getScene(String name) throws ApiException {
+        return getScene(GeneratorObjectOptions.builder().name(name).build());
+    }
+
+    /**
+     * Find a generator scene by index or name.
+     *
+     * @param options Locate a generator layer, sprite, node, scene or camera by index or name.
+     *
+     * @return The matching scene value
+     */
+    public moe.tochi.osbtk.model.SceneInput getScene(GeneratorObjectOptions options) throws ApiException {
+        return api.getScene(new GeneratorObjectRequest()
+            .index(options.index)
+            .name(options.name));
+    }
+
+    /**
+     * Find a storyboard sprite by global index or name across all layers.
+     *
+     * @param index The object index to look up.
+     *
+     * @return The matching sprite handle
+     */
+    public moe.tochi.osbtk.model.Handle getSprite(int index) throws ApiException {
+        return getSprite(GeneratorObjectOptions.builder().index(index).build());
+    }
+
+    /**
+     * Find a storyboard sprite by global index or name across all layers.
+     *
+     * @param name The object name to look up.
+     *
+     * @return The matching sprite handle
+     */
+    public moe.tochi.osbtk.model.Handle getSprite(String name) throws ApiException {
+        return getSprite(GeneratorObjectOptions.builder().name(name).build());
+    }
+
+    /**
+     * Find a storyboard sprite by global index or name across all layers.
+     *
+     * @param options Locate a generator layer, sprite, node, scene or camera by index or name.
+     *
+     * @return The matching sprite handle
+     */
+    public moe.tochi.osbtk.model.Handle getSprite(GeneratorObjectOptions options) throws ApiException {
+        return api.getSprite(new GeneratorObjectRequest()
+            .index(options.index)
+            .name(options.name));
+    }
+
+    /**
+     * Find a created or scene-contained triangle node by index or name.
+     *
+     * @param index The object index to look up.
+     *
+     * @return The matching triangle node
+     */
+    public moe.tochi.osbtk.model.Node3dInput getTriangle(int index) throws ApiException {
+        return getTriangle(GeneratorObjectOptions.builder().index(index).build());
+    }
+
+    /**
+     * Find a created or scene-contained triangle node by index or name.
+     *
+     * @param name The object name to look up.
+     *
+     * @return The matching triangle node
+     */
+    public moe.tochi.osbtk.model.Node3dInput getTriangle(String name) throws ApiException {
+        return getTriangle(GeneratorObjectOptions.builder().name(name).build());
+    }
+
+    /**
+     * Find a created or scene-contained triangle node by index or name.
+     *
+     * @param options Locate a generator layer, sprite, node, scene or camera by index or name.
+     *
+     * @return The matching triangle node
+     */
+    public moe.tochi.osbtk.model.Node3dInput getTriangle(GeneratorObjectOptions options) throws ApiException {
+        return api.getTriangle(new GeneratorObjectRequest()
+            .index(options.index)
+            .name(options.name));
     }
 
     /**
@@ -1504,42 +1808,6 @@ public final class OsbGenerator {
     public boolean isWatched(PathOptions options) throws ApiException {
         return api.isWatched(new PathRequest()
             .path(options.path)).getValue();
-    }
-
-    /**
-     * Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
-     *
-     * @param name The layer name.
-     *
-     * @return The resolved layer handle
-     */
-    public int layerHandle(String name) throws ApiException {
-        return layerHandle(LayerHandleOptions.builder().name(name).build());
-    }
-
-    /**
-     * Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
-     *
-     * @param name The layer name.
-     * @param osbLayer The standard osu! layer to assign when creating a custom layer. When omitted, standard layer names keep their matching layer and custom names default to `Foreground`.
-     *
-     * @return The resolved layer handle
-     */
-    public int layerHandle(String name, OsbLayer osbLayer) throws ApiException {
-        return layerHandle(LayerHandleOptions.builder().name(name).osbLayer(osbLayer).build());
-    }
-
-    /**
-     * Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
-     *
-     * @param options Create or resolve a layer by name.
-     *
-     * @return The resolved layer handle
-     */
-    public int layerHandle(LayerHandleOptions options) throws ApiException {
-        return api.layerHandle(new LayerHandleRequest()
-            .name(options.name)
-            .osbLayer(options.osbLayer)).getLayer();
     }
 
     /**

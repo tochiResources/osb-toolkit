@@ -373,7 +373,7 @@ fn drives_the_osb_client_runtime_clients() {
         assert_eq!(generator.sprite_count().unwrap(), 0);
     }
     {
-        let mut layer = sb.layer("Foreground").unwrap();
+        let mut layer = sb.get_layer("Foreground").unwrap();
         let layer_index = layer.handle().layer;
         let sprite_index = {
             let mut sprite = layer
@@ -408,7 +408,7 @@ fn drives_the_osb_client_runtime_clients() {
         assert!(layer.discard_sprite(sprite_index).unwrap());
     }
     {
-        let mut layer = sb.layer("Foreground").unwrap();
+        let mut layer = sb.get_layer("Foreground").unwrap();
         let _animation = layer
             .create_animation(CreateAnimationOptions {
                 path: "sb/anim.png".to_string(),
@@ -436,49 +436,72 @@ fn drives_the_osb_client_runtime_clients() {
 }
 
 #[test]
-fn creates_layers_with_osb_layer_and_rejects_duplicates() {
+fn resolves_layers_through_get_layer() {
     let mut sb = OsbRuntime::new(640.0, 480.0);
     let created = {
         let mut generator = sb.generator();
         let created = generator
-            .create_layer(LayerHandleOptions {
-                name: "Lyrics".to_string(),
+            .get_layer(LayerHandleOptions {
+                name: Some("Lyrics".to_string()),
+                index: None,
                 osb_layer: Some(models::OsbLayer::Overlay),
             })
             .unwrap();
-        let duplicate = generator.create_layer(LayerHandleOptions {
-            name: "Lyrics".to_string(),
-            osb_layer: Some(models::OsbLayer::Pass),
-        });
-        assert!(duplicate
-            .unwrap_err()
-            .to_string()
-            .contains("already exists"));
-        assert!(generator
-            .create_layer(LayerHandleOptions {
-                name: "Foreground".to_string(),
-                osb_layer: None,
+        let again = generator
+            .get_layer(LayerHandleOptions {
+                name: Some("Lyrics".to_string()),
+                index: None,
+                osb_layer: Some(models::OsbLayer::Pass),
             })
-            .is_err());
+            .unwrap();
+        assert_eq!(created, again);
         let hud = generator
-            .layer_handle(LayerHandleOptions {
-                name: "Hud".to_string(),
+            .get_layer(LayerHandleOptions {
+                name: Some("Hud".to_string()),
+                index: None,
                 osb_layer: Some(models::OsbLayer::Pass),
             })
             .unwrap();
         let hud_again = generator
             .get_layer(LayerHandleOptions {
-                name: "Hud".to_string(),
+                name: Some("Hud".to_string()),
+                index: None,
                 osb_layer: Some(models::OsbLayer::Fail),
             })
             .unwrap();
-        assert_eq!(hud_again, hud);
+        assert_eq!(hud, hud_again);
+        let background = generator
+            .get_layer(LayerHandleOptions {
+                name: None,
+                index: Some(0),
+                osb_layer: None,
+            })
+            .unwrap();
+        let background_by_name = generator
+            .get_layer(LayerHandleOptions {
+                name: Some("Background".to_string()),
+                index: None,
+                osb_layer: None,
+            })
+            .unwrap();
+        assert_eq!(background, background_by_name);
+        let foreground = generator
+            .get_layer(LayerHandleOptions {
+                name: None,
+                index: Some(0),
+                osb_layer: Some(models::OsbLayer::Foreground),
+            })
+            .unwrap();
+        let foreground_by_name = generator
+            .get_layer(LayerHandleOptions {
+                name: Some("Foreground".to_string()),
+                index: None,
+                osb_layer: None,
+            })
+            .unwrap();
+        assert_eq!(foreground, foreground_by_name);
         created
     };
-
-    let _custom = sb
-        .create_layer("Custom", Some(models::OsbLayer::Background))
-        .unwrap();
 
     let storyboard = sb.generator().storyboard().unwrap();
     let lyrics = storyboard
@@ -493,12 +516,6 @@ fn creates_layers_with_osb_layer_and_rejects_duplicates() {
         .find(|layer| layer.identifier == "Hud")
         .unwrap();
     assert_eq!(hud.osb_layer, models::OsbLayer::Pass);
-    let custom = storyboard
-        .layers
-        .iter()
-        .find(|layer| layer.identifier == "Custom")
-        .unwrap();
-    assert_eq!(custom.osb_layer, models::OsbLayer::Background);
     assert!(created >= 0);
 }
 

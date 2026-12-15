@@ -59,10 +59,20 @@ public class GeneratorCameraCreateRequest {
   @javax.annotation.Nonnull
   private SceneKind dimension;
 
+  public static final String SERIALIZED_NAME_INDEX = "index";
+  @SerializedName(SERIALIZED_NAME_INDEX)
+  @javax.annotation.Nullable
+  private Long index;
+
   public static final String SERIALIZED_NAME_KIND = "kind";
   @SerializedName(SERIALIZED_NAME_KIND)
   @javax.annotation.Nullable
   private Camera3dKind kind;
+
+  public static final String SERIALIZED_NAME_NAME = "name";
+  @SerializedName(SERIALIZED_NAME_NAME)
+  @javax.annotation.Nullable
+  private String name;
 
   public GeneratorCameraCreateRequest() {
   }
@@ -86,6 +96,25 @@ public class GeneratorCameraCreateRequest {
   }
 
 
+  public GeneratorCameraCreateRequest index(@javax.annotation.Nullable Long index) {
+    this.index = index;
+    return this;
+  }
+
+  /**
+   * An optional camera selection index.
+   * @return index
+   */
+  @javax.annotation.Nullable
+  public Long getIndex() {
+    return index;
+  }
+
+  public void setIndex(@javax.annotation.Nullable Long index) {
+    this.index = index;
+  }
+
+
   public GeneratorCameraCreateRequest kind(@javax.annotation.Nullable Camera3dKind kind) {
     this.kind = kind;
     return this;
@@ -105,6 +134,25 @@ public class GeneratorCameraCreateRequest {
   }
 
 
+  public GeneratorCameraCreateRequest name(@javax.annotation.Nullable String name) {
+    this.name = name;
+    return this;
+  }
+
+  /**
+   * An optional camera name for generator lookups.
+   * @return name
+   */
+  @javax.annotation.Nullable
+  public String getName() {
+    return name;
+  }
+
+  public void setName(@javax.annotation.Nullable String name) {
+    this.name = name;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -116,7 +164,9 @@ public class GeneratorCameraCreateRequest {
     }
     GeneratorCameraCreateRequest generatorCameraCreateRequest = (GeneratorCameraCreateRequest) o;
     return Objects.equals(this.dimension, generatorCameraCreateRequest.dimension) &&
-        Objects.equals(this.kind, generatorCameraCreateRequest.kind);
+        Objects.equals(this.index, generatorCameraCreateRequest.index) &&
+        Objects.equals(this.kind, generatorCameraCreateRequest.kind) &&
+        Objects.equals(this.name, generatorCameraCreateRequest.name);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -125,7 +175,7 @@ public class GeneratorCameraCreateRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(dimension, kind);
+    return Objects.hash(dimension, index, kind, name);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -140,7 +190,9 @@ public class GeneratorCameraCreateRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class GeneratorCameraCreateRequest {\n");
     sb.append("    dimension: ").append(toIndentedString(dimension)).append("\n");
+    sb.append("    index: ").append(toIndentedString(index)).append("\n");
     sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
+    sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -159,7 +211,7 @@ public class GeneratorCameraCreateRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("dimension", "kind"));
+    openapiFields = new HashSet<String>(Arrays.asList("dimension", "index", "kind", "name"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("dimension"));
@@ -198,6 +250,9 @@ public class GeneratorCameraCreateRequest {
       // validate the optional field `kind`
       if (jsonObj.get("kind") != null && !jsonObj.get("kind").isJsonNull()) {
         Camera3dKind.validateJsonElement(jsonObj.get("kind"));
+      }
+      if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
       }
   }
 

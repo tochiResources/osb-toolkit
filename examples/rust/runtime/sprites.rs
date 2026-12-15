@@ -12,7 +12,8 @@ use serde_json::json;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let summary = osb_sdk::create_storyboard(|sb| -> Result<serde_json::Value, Box<dyn std::error::Error>> {
-        let mut foreground = sb.layer("Foreground")?;
+        let foreground_handle = sb.get_layer("Foreground")?;
+        let mut foreground = sb.group(foreground_handle);
         let sprite = foreground.create_sprite_at("sb/dot.png", OsbOrigin::Centre, v2(320.0, 240.0))?;
         let sb = foreground.sb();
 

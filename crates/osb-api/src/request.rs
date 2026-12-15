@@ -60,17 +60,35 @@ pub struct FftRequest {
     pub length_multiplier: Option<usize>,
 }
 
-/// Create or resolve a layer by name.
-#[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
+/// Resolve or create a layer by name or index.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct LayerHandleRequest {
-    /// The layer name.
-    pub name: String,
-    /// The standard osu! layer to assign when creating a custom layer. When
-    /// omitted, standard layer names keep their matching layer and custom
-    /// names default to `Foreground`.
-    #[serde(skip_serializing_if = "Option::is_none")]
+    /// The layer name. When supplied without an index, the layer is created on
+    /// first use.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    /// The layer index to look up, optionally constrained by `osbLayer`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub index: Option<usize>,
+    /// The standard osu! layer to assign when creating a custom layer, or to
+    /// constrain an index lookup to layers on that osu! layer. When omitted,
+    /// standard layer names keep their matching layer and custom names default
+    /// to `Foreground`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
     pub osb_layer: Option<OsbLayer>,
+}
+
+/// Locate a generator layer, sprite, node, scene or camera by index or name.
+#[derive(Debug, Clone, Default, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct GeneratorObjectRequest {
+    /// The object index to look up.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub index: Option<usize>,
+    /// The object name to look up. Objects without a name never match.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
 }
 
 /// Create a sprite.

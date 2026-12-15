@@ -16,7 +16,7 @@ public static class Transactions
             new Storyboarding.StoryboardOptions { Width = 640, Height = 480 },
             sb =>
             {
-                tochiRes.osbTK.Client.Runtime.Layer foreground = sb.Layer("Foreground");
+                tochiRes.osbTK.Client.Runtime.Layer foreground = sb.GetLayer("Foreground");
 
                 sb.BeginTransaction();
                 foreground.CreateSprite("sb/temporary.png", OsbOrigin.Centre);

@@ -29,9 +29,10 @@ class Line3dCreateRequest(BaseModel):
     Create a 3D line node referencing a line texture with optional origin and bitmap size.
     """ # noqa: E501
     bitmap_size: Optional[List[Union[StrictFloat, StrictInt]]] = Field(default=None, description="The texture size used for scale conversion.", alias="bitmapSize")
+    name: Optional[StrictStr] = Field(default=None, description="An optional line node name for generator lookups.")
     origin: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The line anchor origin id (`0..8`).")
     texture_path: StrictStr = Field(description="The line texture path.", alias="texturePath")
-    __properties: ClassVar[List[str]] = ["bitmapSize", "origin", "texturePath"]
+    __properties: ClassVar[List[str]] = ["bitmapSize", "name", "origin", "texturePath"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -77,6 +78,11 @@ class Line3dCreateRequest(BaseModel):
         if self.bitmap_size is None and "bitmap_size" in self.model_fields_set:
             _dict['bitmapSize'] = None
 
+        # set to None if name (nullable) is None
+        # and model_fields_set contains the field
+        if self.name is None and "name" in self.model_fields_set:
+            _dict['name'] = None
+
         # set to None if origin (nullable) is None
         # and model_fields_set contains the field
         if self.origin is None and "origin" in self.model_fields_set:
@@ -95,6 +101,7 @@ class Line3dCreateRequest(BaseModel):
 
         _obj = cls.model_validate({
             "bitmapSize": obj.get("bitmapSize"),
+            "name": obj.get("name"),
             "origin": obj.get("origin"),
             "texturePath": obj.get("texturePath")
         })

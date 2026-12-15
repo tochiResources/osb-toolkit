@@ -49,13 +49,18 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * Create or resolve a layer by name.
+ * Resolve or create a layer by name or index.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class LayerHandleRequest {
+  public static final String SERIALIZED_NAME_INDEX = "index";
+  @SerializedName(SERIALIZED_NAME_INDEX)
+  @javax.annotation.Nullable
+  private Integer index;
+
   public static final String SERIALIZED_NAME_NAME = "name";
   @SerializedName(SERIALIZED_NAME_NAME)
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   private String name;
 
   public static final String SERIALIZED_NAME_OSB_LAYER = "osbLayer";
@@ -66,21 +71,41 @@ public class LayerHandleRequest {
   public LayerHandleRequest() {
   }
 
-  public LayerHandleRequest name(@javax.annotation.Nonnull String name) {
+  public LayerHandleRequest index(@javax.annotation.Nullable Integer index) {
+    this.index = index;
+    return this;
+  }
+
+  /**
+   * The layer index to look up, optionally constrained by &#x60;osbLayer&#x60;.
+   * minimum: 0
+   * @return index
+   */
+  @javax.annotation.Nullable
+  public Integer getIndex() {
+    return index;
+  }
+
+  public void setIndex(@javax.annotation.Nullable Integer index) {
+    this.index = index;
+  }
+
+
+  public LayerHandleRequest name(@javax.annotation.Nullable String name) {
     this.name = name;
     return this;
   }
 
   /**
-   * The layer name.
+   * The layer name. When supplied without an index, the layer is created on first use.
    * @return name
    */
-  @javax.annotation.Nonnull
+  @javax.annotation.Nullable
   public String getName() {
     return name;
   }
 
-  public void setName(@javax.annotation.Nonnull String name) {
+  public void setName(@javax.annotation.Nullable String name) {
     this.name = name;
   }
 
@@ -91,7 +116,7 @@ public class LayerHandleRequest {
   }
 
   /**
-   * The standard osu! layer to assign when creating a custom layer. When omitted, standard layer names keep their matching layer and custom names default to &#x60;Foreground&#x60;.
+   * The standard osu! layer to assign when creating a custom layer, or to constrain an index lookup to layers on that osu! layer. When omitted, standard layer names keep their matching layer and custom names default to &#x60;Foreground&#x60;.
    * @return osbLayer
    */
   @javax.annotation.Nullable
@@ -114,7 +139,8 @@ public class LayerHandleRequest {
       return false;
     }
     LayerHandleRequest layerHandleRequest = (LayerHandleRequest) o;
-    return Objects.equals(this.name, layerHandleRequest.name) &&
+    return Objects.equals(this.index, layerHandleRequest.index) &&
+        Objects.equals(this.name, layerHandleRequest.name) &&
         Objects.equals(this.osbLayer, layerHandleRequest.osbLayer);
   }
 
@@ -124,7 +150,7 @@ public class LayerHandleRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(name, osbLayer);
+    return Objects.hash(index, name, osbLayer);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -138,6 +164,7 @@ public class LayerHandleRequest {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class LayerHandleRequest {\n");
+    sb.append("    index: ").append(toIndentedString(index)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    osbLayer: ").append(toIndentedString(osbLayer)).append("\n");
     sb.append("}");
@@ -158,10 +185,10 @@ public class LayerHandleRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("name", "osbLayer"));
+    openapiFields = new HashSet<String>(Arrays.asList("index", "name", "osbLayer"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("name"));
+    openapiRequiredFields = new HashSet<String>(0);
   }
 
   /**
@@ -184,15 +211,8 @@ public class LayerHandleRequest {
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `LayerHandleRequest` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
         }
       }
-
-      // check to make sure all required properties/fields are present in the JSON string
-      for (String requiredField : LayerHandleRequest.openapiRequiredFields) {
-        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
-          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
-        }
-      }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      if (!jsonObj.get("name").isJsonPrimitive()) {
+      if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
       }
       // validate the optional field `osbLayer`

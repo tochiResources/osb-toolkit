@@ -167,6 +167,7 @@
 - [GeneratorContextRequest](./GeneratorContextRequest.md)
 - [GeneratorGroupRequest](./GeneratorGroupRequest.md)
 - [GeneratorNodeCreateRequest](./GeneratorNodeCreateRequest.md)
+- [GeneratorObjectRequest](./GeneratorObjectRequest.md)
 - [GeneratorSelectDifficultyRequest](./GeneratorSelectDifficultyRequest.md)
 - [GeneratorSelectMapsetRequest](./GeneratorSelectMapsetRequest.md)
 - [GeneratorSpriteCreateRequest](./GeneratorSpriteCreateRequest.md)
@@ -593,6 +594,7 @@ directly (shown as `—`).
 | [`GeneratorContextRequest`](./GeneratorContextRequest.md) | `GeneratorContextOptions` | [`OsbGenerator`](../runtime/OsbGenerator.md) |
 | [`GeneratorGroupRequest`](./GeneratorGroupRequest.md) | `GeneratorGroupOptions` | [`OsbGenerator`](../runtime/OsbGenerator.md) |
 | [`GeneratorNodeCreateRequest`](./GeneratorNodeCreateRequest.md) | `GeneratorNodeCreateOptions` | [`OsbGenerator`](../runtime/OsbGenerator.md) |
+| [`GeneratorObjectRequest`](./GeneratorObjectRequest.md) | `GeneratorObjectOptions` | [`OsbGenerator`](../runtime/OsbGenerator.md) |
 | [`GeneratorSelectDifficultyRequest`](./GeneratorSelectDifficultyRequest.md) | `GeneratorSelectDifficultyOptions` | [`OsbGenerator`](../runtime/OsbGenerator.md) |
 | [`GeneratorSelectMapsetRequest`](./GeneratorSelectMapsetRequest.md) | `GeneratorSelectMapsetOptions` | [`OsbGenerator`](../runtime/OsbGenerator.md) |
 | [`GeneratorSpriteCreateRequest`](./GeneratorSpriteCreateRequest.md) | `GeneratorSpriteCreateOptions` | [`OsbGenerator`](../runtime/OsbGenerator.md) |

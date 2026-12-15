@@ -1194,10 +1194,6 @@ pub(crate) fn runtime_world_create(request: WorldCreateRequest) -> WorldInput {
     world
 }
 
-pub(crate) fn empty_scene_value(kind: SceneKind) -> SceneInput {
-    empty_scene(kind)
-}
-
 pub(crate) fn assign_mapset_value(
     timeline: &mut TimelineContextInput,
     mapset: MapsetInput,

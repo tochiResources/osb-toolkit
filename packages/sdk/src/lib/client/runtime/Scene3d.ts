@@ -217,11 +217,22 @@ export class Scene3d {
      *
      * @param texturePath The line texture path.
      * @param bitmapSize The texture size used for scale conversion.
+     * @param name An optional line node name for generator lookups.
+     *
+     * @returns A new 3D line node
+     */
+    async createLine(texturePath: string, bitmapSize: number[] | null, name: string | null): Promise<Node3dInput>;
+    /**
+     * Create a 3D line node for a scene with optional thickness and bitmap size.
+     *
+     * @param texturePath The line texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param name An optional line node name for generator lookups.
      * @param origin The line anchor origin id (`0..8`).
      *
      * @returns A new 3D line node
      */
-    async createLine(texturePath: string, bitmapSize: number[] | null, origin: number | null): Promise<Node3dInput>;
+    async createLine(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Promise<Node3dInput>;
     /**
      * Create a 3D line node for a scene with optional thickness and bitmap size.
      *
@@ -237,10 +248,10 @@ export class Scene3d {
      *
      * @returns A new 3D line node
      */
-    async createLine(optionsOrTexturePath?: Line3dCreateOptions | string, bitmapSize?: number[] | null, origin?: number | null): Promise<Node3dInput> {
+    async createLine(optionsOrTexturePath?: Line3dCreateOptions | string, bitmapSize?: number[] | null, name?: string | null, origin?: number | null): Promise<Node3dInput> {
         const options: Line3dCreateOptions = isLine3dCreateOptions(optionsOrTexturePath)
             ? optionsOrTexturePath
-            : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, origin: origin } as Line3dCreateOptions);
+            : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, name: name, origin: origin } as Line3dCreateOptions);
         return this.api.createLine(options);
     }
 
@@ -347,11 +358,22 @@ export class Scene3d {
      *
      * @param texturePath The triangle texture path.
      * @param bitmapSize The texture size used for scale conversion.
+     * @param name An optional triangle node name for generator lookups.
+     *
+     * @returns A new 3D triangle node
+     */
+    async createTriangle(texturePath: string, bitmapSize: number[] | null, name: string | null): Promise<Node3dInput>;
+    /**
+     * Create a 3D triangle node for a scene with a texture path and optional origin.
+     *
+     * @param texturePath The triangle texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param name An optional triangle node name for generator lookups.
      * @param origin The triangle anchor origin id (`0..8`).
      *
      * @returns A new 3D triangle node
      */
-    async createTriangle(texturePath: string, bitmapSize: number[] | null, origin: number | null): Promise<Node3dInput>;
+    async createTriangle(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Promise<Node3dInput>;
     /**
      * Create a 3D triangle node for a scene with a texture path and optional origin.
      *
@@ -367,10 +389,10 @@ export class Scene3d {
      *
      * @returns A new 3D triangle node
      */
-    async createTriangle(optionsOrTexturePath?: Triangle3dCreateOptions | string, bitmapSize?: number[] | null, origin?: number | null): Promise<Node3dInput> {
+    async createTriangle(optionsOrTexturePath?: Triangle3dCreateOptions | string, bitmapSize?: number[] | null, name?: string | null, origin?: number | null): Promise<Node3dInput> {
         const options: Triangle3dCreateOptions = isTriangle3dCreateOptions(optionsOrTexturePath)
             ? optionsOrTexturePath
-            : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, origin: origin } as Triangle3dCreateOptions);
+            : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, name: name, origin: origin } as Triangle3dCreateOptions);
         return this.api.createTriangle(options);
     }
 

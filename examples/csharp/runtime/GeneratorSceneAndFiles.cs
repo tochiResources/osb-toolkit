@@ -30,12 +30,12 @@ public static class GeneratorSceneAndFiles
                         new GeneratorContextOptions { MapsetPath = root, ProjectPath = root }
                     );
                     StoryboardModel generated = sb.Generator.Generate();
-                    int layerHandle = sb.Generator.LayerHandle("Foreground");
+                    int layerHandle = sb.Generator.GetLayer("Foreground");
                     int groupHandle = sb.Generator.CreateGroup(
                         new GeneratorGroupOptions { Parent = new LayerHandle(layerHandle) }
                     );
-                    int createdLayer = sb.Generator.CreateLayer("Lyrics", OsbLayer.Overlay);
-                    int gotLayer = sb.Generator.GetLayer("Lyrics");
+                    int createdLayer = sb.Generator.GetLayer("Lyrics", OsbLayer.Overlay);
+                    int gotLayer = sb.Generator.GetLayer(createdLayer);
                     int imported = sb.Generator.ImportOsb(
                         "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n F,0,0,100,0,1\n"
                     );

@@ -19,14 +19,38 @@ public interface IOsbGenerator : IDisposable
     /// <summary>The built storyboard model.</summary>
     Storyboard Storyboard { get; }
 
-    /// <summary>Returns the generated OsbClient layer by name.</summary>
+    /// <summary>Resolves or creates a layer by name.</summary>
     Client.Runtime.Layer GetLayer(string name, OsbLayer? osbLayer = null);
+
+    /// <summary>Resolves a layer by index with an optional osu! layer filter.</summary>
+    Client.Runtime.Layer GetLayer(int index, OsbLayer? osbLayer = null);
+
+    /// <summary>Resolves a layer by options.</summary>
+    Client.Runtime.Layer GetLayer(Client.LayerHandleOptions options);
 
     /// <summary>Returns a standard layer.</summary>
     Client.Runtime.Layer GetLayer(OsbLayer layer);
 
-    /// <summary>Creates a new layer assigned to the given osu! layer.</summary>
-    Client.Runtime.Layer CreateLayer(string name, OsbLayer? osbLayer = null);
+    /// <summary>Finds a storyboard sprite by global index or name.</summary>
+    Client.Runtime.Sprite GetSprite(Client.GeneratorObjectOptions options);
+
+    /// <summary>Finds a generated line node by options.</summary>
+    Node3dInput GetLine(Client.GeneratorObjectOptions options);
+
+    /// <summary>Finds a generated triangle node by options.</summary>
+    Node3dInput GetTriangle(Client.GeneratorObjectOptions options);
+
+    /// <summary>Finds a generated mesh node by options.</summary>
+    Node3dInput GetMesh(Client.GeneratorObjectOptions options);
+
+    /// <summary>Finds a generator scene by options.</summary>
+    SceneInput GetScene(Client.GeneratorObjectOptions options);
+
+    /// <summary>Finds a generator or scene camera by options.</summary>
+    SceneCameraValue GetCamera(Client.GeneratorObjectOptions options);
+
+    /// <summary>The loaded audio duration in milliseconds.</summary>
+    double AudioDuration { get; }
 
     /// <summary>The FFT magnitudes of the loaded audio.</summary>
     FftResult GetFft(double time, int magnitudes);

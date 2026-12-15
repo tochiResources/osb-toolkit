@@ -4,21 +4,28 @@ import moe.tochi.osbtk.model.OsbLayer;
 import java.util.List;
 
 /**
- * Create or resolve a layer by name.
+ * Resolve or create a layer by name or index.
  */
 public final class LayerHandleOptions {
     /**
-     * The layer name.
+     * The layer index to look up, optionally constrained by `osbLayer`.
+     */
+    public final Integer index;
+    /**
+     * The layer name. When supplied without an index, the layer is created on
+     * first use.
      */
     public final String name;
     /**
-     * The standard osu! layer to assign when creating a custom layer. When
-     * omitted, standard layer names keep their matching layer and custom
-     * names default to `Foreground`.
+     * The standard osu! layer to assign when creating a custom layer, or to
+     * constrain an index lookup to layers on that osu! layer. When omitted,
+     * standard layer names keep their matching layer and custom names default
+     * to `Foreground`.
      */
     public final OsbLayer osbLayer;
 
     private LayerHandleOptions(Builder builder) {
+        this.index = builder.index;
         this.name = builder.name;
         this.osbLayer = builder.osbLayer;
     }
@@ -36,11 +43,21 @@ public final class LayerHandleOptions {
      * Builder for {@link LayerHandleOptions}.
      */
     public static final class Builder {
+        private Integer index;
         private String name;
         private OsbLayer osbLayer;
 
         /**
-         * The layer name.
+         * The layer index to look up, optionally constrained by `osbLayer`.
+         */
+        public Builder index(Integer value) {
+            this.index = value;
+            return this;
+        }
+
+        /**
+         * The layer name. When supplied without an index, the layer is created on
+         * first use.
          */
         public Builder name(String value) {
             this.name = value;
@@ -48,9 +65,10 @@ public final class LayerHandleOptions {
         }
 
         /**
-         * The standard osu! layer to assign when creating a custom layer. When
-         * omitted, standard layer names keep their matching layer and custom
-         * names default to `Foreground`.
+         * The standard osu! layer to assign when creating a custom layer, or to
+         * constrain an index lookup to layers on that osu! layer. When omitted,
+         * standard layer names keep their matching layer and custom names default
+         * to `Foreground`.
          */
         public Builder osbLayer(OsbLayer value) {
             this.osbLayer = value;
@@ -63,7 +81,6 @@ public final class LayerHandleOptions {
          * @return the built options
          */
         public LayerHandleOptions build() {
-            java.util.Objects.requireNonNull(name, "name");
             return new LayerHandleOptions(this);
         }
     }

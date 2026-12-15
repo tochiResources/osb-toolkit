@@ -32,10 +32,11 @@ class GeneratorSpriteCreateRequest(BaseModel):
     """ # noqa: E501
     additive: Optional[StrictBool] = Field(default=None, description="Whether the sprite composites additively.")
     dimension: SceneKind = Field(description="The scene dimension.")
+    name: Optional[StrictStr] = Field(default=None, description="An optional sprite node name for generator lookups.")
     origin: Optional[OsbOrigin] = Field(default=None, description="The 2D anchor origin (used for `scene2d`).")
     origin3d: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The 3D anchor origin id (used for `scene3d`).")
     texture_path: StrictStr = Field(description="The sprite texture path.", alias="texturePath")
-    __properties: ClassVar[List[str]] = ["additive", "dimension", "origin", "origin3d", "texturePath"]
+    __properties: ClassVar[List[str]] = ["additive", "dimension", "name", "origin", "origin3d", "texturePath"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -81,6 +82,11 @@ class GeneratorSpriteCreateRequest(BaseModel):
         if self.additive is None and "additive" in self.model_fields_set:
             _dict['additive'] = None
 
+        # set to None if name (nullable) is None
+        # and model_fields_set contains the field
+        if self.name is None and "name" in self.model_fields_set:
+            _dict['name'] = None
+
         # set to None if origin (nullable) is None
         # and model_fields_set contains the field
         if self.origin is None and "origin" in self.model_fields_set:
@@ -105,6 +111,7 @@ class GeneratorSpriteCreateRequest(BaseModel):
         _obj = cls.model_validate({
             "additive": obj.get("additive"),
             "dimension": obj.get("dimension"),
+            "name": obj.get("name"),
             "origin": obj.get("origin"),
             "origin3d": obj.get("origin3d"),
             "texturePath": obj.get("texturePath")

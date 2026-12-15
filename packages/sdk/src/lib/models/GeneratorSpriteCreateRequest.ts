@@ -43,6 +43,10 @@ export interface GeneratorSpriteCreateRequest {
      */
     dimension: SceneKind;
     /**
+     * An optional sprite node name for generator lookups.
+     */
+    name?: string | null;
+    /**
      * The 2D anchor origin (used for `scene2d`).
      */
     origin?: OsbOrigin | null;
@@ -85,6 +89,7 @@ export function GeneratorSpriteCreateRequestFromJSONTyped(json: any, ignoreDiscr
         
         'additive': json['additive'] === undefined ? undefined : json['additive'] === null ? null : json['additive'],
         'dimension': SceneKindFromJSON(json['dimension']),
+        'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
         'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : OsbOriginFromJSON(json['origin']),
         'origin3d': json['origin3d'] === undefined ? undefined : json['origin3d'] === null ? null : json['origin3d'],
         'texturePath': json['texturePath'],
@@ -110,6 +115,7 @@ export function GeneratorSpriteCreateRequestToJSONTyped(value?: GeneratorSpriteC
         
         'additive': value['additive'],
         'dimension': SceneKindToJSON(value['dimension']),
+        'name': value['name'],
         'origin': OsbOriginToJSON(value['origin']),
         'origin3d': value['origin3d'],
         'texturePath': value['texturePath'],

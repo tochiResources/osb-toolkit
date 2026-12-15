@@ -47,12 +47,27 @@ class Line3d:
         ...
 
     @overload
-    def create(self, texturePath: str, bitmapSize: Optional[List[float]], origin: Optional[int]) -> Node3dInput:
+    def create(self, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str]) -> Node3dInput:
         """Create a 3D line node referencing a line texture with optional origin and bitmap size.
 
         Args:
             texturePath: The line texture path.
             bitmapSize: The texture size used for scale conversion.
+            name: An optional line node name for generator lookups.
+
+        Returns:
+            A new 3D line node
+        """
+        ...
+
+    @overload
+    def create(self, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str], origin: Optional[int]) -> Node3dInput:
+        """Create a 3D line node referencing a line texture with optional origin and bitmap size.
+
+        Args:
+            texturePath: The line texture path.
+            bitmapSize: The texture size used for scale conversion.
+            name: An optional line node name for generator lookups.
             origin: The line anchor origin id (`0..8`).
 
         Returns:

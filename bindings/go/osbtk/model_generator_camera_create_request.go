@@ -23,8 +23,12 @@ var _ MappedNullable = &GeneratorCameraCreateRequest{}
 type GeneratorCameraCreateRequest struct {
 	// The scene dimension.
 	Dimension SceneKind `json:"dimension"`
+	// An optional camera selection index.
+	Index NullableInt64 `json:"index,omitempty"`
 	// The 3D projection kind (ignored for 2D cameras).
 	Kind NullableCamera3dKind `json:"kind,omitempty"`
+	// An optional camera name for generator lookups.
+	Name NullableString `json:"name,omitempty"`
 }
 
 type _GeneratorCameraCreateRequest GeneratorCameraCreateRequest
@@ -71,6 +75,49 @@ func (o *GeneratorCameraCreateRequest) SetDimension(v SceneKind) {
 	o.Dimension = v
 }
 
+// GetIndex returns the Index field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GeneratorCameraCreateRequest) GetIndex() int64 {
+	if o == nil || IsNil(o.Index.Get()) {
+		var ret int64
+		return ret
+	}
+	return *o.Index.Get()
+}
+
+// GetIndexOk returns a tuple with the Index field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GeneratorCameraCreateRequest) GetIndexOk() (*int64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Index.Get(), o.Index.IsSet()
+}
+
+// HasIndex returns a boolean if a field has been set.
+func (o *GeneratorCameraCreateRequest) HasIndex() bool {
+	if o != nil && o.Index.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetIndex gets a reference to the given NullableInt64 and assigns it to the Index field.
+func (o *GeneratorCameraCreateRequest) SetIndex(v int64) {
+	o.Index.Set(&v)
+}
+
+// SetIndexNil sets the value for Index to be an explicit nil
+func (o *GeneratorCameraCreateRequest) SetIndexNil() {
+	o.Index.Set(nil)
+}
+
+// UnsetIndex ensures that no value is present for Index, not even an explicit nil
+func (o *GeneratorCameraCreateRequest) UnsetIndex() {
+	o.Index.Unset()
+}
+
 // GetKind returns the Kind field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *GeneratorCameraCreateRequest) GetKind() Camera3dKind {
 	if o == nil || IsNil(o.Kind.Get()) {
@@ -114,6 +161,49 @@ func (o *GeneratorCameraCreateRequest) UnsetKind() {
 	o.Kind.Unset()
 }
 
+// GetName returns the Name field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GeneratorCameraCreateRequest) GetName() string {
+	if o == nil || IsNil(o.Name.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Name.Get()
+}
+
+// GetNameOk returns a tuple with the Name field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GeneratorCameraCreateRequest) GetNameOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Name.Get(), o.Name.IsSet()
+}
+
+// HasName returns a boolean if a field has been set.
+func (o *GeneratorCameraCreateRequest) HasName() bool {
+	if o != nil && o.Name.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetName gets a reference to the given NullableString and assigns it to the Name field.
+func (o *GeneratorCameraCreateRequest) SetName(v string) {
+	o.Name.Set(&v)
+}
+
+// SetNameNil sets the value for Name to be an explicit nil
+func (o *GeneratorCameraCreateRequest) SetNameNil() {
+	o.Name.Set(nil)
+}
+
+// UnsetName ensures that no value is present for Name, not even an explicit nil
+func (o *GeneratorCameraCreateRequest) UnsetName() {
+	o.Name.Unset()
+}
+
 func (o GeneratorCameraCreateRequest) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -125,8 +215,14 @@ func (o GeneratorCameraCreateRequest) MarshalJSON() ([]byte, error) {
 func (o GeneratorCameraCreateRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["dimension"] = o.Dimension
+	if o.Index.IsSet() {
+		toSerialize["index"] = o.Index.Get()
+	}
 	if o.Kind.IsSet() {
 		toSerialize["kind"] = o.Kind.Get()
+	}
+	if o.Name.IsSet() {
+		toSerialize["name"] = o.Name.Get()
 	}
 	return toSerialize, nil
 }

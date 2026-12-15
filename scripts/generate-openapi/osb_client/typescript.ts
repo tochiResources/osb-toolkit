@@ -239,7 +239,83 @@ function tsApiMethodName(name: string): string {
   return name === 'boolean' ? '_boolean' : name === 'new' ? '_new' : name;
 }
 
+const generatorGetterNames = new Set([
+  'getSprite',
+  'getLine',
+  'getTriangle',
+  'getMesh',
+  'getScene',
+  'getCamera',
+]);
+
+function tsGeneratorGetterMethod(
+  tag: string,
+  op: Operation,
+  option: OptionModel | undefined
+): string | undefined {
+  if (tag !== 'Generator' || !option) return undefined;
+  if (op.name !== 'getLayer' && !generatorGetterNames.has(op.name)) return undefined;
+  const result = tsResultType(tag, op);
+  if (op.name === 'getLayer') {
+    const options = 'LayerHandleOptions';
+    const signatures = [
+      tsDoc(tag, op, option, [{ name: 'name', description: 'The layer name.' }]) +
+        `    async getLayer(name: string): Promise<${result}>;`,
+      tsDoc(tag, op, option, [
+        { name: 'name', description: 'The layer name.' },
+        {
+          name: 'osbLayer',
+          description:
+            'The osu! layer assignment applied on first creation, or the osu! layer filter for an index lookup.',
+        },
+      ]) + `    async getLayer(name: string, osbLayer: OsbLayer | null): Promise<${result}>;`,
+      tsDoc(tag, op, option, [{ name: 'index', description: 'The layer index to look up.' }]) +
+        `    async getLayer(index: number): Promise<${result}>;`,
+      tsDoc(tag, op, option, [
+        { name: 'index', description: 'The layer index to look up.' },
+        {
+          name: 'osbLayer',
+          description: 'Optional osu! layer filter that constrains the index search.',
+        },
+      ]) + `    async getLayer(index: number, osbLayer: OsbLayer | null): Promise<${result}>;`,
+      tsDoc(tag, op, option, [{ name: 'options', description: optionsDescription(option) }]) +
+        `    async getLayer(options: ${options}): Promise<${result}>;`,
+    ];
+    return `${signatures.join('\n')}
+${tsDoc(tag, op, option, [{ name: 'options', description: optionsDescription(option) }])}    async getLayer(optionsOrName?: ${options} | string | number, osbLayer?: OsbLayer | null): Promise<${result}> {
+        const options: ${options} =
+            typeof optionsOrName === 'string'
+                ? { name: optionsOrName, ...(osbLayer != null ? { osbLayer } : {}) }
+                : typeof optionsOrName === 'number'
+                  ? { index: optionsOrName, ...(osbLayer != null ? { osbLayer } : {}) }
+                  : (optionsOrName ?? {});
+        return (await this.api.getLayer(options)).layer;
+    }`;
+  }
+  const options = option.name;
+  const signatures = [
+    tsDoc(tag, op, option, [{ name: 'index', description: 'The object index to look up.' }]) +
+      `    async ${op.name}(index: number): Promise<${result}>;`,
+    tsDoc(tag, op, option, [{ name: 'name', description: 'The object name to look up.' }]) +
+      `    async ${op.name}(name: string): Promise<${result}>;`,
+    tsDoc(tag, op, option, [{ name: 'options', description: optionsDescription(option) }]) +
+      `    async ${op.name}(options: ${options}): Promise<${result}>;`,
+  ];
+  return `${signatures.join('\n')}
+${tsDoc(tag, op, option, [{ name: 'options', description: optionsDescription(option) }])}    async ${op.name}(optionsOrIndex?: ${options} | number | string): Promise<${result}> {
+        const options: ${options} =
+            typeof optionsOrIndex === 'number'
+                ? { index: optionsOrIndex }
+                : typeof optionsOrIndex === 'string'
+                  ? { name: optionsOrIndex }
+                  : (optionsOrIndex ?? {});
+        return this.api.${op.name}(options);
+    }`;
+}
+
 function tsMethod(tag: string, op: Operation, option: OptionModel | undefined): string {
+  const getter = tsGeneratorGetterMethod(tag, op, option);
+  if (getter) return getter;
   const apiMethod = tsApiMethodName(op.name);
   const result = tsResultType(tag, op);
   const hasOptions = (option?.properties.length ?? 0) > 0;
@@ -587,7 +663,9 @@ function emitTypeScript(contract: Contract): void {
       const option = optionFor(contract, op);
       if (option && option.properties.length > 0) {
         options.add(option.name);
-        if (!option.properties.some(property => property.type === tag)) {
+        const specialGeneratorGetter =
+          tag === 'Generator' && (op.name === 'getLayer' || generatorGetterNames.has(op.name));
+        if (!specialGeneratorGetter && !option.properties.some(property => property.type === tag)) {
           guards.add(tsGuardName(option));
         }
       }

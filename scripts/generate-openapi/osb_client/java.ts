@@ -396,6 +396,74 @@ function javaGroupExtras(): string {
   return javaSpriteExtras().replaceAll('sprite', 'group');
 }
 
+const javaGeneratorGetterNames = new Set([
+  'getSprite',
+  'getLine',
+  'getTriangle',
+  'getMesh',
+  'getScene',
+  'getCamera',
+]);
+
+function javaGeneratorGetterMethod(
+  tag: string,
+  op: Operation,
+  option: OptionModel | undefined,
+  contract: Contract
+): string | undefined {
+  if (tag !== 'Generator' || !option) return undefined;
+  if (op.name !== 'getLayer' && !javaGeneratorGetterNames.has(op.name)) return undefined;
+  const method = javaMethodName(op.name);
+  const result = javaResult(tag, op.name, op);
+  const docs = (params: { name: string; description: string }[]) =>
+    javaMethodDoc(tag, op, option, params, result !== 'void');
+  if (op.name === 'getLayer') {
+    const call = javaRequest('Generator', 'LayerHandleRequest', contract);
+    return [
+      `${docs([{ name: 'name', description: 'The layer name.' }])}    public int getLayer(String name) throws ApiException {
+        return getLayer(LayerHandleOptions.builder().name(name).build());
+    }`,
+      `${docs([
+        { name: 'name', description: 'The layer name.' },
+        {
+          name: 'osbLayer',
+          description:
+            'The osu! layer assignment applied on first creation, or the osu! layer filter for an index lookup.',
+        },
+      ])}    public int getLayer(String name, OsbLayer osbLayer) throws ApiException {
+        return getLayer(LayerHandleOptions.builder().name(name).osbLayer(osbLayer).build());
+    }`,
+      `${docs([{ name: 'index', description: 'The layer index to look up.' }])}    public int getLayer(int index) throws ApiException {
+        return getLayer(LayerHandleOptions.builder().index(index).build());
+    }`,
+      `${docs([
+        { name: 'index', description: 'The layer index to look up.' },
+        {
+          name: 'osbLayer',
+          description: 'Optional osu! layer filter that constrains the index search.',
+        },
+      ])}    public int getLayer(int index, OsbLayer osbLayer) throws ApiException {
+        return getLayer(LayerHandleOptions.builder().index(index).osbLayer(osbLayer).build());
+    }`,
+      `${docs([{ name: 'options', description: optionsDescription(option) }])}    public int getLayer(LayerHandleOptions options) throws ApiException {
+        return api.getLayer(${call}).getLayer();
+    }`,
+    ].join('\n\n');
+  }
+  const call = javaRequest('Generator', option.source, contract);
+  return [
+    `${docs([{ name: 'index', description: 'The object index to look up.' }])}    public ${result} ${method}(int index) throws ApiException {
+        return ${method}(GeneratorObjectOptions.builder().index(index).build());
+    }`,
+    `${docs([{ name: 'name', description: 'The object name to look up.' }])}    public ${result} ${method}(String name) throws ApiException {
+        return ${method}(GeneratorObjectOptions.builder().name(name).build());
+    }`,
+    `${docs([{ name: 'options', description: optionsDescription(option) }])}    public ${result} ${method}(GeneratorObjectOptions options) throws ApiException {
+        return api.${method}(${call});
+    }`,
+  ].join('\n\n');
+}
+
 function emitJava(contract: Contract): void {
   const dir = join(targets.java, 'moe', 'tochi', 'osbtk', 'client');
   clear(dir);
@@ -458,6 +526,8 @@ function emitJava(contract: Contract): void {
     const methods = operations
       .map(op => {
         const option = optionFor(contract, op);
+        const getter = javaGeneratorGetterMethod(tag, op, option, contract);
+        if (getter) return getter;
         const hasOptions = (option?.properties.length ?? 0) > 0;
         let args = '';
         let call = '';

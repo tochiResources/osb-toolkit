@@ -16,9 +16,9 @@ public final class Transactions {
                 sb -> {
                     Layer foreground =
                             new Layer(
-                                    sb.layer(),
+                                    sb.layerApi(),
                                     sb.sprite(),
-                                    sb.generator().layerHandle("Foreground"));
+                                    sb.generator().getLayer("Foreground"));
 
                     sb.beginTransaction();
                     foreground.createSprite("sb/temporary.png", OsbOrigin.CENTRE);

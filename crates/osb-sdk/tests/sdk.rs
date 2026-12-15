@@ -125,9 +125,8 @@ fn create_storyboard_scopes_the_runtime() {
     assert_disposable::<osb_sdk::OsbRuntime>();
     assert_disposable::<osb_sdk::OsbGenerator>();
 
-    let failed: Result<osb_sdk::models::Storyboard, _> = osb_sdk::create_storyboard(|sb| {
-        sb.create_layer("Foreground", None).map(|_| unreachable!())
-    });
+    let failed: Result<osb_sdk::models::Storyboard, _> =
+        osb_sdk::create_storyboard(|sb| sb.get_layer(999usize).map(|_| unreachable!()));
     assert!(failed.is_err());
 
     let panicked = std::panic::catch_unwind(std::panic::AssertUnwindSafe(|| {
@@ -139,9 +138,11 @@ fn create_storyboard_scopes_the_runtime() {
 }
 
 #[test]
-fn creates_layers_with_osb_layer_and_rejects_duplicates() {
+fn resolves_layers_by_name_or_index_through_get_layer() {
     let mut sb = OsbRuntime::new(640.0, 480.0);
-    let lyrics = sb.create_layer("Lyrics", Some(OsbLayer::Overlay)).unwrap();
+    let lyrics = sb
+        .get_layer_with_osb_layer("Lyrics", Some(OsbLayer::Overlay))
+        .unwrap();
     sb.create_sprite("Lyrics", "sb/lyrics.png", OsbOrigin::Centre)
         .unwrap();
     let storyboard = sb.storyboard().unwrap();
@@ -153,31 +154,72 @@ fn creates_layers_with_osb_layer_and_rejects_duplicates() {
     assert_eq!(created.osb_layer, OsbLayer::Overlay);
     assert_eq!(created.sprites.len(), 1);
 
-    let duplicate = sb.create_layer("Lyrics", Some(OsbLayer::Pass)).unwrap_err();
-    assert!(duplicate.to_string().contains("already exists"));
-    assert!(sb.create_layer("Foreground", None).is_err());
-    assert!(lyrics.layer >= 0);
-
-    sb.layer_with_osb_layer("Hud", Some(OsbLayer::Pass))
+    let again = sb
+        .get_layer_with_osb_layer("Lyrics", Some(OsbLayer::Pass))
         .unwrap();
-    let handles = sb
-        .layer_handle_with_osb_layer("Hud", Some(OsbLayer::Fail))
+    assert_eq!(lyrics.layer, again.layer);
+    let storyboard = sb.storyboard().unwrap();
+    let lyrics_layer = storyboard
+        .layers
+        .iter()
+        .find(|layer| layer.identifier == "Lyrics")
+        .expect("resolved layer");
+    assert_eq!(lyrics_layer.osb_layer, OsbLayer::Overlay);
+
+    let hud = sb
+        .get_layer_with_osb_layer("Hud", Some(OsbLayer::Pass))
+        .unwrap();
+    let hud_again = sb
+        .get_layer_with_osb_layer("Hud", Some(OsbLayer::Fail))
         .unwrap();
     let storyboard = sb.storyboard().unwrap();
-    let hud = storyboard
+    let hud_layer = storyboard
         .layers
         .iter()
         .find(|layer| layer.identifier == "Hud")
         .expect("hud layer");
-    assert_eq!(hud.osb_layer, OsbLayer::Pass);
-    assert_eq!(handles.layer, sb.layer_handle("Hud").unwrap().layer);
+    assert_eq!(hud_layer.osb_layer, OsbLayer::Pass);
+    assert_eq!(hud.layer, hud_again.layer);
+
+    let background = sb.get_layer(0).unwrap();
+    let background_by_name = sb.get_layer("Background").unwrap();
+    assert_eq!(background.layer, background_by_name.layer);
+    let foreground = sb
+        .get_layer_with_osb_layer(0, Some(OsbLayer::Foreground))
+        .unwrap();
+    let foreground_by_name = sb.get_layer("Foreground").unwrap();
+    assert_eq!(foreground.layer, foreground_by_name.layer);
+    let foreground_handle = foreground;
+    let mut foreground = sb.group(foreground_handle);
+    let sprite = foreground
+        .create_sprite("sb/indexed.png", OsbOrigin::Centre)
+        .unwrap();
+    let named = foreground
+        .create_sprite("sb/named.png", OsbOrigin::Centre)
+        .unwrap();
+    assert_eq!(sprite.sprite, 0);
+    assert_eq!(named.sprite, 1);
+    let _: osb_sdk::models::OkResult = sb
+        .exec(serde_json::json!({
+            "op": "Sprite.setName",
+            "layer": named.layer,
+            "sprite": named.sprite,
+            "name": "named-dot"
+        }))
+        .unwrap();
+    let found: osb_sdk::models::Handle = sb
+        .exec(serde_json::json!({ "op": "Generator.getSprite", "name": "named-dot" }))
+        .unwrap();
+    assert_eq!(found.layer, named.layer);
+    assert_eq!(found.sprite, named.sprite);
 }
 
 #[test]
 fn nests_groups_through_the_object_facade() {
     let mut sb = OsbRuntime::new(640.0, 480.0);
     {
-        let mut group = sb.layer("Group").unwrap();
+        let group_handle = sb.get_layer("Group").unwrap();
+        let mut group = sb.group(group_handle);
         group
             .create_sprite("sb/group.png", OsbOrigin::Centre)
             .unwrap();
@@ -195,7 +237,8 @@ fn nests_groups_through_the_object_facade() {
     assert_eq!(sb.sprite_count().unwrap(), 2);
 
     {
-        let group = sb.layer("Group").unwrap();
+        let group_handle = sb.get_layer("Group").unwrap();
+        let group = sb.group(group_handle);
         let child = group.handle();
         sb.group_discard(&child).unwrap();
     }
@@ -206,7 +249,8 @@ fn nests_groups_through_the_object_facade() {
 fn group_transforms_reach_descendant_sprites() {
     let mut sb = OsbRuntime::new(640.0, 480.0);
     let (handle, group_rotation) = {
-        let mut foreground = sb.layer("Foreground").unwrap();
+        let foreground_handle = sb.get_layer("Foreground").unwrap();
+        let mut foreground = sb.group(foreground_handle);
         let mut group = foreground.create_group().unwrap();
         group
             .command(

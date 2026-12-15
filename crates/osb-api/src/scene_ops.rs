@@ -41,11 +41,18 @@ pub struct GeneratorGroupRequest {
     pub parent: LayerHandle,
 }
 
-/// A `Generator.createScene` request: the scene dimension.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+/// A `Generator.createScene` request: the scene dimension and optional metadata.
+#[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
 pub struct SceneCreateRequest {
     /// The dimension of the empty scene.
     pub kind: SceneKind,
+    /// An optional scene name for generator lookups.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    /// An optional scene selection index.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub index: Option<i64>,
 }
 
 /// A `Generator.generateScene` request: the scene to bake.
@@ -99,6 +106,9 @@ pub struct GeneratorNodeCreateRequest {
 pub struct GeneratorSpriteCreateRequest {
     /// The scene dimension.
     pub dimension: SceneKind,
+    /// An optional sprite node name for generator lookups.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
     /// The sprite texture path.
     pub texture_path: String,
     /// The 2D anchor origin (used for `scene2d`).
@@ -118,6 +128,12 @@ pub struct GeneratorSpriteCreateRequest {
 pub struct GeneratorCameraCreateRequest {
     /// The scene dimension.
     pub dimension: SceneKind,
+    /// An optional camera name for generator lookups.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    /// An optional camera selection index.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub index: Option<i64>,
     /// The 3D projection kind (ignored for 2D cameras).
     #[serde(default)]
     pub kind: Option<crate::storyboarding3d::Camera3dKind>,
@@ -255,6 +271,9 @@ pub struct Camera2dStateRequest {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct Line3dCreateRequest {
+    /// An optional line node name for generator lookups.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
     /// The line texture path.
     pub texture_path: String,
     /// The line anchor origin id (`0..8`).
@@ -381,6 +400,9 @@ pub struct Triangle2dCreateRequest {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct Triangle3dCreateRequest {
+    /// An optional triangle node name for generator lookups.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
     /// The triangle texture path.
     pub texture_path: String,
     /// The triangle anchor origin id (`0..8`).

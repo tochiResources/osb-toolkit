@@ -88,7 +88,7 @@ public static class SimpleStoryboard
     {
         public static void Generate(Storyboarding.OsbRuntime sb)
         {
-            Layer background = sb.Layer("Background");
+            Layer background = sb.GetLayer("Background");
             Sprite backdrop = background.CreateSprite(
                 "sb/bg.png",
                 OsbOrigin.Centre,
@@ -104,7 +104,7 @@ public static class SimpleStoryboard
                 new Vector2(320, 235)
             );
 
-            Layer foreground = sb.Layer("Foreground");
+            Layer foreground = sb.GetLayer("Foreground");
             Sprite title = foreground.CreateSprite(
                 "sb/title.png",
                 OsbOrigin.Centre,
@@ -152,7 +152,7 @@ public static class SimpleStoryboard
             foreground.CreateSample("audio/hit.wav", 2500, 80);
 
             // A nested group with a transform, reversed depth and custom indices.
-            Layer group = sb.Layer("Group");
+            Layer group = sb.GetLayer("Group");
             Group child = group.CreateGroup();
             child.Rotate(Easing.InOutSine, 0, 1500, 0, 0.35);
             child.Fade(Easing.OutQuad, 0, 1500, 1, 0.8);

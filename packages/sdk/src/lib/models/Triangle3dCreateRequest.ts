@@ -24,6 +24,10 @@ export interface Triangle3dCreateRequest {
      */
     bitmapSize?: Array<number> | null;
     /**
+     * An optional triangle node name for generator lookups.
+     */
+    name?: string | null;
+    /**
      * The triangle anchor origin id (`0..8`).
      */
     origin?: number | null;
@@ -58,6 +62,7 @@ export function Triangle3dCreateRequestFromJSONTyped(json: any, ignoreDiscrimina
     return {
         
         'bitmapSize': json['bitmapSize'] === undefined ? undefined : json['bitmapSize'] === null ? null : json['bitmapSize'],
+        'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
         'origin': json['origin'] === undefined ? undefined : json['origin'] === null ? null : json['origin'],
         'texturePath': json['texturePath'],
     };
@@ -81,6 +86,7 @@ export function Triangle3dCreateRequestToJSONTyped(value?: Triangle3dCreateReque
     return {
         
         'bitmapSize': value['bitmapSize'],
+        'name': value['name'],
         'origin': value['origin'],
         'texturePath': value['texturePath'],
     };

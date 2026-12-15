@@ -394,26 +394,6 @@ namespace tochiRes.osbTK.Api
         /// <param name="generatorGroupRequest"></param>
         /// <returns>ApiResponse of LayerHandle</returns>
         /// <summary>
-        /// Create a named layer with an optional osu! layer assignment and reject duplicate names.
-        /// </summary>
-        /// <remarks>
-        /// Create a named layer with an optional osu! layer assignment and reject duplicate names.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="layerHandleRequest"></param>
-        /// <returns>LayerHandle</returns>
-        LayerHandle CreateLayer(LayerHandleRequest layerHandleRequest);
-
-        /// <summary>
-        /// Create a named layer with an optional osu! layer assignment and reject duplicate names.
-        /// </summary>
-        /// <remarks>
-        /// Create a named layer with an optional osu! layer assignment and reject duplicate names.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="layerHandleRequest"></param>
-        /// <returns>ApiResponse of LayerHandle</returns>
-        /// <summary>
         /// Create a 3D line node referencing a line texture and optional thickness metadata.
         /// </summary>
         /// <remarks>
@@ -652,6 +632,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="pathRequest"></param>
         /// <returns>ApiResponse of BitmapInfo</returns>
         /// <summary>
+        /// Find a generator or scene camera by index or name.
+        /// </summary>
+        /// <remarks>
+        /// Find a generator or scene camera by index or name.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <returns>SceneCameraValue</returns>
+        SceneCameraValue GetCamera(GeneratorObjectRequest generatorObjectRequest);
+
+        /// <summary>
+        /// Find a generator or scene camera by index or name.
+        /// </summary>
+        /// <remarks>
+        /// Find a generator or scene camera by index or name.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <returns>ApiResponse of SceneCameraValue</returns>
+        /// <summary>
         /// Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
         /// </summary>
         /// <remarks>
@@ -692,10 +692,10 @@ namespace tochiRes.osbTK.Api
         /// <param name="fftFrequencyRequest"></param>
         /// <returns>ApiResponse of ScalarResult</returns>
         /// <summary>
-        /// Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
+        /// Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
         /// </summary>
         /// <remarks>
-        /// Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
+        /// Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="layerHandleRequest"></param>
@@ -703,14 +703,34 @@ namespace tochiRes.osbTK.Api
         LayerHandle GetLayer(LayerHandleRequest layerHandleRequest);
 
         /// <summary>
-        /// Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
+        /// Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
         /// </summary>
         /// <remarks>
-        /// Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
+        /// Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="layerHandleRequest"></param>
         /// <returns>ApiResponse of LayerHandle</returns>
+        /// <summary>
+        /// Find a created or scene-contained line node by index or name.
+        /// </summary>
+        /// <remarks>
+        /// Find a created or scene-contained line node by index or name.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <returns>Node3dInput</returns>
+        Node3dInput GetLine(GeneratorObjectRequest generatorObjectRequest);
+
+        /// <summary>
+        /// Find a created or scene-contained line node by index or name.
+        /// </summary>
+        /// <remarks>
+        /// Find a created or scene-contained line node by index or name.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <returns>ApiResponse of Node3dInput</returns>
         /// <summary>
         /// Read image dimensions from a path relative to the mapset root.
         /// </summary>
@@ -732,6 +752,26 @@ namespace tochiRes.osbTK.Api
         /// <param name="pathRequest"></param>
         /// <returns>ApiResponse of BitmapInfo</returns>
         /// <summary>
+        /// Find a created or scene-contained mesh node by index or name.
+        /// </summary>
+        /// <remarks>
+        /// Find a created or scene-contained mesh node by index or name.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <returns>Node3dInput</returns>
+        Node3dInput GetMesh(GeneratorObjectRequest generatorObjectRequest);
+
+        /// <summary>
+        /// Find a created or scene-contained mesh node by index or name.
+        /// </summary>
+        /// <remarks>
+        /// Find a created or scene-contained mesh node by index or name.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <returns>ApiResponse of Node3dInput</returns>
+        /// <summary>
         /// Read image dimensions from a path relative to the project root.
         /// </summary>
         /// <remarks>
@@ -751,6 +791,66 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
         /// <returns>ApiResponse of BitmapInfo</returns>
+        /// <summary>
+        /// Find a generator scene by index or name.
+        /// </summary>
+        /// <remarks>
+        /// Find a generator scene by index or name.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <returns>SceneInput</returns>
+        SceneInput GetScene(GeneratorObjectRequest generatorObjectRequest);
+
+        /// <summary>
+        /// Find a generator scene by index or name.
+        /// </summary>
+        /// <remarks>
+        /// Find a generator scene by index or name.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <returns>ApiResponse of SceneInput</returns>
+        /// <summary>
+        /// Find a storyboard sprite by global index or name across all layers.
+        /// </summary>
+        /// <remarks>
+        /// Find a storyboard sprite by global index or name across all layers.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <returns>Handle</returns>
+        Handle GetSprite(GeneratorObjectRequest generatorObjectRequest);
+
+        /// <summary>
+        /// Find a storyboard sprite by global index or name across all layers.
+        /// </summary>
+        /// <remarks>
+        /// Find a storyboard sprite by global index or name across all layers.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <returns>ApiResponse of Handle</returns>
+        /// <summary>
+        /// Find a created or scene-contained triangle node by index or name.
+        /// </summary>
+        /// <remarks>
+        /// Find a created or scene-contained triangle node by index or name.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <returns>Node3dInput</returns>
+        Node3dInput GetTriangle(GeneratorObjectRequest generatorObjectRequest);
+
+        /// <summary>
+        /// Find a created or scene-contained triangle node by index or name.
+        /// </summary>
+        /// <remarks>
+        /// Find a created or scene-contained triangle node by index or name.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <returns>ApiResponse of Node3dInput</returns>
         /// <summary>
         /// Return the hit objects from the loaded beatmap.
         /// </summary>
@@ -809,26 +909,6 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="pathRequest"></param>
         /// <returns>ApiResponse of BoolResult</returns>
-        /// <summary>
-        /// Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
-        /// </summary>
-        /// <remarks>
-        /// Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="layerHandleRequest"></param>
-        /// <returns>LayerHandle</returns>
-        LayerHandle LayerHandle(LayerHandleRequest layerHandleRequest);
-
-        /// <summary>
-        /// Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
-        /// </summary>
-        /// <remarks>
-        /// Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="layerHandleRequest"></param>
-        /// <returns>ApiResponse of LayerHandle</returns>
         /// <summary>
         /// Load a WAV audio file into the generator context and return its duration.
         /// </summary>
@@ -1725,28 +1805,6 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (LayerHandle)</returns>
         /// <summary>
-        /// Create a named layer with an optional osu! layer assignment and reject duplicate names.
-        /// </summary>
-        /// <remarks>
-        /// Create a named layer with an optional osu! layer assignment and reject duplicate names.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="layerHandleRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of LayerHandle</returns>
-        System.Threading.Tasks.Task<LayerHandle> CreateLayerAsync(LayerHandleRequest layerHandleRequest, System.Threading.CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// Create a named layer with an optional osu! layer assignment and reject duplicate names.
-        /// </summary>
-        /// <remarks>
-        /// Create a named layer with an optional osu! layer assignment and reject duplicate names.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="layerHandleRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (LayerHandle)</returns>
-        /// <summary>
         /// Create a 3D line node referencing a line texture and optional thickness metadata.
         /// </summary>
         /// <remarks>
@@ -2009,6 +2067,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BitmapInfo)</returns>
         /// <summary>
+        /// Find a generator or scene camera by index or name.
+        /// </summary>
+        /// <remarks>
+        /// Find a generator or scene camera by index or name.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of SceneCameraValue</returns>
+        System.Threading.Tasks.Task<SceneCameraValue> GetCameraAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Find a generator or scene camera by index or name.
+        /// </summary>
+        /// <remarks>
+        /// Find a generator or scene camera by index or name.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (SceneCameraValue)</returns>
+        /// <summary>
         /// Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
         /// </summary>
         /// <remarks>
@@ -2053,10 +2133,10 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ScalarResult)</returns>
         /// <summary>
-        /// Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
+        /// Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
         /// </summary>
         /// <remarks>
-        /// Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
+        /// Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="layerHandleRequest"></param>
@@ -2065,15 +2145,37 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<LayerHandle> GetLayerAsync(LayerHandleRequest layerHandleRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
+        /// Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
         /// </summary>
         /// <remarks>
-        /// Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
+        /// Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="layerHandleRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (LayerHandle)</returns>
+        /// <summary>
+        /// Find a created or scene-contained line node by index or name.
+        /// </summary>
+        /// <remarks>
+        /// Find a created or scene-contained line node by index or name.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Node3dInput</returns>
+        System.Threading.Tasks.Task<Node3dInput> GetLineAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Find a created or scene-contained line node by index or name.
+        /// </summary>
+        /// <remarks>
+        /// Find a created or scene-contained line node by index or name.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Node3dInput)</returns>
         /// <summary>
         /// Read image dimensions from a path relative to the mapset root.
         /// </summary>
@@ -2097,6 +2199,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BitmapInfo)</returns>
         /// <summary>
+        /// Find a created or scene-contained mesh node by index or name.
+        /// </summary>
+        /// <remarks>
+        /// Find a created or scene-contained mesh node by index or name.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Node3dInput</returns>
+        System.Threading.Tasks.Task<Node3dInput> GetMeshAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Find a created or scene-contained mesh node by index or name.
+        /// </summary>
+        /// <remarks>
+        /// Find a created or scene-contained mesh node by index or name.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Node3dInput)</returns>
+        /// <summary>
         /// Read image dimensions from a path relative to the project root.
         /// </summary>
         /// <remarks>
@@ -2118,6 +2242,72 @@ namespace tochiRes.osbTK.Api
         /// <param name="pathRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BitmapInfo)</returns>
+        /// <summary>
+        /// Find a generator scene by index or name.
+        /// </summary>
+        /// <remarks>
+        /// Find a generator scene by index or name.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of SceneInput</returns>
+        System.Threading.Tasks.Task<SceneInput> GetSceneAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Find a generator scene by index or name.
+        /// </summary>
+        /// <remarks>
+        /// Find a generator scene by index or name.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (SceneInput)</returns>
+        /// <summary>
+        /// Find a storyboard sprite by global index or name across all layers.
+        /// </summary>
+        /// <remarks>
+        /// Find a storyboard sprite by global index or name across all layers.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Handle</returns>
+        System.Threading.Tasks.Task<Handle> GetSpriteAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Find a storyboard sprite by global index or name across all layers.
+        /// </summary>
+        /// <remarks>
+        /// Find a storyboard sprite by global index or name across all layers.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Handle)</returns>
+        /// <summary>
+        /// Find a created or scene-contained triangle node by index or name.
+        /// </summary>
+        /// <remarks>
+        /// Find a created or scene-contained triangle node by index or name.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Node3dInput</returns>
+        System.Threading.Tasks.Task<Node3dInput> GetTriangleAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Find a created or scene-contained triangle node by index or name.
+        /// </summary>
+        /// <remarks>
+        /// Find a created or scene-contained triangle node by index or name.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Node3dInput)</returns>
         /// <summary>
         /// Return the hit objects from the loaded beatmap.
         /// </summary>
@@ -2182,28 +2372,6 @@ namespace tochiRes.osbTK.Api
         /// <param name="pathRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BoolResult)</returns>
-        /// <summary>
-        /// Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
-        /// </summary>
-        /// <remarks>
-        /// Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="layerHandleRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of LayerHandle</returns>
-        System.Threading.Tasks.Task<LayerHandle> LayerHandleAsync(LayerHandleRequest layerHandleRequest, System.Threading.CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
-        /// </summary>
-        /// <remarks>
-        /// Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="layerHandleRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (LayerHandle)</returns>
         /// <summary>
         /// Load a WAV audio file into the generator context and return its duration.
         /// </summary>
@@ -5047,123 +5215,6 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Create a named layer with an optional osu! layer assignment and reject duplicate names. Create a named layer with an optional osu! layer assignment and reject duplicate names.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="layerHandleRequest"></param>
-        /// <returns>LayerHandle</returns>
-        public LayerHandle CreateLayer(LayerHandleRequest layerHandleRequest)
-        {
-            tochiRes.osbTK.Client.ApiResponse<LayerHandle> localVarResponse = _CreateLayerWithHttpInfo(layerHandleRequest);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Create a named layer with an optional osu! layer assignment and reject duplicate names. Create a named layer with an optional osu! layer assignment and reject duplicate names.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="layerHandleRequest"></param>
-        /// <returns>ApiResponse of LayerHandle</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<LayerHandle> _CreateLayerWithHttpInfo(LayerHandleRequest layerHandleRequest)
-        {
-            // verify the required parameter 'layerHandleRequest' is set
-            if (layerHandleRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'layerHandleRequest' when calling GeneratorAPI->CreateLayer");
-
-            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = layerHandleRequest;
-
-
-            // make the HTTP request
-            var localVarResponse = this.Client.Post<LayerHandle>("/runtime/Generator.createLayer", localVarRequestOptions, this.Configuration);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("CreateLayer", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// Create a named layer with an optional osu! layer assignment and reject duplicate names. Create a named layer with an optional osu! layer assignment and reject duplicate names.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="layerHandleRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of LayerHandle</returns>
-        public async System.Threading.Tasks.Task<LayerHandle> CreateLayerAsync(LayerHandleRequest layerHandleRequest, System.Threading.CancellationToken cancellationToken = default)
-        {
-            tochiRes.osbTK.Client.ApiResponse<LayerHandle> localVarResponse = await _CreateLayerWithHttpInfoAsync(layerHandleRequest, cancellationToken).ConfigureAwait(false);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Create a named layer with an optional osu! layer assignment and reject duplicate names. Create a named layer with an optional osu! layer assignment and reject duplicate names.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="layerHandleRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (LayerHandle)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<LayerHandle>> _CreateLayerWithHttpInfoAsync(LayerHandleRequest layerHandleRequest, System.Threading.CancellationToken cancellationToken = default)
-        {
-            // verify the required parameter 'layerHandleRequest' is set
-            if (layerHandleRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'layerHandleRequest' when calling GeneratorAPI->CreateLayer");
-
-
-            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-
-            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = layerHandleRequest;
-
-
-            // make the HTTP request
-
-            var localVarResponse = await this.AsynchronousClient.PostAsync<LayerHandle>("/runtime/Generator.createLayer", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("CreateLayer", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
         /// Create a 3D line node referencing a line texture and optional thickness metadata. Create a 3D line node referencing a line texture and optional thickness metadata.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -6552,6 +6603,123 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Find a generator or scene camera by index or name. Find a generator or scene camera by index or name.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <returns>SceneCameraValue</returns>
+        public SceneCameraValue GetCamera(GeneratorObjectRequest generatorObjectRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<SceneCameraValue> localVarResponse = _GetCameraWithHttpInfo(generatorObjectRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Find a generator or scene camera by index or name. Find a generator or scene camera by index or name.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <returns>ApiResponse of SceneCameraValue</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<SceneCameraValue> _GetCameraWithHttpInfo(GeneratorObjectRequest generatorObjectRequest)
+        {
+            // verify the required parameter 'generatorObjectRequest' is set
+            if (generatorObjectRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'generatorObjectRequest' when calling GeneratorAPI->GetCamera");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = generatorObjectRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<SceneCameraValue>("/runtime/Generator.getCamera", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetCamera", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Find a generator or scene camera by index or name. Find a generator or scene camera by index or name.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of SceneCameraValue</returns>
+        public async System.Threading.Tasks.Task<SceneCameraValue> GetCameraAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<SceneCameraValue> localVarResponse = await _GetCameraWithHttpInfoAsync(generatorObjectRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Find a generator or scene camera by index or name. Find a generator or scene camera by index or name.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (SceneCameraValue)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<SceneCameraValue>> _GetCameraWithHttpInfoAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'generatorObjectRequest' is set
+            if (generatorObjectRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'generatorObjectRequest' when calling GeneratorAPI->GetCamera");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = generatorObjectRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<SceneCameraValue>("/runtime/Generator.getCamera", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetCamera", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Sample FFT magnitudes from the loaded audio with cutoff and advanced options. Sample FFT magnitudes from the loaded audio with cutoff and advanced options.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -6786,7 +6954,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment. Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
+        /// Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer. Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="layerHandleRequest"></param>
@@ -6798,7 +6966,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment. Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
+        /// Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer. Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="layerHandleRequest"></param>
@@ -6842,7 +7010,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment. Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
+        /// Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer. Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="layerHandleRequest"></param>
@@ -6855,7 +7023,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment. Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.
+        /// Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer. Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="layerHandleRequest"></param>
@@ -6896,6 +7064,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("GetLayer", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Find a created or scene-contained line node by index or name. Find a created or scene-contained line node by index or name.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <returns>Node3dInput</returns>
+        public Node3dInput GetLine(GeneratorObjectRequest generatorObjectRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Node3dInput> localVarResponse = _GetLineWithHttpInfo(generatorObjectRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Find a created or scene-contained line node by index or name. Find a created or scene-contained line node by index or name.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <returns>ApiResponse of Node3dInput</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Node3dInput> _GetLineWithHttpInfo(GeneratorObjectRequest generatorObjectRequest)
+        {
+            // verify the required parameter 'generatorObjectRequest' is set
+            if (generatorObjectRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'generatorObjectRequest' when calling GeneratorAPI->GetLine");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = generatorObjectRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Node3dInput>("/runtime/Generator.getLine", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetLine", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Find a created or scene-contained line node by index or name. Find a created or scene-contained line node by index or name.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Node3dInput</returns>
+        public async System.Threading.Tasks.Task<Node3dInput> GetLineAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Node3dInput> localVarResponse = await _GetLineWithHttpInfoAsync(generatorObjectRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Find a created or scene-contained line node by index or name. Find a created or scene-contained line node by index or name.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Node3dInput)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node3dInput>> _GetLineWithHttpInfoAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'generatorObjectRequest' is set
+            if (generatorObjectRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'generatorObjectRequest' when calling GeneratorAPI->GetLine");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = generatorObjectRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Node3dInput>("/runtime/Generator.getLine", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetLine", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -7020,6 +7305,123 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
+        /// Find a created or scene-contained mesh node by index or name. Find a created or scene-contained mesh node by index or name.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <returns>Node3dInput</returns>
+        public Node3dInput GetMesh(GeneratorObjectRequest generatorObjectRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Node3dInput> localVarResponse = _GetMeshWithHttpInfo(generatorObjectRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Find a created or scene-contained mesh node by index or name. Find a created or scene-contained mesh node by index or name.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <returns>ApiResponse of Node3dInput</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Node3dInput> _GetMeshWithHttpInfo(GeneratorObjectRequest generatorObjectRequest)
+        {
+            // verify the required parameter 'generatorObjectRequest' is set
+            if (generatorObjectRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'generatorObjectRequest' when calling GeneratorAPI->GetMesh");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = generatorObjectRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Node3dInput>("/runtime/Generator.getMesh", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetMesh", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Find a created or scene-contained mesh node by index or name. Find a created or scene-contained mesh node by index or name.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Node3dInput</returns>
+        public async System.Threading.Tasks.Task<Node3dInput> GetMeshAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Node3dInput> localVarResponse = await _GetMeshWithHttpInfoAsync(generatorObjectRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Find a created or scene-contained mesh node by index or name. Find a created or scene-contained mesh node by index or name.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Node3dInput)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node3dInput>> _GetMeshWithHttpInfoAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'generatorObjectRequest' is set
+            if (generatorObjectRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'generatorObjectRequest' when calling GeneratorAPI->GetMesh");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = generatorObjectRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Node3dInput>("/runtime/Generator.getMesh", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetMesh", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
         /// Read image dimensions from a path relative to the project root. Read image dimensions from a path relative to the project root.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
@@ -7130,6 +7532,357 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("GetProjectBitmap", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Find a generator scene by index or name. Find a generator scene by index or name.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <returns>SceneInput</returns>
+        public SceneInput GetScene(GeneratorObjectRequest generatorObjectRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<SceneInput> localVarResponse = _GetSceneWithHttpInfo(generatorObjectRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Find a generator scene by index or name. Find a generator scene by index or name.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <returns>ApiResponse of SceneInput</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<SceneInput> _GetSceneWithHttpInfo(GeneratorObjectRequest generatorObjectRequest)
+        {
+            // verify the required parameter 'generatorObjectRequest' is set
+            if (generatorObjectRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'generatorObjectRequest' when calling GeneratorAPI->GetScene");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = generatorObjectRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<SceneInput>("/runtime/Generator.getScene", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetScene", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Find a generator scene by index or name. Find a generator scene by index or name.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of SceneInput</returns>
+        public async System.Threading.Tasks.Task<SceneInput> GetSceneAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<SceneInput> localVarResponse = await _GetSceneWithHttpInfoAsync(generatorObjectRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Find a generator scene by index or name. Find a generator scene by index or name.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (SceneInput)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<SceneInput>> _GetSceneWithHttpInfoAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'generatorObjectRequest' is set
+            if (generatorObjectRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'generatorObjectRequest' when calling GeneratorAPI->GetScene");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = generatorObjectRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<SceneInput>("/runtime/Generator.getScene", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetScene", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Find a storyboard sprite by global index or name across all layers. Find a storyboard sprite by global index or name across all layers.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <returns>Handle</returns>
+        public Handle GetSprite(GeneratorObjectRequest generatorObjectRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Handle> localVarResponse = _GetSpriteWithHttpInfo(generatorObjectRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Find a storyboard sprite by global index or name across all layers. Find a storyboard sprite by global index or name across all layers.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <returns>ApiResponse of Handle</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Handle> _GetSpriteWithHttpInfo(GeneratorObjectRequest generatorObjectRequest)
+        {
+            // verify the required parameter 'generatorObjectRequest' is set
+            if (generatorObjectRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'generatorObjectRequest' when calling GeneratorAPI->GetSprite");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = generatorObjectRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Handle>("/runtime/Generator.getSprite", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetSprite", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Find a storyboard sprite by global index or name across all layers. Find a storyboard sprite by global index or name across all layers.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Handle</returns>
+        public async System.Threading.Tasks.Task<Handle> GetSpriteAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Handle> localVarResponse = await _GetSpriteWithHttpInfoAsync(generatorObjectRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Find a storyboard sprite by global index or name across all layers. Find a storyboard sprite by global index or name across all layers.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Handle)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Handle>> _GetSpriteWithHttpInfoAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'generatorObjectRequest' is set
+            if (generatorObjectRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'generatorObjectRequest' when calling GeneratorAPI->GetSprite");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = generatorObjectRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Handle>("/runtime/Generator.getSprite", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetSprite", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Find a created or scene-contained triangle node by index or name. Find a created or scene-contained triangle node by index or name.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <returns>Node3dInput</returns>
+        public Node3dInput GetTriangle(GeneratorObjectRequest generatorObjectRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Node3dInput> localVarResponse = _GetTriangleWithHttpInfo(generatorObjectRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Find a created or scene-contained triangle node by index or name. Find a created or scene-contained triangle node by index or name.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <returns>ApiResponse of Node3dInput</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Node3dInput> _GetTriangleWithHttpInfo(GeneratorObjectRequest generatorObjectRequest)
+        {
+            // verify the required parameter 'generatorObjectRequest' is set
+            if (generatorObjectRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'generatorObjectRequest' when calling GeneratorAPI->GetTriangle");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = generatorObjectRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Node3dInput>("/runtime/Generator.getTriangle", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetTriangle", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Find a created or scene-contained triangle node by index or name. Find a created or scene-contained triangle node by index or name.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Node3dInput</returns>
+        public async System.Threading.Tasks.Task<Node3dInput> GetTriangleAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Node3dInput> localVarResponse = await _GetTriangleWithHttpInfoAsync(generatorObjectRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Find a created or scene-contained triangle node by index or name. Find a created or scene-contained triangle node by index or name.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="generatorObjectRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Node3dInput)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node3dInput>> _GetTriangleWithHttpInfoAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'generatorObjectRequest' is set
+            if (generatorObjectRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'generatorObjectRequest' when calling GeneratorAPI->GetTriangle");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = generatorObjectRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Node3dInput>("/runtime/Generator.getTriangle", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("GetTriangle", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -7465,123 +8218,6 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("IsWatched", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment. Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="layerHandleRequest"></param>
-        /// <returns>LayerHandle</returns>
-        public LayerHandle LayerHandle(LayerHandleRequest layerHandleRequest)
-        {
-            tochiRes.osbTK.Client.ApiResponse<LayerHandle> localVarResponse = _LayerHandleWithHttpInfo(layerHandleRequest);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment. Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="layerHandleRequest"></param>
-        /// <returns>ApiResponse of LayerHandle</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<LayerHandle> _LayerHandleWithHttpInfo(LayerHandleRequest layerHandleRequest)
-        {
-            // verify the required parameter 'layerHandleRequest' is set
-            if (layerHandleRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'layerHandleRequest' when calling GeneratorAPI->LayerHandle");
-
-            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = layerHandleRequest;
-
-
-            // make the HTTP request
-            var localVarResponse = this.Client.Post<LayerHandle>("/runtime/Generator.layerHandle", localVarRequestOptions, this.Configuration);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("LayerHandle", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment. Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="layerHandleRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of LayerHandle</returns>
-        public async System.Threading.Tasks.Task<LayerHandle> LayerHandleAsync(LayerHandleRequest layerHandleRequest, System.Threading.CancellationToken cancellationToken = default)
-        {
-            tochiRes.osbTK.Client.ApiResponse<LayerHandle> localVarResponse = await _LayerHandleWithHttpInfoAsync(layerHandleRequest, cancellationToken).ConfigureAwait(false);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment. Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="layerHandleRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (LayerHandle)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<LayerHandle>> _LayerHandleWithHttpInfoAsync(LayerHandleRequest layerHandleRequest, System.Threading.CancellationToken cancellationToken = default)
-        {
-            // verify the required parameter 'layerHandleRequest' is set
-            if (layerHandleRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'layerHandleRequest' when calling GeneratorAPI->LayerHandle");
-
-
-            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-
-            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = layerHandleRequest;
-
-
-            // make the HTTP request
-
-            var localVarResponse = await this.AsynchronousClient.PostAsync<LayerHandle>("/runtime/Generator.layerHandle", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("LayerHandle", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

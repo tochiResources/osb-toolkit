@@ -41,11 +41,22 @@ export class Triangle3d {
      *
      * @param texturePath The triangle texture path.
      * @param bitmapSize The texture size used for scale conversion.
+     * @param name An optional triangle node name for generator lookups.
+     *
+     * @returns A new 3D triangle node
+     */
+    async create(texturePath: string, bitmapSize: number[] | null, name: string | null): Promise<Node3dInput>;
+    /**
+     * Create a 3D triangle node with optional texture, origin and bitmap size.
+     *
+     * @param texturePath The triangle texture path.
+     * @param bitmapSize The texture size used for scale conversion.
+     * @param name An optional triangle node name for generator lookups.
      * @param origin The triangle anchor origin id (`0..8`).
      *
      * @returns A new 3D triangle node
      */
-    async create(texturePath: string, bitmapSize: number[] | null, origin: number | null): Promise<Node3dInput>;
+    async create(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Promise<Node3dInput>;
     /**
      * Create a 3D triangle node with optional texture, origin and bitmap size.
      *
@@ -61,10 +72,10 @@ export class Triangle3d {
      *
      * @returns A new 3D triangle node
      */
-    async create(optionsOrTexturePath?: Triangle3dCreateOptions | string, bitmapSize?: number[] | null, origin?: number | null): Promise<Node3dInput> {
+    async create(optionsOrTexturePath?: Triangle3dCreateOptions | string, bitmapSize?: number[] | null, name?: string | null, origin?: number | null): Promise<Node3dInput> {
         const options: Triangle3dCreateOptions = isTriangle3dCreateOptions(optionsOrTexturePath)
             ? optionsOrTexturePath
-            : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, origin: origin } as Triangle3dCreateOptions);
+            : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, name: name, origin: origin } as Triangle3dCreateOptions);
         return this.api.create(options);
     }
 }

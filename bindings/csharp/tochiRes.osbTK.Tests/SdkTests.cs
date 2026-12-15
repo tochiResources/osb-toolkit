@@ -79,7 +79,7 @@ public class SdkTests
     {
         using Entry.Storyboarding.OsbRuntime sb = new();
         Sprite sprite = sb
-            .Layer("Foreground")
+            .GetLayer("Foreground")
             .CreateSprite("sb/dot.png", OsbOrigin.Centre);
         sprite.Move(0, 1000, new Vector2 { X = 0, Y = 0 }, new Vector2 { X = 100, Y = 0 });
         sprite.FlipH(0, 1000);
@@ -92,10 +92,10 @@ public class SdkTests
     }
 
     [Fact]
-    public void CreatesLayersWithOsbLayerAndRejectsDuplicates()
+    public void ResolvesLayersThroughGetLayer()
     {
         using Entry.Storyboarding.OsbRuntime sb = new();
-        sb.CreateLayer("Lyrics", OsbLayer.Overlay).CreateSprite(
+        sb.GetLayer("Lyrics", OsbLayer.Overlay).CreateSprite(
             "sb/lyrics.png",
             OsbOrigin.Centre
         );
@@ -104,19 +104,36 @@ public class SdkTests
         Assert.Equal(OsbLayer.Overlay, lyrics.OsbLayer);
         Assert.Single(lyrics.Sprites);
 
-        Assert.Throws<osbTKException>(() => sb.CreateLayer("Lyrics", OsbLayer.Pass));
-        Assert.Throws<osbTKException>(() => sb.Generator.CreateLayer("Foreground"));
-        Assert.Throws<osbTKException>(() =>
-            sb.Generator.CreateLayer(
-                new LayerHandleOptions { Name = "Lyrics", OsbLayer = OsbLayer.Pass }
-            )
+        Assert.Equal(
+            sb.Generator.GetLayer("Lyrics"),
+            sb.Generator.GetLayer("Lyrics", OsbLayer.Pass)
+        );
+        Storyboard unchanged = sb.Storyboard;
+        Assert.Equal(
+            OsbLayer.Overlay,
+            unchanged.Layers.Single(layer => layer.Identifier == "Lyrics").OsbLayer
         );
 
-        int hud = sb.Generator.LayerHandle("Hud", OsbLayer.Pass);
+        int hud = sb.Generator.GetLayer("Hud", OsbLayer.Pass);
         int hudAgain = sb.Generator.GetLayer("Hud", OsbLayer.Fail);
         Assert.Equal(hud, hudAgain);
         StoryboardLayer hudLayer = sb.Storyboard.Layers.Single(layer => layer.Identifier == "Hud");
         Assert.Equal(OsbLayer.Pass, hudLayer.OsbLayer);
+
+        Assert.Equal(sb.Generator.GetLayer(0), sb.Generator.GetLayer("Background"));
+        Assert.Equal(
+            sb.Generator.GetLayer(0, OsbLayer.Foreground),
+            sb.Generator.GetLayer("Foreground")
+        );
+        Client.Runtime.Layer foreground = sb.GetLayer(0, OsbLayer.Foreground);
+        Client.Runtime.Sprite indexed = foreground.CreateSprite("sb/indexed.png", OsbOrigin.Centre);
+        Client.Runtime.Sprite named = foreground.CreateSprite("sb/named.png", OsbOrigin.Centre);
+        Assert.NotNull(indexed);
+        Assert.NotNull(named);
+        named.SetName("named-dot");
+        Model.Handle foundHandle = sb.Generator.GetSprite("named-dot");
+        Assert.Equal(1, foundHandle.Sprite);
+        Assert.Equal(0, sb.Generator.GetSprite(new GeneratorObjectOptions { Index = 0 }).Sprite);
     }
 
     [Fact]
@@ -124,7 +141,7 @@ public class SdkTests
     {
         using Entry.Storyboarding.OsbRuntime sb = new();
         Sprite sprite = sb
-            .Layer("Foreground")
+            .GetLayer("Foreground")
             .CreateSprite("sb/dot.png", OsbOrigin.Centre);
         sprite.Fade(0, 1000, 0, 1);
 
@@ -139,7 +156,7 @@ public class SdkTests
     {
         using Entry.Storyboarding.OsbRuntime sb = new();
         Sprite sprite = sb
-            .Layer("Foreground")
+            .GetLayer("Foreground")
             .CreateSprite("sb/dot.png", OsbOrigin.Centre);
         sprite.Anchor(
             Easing.None,
@@ -214,7 +231,7 @@ public class SdkTests
     {
         using Entry.Storyboarding.OsbRuntime sb = new();
         Client.Runtime.Sprite sprite = sb
-            .Layer(OsbLayer.Foreground)
+            .GetLayer(OsbLayer.Foreground)
             .CreateSprite("sb/dot.png", OsbOrigin.Centre);
         CubicBezierEasing amplified = new(0.42, 0.0, 0.58, 1.0, 2.0);
         Assert.Equal(0.42, amplified.X1);
@@ -333,7 +350,7 @@ public class SdkTests
     {
         using Entry.Storyboarding.OsbRuntime sb = new();
         Client.Runtime.Sprite sprite = sb
-            .Layer(OsbLayer.Foreground)
+            .GetLayer(OsbLayer.Foreground)
             .CreateSprite("sb/dot.png", OsbOrigin.Centre, new Vector2 { X = 320, Y = 240 });
         sprite.Move(0, 1000, new Vector2 { X = 0, Y = 0 }, new Vector2 { X = 100, Y = 0 });
         sprite.Command(
@@ -415,7 +432,7 @@ public class SdkTests
     {
         using Entry.Storyboarding.OsbRuntime sb = new();
         Animation sprite = sb
-            .Layer(OsbLayer.Foreground)
+            .GetLayer(OsbLayer.Foreground)
             .CreateAnimation(
                 "sb/frame.png",
                 4,
@@ -432,17 +449,17 @@ public class SdkTests
         Assert.Equal(200.0, sprite.LoopDuration());
         Assert.Equal("sb/frame2.png", sprite.TexturePathAt(100));
         Assert.Equal(300, sprite.EndTime());
-        Assert.Equal(4, sb.Layer(OsbLayer.Foreground).Sprites().Sprites[0].Animation!.Frames);
+        Assert.Equal(4, sb.GetLayer(OsbLayer.Foreground).Sprites().Sprites[0].Animation!.Frames);
 
         Client.Runtime.Sample sample = sb
-            .Layer(OsbLayer.Pass)
+            .GetLayer(OsbLayer.Pass)
             .CreateSample("audio/hit.wav", 100, 80);
         sample.SetExclude(true);
         SampleInfo sampleInfo = sample.Info();
         Assert.Equal("audio/hit.wav", sampleInfo.Path);
         Assert.Equal(80.0, sampleInfo.Volume);
         Assert.True(sampleInfo.Exclude);
-        Assert.True(sb.Layer(OsbLayer.Pass).Samples().Samples[0].Exclude);
+        Assert.True(sb.GetLayer(OsbLayer.Pass).Samples().Samples[0].Exclude);
     }
 
     [Fact]
@@ -517,7 +534,7 @@ public class SdkTests
 
         using Entry.Storyboarding3d.OsbRuntime sb = new();
         Sprite sprite = sb
-            .Layer("Foreground")
+            .GetLayer("Foreground")
             .CreateSprite("sb/dot.png", OsbOrigin.Centre);
         sprite.Move(0, 1000, new Vector2 { X = 0, Y = 0 }, new Vector2 { X = 100, Y = 0 });
 
@@ -739,7 +756,7 @@ public class SdkTests
         Storyboard storyboard = Entry.Storyboarding.CreateStoryboard(sb =>
         {
             captured = sb;
-            sb.Layer("Foreground").CreateSprite("sb/dot.png", OsbOrigin.Centre);
+            sb.GetLayer("Foreground").CreateSprite("sb/dot.png", OsbOrigin.Centre);
             return sb.Storyboard;
         });
         Assert.Single(storyboard.Layers.Single(layer => layer.Identifier == "Foreground").Sprites);
@@ -752,7 +769,7 @@ public class SdkTests
             sb =>
             {
                 actionSb = sb;
-                sb.Layer("Foreground").CreateSprite("sb/custom.png", OsbOrigin.Centre);
+                sb.GetLayer("Foreground").CreateSprite("sb/custom.png", OsbOrigin.Centre);
             }
         );
         Assert.NotNull(actionSb);
@@ -787,7 +804,7 @@ public class SdkTests
             sb =>
             {
                 kept = sb;
-                sb.Layer("Foreground").CreateSprite("sb/kept.png", OsbOrigin.Centre);
+                sb.GetLayer("Foreground").CreateSprite("sb/kept.png", OsbOrigin.Centre);
                 return sb.Storyboard;
             }
         );
@@ -1333,7 +1350,7 @@ public class SdkTests
     public void SupportsWriterSettingsSplittingAndWriteOsb()
     {
         using Entry.Storyboarding.OsbRuntime sb = new();
-        Layer layer = sb.Layer("Foreground");
+        Layer layer = sb.GetLayer("Foreground");
         Sprite sprite = layer.CreateSprite(
             "sb/dot.png",
             OsbOrigin.Centre,

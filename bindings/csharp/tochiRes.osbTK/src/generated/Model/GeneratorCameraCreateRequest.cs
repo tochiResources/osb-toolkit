@@ -57,12 +57,30 @@ namespace tochiRes.osbTK.Model
         /// Initializes a new instance of the <see cref="GeneratorCameraCreateRequest" /> class.
         /// </summary>
         /// <param name="dimension">The scene dimension. (required).</param>
+        /// <param name="index">An optional camera selection index..</param>
         /// <param name="kind">The 3D projection kind (ignored for 2D cameras)..</param>
-        public GeneratorCameraCreateRequest(SceneKind dimension = default, Camera3dKind? kind = default)
+        /// <param name="name">An optional camera name for generator lookups..</param>
+        public GeneratorCameraCreateRequest(SceneKind dimension = default, long? index = default, Camera3dKind? kind = default, string name = default)
         {
             this.Dimension = dimension;
+            this.Index = index;
             this.Kind = kind;
+            this.Name = name;
         }
+
+        /// <summary>
+        /// An optional camera selection index.
+        /// </summary>
+        /// <value>An optional camera selection index.</value>
+        [DataMember(Name = "index", EmitDefaultValue = true)]
+        public long? Index { get; set; }
+
+        /// <summary>
+        /// An optional camera name for generator lookups.
+        /// </summary>
+        /// <value>An optional camera name for generator lookups.</value>
+        [DataMember(Name = "name", EmitDefaultValue = true)]
+        public string Name { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -73,7 +91,9 @@ namespace tochiRes.osbTK.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class GeneratorCameraCreateRequest {\n");
             sb.Append("  Dimension: ").Append(Dimension).Append("\n");
+            sb.Append("  Index: ").Append(Index).Append("\n");
             sb.Append("  Kind: ").Append(Kind).Append("\n");
+            sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

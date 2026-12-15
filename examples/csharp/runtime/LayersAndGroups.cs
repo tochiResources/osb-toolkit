@@ -20,7 +20,7 @@ public static class LayersAndGroups
             new Storyboarding.StoryboardOptions { Width = 640, Height = 480 },
             sb =>
             {
-                Layer foreground = sb.Layer(OsbLayer.Foreground);
+                Layer foreground = sb.GetLayer(OsbLayer.Foreground);
                 Sprite sprite = foreground.CreateSprite(
                     "sb/dot.png",
                     OsbOrigin.Centre,

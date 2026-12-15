@@ -1063,8 +1063,12 @@ type GeneratorAssignMapsetOptions struct {
 type GeneratorCameraCreateOptions struct {
 	// The scene dimension.
 	Dimension osbtk.SceneKind
+	// An optional camera selection index.
+	Index *int64
 	// The 3D projection kind (ignored for 2D cameras).
 	Kind *osbtk.Camera3dKind
+	// An optional camera name for generator lookups.
+	Name *string
 }
 
 // Configure generator context paths and metadata.
@@ -1101,6 +1105,14 @@ type GeneratorNodeCreateOptions struct {
 	Name *string
 }
 
+// Locate a generator layer, sprite, node, scene or camera by index or name.
+type GeneratorObjectOptions struct {
+	// The object index to look up.
+	Index *int32
+	// The object name to look up. Objects without a name never match.
+	Name *string
+}
+
 // A generator runtime difficulty selection request.
 type GeneratorSelectDifficultyOptions struct {
 	// The difficulty name (`.osu` `version`) to activate.
@@ -1125,6 +1137,8 @@ type GeneratorSpriteCreateOptions struct {
 	Additive *bool
 	// The scene dimension.
 	Dimension osbtk.SceneKind
+	// An optional sprite node name for generator lookups.
+	Name *string
 	// The 2D anchor origin (used for `scene2d`).
 	Origin *osbtk.OsbOrigin
 	// The 3D anchor origin id (used for `scene3d`).
@@ -1577,13 +1591,17 @@ type KeyframeStaggerOptions struct {
 	Step float64
 }
 
-// Create or resolve a layer by name.
+// Resolve or create a layer by name or index.
 type LayerHandleOptions struct {
-	// The layer name.
-	Name string
-	// The standard osu! layer to assign when creating a custom layer. When
-	// omitted, standard layer names keep their matching layer and custom
-	// names default to `Foreground`.
+	// The layer index to look up, optionally constrained by `osbLayer`.
+	Index *int32
+	// The layer name. When supplied without an index, the layer is created on
+	// first use.
+	Name *string
+	// The standard osu! layer to assign when creating a custom layer, or to
+	// constrain an index lookup to layers on that osu! layer. When omitted,
+	// standard layer names keep their matching layer and custom names default
+	// to `Foreground`.
 	OsbLayer *osbtk.OsbLayer
 }
 
@@ -1601,6 +1619,8 @@ type Line2dCreateOptions struct {
 type Line3dCreateOptions struct {
 	// The texture size used for scale conversion.
 	BitmapSize []float64
+	// An optional line node name for generator lookups.
+	Name *string
 	// The line anchor origin id (`0..8`).
 	Origin *int32
 	// The line texture path.
@@ -2017,10 +2037,14 @@ type Scene3dTimeRangeOptions struct {
 	Scene osbtk.Scene3dInput
 }
 
-// A `Generator.createScene` request: the scene dimension.
+// A `Generator.createScene` request: the scene dimension and optional metadata.
 type SceneCreateOptions struct {
+	// An optional scene selection index.
+	Index *int64
 	// The dimension of the empty scene.
 	Kind osbtk.SceneKind
+	// An optional scene name for generator lookups.
+	Name *string
 }
 
 // A `Generator.generateScene` request: the scene to bake.
@@ -2471,6 +2495,8 @@ type Triangle2dCreateOptions struct {
 type Triangle3dCreateOptions struct {
 	// The texture size used for scale conversion.
 	BitmapSize []float64
+	// An optional triangle node name for generator lookups.
+	Name *string
 	// The triangle anchor origin id (`0..8`).
 	Origin *int32
 	// The triangle texture path.

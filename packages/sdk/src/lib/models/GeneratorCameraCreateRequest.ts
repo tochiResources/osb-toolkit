@@ -39,9 +39,17 @@ export interface GeneratorCameraCreateRequest {
      */
     dimension: SceneKind;
     /**
+     * An optional camera selection index.
+     */
+    index?: number | null;
+    /**
      * The 3D projection kind (ignored for 2D cameras).
      */
     kind?: Camera3dKind | null;
+    /**
+     * An optional camera name for generator lookups.
+     */
+    name?: string | null;
 }
 
 
@@ -71,7 +79,9 @@ export function GeneratorCameraCreateRequestFromJSONTyped(json: any, ignoreDiscr
     return {
         
         'dimension': SceneKindFromJSON(json['dimension']),
+        'index': json['index'] === undefined ? undefined : json['index'] === null ? null : json['index'],
         'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : Camera3dKindFromJSON(json['kind']),
+        'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
     };
 }
 
@@ -93,7 +103,9 @@ export function GeneratorCameraCreateRequestToJSONTyped(value?: GeneratorCameraC
     return {
         
         'dimension': SceneKindToJSON(value['dimension']),
+        'index': value['index'],
         'kind': Camera3dKindToJSON(value['kind']),
+        'name': value['name'],
     };
 }
 

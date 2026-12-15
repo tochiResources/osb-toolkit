@@ -363,6 +363,109 @@ function pythonGroupExtras(): string {
     .replaceAll('to the sprite', 'to the group');
 }
 
+const pythonGeneratorGetterNames = new Set([
+  'getSprite',
+  'getLine',
+  'getTriangle',
+  'getMesh',
+  'getScene',
+  'getCamera',
+]);
+
+function pythonGeneratorGetterMethod(
+  tag: string,
+  op: Operation,
+  option: OptionModel | undefined
+): string | undefined {
+  if (tag !== 'Generator' || !option) return undefined;
+  if (op.name !== 'getLayer' && !pythonGeneratorGetterNames.has(op.name)) return undefined;
+  const method = snake(op.name);
+  const result = pythonResult(tag, op.name, op);
+  const doc = (params: { name: string; description: string }[]) =>
+    pythonMethodDoc(tag, op, option, params);
+  if (op.name === 'getLayer') {
+    const signatures = [
+      `${doc([{ name: 'name', description: 'The layer name.' }])}        ...`,
+      `${doc([
+        { name: 'name', description: 'The layer name.' },
+        { name: 'osbLayer', description: 'The osu! layer assignment applied on first creation.' },
+      ])}        ...`,
+      `${doc([{ name: 'index', description: 'The layer index to look up.' }])}        ...`,
+      `${doc([
+        { name: 'index', description: 'The layer index to look up.' },
+        {
+          name: 'osbLayer',
+          description: 'Optional osu! layer filter that constrains the index search.',
+        },
+      ])}        ...`,
+      `${doc([{ name: 'options', description: optionsDescription(option) }])}        ...`,
+    ];
+    const params = [
+      'name: str',
+      'name: str, osbLayer: Optional[OsbLayer]',
+      'index: int',
+      'index: int, osbLayer: Optional[OsbLayer]',
+      `options: ${option.name}`,
+    ];
+    const overloads = signatures
+      .map(
+        (body, index) =>
+          `    @overload\n    def ${method}(self, ${params[index]}) -> ${result}:\n${body}`
+      )
+      .join('\n\n');
+    return `${overloads}
+
+    def ${method}(self, *args: object, **kwargs: object) -> ${result}:
+${doc([{ name: 'options', description: optionsDescription(option) }])}        if args and isinstance(args[0], ${option.name}):
+            options = args[0]
+        else:
+            values = dict(kwargs)
+            if "osb_layer" in values and "osbLayer" not in values:
+                values["osbLayer"] = values.pop("osb_layer")
+            if args:
+                first = args[0]
+                if isinstance(first, bool):
+                    raise TypeError("A layer name or index is required")
+                if isinstance(first, int):
+                    values.setdefault("index", first)
+                elif first is not None:
+                    values.setdefault("name", first)
+                if len(args) > 1 and args[1] is not None:
+                    values.setdefault("osbLayer", args[1])
+            options = ${option.name}(**values)
+        return self._api.${method}(LayerHandleRequest(**to_kwargs(options))).layer`;
+  }
+  const params = ['index: int', 'name: str', `options: ${option.name}`];
+  const docs = [
+    [{ name: 'index', description: 'The object index to look up.' }],
+    [{ name: 'name', description: 'The object name to look up.' }],
+    [{ name: 'options', description: optionsDescription(option) }],
+  ];
+  const overloads = params
+    .map(
+      (param, index) =>
+        `    @overload\n    def ${method}(self, ${param}) -> ${result}:\n${doc(docs[index]!)}        ...`
+    )
+    .join('\n\n');
+  return `${overloads}
+
+    def ${method}(self, *args: object, **kwargs: object) -> ${result}:
+${doc([{ name: 'options', description: optionsDescription(option) }])}        if args and isinstance(args[0], ${option.name}):
+            options = args[0]
+        else:
+            values = dict(kwargs)
+            if args:
+                first = args[0]
+                if isinstance(first, bool):
+                    raise TypeError("An index or name is required")
+                if isinstance(first, int):
+                    values.setdefault("index", first)
+                elif first is not None:
+                    values.setdefault("name", first)
+            options = ${option.name}(**values)
+        return self._api.${method}(GeneratorObjectRequest(**to_kwargs(options)))`;
+}
+
 function emitPython(contract: Contract): void {
   const dir = join(targets.python, 'client');
   clear(dir);
@@ -434,6 +537,8 @@ function emitPython(contract: Contract): void {
     const methods = operations
       .map(op => {
         const option = optionFor(contract, op);
+        const getter = pythonGeneratorGetterMethod(tag, op, option);
+        if (getter) return getter;
         const hasOptions = (option?.properties.length ?? 0) > 0;
         let args = '';
         let call = '';

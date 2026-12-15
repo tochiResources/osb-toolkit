@@ -2261,20 +2261,65 @@ public:
             body += ",\"osbLayer\":" + detail::quote(to_string(*osb_layer));
         }
         body += "}";
-        Json handle = sb_.exec("Generator.layerHandle", body);
+        Json handle = sb_.exec("Generator.getLayer", body);
         return Layer(sb_, name, static_cast<int>(handle.at("layer").number()));
     }
 
-    /// Creates a new layer assigned to an osu! layer, failing on duplicate names.
-    Layer create_layer(const std::string& name, std::optional<OsbLayer> osb_layer = std::nullopt) {
-        std::string body = "{\"name\":" + detail::quote(name);
+    /// `GetLayer`: resolves a layer by index with an optional osu! layer filter.
+    Layer get_layer(int index, std::optional<OsbLayer> osb_layer = std::nullopt) {
+        std::string body = "{\"index\":" + std::to_string(index);
         if (osb_layer) {
             body += ",\"osbLayer\":" + detail::quote(to_string(*osb_layer));
         }
         body += "}";
-        Json handle = sb_.exec("Generator.createLayer", body);
-        return Layer(sb_, name, static_cast<int>(handle.at("layer").number()));
+        Json handle = sb_.exec("Generator.getLayer", body);
+        return Layer(sb_, "", static_cast<int>(handle.at("layer").number()));
     }
+
+    /// Finds a storyboard sprite by global index.
+    Sprite get_sprite(int index) {
+        Json handle = sb_.exec("Generator.getSprite", "{\"index\":" + std::to_string(index) + "}");
+        return Sprite(sb_, static_cast<int>(handle.at("layer").number()), static_cast<int>(handle.at("sprite").number()));
+    }
+
+    /// Finds a storyboard sprite by name.
+    Sprite get_sprite(const std::string& name) {
+        Json handle = sb_.exec("Generator.getSprite", "{\"name\":" + detail::quote(name) + "}");
+        return Sprite(sb_, static_cast<int>(handle.at("layer").number()), static_cast<int>(handle.at("sprite").number()));
+    }
+
+    /// Finds a generated line node by index.
+    Json get_line(int index) { return sb_.exec("Generator.getLine", "{\"index\":" + std::to_string(index) + "}"); }
+
+    /// Finds a generated line node by name.
+    Json get_line(const std::string& name) { return sb_.exec("Generator.getLine", "{\"name\":" + detail::quote(name) + "}"); }
+
+    /// Finds a generated triangle node by index.
+    Json get_triangle(int index) { return sb_.exec("Generator.getTriangle", "{\"index\":" + std::to_string(index) + "}"); }
+
+    /// Finds a generated triangle node by name.
+    Json get_triangle(const std::string& name) { return sb_.exec("Generator.getTriangle", "{\"name\":" + detail::quote(name) + "}"); }
+
+    /// Finds a generated mesh node by index.
+    Json get_mesh(int index) { return sb_.exec("Generator.getMesh", "{\"index\":" + std::to_string(index) + "}"); }
+
+    /// Finds a generated mesh node by name.
+    Json get_mesh(const std::string& name) { return sb_.exec("Generator.getMesh", "{\"name\":" + detail::quote(name) + "}"); }
+
+    /// Finds a generator scene by index.
+    Json get_scene(int index) { return sb_.exec("Generator.getScene", "{\"index\":" + std::to_string(index) + "}"); }
+
+    /// Finds a generator scene by name.
+    Json get_scene(const std::string& name) { return sb_.exec("Generator.getScene", "{\"name\":" + detail::quote(name) + "}"); }
+
+    /// Finds a generator or scene camera by index.
+    Json get_camera(int index) { return sb_.exec("Generator.getCamera", "{\"index\":" + std::to_string(index) + "}"); }
+
+    /// Finds a generator or scene camera by name.
+    Json get_camera(const std::string& name) { return sb_.exec("Generator.getCamera", "{\"name\":" + detail::quote(name) + "}"); }
+
+    /// The loaded audio duration in milliseconds.
+    double audio_duration() { return sb_.exec("Generator.audioDuration", "{}").at("audioDuration").number(); }
 
     /// `CreateSample`.
     void create_sample(const std::string& layer, const std::string& path, double time, double volume) {

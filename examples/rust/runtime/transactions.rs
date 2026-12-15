@@ -11,7 +11,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
         sb.begin_transaction()?;
         {
-            let mut foreground = sb.layer("Foreground")?;
+            let foreground_handle = sb.get_layer("Foreground")?;
+            let mut foreground = sb.group(foreground_handle);
             foreground.create_sprite("sb/temporary.png", OsbOrigin::Centre)?;
         }
         let rolled_back = sb.rollback_transaction()?.value;
@@ -19,7 +20,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
         sb.begin_transaction()?;
         {
-            let mut foreground = sb.layer("Foreground")?;
+            let foreground_handle = sb.get_layer("Foreground")?;
+            let mut foreground = sb.group(foreground_handle);
             foreground.create_sprite("sb/committed.png", OsbOrigin::Centre)?;
         }
         let committed = sb.commit_transaction()?.value;
@@ -29,7 +31,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         {
             let mut transaction = sb.transaction()?;
             {
-                let mut foreground = transaction.layer("Foreground")?;
+                let foreground_handle = transaction.get_layer("Foreground")?;
+                let mut foreground = transaction.group(foreground_handle);
                 foreground.create_sprite("sb/guard-dropped.png", OsbOrigin::Centre)?;
             }
         }
@@ -38,7 +41,8 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         {
             let mut transaction = sb.transaction()?;
             {
-                let mut foreground = transaction.layer("Foreground")?;
+                let foreground_handle = transaction.get_layer("Foreground")?;
+                let mut foreground = transaction.group(foreground_handle);
                 foreground.create_sprite("sb/guard-committed.png", OsbOrigin::Centre)?;
             }
             transaction.commit()?;

@@ -332,6 +332,8 @@ pub mod generator_group_request;
 pub use self::generator_group_request::GeneratorGroupRequest;
 pub mod generator_node_create_request;
 pub use self::generator_node_create_request::GeneratorNodeCreateRequest;
+pub mod generator_object_request;
+pub use self::generator_object_request::GeneratorObjectRequest;
 pub mod generator_select_difficulty_request;
 pub use self::generator_select_difficulty_request::GeneratorSelectDifficultyRequest;
 pub mod generator_select_mapset_request;

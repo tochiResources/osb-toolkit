@@ -8,7 +8,7 @@ mod helpers;
 
 use helpers::{attempt, create_temp_root, describe, OSU};
 use osb_sdk::io;
-use osb_sdk::models::{BitmapInfo, GeneratorContextInfo, ScalarResult, Storyboard, StringResult};
+use osb_sdk::models::{AudioDurationResult, BitmapInfo, GeneratorContextInfo, ScalarResult, Storyboard, StringResult};
 use serde_json::json;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -32,16 +32,19 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }))?;
 
         let generated: Storyboard = sb.exec(json!({ "op": "Generator.generate" }))?;
-        let parent = sb.layer_handle("Foreground")?;
+        let parent = sb.get_layer("Foreground")?;
         let group_handle = sb.create_group(&parent)?;
-        let created_layer = sb.create_layer("Lyrics", Some(osb_sdk::models::OsbLayer::Overlay))?;
-        let got_layer = sb.layer_handle("Lyrics")?;
+        let created_layer = sb
+            .get_layer_with_osb_layer("Lyrics", Some(osb_sdk::models::OsbLayer::Overlay))?;
+        let got_layer = sb.get_layer("Lyrics")?;
         let imported = sb.import_osb(
             "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n F,0,0,1000,0,1\n",
         )?;
         let storyboard = sb.storyboard()?;
         let sprite_count = sb.sprite_count()?;
-        let audio_duration = sb.audio_duration()?;
+        let audio_duration: AudioDurationResult =
+            sb.exec(json!({ "op": "Generator.audioDuration" }))?;
+        let audio_duration = audio_duration.audio_duration;
         let generator_fft_frequency: ScalarResult = sb.exec(json!({
             "op": "Audio.getFftFrequency",
             "customFrequency": 1000.0,

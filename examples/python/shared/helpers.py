@@ -126,5 +126,5 @@ def write_wav(path: Path) -> None:
 
 def sb_layer(sb: OsbRuntime, name: str) -> LayerClient:
     """Returns the handle-bound generated Layer client for a layer name."""
-    handle = sb.generator.layer_handle(name)
-    return LayerClient(sb.layer, sb.sprite, handle)
+    handle = sb.generator.get_layer(name)
+    return LayerClient(sb._layer, sb.sprite, handle)

@@ -311,6 +311,55 @@ function csharpGroupExtras(): string {
     .replaceAll('CommandOptions', 'GroupCommandOptions');
 }
 
+const csharpGeneratorGetterNames = new Set([
+  'getSprite',
+  'getLine',
+  'getTriangle',
+  'getMesh',
+  'getScene',
+  'getCamera',
+]);
+
+function csharpGeneratorGetterMethod(
+  tag: string,
+  op: Operation,
+  option: OptionModel | undefined
+): string | undefined {
+  if (tag !== 'Generator' || !option) return undefined;
+  if (op.name !== 'getLayer' && !csharpGeneratorGetterNames.has(op.name)) return undefined;
+  const method = pascal(op.name);
+  const result = csharpResult(tag, op.name, op);
+  const docs = (params: { name: string; description: string }[]) =>
+    xmlMethodDoc(tag, op, option, params, result !== 'void');
+  const nameParam = { name: 'Name', description: 'The layer name.' };
+  const indexParam = { name: 'Index', description: 'The index to look up.' };
+  const layerParam = {
+    name: 'OsbLayer',
+    description:
+      'The osu! layer assignment applied on first creation, or the osu! layer filter for an index lookup.',
+  };
+  if (op.name === 'getLayer') {
+    return [
+      `${docs([nameParam])}    public ${result} ${method}(string Name) =>
+        this.${method}(new LayerHandleOptions { Name = Name });`,
+      `${docs([nameParam, layerParam])}    public ${result} ${method}(string Name, Model.OsbLayer? OsbLayer) =>
+        this.${method}(new LayerHandleOptions { Name = Name, OsbLayer = OsbLayer });`,
+      `${docs([indexParam])}    public ${result} ${method}(int Index) =>
+        this.${method}(new LayerHandleOptions { Index = Index });`,
+      `${docs([indexParam, layerParam])}    public ${result} ${method}(int Index, Model.OsbLayer? OsbLayer) =>
+        this.${method}(new LayerHandleOptions { Index = Index, OsbLayer = OsbLayer });`,
+      `${docs([{ name: 'options', description: optionsDescription(option) }])}    public ${result} ${method}(LayerHandleOptions options) => api.${method}(new Model.LayerHandleRequest { Index = options.Index, Name = options.Name, OsbLayer = options.OsbLayer }).Layer;`,
+    ].join('\n\n');
+  }
+  return [
+    `${docs([{ name: 'Index', description: 'The object index to look up.' }])}    public ${result} ${method}(int Index) =>
+        this.${method}(new GeneratorObjectOptions { Index = Index });`,
+    `${docs([{ name: 'Name', description: 'The object name to look up.' }])}    public ${result} ${method}(string Name) =>
+        this.${method}(new GeneratorObjectOptions { Name = Name });`,
+    `${docs([{ name: 'options', description: optionsDescription(option) }])}    public ${result} ${method}(GeneratorObjectOptions options) => api.${method}(new Model.GeneratorObjectRequest { Index = options.Index, Name = options.Name });`,
+  ].join('\n\n');
+}
+
 function emitCSharp(contract: Contract): void {
   const dir = join(targets.csharp, '..', 'Client');
   clear(dir);
@@ -328,6 +377,8 @@ function emitCSharp(contract: Contract): void {
     const methods = operations
       .map(op => {
         const option = optionFor(contract, op);
+        const getter = csharpGeneratorGetterMethod(tag, op, option);
+        if (getter) return getter;
         const hasOptions = (option?.properties.length ?? 0) > 0;
         let args = '';
         let call = '';

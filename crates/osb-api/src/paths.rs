@@ -77,13 +77,13 @@ use crate::request::{
     ApplyEasingRequest, CommandRequest, CreateAnimationRequest, CreateSampleRequest,
     CreateSpriteRequest, CurveDistanceRequest, CurveOffsetRequest, CurvePointRequest, CurveRequest,
     CurveSampleRequest, EasingValueRequest, FftFrequencyRequest, FftRequest,
-    GeneratorContextRequest, GetFftRequest, GetOriginVectorRequest, GroupAddIndexRequest,
-    GroupBoundsRequest, GroupChangePositionRequest, GroupClearCommandsRequest, GroupClearRequest,
-    GroupCommandRequest, GroupInitialStateRequest, GroupRequest, GroupReverseDepthRequest,
-    GroupTimeRequest, HandleRequest, InScreenBoundsRequest, LayerHandleRequest, RandomIntRequest,
-    RandomRequest, RandomSeedRequest, SampleExcludeRequest, SampleHandleRequest,
-    SampleWriteOsbRequest, Scene3dGenerateRequest, SimplifyRequest, SpriteBoundsRequest,
-    SpriteClearCommandsRequest, SpriteClearRequest, SpriteExcludeRequest,
+    GeneratorContextRequest, GeneratorObjectRequest, GetFftRequest, GetOriginVectorRequest,
+    GroupAddIndexRequest, GroupBoundsRequest, GroupChangePositionRequest,
+    GroupClearCommandsRequest, GroupClearRequest, GroupCommandRequest, GroupInitialStateRequest,
+    GroupRequest, GroupReverseDepthRequest, GroupTimeRequest, HandleRequest, InScreenBoundsRequest,
+    LayerHandleRequest, RandomIntRequest, RandomRequest, RandomSeedRequest, SampleExcludeRequest,
+    SampleHandleRequest, SampleWriteOsbRequest, Scene3dGenerateRequest, SimplifyRequest,
+    SpriteBoundsRequest, SpriteClearCommandsRequest, SpriteClearRequest, SpriteExcludeRequest,
     SpriteInitialStateRequest, SpriteNameRequest, SpriteTimeRequest, SpriteWriteOsbRequest,
     StartLoopGroupRequest, StartTriggerGroupRequest, TextRequest, TimeRequest,
 };
@@ -388,18 +388,6 @@ pub(crate) fn timing_point_at() {}
 )]
 #[allow(dead_code)]
 pub(crate) fn control_point_at() {}
-
-#[utoipa::path(
-    post,
-    path = "/runtime/Generator.layerHandle",
-    tag = "Generator",
-    operation_id = "Generator.layerHandle",
-    description = "Resolve a layer handle by name, creating a custom layer on first use with an optional osu! layer assignment.",
-    request_body = LayerHandleRequest,
-    responses((status = 200, description = "The resolved layer handle", body = LayerHandle))
-)]
-#[allow(dead_code)]
-pub(crate) fn layer_handle() {}
 
 #[utoipa::path(
     post,
@@ -1850,27 +1838,87 @@ pub(crate) fn storyboard_helper() {}
 
 #[utoipa::path(
     post,
-    path = "/runtime/Generator.createLayer",
-    tag = "Generator",
-    operation_id = "Generator.createLayer",
-    description = "Create a named layer with an optional osu! layer assignment and reject duplicate names.",
-    request_body = LayerHandleRequest,
-    responses((status = 200, description = "The created layer handle", body = LayerHandle))
-)]
-#[allow(dead_code)]
-pub(crate) fn generator_create_layer() {}
-
-#[utoipa::path(
-    post,
     path = "/runtime/Generator.getLayer",
     tag = "Generator",
     operation_id = "Generator.getLayer",
-    description = "Resolve a layer by name, creating a custom layer on first use with an optional osu! layer assignment.",
+    description = "Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.",
     request_body = LayerHandleRequest,
     responses((status = 200, description = "The resolved layer handle", body = LayerHandle))
 )]
 #[allow(dead_code)]
 pub(crate) fn generator_get_layer() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.getSprite",
+    tag = "Generator",
+    operation_id = "Generator.getSprite",
+    description = "Find a storyboard sprite by global index or name across all layers.",
+    request_body = GeneratorObjectRequest,
+    responses((status = 200, description = "The matching sprite handle", body = Handle))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_get_sprite() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.getLine",
+    tag = "Generator",
+    operation_id = "Generator.getLine",
+    description = "Find a created or scene-contained line node by index or name.",
+    request_body = GeneratorObjectRequest,
+    responses((status = 200, description = "The matching line node", body = Node3dInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_get_line() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.getTriangle",
+    tag = "Generator",
+    operation_id = "Generator.getTriangle",
+    description = "Find a created or scene-contained triangle node by index or name.",
+    request_body = GeneratorObjectRequest,
+    responses((status = 200, description = "The matching triangle node", body = Node3dInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_get_triangle() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.getMesh",
+    tag = "Generator",
+    operation_id = "Generator.getMesh",
+    description = "Find a created or scene-contained mesh node by index or name.",
+    request_body = GeneratorObjectRequest,
+    responses((status = 200, description = "The matching mesh node", body = Node3dInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_get_mesh() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.getScene",
+    tag = "Generator",
+    operation_id = "Generator.getScene",
+    description = "Find a generator scene by index or name.",
+    request_body = GeneratorObjectRequest,
+    responses((status = 200, description = "The matching scene value", body = SceneInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_get_scene() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.getCamera",
+    tag = "Generator",
+    operation_id = "Generator.getCamera",
+    description = "Find a generator or scene camera by index or name.",
+    request_body = GeneratorObjectRequest,
+    responses((status = 200, description = "The matching camera value", body = SceneCameraValue))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_get_camera() {}
 
 #[utoipa::path(
     post,

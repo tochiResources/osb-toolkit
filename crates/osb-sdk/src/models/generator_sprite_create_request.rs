@@ -25,6 +25,14 @@ pub struct GeneratorSpriteCreateRequest {
     /// The scene dimension.
     #[serde(rename = "dimension")]
     pub dimension: models::SceneKind,
+    /// An optional sprite node name for generator lookups.
+    #[serde(
+        rename = "name",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub name: Option<Option<String>>,
     /// The 2D anchor origin (used for `scene2d`).
     #[serde(
         rename = "origin",
@@ -52,6 +60,7 @@ impl GeneratorSpriteCreateRequest {
         GeneratorSpriteCreateRequest {
             additive: None,
             dimension,
+            name: None,
             origin: None,
             origin3d: None,
             texture_path,
