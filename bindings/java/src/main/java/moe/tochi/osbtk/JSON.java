@@ -131,8 +131,11 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.Camera2dStateRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.Camera3dCreateRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.Camera3dInput.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.Camera3dLinearizeZRequest.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.Camera3dOpacityAtRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.Camera3dState.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.Camera3dStateRequest.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.Camera3dToScreenSpaceRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.Channel2d.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.Color4.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.ColorRequest.CustomTypeAdapterFactory());
@@ -222,6 +225,7 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.Line2dCreateRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.Line2dInput.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.Line3dCreateRequest.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.Line3dExCreateRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.LineIntersectRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.LinearGradient.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.LoadBeatmapResult.CustomTypeAdapterFactory());
@@ -248,6 +252,7 @@ public class JSON {
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.ObjParseOptionsInput.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.Object2dState.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.Object2dStateRequest.CustomTypeAdapterFactory());
+        gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.Object3dRotationFlipRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.Object3dState.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.Object3dStateRequest.CustomTypeAdapterFactory());
         gsonBuilder.registerTypeAdapterFactory(new moe.tochi.osbtk.model.OkResult.CustomTypeAdapterFactory());

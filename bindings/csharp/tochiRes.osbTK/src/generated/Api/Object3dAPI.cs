@@ -101,6 +101,23 @@ namespace tochiRes.osbTK.Api
         /// 
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dRotationFlipRequest"></param>
+        /// <returns>Object3dState</returns>
+        Object3dState RotationFlip(Object3dRotationFlipRequest object3dRotationFlipRequest);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dRotationFlipRequest"></param>
+        /// <returns>ApiResponse of Object3dState</returns>
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="object3dStateRequest"></param>
         /// <returns>Object3dState</returns>
         Object3dState StateAt(Object3dStateRequest object3dStateRequest);
@@ -211,6 +228,28 @@ namespace tochiRes.osbTK.Api
         /// <param name="parseBytesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Node3dInput)</returns>
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dRotationFlipRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Object3dState</returns>
+        System.Threading.Tasks.Task<Object3dState> RotationFlipAsync(Object3dRotationFlipRequest object3dRotationFlipRequest, System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// 
+        /// </summary>
+        /// <remarks>
+        /// 
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dRotationFlipRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Object3dState)</returns>
         /// <summary>
         /// 
         /// </summary>
@@ -908,6 +947,123 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("ParseStl", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dRotationFlipRequest"></param>
+        /// <returns>Object3dState</returns>
+        public Object3dState RotationFlip(Object3dRotationFlipRequest object3dRotationFlipRequest)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Object3dState> localVarResponse = _RotationFlipWithHttpInfo(object3dRotationFlipRequest);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dRotationFlipRequest"></param>
+        /// <returns>ApiResponse of Object3dState</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Object3dState> _RotationFlipWithHttpInfo(Object3dRotationFlipRequest object3dRotationFlipRequest)
+        {
+            // verify the required parameter 'object3dRotationFlipRequest' is set
+            if (object3dRotationFlipRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dRotationFlipRequest' when calling Object3dAPI->RotationFlip");
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dRotationFlipRequest;
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<Object3dState>("/bridge/Object3d.rotationFlip", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotationFlip", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dRotationFlipRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of Object3dState</returns>
+        public async System.Threading.Tasks.Task<Object3dState> RotationFlipAsync(Object3dRotationFlipRequest object3dRotationFlipRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<Object3dState> localVarResponse = await _RotationFlipWithHttpInfoAsync(object3dRotationFlipRequest, cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        ///  
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="object3dRotationFlipRequest"></param>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (Object3dState)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Object3dState>> _RotationFlipWithHttpInfoAsync(Object3dRotationFlipRequest object3dRotationFlipRequest, System.Threading.CancellationToken cancellationToken = default)
+        {
+            // verify the required parameter 'object3dRotationFlipRequest' is set
+            if (object3dRotationFlipRequest == null)
+                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'object3dRotationFlipRequest' when calling Object3dAPI->RotationFlip");
+
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+                "application/json"
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+            localVarRequestOptions.Data = object3dRotationFlipRequest;
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Object3dState>("/bridge/Object3d.rotationFlip", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("RotationFlip", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

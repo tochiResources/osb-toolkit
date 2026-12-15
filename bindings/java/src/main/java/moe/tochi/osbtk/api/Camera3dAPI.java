@@ -29,8 +29,13 @@ import java.io.IOException;
 
 import moe.tochi.osbtk.model.Camera3dCreateRequest;
 import moe.tochi.osbtk.model.Camera3dInput;
+import moe.tochi.osbtk.model.Camera3dLinearizeZRequest;
+import moe.tochi.osbtk.model.Camera3dOpacityAtRequest;
 import moe.tochi.osbtk.model.Camera3dState;
 import moe.tochi.osbtk.model.Camera3dStateRequest;
+import moe.tochi.osbtk.model.Camera3dToScreenSpaceRequest;
+import moe.tochi.osbtk.model.ScalarResult;
+import moe.tochi.osbtk.model.Vector4;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -203,6 +208,260 @@ public class Camera3dAPI {
         return localVarCall;
     }
     /**
+     * Build call for linearizeZ
+     * @param camera3dLinearizeZRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The linearized depth </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call linearizeZCall(@javax.annotation.Nonnull Camera3dLinearizeZRequest camera3dLinearizeZRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = camera3dLinearizeZRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Camera3d.linearizeZ";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call linearizeZValidateBeforeCall(@javax.annotation.Nonnull Camera3dLinearizeZRequest camera3dLinearizeZRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'camera3dLinearizeZRequest' is set
+        if (camera3dLinearizeZRequest == null) {
+            throw new ApiException("Missing the required parameter 'camera3dLinearizeZRequest' when calling linearizeZ(Async)");
+        }
+
+        return linearizeZCall(camera3dLinearizeZRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param camera3dLinearizeZRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The linearized depth </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult linearizeZ(@javax.annotation.Nonnull Camera3dLinearizeZRequest camera3dLinearizeZRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _linearizeZWithHttpInfo(camera3dLinearizeZRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param camera3dLinearizeZRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The linearized depth </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _linearizeZWithHttpInfo(@javax.annotation.Nonnull Camera3dLinearizeZRequest camera3dLinearizeZRequest) throws ApiException {
+        okhttp3.Call localVarCall = linearizeZValidateBeforeCall(camera3dLinearizeZRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param camera3dLinearizeZRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The linearized depth </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call linearizeZAsync(@javax.annotation.Nonnull Camera3dLinearizeZRequest camera3dLinearizeZRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = linearizeZValidateBeforeCall(camera3dLinearizeZRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for opacityAt
+     * @param camera3dOpacityAtRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The distance fade opacity </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call opacityAtCall(@javax.annotation.Nonnull Camera3dOpacityAtRequest camera3dOpacityAtRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = camera3dOpacityAtRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Camera3d.opacityAt";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call opacityAtValidateBeforeCall(@javax.annotation.Nonnull Camera3dOpacityAtRequest camera3dOpacityAtRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'camera3dOpacityAtRequest' is set
+        if (camera3dOpacityAtRequest == null) {
+            throw new ApiException("Missing the required parameter 'camera3dOpacityAtRequest' when calling opacityAt(Async)");
+        }
+
+        return opacityAtCall(camera3dOpacityAtRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param camera3dOpacityAtRequest  (required)
+     * @return ScalarResult
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The distance fade opacity </td><td>  -  </td></tr>
+     </table>
+     */
+    public ScalarResult opacityAt(@javax.annotation.Nonnull Camera3dOpacityAtRequest camera3dOpacityAtRequest) throws ApiException {
+        ApiResponse<ScalarResult> localVarResp = _opacityAtWithHttpInfo(camera3dOpacityAtRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param camera3dOpacityAtRequest  (required)
+     * @return ApiResponse&lt;ScalarResult&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The distance fade opacity </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<ScalarResult> _opacityAtWithHttpInfo(@javax.annotation.Nonnull Camera3dOpacityAtRequest camera3dOpacityAtRequest) throws ApiException {
+        okhttp3.Call localVarCall = opacityAtValidateBeforeCall(camera3dOpacityAtRequest, null);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param camera3dOpacityAtRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The distance fade opacity </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call opacityAtAsync(@javax.annotation.Nonnull Camera3dOpacityAtRequest camera3dOpacityAtRequest, final ApiCallback<ScalarResult> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = opacityAtValidateBeforeCall(camera3dOpacityAtRequest, _callback);
+        Type localVarReturnType = new TypeToken<ScalarResult>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
      * Build call for stateAt
      * @param camera3dStateRequest  (required)
      * @param _callback Callback for upload/download progress
@@ -326,6 +585,133 @@ public class Camera3dAPI {
 
         okhttp3.Call localVarCall = stateAtValidateBeforeCall(camera3dStateRequest, _callback);
         Type localVarReturnType = new TypeToken<Camera3dState>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for toScreenSpace
+     * @param camera3dToScreenSpaceRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The projected screen-space point &#x60;(x, y, depth, w)&#x60; </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call toScreenSpaceCall(@javax.annotation.Nonnull Camera3dToScreenSpaceRequest camera3dToScreenSpaceRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = camera3dToScreenSpaceRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Camera3d.toScreenSpace";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call toScreenSpaceValidateBeforeCall(@javax.annotation.Nonnull Camera3dToScreenSpaceRequest camera3dToScreenSpaceRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'camera3dToScreenSpaceRequest' is set
+        if (camera3dToScreenSpaceRequest == null) {
+            throw new ApiException("Missing the required parameter 'camera3dToScreenSpaceRequest' when calling toScreenSpace(Async)");
+        }
+
+        return toScreenSpaceCall(camera3dToScreenSpaceRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param camera3dToScreenSpaceRequest  (required)
+     * @return Vector4
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The projected screen-space point &#x60;(x, y, depth, w)&#x60; </td><td>  -  </td></tr>
+     </table>
+     */
+    public Vector4 toScreenSpace(@javax.annotation.Nonnull Camera3dToScreenSpaceRequest camera3dToScreenSpaceRequest) throws ApiException {
+        ApiResponse<Vector4> localVarResp = _toScreenSpaceWithHttpInfo(camera3dToScreenSpaceRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param camera3dToScreenSpaceRequest  (required)
+     * @return ApiResponse&lt;Vector4&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The projected screen-space point &#x60;(x, y, depth, w)&#x60; </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Vector4> _toScreenSpaceWithHttpInfo(@javax.annotation.Nonnull Camera3dToScreenSpaceRequest camera3dToScreenSpaceRequest) throws ApiException {
+        okhttp3.Call localVarCall = toScreenSpaceValidateBeforeCall(camera3dToScreenSpaceRequest, null);
+        Type localVarReturnType = new TypeToken<Vector4>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param camera3dToScreenSpaceRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> The projected screen-space point &#x60;(x, y, depth, w)&#x60; </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call toScreenSpaceAsync(@javax.annotation.Nonnull Camera3dToScreenSpaceRequest camera3dToScreenSpaceRequest, final ApiCallback<Vector4> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = toScreenSpaceValidateBeforeCall(camera3dToScreenSpaceRequest, _callback);
+        Type localVarReturnType = new TypeToken<Vector4>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

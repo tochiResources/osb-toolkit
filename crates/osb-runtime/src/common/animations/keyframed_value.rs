@@ -1,4 +1,4 @@
-use crate::math::{Color4, Vec2, Vec3};
+use crate::math::{Color4, Quaternion, Vec2, Vec3};
 
 use super::{Easing, Keyframe};
 
@@ -52,6 +52,19 @@ impl Interpolate for Vec3 {
         self.x.round_to(decimals);
         self.y.round_to(decimals);
         self.z.round_to(decimals);
+    }
+}
+
+impl Interpolate for Quaternion {
+    fn lerp(a: &Self, b: &Self, t: f64) -> Self {
+        Quaternion::slerp(*a, *b, t.clamp(0.0, 1.0))
+    }
+
+    fn round_to(&mut self, decimals: u32) {
+        self.x.round_to(decimals);
+        self.y.round_to(decimals);
+        self.z.round_to(decimals);
+        self.w.round_to(decimals);
     }
 }
 

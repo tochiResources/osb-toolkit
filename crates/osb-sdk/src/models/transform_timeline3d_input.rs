@@ -29,6 +29,18 @@ pub struct TransformTimeline3dInput {
     /// Additional rotation over time.
     #[serde(rename = "rotation", skip_serializing_if = "Option::is_none")]
     pub rotation: Option<Box<models::TimelineInput>>,
+    /// Additional quaternion rotation over time (4 components `[x, y, z, w]`).
+    #[serde(rename = "rotationQuaternion", skip_serializing_if = "Option::is_none")]
+    pub rotation_quaternion: Option<Box<models::TimelineInput>>,
+    /// Additional per-axis X rotation over time (overrides `rotation.x`).
+    #[serde(rename = "rotationX", skip_serializing_if = "Option::is_none")]
+    pub rotation_x: Option<Box<models::TimelineInput>>,
+    /// Additional per-axis Y rotation over time (overrides `rotation.y`).
+    #[serde(rename = "rotationY", skip_serializing_if = "Option::is_none")]
+    pub rotation_y: Option<Box<models::TimelineInput>>,
+    /// Additional per-axis Z rotation over time (overrides `rotation.z`).
+    #[serde(rename = "rotationZ", skip_serializing_if = "Option::is_none")]
+    pub rotation_z: Option<Box<models::TimelineInput>>,
     /// Additional scale over time.
     #[serde(rename = "scale", skip_serializing_if = "Option::is_none")]
     pub scale: Option<Box<models::TimelineInput>>,
@@ -46,6 +58,10 @@ impl TransformTimeline3dInput {
             pivot: None,
             position: None,
             rotation: None,
+            rotation_quaternion: None,
+            rotation_x: None,
+            rotation_y: None,
+            rotation_z: None,
             scale: None,
             z_depth: None,
         }

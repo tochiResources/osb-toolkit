@@ -42,15 +42,23 @@ namespace tochiRes.osbTK.Model
         /// <param name="pivot">Pivot offset over time..</param>
         /// <param name="position">Position offset over time..</param>
         /// <param name="rotation">Additional rotation over time..</param>
+        /// <param name="rotationQuaternion">Additional quaternion rotation over time (4 components &#x60;[x, y, z, w]&#x60;)..</param>
+        /// <param name="rotationX">Additional per-axis X rotation over time (overrides &#x60;rotation.x&#x60;)..</param>
+        /// <param name="rotationY">Additional per-axis Y rotation over time (overrides &#x60;rotation.y&#x60;)..</param>
+        /// <param name="rotationZ">Additional per-axis Z rotation over time (overrides &#x60;rotation.z&#x60;)..</param>
         /// <param name="scale">Additional scale over time..</param>
         /// <param name="zDepth">Depth offset over time..</param>
-        public TransformTimeline3dInput(TimelineInput color = default, TimelineInput opacity = default, TimelineInput pivot = default, TimelineInput position = default, TimelineInput rotation = default, TimelineInput scale = default, TimelineInput zDepth = default)
+        public TransformTimeline3dInput(TimelineInput color = default, TimelineInput opacity = default, TimelineInput pivot = default, TimelineInput position = default, TimelineInput rotation = default, TimelineInput rotationQuaternion = default, TimelineInput rotationX = default, TimelineInput rotationY = default, TimelineInput rotationZ = default, TimelineInput scale = default, TimelineInput zDepth = default)
         {
             this.Color = color;
             this.Opacity = opacity;
             this.Pivot = pivot;
             this.Position = position;
             this.Rotation = rotation;
+            this.RotationQuaternion = rotationQuaternion;
+            this.RotationX = rotationX;
+            this.RotationY = rotationY;
+            this.RotationZ = rotationZ;
             this.Scale = scale;
             this.ZDepth = zDepth;
         }
@@ -91,6 +99,34 @@ namespace tochiRes.osbTK.Model
         public TimelineInput Rotation { get; set; }
 
         /// <summary>
+        /// Additional quaternion rotation over time (4 components &#x60;[x, y, z, w]&#x60;).
+        /// </summary>
+        /// <value>Additional quaternion rotation over time (4 components &#x60;[x, y, z, w]&#x60;).</value>
+        [DataMember(Name = "rotationQuaternion", EmitDefaultValue = false)]
+        public TimelineInput RotationQuaternion { get; set; }
+
+        /// <summary>
+        /// Additional per-axis X rotation over time (overrides &#x60;rotation.x&#x60;).
+        /// </summary>
+        /// <value>Additional per-axis X rotation over time (overrides &#x60;rotation.x&#x60;).</value>
+        [DataMember(Name = "rotationX", EmitDefaultValue = false)]
+        public TimelineInput RotationX { get; set; }
+
+        /// <summary>
+        /// Additional per-axis Y rotation over time (overrides &#x60;rotation.y&#x60;).
+        /// </summary>
+        /// <value>Additional per-axis Y rotation over time (overrides &#x60;rotation.y&#x60;).</value>
+        [DataMember(Name = "rotationY", EmitDefaultValue = false)]
+        public TimelineInput RotationY { get; set; }
+
+        /// <summary>
+        /// Additional per-axis Z rotation over time (overrides &#x60;rotation.z&#x60;).
+        /// </summary>
+        /// <value>Additional per-axis Z rotation over time (overrides &#x60;rotation.z&#x60;).</value>
+        [DataMember(Name = "rotationZ", EmitDefaultValue = false)]
+        public TimelineInput RotationZ { get; set; }
+
+        /// <summary>
         /// Additional scale over time.
         /// </summary>
         /// <value>Additional scale over time.</value>
@@ -117,6 +153,10 @@ namespace tochiRes.osbTK.Model
             sb.Append("  Pivot: ").Append(Pivot).Append("\n");
             sb.Append("  Position: ").Append(Position).Append("\n");
             sb.Append("  Rotation: ").Append(Rotation).Append("\n");
+            sb.Append("  RotationQuaternion: ").Append(RotationQuaternion).Append("\n");
+            sb.Append("  RotationX: ").Append(RotationX).Append("\n");
+            sb.Append("  RotationY: ").Append(RotationY).Append("\n");
+            sb.Append("  RotationZ: ").Append(RotationZ).Append("\n");
             sb.Append("  Scale: ").Append(Scale).Append("\n");
             sb.Append("  ZDepth: ").Append(ZDepth).Append("\n");
             sb.Append("}\n");

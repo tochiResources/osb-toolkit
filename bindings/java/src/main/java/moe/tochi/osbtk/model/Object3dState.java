@@ -69,10 +69,20 @@ public class Object3dState {
   @javax.annotation.Nonnull
   private Double opacity;
 
+  public static final String SERIALIZED_NAME_ROTATION_BEFORE = "rotationBefore";
+  @SerializedName(SERIALIZED_NAME_ROTATION_BEFORE)
+  @javax.annotation.Nonnull
+  private Vector3 rotationBefore;
+
   public static final String SERIALIZED_NAME_ROTATION_XYZ = "rotationXyz";
   @SerializedName(SERIALIZED_NAME_ROTATION_XYZ)
   @javax.annotation.Nonnull
   private Vector3 rotationXyz;
+
+  public static final String SERIALIZED_NAME_TIME = "time";
+  @SerializedName(SERIALIZED_NAME_TIME)
+  @javax.annotation.Nonnull
+  private Double time;
 
   public static final String SERIALIZED_NAME_WORLD_TRANSFORM = "worldTransform";
   @SerializedName(SERIALIZED_NAME_WORLD_TRANSFORM)
@@ -144,6 +154,25 @@ public class Object3dState {
   }
 
 
+  public Object3dState rotationBefore(@javax.annotation.Nonnull Vector3 rotationBefore) {
+    this.rotationBefore = rotationBefore;
+    return this;
+  }
+
+  /**
+   * Accumulated Euler rotation sampled one frame earlier (&#x60;time - 33.3&#x60;).
+   * @return rotationBefore
+   */
+  @javax.annotation.Nonnull
+  public Vector3 getRotationBefore() {
+    return rotationBefore;
+  }
+
+  public void setRotationBefore(@javax.annotation.Nonnull Vector3 rotationBefore) {
+    this.rotationBefore = rotationBefore;
+  }
+
+
   public Object3dState rotationXyz(@javax.annotation.Nonnull Vector3 rotationXyz) {
     this.rotationXyz = rotationXyz;
     return this;
@@ -160,6 +189,25 @@ public class Object3dState {
 
   public void setRotationXyz(@javax.annotation.Nonnull Vector3 rotationXyz) {
     this.rotationXyz = rotationXyz;
+  }
+
+
+  public Object3dState time(@javax.annotation.Nonnull Double time) {
+    this.time = time;
+    return this;
+  }
+
+  /**
+   * The sample time in milliseconds.
+   * @return time
+   */
+  @javax.annotation.Nonnull
+  public Double getTime() {
+    return time;
+  }
+
+  public void setTime(@javax.annotation.Nonnull Double time) {
+    this.time = time;
   }
 
 
@@ -214,14 +262,16 @@ public class Object3dState {
     return Objects.equals(this.color, object3dState.color) &&
         Objects.equals(this.determinant, object3dState.determinant) &&
         Objects.equals(this.opacity, object3dState.opacity) &&
+        Objects.equals(this.rotationBefore, object3dState.rotationBefore) &&
         Objects.equals(this.rotationXyz, object3dState.rotationXyz) &&
+        Objects.equals(this.time, object3dState.time) &&
         Objects.equals(this.worldTransform, object3dState.worldTransform) &&
         Objects.equals(this.zDepth, object3dState.zDepth);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(color, determinant, opacity, rotationXyz, worldTransform, zDepth);
+    return Objects.hash(color, determinant, opacity, rotationBefore, rotationXyz, time, worldTransform, zDepth);
   }
 
   @Override
@@ -231,7 +281,9 @@ public class Object3dState {
     sb.append("    color: ").append(toIndentedString(color)).append("\n");
     sb.append("    determinant: ").append(toIndentedString(determinant)).append("\n");
     sb.append("    opacity: ").append(toIndentedString(opacity)).append("\n");
+    sb.append("    rotationBefore: ").append(toIndentedString(rotationBefore)).append("\n");
     sb.append("    rotationXyz: ").append(toIndentedString(rotationXyz)).append("\n");
+    sb.append("    time: ").append(toIndentedString(time)).append("\n");
     sb.append("    worldTransform: ").append(toIndentedString(worldTransform)).append("\n");
     sb.append("    zDepth: ").append(toIndentedString(zDepth)).append("\n");
     sb.append("}");
@@ -252,10 +304,10 @@ public class Object3dState {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("color", "determinant", "opacity", "rotationXyz", "worldTransform", "zDepth"));
+    openapiFields = new HashSet<String>(Arrays.asList("color", "determinant", "opacity", "rotationBefore", "rotationXyz", "time", "worldTransform", "zDepth"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("color", "determinant", "opacity", "rotationXyz", "worldTransform", "zDepth"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("color", "determinant", "opacity", "rotationBefore", "rotationXyz", "time", "worldTransform", "zDepth"));
   }
 
   /**
@@ -288,6 +340,8 @@ public class Object3dState {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the required field `color`
       Color4.validateJsonElement(jsonObj.get("color"));
+      // validate the required field `rotationBefore`
+      Vector3.validateJsonElement(jsonObj.get("rotationBefore"));
       // validate the required field `rotationXyz`
       Vector3.validateJsonElement(jsonObj.get("rotationXyz"));
       // validate the required field `worldTransform`

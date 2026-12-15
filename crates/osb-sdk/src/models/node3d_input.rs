@@ -30,15 +30,82 @@ pub struct Node3dInput {
         skip_serializing_if = "Option::is_none"
     )]
     pub bitmap_size: Option<Option<Vec<f64>>>,
+    /// Cap overlap distance for Line3dEx.
+    #[serde(
+        rename = "capOverlap",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cap_overlap: Option<Option<f64>>,
+    /// Optional Line3dEx cap sprite path.
+    #[serde(
+        rename = "capSprite",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub cap_sprite: Option<Option<String>>,
     /// Child nodes.
     #[serde(rename = "children", skip_serializing_if = "Option::is_none")]
     pub children: Option<Vec<models::Node3dInput>>,
+    /// Whether this object's children inherit its osu! layer.
+    #[serde(
+        rename = "childrenInheritLayer",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub children_inherit_layer: Option<Option<bool>>,
     /// Tint colour keyframes.
     #[serde(rename = "color", skip_serializing_if = "Option::is_none")]
     pub color: Option<Vec<models::Keyframe4>>,
+    /// Whether this object draws below its parent sprite.
+    #[serde(
+        rename = "drawBelowParent",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub draw_below_parent: Option<Option<bool>>,
+    /// Minimum visible edge height for Line3dEx.
+    #[serde(
+        rename = "edgeOverlap",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub edge_overlap: Option<Option<f64>>,
+    /// Optional Line3dEx edge sprite path.
+    #[serde(
+        rename = "edgeSprite",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub edge_sprite: Option<Option<String>>,
+    /// Whether the Line3dEx end cap is enabled.
+    #[serde(
+        rename = "enableEndCap",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_end_cap: Option<Option<bool>>,
+    /// Whether the Line3dEx start cap is enabled.
+    #[serde(
+        rename = "enableStartCap",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub enable_start_cap: Option<Option<bool>>,
     /// The line end point.
     #[serde(rename = "end", skip_serializing_if = "Option::is_none")]
     pub end: Option<Vec<models::Keyframe3>>,
+    /// Line3dEx thickness multiplier near the end.
+    #[serde(rename = "endThickness", skip_serializing_if = "Option::is_none")]
+    pub end_thickness: Option<Vec<models::Keyframe1>>,
     /// Mesh faces.
     #[serde(rename = "faces", skip_serializing_if = "Option::is_none")]
     pub faces: Option<Vec<models::MeshFaceInput>>,
@@ -53,6 +120,22 @@ pub struct Node3dInput {
     /// Animation frame paths (empty = a still sprite).
     #[serde(rename = "frames", skip_serializing_if = "Option::is_none")]
     pub frames: Option<Vec<String>>,
+    /// Whether this node carries 3D content.
+    #[serde(
+        rename = "has3d",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub has3d: Option<Option<bool>>,
+    /// The node's sort key used by index sorters.
+    #[serde(
+        rename = "index",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub index: Option<Option<f64>>,
     /// Whether the node inherits its parent's tint.
     #[serde(
         rename = "inheritsColor",
@@ -85,6 +168,22 @@ pub struct Node3dInput {
         skip_serializing_if = "Option::is_none"
     )]
     pub inherits_z_depth: Option<Option<bool>>,
+    /// Whether this node is a camera (not itself drawn).
+    #[serde(
+        rename = "isCamera",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_camera: Option<Option<bool>>,
+    /// Whether this node is a scene root (not itself drawn).
+    #[serde(
+        rename = "isScene",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub is_scene: Option<Option<bool>>,
     /// The object kind; omitted inputs are inferred from their fields.
     #[serde(
         rename = "kind",
@@ -115,6 +214,14 @@ pub struct Node3dInput {
     /// Opacity keyframes.
     #[serde(rename = "opacity", skip_serializing_if = "Option::is_none")]
     pub opacity: Option<Vec<models::Keyframe1>>,
+    /// Whether Line3dEx caps rotate with the line direction.
+    #[serde(
+        rename = "orientedCaps",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub oriented_caps: Option<Option<bool>>,
     /// The sprite anchor origin id (`0..8`).
     #[serde(
         rename = "origin",
@@ -143,6 +250,18 @@ pub struct Node3dInput {
         skip_serializing_if = "Option::is_none"
     )]
     pub rotation_mode: Option<Option<String>>,
+    /// Quaternion rotation keyframes `[x, y, z, w]` (replaces Euler rotation when non-empty).
+    #[serde(rename = "rotationQuaternion", skip_serializing_if = "Option::is_none")]
+    pub rotation_quaternion: Option<Vec<models::Keyframe4>>,
+    /// Independent X-axis rotation keyframes in radians (overrides `rotation.x`).
+    #[serde(rename = "rotationX", skip_serializing_if = "Option::is_none")]
+    pub rotation_x: Option<Vec<models::Keyframe1>>,
+    /// Independent Y-axis rotation keyframes in radians (overrides `rotation.y`).
+    #[serde(rename = "rotationY", skip_serializing_if = "Option::is_none")]
+    pub rotation_y: Option<Vec<models::Keyframe1>>,
+    /// Independent Z-axis rotation keyframes in radians (overrides `rotation.z`).
+    #[serde(rename = "rotationZ", skip_serializing_if = "Option::is_none")]
+    pub rotation_z: Option<Vec<models::Keyframe1>>,
     /// World scale keyframes.
     #[serde(rename = "scale", skip_serializing_if = "Option::is_none")]
     pub scale: Option<Vec<models::Keyframe3>>,
@@ -154,6 +273,14 @@ pub struct Node3dInput {
         skip_serializing_if = "Option::is_none"
     )]
     pub scene2d: Option<Option<Box<models::Scene2dInput>>>,
+    /// The child ordering strategy used during traversal.
+    #[serde(
+        rename = "sorter",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sorter: Option<Option<models::SorterType>>,
     /// The sprite texture path (required for a sprite, optional otherwise).
     #[serde(rename = "sprite", skip_serializing_if = "Option::is_none")]
     pub sprite: Option<String>,
@@ -166,6 +293,9 @@ pub struct Node3dInput {
     /// The line start point.
     #[serde(rename = "start", skip_serializing_if = "Option::is_none")]
     pub start: Option<Vec<models::Keyframe3>>,
+    /// Line3dEx thickness multiplier near the start.
+    #[serde(rename = "startThickness", skip_serializing_if = "Option::is_none")]
+    pub start_thickness: Option<Vec<models::Keyframe1>>,
     /// The line thickness.
     #[serde(rename = "thickness", skip_serializing_if = "Option::is_none")]
     pub thickness: Option<Vec<models::Keyframe1>>,
@@ -188,6 +318,22 @@ pub struct Node3dInput {
     /// Mesh vertices.
     #[serde(rename = "vertices", skip_serializing_if = "Option::is_none")]
     pub vertices: Option<Vec<models::Vector3>>,
+    /// Whether this node was authored as 3D (used by sorter strategies).
+    #[serde(
+        rename = "was3d",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub was3d: Option<Option<bool>>,
+    /// Whether this object belongs to a composition group.
+    #[serde(
+        rename = "withinComposition",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub within_composition: Option<Option<bool>>,
     /// Painter's-algorithm depth keyframes.
     #[serde(rename = "zDepth", skip_serializing_if = "Option::is_none")]
     pub z_depth: Option<Vec<models::Keyframe1>>,
@@ -199,37 +345,59 @@ impl Node3dInput {
         Node3dInput {
             additive: None,
             bitmap_size: None,
+            cap_overlap: None,
+            cap_sprite: None,
             children: None,
+            children_inherit_layer: None,
             color: None,
+            draw_below_parent: None,
+            edge_overlap: None,
+            edge_sprite: None,
+            enable_end_cap: None,
+            enable_start_cap: None,
             end: None,
+            end_thickness: None,
             faces: None,
             frame_delay: None,
             frames: None,
+            has3d: None,
+            index: None,
             inherits_color: None,
             inherits_opacity: None,
             inherits_rotation: None,
             inherits_z_depth: None,
+            is_camera: None,
+            is_scene: None,
             kind: None,
             layer: None,
             materials: None,
             name: None,
             opacity: None,
+            oriented_caps: None,
             origin: None,
             pivot: None,
             points: None,
             position: None,
             rotation: None,
             rotation_mode: None,
+            rotation_quaternion: None,
+            rotation_x: None,
+            rotation_y: None,
+            rotation_z: None,
             scale: None,
             scene2d: None,
+            sorter: None,
             sprite: None,
             sprite_rotation: None,
             sprite_scale: None,
             start: None,
+            start_thickness: None,
             thickness: None,
             timeline: None,
             use_distance_fade: None,
             vertices: None,
+            was3d: None,
+            within_composition: None,
             z_depth: None,
         }
     }

@@ -338,6 +338,18 @@ impl CameraState {
         self.clip_to_screen(transform.transform_vec4(Vec4::new(point.x, point.y, point.z, 1.0)))
     }
 
+    /// Alias for [`CameraState::to_screen`] matching the reference
+    /// `To2dScreenSpace` helper.
+    pub fn to_screen_space(&self, transform: &Matrix4, point: Vec3) -> Vec4 {
+        self.to_screen(transform, point)
+    }
+
+    /// Converts a normalized device `z` depth into a linear view-space distance.
+    pub fn linearize_z(&self, z: f64) -> f64 {
+        (2.0 * self.near_clip)
+            / (self.far_clip + self.near_clip - z * (self.far_clip - self.near_clip))
+    }
+
     /// Converts a clip-space point (the result of `wvp * (point, 1)`) to
     /// screenspace. Used by the mesh primitives after near-plane clipping.
     pub fn clip_to_screen(&self, transformed: Vec4) -> Vec4 {
@@ -448,5 +460,21 @@ mod tests {
         // 50mm on a 36mm sensor is ~39.6 degrees horizontal.
         let fov = camera.horizontal_fov_from_focal_length(50.0, 36.0);
         assert!((fov - 39.6).abs() < 0.1, "fov = {}", fov);
+    }
+
+    #[test]
+    fn camera_state_helper_operations_work() {
+        let mut camera = PerspectiveCamera::default();
+        camera.position_z.add(0.0, 5.0);
+        camera.near_clip.add(0.0, 1.0);
+        camera.far_clip.add(0.0, 10.0);
+        let state = camera.state_at(0.0);
+        let screen = state.to_screen_space(&state.view_projection, Vec3::ZERO);
+        let screen2 = state.to_screen(&state.view_projection, Vec3::ZERO);
+        assert!((screen.x - screen2.x).abs() < 1e-9);
+        let linear = state.linearize_z(0.5);
+        let expected = (2.0 * 1.0) / (10.0 + 1.0 - 0.5 * (10.0 - 1.0));
+        assert!((linear - expected).abs() < 1e-9);
+        assert_eq!(state.opacity_at(state.near_fade), 1.0);
     }
 }

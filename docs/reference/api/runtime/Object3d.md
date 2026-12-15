@@ -73,6 +73,23 @@ A binary STL/GLB parsing request.
 | `bytes` | `number[]` | yes | The file bytes. |
 | `parseOptions` | `ObjParseOptionsInput` | no | Parsing/material options. |
 
+### `rotationFlip`
+
+```ts
+rotationFlip(state: Object3dState): Object3dState
+rotationFlip(state: Object3dState, flip: boolean | null): Object3dState
+rotationFlip(options: Object3dRotationFlipOptions): Object3dState
+```
+
+**Options — `Object3dRotationFlipOptions`**
+
+An `Object3d.rotationFlip` request: optionally negates a state's rotation.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `state` | `Object3dState` | yes | The state to update. |
+| `flip` | `boolean | null` | no | Whether to negate the rotation. |
+
 ### `stateAt`
 
 ```ts

@@ -22,7 +22,7 @@ use crate::image_gen::{AtlasRequest, AtlasResult, RenderShapesRequest};
 use crate::mapset::{
     Beatmap, ControlPoint, ExportOsuRequest, ExportOsuResult, OszExportRequest, OszImportRequest,
 };
-use crate::math::{Box2, Vector2};
+use crate::math::{Box2, Vector2, Vector4};
 use crate::math_ops::{MathRequest, MathResult};
 use crate::media::{
     EncodeVideoRequest, ExtractAudioRequest, ExtractFramesRequest, FrameResult, MediaInfo,
@@ -69,14 +69,16 @@ use crate::runtime_classes::{
     TimingTickSpanRequest, TimingTicksResult,
 };
 use crate::scene_ops::{
-    Camera2dState, Camera2dStateRequest, Camera3dCreateRequest, Camera3dStateRequest,
+    Camera2dState, Camera2dStateRequest, Camera3dCreateRequest, Camera3dLinearizeZRequest,
+    Camera3dOpacityAtRequest, Camera3dStateRequest, Camera3dToScreenSpaceRequest,
     GeneratorCameraCreateRequest, GeneratorNodeCreateRequest, GeneratorSegmentRequest,
-    GeneratorSpriteCreateRequest, Line2dCreateRequest, Line3dCreateRequest, Mesh2dCreateRequest,
-    Mesh3dCreateRequest, Node2dAddChildRequest, Node2dCreateRequest, Node2dTimeRangeRequest,
-    Node3dAddChildRequest, Node3dCreateRequest, Node3dTimeRangeRequest, Object2dState,
-    Object2dStateRequest, Object3dState, Object3dStateRequest, SceneCameraValue,
-    SceneCreateRequest, SceneGenerateRequest, SceneInput, SceneNodeValue, Sprite3dCreateRequest,
-    TimeRangeResult, Triangle2dCreateRequest, Triangle3dCreateRequest,
+    GeneratorSpriteCreateRequest, Line2dCreateRequest, Line3dCreateRequest, Line3dExCreateRequest,
+    Mesh2dCreateRequest, Mesh3dCreateRequest, Node2dAddChildRequest, Node2dCreateRequest,
+    Node2dTimeRangeRequest, Node3dAddChildRequest, Node3dCreateRequest, Node3dTimeRangeRequest,
+    Object2dState, Object2dStateRequest, Object3dRotationFlipRequest, Object3dState,
+    Object3dStateRequest, SceneCameraValue, SceneCreateRequest, SceneGenerateRequest, SceneInput,
+    SceneNodeValue, Sprite3dCreateRequest, TimeRangeResult, Triangle2dCreateRequest,
+    Triangle3dCreateRequest,
 };
 use crate::storyboard::{SpriteCommandStats, SpriteCommandsResult, Storyboard};
 use crate::storyboarding2d::{
@@ -3470,3 +3472,58 @@ pub(crate) fn easing_stagger_easing() {}
 )]
 #[allow(dead_code)]
 pub(crate) fn easing_remap_easing() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Line3d.createEx",
+    tag = "Line3d",
+    operation_id = "Line3d.createEx",
+    request_body = Line3dExCreateRequest,
+    responses((status = 200, description = "A new extended 3D line node", body = Node3dInput))
+)]
+#[allow(dead_code)]
+pub(crate) fn line3d_create_ex() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Object3d.rotationFlip",
+    tag = "Object3d",
+    operation_id = "Object3d.rotationFlip",
+    request_body = Object3dRotationFlipRequest,
+    responses((status = 200, description = "The updated 3D object state", body = Object3dState))
+)]
+#[allow(dead_code)]
+pub(crate) fn object3d_rotation_flip() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Camera3d.toScreenSpace",
+    tag = "Camera3d",
+    operation_id = "Camera3d.toScreenSpace",
+    request_body = Camera3dToScreenSpaceRequest,
+    responses((status = 200, description = "The projected screen-space point `(x, y, depth, w)`", body = Vector4))
+)]
+#[allow(dead_code)]
+pub(crate) fn camera3d_to_screen_space() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Camera3d.linearizeZ",
+    tag = "Camera3d",
+    operation_id = "Camera3d.linearizeZ",
+    request_body = Camera3dLinearizeZRequest,
+    responses((status = 200, description = "The linearized depth", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn camera3d_linearize_z() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/Camera3d.opacityAt",
+    tag = "Camera3d",
+    operation_id = "Camera3d.opacityAt",
+    request_body = Camera3dOpacityAtRequest,
+    responses((status = 200, description = "The distance fade opacity", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn camera3d_opacity_at() {}

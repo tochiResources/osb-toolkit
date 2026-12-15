@@ -48,8 +48,11 @@ from osbtk.models.camera2d_state_request import Camera2dStateRequest
 from osbtk.models.camera3d_create_request import Camera3dCreateRequest
 from osbtk.models.camera3d_input import Camera3dInput
 from osbtk.models.camera3d_kind import Camera3dKind
+from osbtk.models.camera3d_linearize_z_request import Camera3dLinearizeZRequest
+from osbtk.models.camera3d_opacity_at_request import Camera3dOpacityAtRequest
 from osbtk.models.camera3d_state import Camera3dState
 from osbtk.models.camera3d_state_request import Camera3dStateRequest
+from osbtk.models.camera3d_to_screen_space_request import Camera3dToScreenSpaceRequest
 from osbtk.models.channel2d import Channel2d
 from osbtk.models.color4 import Color4
 from osbtk.models.color_request import ColorRequest
@@ -147,6 +150,7 @@ from osbtk.models.legacy_axis_input import LegacyAxisInput
 from osbtk.models.line2d_create_request import Line2dCreateRequest
 from osbtk.models.line2d_input import Line2dInput
 from osbtk.models.line3d_create_request import Line3dCreateRequest
+from osbtk.models.line3d_ex_create_request import Line3dExCreateRequest
 from osbtk.models.line_cap import LineCap
 from osbtk.models.line_intersect_request import LineIntersectRequest
 from osbtk.models.line_join import LineJoin
@@ -176,6 +180,7 @@ from osbtk.models.node3d_time_range_request import Node3dTimeRangeRequest
 from osbtk.models.obj_parse_options_input import ObjParseOptionsInput
 from osbtk.models.object2d_state import Object2dState
 from osbtk.models.object2d_state_request import Object2dStateRequest
+from osbtk.models.object3d_rotation_flip_request import Object3dRotationFlipRequest
 from osbtk.models.object3d_state import Object3dState
 from osbtk.models.object3d_state_request import Object3dStateRequest
 from osbtk.models.ok_result import OkResult
@@ -256,6 +261,7 @@ from osbtk.models.shape_kind import ShapeKind
 from osbtk.models.shape_pattern_kind import ShapePatternKind
 from osbtk.models.simplify_request import SimplifyRequest
 from osbtk.models.slider_data import SliderData
+from osbtk.models.sorter_type import SorterType
 from osbtk.models.sprite2d_input import Sprite2dInput
 from osbtk.models.sprite3d_create_request import Sprite3dCreateRequest
 from osbtk.models.sprite_bounds_request import SpriteBoundsRequest

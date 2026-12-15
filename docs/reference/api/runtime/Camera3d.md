@@ -22,6 +22,38 @@ A `Camera3d.create` request.
 | --- | --- | --- | --- |
 | `kind` | `Camera3dKind | null` | no | The camera projection (default perspective). |
 
+### `linearizeZ`
+
+```ts
+linearizeZ(camera: Camera3dState, z: number): number
+linearizeZ(options: Camera3dLinearizeZOptions): number
+```
+
+**Options — `Camera3dLinearizeZOptions`**
+
+A `Camera3d.linearizeZ` request.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `camera` | `Camera3dState` | yes | The sampled camera state. |
+| `z` | `number` | yes | The normalized device depth. |
+
+### `opacityAt`
+
+```ts
+opacityAt(camera: Camera3dState, distance: number): number
+opacityAt(options: Camera3dOpacityAtOptions): number
+```
+
+**Options — `Camera3dOpacityAtOptions`**
+
+A `Camera3d.opacityAt` request.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `camera` | `Camera3dState` | yes | The sampled camera state. |
+| `distance` | `number` | yes | The projected `w` distance. |
+
 ### `stateAt`
 
 ```ts
@@ -37,3 +69,20 @@ A request to sample a 3D camera.
 | --- | --- | --- | --- |
 | `camera` | `Camera3dInput` | yes | The camera to sample. |
 | `time` | `number` | yes | The sample time in milliseconds. |
+
+### `toScreenSpace`
+
+```ts
+toScreenSpace(camera: Camera3dState, point: Vector3, transform: Matrix4): Vector4
+toScreenSpace(options: Camera3dToScreenSpaceOptions): Vector4
+```
+
+**Options — `Camera3dToScreenSpaceOptions`**
+
+A `Camera3d.toScreenSpace` request.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `camera` | `Camera3dState` | yes | The sampled camera state. |
+| `point` | `Vector3` | yes | The world-space point to project. |
+| `transform` | `Matrix4` | yes | The world-view-projection transform. |

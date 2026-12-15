@@ -27,8 +27,12 @@ type Object3dState struct {
 	Determinant float64 `json:"determinant"`
 	// The inherited opacity.
 	Opacity float64 `json:"opacity"`
+	// Accumulated Euler rotation sampled one frame earlier (`time - 33.3`).
+	RotationBefore Vector3 `json:"rotationBefore"`
 	// Accumulated Euler rotation in radians.
 	RotationXyz Vector3 `json:"rotationXyz"`
+	// The sample time in milliseconds.
+	Time float64 `json:"time"`
 	// The accumulated world transform.
 	WorldTransform Matrix4 `json:"worldTransform"`
 	// Accumulated painter's-algorithm depth.
@@ -41,12 +45,14 @@ type _Object3dState Object3dState
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewObject3dState(color Color4, determinant float64, opacity float64, rotationXyz Vector3, worldTransform Matrix4, zDepth float64) *Object3dState {
+func NewObject3dState(color Color4, determinant float64, opacity float64, rotationBefore Vector3, rotationXyz Vector3, time float64, worldTransform Matrix4, zDepth float64) *Object3dState {
 	this := Object3dState{}
 	this.Color = color
 	this.Determinant = determinant
 	this.Opacity = opacity
+	this.RotationBefore = rotationBefore
 	this.RotationXyz = rotationXyz
+	this.Time = time
 	this.WorldTransform = worldTransform
 	this.ZDepth = zDepth
 	return &this
@@ -132,6 +138,30 @@ func (o *Object3dState) SetOpacity(v float64) {
 	o.Opacity = v
 }
 
+// GetRotationBefore returns the RotationBefore field value
+func (o *Object3dState) GetRotationBefore() Vector3 {
+	if o == nil {
+		var ret Vector3
+		return ret
+	}
+
+	return o.RotationBefore
+}
+
+// GetRotationBeforeOk returns a tuple with the RotationBefore field value
+// and a boolean to check if the value has been set.
+func (o *Object3dState) GetRotationBeforeOk() (*Vector3, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.RotationBefore, true
+}
+
+// SetRotationBefore sets field value
+func (o *Object3dState) SetRotationBefore(v Vector3) {
+	o.RotationBefore = v
+}
+
 // GetRotationXyz returns the RotationXyz field value
 func (o *Object3dState) GetRotationXyz() Vector3 {
 	if o == nil {
@@ -154,6 +184,30 @@ func (o *Object3dState) GetRotationXyzOk() (*Vector3, bool) {
 // SetRotationXyz sets field value
 func (o *Object3dState) SetRotationXyz(v Vector3) {
 	o.RotationXyz = v
+}
+
+// GetTime returns the Time field value
+func (o *Object3dState) GetTime() float64 {
+	if o == nil {
+		var ret float64
+		return ret
+	}
+
+	return o.Time
+}
+
+// GetTimeOk returns a tuple with the Time field value
+// and a boolean to check if the value has been set.
+func (o *Object3dState) GetTimeOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Time, true
+}
+
+// SetTime sets field value
+func (o *Object3dState) SetTime(v float64) {
+	o.Time = v
 }
 
 // GetWorldTransform returns the WorldTransform field value
@@ -217,7 +271,9 @@ func (o Object3dState) ToMap() (map[string]interface{}, error) {
 	toSerialize["color"] = o.Color
 	toSerialize["determinant"] = o.Determinant
 	toSerialize["opacity"] = o.Opacity
+	toSerialize["rotationBefore"] = o.RotationBefore
 	toSerialize["rotationXyz"] = o.RotationXyz
+	toSerialize["time"] = o.Time
 	toSerialize["worldTransform"] = o.WorldTransform
 	toSerialize["zDepth"] = o.ZDepth
 	return toSerialize, nil
@@ -231,7 +287,9 @@ func (o *Object3dState) UnmarshalJSON(data []byte) (err error) {
 		"color",
 		"determinant",
 		"opacity",
+		"rotationBefore",
 		"rotationXyz",
+		"time",
 		"worldTransform",
 		"zDepth",
 	}

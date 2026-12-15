@@ -109,6 +109,30 @@ public sealed class Object3d
     public Model.Node3dInput ParseStl(ParseBytesOptions options) => api.ParseStl(new Model.ParseBytesRequest(options.Bytes, options.ParseOptions));
 
     /// <summary>
+    /// An `Object3d.rotationFlip` request: optionally negates a state's rotation.
+    /// </summary>
+    /// <param name="State">The state to update.</param>
+    /// <returns>The updated 3D object state</returns>
+    public Model.Object3dState RotationFlip(Model.Object3dState State) =>
+        this.RotationFlip(new Object3dRotationFlipOptions { State = State });
+
+    /// <summary>
+    /// An `Object3d.rotationFlip` request: optionally negates a state's rotation.
+    /// </summary>
+    /// <param name="State">The state to update.</param>
+    /// <param name="Flip">Whether to negate the rotation.</param>
+    /// <returns>The updated 3D object state</returns>
+    public Model.Object3dState RotationFlip(Model.Object3dState State, bool? Flip) =>
+        this.RotationFlip(new Object3dRotationFlipOptions { State = State, Flip = Flip });
+
+    /// <summary>
+    /// An `Object3d.rotationFlip` request: optionally negates a state's rotation.
+    /// </summary>
+    /// <param name="options">An `Object3d.rotationFlip` request: optionally negates a state's rotation.</param>
+    /// <returns>The updated 3D object state</returns>
+    public Model.Object3dState RotationFlip(Object3dRotationFlipOptions options) => api.RotationFlip(new Model.Object3dRotationFlipRequest(options.Flip, options.State));
+
+    /// <summary>
     /// A request to sample a 3D node.
     /// </summary>
     /// <param name="Node">The node to sample.</param>

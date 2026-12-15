@@ -48,78 +48,129 @@ namespace tochiRes.osbTK.Model
         /// <value>The osu! layer this object&#39;s sprites are written to.</value>
         [DataMember(Name = "layer", EmitDefaultValue = true)]
         public OsbLayer? Layer { get; set; }
+
+        /// <summary>
+        /// The child ordering strategy used during traversal.
+        /// </summary>
+        /// <value>The child ordering strategy used during traversal.</value>
+        [DataMember(Name = "sorter", EmitDefaultValue = true)]
+        public SorterType? Sorter { get; set; }
         /// <summary>
         /// Initializes a new instance of the <see cref="Node3dInput" /> class.
         /// </summary>
         /// <param name="additive">Whether the sprite composites additively..</param>
         /// <param name="bitmapSize">The sprite bitmap size used for primitive scale conversion..</param>
+        /// <param name="capOverlap">Cap overlap distance for Line3dEx..</param>
+        /// <param name="capSprite">Optional Line3dEx cap sprite path..</param>
         /// <param name="children">Child nodes..</param>
+        /// <param name="childrenInheritLayer">Whether this object&#39;s children inherit its osu! layer..</param>
         /// <param name="color">Tint colour keyframes..</param>
+        /// <param name="drawBelowParent">Whether this object draws below its parent sprite..</param>
+        /// <param name="edgeOverlap">Minimum visible edge height for Line3dEx..</param>
+        /// <param name="edgeSprite">Optional Line3dEx edge sprite path..</param>
+        /// <param name="enableEndCap">Whether the Line3dEx end cap is enabled..</param>
+        /// <param name="enableStartCap">Whether the Line3dEx start cap is enabled..</param>
         /// <param name="end">The line end point..</param>
+        /// <param name="endThickness">Line3dEx thickness multiplier near the end..</param>
         /// <param name="faces">Mesh faces..</param>
         /// <param name="frameDelay">Delay between animation frames, in milliseconds..</param>
         /// <param name="frames">Animation frame paths (empty &#x3D; a still sprite)..</param>
+        /// <param name="has3d">Whether this node carries 3D content..</param>
+        /// <param name="index">The node&#39;s sort key used by index sorters..</param>
         /// <param name="inheritsColor">Whether the node inherits its parent&#39;s tint..</param>
         /// <param name="inheritsOpacity">Whether the node inherits its parent&#39;s opacity..</param>
         /// <param name="inheritsRotation">Whether the node inherits its parent&#39;s rotation..</param>
         /// <param name="inheritsZDepth">Whether the node inherits its parent&#39;s depth..</param>
+        /// <param name="isCamera">Whether this node is a camera (not itself drawn)..</param>
+        /// <param name="isScene">Whether this node is a scene root (not itself drawn)..</param>
         /// <param name="kind">The object kind; omitted inputs are inferred from their fields..</param>
         /// <param name="layer">The osu! layer this object&#39;s sprites are written to..</param>
         /// <param name="materials">Material name -&gt; sprite path..</param>
         /// <param name="name">A label for debugging..</param>
         /// <param name="opacity">Opacity keyframes..</param>
+        /// <param name="orientedCaps">Whether Line3dEx caps rotate with the line direction..</param>
         /// <param name="origin">The sprite anchor origin id (&#x60;0..8&#x60;)..</param>
         /// <param name="pivot">The local pivot rotation/scale act about..</param>
         /// <param name="points">The triangle points &#x60;[p0, p1, p2]&#x60;..</param>
         /// <param name="position">World position keyframes..</param>
         /// <param name="rotation">Euler rotation keyframes in radians..</param>
         /// <param name="rotationMode">The legacy orientation axis (&#x60;fixed&#x60;, &#x60;unitX&#x60;, &#x60;unitY&#x60;)..</param>
+        /// <param name="rotationQuaternion">Quaternion rotation keyframes &#x60;[x, y, z, w]&#x60; (replaces Euler rotation when non-empty)..</param>
+        /// <param name="rotationX">Independent X-axis rotation keyframes in radians (overrides &#x60;rotation.x&#x60;)..</param>
+        /// <param name="rotationY">Independent Y-axis rotation keyframes in radians (overrides &#x60;rotation.y&#x60;)..</param>
+        /// <param name="rotationZ">Independent Z-axis rotation keyframes in radians (overrides &#x60;rotation.z&#x60;)..</param>
         /// <param name="scale">World scale keyframes..</param>
         /// <param name="scene2d">A 2D scene drawn in this node&#39;s local space..</param>
+        /// <param name="sorter">The child ordering strategy used during traversal..</param>
         /// <param name="sprite">The sprite texture path (required for a sprite, optional otherwise)..</param>
         /// <param name="spriteRotation">Per-sprite rotation keyframes (radians)..</param>
         /// <param name="spriteScale">Per-sprite scale keyframes..</param>
         /// <param name="start">The line start point..</param>
+        /// <param name="startThickness">Line3dEx thickness multiplier near the start..</param>
         /// <param name="thickness">The line thickness..</param>
         /// <param name="timeline">The node&#39;s per-field transform timeline..</param>
         /// <param name="useDistanceFade">Whether distance fade applies to the node&#39;s sprite leaves..</param>
         /// <param name="vertices">Mesh vertices..</param>
+        /// <param name="was3d">Whether this node was authored as 3D (used by sorter strategies)..</param>
+        /// <param name="withinComposition">Whether this object belongs to a composition group..</param>
         /// <param name="zDepth">Painter&#39;s-algorithm depth keyframes..</param>
-        public Node3dInput(bool? additive = default, List<double> bitmapSize = default, List<Node3dInput> children = default, List<Keyframe4> color = default, List<Keyframe3> end = default, List<MeshFaceInput> faces = default, double? frameDelay = default, List<string> frames = default, bool? inheritsColor = default, bool? inheritsOpacity = default, bool? inheritsRotation = default, bool? inheritsZDepth = default, Node3dKind? kind = default, OsbLayer? layer = default, Dictionary<string, string> materials = default, string name = default, List<Keyframe1> opacity = default, int? origin = default, List<Keyframe3> pivot = default, List<List<Keyframe3>> points = default, List<Keyframe3> position = default, List<Keyframe3> rotation = default, string rotationMode = default, List<Keyframe3> scale = default, Scene2dInput scene2d = default, string sprite = default, List<Keyframe1> spriteRotation = default, List<Keyframe2> spriteScale = default, List<Keyframe3> start = default, List<Keyframe1> thickness = default, TransformTimeline3dInput timeline = default, bool? useDistanceFade = default, List<Vector3> vertices = default, List<Keyframe1> zDepth = default)
+        public Node3dInput(bool? additive = default, List<double> bitmapSize = default, double? capOverlap = default, string capSprite = default, List<Node3dInput> children = default, bool? childrenInheritLayer = default, List<Keyframe4> color = default, bool? drawBelowParent = default, double? edgeOverlap = default, string edgeSprite = default, bool? enableEndCap = default, bool? enableStartCap = default, List<Keyframe3> end = default, List<Keyframe1> endThickness = default, List<MeshFaceInput> faces = default, double? frameDelay = default, List<string> frames = default, bool? has3d = default, double? index = default, bool? inheritsColor = default, bool? inheritsOpacity = default, bool? inheritsRotation = default, bool? inheritsZDepth = default, bool? isCamera = default, bool? isScene = default, Node3dKind? kind = default, OsbLayer? layer = default, Dictionary<string, string> materials = default, string name = default, List<Keyframe1> opacity = default, bool? orientedCaps = default, int? origin = default, List<Keyframe3> pivot = default, List<List<Keyframe3>> points = default, List<Keyframe3> position = default, List<Keyframe3> rotation = default, string rotationMode = default, List<Keyframe4> rotationQuaternion = default, List<Keyframe1> rotationX = default, List<Keyframe1> rotationY = default, List<Keyframe1> rotationZ = default, List<Keyframe3> scale = default, Scene2dInput scene2d = default, SorterType? sorter = default, string sprite = default, List<Keyframe1> spriteRotation = default, List<Keyframe2> spriteScale = default, List<Keyframe3> start = default, List<Keyframe1> startThickness = default, List<Keyframe1> thickness = default, TransformTimeline3dInput timeline = default, bool? useDistanceFade = default, List<Vector3> vertices = default, bool? was3d = default, bool? withinComposition = default, List<Keyframe1> zDepth = default)
         {
             this.Additive = additive;
             this.BitmapSize = bitmapSize;
+            this.CapOverlap = capOverlap;
+            this.CapSprite = capSprite;
             this.Children = children;
+            this.ChildrenInheritLayer = childrenInheritLayer;
             this.Color = color;
+            this.DrawBelowParent = drawBelowParent;
+            this.EdgeOverlap = edgeOverlap;
+            this.EdgeSprite = edgeSprite;
+            this.EnableEndCap = enableEndCap;
+            this.EnableStartCap = enableStartCap;
             this.End = end;
+            this.EndThickness = endThickness;
             this.Faces = faces;
             this.FrameDelay = frameDelay;
             this.Frames = frames;
+            this.Has3d = has3d;
+            this.Index = index;
             this.InheritsColor = inheritsColor;
             this.InheritsOpacity = inheritsOpacity;
             this.InheritsRotation = inheritsRotation;
             this.InheritsZDepth = inheritsZDepth;
+            this.IsCamera = isCamera;
+            this.IsScene = isScene;
             this.Kind = kind;
             this.Layer = layer;
             this.Materials = materials;
             this.Name = name;
             this.Opacity = opacity;
+            this.OrientedCaps = orientedCaps;
             this.Origin = origin;
             this.Pivot = pivot;
             this.Points = points;
             this.Position = position;
             this.Rotation = rotation;
             this.RotationMode = rotationMode;
+            this.RotationQuaternion = rotationQuaternion;
+            this.RotationX = rotationX;
+            this.RotationY = rotationY;
+            this.RotationZ = rotationZ;
             this.Scale = scale;
             this.Scene2d = scene2d;
+            this.Sorter = sorter;
             this.Sprite = sprite;
             this.SpriteRotation = spriteRotation;
             this.SpriteScale = spriteScale;
             this.Start = start;
+            this.StartThickness = startThickness;
             this.Thickness = thickness;
             this.Timeline = timeline;
             this.UseDistanceFade = useDistanceFade;
             this.Vertices = vertices;
+            this.Was3d = was3d;
+            this.WithinComposition = withinComposition;
             this.ZDepth = zDepth;
         }
 
@@ -138,11 +189,32 @@ namespace tochiRes.osbTK.Model
         public List<double> BitmapSize { get; set; }
 
         /// <summary>
+        /// Cap overlap distance for Line3dEx.
+        /// </summary>
+        /// <value>Cap overlap distance for Line3dEx.</value>
+        [DataMember(Name = "capOverlap", EmitDefaultValue = true)]
+        public double? CapOverlap { get; set; }
+
+        /// <summary>
+        /// Optional Line3dEx cap sprite path.
+        /// </summary>
+        /// <value>Optional Line3dEx cap sprite path.</value>
+        [DataMember(Name = "capSprite", EmitDefaultValue = true)]
+        public string CapSprite { get; set; }
+
+        /// <summary>
         /// Child nodes.
         /// </summary>
         /// <value>Child nodes.</value>
         [DataMember(Name = "children", EmitDefaultValue = false)]
         public List<Node3dInput> Children { get; set; }
+
+        /// <summary>
+        /// Whether this object&#39;s children inherit its osu! layer.
+        /// </summary>
+        /// <value>Whether this object&#39;s children inherit its osu! layer.</value>
+        [DataMember(Name = "childrenInheritLayer", EmitDefaultValue = true)]
+        public bool? ChildrenInheritLayer { get; set; }
 
         /// <summary>
         /// Tint colour keyframes.
@@ -152,11 +224,53 @@ namespace tochiRes.osbTK.Model
         public List<Keyframe4> Color { get; set; }
 
         /// <summary>
+        /// Whether this object draws below its parent sprite.
+        /// </summary>
+        /// <value>Whether this object draws below its parent sprite.</value>
+        [DataMember(Name = "drawBelowParent", EmitDefaultValue = true)]
+        public bool? DrawBelowParent { get; set; }
+
+        /// <summary>
+        /// Minimum visible edge height for Line3dEx.
+        /// </summary>
+        /// <value>Minimum visible edge height for Line3dEx.</value>
+        [DataMember(Name = "edgeOverlap", EmitDefaultValue = true)]
+        public double? EdgeOverlap { get; set; }
+
+        /// <summary>
+        /// Optional Line3dEx edge sprite path.
+        /// </summary>
+        /// <value>Optional Line3dEx edge sprite path.</value>
+        [DataMember(Name = "edgeSprite", EmitDefaultValue = true)]
+        public string EdgeSprite { get; set; }
+
+        /// <summary>
+        /// Whether the Line3dEx end cap is enabled.
+        /// </summary>
+        /// <value>Whether the Line3dEx end cap is enabled.</value>
+        [DataMember(Name = "enableEndCap", EmitDefaultValue = true)]
+        public bool? EnableEndCap { get; set; }
+
+        /// <summary>
+        /// Whether the Line3dEx start cap is enabled.
+        /// </summary>
+        /// <value>Whether the Line3dEx start cap is enabled.</value>
+        [DataMember(Name = "enableStartCap", EmitDefaultValue = true)]
+        public bool? EnableStartCap { get; set; }
+
+        /// <summary>
         /// The line end point.
         /// </summary>
         /// <value>The line end point.</value>
         [DataMember(Name = "end", EmitDefaultValue = false)]
         public List<Keyframe3> End { get; set; }
+
+        /// <summary>
+        /// Line3dEx thickness multiplier near the end.
+        /// </summary>
+        /// <value>Line3dEx thickness multiplier near the end.</value>
+        [DataMember(Name = "endThickness", EmitDefaultValue = false)]
+        public List<Keyframe1> EndThickness { get; set; }
 
         /// <summary>
         /// Mesh faces.
@@ -178,6 +292,20 @@ namespace tochiRes.osbTK.Model
         /// <value>Animation frame paths (empty &#x3D; a still sprite).</value>
         [DataMember(Name = "frames", EmitDefaultValue = false)]
         public List<string> Frames { get; set; }
+
+        /// <summary>
+        /// Whether this node carries 3D content.
+        /// </summary>
+        /// <value>Whether this node carries 3D content.</value>
+        [DataMember(Name = "has3d", EmitDefaultValue = true)]
+        public bool? Has3d { get; set; }
+
+        /// <summary>
+        /// The node&#39;s sort key used by index sorters.
+        /// </summary>
+        /// <value>The node&#39;s sort key used by index sorters.</value>
+        [DataMember(Name = "index", EmitDefaultValue = true)]
+        public double? Index { get; set; }
 
         /// <summary>
         /// Whether the node inherits its parent&#39;s tint.
@@ -208,6 +336,20 @@ namespace tochiRes.osbTK.Model
         public bool? InheritsZDepth { get; set; }
 
         /// <summary>
+        /// Whether this node is a camera (not itself drawn).
+        /// </summary>
+        /// <value>Whether this node is a camera (not itself drawn).</value>
+        [DataMember(Name = "isCamera", EmitDefaultValue = true)]
+        public bool? IsCamera { get; set; }
+
+        /// <summary>
+        /// Whether this node is a scene root (not itself drawn).
+        /// </summary>
+        /// <value>Whether this node is a scene root (not itself drawn).</value>
+        [DataMember(Name = "isScene", EmitDefaultValue = true)]
+        public bool? IsScene { get; set; }
+
+        /// <summary>
         /// Material name -&gt; sprite path.
         /// </summary>
         /// <value>Material name -&gt; sprite path.</value>
@@ -227,6 +369,13 @@ namespace tochiRes.osbTK.Model
         /// <value>Opacity keyframes.</value>
         [DataMember(Name = "opacity", EmitDefaultValue = false)]
         public List<Keyframe1> Opacity { get; set; }
+
+        /// <summary>
+        /// Whether Line3dEx caps rotate with the line direction.
+        /// </summary>
+        /// <value>Whether Line3dEx caps rotate with the line direction.</value>
+        [DataMember(Name = "orientedCaps", EmitDefaultValue = true)]
+        public bool? OrientedCaps { get; set; }
 
         /// <summary>
         /// The sprite anchor origin id (&#x60;0..8&#x60;).
@@ -271,6 +420,34 @@ namespace tochiRes.osbTK.Model
         public string RotationMode { get; set; }
 
         /// <summary>
+        /// Quaternion rotation keyframes &#x60;[x, y, z, w]&#x60; (replaces Euler rotation when non-empty).
+        /// </summary>
+        /// <value>Quaternion rotation keyframes &#x60;[x, y, z, w]&#x60; (replaces Euler rotation when non-empty).</value>
+        [DataMember(Name = "rotationQuaternion", EmitDefaultValue = false)]
+        public List<Keyframe4> RotationQuaternion { get; set; }
+
+        /// <summary>
+        /// Independent X-axis rotation keyframes in radians (overrides &#x60;rotation.x&#x60;).
+        /// </summary>
+        /// <value>Independent X-axis rotation keyframes in radians (overrides &#x60;rotation.x&#x60;).</value>
+        [DataMember(Name = "rotationX", EmitDefaultValue = false)]
+        public List<Keyframe1> RotationX { get; set; }
+
+        /// <summary>
+        /// Independent Y-axis rotation keyframes in radians (overrides &#x60;rotation.y&#x60;).
+        /// </summary>
+        /// <value>Independent Y-axis rotation keyframes in radians (overrides &#x60;rotation.y&#x60;).</value>
+        [DataMember(Name = "rotationY", EmitDefaultValue = false)]
+        public List<Keyframe1> RotationY { get; set; }
+
+        /// <summary>
+        /// Independent Z-axis rotation keyframes in radians (overrides &#x60;rotation.z&#x60;).
+        /// </summary>
+        /// <value>Independent Z-axis rotation keyframes in radians (overrides &#x60;rotation.z&#x60;).</value>
+        [DataMember(Name = "rotationZ", EmitDefaultValue = false)]
+        public List<Keyframe1> RotationZ { get; set; }
+
+        /// <summary>
         /// World scale keyframes.
         /// </summary>
         /// <value>World scale keyframes.</value>
@@ -313,6 +490,13 @@ namespace tochiRes.osbTK.Model
         public List<Keyframe3> Start { get; set; }
 
         /// <summary>
+        /// Line3dEx thickness multiplier near the start.
+        /// </summary>
+        /// <value>Line3dEx thickness multiplier near the start.</value>
+        [DataMember(Name = "startThickness", EmitDefaultValue = false)]
+        public List<Keyframe1> StartThickness { get; set; }
+
+        /// <summary>
         /// The line thickness.
         /// </summary>
         /// <value>The line thickness.</value>
@@ -341,6 +525,20 @@ namespace tochiRes.osbTK.Model
         public List<Vector3> Vertices { get; set; }
 
         /// <summary>
+        /// Whether this node was authored as 3D (used by sorter strategies).
+        /// </summary>
+        /// <value>Whether this node was authored as 3D (used by sorter strategies).</value>
+        [DataMember(Name = "was3d", EmitDefaultValue = true)]
+        public bool? Was3d { get; set; }
+
+        /// <summary>
+        /// Whether this object belongs to a composition group.
+        /// </summary>
+        /// <value>Whether this object belongs to a composition group.</value>
+        [DataMember(Name = "withinComposition", EmitDefaultValue = true)]
+        public bool? WithinComposition { get; set; }
+
+        /// <summary>
         /// Painter&#39;s-algorithm depth keyframes.
         /// </summary>
         /// <value>Painter&#39;s-algorithm depth keyframes.</value>
@@ -357,37 +555,59 @@ namespace tochiRes.osbTK.Model
             sb.Append("class Node3dInput {\n");
             sb.Append("  Additive: ").Append(Additive).Append("\n");
             sb.Append("  BitmapSize: ").Append(BitmapSize).Append("\n");
+            sb.Append("  CapOverlap: ").Append(CapOverlap).Append("\n");
+            sb.Append("  CapSprite: ").Append(CapSprite).Append("\n");
             sb.Append("  Children: ").Append(Children).Append("\n");
+            sb.Append("  ChildrenInheritLayer: ").Append(ChildrenInheritLayer).Append("\n");
             sb.Append("  Color: ").Append(Color).Append("\n");
+            sb.Append("  DrawBelowParent: ").Append(DrawBelowParent).Append("\n");
+            sb.Append("  EdgeOverlap: ").Append(EdgeOverlap).Append("\n");
+            sb.Append("  EdgeSprite: ").Append(EdgeSprite).Append("\n");
+            sb.Append("  EnableEndCap: ").Append(EnableEndCap).Append("\n");
+            sb.Append("  EnableStartCap: ").Append(EnableStartCap).Append("\n");
             sb.Append("  End: ").Append(End).Append("\n");
+            sb.Append("  EndThickness: ").Append(EndThickness).Append("\n");
             sb.Append("  Faces: ").Append(Faces).Append("\n");
             sb.Append("  FrameDelay: ").Append(FrameDelay).Append("\n");
             sb.Append("  Frames: ").Append(Frames).Append("\n");
+            sb.Append("  Has3d: ").Append(Has3d).Append("\n");
+            sb.Append("  Index: ").Append(Index).Append("\n");
             sb.Append("  InheritsColor: ").Append(InheritsColor).Append("\n");
             sb.Append("  InheritsOpacity: ").Append(InheritsOpacity).Append("\n");
             sb.Append("  InheritsRotation: ").Append(InheritsRotation).Append("\n");
             sb.Append("  InheritsZDepth: ").Append(InheritsZDepth).Append("\n");
+            sb.Append("  IsCamera: ").Append(IsCamera).Append("\n");
+            sb.Append("  IsScene: ").Append(IsScene).Append("\n");
             sb.Append("  Kind: ").Append(Kind).Append("\n");
             sb.Append("  Layer: ").Append(Layer).Append("\n");
             sb.Append("  Materials: ").Append(Materials).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  Opacity: ").Append(Opacity).Append("\n");
+            sb.Append("  OrientedCaps: ").Append(OrientedCaps).Append("\n");
             sb.Append("  Origin: ").Append(Origin).Append("\n");
             sb.Append("  Pivot: ").Append(Pivot).Append("\n");
             sb.Append("  Points: ").Append(Points).Append("\n");
             sb.Append("  Position: ").Append(Position).Append("\n");
             sb.Append("  Rotation: ").Append(Rotation).Append("\n");
             sb.Append("  RotationMode: ").Append(RotationMode).Append("\n");
+            sb.Append("  RotationQuaternion: ").Append(RotationQuaternion).Append("\n");
+            sb.Append("  RotationX: ").Append(RotationX).Append("\n");
+            sb.Append("  RotationY: ").Append(RotationY).Append("\n");
+            sb.Append("  RotationZ: ").Append(RotationZ).Append("\n");
             sb.Append("  Scale: ").Append(Scale).Append("\n");
             sb.Append("  Scene2d: ").Append(Scene2d).Append("\n");
+            sb.Append("  Sorter: ").Append(Sorter).Append("\n");
             sb.Append("  Sprite: ").Append(Sprite).Append("\n");
             sb.Append("  SpriteRotation: ").Append(SpriteRotation).Append("\n");
             sb.Append("  SpriteScale: ").Append(SpriteScale).Append("\n");
             sb.Append("  Start: ").Append(Start).Append("\n");
+            sb.Append("  StartThickness: ").Append(StartThickness).Append("\n");
             sb.Append("  Thickness: ").Append(Thickness).Append("\n");
             sb.Append("  Timeline: ").Append(Timeline).Append("\n");
             sb.Append("  UseDistanceFade: ").Append(UseDistanceFade).Append("\n");
             sb.Append("  Vertices: ").Append(Vertices).Append("\n");
+            sb.Append("  Was3d: ").Append(Was3d).Append("\n");
+            sb.Append("  WithinComposition: ").Append(WithinComposition).Append("\n");
             sb.Append("  ZDepth: ").Append(ZDepth).Append("\n");
             sb.Append("}\n");
             return sb.ToString();

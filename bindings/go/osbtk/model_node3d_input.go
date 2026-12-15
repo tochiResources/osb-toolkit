@@ -23,18 +23,40 @@ type Node3dInput struct {
 	Additive NullableBool `json:"additive,omitempty"`
 	// The sprite bitmap size used for primitive scale conversion.
 	BitmapSize []float64 `json:"bitmapSize,omitempty"`
+	// Cap overlap distance for Line3dEx.
+	CapOverlap NullableFloat64 `json:"capOverlap,omitempty"`
+	// Optional Line3dEx cap sprite path.
+	CapSprite NullableString `json:"capSprite,omitempty"`
 	// Child nodes.
 	Children []Node3dInput `json:"children,omitempty"`
+	// Whether this object's children inherit its osu! layer.
+	ChildrenInheritLayer NullableBool `json:"childrenInheritLayer,omitempty"`
 	// Tint colour keyframes.
 	Color []Keyframe4 `json:"color,omitempty"`
+	// Whether this object draws below its parent sprite.
+	DrawBelowParent NullableBool `json:"drawBelowParent,omitempty"`
+	// Minimum visible edge height for Line3dEx.
+	EdgeOverlap NullableFloat64 `json:"edgeOverlap,omitempty"`
+	// Optional Line3dEx edge sprite path.
+	EdgeSprite NullableString `json:"edgeSprite,omitempty"`
+	// Whether the Line3dEx end cap is enabled.
+	EnableEndCap NullableBool `json:"enableEndCap,omitempty"`
+	// Whether the Line3dEx start cap is enabled.
+	EnableStartCap NullableBool `json:"enableStartCap,omitempty"`
 	// The line end point.
 	End []Keyframe3 `json:"end,omitempty"`
+	// Line3dEx thickness multiplier near the end.
+	EndThickness []Keyframe1 `json:"endThickness,omitempty"`
 	// Mesh faces.
 	Faces []MeshFaceInput `json:"faces,omitempty"`
 	// Delay between animation frames, in milliseconds.
 	FrameDelay NullableFloat64 `json:"frameDelay,omitempty"`
 	// Animation frame paths (empty = a still sprite).
 	Frames []string `json:"frames,omitempty"`
+	// Whether this node carries 3D content.
+	Has3d NullableBool `json:"has3d,omitempty"`
+	// The node's sort key used by index sorters.
+	Index NullableFloat64 `json:"index,omitempty"`
 	// Whether the node inherits its parent's tint.
 	InheritsColor NullableBool `json:"inheritsColor,omitempty"`
 	// Whether the node inherits its parent's opacity.
@@ -43,6 +65,10 @@ type Node3dInput struct {
 	InheritsRotation NullableBool `json:"inheritsRotation,omitempty"`
 	// Whether the node inherits its parent's depth.
 	InheritsZDepth NullableBool `json:"inheritsZDepth,omitempty"`
+	// Whether this node is a camera (not itself drawn).
+	IsCamera NullableBool `json:"isCamera,omitempty"`
+	// Whether this node is a scene root (not itself drawn).
+	IsScene NullableBool `json:"isScene,omitempty"`
 	// The object kind; omitted inputs are inferred from their fields.
 	Kind NullableNode3dKind `json:"kind,omitempty"`
 	// The osu! layer this object's sprites are written to.
@@ -53,6 +79,8 @@ type Node3dInput struct {
 	Name NullableString `json:"name,omitempty"`
 	// Opacity keyframes.
 	Opacity []Keyframe1 `json:"opacity,omitempty"`
+	// Whether Line3dEx caps rotate with the line direction.
+	OrientedCaps NullableBool `json:"orientedCaps,omitempty"`
 	// The sprite anchor origin id (`0..8`).
 	Origin NullableInt32 `json:"origin,omitempty"`
 	// The local pivot rotation/scale act about.
@@ -65,10 +93,20 @@ type Node3dInput struct {
 	Rotation []Keyframe3 `json:"rotation,omitempty"`
 	// The legacy orientation axis (`fixed`, `unitX`, `unitY`).
 	RotationMode NullableString `json:"rotationMode,omitempty"`
+	// Quaternion rotation keyframes `[x, y, z, w]` (replaces Euler rotation when non-empty).
+	RotationQuaternion []Keyframe4 `json:"rotationQuaternion,omitempty"`
+	// Independent X-axis rotation keyframes in radians (overrides `rotation.x`).
+	RotationX []Keyframe1 `json:"rotationX,omitempty"`
+	// Independent Y-axis rotation keyframes in radians (overrides `rotation.y`).
+	RotationY []Keyframe1 `json:"rotationY,omitempty"`
+	// Independent Z-axis rotation keyframes in radians (overrides `rotation.z`).
+	RotationZ []Keyframe1 `json:"rotationZ,omitempty"`
 	// World scale keyframes.
 	Scale []Keyframe3 `json:"scale,omitempty"`
 	// A 2D scene drawn in this node's local space.
 	Scene2d NullableScene2dInput `json:"scene2d,omitempty"`
+	// The child ordering strategy used during traversal.
+	Sorter NullableSorterType `json:"sorter,omitempty"`
 	// The sprite texture path (required for a sprite, optional otherwise).
 	Sprite *string `json:"sprite,omitempty"`
 	// Per-sprite rotation keyframes (radians).
@@ -77,6 +115,8 @@ type Node3dInput struct {
 	SpriteScale []Keyframe2 `json:"spriteScale,omitempty"`
 	// The line start point.
 	Start []Keyframe3 `json:"start,omitempty"`
+	// Line3dEx thickness multiplier near the start.
+	StartThickness []Keyframe1 `json:"startThickness,omitempty"`
 	// The line thickness.
 	Thickness []Keyframe1 `json:"thickness,omitempty"`
 	// The node's per-field transform timeline.
@@ -85,6 +125,10 @@ type Node3dInput struct {
 	UseDistanceFade NullableBool `json:"useDistanceFade,omitempty"`
 	// Mesh vertices.
 	Vertices []Vector3 `json:"vertices,omitempty"`
+	// Whether this node was authored as 3D (used by sorter strategies).
+	Was3d NullableBool `json:"was3d,omitempty"`
+	// Whether this object belongs to a composition group.
+	WithinComposition NullableBool `json:"withinComposition,omitempty"`
 	// Painter's-algorithm depth keyframes.
 	ZDepth []Keyframe1 `json:"zDepth,omitempty"`
 }
@@ -182,6 +226,92 @@ func (o *Node3dInput) SetBitmapSize(v []float64) {
 	o.BitmapSize = v
 }
 
+// GetCapOverlap returns the CapOverlap field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Node3dInput) GetCapOverlap() float64 {
+	if o == nil || IsNil(o.CapOverlap.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.CapOverlap.Get()
+}
+
+// GetCapOverlapOk returns a tuple with the CapOverlap field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Node3dInput) GetCapOverlapOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.CapOverlap.Get(), o.CapOverlap.IsSet()
+}
+
+// HasCapOverlap returns a boolean if a field has been set.
+func (o *Node3dInput) HasCapOverlap() bool {
+	if o != nil && o.CapOverlap.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCapOverlap gets a reference to the given NullableFloat64 and assigns it to the CapOverlap field.
+func (o *Node3dInput) SetCapOverlap(v float64) {
+	o.CapOverlap.Set(&v)
+}
+
+// SetCapOverlapNil sets the value for CapOverlap to be an explicit nil
+func (o *Node3dInput) SetCapOverlapNil() {
+	o.CapOverlap.Set(nil)
+}
+
+// UnsetCapOverlap ensures that no value is present for CapOverlap, not even an explicit nil
+func (o *Node3dInput) UnsetCapOverlap() {
+	o.CapOverlap.Unset()
+}
+
+// GetCapSprite returns the CapSprite field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Node3dInput) GetCapSprite() string {
+	if o == nil || IsNil(o.CapSprite.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.CapSprite.Get()
+}
+
+// GetCapSpriteOk returns a tuple with the CapSprite field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Node3dInput) GetCapSpriteOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.CapSprite.Get(), o.CapSprite.IsSet()
+}
+
+// HasCapSprite returns a boolean if a field has been set.
+func (o *Node3dInput) HasCapSprite() bool {
+	if o != nil && o.CapSprite.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetCapSprite gets a reference to the given NullableString and assigns it to the CapSprite field.
+func (o *Node3dInput) SetCapSprite(v string) {
+	o.CapSprite.Set(&v)
+}
+
+// SetCapSpriteNil sets the value for CapSprite to be an explicit nil
+func (o *Node3dInput) SetCapSpriteNil() {
+	o.CapSprite.Set(nil)
+}
+
+// UnsetCapSprite ensures that no value is present for CapSprite, not even an explicit nil
+func (o *Node3dInput) UnsetCapSprite() {
+	o.CapSprite.Unset()
+}
+
 // GetChildren returns the Children field value if set, zero value otherwise.
 func (o *Node3dInput) GetChildren() []Node3dInput {
 	if o == nil || IsNil(o.Children) {
@@ -212,6 +342,49 @@ func (o *Node3dInput) HasChildren() bool {
 // SetChildren gets a reference to the given []Node3dInput and assigns it to the Children field.
 func (o *Node3dInput) SetChildren(v []Node3dInput) {
 	o.Children = v
+}
+
+// GetChildrenInheritLayer returns the ChildrenInheritLayer field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Node3dInput) GetChildrenInheritLayer() bool {
+	if o == nil || IsNil(o.ChildrenInheritLayer.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.ChildrenInheritLayer.Get()
+}
+
+// GetChildrenInheritLayerOk returns a tuple with the ChildrenInheritLayer field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Node3dInput) GetChildrenInheritLayerOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.ChildrenInheritLayer.Get(), o.ChildrenInheritLayer.IsSet()
+}
+
+// HasChildrenInheritLayer returns a boolean if a field has been set.
+func (o *Node3dInput) HasChildrenInheritLayer() bool {
+	if o != nil && o.ChildrenInheritLayer.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetChildrenInheritLayer gets a reference to the given NullableBool and assigns it to the ChildrenInheritLayer field.
+func (o *Node3dInput) SetChildrenInheritLayer(v bool) {
+	o.ChildrenInheritLayer.Set(&v)
+}
+
+// SetChildrenInheritLayerNil sets the value for ChildrenInheritLayer to be an explicit nil
+func (o *Node3dInput) SetChildrenInheritLayerNil() {
+	o.ChildrenInheritLayer.Set(nil)
+}
+
+// UnsetChildrenInheritLayer ensures that no value is present for ChildrenInheritLayer, not even an explicit nil
+func (o *Node3dInput) UnsetChildrenInheritLayer() {
+	o.ChildrenInheritLayer.Unset()
 }
 
 // GetColor returns the Color field value if set, zero value otherwise.
@@ -246,6 +419,221 @@ func (o *Node3dInput) SetColor(v []Keyframe4) {
 	o.Color = v
 }
 
+// GetDrawBelowParent returns the DrawBelowParent field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Node3dInput) GetDrawBelowParent() bool {
+	if o == nil || IsNil(o.DrawBelowParent.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.DrawBelowParent.Get()
+}
+
+// GetDrawBelowParentOk returns a tuple with the DrawBelowParent field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Node3dInput) GetDrawBelowParentOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.DrawBelowParent.Get(), o.DrawBelowParent.IsSet()
+}
+
+// HasDrawBelowParent returns a boolean if a field has been set.
+func (o *Node3dInput) HasDrawBelowParent() bool {
+	if o != nil && o.DrawBelowParent.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetDrawBelowParent gets a reference to the given NullableBool and assigns it to the DrawBelowParent field.
+func (o *Node3dInput) SetDrawBelowParent(v bool) {
+	o.DrawBelowParent.Set(&v)
+}
+
+// SetDrawBelowParentNil sets the value for DrawBelowParent to be an explicit nil
+func (o *Node3dInput) SetDrawBelowParentNil() {
+	o.DrawBelowParent.Set(nil)
+}
+
+// UnsetDrawBelowParent ensures that no value is present for DrawBelowParent, not even an explicit nil
+func (o *Node3dInput) UnsetDrawBelowParent() {
+	o.DrawBelowParent.Unset()
+}
+
+// GetEdgeOverlap returns the EdgeOverlap field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Node3dInput) GetEdgeOverlap() float64 {
+	if o == nil || IsNil(o.EdgeOverlap.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.EdgeOverlap.Get()
+}
+
+// GetEdgeOverlapOk returns a tuple with the EdgeOverlap field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Node3dInput) GetEdgeOverlapOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.EdgeOverlap.Get(), o.EdgeOverlap.IsSet()
+}
+
+// HasEdgeOverlap returns a boolean if a field has been set.
+func (o *Node3dInput) HasEdgeOverlap() bool {
+	if o != nil && o.EdgeOverlap.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEdgeOverlap gets a reference to the given NullableFloat64 and assigns it to the EdgeOverlap field.
+func (o *Node3dInput) SetEdgeOverlap(v float64) {
+	o.EdgeOverlap.Set(&v)
+}
+
+// SetEdgeOverlapNil sets the value for EdgeOverlap to be an explicit nil
+func (o *Node3dInput) SetEdgeOverlapNil() {
+	o.EdgeOverlap.Set(nil)
+}
+
+// UnsetEdgeOverlap ensures that no value is present for EdgeOverlap, not even an explicit nil
+func (o *Node3dInput) UnsetEdgeOverlap() {
+	o.EdgeOverlap.Unset()
+}
+
+// GetEdgeSprite returns the EdgeSprite field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Node3dInput) GetEdgeSprite() string {
+	if o == nil || IsNil(o.EdgeSprite.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.EdgeSprite.Get()
+}
+
+// GetEdgeSpriteOk returns a tuple with the EdgeSprite field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Node3dInput) GetEdgeSpriteOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.EdgeSprite.Get(), o.EdgeSprite.IsSet()
+}
+
+// HasEdgeSprite returns a boolean if a field has been set.
+func (o *Node3dInput) HasEdgeSprite() bool {
+	if o != nil && o.EdgeSprite.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEdgeSprite gets a reference to the given NullableString and assigns it to the EdgeSprite field.
+func (o *Node3dInput) SetEdgeSprite(v string) {
+	o.EdgeSprite.Set(&v)
+}
+
+// SetEdgeSpriteNil sets the value for EdgeSprite to be an explicit nil
+func (o *Node3dInput) SetEdgeSpriteNil() {
+	o.EdgeSprite.Set(nil)
+}
+
+// UnsetEdgeSprite ensures that no value is present for EdgeSprite, not even an explicit nil
+func (o *Node3dInput) UnsetEdgeSprite() {
+	o.EdgeSprite.Unset()
+}
+
+// GetEnableEndCap returns the EnableEndCap field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Node3dInput) GetEnableEndCap() bool {
+	if o == nil || IsNil(o.EnableEndCap.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.EnableEndCap.Get()
+}
+
+// GetEnableEndCapOk returns a tuple with the EnableEndCap field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Node3dInput) GetEnableEndCapOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.EnableEndCap.Get(), o.EnableEndCap.IsSet()
+}
+
+// HasEnableEndCap returns a boolean if a field has been set.
+func (o *Node3dInput) HasEnableEndCap() bool {
+	if o != nil && o.EnableEndCap.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEnableEndCap gets a reference to the given NullableBool and assigns it to the EnableEndCap field.
+func (o *Node3dInput) SetEnableEndCap(v bool) {
+	o.EnableEndCap.Set(&v)
+}
+
+// SetEnableEndCapNil sets the value for EnableEndCap to be an explicit nil
+func (o *Node3dInput) SetEnableEndCapNil() {
+	o.EnableEndCap.Set(nil)
+}
+
+// UnsetEnableEndCap ensures that no value is present for EnableEndCap, not even an explicit nil
+func (o *Node3dInput) UnsetEnableEndCap() {
+	o.EnableEndCap.Unset()
+}
+
+// GetEnableStartCap returns the EnableStartCap field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Node3dInput) GetEnableStartCap() bool {
+	if o == nil || IsNil(o.EnableStartCap.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.EnableStartCap.Get()
+}
+
+// GetEnableStartCapOk returns a tuple with the EnableStartCap field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Node3dInput) GetEnableStartCapOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.EnableStartCap.Get(), o.EnableStartCap.IsSet()
+}
+
+// HasEnableStartCap returns a boolean if a field has been set.
+func (o *Node3dInput) HasEnableStartCap() bool {
+	if o != nil && o.EnableStartCap.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetEnableStartCap gets a reference to the given NullableBool and assigns it to the EnableStartCap field.
+func (o *Node3dInput) SetEnableStartCap(v bool) {
+	o.EnableStartCap.Set(&v)
+}
+
+// SetEnableStartCapNil sets the value for EnableStartCap to be an explicit nil
+func (o *Node3dInput) SetEnableStartCapNil() {
+	o.EnableStartCap.Set(nil)
+}
+
+// UnsetEnableStartCap ensures that no value is present for EnableStartCap, not even an explicit nil
+func (o *Node3dInput) UnsetEnableStartCap() {
+	o.EnableStartCap.Unset()
+}
+
 // GetEnd returns the End field value if set, zero value otherwise.
 func (o *Node3dInput) GetEnd() []Keyframe3 {
 	if o == nil || IsNil(o.End) {
@@ -276,6 +664,38 @@ func (o *Node3dInput) HasEnd() bool {
 // SetEnd gets a reference to the given []Keyframe3 and assigns it to the End field.
 func (o *Node3dInput) SetEnd(v []Keyframe3) {
 	o.End = v
+}
+
+// GetEndThickness returns the EndThickness field value if set, zero value otherwise.
+func (o *Node3dInput) GetEndThickness() []Keyframe1 {
+	if o == nil || IsNil(o.EndThickness) {
+		var ret []Keyframe1
+		return ret
+	}
+	return o.EndThickness
+}
+
+// GetEndThicknessOk returns a tuple with the EndThickness field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Node3dInput) GetEndThicknessOk() ([]Keyframe1, bool) {
+	if o == nil || IsNil(o.EndThickness) {
+		return nil, false
+	}
+	return o.EndThickness, true
+}
+
+// HasEndThickness returns a boolean if a field has been set.
+func (o *Node3dInput) HasEndThickness() bool {
+	if o != nil && !IsNil(o.EndThickness) {
+		return true
+	}
+
+	return false
+}
+
+// SetEndThickness gets a reference to the given []Keyframe1 and assigns it to the EndThickness field.
+func (o *Node3dInput) SetEndThickness(v []Keyframe1) {
+	o.EndThickness = v
 }
 
 // GetFaces returns the Faces field value if set, zero value otherwise.
@@ -383,6 +803,92 @@ func (o *Node3dInput) HasFrames() bool {
 // SetFrames gets a reference to the given []string and assigns it to the Frames field.
 func (o *Node3dInput) SetFrames(v []string) {
 	o.Frames = v
+}
+
+// GetHas3d returns the Has3d field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Node3dInput) GetHas3d() bool {
+	if o == nil || IsNil(o.Has3d.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.Has3d.Get()
+}
+
+// GetHas3dOk returns a tuple with the Has3d field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Node3dInput) GetHas3dOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Has3d.Get(), o.Has3d.IsSet()
+}
+
+// HasHas3d returns a boolean if a field has been set.
+func (o *Node3dInput) HasHas3d() bool {
+	if o != nil && o.Has3d.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetHas3d gets a reference to the given NullableBool and assigns it to the Has3d field.
+func (o *Node3dInput) SetHas3d(v bool) {
+	o.Has3d.Set(&v)
+}
+
+// SetHas3dNil sets the value for Has3d to be an explicit nil
+func (o *Node3dInput) SetHas3dNil() {
+	o.Has3d.Set(nil)
+}
+
+// UnsetHas3d ensures that no value is present for Has3d, not even an explicit nil
+func (o *Node3dInput) UnsetHas3d() {
+	o.Has3d.Unset()
+}
+
+// GetIndex returns the Index field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Node3dInput) GetIndex() float64 {
+	if o == nil || IsNil(o.Index.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.Index.Get()
+}
+
+// GetIndexOk returns a tuple with the Index field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Node3dInput) GetIndexOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Index.Get(), o.Index.IsSet()
+}
+
+// HasIndex returns a boolean if a field has been set.
+func (o *Node3dInput) HasIndex() bool {
+	if o != nil && o.Index.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetIndex gets a reference to the given NullableFloat64 and assigns it to the Index field.
+func (o *Node3dInput) SetIndex(v float64) {
+	o.Index.Set(&v)
+}
+
+// SetIndexNil sets the value for Index to be an explicit nil
+func (o *Node3dInput) SetIndexNil() {
+	o.Index.Set(nil)
+}
+
+// UnsetIndex ensures that no value is present for Index, not even an explicit nil
+func (o *Node3dInput) UnsetIndex() {
+	o.Index.Unset()
 }
 
 // GetInheritsColor returns the InheritsColor field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -555,6 +1061,92 @@ func (o *Node3dInput) SetInheritsZDepthNil() {
 // UnsetInheritsZDepth ensures that no value is present for InheritsZDepth, not even an explicit nil
 func (o *Node3dInput) UnsetInheritsZDepth() {
 	o.InheritsZDepth.Unset()
+}
+
+// GetIsCamera returns the IsCamera field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Node3dInput) GetIsCamera() bool {
+	if o == nil || IsNil(o.IsCamera.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.IsCamera.Get()
+}
+
+// GetIsCameraOk returns a tuple with the IsCamera field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Node3dInput) GetIsCameraOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.IsCamera.Get(), o.IsCamera.IsSet()
+}
+
+// HasIsCamera returns a boolean if a field has been set.
+func (o *Node3dInput) HasIsCamera() bool {
+	if o != nil && o.IsCamera.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetIsCamera gets a reference to the given NullableBool and assigns it to the IsCamera field.
+func (o *Node3dInput) SetIsCamera(v bool) {
+	o.IsCamera.Set(&v)
+}
+
+// SetIsCameraNil sets the value for IsCamera to be an explicit nil
+func (o *Node3dInput) SetIsCameraNil() {
+	o.IsCamera.Set(nil)
+}
+
+// UnsetIsCamera ensures that no value is present for IsCamera, not even an explicit nil
+func (o *Node3dInput) UnsetIsCamera() {
+	o.IsCamera.Unset()
+}
+
+// GetIsScene returns the IsScene field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Node3dInput) GetIsScene() bool {
+	if o == nil || IsNil(o.IsScene.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.IsScene.Get()
+}
+
+// GetIsSceneOk returns a tuple with the IsScene field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Node3dInput) GetIsSceneOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.IsScene.Get(), o.IsScene.IsSet()
+}
+
+// HasIsScene returns a boolean if a field has been set.
+func (o *Node3dInput) HasIsScene() bool {
+	if o != nil && o.IsScene.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetIsScene gets a reference to the given NullableBool and assigns it to the IsScene field.
+func (o *Node3dInput) SetIsScene(v bool) {
+	o.IsScene.Set(&v)
+}
+
+// SetIsSceneNil sets the value for IsScene to be an explicit nil
+func (o *Node3dInput) SetIsSceneNil() {
+	o.IsScene.Set(nil)
+}
+
+// UnsetIsScene ensures that no value is present for IsScene, not even an explicit nil
+func (o *Node3dInput) UnsetIsScene() {
+	o.IsScene.Unset()
 }
 
 // GetKind returns the Kind field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -748,6 +1340,49 @@ func (o *Node3dInput) HasOpacity() bool {
 // SetOpacity gets a reference to the given []Keyframe1 and assigns it to the Opacity field.
 func (o *Node3dInput) SetOpacity(v []Keyframe1) {
 	o.Opacity = v
+}
+
+// GetOrientedCaps returns the OrientedCaps field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Node3dInput) GetOrientedCaps() bool {
+	if o == nil || IsNil(o.OrientedCaps.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.OrientedCaps.Get()
+}
+
+// GetOrientedCapsOk returns a tuple with the OrientedCaps field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Node3dInput) GetOrientedCapsOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.OrientedCaps.Get(), o.OrientedCaps.IsSet()
+}
+
+// HasOrientedCaps returns a boolean if a field has been set.
+func (o *Node3dInput) HasOrientedCaps() bool {
+	if o != nil && o.OrientedCaps.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetOrientedCaps gets a reference to the given NullableBool and assigns it to the OrientedCaps field.
+func (o *Node3dInput) SetOrientedCaps(v bool) {
+	o.OrientedCaps.Set(&v)
+}
+
+// SetOrientedCapsNil sets the value for OrientedCaps to be an explicit nil
+func (o *Node3dInput) SetOrientedCapsNil() {
+	o.OrientedCaps.Set(nil)
+}
+
+// UnsetOrientedCaps ensures that no value is present for OrientedCaps, not even an explicit nil
+func (o *Node3dInput) UnsetOrientedCaps() {
+	o.OrientedCaps.Unset()
 }
 
 // GetOrigin returns the Origin field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -964,6 +1599,134 @@ func (o *Node3dInput) UnsetRotationMode() {
 	o.RotationMode.Unset()
 }
 
+// GetRotationQuaternion returns the RotationQuaternion field value if set, zero value otherwise.
+func (o *Node3dInput) GetRotationQuaternion() []Keyframe4 {
+	if o == nil || IsNil(o.RotationQuaternion) {
+		var ret []Keyframe4
+		return ret
+	}
+	return o.RotationQuaternion
+}
+
+// GetRotationQuaternionOk returns a tuple with the RotationQuaternion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Node3dInput) GetRotationQuaternionOk() ([]Keyframe4, bool) {
+	if o == nil || IsNil(o.RotationQuaternion) {
+		return nil, false
+	}
+	return o.RotationQuaternion, true
+}
+
+// HasRotationQuaternion returns a boolean if a field has been set.
+func (o *Node3dInput) HasRotationQuaternion() bool {
+	if o != nil && !IsNil(o.RotationQuaternion) {
+		return true
+	}
+
+	return false
+}
+
+// SetRotationQuaternion gets a reference to the given []Keyframe4 and assigns it to the RotationQuaternion field.
+func (o *Node3dInput) SetRotationQuaternion(v []Keyframe4) {
+	o.RotationQuaternion = v
+}
+
+// GetRotationX returns the RotationX field value if set, zero value otherwise.
+func (o *Node3dInput) GetRotationX() []Keyframe1 {
+	if o == nil || IsNil(o.RotationX) {
+		var ret []Keyframe1
+		return ret
+	}
+	return o.RotationX
+}
+
+// GetRotationXOk returns a tuple with the RotationX field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Node3dInput) GetRotationXOk() ([]Keyframe1, bool) {
+	if o == nil || IsNil(o.RotationX) {
+		return nil, false
+	}
+	return o.RotationX, true
+}
+
+// HasRotationX returns a boolean if a field has been set.
+func (o *Node3dInput) HasRotationX() bool {
+	if o != nil && !IsNil(o.RotationX) {
+		return true
+	}
+
+	return false
+}
+
+// SetRotationX gets a reference to the given []Keyframe1 and assigns it to the RotationX field.
+func (o *Node3dInput) SetRotationX(v []Keyframe1) {
+	o.RotationX = v
+}
+
+// GetRotationY returns the RotationY field value if set, zero value otherwise.
+func (o *Node3dInput) GetRotationY() []Keyframe1 {
+	if o == nil || IsNil(o.RotationY) {
+		var ret []Keyframe1
+		return ret
+	}
+	return o.RotationY
+}
+
+// GetRotationYOk returns a tuple with the RotationY field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Node3dInput) GetRotationYOk() ([]Keyframe1, bool) {
+	if o == nil || IsNil(o.RotationY) {
+		return nil, false
+	}
+	return o.RotationY, true
+}
+
+// HasRotationY returns a boolean if a field has been set.
+func (o *Node3dInput) HasRotationY() bool {
+	if o != nil && !IsNil(o.RotationY) {
+		return true
+	}
+
+	return false
+}
+
+// SetRotationY gets a reference to the given []Keyframe1 and assigns it to the RotationY field.
+func (o *Node3dInput) SetRotationY(v []Keyframe1) {
+	o.RotationY = v
+}
+
+// GetRotationZ returns the RotationZ field value if set, zero value otherwise.
+func (o *Node3dInput) GetRotationZ() []Keyframe1 {
+	if o == nil || IsNil(o.RotationZ) {
+		var ret []Keyframe1
+		return ret
+	}
+	return o.RotationZ
+}
+
+// GetRotationZOk returns a tuple with the RotationZ field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Node3dInput) GetRotationZOk() ([]Keyframe1, bool) {
+	if o == nil || IsNil(o.RotationZ) {
+		return nil, false
+	}
+	return o.RotationZ, true
+}
+
+// HasRotationZ returns a boolean if a field has been set.
+func (o *Node3dInput) HasRotationZ() bool {
+	if o != nil && !IsNil(o.RotationZ) {
+		return true
+	}
+
+	return false
+}
+
+// SetRotationZ gets a reference to the given []Keyframe1 and assigns it to the RotationZ field.
+func (o *Node3dInput) SetRotationZ(v []Keyframe1) {
+	o.RotationZ = v
+}
+
 // GetScale returns the Scale field value if set, zero value otherwise.
 func (o *Node3dInput) GetScale() []Keyframe3 {
 	if o == nil || IsNil(o.Scale) {
@@ -1037,6 +1800,49 @@ func (o *Node3dInput) SetScene2dNil() {
 // UnsetScene2d ensures that no value is present for Scene2d, not even an explicit nil
 func (o *Node3dInput) UnsetScene2d() {
 	o.Scene2d.Unset()
+}
+
+// GetSorter returns the Sorter field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Node3dInput) GetSorter() SorterType {
+	if o == nil || IsNil(o.Sorter.Get()) {
+		var ret SorterType
+		return ret
+	}
+	return *o.Sorter.Get()
+}
+
+// GetSorterOk returns a tuple with the Sorter field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Node3dInput) GetSorterOk() (*SorterType, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Sorter.Get(), o.Sorter.IsSet()
+}
+
+// HasSorter returns a boolean if a field has been set.
+func (o *Node3dInput) HasSorter() bool {
+	if o != nil && o.Sorter.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSorter gets a reference to the given NullableSorterType and assigns it to the Sorter field.
+func (o *Node3dInput) SetSorter(v SorterType) {
+	o.Sorter.Set(&v)
+}
+
+// SetSorterNil sets the value for Sorter to be an explicit nil
+func (o *Node3dInput) SetSorterNil() {
+	o.Sorter.Set(nil)
+}
+
+// UnsetSorter ensures that no value is present for Sorter, not even an explicit nil
+func (o *Node3dInput) UnsetSorter() {
+	o.Sorter.Unset()
 }
 
 // GetSprite returns the Sprite field value if set, zero value otherwise.
@@ -1165,6 +1971,38 @@ func (o *Node3dInput) HasStart() bool {
 // SetStart gets a reference to the given []Keyframe3 and assigns it to the Start field.
 func (o *Node3dInput) SetStart(v []Keyframe3) {
 	o.Start = v
+}
+
+// GetStartThickness returns the StartThickness field value if set, zero value otherwise.
+func (o *Node3dInput) GetStartThickness() []Keyframe1 {
+	if o == nil || IsNil(o.StartThickness) {
+		var ret []Keyframe1
+		return ret
+	}
+	return o.StartThickness
+}
+
+// GetStartThicknessOk returns a tuple with the StartThickness field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *Node3dInput) GetStartThicknessOk() ([]Keyframe1, bool) {
+	if o == nil || IsNil(o.StartThickness) {
+		return nil, false
+	}
+	return o.StartThickness, true
+}
+
+// HasStartThickness returns a boolean if a field has been set.
+func (o *Node3dInput) HasStartThickness() bool {
+	if o != nil && !IsNil(o.StartThickness) {
+		return true
+	}
+
+	return false
+}
+
+// SetStartThickness gets a reference to the given []Keyframe1 and assigns it to the StartThickness field.
+func (o *Node3dInput) SetStartThickness(v []Keyframe1) {
+	o.StartThickness = v
 }
 
 // GetThickness returns the Thickness field value if set, zero value otherwise.
@@ -1317,6 +2155,92 @@ func (o *Node3dInput) SetVertices(v []Vector3) {
 	o.Vertices = v
 }
 
+// GetWas3d returns the Was3d field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Node3dInput) GetWas3d() bool {
+	if o == nil || IsNil(o.Was3d.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.Was3d.Get()
+}
+
+// GetWas3dOk returns a tuple with the Was3d field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Node3dInput) GetWas3dOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Was3d.Get(), o.Was3d.IsSet()
+}
+
+// HasWas3d returns a boolean if a field has been set.
+func (o *Node3dInput) HasWas3d() bool {
+	if o != nil && o.Was3d.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetWas3d gets a reference to the given NullableBool and assigns it to the Was3d field.
+func (o *Node3dInput) SetWas3d(v bool) {
+	o.Was3d.Set(&v)
+}
+
+// SetWas3dNil sets the value for Was3d to be an explicit nil
+func (o *Node3dInput) SetWas3dNil() {
+	o.Was3d.Set(nil)
+}
+
+// UnsetWas3d ensures that no value is present for Was3d, not even an explicit nil
+func (o *Node3dInput) UnsetWas3d() {
+	o.Was3d.Unset()
+}
+
+// GetWithinComposition returns the WithinComposition field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Node3dInput) GetWithinComposition() bool {
+	if o == nil || IsNil(o.WithinComposition.Get()) {
+		var ret bool
+		return ret
+	}
+	return *o.WithinComposition.Get()
+}
+
+// GetWithinCompositionOk returns a tuple with the WithinComposition field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Node3dInput) GetWithinCompositionOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.WithinComposition.Get(), o.WithinComposition.IsSet()
+}
+
+// HasWithinComposition returns a boolean if a field has been set.
+func (o *Node3dInput) HasWithinComposition() bool {
+	if o != nil && o.WithinComposition.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetWithinComposition gets a reference to the given NullableBool and assigns it to the WithinComposition field.
+func (o *Node3dInput) SetWithinComposition(v bool) {
+	o.WithinComposition.Set(&v)
+}
+
+// SetWithinCompositionNil sets the value for WithinComposition to be an explicit nil
+func (o *Node3dInput) SetWithinCompositionNil() {
+	o.WithinComposition.Set(nil)
+}
+
+// UnsetWithinComposition ensures that no value is present for WithinComposition, not even an explicit nil
+func (o *Node3dInput) UnsetWithinComposition() {
+	o.WithinComposition.Unset()
+}
+
 // GetZDepth returns the ZDepth field value if set, zero value otherwise.
 func (o *Node3dInput) GetZDepth() []Keyframe1 {
 	if o == nil || IsNil(o.ZDepth) {
@@ -1365,14 +2289,41 @@ func (o Node3dInput) ToMap() (map[string]interface{}, error) {
 	if o.BitmapSize != nil {
 		toSerialize["bitmapSize"] = o.BitmapSize
 	}
+	if o.CapOverlap.IsSet() {
+		toSerialize["capOverlap"] = o.CapOverlap.Get()
+	}
+	if o.CapSprite.IsSet() {
+		toSerialize["capSprite"] = o.CapSprite.Get()
+	}
 	if !IsNil(o.Children) {
 		toSerialize["children"] = o.Children
+	}
+	if o.ChildrenInheritLayer.IsSet() {
+		toSerialize["childrenInheritLayer"] = o.ChildrenInheritLayer.Get()
 	}
 	if !IsNil(o.Color) {
 		toSerialize["color"] = o.Color
 	}
+	if o.DrawBelowParent.IsSet() {
+		toSerialize["drawBelowParent"] = o.DrawBelowParent.Get()
+	}
+	if o.EdgeOverlap.IsSet() {
+		toSerialize["edgeOverlap"] = o.EdgeOverlap.Get()
+	}
+	if o.EdgeSprite.IsSet() {
+		toSerialize["edgeSprite"] = o.EdgeSprite.Get()
+	}
+	if o.EnableEndCap.IsSet() {
+		toSerialize["enableEndCap"] = o.EnableEndCap.Get()
+	}
+	if o.EnableStartCap.IsSet() {
+		toSerialize["enableStartCap"] = o.EnableStartCap.Get()
+	}
 	if !IsNil(o.End) {
 		toSerialize["end"] = o.End
+	}
+	if !IsNil(o.EndThickness) {
+		toSerialize["endThickness"] = o.EndThickness
 	}
 	if !IsNil(o.Faces) {
 		toSerialize["faces"] = o.Faces
@@ -1382,6 +2333,12 @@ func (o Node3dInput) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Frames) {
 		toSerialize["frames"] = o.Frames
+	}
+	if o.Has3d.IsSet() {
+		toSerialize["has3d"] = o.Has3d.Get()
+	}
+	if o.Index.IsSet() {
+		toSerialize["index"] = o.Index.Get()
 	}
 	if o.InheritsColor.IsSet() {
 		toSerialize["inheritsColor"] = o.InheritsColor.Get()
@@ -1394,6 +2351,12 @@ func (o Node3dInput) ToMap() (map[string]interface{}, error) {
 	}
 	if o.InheritsZDepth.IsSet() {
 		toSerialize["inheritsZDepth"] = o.InheritsZDepth.Get()
+	}
+	if o.IsCamera.IsSet() {
+		toSerialize["isCamera"] = o.IsCamera.Get()
+	}
+	if o.IsScene.IsSet() {
+		toSerialize["isScene"] = o.IsScene.Get()
 	}
 	if o.Kind.IsSet() {
 		toSerialize["kind"] = o.Kind.Get()
@@ -1409,6 +2372,9 @@ func (o Node3dInput) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Opacity) {
 		toSerialize["opacity"] = o.Opacity
+	}
+	if o.OrientedCaps.IsSet() {
+		toSerialize["orientedCaps"] = o.OrientedCaps.Get()
 	}
 	if o.Origin.IsSet() {
 		toSerialize["origin"] = o.Origin.Get()
@@ -1428,11 +2394,26 @@ func (o Node3dInput) ToMap() (map[string]interface{}, error) {
 	if o.RotationMode.IsSet() {
 		toSerialize["rotationMode"] = o.RotationMode.Get()
 	}
+	if !IsNil(o.RotationQuaternion) {
+		toSerialize["rotationQuaternion"] = o.RotationQuaternion
+	}
+	if !IsNil(o.RotationX) {
+		toSerialize["rotationX"] = o.RotationX
+	}
+	if !IsNil(o.RotationY) {
+		toSerialize["rotationY"] = o.RotationY
+	}
+	if !IsNil(o.RotationZ) {
+		toSerialize["rotationZ"] = o.RotationZ
+	}
 	if !IsNil(o.Scale) {
 		toSerialize["scale"] = o.Scale
 	}
 	if o.Scene2d.IsSet() {
 		toSerialize["scene2d"] = o.Scene2d.Get()
+	}
+	if o.Sorter.IsSet() {
+		toSerialize["sorter"] = o.Sorter.Get()
 	}
 	if !IsNil(o.Sprite) {
 		toSerialize["sprite"] = o.Sprite
@@ -1446,6 +2427,9 @@ func (o Node3dInput) ToMap() (map[string]interface{}, error) {
 	if !IsNil(o.Start) {
 		toSerialize["start"] = o.Start
 	}
+	if !IsNil(o.StartThickness) {
+		toSerialize["startThickness"] = o.StartThickness
+	}
 	if !IsNil(o.Thickness) {
 		toSerialize["thickness"] = o.Thickness
 	}
@@ -1457,6 +2441,12 @@ func (o Node3dInput) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Vertices) {
 		toSerialize["vertices"] = o.Vertices
+	}
+	if o.Was3d.IsSet() {
+		toSerialize["was3d"] = o.Was3d.Get()
+	}
+	if o.WithinComposition.IsSet() {
+		toSerialize["withinComposition"] = o.WithinComposition.Get()
 	}
 	if !IsNil(o.ZDepth) {
 		toSerialize["zDepth"] = o.ZDepth

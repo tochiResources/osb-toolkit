@@ -9,7 +9,7 @@
 use crate::animations::timeline::{
     is_empty_all, reverse_all, scale_time_all, shift_all, time_range_of, Timeline,
 };
-use crate::math::{Color4, Matrix4, Vec2, Vec3};
+use crate::math::{Color4, Matrix4, Quaternion, Vec2, Vec3};
 
 /// A 2D node's per-field timeline (position/scale/rotation/opacity/color/anchor).
 #[derive(Debug, Clone, PartialEq, Default)]
@@ -179,6 +179,14 @@ pub struct TransformTimeline3d {
     pub color: Timeline,
     /// Sequenced opacity clips (scalar channels).
     pub opacity: Timeline,
+    /// Sequenced per-axis X rotation clips in radians (overrides `rotation.x`).
+    pub rotation_x: Timeline,
+    /// Sequenced per-axis Y rotation clips in radians (overrides `rotation.y`).
+    pub rotation_y: Timeline,
+    /// Sequenced per-axis Z rotation clips in radians (overrides `rotation.z`).
+    pub rotation_z: Timeline,
+    /// Sequenced quaternion rotation clips (4-component channels; overrides Euler).
+    pub rotation_quaternion: Timeline,
 }
 
 impl TransformTimeline3d {
@@ -243,6 +251,68 @@ impl TransformTimeline3d {
             .unwrap_or(1.0)
     }
 
+    /// The sampled per-axis X rotation override, if active.
+    pub fn rotation_x_at(&self, time: f64) -> Option<f64> {
+        self.rotation_x
+            .channel_at(time)
+            .and_then(|channel| channel.scalar_at(time))
+    }
+
+    /// The sampled per-axis Y rotation override, if active.
+    pub fn rotation_y_at(&self, time: f64) -> Option<f64> {
+        self.rotation_y
+            .channel_at(time)
+            .and_then(|channel| channel.scalar_at(time))
+    }
+
+    /// The sampled per-axis Z rotation override, if active.
+    pub fn rotation_z_at(&self, time: f64) -> Option<f64> {
+        self.rotation_z
+            .channel_at(time)
+            .and_then(|channel| channel.scalar_at(time))
+    }
+
+    /// The sampled Euler rotation with per-axis overrides applied.
+    pub fn euler_rotation_at(&self, time: f64) -> Vec3 {
+        let mut rotation = self.rotation_at(time);
+        if let Some(x) = self.rotation_x_at(time) {
+            rotation.x = x;
+        }
+        if let Some(y) = self.rotation_y_at(time) {
+            rotation.y = y;
+        }
+        if let Some(z) = self.rotation_z_at(time) {
+            rotation.z = z;
+        }
+        rotation
+    }
+
+    /// The sampled quaternion rotation, if a quaternion clip is active.
+    pub fn rotation_quaternion_at(&self, time: f64) -> Option<Quaternion> {
+        let channel = self.rotation_quaternion.channel_at(time)?;
+        match channel {
+            crate::animations::keyframes::Channel::Color(kv) => kv
+                .value_at(time)
+                .map(|c| Quaternion::new(c.r, c.g, c.b, c.a).normalized()),
+            crate::animations::keyframes::Channel::Vector3(kv) => kv
+                .value_at(time)
+                .map(|v| Quaternion::new(v.x, v.y, v.z, 1.0).normalized()),
+            _ => None,
+        }
+    }
+
+    /// The timeline's local transform at `time`.
+    pub fn local_at(&self, time: f64) -> Matrix4 {
+        let rotation = self.euler_rotation_at(time);
+        let quaternion = self
+            .rotation_quaternion_at(time)
+            .unwrap_or_else(|| Quaternion::from_euler_angles(rotation.x, rotation.y, rotation.z));
+        Matrix4::translation(self.position_at(time))
+            .mul(&quaternion.to_matrix())
+            .mul(&Matrix4::scale(self.scale_at(time)))
+            .mul(&Matrix4::translation(-self.pivot_at(time)))
+    }
+
     /// The timeline's occupied `[start, end]` range across its fields.
     pub fn time_range(&self) -> Option<(f64, f64)> {
         time_range_of(&[
@@ -253,6 +323,10 @@ impl TransformTimeline3d {
             &self.z_depth,
             &self.color,
             &self.opacity,
+            &self.rotation_x,
+            &self.rotation_y,
+            &self.rotation_z,
+            &self.rotation_quaternion,
         ])
     }
 
@@ -271,6 +345,10 @@ impl TransformTimeline3d {
             &self.z_depth,
             &self.color,
             &self.opacity,
+            &self.rotation_x,
+            &self.rotation_y,
+            &self.rotation_z,
+            &self.rotation_quaternion,
         ])
     }
 
@@ -285,6 +363,10 @@ impl TransformTimeline3d {
                 &mut self.z_depth,
                 &mut self.color,
                 &mut self.opacity,
+                &mut self.rotation_x,
+                &mut self.rotation_y,
+                &mut self.rotation_z,
+                &mut self.rotation_quaternion,
             ],
             delta,
         );
@@ -302,6 +384,10 @@ impl TransformTimeline3d {
                 &mut self.z_depth,
                 &mut self.color,
                 &mut self.opacity,
+                &mut self.rotation_x,
+                &mut self.rotation_y,
+                &mut self.rotation_z,
+                &mut self.rotation_quaternion,
             ],
             factor,
             anchor,
@@ -320,6 +406,10 @@ impl TransformTimeline3d {
                 &mut self.z_depth,
                 &mut self.color,
                 &mut self.opacity,
+                &mut self.rotation_x,
+                &mut self.rotation_y,
+                &mut self.rotation_z,
+                &mut self.rotation_quaternion,
             ],
             start,
             end,
@@ -341,6 +431,10 @@ pub struct Object3dState {
     pub rotation_xyz: Vec3,
     /// Accumulated painter's-algorithm depth offset.
     pub z_depth: f64,
+    /// Accumulated Euler rotation sampled one frame earlier (ms `-33.3`).
+    pub rotation_before: Vec3,
+    /// The sample time in milliseconds.
+    pub time: f64,
     /// Determinant of the world transform's 3x3 part; negative means mirrored.
     pub determinant: f64,
 }
@@ -354,7 +448,17 @@ impl Object3dState {
             opacity: 1.0,
             rotation_xyz: Vec3::ZERO,
             z_depth: 0.0,
+            rotation_before: Vec3::ZERO,
+            time: 0.0,
             determinant: 1.0,
         }
+    }
+
+    /// Negates the accumulated Euler rotation in place and returns the state.
+    pub fn rotation_flip(&mut self, flip: bool) -> &mut Self {
+        if flip {
+            self.rotation_xyz = -self.rotation_xyz;
+        }
+        self
     }
 }

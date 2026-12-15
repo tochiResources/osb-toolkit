@@ -23,9 +23,15 @@ pub struct Object3dState {
     /// The inherited opacity.
     #[serde(rename = "opacity")]
     pub opacity: f64,
+    /// Accumulated Euler rotation sampled one frame earlier (`time - 33.3`).
+    #[serde(rename = "rotationBefore")]
+    pub rotation_before: Box<models::Vector3>,
     /// Accumulated Euler rotation in radians.
     #[serde(rename = "rotationXyz")]
     pub rotation_xyz: Box<models::Vector3>,
+    /// The sample time in milliseconds.
+    #[serde(rename = "time")]
+    pub time: f64,
     /// The accumulated world transform.
     #[serde(rename = "worldTransform")]
     pub world_transform: Box<models::Matrix4>,
@@ -40,7 +46,9 @@ impl Object3dState {
         color: models::Color4,
         determinant: f64,
         opacity: f64,
+        rotation_before: models::Vector3,
         rotation_xyz: models::Vector3,
+        time: f64,
         world_transform: models::Matrix4,
         z_depth: f64,
     ) -> Object3dState {
@@ -48,7 +56,9 @@ impl Object3dState {
             color: Box::new(color),
             determinant,
             opacity,
+            rotation_before: Box::new(rotation_before),
             rotation_xyz: Box::new(rotation_xyz),
+            time,
             world_transform: Box::new(world_transform),
             z_depth,
         }

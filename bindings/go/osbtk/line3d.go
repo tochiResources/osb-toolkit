@@ -129,3 +129,112 @@ func (a *Line3dService) createExecute(r Line3dAPICreateRequest) (*Node3dInput, *
 
 	return localVarReturnValue, localVarHTTPResponse, nil
 }
+
+type Line3dAPICreateExRequest struct {
+	ctx                   context.Context
+	ApiService            *Line3dService
+	line3dExCreateRequest *Line3dExCreateRequest
+}
+
+func (r Line3dAPICreateExRequest) Line3dExCreateRequest(line3dExCreateRequest Line3dExCreateRequest) Line3dAPICreateExRequest {
+	r.line3dExCreateRequest = &line3dExCreateRequest
+	return r
+}
+
+func (r Line3dAPICreateExRequest) Execute() (*Node3dInput, *http.Response, error) {
+	return r.ApiService.createExExecute(r)
+}
+
+/*
+CreateEx Method for CreateEx
+
+	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
+	@return Line3dAPICreateExRequest
+*/
+func (a *Line3dService) CreateEx(ctx context.Context) Line3dAPICreateExRequest {
+	return Line3dAPICreateExRequest{
+		ApiService: a,
+		ctx:        ctx,
+	}
+}
+
+// Execute executes the request
+//
+//	@return Node3dInput
+func (a *Line3dService) createExExecute(r Line3dAPICreateExRequest) (*Node3dInput, *http.Response, error) {
+	var (
+		localVarHTTPMethod  = http.MethodPost
+		localVarPostBody    interface{}
+		formFiles           []formFile
+		localVarReturnValue *Node3dInput
+	)
+
+	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Line3dService.CreateEx")
+	if err != nil {
+		return localVarReturnValue, nil, &GenericOpenAPIError{error: err.Error()}
+	}
+
+	localVarPath := localBasePath + "/bridge/Line3d.createEx"
+
+	localVarHeaderParams := make(map[string]string)
+	localVarQueryParams := url.Values{}
+	localVarFormParams := url.Values{}
+	if r.line3dExCreateRequest == nil {
+		return localVarReturnValue, nil, reportError("line3dExCreateRequest is required and must be specified")
+	}
+
+	// to determine the Content-Type header
+	localVarHTTPContentTypes := []string{"application/json"}
+
+	// set Content-Type header
+	localVarHTTPContentType := selectHeaderContentType(localVarHTTPContentTypes)
+	if localVarHTTPContentType != "" {
+		localVarHeaderParams["Content-Type"] = localVarHTTPContentType
+	}
+
+	// to determine the Accept header
+	localVarHTTPHeaderAccepts := []string{"application/json"}
+
+	// set Accept header
+	localVarHTTPHeaderAccept := selectHeaderAccept(localVarHTTPHeaderAccepts)
+	if localVarHTTPHeaderAccept != "" {
+		localVarHeaderParams["Accept"] = localVarHTTPHeaderAccept
+	}
+	// body params
+	localVarPostBody = r.line3dExCreateRequest
+	req, err := a.client.prepareRequest(r.ctx, localVarPath, localVarHTTPMethod, localVarPostBody, localVarHeaderParams, localVarQueryParams, localVarFormParams, formFiles)
+	if err != nil {
+		return localVarReturnValue, nil, err
+	}
+
+	localVarHTTPResponse, err := a.client.callAPI(req)
+	if err != nil || localVarHTTPResponse == nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	localVarBody, err := io.ReadAll(localVarHTTPResponse.Body)
+	localVarHTTPResponse.Body.Close()
+	localVarHTTPResponse.Body = io.NopCloser(bytes.NewBuffer(localVarBody))
+	if err != nil {
+		return localVarReturnValue, localVarHTTPResponse, err
+	}
+
+	if localVarHTTPResponse.StatusCode >= 300 {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: localVarHTTPResponse.Status,
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	err = a.client.decode(&localVarReturnValue, localVarBody, localVarHTTPResponse.Header.Get("Content-Type"))
+	if err != nil {
+		newErr := &GenericOpenAPIError{
+			body:  localVarBody,
+			error: err.Error(),
+		}
+		return localVarReturnValue, localVarHTTPResponse, newErr
+	}
+
+	return localVarReturnValue, localVarHTTPResponse, nil
+}

@@ -4,9 +4,15 @@ from ...api.camera3d_api import Camera3dAPI
 from ...models.camera3d_create_request import Camera3dCreateRequest
 from ...models.camera3d_input import Camera3dInput
 from ...models.camera3d_kind import Camera3dKind
+from ...models.camera3d_linearize_z_request import Camera3dLinearizeZRequest
+from ...models.camera3d_opacity_at_request import Camera3dOpacityAtRequest
 from ...models.camera3d_state import Camera3dState
 from ...models.camera3d_state_request import Camera3dStateRequest
-from ..options import Camera3dCreateOptions, Camera3dStateOptions, to_kwargs
+from ...models.camera3d_to_screen_space_request import Camera3dToScreenSpaceRequest
+from ...models.matrix4 import Matrix4
+from ...models.vector3 import Vector3
+from ...models.vector4 import Vector4
+from ..options import Camera3dCreateOptions, Camera3dLinearizeZOptions, Camera3dOpacityAtOptions, Camera3dStateOptions, Camera3dToScreenSpaceOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
@@ -64,6 +70,74 @@ class Camera3d:
         return self._api.create(Camera3dCreateRequest(**to_kwargs(options)))
 
     @overload
+    def linearize_z(self, camera: Camera3dState, z: float) -> float:
+        """A `Camera3d.linearizeZ` request.
+
+        Args:
+            camera: The sampled camera state.
+            z: The normalized device depth.
+
+        Returns:
+            The linearized depth
+        """
+        ...
+
+    @overload
+    def linearize_z(self, options: Camera3dLinearizeZOptions) -> float:
+        """A `Camera3d.linearizeZ` request.
+
+        Args:
+            options: A `Camera3d.linearizeZ` request.
+
+        Returns:
+            The linearized depth
+        """
+        ...
+
+    def linearize_z(self, *args: object, **kwargs: object) -> float:
+        """A `Camera3d.linearizeZ` request.
+
+        Returns:
+            The linearized depth
+        """
+        options = args[0] if args and isinstance(args[0], Camera3dLinearizeZOptions) else Camera3dLinearizeZOptions(*args, **kwargs)
+        return self._api.linearize_z(Camera3dLinearizeZRequest(**to_kwargs(options))).value
+
+    @overload
+    def opacity_at(self, camera: Camera3dState, distance: float) -> float:
+        """A `Camera3d.opacityAt` request.
+
+        Args:
+            camera: The sampled camera state.
+            distance: The projected `w` distance.
+
+        Returns:
+            The distance fade opacity
+        """
+        ...
+
+    @overload
+    def opacity_at(self, options: Camera3dOpacityAtOptions) -> float:
+        """A `Camera3d.opacityAt` request.
+
+        Args:
+            options: A `Camera3d.opacityAt` request.
+
+        Returns:
+            The distance fade opacity
+        """
+        ...
+
+    def opacity_at(self, *args: object, **kwargs: object) -> float:
+        """A `Camera3d.opacityAt` request.
+
+        Returns:
+            The distance fade opacity
+        """
+        options = args[0] if args and isinstance(args[0], Camera3dOpacityAtOptions) else Camera3dOpacityAtOptions(*args, **kwargs)
+        return self._api.opacity_at(Camera3dOpacityAtRequest(**to_kwargs(options))).value
+
+    @overload
     def state_at(self, camera: Camera3dInput, time: float) -> Camera3dState:
         """A request to sample a 3D camera.
 
@@ -96,3 +170,38 @@ class Camera3d:
         """
         options = args[0] if args and isinstance(args[0], Camera3dStateOptions) else Camera3dStateOptions(*args, **kwargs)
         return self._api.state_at(Camera3dStateRequest(**to_kwargs(options)))
+
+    @overload
+    def to_screen_space(self, camera: Camera3dState, point: Vector3, transform: Matrix4) -> Vector4:
+        """A `Camera3d.toScreenSpace` request.
+
+        Args:
+            camera: The sampled camera state.
+            point: The world-space point to project.
+            transform: The world-view-projection transform.
+
+        Returns:
+            The projected screen-space point `(x, y, depth, w)`
+        """
+        ...
+
+    @overload
+    def to_screen_space(self, options: Camera3dToScreenSpaceOptions) -> Vector4:
+        """A `Camera3d.toScreenSpace` request.
+
+        Args:
+            options: A `Camera3d.toScreenSpace` request.
+
+        Returns:
+            The projected screen-space point `(x, y, depth, w)`
+        """
+        ...
+
+    def to_screen_space(self, *args: object, **kwargs: object) -> Vector4:
+        """A `Camera3d.toScreenSpace` request.
+
+        Returns:
+            The projected screen-space point `(x, y, depth, w)`
+        """
+        options = args[0] if args and isinstance(args[0], Camera3dToScreenSpaceOptions) else Camera3dToScreenSpaceOptions(*args, **kwargs)
+        return self._api.to_screen_space(Camera3dToScreenSpaceRequest(**to_kwargs(options)))

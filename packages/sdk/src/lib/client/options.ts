@@ -4,6 +4,7 @@ import type { Box2 } from '../models/Box2';
 import type { Camera2dInput } from '../models/Camera2dInput';
 import type { Camera3dInput } from '../models/Camera3dInput';
 import type { Camera3dKind } from '../models/Camera3dKind';
+import type { Camera3dState } from '../models/Camera3dState';
 import type { Color4 } from '../models/Color4';
 import type { ColorStopInput } from '../models/ColorStopInput';
 import type { CommandValue } from '../models/CommandValue';
@@ -15,9 +16,11 @@ import type { GlyphAtlasInput } from '../models/GlyphAtlasInput';
 import type { ImageOptions } from '../models/ImageOptions';
 import type { LayerHandle } from '../models/LayerHandle';
 import type { LoopSampleInput } from '../models/LoopSampleInput';
+import type { Matrix4 } from '../models/Matrix4';
 import type { Node2dInput } from '../models/Node2dInput';
 import type { Node3dInput } from '../models/Node3dInput';
 import type { ObjParseOptionsInput } from '../models/ObjParseOptionsInput';
+import type { Object3dState } from '../models/Object3dState';
 import type { OptimizeOptionsInput } from '../models/OptimizeOptionsInput';
 import type { OsbLayer } from '../models/OsbLayer';
 import type { OsbLoopType } from '../models/OsbLoopType';
@@ -214,6 +217,42 @@ export function isCamera3dCreateOptions(value: unknown): value is Camera3dCreate
 }
 
 /**
+ * A `Camera3d.linearizeZ` request.
+ */
+export interface Camera3dLinearizeZOptions {
+    /**
+     * The sampled camera state.
+     */
+    camera: Camera3dState;
+    /**
+     * The normalized device depth.
+     */
+    z: number;
+}
+
+export function isCamera3dLinearizeZOptions(value: unknown): value is Camera3dLinearizeZOptions {
+    return typeof value === 'object' && value !== null && ('camera' in value && 'z' in value);
+}
+
+/**
+ * A `Camera3d.opacityAt` request.
+ */
+export interface Camera3dOpacityAtOptions {
+    /**
+     * The sampled camera state.
+     */
+    camera: Camera3dState;
+    /**
+     * The projected `w` distance.
+     */
+    distance: number;
+}
+
+export function isCamera3dOpacityAtOptions(value: unknown): value is Camera3dOpacityAtOptions {
+    return typeof value === 'object' && value !== null && ('camera' in value && 'distance' in value);
+}
+
+/**
  * A request to sample a 3D camera.
  */
 export interface Camera3dStateOptions {
@@ -229,6 +268,28 @@ export interface Camera3dStateOptions {
 
 export function isCamera3dStateOptions(value: unknown): value is Camera3dStateOptions {
     return typeof value === 'object' && value !== null && ('camera' in value && 'time' in value);
+}
+
+/**
+ * A `Camera3d.toScreenSpace` request.
+ */
+export interface Camera3dToScreenSpaceOptions {
+    /**
+     * The sampled camera state.
+     */
+    camera: Camera3dState;
+    /**
+     * The world-space point to project.
+     */
+    point: Vector3;
+    /**
+     * The world-view-projection transform.
+     */
+    transform: Matrix4;
+}
+
+export function isCamera3dToScreenSpaceOptions(value: unknown): value is Camera3dToScreenSpaceOptions {
+    return typeof value === 'object' && value !== null && ('camera' in value && 'point' in value && 'transform' in value);
 }
 
 /**
@@ -1547,6 +1608,64 @@ export function isLine3dCreateOptions(value: unknown): value is Line3dCreateOpti
 }
 
 /**
+ * A `Line3d.createEx` request (extended line with separate start/end thickness).
+ */
+export interface Line3dExCreateOptions {
+    /**
+     * The texture size used for scale conversion.
+     */
+    bitmapSize?: number[] | null;
+    /**
+     * Cap overlap distance.
+     */
+    capOverlap?: number | null;
+    /**
+     * Optional cap texture path.
+     */
+    capSprite?: string | null;
+    /**
+     * Minimum visible edge height.
+     */
+    edgeOverlap?: number | null;
+    /**
+     * Optional edge texture path.
+     */
+    edgeSprite?: string | null;
+    /**
+     * Whether the end cap is enabled.
+     */
+    enableEndCap?: boolean | null;
+    /**
+     * Whether the start cap is enabled.
+     */
+    enableStartCap?: boolean | null;
+    /**
+     * Initial end thickness multiplier.
+     */
+    endThickness?: number | null;
+    /**
+     * Whether caps rotate with the line direction.
+     */
+    orientedCaps?: boolean | null;
+    /**
+     * The line anchor origin id (`0..8`).
+     */
+    origin?: number | null;
+    /**
+     * Initial start thickness multiplier.
+     */
+    startThickness?: number | null;
+    /**
+     * The body texture path.
+     */
+    texturePath: string;
+}
+
+export function isLine3dExCreateOptions(value: unknown): value is Line3dExCreateOptions {
+    return typeof value === 'object' && value !== null && ('texturePath' in value);
+}
+
+/**
  * A line-segment intersection request.
  */
 export interface LineIntersectOptions {
@@ -1772,6 +1891,24 @@ export interface Object2dStateOptions {
 
 export function isObject2dStateOptions(value: unknown): value is Object2dStateOptions {
     return typeof value === 'object' && value !== null && ('node' in value && 'time' in value);
+}
+
+/**
+ * An `Object3d.rotationFlip` request: optionally negates a state's rotation.
+ */
+export interface Object3dRotationFlipOptions {
+    /**
+     * Whether to negate the rotation.
+     */
+    flip?: boolean | null;
+    /**
+     * The state to update.
+     */
+    state: Object3dState;
+}
+
+export function isObject3dRotationFlipOptions(value: unknown): value is Object3dRotationFlipOptions {
+    return typeof value === 'object' && value !== null && ('state' in value);
 }
 
 /**

@@ -36,6 +36,36 @@ func (c *Camera3d) Create(ctx context.Context, options clean.Camera3dCreateOptio
 	return c.api.Create(ctx).Camera3dCreateRequest(*body).Execute()
 }
 
+// LinearizeZ: A `Camera3d.linearizeZ` request.
+//
+// ctx: The request context.
+// options: A `Camera3d.linearizeZ` request.
+//
+// returns: The linearized depth
+func (c *Camera3d) LinearizeZ(ctx context.Context, options clean.Camera3dLinearizeZOptions) (float64, *http.Response, error) {
+	body := osbtk.NewCamera3dLinearizeZRequest(options.Camera, options.Z)
+	value, resp, err := c.api.LinearizeZ(ctx).Camera3dLinearizeZRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// OpacityAt: A `Camera3d.opacityAt` request.
+//
+// ctx: The request context.
+// options: A `Camera3d.opacityAt` request.
+//
+// returns: The distance fade opacity
+func (c *Camera3d) OpacityAt(ctx context.Context, options clean.Camera3dOpacityAtOptions) (float64, *http.Response, error) {
+	body := osbtk.NewCamera3dOpacityAtRequest(options.Camera, options.Distance)
+	value, resp, err := c.api.OpacityAt(ctx).Camera3dOpacityAtRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
 // StateAt: A request to sample a 3D camera.
 //
 // ctx: The request context.
@@ -45,4 +75,15 @@ func (c *Camera3d) Create(ctx context.Context, options clean.Camera3dCreateOptio
 func (c *Camera3d) StateAt(ctx context.Context, options clean.Camera3dStateOptions) (*osbtk.Camera3dState, *http.Response, error) {
 	body := osbtk.NewCamera3dStateRequest(options.Camera, options.Time)
 	return c.api.StateAt(ctx).Camera3dStateRequest(*body).Execute()
+}
+
+// ToScreenSpace: A `Camera3d.toScreenSpace` request.
+//
+// ctx: The request context.
+// options: A `Camera3d.toScreenSpace` request.
+//
+// returns: The projected screen-space point `(x, y, depth, w)`
+func (c *Camera3d) ToScreenSpace(ctx context.Context, options clean.Camera3dToScreenSpaceOptions) (*osbtk.Vector4, *http.Response, error) {
+	body := osbtk.NewCamera3dToScreenSpaceRequest(options.Camera, options.Point, options.Transform)
+	return c.api.ToScreenSpace(ctx).Camera3dToScreenSpaceRequest(*body).Execute()
 }

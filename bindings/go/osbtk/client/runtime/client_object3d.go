@@ -75,6 +75,20 @@ func (c *Object3d) ParseStl(ctx context.Context, options clean.ParseBytesOptions
 	return c.api.ParseStl(ctx).ParseBytesRequest(*body).Execute()
 }
 
+// RotationFlip: An `Object3d.rotationFlip` request: optionally negates a state's rotation.
+//
+// ctx: The request context.
+// options: An `Object3d.rotationFlip` request: optionally negates a state's rotation.
+//
+// returns: The updated 3D object state
+func (c *Object3d) RotationFlip(ctx context.Context, options clean.Object3dRotationFlipOptions) (*osbtk.Object3dState, *http.Response, error) {
+	body := osbtk.NewObject3dRotationFlipRequest(options.State)
+	if options.Flip != nil {
+		body.SetFlip(*options.Flip)
+	}
+	return c.api.RotationFlip(ctx).Object3dRotationFlipRequest(*body).Execute()
+}
+
 // StateAt: A request to sample a 3D node.
 //
 // ctx: The request context.

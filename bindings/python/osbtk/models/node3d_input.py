@@ -28,6 +28,7 @@ from osbtk.models.mesh_face_input import MeshFaceInput
 from osbtk.models.node3d_kind import Node3dKind
 from osbtk.models.osb_layer import OsbLayer
 from osbtk.models.scene2d_input import Scene2dInput
+from osbtk.models.sorter_type import SorterType
 from osbtk.models.transform_timeline3d_input import TransformTimeline3dInput
 from osbtk.models.vector3 import Vector3
 from typing import Optional, Set
@@ -40,39 +41,61 @@ class Node3dInput(BaseModel):
     """ # noqa: E501
     additive: Optional[StrictBool] = Field(default=None, description="Whether the sprite composites additively.")
     bitmap_size: Optional[List[Union[StrictFloat, StrictInt]]] = Field(default=None, description="The sprite bitmap size used for primitive scale conversion.", alias="bitmapSize")
+    cap_overlap: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Cap overlap distance for Line3dEx.", alias="capOverlap")
+    cap_sprite: Optional[StrictStr] = Field(default=None, description="Optional Line3dEx cap sprite path.", alias="capSprite")
     children: Optional[List[Node3dInput]] = Field(default=None, description="Child nodes.")
+    children_inherit_layer: Optional[StrictBool] = Field(default=None, description="Whether this object's children inherit its osu! layer.", alias="childrenInheritLayer")
     color: Optional[List[Keyframe4]] = Field(default=None, description="Tint colour keyframes.")
+    draw_below_parent: Optional[StrictBool] = Field(default=None, description="Whether this object draws below its parent sprite.", alias="drawBelowParent")
+    edge_overlap: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Minimum visible edge height for Line3dEx.", alias="edgeOverlap")
+    edge_sprite: Optional[StrictStr] = Field(default=None, description="Optional Line3dEx edge sprite path.", alias="edgeSprite")
+    enable_end_cap: Optional[StrictBool] = Field(default=None, description="Whether the Line3dEx end cap is enabled.", alias="enableEndCap")
+    enable_start_cap: Optional[StrictBool] = Field(default=None, description="Whether the Line3dEx start cap is enabled.", alias="enableStartCap")
     end: Optional[List[Keyframe3]] = Field(default=None, description="The line end point.")
+    end_thickness: Optional[List[Keyframe1]] = Field(default=None, description="Line3dEx thickness multiplier near the end.", alias="endThickness")
     faces: Optional[List[MeshFaceInput]] = Field(default=None, description="Mesh faces.")
     frame_delay: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Delay between animation frames, in milliseconds.", alias="frameDelay")
     frames: Optional[List[StrictStr]] = Field(default=None, description="Animation frame paths (empty = a still sprite).")
+    has3d: Optional[StrictBool] = Field(default=None, description="Whether this node carries 3D content.")
+    index: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The node's sort key used by index sorters.")
     inherits_color: Optional[StrictBool] = Field(default=None, description="Whether the node inherits its parent's tint.", alias="inheritsColor")
     inherits_opacity: Optional[StrictBool] = Field(default=None, description="Whether the node inherits its parent's opacity.", alias="inheritsOpacity")
     inherits_rotation: Optional[StrictBool] = Field(default=None, description="Whether the node inherits its parent's rotation.", alias="inheritsRotation")
     inherits_z_depth: Optional[StrictBool] = Field(default=None, description="Whether the node inherits its parent's depth.", alias="inheritsZDepth")
+    is_camera: Optional[StrictBool] = Field(default=None, description="Whether this node is a camera (not itself drawn).", alias="isCamera")
+    is_scene: Optional[StrictBool] = Field(default=None, description="Whether this node is a scene root (not itself drawn).", alias="isScene")
     kind: Optional[Node3dKind] = Field(default=None, description="The object kind; omitted inputs are inferred from their fields.")
     layer: Optional[OsbLayer] = Field(default=None, description="The osu! layer this object's sprites are written to.")
     materials: Optional[Dict[str, StrictStr]] = Field(default=None, description="Material name -> sprite path.")
     name: Optional[StrictStr] = Field(default=None, description="A label for debugging.")
     opacity: Optional[List[Keyframe1]] = Field(default=None, description="Opacity keyframes.")
+    oriented_caps: Optional[StrictBool] = Field(default=None, description="Whether Line3dEx caps rotate with the line direction.", alias="orientedCaps")
     origin: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The sprite anchor origin id (`0..8`).")
     pivot: Optional[List[Keyframe3]] = Field(default=None, description="The local pivot rotation/scale act about.")
     points: Optional[List[List[Keyframe3]]] = Field(default=None, description="The triangle points `[p0, p1, p2]`.")
     position: Optional[List[Keyframe3]] = Field(default=None, description="World position keyframes.")
     rotation: Optional[List[Keyframe3]] = Field(default=None, description="Euler rotation keyframes in radians.")
     rotation_mode: Optional[StrictStr] = Field(default=None, description="The legacy orientation axis (`fixed`, `unitX`, `unitY`).", alias="rotationMode")
+    rotation_quaternion: Optional[List[Keyframe4]] = Field(default=None, description="Quaternion rotation keyframes `[x, y, z, w]` (replaces Euler rotation when non-empty).", alias="rotationQuaternion")
+    rotation_x: Optional[List[Keyframe1]] = Field(default=None, description="Independent X-axis rotation keyframes in radians (overrides `rotation.x`).", alias="rotationX")
+    rotation_y: Optional[List[Keyframe1]] = Field(default=None, description="Independent Y-axis rotation keyframes in radians (overrides `rotation.y`).", alias="rotationY")
+    rotation_z: Optional[List[Keyframe1]] = Field(default=None, description="Independent Z-axis rotation keyframes in radians (overrides `rotation.z`).", alias="rotationZ")
     scale: Optional[List[Keyframe3]] = Field(default=None, description="World scale keyframes.")
     scene2d: Optional[Scene2dInput] = Field(default=None, description="A 2D scene drawn in this node's local space.")
+    sorter: Optional[SorterType] = Field(default=None, description="The child ordering strategy used during traversal.")
     sprite: Optional[StrictStr] = Field(default=None, description="The sprite texture path (required for a sprite, optional otherwise).")
     sprite_rotation: Optional[List[Keyframe1]] = Field(default=None, description="Per-sprite rotation keyframes (radians).", alias="spriteRotation")
     sprite_scale: Optional[List[Keyframe2]] = Field(default=None, description="Per-sprite scale keyframes.", alias="spriteScale")
     start: Optional[List[Keyframe3]] = Field(default=None, description="The line start point.")
+    start_thickness: Optional[List[Keyframe1]] = Field(default=None, description="Line3dEx thickness multiplier near the start.", alias="startThickness")
     thickness: Optional[List[Keyframe1]] = Field(default=None, description="The line thickness.")
     timeline: Optional[TransformTimeline3dInput] = Field(default=None, description="The node's per-field transform timeline.")
     use_distance_fade: Optional[StrictBool] = Field(default=None, description="Whether distance fade applies to the node's sprite leaves.", alias="useDistanceFade")
     vertices: Optional[List[Vector3]] = Field(default=None, description="Mesh vertices.")
+    was3d: Optional[StrictBool] = Field(default=None, description="Whether this node was authored as 3D (used by sorter strategies).")
+    within_composition: Optional[StrictBool] = Field(default=None, description="Whether this object belongs to a composition group.", alias="withinComposition")
     z_depth: Optional[List[Keyframe1]] = Field(default=None, description="Painter's-algorithm depth keyframes.", alias="zDepth")
-    __properties: ClassVar[List[str]] = ["additive", "bitmapSize", "children", "color", "end", "faces", "frameDelay", "frames", "inheritsColor", "inheritsOpacity", "inheritsRotation", "inheritsZDepth", "kind", "layer", "materials", "name", "opacity", "origin", "pivot", "points", "position", "rotation", "rotationMode", "scale", "scene2d", "sprite", "spriteRotation", "spriteScale", "start", "thickness", "timeline", "useDistanceFade", "vertices", "zDepth"]
+    __properties: ClassVar[List[str]] = ["additive", "bitmapSize", "capOverlap", "capSprite", "children", "childrenInheritLayer", "color", "drawBelowParent", "edgeOverlap", "edgeSprite", "enableEndCap", "enableStartCap", "end", "endThickness", "faces", "frameDelay", "frames", "has3d", "index", "inheritsColor", "inheritsOpacity", "inheritsRotation", "inheritsZDepth", "isCamera", "isScene", "kind", "layer", "materials", "name", "opacity", "orientedCaps", "origin", "pivot", "points", "position", "rotation", "rotationMode", "rotationQuaternion", "rotationX", "rotationY", "rotationZ", "scale", "scene2d", "sorter", "sprite", "spriteRotation", "spriteScale", "start", "startThickness", "thickness", "timeline", "useDistanceFade", "vertices", "was3d", "withinComposition", "zDepth"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -131,6 +154,12 @@ class Node3dInput(BaseModel):
             for _item_end in self.end:
                 _items.append(_item_end.to_dict() if _item_end is not None else None)
             _dict['end'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in end_thickness (list)
+        _items = []
+        if self.end_thickness:
+            for _item_end_thickness in self.end_thickness:
+                _items.append(_item_end_thickness.to_dict() if _item_end_thickness is not None else None)
+            _dict['endThickness'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in faces (list)
         _items = []
         if self.faces:
@@ -169,6 +198,30 @@ class Node3dInput(BaseModel):
             for _item_rotation in self.rotation:
                 _items.append(_item_rotation.to_dict() if _item_rotation is not None else None)
             _dict['rotation'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in rotation_quaternion (list)
+        _items = []
+        if self.rotation_quaternion:
+            for _item_rotation_quaternion in self.rotation_quaternion:
+                _items.append(_item_rotation_quaternion.to_dict() if _item_rotation_quaternion is not None else None)
+            _dict['rotationQuaternion'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in rotation_x (list)
+        _items = []
+        if self.rotation_x:
+            for _item_rotation_x in self.rotation_x:
+                _items.append(_item_rotation_x.to_dict() if _item_rotation_x is not None else None)
+            _dict['rotationX'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in rotation_y (list)
+        _items = []
+        if self.rotation_y:
+            for _item_rotation_y in self.rotation_y:
+                _items.append(_item_rotation_y.to_dict() if _item_rotation_y is not None else None)
+            _dict['rotationY'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in rotation_z (list)
+        _items = []
+        if self.rotation_z:
+            for _item_rotation_z in self.rotation_z:
+                _items.append(_item_rotation_z.to_dict() if _item_rotation_z is not None else None)
+            _dict['rotationZ'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in scale (list)
         _items = []
         if self.scale:
@@ -196,6 +249,12 @@ class Node3dInput(BaseModel):
             for _item_start in self.start:
                 _items.append(_item_start.to_dict() if _item_start is not None else None)
             _dict['start'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in start_thickness (list)
+        _items = []
+        if self.start_thickness:
+            for _item_start_thickness in self.start_thickness:
+                _items.append(_item_start_thickness.to_dict() if _item_start_thickness is not None else None)
+            _dict['startThickness'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in thickness (list)
         _items = []
         if self.thickness:
@@ -227,10 +286,60 @@ class Node3dInput(BaseModel):
         if self.bitmap_size is None and "bitmap_size" in self.model_fields_set:
             _dict['bitmapSize'] = None
 
+        # set to None if cap_overlap (nullable) is None
+        # and model_fields_set contains the field
+        if self.cap_overlap is None and "cap_overlap" in self.model_fields_set:
+            _dict['capOverlap'] = None
+
+        # set to None if cap_sprite (nullable) is None
+        # and model_fields_set contains the field
+        if self.cap_sprite is None and "cap_sprite" in self.model_fields_set:
+            _dict['capSprite'] = None
+
+        # set to None if children_inherit_layer (nullable) is None
+        # and model_fields_set contains the field
+        if self.children_inherit_layer is None and "children_inherit_layer" in self.model_fields_set:
+            _dict['childrenInheritLayer'] = None
+
+        # set to None if draw_below_parent (nullable) is None
+        # and model_fields_set contains the field
+        if self.draw_below_parent is None and "draw_below_parent" in self.model_fields_set:
+            _dict['drawBelowParent'] = None
+
+        # set to None if edge_overlap (nullable) is None
+        # and model_fields_set contains the field
+        if self.edge_overlap is None and "edge_overlap" in self.model_fields_set:
+            _dict['edgeOverlap'] = None
+
+        # set to None if edge_sprite (nullable) is None
+        # and model_fields_set contains the field
+        if self.edge_sprite is None and "edge_sprite" in self.model_fields_set:
+            _dict['edgeSprite'] = None
+
+        # set to None if enable_end_cap (nullable) is None
+        # and model_fields_set contains the field
+        if self.enable_end_cap is None and "enable_end_cap" in self.model_fields_set:
+            _dict['enableEndCap'] = None
+
+        # set to None if enable_start_cap (nullable) is None
+        # and model_fields_set contains the field
+        if self.enable_start_cap is None and "enable_start_cap" in self.model_fields_set:
+            _dict['enableStartCap'] = None
+
         # set to None if frame_delay (nullable) is None
         # and model_fields_set contains the field
         if self.frame_delay is None and "frame_delay" in self.model_fields_set:
             _dict['frameDelay'] = None
+
+        # set to None if has3d (nullable) is None
+        # and model_fields_set contains the field
+        if self.has3d is None and "has3d" in self.model_fields_set:
+            _dict['has3d'] = None
+
+        # set to None if index (nullable) is None
+        # and model_fields_set contains the field
+        if self.index is None and "index" in self.model_fields_set:
+            _dict['index'] = None
 
         # set to None if inherits_color (nullable) is None
         # and model_fields_set contains the field
@@ -252,6 +361,16 @@ class Node3dInput(BaseModel):
         if self.inherits_z_depth is None and "inherits_z_depth" in self.model_fields_set:
             _dict['inheritsZDepth'] = None
 
+        # set to None if is_camera (nullable) is None
+        # and model_fields_set contains the field
+        if self.is_camera is None and "is_camera" in self.model_fields_set:
+            _dict['isCamera'] = None
+
+        # set to None if is_scene (nullable) is None
+        # and model_fields_set contains the field
+        if self.is_scene is None and "is_scene" in self.model_fields_set:
+            _dict['isScene'] = None
+
         # set to None if kind (nullable) is None
         # and model_fields_set contains the field
         if self.kind is None and "kind" in self.model_fields_set:
@@ -266,6 +385,11 @@ class Node3dInput(BaseModel):
         # and model_fields_set contains the field
         if self.name is None and "name" in self.model_fields_set:
             _dict['name'] = None
+
+        # set to None if oriented_caps (nullable) is None
+        # and model_fields_set contains the field
+        if self.oriented_caps is None and "oriented_caps" in self.model_fields_set:
+            _dict['orientedCaps'] = None
 
         # set to None if origin (nullable) is None
         # and model_fields_set contains the field
@@ -282,6 +406,11 @@ class Node3dInput(BaseModel):
         if self.scene2d is None and "scene2d" in self.model_fields_set:
             _dict['scene2d'] = None
 
+        # set to None if sorter (nullable) is None
+        # and model_fields_set contains the field
+        if self.sorter is None and "sorter" in self.model_fields_set:
+            _dict['sorter'] = None
+
         # set to None if timeline (nullable) is None
         # and model_fields_set contains the field
         if self.timeline is None and "timeline" in self.model_fields_set:
@@ -291,6 +420,16 @@ class Node3dInput(BaseModel):
         # and model_fields_set contains the field
         if self.use_distance_fade is None and "use_distance_fade" in self.model_fields_set:
             _dict['useDistanceFade'] = None
+
+        # set to None if was3d (nullable) is None
+        # and model_fields_set contains the field
+        if self.was3d is None and "was3d" in self.model_fields_set:
+            _dict['was3d'] = None
+
+        # set to None if within_composition (nullable) is None
+        # and model_fields_set contains the field
+        if self.within_composition is None and "within_composition" in self.model_fields_set:
+            _dict['withinComposition'] = None
 
         return _dict
 
@@ -306,21 +445,35 @@ class Node3dInput(BaseModel):
         _obj = cls.model_validate({
             "additive": obj.get("additive"),
             "bitmapSize": obj.get("bitmapSize"),
+            "capOverlap": obj.get("capOverlap"),
+            "capSprite": obj.get("capSprite"),
             "children": [Node3dInput.from_dict(_item) for _item in obj["children"]] if obj.get("children") is not None else None,
+            "childrenInheritLayer": obj.get("childrenInheritLayer"),
             "color": [Keyframe4.from_dict(_item) for _item in obj["color"]] if obj.get("color") is not None else None,
+            "drawBelowParent": obj.get("drawBelowParent"),
+            "edgeOverlap": obj.get("edgeOverlap"),
+            "edgeSprite": obj.get("edgeSprite"),
+            "enableEndCap": obj.get("enableEndCap"),
+            "enableStartCap": obj.get("enableStartCap"),
             "end": [Keyframe3.from_dict(_item) for _item in obj["end"]] if obj.get("end") is not None else None,
+            "endThickness": [Keyframe1.from_dict(_item) for _item in obj["endThickness"]] if obj.get("endThickness") is not None else None,
             "faces": [MeshFaceInput.from_dict(_item) for _item in obj["faces"]] if obj.get("faces") is not None else None,
             "frameDelay": obj.get("frameDelay"),
             "frames": obj.get("frames"),
+            "has3d": obj.get("has3d"),
+            "index": obj.get("index"),
             "inheritsColor": obj.get("inheritsColor"),
             "inheritsOpacity": obj.get("inheritsOpacity"),
             "inheritsRotation": obj.get("inheritsRotation"),
             "inheritsZDepth": obj.get("inheritsZDepth"),
+            "isCamera": obj.get("isCamera"),
+            "isScene": obj.get("isScene"),
             "kind": obj.get("kind"),
             "layer": obj.get("layer"),
             "materials": obj.get("materials"),
             "name": obj.get("name"),
             "opacity": [Keyframe1.from_dict(_item) for _item in obj["opacity"]] if obj.get("opacity") is not None else None,
+            "orientedCaps": obj.get("orientedCaps"),
             "origin": obj.get("origin"),
             "pivot": [Keyframe3.from_dict(_item) for _item in obj["pivot"]] if obj.get("pivot") is not None else None,
             "points": [
@@ -330,16 +483,24 @@ class Node3dInput(BaseModel):
             "position": [Keyframe3.from_dict(_item) for _item in obj["position"]] if obj.get("position") is not None else None,
             "rotation": [Keyframe3.from_dict(_item) for _item in obj["rotation"]] if obj.get("rotation") is not None else None,
             "rotationMode": obj.get("rotationMode"),
+            "rotationQuaternion": [Keyframe4.from_dict(_item) for _item in obj["rotationQuaternion"]] if obj.get("rotationQuaternion") is not None else None,
+            "rotationX": [Keyframe1.from_dict(_item) for _item in obj["rotationX"]] if obj.get("rotationX") is not None else None,
+            "rotationY": [Keyframe1.from_dict(_item) for _item in obj["rotationY"]] if obj.get("rotationY") is not None else None,
+            "rotationZ": [Keyframe1.from_dict(_item) for _item in obj["rotationZ"]] if obj.get("rotationZ") is not None else None,
             "scale": [Keyframe3.from_dict(_item) for _item in obj["scale"]] if obj.get("scale") is not None else None,
             "scene2d": Scene2dInput.from_dict(obj["scene2d"]) if obj.get("scene2d") is not None else None,
+            "sorter": obj.get("sorter"),
             "sprite": obj.get("sprite"),
             "spriteRotation": [Keyframe1.from_dict(_item) for _item in obj["spriteRotation"]] if obj.get("spriteRotation") is not None else None,
             "spriteScale": [Keyframe2.from_dict(_item) for _item in obj["spriteScale"]] if obj.get("spriteScale") is not None else None,
             "start": [Keyframe3.from_dict(_item) for _item in obj["start"]] if obj.get("start") is not None else None,
+            "startThickness": [Keyframe1.from_dict(_item) for _item in obj["startThickness"]] if obj.get("startThickness") is not None else None,
             "thickness": [Keyframe1.from_dict(_item) for _item in obj["thickness"]] if obj.get("thickness") is not None else None,
             "timeline": TransformTimeline3dInput.from_dict(obj["timeline"]) if obj.get("timeline") is not None else None,
             "useDistanceFade": obj.get("useDistanceFade"),
             "vertices": [Vector3.from_dict(_item) for _item in obj["vertices"]] if obj.get("vertices") is not None else None,
+            "was3d": obj.get("was3d"),
+            "withinComposition": obj.get("withinComposition"),
             "zDepth": [Keyframe1.from_dict(_item) for _item in obj["zDepth"]] if obj.get("zDepth") is not None else None
         })
         return _obj

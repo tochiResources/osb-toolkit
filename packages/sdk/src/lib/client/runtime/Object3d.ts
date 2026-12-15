@@ -2,8 +2,8 @@ import { Object3dAPI } from '../../api/Object3dAPI';
 import type { Node3dInput } from '../../models/Node3dInput';
 import type { ObjParseOptionsInput } from '../../models/ObjParseOptionsInput';
 import type { Object3dState } from '../../models/Object3dState';
-import type { Node3dAddChildOptions, Object3dStateOptions, ParseBytesOptions, ParseObjOptions } from '../options';
-import { isNode3dAddChildOptions, isObject3dStateOptions, isParseBytesOptions, isParseObjOptions } from '../options';
+import type { Node3dAddChildOptions, Object3dRotationFlipOptions, Object3dStateOptions, ParseBytesOptions, ParseObjOptions } from '../options';
+import { isNode3dAddChildOptions, isObject3dRotationFlipOptions, isObject3dStateOptions, isParseBytesOptions, isParseObjOptions } from '../options';
 
 /**
  * The clean `Object3d` client.
@@ -133,6 +133,38 @@ export class Object3d {
             ? optionsOrBytes
             : ({ bytes: optionsOrBytes, parseOptions: parseOptions } as ParseBytesOptions);
         return this.api.parseStl(options);
+    }
+
+    /**
+     * An `Object3d.rotationFlip` request: optionally negates a state's rotation.
+     *
+     * @param state The state to update.
+     *
+     * @returns The updated 3D object state
+     */
+    async rotationFlip(state: Object3dState): Promise<Object3dState>;
+    /**
+     * An `Object3d.rotationFlip` request: optionally negates a state's rotation.
+     *
+     * @param state The state to update.
+     * @param flip Whether to negate the rotation.
+     *
+     * @returns The updated 3D object state
+     */
+    async rotationFlip(state: Object3dState, flip: boolean | null): Promise<Object3dState>;
+    /**
+     * An `Object3d.rotationFlip` request: optionally negates a state's rotation.
+     *
+     * @param options An `Object3d.rotationFlip` request: optionally negates a state's rotation.
+     *
+     * @returns The updated 3D object state
+     */
+    async rotationFlip(options: Object3dRotationFlipOptions): Promise<Object3dState>;
+    async rotationFlip(optionsOrState?: Object3dRotationFlipOptions | Object3dState, flip?: boolean | null): Promise<Object3dState> {
+        const options: Object3dRotationFlipOptions = isObject3dRotationFlipOptions(optionsOrState)
+            ? optionsOrState
+            : ({ state: optionsOrState, flip: flip } as Object3dRotationFlipOptions);
+        return this.api.rotationFlip(options);
     }
 
     /**

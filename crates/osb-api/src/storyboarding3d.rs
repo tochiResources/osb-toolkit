@@ -27,10 +27,29 @@ pub enum Node3dKind {
     Sprite,
     /// A line/capsule.
     Line,
+    /// An extended line with separate start/end thickness and optional edge/cap sprites.
+    LineEx,
     /// A filled triangle.
     Triangle,
     /// An indexed mesh.
     Mesh,
+}
+
+/// How a 3D node's children are sorted during traversal.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema, Default)]
+#[serde(rename_all = "camelCase")]
+pub enum SorterType {
+    /// Keep insertion order.
+    #[default]
+    Default,
+    /// Sort by descending `index`.
+    ByIndex,
+    /// Sort by ascending `index`.
+    ByIndexReversed,
+    /// Draw 2D children before 3D children.
+    First2dThen3d,
+    /// Draw 3D children before 2D children.
+    First3dThen2d,
 }
 
 /// Which projection a 3D camera uses.
@@ -94,6 +113,18 @@ pub struct TransformTimeline3dInput {
     /// Additional rotation over time.
     #[serde(default)]
     pub rotation: TimelineInput,
+    /// Additional per-axis X rotation over time (overrides `rotation.x`).
+    #[serde(default)]
+    pub rotation_x: TimelineInput,
+    /// Additional per-axis Y rotation over time (overrides `rotation.y`).
+    #[serde(default)]
+    pub rotation_y: TimelineInput,
+    /// Additional per-axis Z rotation over time (overrides `rotation.z`).
+    #[serde(default)]
+    pub rotation_z: TimelineInput,
+    /// Additional quaternion rotation over time (4 components `[x, y, z, w]`).
+    #[serde(default)]
+    pub rotation_quaternion: TimelineInput,
     /// Pivot offset over time.
     #[serde(default)]
     pub pivot: TimelineInput,
@@ -143,6 +174,18 @@ pub struct Node3dInput {
     /// Euler rotation keyframes in radians.
     #[serde(default)]
     pub rotation: Vec<Keyframe3>,
+    /// Independent X-axis rotation keyframes in radians (overrides `rotation.x`).
+    #[serde(default)]
+    pub rotation_x: Vec<Keyframe1>,
+    /// Independent Y-axis rotation keyframes in radians (overrides `rotation.y`).
+    #[serde(default)]
+    pub rotation_y: Vec<Keyframe1>,
+    /// Independent Z-axis rotation keyframes in radians (overrides `rotation.z`).
+    #[serde(default)]
+    pub rotation_z: Vec<Keyframe1>,
+    /// Quaternion rotation keyframes `[x, y, z, w]` (replaces Euler rotation when non-empty).
+    #[serde(default)]
+    pub rotation_quaternion: Vec<Keyframe4>,
     /// The local pivot rotation/scale act about.
     #[serde(default)]
     pub pivot: Vec<Keyframe3>,
@@ -185,6 +228,33 @@ pub struct Node3dInput {
     /// Whether distance fade applies to the node's sprite leaves.
     #[serde(default)]
     pub use_distance_fade: Option<bool>,
+    /// The child ordering strategy used during traversal.
+    #[serde(default)]
+    pub sorter: Option<SorterType>,
+    /// The node's sort key used by index sorters.
+    #[serde(default)]
+    pub index: Option<f64>,
+    /// Whether this object draws below its parent sprite.
+    #[serde(default)]
+    pub draw_below_parent: Option<bool>,
+    /// Whether this object's children inherit its osu! layer.
+    #[serde(default)]
+    pub children_inherit_layer: Option<bool>,
+    /// Whether this object belongs to a composition group.
+    #[serde(default)]
+    pub within_composition: Option<bool>,
+    /// Whether this node is a scene root (not itself drawn).
+    #[serde(default)]
+    pub is_scene: Option<bool>,
+    /// Whether this node is a camera (not itself drawn).
+    #[serde(default)]
+    pub is_camera: Option<bool>,
+    /// Whether this node carries 3D content.
+    #[serde(default)]
+    pub has_3d: Option<bool>,
+    /// Whether this node was authored as 3D (used by sorter strategies).
+    #[serde(default)]
+    pub was_3d: Option<bool>,
     /// The line start point.
     #[serde(default)]
     pub start: Vec<Keyframe3>,
@@ -194,6 +264,33 @@ pub struct Node3dInput {
     /// The line thickness.
     #[serde(default)]
     pub thickness: Vec<Keyframe1>,
+    /// Line3dEx thickness multiplier near the start.
+    #[serde(default)]
+    pub start_thickness: Vec<Keyframe1>,
+    /// Line3dEx thickness multiplier near the end.
+    #[serde(default)]
+    pub end_thickness: Vec<Keyframe1>,
+    /// Optional Line3dEx edge sprite path.
+    #[serde(default)]
+    pub edge_sprite: Option<String>,
+    /// Optional Line3dEx cap sprite path.
+    #[serde(default)]
+    pub cap_sprite: Option<String>,
+    /// Whether Line3dEx caps rotate with the line direction.
+    #[serde(default)]
+    pub oriented_caps: Option<bool>,
+    /// Minimum visible edge height for Line3dEx.
+    #[serde(default)]
+    pub edge_overlap: Option<f64>,
+    /// Cap overlap distance for Line3dEx.
+    #[serde(default)]
+    pub cap_overlap: Option<f64>,
+    /// Whether the Line3dEx start cap is enabled.
+    #[serde(default)]
+    pub enable_start_cap: Option<bool>,
+    /// Whether the Line3dEx end cap is enabled.
+    #[serde(default)]
+    pub enable_end_cap: Option<bool>,
     /// The triangle points `[p0, p1, p2]`.
     #[serde(default)]
     pub points: Vec<Vec<Keyframe3>>,

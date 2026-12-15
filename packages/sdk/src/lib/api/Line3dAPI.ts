@@ -19,6 +19,11 @@ import {
     Line3dCreateRequestToJSON,
 } from '../models/Line3dCreateRequest';
 import {
+    type Line3dExCreateRequest,
+    Line3dExCreateRequestFromJSON,
+    Line3dExCreateRequestToJSON,
+} from '../models/Line3dExCreateRequest';
+import {
     type Node3dInput,
     Node3dInputFromJSON,
     Node3dInputToJSON,
@@ -29,6 +34,13 @@ export interface ApiLine3dAPICreateRequest {
      * 
      */
     line3dCreateRequest: Line3dCreateRequest;
+}
+
+export interface ApiLine3dAPICreateExRequest {
+    /**
+     * 
+     */
+    line3dExCreateRequest: Line3dExCreateRequest;
 }
 
 /**
@@ -78,6 +90,51 @@ export class Line3dAPI extends runtime.BaseAPI {
      */
     async create(line3dCreateRequest: Line3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
         const response = await this._createRaw({ line3dCreateRequest: line3dCreateRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for createEx without sending the request
+     */
+    protected async _createExRequestOpts(requestParameters: ApiLine3dAPICreateExRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['line3dExCreateRequest'] == null) {
+            throw new runtime.RequiredError(
+                'line3dExCreateRequest',
+                'Required parameter "line3dExCreateRequest" was null or undefined when calling createEx().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Line3d.createEx`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Line3dExCreateRequestToJSON(requestParameters['line3dExCreateRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _createExRaw(requestParameters: ApiLine3dAPICreateExRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
+        const requestOptions = await this._createExRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dInputFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async createEx(line3dExCreateRequest: Line3dExCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
+        const response = await this._createExRaw({ line3dExCreateRequest: line3dExCreateRequest }, initOverrides);
         return await response.value();
     }
 

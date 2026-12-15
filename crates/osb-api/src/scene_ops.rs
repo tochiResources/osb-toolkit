@@ -175,6 +175,10 @@ pub struct Object3dState {
     pub rotation_xyz: Vector3,
     /// Accumulated painter's-algorithm depth.
     pub z_depth: f64,
+    /// Accumulated Euler rotation sampled one frame earlier (`time - 33.3`).
+    pub rotation_before: Vector3,
+    /// The sample time in milliseconds.
+    pub time: f64,
     /// The world-transform determinant (negative means mirrored).
     pub determinant: f64,
 }
@@ -273,6 +277,90 @@ pub struct Line3dCreateRequest {
     /// The texture size used for scale conversion.
     #[serde(default)]
     pub bitmap_size: Option<[f64; 2]>,
+}
+
+/// A `Line3d.createEx` request (extended line with separate start/end thickness).
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct Line3dExCreateRequest {
+    /// The body texture path.
+    pub texture_path: String,
+    /// The line anchor origin id (`0..8`).
+    #[serde(default)]
+    pub origin: Option<u8>,
+    /// The texture size used for scale conversion.
+    #[serde(default)]
+    pub bitmap_size: Option<[f64; 2]>,
+    /// Optional edge texture path.
+    #[serde(default)]
+    pub edge_sprite: Option<String>,
+    /// Optional cap texture path.
+    #[serde(default)]
+    pub cap_sprite: Option<String>,
+    /// Whether caps rotate with the line direction.
+    #[serde(default)]
+    pub oriented_caps: Option<bool>,
+    /// Minimum visible edge height.
+    #[serde(default)]
+    pub edge_overlap: Option<f64>,
+    /// Cap overlap distance.
+    #[serde(default)]
+    pub cap_overlap: Option<f64>,
+    /// Whether the start cap is enabled.
+    #[serde(default)]
+    pub enable_start_cap: Option<bool>,
+    /// Whether the end cap is enabled.
+    #[serde(default)]
+    pub enable_end_cap: Option<bool>,
+    /// Initial start thickness multiplier.
+    #[serde(default)]
+    pub start_thickness: Option<f64>,
+    /// Initial end thickness multiplier.
+    #[serde(default)]
+    pub end_thickness: Option<f64>,
+}
+
+/// An `Object3d.rotationFlip` request: optionally negates a state's rotation.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct Object3dRotationFlipRequest {
+    /// The state to update.
+    pub state: Object3dState,
+    /// Whether to negate the rotation.
+    #[serde(default)]
+    pub flip: Option<bool>,
+}
+
+/// A `Camera3d.toScreenSpace` request.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct Camera3dToScreenSpaceRequest {
+    /// The sampled camera state.
+    pub camera: crate::object3d::Camera3dState,
+    /// The world-view-projection transform.
+    pub transform: Matrix4,
+    /// The world-space point to project.
+    pub point: Vector3,
+}
+
+/// A `Camera3d.linearizeZ` request.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct Camera3dLinearizeZRequest {
+    /// The sampled camera state.
+    pub camera: crate::object3d::Camera3dState,
+    /// The normalized device depth.
+    pub z: f64,
+}
+
+/// A `Camera3d.opacityAt` request.
+#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
+#[serde(rename_all = "camelCase")]
+pub struct Camera3dOpacityAtRequest {
+    /// The sampled camera state.
+    pub camera: crate::object3d::Camera3dState,
+    /// The projected `w` distance.
+    pub distance: f64,
 }
 
 /// A `Line2d.create` request.

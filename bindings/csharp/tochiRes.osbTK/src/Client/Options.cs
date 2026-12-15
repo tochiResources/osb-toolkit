@@ -164,6 +164,38 @@ public sealed class Camera3dCreateOptions
 }
 
 /// <summary>
+/// A `Camera3d.linearizeZ` request.
+/// </summary>
+public sealed class Camera3dLinearizeZOptions
+{
+    /// <summary>
+    /// The sampled camera state.
+    /// </summary>
+    public Camera3dState Camera { get; set; }
+
+    /// <summary>
+    /// The normalized device depth.
+    /// </summary>
+    public double Z { get; set; }
+}
+
+/// <summary>
+/// A `Camera3d.opacityAt` request.
+/// </summary>
+public sealed class Camera3dOpacityAtOptions
+{
+    /// <summary>
+    /// The sampled camera state.
+    /// </summary>
+    public Camera3dState Camera { get; set; }
+
+    /// <summary>
+    /// The projected `w` distance.
+    /// </summary>
+    public double Distance { get; set; }
+}
+
+/// <summary>
 /// A request to sample a 3D camera.
 /// </summary>
 public sealed class Camera3dStateOptions
@@ -177,6 +209,27 @@ public sealed class Camera3dStateOptions
     /// The sample time in milliseconds.
     /// </summary>
     public double Time { get; set; }
+}
+
+/// <summary>
+/// A `Camera3d.toScreenSpace` request.
+/// </summary>
+public sealed class Camera3dToScreenSpaceOptions
+{
+    /// <summary>
+    /// The sampled camera state.
+    /// </summary>
+    public Camera3dState Camera { get; set; }
+
+    /// <summary>
+    /// The world-space point to project.
+    /// </summary>
+    public Vector3 Point { get; set; }
+
+    /// <summary>
+    /// The world-view-projection transform.
+    /// </summary>
+    public Matrix4 Transform { get; set; }
 }
 
 /// <summary>
@@ -1569,6 +1622,72 @@ public sealed class Line3dCreateOptions
 }
 
 /// <summary>
+/// A `Line3d.createEx` request (extended line with separate start/end thickness).
+/// </summary>
+public sealed class Line3dExCreateOptions
+{
+    /// <summary>
+    /// The texture size used for scale conversion.
+    /// </summary>
+    public List<double> BitmapSize { get; set; }
+
+    /// <summary>
+    /// Cap overlap distance.
+    /// </summary>
+    public double? CapOverlap { get; set; }
+
+    /// <summary>
+    /// Optional cap texture path.
+    /// </summary>
+    public string CapSprite { get; set; }
+
+    /// <summary>
+    /// Minimum visible edge height.
+    /// </summary>
+    public double? EdgeOverlap { get; set; }
+
+    /// <summary>
+    /// Optional edge texture path.
+    /// </summary>
+    public string EdgeSprite { get; set; }
+
+    /// <summary>
+    /// Whether the end cap is enabled.
+    /// </summary>
+    public bool? EnableEndCap { get; set; }
+
+    /// <summary>
+    /// Whether the start cap is enabled.
+    /// </summary>
+    public bool? EnableStartCap { get; set; }
+
+    /// <summary>
+    /// Initial end thickness multiplier.
+    /// </summary>
+    public double? EndThickness { get; set; }
+
+    /// <summary>
+    /// Whether caps rotate with the line direction.
+    /// </summary>
+    public bool? OrientedCaps { get; set; }
+
+    /// <summary>
+    /// The line anchor origin id (`0..8`).
+    /// </summary>
+    public int? Origin { get; set; }
+
+    /// <summary>
+    /// Initial start thickness multiplier.
+    /// </summary>
+    public double? StartThickness { get; set; }
+
+    /// <summary>
+    /// The body texture path.
+    /// </summary>
+    public string TexturePath { get; set; }
+}
+
+/// <summary>
 /// A line-segment intersection request.
 /// </summary>
 public sealed class LineIntersectOptions
@@ -1773,6 +1892,22 @@ public sealed class Object2dStateOptions
     /// The sample time in milliseconds.
     /// </summary>
     public double Time { get; set; }
+}
+
+/// <summary>
+/// An `Object3d.rotationFlip` request: optionally negates a state's rotation.
+/// </summary>
+public sealed class Object3dRotationFlipOptions
+{
+    /// <summary>
+    /// Whether to negate the rotation.
+    /// </summary>
+    public bool? Flip { get; set; }
+
+    /// <summary>
+    /// The state to update.
+    /// </summary>
+    public Object3dState State { get; set; }
 }
 
 /// <summary>

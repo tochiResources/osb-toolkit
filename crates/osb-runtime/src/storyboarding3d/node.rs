@@ -19,6 +19,23 @@ use crate::storyboarding::{Node2d, OsbLayer, OsbOrigin};
 use super::camera::CameraState;
 use super::mesh::{Face, LineSegment, Quad, Triangle};
 
+/// How a node's children are sorted during traversal.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Default, serde::Serialize, serde::Deserialize)]
+#[serde(rename_all = "camelCase")]
+pub enum SorterType {
+    /// Keep insertion order.
+    #[default]
+    Default,
+    /// Sort by descending `index`.
+    ByIndex,
+    /// Sort by ascending `index`.
+    ByIndexReversed,
+    /// Draw 2D children before 3D children.
+    First2dThen3d,
+    /// Draw 3D children before 2D children.
+    First3dThen2d,
+}
+
 /// How a sprite orients itself in screenspace.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Default)]
 pub enum RotationMode {
@@ -116,6 +133,51 @@ pub trait Object3d: std::fmt::Debug + Send + Sync {
         true
     }
 
+    /// The child sorting strategy for this object.
+    fn sorter_type(&self) -> SorterType {
+        SorterType::Default
+    }
+
+    /// This object's sort key.
+    fn sort_index(&self) -> f64 {
+        0.0
+    }
+
+    /// Whether this object draws below its parent's sprite.
+    fn draws_below_parent(&self) -> bool {
+        false
+    }
+
+    /// Whether this object was 3D (used by sorter strategies).
+    fn was_3d(&self) -> bool {
+        false
+    }
+
+    /// Whether this object's children inherit its osu! layer.
+    fn children_inherit_layer(&self) -> bool {
+        false
+    }
+
+    /// Whether this object is part of a composition group.
+    fn within_composition(&self) -> bool {
+        false
+    }
+
+    /// Whether this object is a scene root (not itself drawn).
+    fn is_scene(&self) -> bool {
+        false
+    }
+
+    /// Whether this object is a camera (not itself drawn).
+    fn is_camera(&self) -> bool {
+        false
+    }
+
+    /// Whether this object carries 3D content.
+    fn has_3d(&self) -> bool {
+        false
+    }
+
     /// A 2D subtree drawn in this object's local space, if any (3D is the superset).
     fn scene2d(&self) -> Option<&Node2d> {
         None
@@ -180,22 +242,17 @@ pub fn state_of(object: &dyn Object3d, time: f64, parent: &Object3dState) -> Obj
         } else {
             z_depth
         },
+        rotation_before: if object.inherits_rotation() {
+            object.rotation_at(time - 33.3) + parent.rotation_before
+        } else {
+            object.rotation_at(time - 33.3)
+        },
+        time,
         determinant: parent.determinant * determinant3(&local),
     }
 }
 
 pub use crate::common::transform::TransformTimeline3d;
-
-impl TransformTimeline3d {
-    /// The extra local transform at `time`: `T(pos) * R * S * T(-pivot)`.
-    pub fn local_at(&self, time: f64) -> Matrix4 {
-        let rotation = self.rotation_at(time);
-        Matrix4::translation(self.position_at(time))
-            .mul(&Quaternion::from_euler_angles(rotation.x, rotation.y, rotation.z).to_matrix())
-            .mul(&Matrix4::scale(self.scale_at(time)))
-            .mul(&Matrix4::translation(-self.pivot_at(time)))
-    }
-}
 
 /// A transform-carrying node: position/scale/rotation/pivot keyframes plus
 /// inherited color/opacity/depth and children (the base of every visual object).
@@ -214,8 +271,30 @@ pub struct Node3d {
     pub pivot: KeyframedValue<Vec3>,
     /// Painter's-algorithm depth offset, accumulated down the tree.
     pub z_depth: KeyframedValue<f64>,
+    /// Independent per-axis rotation channels (override the matching Euler axis).
+    pub rotation_x: KeyframedValue<f64>,
+    pub rotation_y: KeyframedValue<f64>,
+    pub rotation_z: KeyframedValue<f64>,
+    /// Optional quaternion rotation channel (`[x, y, z, w]`); when non-empty it
+    /// replaces the Euler/per-axis rotation for the local transform.
+    pub rotation_quaternion: KeyframedValue<Quaternion>,
     pub color: KeyframedValue<Color4>,
     pub opacity: KeyframedValue<f64>,
+    /// Child ordering strategy (`Default` keeps insertion order).
+    pub sorter_type: SorterType,
+    /// A child's sort key/style index.
+    pub index: f64,
+    /// Draw this object below its parent sprite.
+    pub draw_below_parent: bool,
+    /// Whether children inherit this object's osu! layer.
+    pub children_inherit_layer: bool,
+    /// Whether this object is part of a composition group.
+    pub within_composition: bool,
+    /// Whether this node is a scene root/camera/metadata flags.
+    pub is_scene: bool,
+    pub is_camera: bool,
+    pub has_3d: bool,
+    pub was_3d: bool,
     /// The node's per-field timeline, composed as an extra local transform.
     pub timeline: Option<TransformTimeline3d>,
     /// The node's children (any mix of object types).
@@ -238,8 +317,21 @@ impl Default for Node3d {
             rotation: KeyframedValue::new(),
             pivot: KeyframedValue::new(),
             z_depth: KeyframedValue::new(),
+            rotation_x: KeyframedValue::new(),
+            rotation_y: KeyframedValue::new(),
+            rotation_z: KeyframedValue::new(),
+            rotation_quaternion: KeyframedValue::new(),
             color: KeyframedValue::new(),
             opacity: KeyframedValue::new(),
+            sorter_type: SorterType::Default,
+            index: 0.0,
+            draw_below_parent: false,
+            children_inherit_layer: false,
+            within_composition: false,
+            is_scene: false,
+            is_camera: false,
+            has_3d: false,
+            was_3d: false,
             timeline: None,
             children: Vec::new(),
             inherits_color: true,
@@ -265,15 +357,49 @@ impl Node3d {
         self.pivot.value_at(time).unwrap_or(Vec3::ZERO)
     }
 
+    /// The node's Euler rotation including independent per-axis channels.
+    pub fn euler_rotation_at(&self, time: f64) -> Vec3 {
+        let base = self.rotation.value_at(time).unwrap_or(Vec3::ZERO);
+        Vec3::new(
+            if self.rotation_x.is_empty() {
+                base.x
+            } else {
+                self.rotation_x.value_at(time).unwrap_or(base.x)
+            },
+            if self.rotation_y.is_empty() {
+                base.y
+            } else {
+                self.rotation_y.value_at(time).unwrap_or(base.y)
+            },
+            if self.rotation_z.is_empty() {
+                base.z
+            } else {
+                self.rotation_z.value_at(time).unwrap_or(base.z)
+            },
+        )
+    }
+
+    /// The node's rotation quaternion at `time` (from the quaternion channel
+    /// when present, otherwise from the Euler/per-axis channels).
+    pub fn rotation_quaternion_at(&self, time: f64) -> Quaternion {
+        if !self.rotation_quaternion.is_empty() {
+            return self
+                .rotation_quaternion
+                .value_at(time)
+                .unwrap_or(Quaternion::IDENTITY);
+        }
+        let rotation = self.euler_rotation_at(time);
+        Quaternion::from_euler_angles(rotation.x, rotation.y, rotation.z)
+    }
+
     /// The node's local transform at `time` (its keyframes composed with its
     /// timeline): `T(pos) * R * S * T(-pivot)`.
     pub fn transform_at(&self, time: f64) -> Matrix4 {
         let scale = self.scale.value_at(time).unwrap_or(Vec3::ONE);
-        let rotation = self.rotation.value_at(time).unwrap_or(Vec3::ZERO);
         let position = self.position.value_at(time).unwrap_or(Vec3::ZERO);
         let pivot = self.pivot_at(time);
         let base = Matrix4::translation(position)
-            .mul(&Quaternion::from_euler_angles(rotation.x, rotation.y, rotation.z).to_matrix())
+            .mul(&self.rotation_quaternion_at(time).to_matrix())
             .mul(&Matrix4::scale(scale))
             .mul(&Matrix4::translation(-pivot));
         match &self.timeline {
@@ -344,11 +470,47 @@ impl Object3d for Node3d {
     }
 
     fn rotation_at(&self, time: f64) -> Vec3 {
-        self.rotation.value_at(time).unwrap_or(Vec3::ZERO)
+        self.euler_rotation_at(time)
     }
 
     fn z_depth_at(&self, time: f64) -> f64 {
         self.z_depth_with_timeline(time)
+    }
+
+    fn sorter_type(&self) -> SorterType {
+        self.sorter_type
+    }
+
+    fn sort_index(&self) -> f64 {
+        self.index
+    }
+
+    fn draws_below_parent(&self) -> bool {
+        self.draw_below_parent
+    }
+
+    fn was_3d(&self) -> bool {
+        self.was_3d
+    }
+
+    fn children_inherit_layer(&self) -> bool {
+        self.children_inherit_layer
+    }
+
+    fn within_composition(&self) -> bool {
+        self.within_composition
+    }
+
+    fn is_scene(&self) -> bool {
+        self.is_scene
+    }
+
+    fn is_camera(&self) -> bool {
+        self.is_camera
+    }
+
+    fn has_3d(&self) -> bool {
+        self.has_3d
     }
 
     fn inherits_color(&self) -> bool {
@@ -536,11 +698,47 @@ impl Object3d for Sprite3d {
     }
 
     fn rotation_at(&self, time: f64) -> Vec3 {
-        self.node.rotation.value_at(time).unwrap_or(Vec3::ZERO)
+        self.node.euler_rotation_at(time)
     }
 
     fn z_depth_at(&self, time: f64) -> f64 {
         self.node.z_depth_with_timeline(time)
+    }
+
+    fn sorter_type(&self) -> SorterType {
+        self.node.sorter_type
+    }
+
+    fn sort_index(&self) -> f64 {
+        self.node.index
+    }
+
+    fn draws_below_parent(&self) -> bool {
+        self.node.draw_below_parent
+    }
+
+    fn was_3d(&self) -> bool {
+        self.node.was_3d
+    }
+
+    fn children_inherit_layer(&self) -> bool {
+        self.node.children_inherit_layer
+    }
+
+    fn within_composition(&self) -> bool {
+        self.node.within_composition
+    }
+
+    fn is_scene(&self) -> bool {
+        self.node.is_scene
+    }
+
+    fn is_camera(&self) -> bool {
+        self.node.is_camera
+    }
+
+    fn has_3d(&self) -> bool {
+        self.node.has_3d
     }
 
     fn inherits_color(&self) -> bool {
@@ -656,11 +854,47 @@ impl Object3d for Line3d {
         self.node.opacity_with_timeline(time)
     }
     fn rotation_at(&self, time: f64) -> Vec3 {
-        self.node.rotation.value_at(time).unwrap_or(Vec3::ZERO)
+        self.node.euler_rotation_at(time)
     }
     fn z_depth_at(&self, time: f64) -> f64 {
         self.node.z_depth_with_timeline(time)
     }
+    fn sorter_type(&self) -> SorterType {
+        self.node.sorter_type
+    }
+
+    fn sort_index(&self) -> f64 {
+        self.node.index
+    }
+
+    fn draws_below_parent(&self) -> bool {
+        self.node.draw_below_parent
+    }
+
+    fn was_3d(&self) -> bool {
+        self.node.was_3d
+    }
+
+    fn children_inherit_layer(&self) -> bool {
+        self.node.children_inherit_layer
+    }
+
+    fn within_composition(&self) -> bool {
+        self.node.within_composition
+    }
+
+    fn is_scene(&self) -> bool {
+        self.node.is_scene
+    }
+
+    fn is_camera(&self) -> bool {
+        self.node.is_camera
+    }
+
+    fn has_3d(&self) -> bool {
+        self.node.has_3d
+    }
+
     fn inherits_color(&self) -> bool {
         self.node.inherits_color
     }
@@ -717,6 +951,299 @@ impl Object3d for Line3d {
     }
 }
 
+/// An extended line/capsule object with separate start/end thickness and optional
+/// edge and cap sprites (the `Line3dEx` equivalent).
+#[derive(Debug, Clone)]
+pub struct Line3dEx {
+    pub node: Node3d,
+    pub body_path: String,
+    pub edge_path: Option<String>,
+    pub cap_path: Option<String>,
+    pub oriented_caps: bool,
+    pub edge_overlap: f64,
+    pub cap_overlap: f64,
+    pub enable_start_cap: bool,
+    pub enable_end_cap: bool,
+    pub start: KeyframedValue<Vec3>,
+    pub end: KeyframedValue<Vec3>,
+    pub thickness: KeyframedValue<f64>,
+    pub start_thickness: KeyframedValue<f64>,
+    pub end_thickness: KeyframedValue<f64>,
+    pub use_distance_fade: bool,
+    /// The texture size the line's length/thickness scale against.
+    pub bitmap_size: Vec2,
+}
+
+impl Line3dEx {
+    pub fn new(body_path: impl Into<String>) -> Self {
+        Line3dEx {
+            node: Node3d::default(),
+            body_path: body_path.into(),
+            edge_path: None,
+            cap_path: None,
+            oriented_caps: false,
+            edge_overlap: 0.5,
+            cap_overlap: 0.2,
+            enable_start_cap: true,
+            enable_end_cap: true,
+            start: KeyframedValue::new(),
+            end: KeyframedValue::new(),
+            thickness: KeyframedValue::new(),
+            start_thickness: KeyframedValue::new(),
+            end_thickness: KeyframedValue::new(),
+            use_distance_fade: true,
+            bitmap_size: Vec2::new(1.0, 1.0),
+        }
+    }
+
+    fn has_edges(&self) -> bool {
+        self.edge_path.is_some()
+    }
+
+    fn cap_count(&self) -> usize {
+        if self.cap_path.is_none() {
+            return 0;
+        }
+        usize::from(self.enable_start_cap) + usize::from(self.enable_end_cap)
+    }
+
+    fn leaf_count(&self) -> usize {
+        1 + if self.has_edges() { 2 } else { 0 } + self.cap_count()
+    }
+}
+
+impl Object3d for Line3dEx {
+    fn name(&self) -> &str {
+        &self.node.name
+    }
+    fn layer(&self) -> Option<OsbLayer> {
+        self.node.layer
+    }
+    fn children(&self) -> &[Box<dyn Object3d>] {
+        &self.node.children
+    }
+    fn children_mut(&mut self) -> &mut Vec<Box<dyn Object3d>> {
+        &mut self.node.children
+    }
+    fn clone_box(&self) -> Box<dyn Object3d> {
+        Box::new(self.clone())
+    }
+    fn local_transform_at(&self, time: f64) -> Matrix4 {
+        self.node.transform_at(time)
+    }
+    fn color_at(&self, time: f64) -> Color4 {
+        self.node.color_with_timeline(time)
+    }
+    fn opacity_at(&self, time: f64) -> f64 {
+        self.node.opacity_with_timeline(time)
+    }
+    fn rotation_at(&self, time: f64) -> Vec3 {
+        self.node.euler_rotation_at(time)
+    }
+    fn z_depth_at(&self, time: f64) -> f64 {
+        self.node.z_depth_with_timeline(time)
+    }
+    fn inherits_color(&self) -> bool {
+        self.node.inherits_color
+    }
+    fn inherits_opacity(&self) -> bool {
+        self.node.inherits_opacity
+    }
+    fn inherits_rotation(&self) -> bool {
+        self.node.inherits_rotation
+    }
+    fn inherits_z_depth(&self) -> bool {
+        self.node.inherits_z_depth
+    }
+    fn sorter_type(&self) -> SorterType {
+        self.node.sorter_type
+    }
+    fn sort_index(&self) -> f64 {
+        self.node.index
+    }
+    fn draws_below_parent(&self) -> bool {
+        self.node.draw_below_parent
+    }
+    fn was_3d(&self) -> bool {
+        self.node.was_3d
+    }
+    fn children_inherit_layer(&self) -> bool {
+        self.node.children_inherit_layer
+    }
+    fn within_composition(&self) -> bool {
+        self.node.within_composition
+    }
+    fn is_scene(&self) -> bool {
+        self.node.is_scene
+    }
+    fn is_camera(&self) -> bool {
+        self.node.is_camera
+    }
+    fn has_3d(&self) -> bool {
+        self.node.has_3d
+    }
+    fn scene2d(&self) -> Option<&Node2d> {
+        self.node.scene2d.as_deref()
+    }
+    fn scene2d_mut(&mut self) -> Option<&mut Option<Box<Node2d>>> {
+        Some(&mut self.node.scene2d)
+    }
+    fn leaves(&self, out: &mut Vec<LeafMeta>) {
+        let meta = |path: String, flip_h: bool| LeafMeta {
+            sprite_path: path,
+            origin: OsbOrigin::Centre,
+            osb_layer: self.node.layer,
+            additive: false,
+            flip_h,
+        };
+        out.push(meta(self.body_path.clone(), false));
+        if let Some(edge) = &self.edge_path {
+            out.push(meta(edge.clone(), false));
+            out.push(meta(edge.clone(), true));
+        }
+        if let Some(cap) = &self.cap_path {
+            if self.enable_start_cap {
+                out.push(meta(cap.clone(), false));
+            }
+            if self.enable_end_cap {
+                out.push(meta(cap.clone(), true));
+            }
+        }
+    }
+    fn sample(
+        &self,
+        time: f64,
+        _animation_start: f64,
+        camera: &CameraState,
+        state: &Object3dState,
+        out: &mut Vec<SpriteState>,
+    ) {
+        let wvp = camera.view_projection.mul(&state.world_transform);
+        let start = self.start.value_at(time).unwrap_or(Vec3::ZERO);
+        let end = self.end.value_at(time).unwrap_or(Vec3::ZERO);
+        let sa = camera.to_screen(&wvp, start);
+        let sb = camera.to_screen(&wvp, end);
+        let delta = Vec2::new(sb.x - sa.x, sb.y - sa.y);
+        let length = delta.length();
+        let bw = self.bitmap_size.x.max(1.0);
+        let bh = self.bitmap_size.y.max(1.0);
+        let base = self.thickness.value_at(time).unwrap_or(1.0);
+        let start_h = base * self.start_thickness.value_at(time).unwrap_or(1.0);
+        let end_h = base * self.end_thickness.value_at(time).unwrap_or(1.0);
+        let total_h = start_h.max(end_h);
+        let body_h = start_h.min(end_h);
+        let edge_h = (total_h - body_h) * 0.5;
+        let flip = start_h < end_h;
+        let angle = delta.y.atan2(delta.x);
+        let mid = Vec2::new((sa.x + sb.x) * 0.5, (sa.y + sb.y) * 0.5);
+        let mut opacity = if sa.w < 0.0 && sb.w < 0.0 {
+            0.0
+        } else {
+            state.opacity
+        };
+        if self.use_distance_fade {
+            opacity *= camera.opacity_at(sa.w).max(camera.opacity_at(sb.w));
+        }
+        let culled = length <= f64::EPSILON || sa.w < 0.0 || sb.w < 0.0;
+        let make = |position: Vec2, scale: Vec2, rotation: f64, opacity: f64| SpriteState {
+            position,
+            scale,
+            rotation,
+            color: state.color,
+            opacity,
+            additive: false,
+            depth: sa.z,
+            z_depth: state.z_depth,
+            blur: 0.0,
+        };
+        if culled {
+            for _ in 0..self.leaf_count() {
+                out.push(culled_state(state));
+            }
+            return;
+        }
+        // Body.
+        out.push(make(
+            mid,
+            Vec2::new(length / bw, body_h / bh),
+            angle,
+            opacity,
+        ));
+        // Edges (top and bottom wedges filling the taper).
+        if self.has_edges() {
+            let perp = Vec2::new(
+                (angle - std::f64::consts::FRAC_PI_2).cos(),
+                (angle - std::f64::consts::FRAC_PI_2).sin(),
+            );
+            let offset = body_h * 0.5 + edge_h * 0.5;
+            let edge_opacity = if edge_h < self.edge_overlap {
+                0.0
+            } else {
+                opacity
+            };
+            let scale = Vec2::new(length / bw, edge_h / bh);
+            out.push(make(
+                Vec2::new(mid.x + perp.x * offset, mid.y + perp.y * offset),
+                scale,
+                angle,
+                edge_opacity,
+            ));
+            out.push(make(
+                Vec2::new(mid.x - perp.x * offset, mid.y - perp.y * offset),
+                scale,
+                angle,
+                edge_opacity,
+            ));
+        }
+        // Caps.
+        if self.cap_path.is_some() {
+            let dir = Vec2::new(angle.cos(), angle.sin());
+            let cap_rotation = if self.oriented_caps { angle } else { 0.0 };
+            if self.enable_start_cap {
+                let offset = if self.oriented_caps {
+                    Vec2::new(dir.x * self.cap_overlap, dir.y * self.cap_overlap)
+                } else {
+                    Vec2::ZERO
+                };
+                let scale_h = if self.oriented_caps {
+                    start_h * 0.5
+                } else {
+                    start_h
+                };
+                out.push(make(
+                    Vec2::new(sa.x + offset.x, sa.y + offset.y),
+                    Vec2::new(start_h / bw, scale_h / bh),
+                    if self.oriented_caps {
+                        cap_rotation + std::f64::consts::PI
+                    } else {
+                        cap_rotation
+                    },
+                    if start_h > 0.5 { opacity } else { 0.0 },
+                ));
+            }
+            if self.enable_end_cap {
+                let offset = if self.oriented_caps {
+                    Vec2::new(dir.x * self.cap_overlap, dir.y * self.cap_overlap)
+                } else {
+                    Vec2::ZERO
+                };
+                let scale_h = if self.oriented_caps {
+                    end_h * 0.5
+                } else {
+                    end_h
+                };
+                out.push(make(
+                    Vec2::new(sb.x - offset.x, sb.y - offset.y),
+                    Vec2::new(end_h / bw, scale_h / bh),
+                    cap_rotation,
+                    if end_h > 0.5 { opacity } else { 0.0 },
+                ));
+            }
+        }
+        let _ = flip;
+    }
+}
+
 /// A filled triangle object: a [`Node3d`] plus three animated points.
 #[derive(Debug, Clone)]
 pub struct Triangle3d {
@@ -770,11 +1297,47 @@ impl Object3d for Triangle3d {
         self.node.opacity_with_timeline(time)
     }
     fn rotation_at(&self, time: f64) -> Vec3 {
-        self.node.rotation.value_at(time).unwrap_or(Vec3::ZERO)
+        self.node.euler_rotation_at(time)
     }
     fn z_depth_at(&self, time: f64) -> f64 {
         self.node.z_depth_with_timeline(time)
     }
+    fn sorter_type(&self) -> SorterType {
+        self.node.sorter_type
+    }
+
+    fn sort_index(&self) -> f64 {
+        self.node.index
+    }
+
+    fn draws_below_parent(&self) -> bool {
+        self.node.draw_below_parent
+    }
+
+    fn was_3d(&self) -> bool {
+        self.node.was_3d
+    }
+
+    fn children_inherit_layer(&self) -> bool {
+        self.node.children_inherit_layer
+    }
+
+    fn within_composition(&self) -> bool {
+        self.node.within_composition
+    }
+
+    fn is_scene(&self) -> bool {
+        self.node.is_scene
+    }
+
+    fn is_camera(&self) -> bool {
+        self.node.is_camera
+    }
+
+    fn has_3d(&self) -> bool {
+        self.node.has_3d
+    }
+
     fn inherits_color(&self) -> bool {
         self.node.inherits_color
     }
@@ -898,11 +1461,47 @@ impl Object3d for Mesh3d {
         self.node.opacity_with_timeline(time)
     }
     fn rotation_at(&self, time: f64) -> Vec3 {
-        self.node.rotation.value_at(time).unwrap_or(Vec3::ZERO)
+        self.node.euler_rotation_at(time)
     }
     fn z_depth_at(&self, time: f64) -> f64 {
         self.node.z_depth_with_timeline(time)
     }
+    fn sorter_type(&self) -> SorterType {
+        self.node.sorter_type
+    }
+
+    fn sort_index(&self) -> f64 {
+        self.node.index
+    }
+
+    fn draws_below_parent(&self) -> bool {
+        self.node.draw_below_parent
+    }
+
+    fn was_3d(&self) -> bool {
+        self.node.was_3d
+    }
+
+    fn children_inherit_layer(&self) -> bool {
+        self.node.children_inherit_layer
+    }
+
+    fn within_composition(&self) -> bool {
+        self.node.within_composition
+    }
+
+    fn is_scene(&self) -> bool {
+        self.node.is_scene
+    }
+
+    fn is_camera(&self) -> bool {
+        self.node.is_camera
+    }
+
+    fn has_3d(&self) -> bool {
+        self.node.has_3d
+    }
+
     fn inherits_color(&self) -> bool {
         self.node.inherits_color
     }
@@ -1116,5 +1715,43 @@ mod tests {
             .transform_vec4(Vec4::new(0.0, 0.0, 0.0, 1.0));
         assert!((origin.x - 2.0).abs() < 1e-9, "origin = {origin:?}");
         assert!((state.opacity - 0.5).abs() < 1e-9);
+    }
+
+    #[test]
+    fn per_axis_and_quaternion_rotation_override_euler() {
+        let mut node = Node3d::default();
+        node.rotation.add(0.0, Vec3::new(1.0, 2.0, 3.0));
+        node.rotation_x.add(0.0, 0.5);
+        node.rotation_y.add(0.0, 0.0);
+        node.rotation_z.add(0.0, 0.0);
+        let rotation = node.euler_rotation_at(0.0);
+        assert!((rotation.x - 0.5).abs() < 1e-9);
+        assert!((rotation.y).abs() < 1e-9);
+        assert!((rotation.z).abs() < 1e-9);
+
+        node.rotation_quaternion.add(
+            0.0,
+            Quaternion::from_euler_angles(0.0, 0.0, std::f64::consts::FRAC_PI_2),
+        );
+        let point = point_at(&node, Vec3::new(1.0, 0.0, 0.0));
+        assert!(point.x.abs() < 1e-9, "point = {point:?}");
+        assert!((point.y - 1.0).abs() < 1e-9, "point = {point:?}");
+    }
+
+    #[test]
+    fn object_state_tracks_previous_rotation_time_and_flip() {
+        let mut node = Node3d::default();
+        node.rotation_x.add(0.0, 0.0);
+        node.rotation_x.add(1000.0, 1.0);
+        let state = state_of(&node, 500.0, &Object3dState::initial());
+        assert_eq!(state.time, 500.0);
+        assert!((state.rotation_xyz.x - 0.5).abs() < 1e-9);
+        assert!((state.rotation_before.x - (500.0 - 33.3) / 1000.0).abs() < 1e-6);
+
+        let mut flipped = state;
+        flipped.rotation_flip(true);
+        assert!((flipped.rotation_xyz.x + 0.5).abs() < 1e-9);
+        flipped.rotation_flip(false);
+        assert!((flipped.rotation_xyz.x + 0.5).abs() < 1e-9);
     }
 }

@@ -77,6 +77,26 @@ public class TransformTimeline3dInput {
   @javax.annotation.Nullable
   private TimelineInput rotation;
 
+  public static final String SERIALIZED_NAME_ROTATION_QUATERNION = "rotationQuaternion";
+  @SerializedName(SERIALIZED_NAME_ROTATION_QUATERNION)
+  @javax.annotation.Nullable
+  private TimelineInput rotationQuaternion;
+
+  public static final String SERIALIZED_NAME_ROTATION_X = "rotationX";
+  @SerializedName(SERIALIZED_NAME_ROTATION_X)
+  @javax.annotation.Nullable
+  private TimelineInput rotationX;
+
+  public static final String SERIALIZED_NAME_ROTATION_Y = "rotationY";
+  @SerializedName(SERIALIZED_NAME_ROTATION_Y)
+  @javax.annotation.Nullable
+  private TimelineInput rotationY;
+
+  public static final String SERIALIZED_NAME_ROTATION_Z = "rotationZ";
+  @SerializedName(SERIALIZED_NAME_ROTATION_Z)
+  @javax.annotation.Nullable
+  private TimelineInput rotationZ;
+
   public static final String SERIALIZED_NAME_SCALE = "scale";
   @SerializedName(SERIALIZED_NAME_SCALE)
   @javax.annotation.Nullable
@@ -185,6 +205,82 @@ public class TransformTimeline3dInput {
   }
 
 
+  public TransformTimeline3dInput rotationQuaternion(@javax.annotation.Nullable TimelineInput rotationQuaternion) {
+    this.rotationQuaternion = rotationQuaternion;
+    return this;
+  }
+
+  /**
+   * Additional quaternion rotation over time (4 components &#x60;[x, y, z, w]&#x60;).
+   * @return rotationQuaternion
+   */
+  @javax.annotation.Nullable
+  public TimelineInput getRotationQuaternion() {
+    return rotationQuaternion;
+  }
+
+  public void setRotationQuaternion(@javax.annotation.Nullable TimelineInput rotationQuaternion) {
+    this.rotationQuaternion = rotationQuaternion;
+  }
+
+
+  public TransformTimeline3dInput rotationX(@javax.annotation.Nullable TimelineInput rotationX) {
+    this.rotationX = rotationX;
+    return this;
+  }
+
+  /**
+   * Additional per-axis X rotation over time (overrides &#x60;rotation.x&#x60;).
+   * @return rotationX
+   */
+  @javax.annotation.Nullable
+  public TimelineInput getRotationX() {
+    return rotationX;
+  }
+
+  public void setRotationX(@javax.annotation.Nullable TimelineInput rotationX) {
+    this.rotationX = rotationX;
+  }
+
+
+  public TransformTimeline3dInput rotationY(@javax.annotation.Nullable TimelineInput rotationY) {
+    this.rotationY = rotationY;
+    return this;
+  }
+
+  /**
+   * Additional per-axis Y rotation over time (overrides &#x60;rotation.y&#x60;).
+   * @return rotationY
+   */
+  @javax.annotation.Nullable
+  public TimelineInput getRotationY() {
+    return rotationY;
+  }
+
+  public void setRotationY(@javax.annotation.Nullable TimelineInput rotationY) {
+    this.rotationY = rotationY;
+  }
+
+
+  public TransformTimeline3dInput rotationZ(@javax.annotation.Nullable TimelineInput rotationZ) {
+    this.rotationZ = rotationZ;
+    return this;
+  }
+
+  /**
+   * Additional per-axis Z rotation over time (overrides &#x60;rotation.z&#x60;).
+   * @return rotationZ
+   */
+  @javax.annotation.Nullable
+  public TimelineInput getRotationZ() {
+    return rotationZ;
+  }
+
+  public void setRotationZ(@javax.annotation.Nullable TimelineInput rotationZ) {
+    this.rotationZ = rotationZ;
+  }
+
+
   public TransformTimeline3dInput scale(@javax.annotation.Nullable TimelineInput scale) {
     this.scale = scale;
     return this;
@@ -238,13 +334,17 @@ public class TransformTimeline3dInput {
         Objects.equals(this.pivot, transformTimeline3dInput.pivot) &&
         Objects.equals(this.position, transformTimeline3dInput.position) &&
         Objects.equals(this.rotation, transformTimeline3dInput.rotation) &&
+        Objects.equals(this.rotationQuaternion, transformTimeline3dInput.rotationQuaternion) &&
+        Objects.equals(this.rotationX, transformTimeline3dInput.rotationX) &&
+        Objects.equals(this.rotationY, transformTimeline3dInput.rotationY) &&
+        Objects.equals(this.rotationZ, transformTimeline3dInput.rotationZ) &&
         Objects.equals(this.scale, transformTimeline3dInput.scale) &&
         Objects.equals(this.zDepth, transformTimeline3dInput.zDepth);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(color, opacity, pivot, position, rotation, scale, zDepth);
+    return Objects.hash(color, opacity, pivot, position, rotation, rotationQuaternion, rotationX, rotationY, rotationZ, scale, zDepth);
   }
 
   @Override
@@ -256,6 +356,10 @@ public class TransformTimeline3dInput {
     sb.append("    pivot: ").append(toIndentedString(pivot)).append("\n");
     sb.append("    position: ").append(toIndentedString(position)).append("\n");
     sb.append("    rotation: ").append(toIndentedString(rotation)).append("\n");
+    sb.append("    rotationQuaternion: ").append(toIndentedString(rotationQuaternion)).append("\n");
+    sb.append("    rotationX: ").append(toIndentedString(rotationX)).append("\n");
+    sb.append("    rotationY: ").append(toIndentedString(rotationY)).append("\n");
+    sb.append("    rotationZ: ").append(toIndentedString(rotationZ)).append("\n");
     sb.append("    scale: ").append(toIndentedString(scale)).append("\n");
     sb.append("    zDepth: ").append(toIndentedString(zDepth)).append("\n");
     sb.append("}");
@@ -276,7 +380,7 @@ public class TransformTimeline3dInput {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("color", "opacity", "pivot", "position", "rotation", "scale", "zDepth"));
+    openapiFields = new HashSet<String>(Arrays.asList("color", "opacity", "pivot", "position", "rotation", "rotationQuaternion", "rotationX", "rotationY", "rotationZ", "scale", "zDepth"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -322,6 +426,22 @@ public class TransformTimeline3dInput {
       // validate the optional field `rotation`
       if (jsonObj.get("rotation") != null && !jsonObj.get("rotation").isJsonNull()) {
         TimelineInput.validateJsonElement(jsonObj.get("rotation"));
+      }
+      // validate the optional field `rotationQuaternion`
+      if (jsonObj.get("rotationQuaternion") != null && !jsonObj.get("rotationQuaternion").isJsonNull()) {
+        TimelineInput.validateJsonElement(jsonObj.get("rotationQuaternion"));
+      }
+      // validate the optional field `rotationX`
+      if (jsonObj.get("rotationX") != null && !jsonObj.get("rotationX").isJsonNull()) {
+        TimelineInput.validateJsonElement(jsonObj.get("rotationX"));
+      }
+      // validate the optional field `rotationY`
+      if (jsonObj.get("rotationY") != null && !jsonObj.get("rotationY").isJsonNull()) {
+        TimelineInput.validateJsonElement(jsonObj.get("rotationY"));
+      }
+      // validate the optional field `rotationZ`
+      if (jsonObj.get("rotationZ") != null && !jsonObj.get("rotationZ").isJsonNull()) {
+        TimelineInput.validateJsonElement(jsonObj.get("rotationZ"));
       }
       // validate the optional field `scale`
       if (jsonObj.get("scale") != null && !jsonObj.get("scale").isJsonNull()) {

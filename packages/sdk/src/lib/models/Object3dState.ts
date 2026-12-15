@@ -54,9 +54,17 @@ export interface Object3dState {
      */
     opacity: number;
     /**
+     * Accumulated Euler rotation sampled one frame earlier (`time - 33.3`).
+     */
+    rotationBefore: Vector3;
+    /**
      * Accumulated Euler rotation in radians.
      */
     rotationXyz: Vector3;
+    /**
+     * The sample time in milliseconds.
+     */
+    time: number;
     /**
      * The accumulated world transform.
      */
@@ -74,7 +82,9 @@ export function instanceOfObject3dState(value: object): value is Object3dState {
     if (!('color' in value) || value['color'] === undefined) return false;
     if (!('determinant' in value) || value['determinant'] === undefined) return false;
     if (!('opacity' in value) || value['opacity'] === undefined) return false;
+    if (!('rotationBefore' in value) || value['rotationBefore'] === undefined) return false;
     if (!('rotationXyz' in value) || value['rotationXyz'] === undefined) return false;
+    if (!('time' in value) || value['time'] === undefined) return false;
     if (!('worldTransform' in value) || value['worldTransform'] === undefined) return false;
     if (!('zDepth' in value) || value['zDepth'] === undefined) return false;
     return true;
@@ -93,7 +103,9 @@ export function Object3dStateFromJSONTyped(json: any, ignoreDiscriminator: boole
         'color': Color4FromJSON(json['color']),
         'determinant': json['determinant'],
         'opacity': json['opacity'],
+        'rotationBefore': Vector3FromJSON(json['rotationBefore']),
         'rotationXyz': Vector3FromJSON(json['rotationXyz']),
+        'time': json['time'],
         'worldTransform': Matrix4FromJSON(json['worldTransform']),
         'zDepth': json['zDepth'],
     };
@@ -113,7 +125,9 @@ export function Object3dStateToJSONTyped(value?: Object3dState | null, ignoreDis
         'color': Color4ToJSON(value['color']),
         'determinant': value['determinant'],
         'opacity': value['opacity'],
+        'rotationBefore': Vector3ToJSON(value['rotationBefore']),
         'rotationXyz': Vector3ToJSON(value['rotationXyz']),
+        'time': value['time'],
         'worldTransform': Matrix4ToJSON(value['worldTransform']),
         'zDepth': value['zDepth'],
     };

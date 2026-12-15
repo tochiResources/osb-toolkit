@@ -43,6 +43,38 @@ public sealed class Camera3d
     public Model.Camera3dInput Create(Camera3dCreateOptions options) => api.Create(new Model.Camera3dCreateRequest(options.Kind));
 
     /// <summary>
+    /// A `Camera3d.linearizeZ` request.
+    /// </summary>
+    /// <param name="Camera">The sampled camera state.</param>
+    /// <param name="Z">The normalized device depth.</param>
+    /// <returns>The linearized depth</returns>
+    public double LinearizeZ(Model.Camera3dState Camera, double Z) =>
+        this.LinearizeZ(new Camera3dLinearizeZOptions { Camera = Camera, Z = Z });
+
+    /// <summary>
+    /// A `Camera3d.linearizeZ` request.
+    /// </summary>
+    /// <param name="options">A `Camera3d.linearizeZ` request.</param>
+    /// <returns>The linearized depth</returns>
+    public double LinearizeZ(Camera3dLinearizeZOptions options) => api.LinearizeZ(new Model.Camera3dLinearizeZRequest(options.Camera, options.Z)).Value;
+
+    /// <summary>
+    /// A `Camera3d.opacityAt` request.
+    /// </summary>
+    /// <param name="Camera">The sampled camera state.</param>
+    /// <param name="Distance">The projected `w` distance.</param>
+    /// <returns>The distance fade opacity</returns>
+    public double OpacityAt(Model.Camera3dState Camera, double Distance) =>
+        this.OpacityAt(new Camera3dOpacityAtOptions { Camera = Camera, Distance = Distance });
+
+    /// <summary>
+    /// A `Camera3d.opacityAt` request.
+    /// </summary>
+    /// <param name="options">A `Camera3d.opacityAt` request.</param>
+    /// <returns>The distance fade opacity</returns>
+    public double OpacityAt(Camera3dOpacityAtOptions options) => api.OpacityAt(new Model.Camera3dOpacityAtRequest(options.Camera, options.Distance)).Value;
+
+    /// <summary>
     /// A request to sample a 3D camera.
     /// </summary>
     /// <param name="Camera">The camera to sample.</param>
@@ -57,4 +89,21 @@ public sealed class Camera3d
     /// <param name="options">A request to sample a 3D camera.</param>
     /// <returns>The sampled 3D camera</returns>
     public Model.Camera3dState StateAt(Camera3dStateOptions options) => api.StateAt(new Model.Camera3dStateRequest(options.Camera, options.Time));
+
+    /// <summary>
+    /// A `Camera3d.toScreenSpace` request.
+    /// </summary>
+    /// <param name="Camera">The sampled camera state.</param>
+    /// <param name="Point">The world-space point to project.</param>
+    /// <param name="Transform">The world-view-projection transform.</param>
+    /// <returns>The projected screen-space point `(x, y, depth, w)`</returns>
+    public Model.Vector4 ToScreenSpace(Model.Camera3dState Camera, Model.Vector3 Point, Model.Matrix4 Transform) =>
+        this.ToScreenSpace(new Camera3dToScreenSpaceOptions { Camera = Camera, Point = Point, Transform = Transform });
+
+    /// <summary>
+    /// A `Camera3d.toScreenSpace` request.
+    /// </summary>
+    /// <param name="options">A `Camera3d.toScreenSpace` request.</param>
+    /// <returns>The projected screen-space point `(x, y, depth, w)`</returns>
+    public Model.Vector4 ToScreenSpace(Camera3dToScreenSpaceOptions options) => api.ToScreenSpace(new Model.Camera3dToScreenSpaceRequest(options.Camera, options.Point, options.Transform));
 }

@@ -21,6 +21,7 @@ export const Node3dKind = {
     Group: 'group',
     Sprite: 'sprite',
     Line: 'line',
+    LineEx: 'lineEx',
     Triangle: 'triangle',
     Mesh: 'mesh',
 } as const;

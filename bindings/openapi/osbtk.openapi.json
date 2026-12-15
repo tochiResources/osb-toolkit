@@ -503,6 +503,66 @@
         }
       }
     },
+    "/bridge/Camera3d.linearizeZ": {
+      "post": {
+        "tags": [
+          "Camera3d"
+        ],
+        "operationId": "Camera3d.linearizeZ",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Camera3dLinearizeZRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The linearized depth",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Camera3d.opacityAt": {
+      "post": {
+        "tags": [
+          "Camera3d"
+        ],
+        "operationId": "Camera3d.opacityAt",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Camera3dOpacityAtRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The distance fade opacity",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/bridge/Camera3d.stateAt": {
       "post": {
         "tags": [
@@ -526,6 +586,36 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Camera3dState"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Camera3d.toScreenSpace": {
+      "post": {
+        "tags": [
+          "Camera3d"
+        ],
+        "operationId": "Camera3d.toScreenSpace",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Camera3dToScreenSpaceRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The projected screen-space point `(x, y, depth, w)`",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector4"
                 }
               }
             }
@@ -4123,6 +4213,36 @@
         }
       }
     },
+    "/bridge/Line3d.createEx": {
+      "post": {
+        "tags": [
+          "Line3d"
+        ],
+        "operationId": "Line3d.createEx",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Line3dExCreateRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "A new extended 3D line node",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Node3dInput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
     "/bridge/Loop.detect": {
       "post": {
         "tags": [
@@ -4716,6 +4836,36 @@
               "application/json": {
                 "schema": {
                   "$ref": "#/components/schemas/Node3dInput"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/bridge/Object3d.rotationFlip": {
+      "post": {
+        "tags": [
+          "Object3d"
+        ],
+        "operationId": "Object3d.rotationFlip",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/Object3dRotationFlipRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "The updated 3D object state",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Object3dState"
                 }
               }
             }
@@ -10162,6 +10312,44 @@
           "orthographic"
         ]
       },
+      "Camera3dLinearizeZRequest": {
+        "type": "object",
+        "description": "A `Camera3d.linearizeZ` request.",
+        "required": [
+          "camera",
+          "z"
+        ],
+        "properties": {
+          "camera": {
+            "$ref": "#/components/schemas/Camera3dState",
+            "description": "The sampled camera state."
+          },
+          "z": {
+            "type": "number",
+            "format": "double",
+            "description": "The normalized device depth."
+          }
+        }
+      },
+      "Camera3dOpacityAtRequest": {
+        "type": "object",
+        "description": "A `Camera3d.opacityAt` request.",
+        "required": [
+          "camera",
+          "distance"
+        ],
+        "properties": {
+          "camera": {
+            "$ref": "#/components/schemas/Camera3dState",
+            "description": "The sampled camera state."
+          },
+          "distance": {
+            "type": "number",
+            "format": "double",
+            "description": "The projected `w` distance."
+          }
+        }
+      },
       "Camera3dState": {
         "type": "object",
         "description": "The sampled camera values needed by the orientation/subdivision algorithms.",
@@ -10251,6 +10439,29 @@
             "type": "number",
             "format": "double",
             "description": "The sample time in milliseconds."
+          }
+        }
+      },
+      "Camera3dToScreenSpaceRequest": {
+        "type": "object",
+        "description": "A `Camera3d.toScreenSpace` request.",
+        "required": [
+          "camera",
+          "transform",
+          "point"
+        ],
+        "properties": {
+          "camera": {
+            "$ref": "#/components/schemas/Camera3dState",
+            "description": "The sampled camera state."
+          },
+          "point": {
+            "$ref": "#/components/schemas/Vector3",
+            "description": "The world-space point to project."
+          },
+          "transform": {
+            "$ref": "#/components/schemas/Matrix4",
+            "description": "The world-view-projection transform."
           }
         }
       },
@@ -14100,6 +14311,106 @@
           }
         }
       },
+      "Line3dExCreateRequest": {
+        "type": "object",
+        "description": "A `Line3d.createEx` request (extended line with separate start/end thickness).",
+        "required": [
+          "texturePath"
+        ],
+        "properties": {
+          "bitmapSize": {
+            "type": [
+              "array",
+              "null"
+            ],
+            "items": {
+              "type": "number",
+              "format": "double"
+            },
+            "description": "The texture size used for scale conversion."
+          },
+          "capOverlap": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "Cap overlap distance."
+          },
+          "capSprite": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Optional cap texture path."
+          },
+          "edgeOverlap": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "Minimum visible edge height."
+          },
+          "edgeSprite": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Optional edge texture path."
+          },
+          "enableEndCap": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether the end cap is enabled."
+          },
+          "enableStartCap": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether the start cap is enabled."
+          },
+          "endThickness": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "Initial end thickness multiplier."
+          },
+          "orientedCaps": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether caps rotate with the line direction."
+          },
+          "origin": {
+            "type": [
+              "integer",
+              "null"
+            ],
+            "format": "int32",
+            "description": "The line anchor origin id (`0..8`).",
+            "minimum": 0
+          },
+          "startThickness": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "Initial start thickness multiplier."
+          },
+          "texturePath": {
+            "type": "string",
+            "description": "The body texture path."
+          }
+        }
+      },
       "LineCap": {
         "type": "string",
         "description": "A line cap applied to stroke ends.",
@@ -14747,12 +15058,34 @@
             },
             "description": "The sprite bitmap size used for primitive scale conversion."
           },
+          "capOverlap": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "Cap overlap distance for Line3dEx."
+          },
+          "capSprite": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Optional Line3dEx cap sprite path."
+          },
           "children": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Node3dInput"
             },
             "description": "Child nodes."
+          },
+          "childrenInheritLayer": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether this object's children inherit its osu! layer."
           },
           "color": {
             "type": "array",
@@ -14761,12 +15094,55 @@
             },
             "description": "Tint colour keyframes."
           },
+          "drawBelowParent": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether this object draws below its parent sprite."
+          },
+          "edgeOverlap": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "Minimum visible edge height for Line3dEx."
+          },
+          "edgeSprite": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "Optional Line3dEx edge sprite path."
+          },
+          "enableEndCap": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether the Line3dEx end cap is enabled."
+          },
+          "enableStartCap": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether the Line3dEx start cap is enabled."
+          },
           "end": {
             "type": "array",
             "items": {
               "$ref": "#/components/schemas/Keyframe3"
             },
             "description": "The line end point."
+          },
+          "endThickness": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe1"
+            },
+            "description": "Line3dEx thickness multiplier near the end."
           },
           "faces": {
             "type": "array",
@@ -14789,6 +15165,21 @@
               "type": "string"
             },
             "description": "Animation frame paths (empty = a still sprite)."
+          },
+          "has3d": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether this node carries 3D content."
+          },
+          "index": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "format": "double",
+            "description": "The node's sort key used by index sorters."
           },
           "inheritsColor": {
             "type": [
@@ -14817,6 +15208,20 @@
               "null"
             ],
             "description": "Whether the node inherits its parent's depth."
+          },
+          "isCamera": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether this node is a camera (not itself drawn)."
+          },
+          "isScene": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether this node is a scene root (not itself drawn)."
           },
           "kind": {
             "oneOf": [
@@ -14863,6 +15268,13 @@
               "$ref": "#/components/schemas/Keyframe1"
             },
             "description": "Opacity keyframes."
+          },
+          "orientedCaps": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether Line3dEx caps rotate with the line direction."
           },
           "origin": {
             "type": [
@@ -14911,6 +15323,34 @@
             ],
             "description": "The legacy orientation axis (`fixed`, `unitX`, `unitY`)."
           },
+          "rotationQuaternion": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe4"
+            },
+            "description": "Quaternion rotation keyframes `[x, y, z, w]` (replaces Euler rotation when non-empty)."
+          },
+          "rotationX": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe1"
+            },
+            "description": "Independent X-axis rotation keyframes in radians (overrides `rotation.x`)."
+          },
+          "rotationY": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe1"
+            },
+            "description": "Independent Y-axis rotation keyframes in radians (overrides `rotation.y`)."
+          },
+          "rotationZ": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe1"
+            },
+            "description": "Independent Z-axis rotation keyframes in radians (overrides `rotation.z`)."
+          },
           "scale": {
             "type": "array",
             "items": {
@@ -14923,6 +15363,17 @@
               {
                 "$ref": "#/components/schemas/Scene2dInput",
                 "description": "A 2D scene drawn in this node's local space."
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "sorter": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/SorterType",
+                "description": "The child ordering strategy used during traversal."
               },
               {
                 "type": "null"
@@ -14953,6 +15404,13 @@
               "$ref": "#/components/schemas/Keyframe3"
             },
             "description": "The line start point."
+          },
+          "startThickness": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe1"
+            },
+            "description": "Line3dEx thickness multiplier near the start."
           },
           "thickness": {
             "type": "array",
@@ -14986,6 +15444,20 @@
             },
             "description": "Mesh vertices."
           },
+          "was3d": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether this node was authored as 3D (used by sorter strategies)."
+          },
+          "withinComposition": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether this object belongs to a composition group."
+          },
           "zDepth": {
             "type": "array",
             "items": {
@@ -15002,6 +15474,7 @@
           "group",
           "sprite",
           "line",
+          "lineEx",
           "triangle",
           "mesh"
         ]
@@ -15131,6 +15604,26 @@
           }
         }
       },
+      "Object3dRotationFlipRequest": {
+        "type": "object",
+        "description": "An `Object3d.rotationFlip` request: optionally negates a state's rotation.",
+        "required": [
+          "state"
+        ],
+        "properties": {
+          "flip": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "Whether to negate the rotation."
+          },
+          "state": {
+            "$ref": "#/components/schemas/Object3dState",
+            "description": "The state to update."
+          }
+        }
+      },
       "Object3dState": {
         "type": "object",
         "description": "A sampled 3D object state.",
@@ -15140,6 +15633,8 @@
           "opacity",
           "rotationXyz",
           "zDepth",
+          "rotationBefore",
+          "time",
           "determinant"
         ],
         "properties": {
@@ -15157,9 +15652,18 @@
             "format": "double",
             "description": "The inherited opacity."
           },
+          "rotationBefore": {
+            "$ref": "#/components/schemas/Vector3",
+            "description": "Accumulated Euler rotation sampled one frame earlier (`time - 33.3`)."
+          },
           "rotationXyz": {
             "$ref": "#/components/schemas/Vector3",
             "description": "Accumulated Euler rotation in radians."
+          },
+          "time": {
+            "type": "number",
+            "format": "double",
+            "description": "The sample time in milliseconds."
           },
           "worldTransform": {
             "$ref": "#/components/schemas/Matrix4",
@@ -17068,6 +17572,17 @@
             "description": "The duration of one travel segment in milliseconds."
           }
         }
+      },
+      "SorterType": {
+        "type": "string",
+        "description": "How a 3D node's children are sorted during traversal.",
+        "enum": [
+          "default",
+          "byIndex",
+          "byIndexReversed",
+          "first2dThen3d",
+          "first3dThen2d"
+        ]
       },
       "Sprite2dInput": {
         "type": "object",
@@ -19352,6 +19867,22 @@
           "rotation": {
             "$ref": "#/components/schemas/TimelineInput",
             "description": "Additional rotation over time."
+          },
+          "rotationQuaternion": {
+            "$ref": "#/components/schemas/TimelineInput",
+            "description": "Additional quaternion rotation over time (4 components `[x, y, z, w]`)."
+          },
+          "rotationX": {
+            "$ref": "#/components/schemas/TimelineInput",
+            "description": "Additional per-axis X rotation over time (overrides `rotation.x`)."
+          },
+          "rotationY": {
+            "$ref": "#/components/schemas/TimelineInput",
+            "description": "Additional per-axis Y rotation over time (overrides `rotation.y`)."
+          },
+          "rotationZ": {
+            "$ref": "#/components/schemas/TimelineInput",
+            "description": "Additional per-axis Z rotation over time (overrides `rotation.z`)."
           },
           "scale": {
             "$ref": "#/components/schemas/TimelineInput",

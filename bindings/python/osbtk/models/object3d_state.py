@@ -33,10 +33,12 @@ class Object3dState(BaseModel):
     color: Color4 = Field(description="The inherited tint.")
     determinant: Union[StrictFloat, StrictInt] = Field(description="The world-transform determinant (negative means mirrored).")
     opacity: Union[StrictFloat, StrictInt] = Field(description="The inherited opacity.")
+    rotation_before: Vector3 = Field(description="Accumulated Euler rotation sampled one frame earlier (`time - 33.3`).", alias="rotationBefore")
     rotation_xyz: Vector3 = Field(description="Accumulated Euler rotation in radians.", alias="rotationXyz")
+    time: Union[StrictFloat, StrictInt] = Field(description="The sample time in milliseconds.")
     world_transform: Matrix4 = Field(description="The accumulated world transform.", alias="worldTransform")
     z_depth: Union[StrictFloat, StrictInt] = Field(description="Accumulated painter's-algorithm depth.", alias="zDepth")
-    __properties: ClassVar[List[str]] = ["color", "determinant", "opacity", "rotationXyz", "worldTransform", "zDepth"]
+    __properties: ClassVar[List[str]] = ["color", "determinant", "opacity", "rotationBefore", "rotationXyz", "time", "worldTransform", "zDepth"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -80,6 +82,9 @@ class Object3dState(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of color
         if self.color:
             _dict['color'] = self.color.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of rotation_before
+        if self.rotation_before:
+            _dict['rotationBefore'] = self.rotation_before.to_dict()
         # override the default output from pydantic by calling `to_dict()` of rotation_xyz
         if self.rotation_xyz:
             _dict['rotationXyz'] = self.rotation_xyz.to_dict()
@@ -101,7 +106,9 @@ class Object3dState(BaseModel):
             "color": Color4.from_dict(obj["color"]) if obj.get("color") is not None else None,
             "determinant": obj.get("determinant"),
             "opacity": obj.get("opacity"),
+            "rotationBefore": Vector3.from_dict(obj["rotationBefore"]) if obj.get("rotationBefore") is not None else None,
             "rotationXyz": Vector3.from_dict(obj["rotationXyz"]) if obj.get("rotationXyz") is not None else None,
+            "time": obj.get("time"),
             "worldTransform": Matrix4.from_dict(obj["worldTransform"]) if obj.get("worldTransform") is not None else None,
             "zDepth": obj.get("zDepth")
         })

@@ -33,9 +33,13 @@ class TransformTimeline3dInput(BaseModel):
     pivot: Optional[TimelineInput] = Field(default=None, description="Pivot offset over time.")
     position: Optional[TimelineInput] = Field(default=None, description="Position offset over time.")
     rotation: Optional[TimelineInput] = Field(default=None, description="Additional rotation over time.")
+    rotation_quaternion: Optional[TimelineInput] = Field(default=None, description="Additional quaternion rotation over time (4 components `[x, y, z, w]`).", alias="rotationQuaternion")
+    rotation_x: Optional[TimelineInput] = Field(default=None, description="Additional per-axis X rotation over time (overrides `rotation.x`).", alias="rotationX")
+    rotation_y: Optional[TimelineInput] = Field(default=None, description="Additional per-axis Y rotation over time (overrides `rotation.y`).", alias="rotationY")
+    rotation_z: Optional[TimelineInput] = Field(default=None, description="Additional per-axis Z rotation over time (overrides `rotation.z`).", alias="rotationZ")
     scale: Optional[TimelineInput] = Field(default=None, description="Additional scale over time.")
     z_depth: Optional[TimelineInput] = Field(default=None, description="Depth offset over time.", alias="zDepth")
-    __properties: ClassVar[List[str]] = ["color", "opacity", "pivot", "position", "rotation", "scale", "zDepth"]
+    __properties: ClassVar[List[str]] = ["color", "opacity", "pivot", "position", "rotation", "rotationQuaternion", "rotationX", "rotationY", "rotationZ", "scale", "zDepth"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -91,6 +95,18 @@ class TransformTimeline3dInput(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of rotation
         if self.rotation:
             _dict['rotation'] = self.rotation.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of rotation_quaternion
+        if self.rotation_quaternion:
+            _dict['rotationQuaternion'] = self.rotation_quaternion.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of rotation_x
+        if self.rotation_x:
+            _dict['rotationX'] = self.rotation_x.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of rotation_y
+        if self.rotation_y:
+            _dict['rotationY'] = self.rotation_y.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of rotation_z
+        if self.rotation_z:
+            _dict['rotationZ'] = self.rotation_z.to_dict()
         # override the default output from pydantic by calling `to_dict()` of scale
         if self.scale:
             _dict['scale'] = self.scale.to_dict()
@@ -114,6 +130,10 @@ class TransformTimeline3dInput(BaseModel):
             "pivot": TimelineInput.from_dict(obj["pivot"]) if obj.get("pivot") is not None else None,
             "position": TimelineInput.from_dict(obj["position"]) if obj.get("position") is not None else None,
             "rotation": TimelineInput.from_dict(obj["rotation"]) if obj.get("rotation") is not None else None,
+            "rotationQuaternion": TimelineInput.from_dict(obj["rotationQuaternion"]) if obj.get("rotationQuaternion") is not None else None,
+            "rotationX": TimelineInput.from_dict(obj["rotationX"]) if obj.get("rotationX") is not None else None,
+            "rotationY": TimelineInput.from_dict(obj["rotationY"]) if obj.get("rotationY") is not None else None,
+            "rotationZ": TimelineInput.from_dict(obj["rotationZ"]) if obj.get("rotationZ") is not None else None,
             "scale": TimelineInput.from_dict(obj["scale"]) if obj.get("scale") is not None else None,
             "zDepth": TimelineInput.from_dict(obj["zDepth"]) if obj.get("zDepth") is not None else None
         })

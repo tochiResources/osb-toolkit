@@ -9,6 +9,7 @@ from ..models.box2 import Box2
 from ..models.camera2d_input import Camera2dInput
 from ..models.camera3d_input import Camera3dInput
 from ..models.camera3d_kind import Camera3dKind
+from ..models.camera3d_state import Camera3dState
 from ..models.color4 import Color4
 from ..models.color_stop_input import ColorStopInput
 from ..models.command_value import CommandValue
@@ -20,9 +21,11 @@ from ..models.glyph_atlas_input import GlyphAtlasInput
 from ..models.image_options import ImageOptions
 from ..models.layer_handle import LayerHandle
 from ..models.loop_sample_input import LoopSampleInput
+from ..models.matrix4 import Matrix4
 from ..models.node2d_input import Node2dInput
 from ..models.node3d_input import Node3dInput
 from ..models.obj_parse_options_input import ObjParseOptionsInput
+from ..models.object3d_state import Object3dState
 from ..models.optimize_options_input import OptimizeOptionsInput
 from ..models.osb_layer import OsbLayer
 from ..models.osb_loop_type import OsbLoopType
@@ -123,12 +126,38 @@ class Camera3dCreateOptions:
     kind: Optional[Camera3dKind] = None
 
 @dataclass
+class Camera3dLinearizeZOptions:
+    """A `Camera3d.linearizeZ` request."""
+    # The sampled camera state.
+    camera: Camera3dState
+    # The normalized device depth.
+    z: float
+
+@dataclass
+class Camera3dOpacityAtOptions:
+    """A `Camera3d.opacityAt` request."""
+    # The sampled camera state.
+    camera: Camera3dState
+    # The projected `w` distance.
+    distance: float
+
+@dataclass
 class Camera3dStateOptions:
     """A request to sample a 3D camera."""
     # The camera to sample.
     camera: Camera3dInput
     # The sample time in milliseconds.
     time: float
+
+@dataclass
+class Camera3dToScreenSpaceOptions:
+    """A `Camera3d.toScreenSpace` request."""
+    # The sampled camera state.
+    camera: Camera3dState
+    # The world-space point to project.
+    point: Vector3
+    # The world-view-projection transform.
+    transform: Matrix4
 
 @dataclass
 class ColorOptions:
@@ -752,6 +781,34 @@ class Line3dCreateOptions:
     origin: Optional[int] = None
 
 @dataclass
+class Line3dExCreateOptions:
+    """A `Line3d.createEx` request (extended line with separate start/end thickness)."""
+    # The body texture path.
+    texturePath: str
+    # The texture size used for scale conversion.
+    bitmapSize: Optional[List[float]] = None
+    # Cap overlap distance.
+    capOverlap: Optional[float] = None
+    # Optional cap texture path.
+    capSprite: Optional[str] = None
+    # Minimum visible edge height.
+    edgeOverlap: Optional[float] = None
+    # Optional edge texture path.
+    edgeSprite: Optional[str] = None
+    # Whether the end cap is enabled.
+    enableEndCap: Optional[bool] = None
+    # Whether the start cap is enabled.
+    enableStartCap: Optional[bool] = None
+    # Initial end thickness multiplier.
+    endThickness: Optional[float] = None
+    # Whether caps rotate with the line direction.
+    orientedCaps: Optional[bool] = None
+    # The line anchor origin id (`0..8`).
+    origin: Optional[int] = None
+    # Initial start thickness multiplier.
+    startThickness: Optional[float] = None
+
+@dataclass
 class LineIntersectOptions:
     """A line-segment intersection request."""
     # The first segment's start.
@@ -852,6 +909,14 @@ class Object2dStateOptions:
     node: Node2dInput
     # The sample time in milliseconds.
     time: float
+
+@dataclass
+class Object3dRotationFlipOptions:
+    """An `Object3d.rotationFlip` request: optionally negates a state's rotation."""
+    # The state to update.
+    state: Object3dState
+    # Whether to negate the rotation.
+    flip: Optional[bool] = None
 
 @dataclass
 class Object3dStateOptions:

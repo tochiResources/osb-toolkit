@@ -23,6 +23,7 @@ const (
 	NODE3DKIND_GROUP    Node3dKind = "group"
 	NODE3DKIND_SPRITE   Node3dKind = "sprite"
 	NODE3DKIND_LINE     Node3dKind = "line"
+	NODE3DKIND_LINE_EX  Node3dKind = "lineEx"
 	NODE3DKIND_TRIANGLE Node3dKind = "triangle"
 	NODE3DKIND_MESH     Node3dKind = "mesh"
 )
@@ -32,6 +33,7 @@ var AllowedNode3dKindEnumValues = []Node3dKind{
 	"group",
 	"sprite",
 	"line",
+	"lineEx",
 	"triangle",
 	"mesh",
 }

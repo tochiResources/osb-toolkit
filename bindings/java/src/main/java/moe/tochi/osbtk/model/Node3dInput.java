@@ -33,6 +33,7 @@ import moe.tochi.osbtk.model.MeshFaceInput;
 import moe.tochi.osbtk.model.Node3dKind;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.Scene2dInput;
+import moe.tochi.osbtk.model.SorterType;
 import moe.tochi.osbtk.model.TransformTimeline3dInput;
 import moe.tochi.osbtk.model.Vector3;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -76,20 +77,65 @@ public class Node3dInput {
   @javax.annotation.Nullable
   private List<Double> bitmapSize;
 
+  public static final String SERIALIZED_NAME_CAP_OVERLAP = "capOverlap";
+  @SerializedName(SERIALIZED_NAME_CAP_OVERLAP)
+  @javax.annotation.Nullable
+  private Double capOverlap;
+
+  public static final String SERIALIZED_NAME_CAP_SPRITE = "capSprite";
+  @SerializedName(SERIALIZED_NAME_CAP_SPRITE)
+  @javax.annotation.Nullable
+  private String capSprite;
+
   public static final String SERIALIZED_NAME_CHILDREN = "children";
   @SerializedName(SERIALIZED_NAME_CHILDREN)
   @javax.annotation.Nullable
   private List<Node3dInput> children = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_CHILDREN_INHERIT_LAYER = "childrenInheritLayer";
+  @SerializedName(SERIALIZED_NAME_CHILDREN_INHERIT_LAYER)
+  @javax.annotation.Nullable
+  private Boolean childrenInheritLayer;
 
   public static final String SERIALIZED_NAME_COLOR = "color";
   @SerializedName(SERIALIZED_NAME_COLOR)
   @javax.annotation.Nullable
   private List<Keyframe4> color = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_DRAW_BELOW_PARENT = "drawBelowParent";
+  @SerializedName(SERIALIZED_NAME_DRAW_BELOW_PARENT)
+  @javax.annotation.Nullable
+  private Boolean drawBelowParent;
+
+  public static final String SERIALIZED_NAME_EDGE_OVERLAP = "edgeOverlap";
+  @SerializedName(SERIALIZED_NAME_EDGE_OVERLAP)
+  @javax.annotation.Nullable
+  private Double edgeOverlap;
+
+  public static final String SERIALIZED_NAME_EDGE_SPRITE = "edgeSprite";
+  @SerializedName(SERIALIZED_NAME_EDGE_SPRITE)
+  @javax.annotation.Nullable
+  private String edgeSprite;
+
+  public static final String SERIALIZED_NAME_ENABLE_END_CAP = "enableEndCap";
+  @SerializedName(SERIALIZED_NAME_ENABLE_END_CAP)
+  @javax.annotation.Nullable
+  private Boolean enableEndCap;
+
+  public static final String SERIALIZED_NAME_ENABLE_START_CAP = "enableStartCap";
+  @SerializedName(SERIALIZED_NAME_ENABLE_START_CAP)
+  @javax.annotation.Nullable
+  private Boolean enableStartCap;
+
   public static final String SERIALIZED_NAME_END = "end";
   @SerializedName(SERIALIZED_NAME_END)
   @javax.annotation.Nullable
   private List<Keyframe3> end = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_END_THICKNESS = "endThickness";
+  @SerializedName(SERIALIZED_NAME_END_THICKNESS)
+  @javax.annotation.Nullable
+  private List<Keyframe1> endThickness = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_FACES = "faces";
   @SerializedName(SERIALIZED_NAME_FACES)
@@ -105,6 +151,16 @@ public class Node3dInput {
   @SerializedName(SERIALIZED_NAME_FRAMES)
   @javax.annotation.Nullable
   private List<String> frames = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_HAS3D = "has3d";
+  @SerializedName(SERIALIZED_NAME_HAS3D)
+  @javax.annotation.Nullable
+  private Boolean has3d;
+
+  public static final String SERIALIZED_NAME_INDEX = "index";
+  @SerializedName(SERIALIZED_NAME_INDEX)
+  @javax.annotation.Nullable
+  private Double index;
 
   public static final String SERIALIZED_NAME_INHERITS_COLOR = "inheritsColor";
   @SerializedName(SERIALIZED_NAME_INHERITS_COLOR)
@@ -125,6 +181,16 @@ public class Node3dInput {
   @SerializedName(SERIALIZED_NAME_INHERITS_Z_DEPTH)
   @javax.annotation.Nullable
   private Boolean inheritsZDepth;
+
+  public static final String SERIALIZED_NAME_IS_CAMERA = "isCamera";
+  @SerializedName(SERIALIZED_NAME_IS_CAMERA)
+  @javax.annotation.Nullable
+  private Boolean isCamera;
+
+  public static final String SERIALIZED_NAME_IS_SCENE = "isScene";
+  @SerializedName(SERIALIZED_NAME_IS_SCENE)
+  @javax.annotation.Nullable
+  private Boolean isScene;
 
   public static final String SERIALIZED_NAME_KIND = "kind";
   @SerializedName(SERIALIZED_NAME_KIND)
@@ -150,6 +216,11 @@ public class Node3dInput {
   @SerializedName(SERIALIZED_NAME_OPACITY)
   @javax.annotation.Nullable
   private List<Keyframe1> opacity = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_ORIENTED_CAPS = "orientedCaps";
+  @SerializedName(SERIALIZED_NAME_ORIENTED_CAPS)
+  @javax.annotation.Nullable
+  private Boolean orientedCaps;
 
   public static final String SERIALIZED_NAME_ORIGIN = "origin";
   @SerializedName(SERIALIZED_NAME_ORIGIN)
@@ -181,6 +252,26 @@ public class Node3dInput {
   @javax.annotation.Nullable
   private String rotationMode;
 
+  public static final String SERIALIZED_NAME_ROTATION_QUATERNION = "rotationQuaternion";
+  @SerializedName(SERIALIZED_NAME_ROTATION_QUATERNION)
+  @javax.annotation.Nullable
+  private List<Keyframe4> rotationQuaternion = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_ROTATION_X = "rotationX";
+  @SerializedName(SERIALIZED_NAME_ROTATION_X)
+  @javax.annotation.Nullable
+  private List<Keyframe1> rotationX = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_ROTATION_Y = "rotationY";
+  @SerializedName(SERIALIZED_NAME_ROTATION_Y)
+  @javax.annotation.Nullable
+  private List<Keyframe1> rotationY = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_ROTATION_Z = "rotationZ";
+  @SerializedName(SERIALIZED_NAME_ROTATION_Z)
+  @javax.annotation.Nullable
+  private List<Keyframe1> rotationZ = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_SCALE = "scale";
   @SerializedName(SERIALIZED_NAME_SCALE)
   @javax.annotation.Nullable
@@ -190,6 +281,11 @@ public class Node3dInput {
   @SerializedName(SERIALIZED_NAME_SCENE2D)
   @javax.annotation.Nullable
   private Scene2dInput scene2d;
+
+  public static final String SERIALIZED_NAME_SORTER = "sorter";
+  @SerializedName(SERIALIZED_NAME_SORTER)
+  @javax.annotation.Nullable
+  private SorterType sorter;
 
   public static final String SERIALIZED_NAME_SPRITE = "sprite";
   @SerializedName(SERIALIZED_NAME_SPRITE)
@@ -211,6 +307,11 @@ public class Node3dInput {
   @javax.annotation.Nullable
   private List<Keyframe3> start = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_START_THICKNESS = "startThickness";
+  @SerializedName(SERIALIZED_NAME_START_THICKNESS)
+  @javax.annotation.Nullable
+  private List<Keyframe1> startThickness = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_THICKNESS = "thickness";
   @SerializedName(SERIALIZED_NAME_THICKNESS)
   @javax.annotation.Nullable
@@ -230,6 +331,16 @@ public class Node3dInput {
   @SerializedName(SERIALIZED_NAME_VERTICES)
   @javax.annotation.Nullable
   private List<Vector3> vertices = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_WAS3D = "was3d";
+  @SerializedName(SERIALIZED_NAME_WAS3D)
+  @javax.annotation.Nullable
+  private Boolean was3d;
+
+  public static final String SERIALIZED_NAME_WITHIN_COMPOSITION = "withinComposition";
+  @SerializedName(SERIALIZED_NAME_WITHIN_COMPOSITION)
+  @javax.annotation.Nullable
+  private Boolean withinComposition;
 
   public static final String SERIALIZED_NAME_Z_DEPTH = "zDepth";
   @SerializedName(SERIALIZED_NAME_Z_DEPTH)
@@ -285,6 +396,44 @@ public class Node3dInput {
   }
 
 
+  public Node3dInput capOverlap(@javax.annotation.Nullable Double capOverlap) {
+    this.capOverlap = capOverlap;
+    return this;
+  }
+
+  /**
+   * Cap overlap distance for Line3dEx.
+   * @return capOverlap
+   */
+  @javax.annotation.Nullable
+  public Double getCapOverlap() {
+    return capOverlap;
+  }
+
+  public void setCapOverlap(@javax.annotation.Nullable Double capOverlap) {
+    this.capOverlap = capOverlap;
+  }
+
+
+  public Node3dInput capSprite(@javax.annotation.Nullable String capSprite) {
+    this.capSprite = capSprite;
+    return this;
+  }
+
+  /**
+   * Optional Line3dEx cap sprite path.
+   * @return capSprite
+   */
+  @javax.annotation.Nullable
+  public String getCapSprite() {
+    return capSprite;
+  }
+
+  public void setCapSprite(@javax.annotation.Nullable String capSprite) {
+    this.capSprite = capSprite;
+  }
+
+
   public Node3dInput children(@javax.annotation.Nullable List<Node3dInput> children) {
     this.children = children;
     return this;
@@ -309,6 +458,25 @@ public class Node3dInput {
 
   public void setChildren(@javax.annotation.Nullable List<Node3dInput> children) {
     this.children = children;
+  }
+
+
+  public Node3dInput childrenInheritLayer(@javax.annotation.Nullable Boolean childrenInheritLayer) {
+    this.childrenInheritLayer = childrenInheritLayer;
+    return this;
+  }
+
+  /**
+   * Whether this object&#39;s children inherit its osu! layer.
+   * @return childrenInheritLayer
+   */
+  @javax.annotation.Nullable
+  public Boolean getChildrenInheritLayer() {
+    return childrenInheritLayer;
+  }
+
+  public void setChildrenInheritLayer(@javax.annotation.Nullable Boolean childrenInheritLayer) {
+    this.childrenInheritLayer = childrenInheritLayer;
   }
 
 
@@ -339,6 +507,101 @@ public class Node3dInput {
   }
 
 
+  public Node3dInput drawBelowParent(@javax.annotation.Nullable Boolean drawBelowParent) {
+    this.drawBelowParent = drawBelowParent;
+    return this;
+  }
+
+  /**
+   * Whether this object draws below its parent sprite.
+   * @return drawBelowParent
+   */
+  @javax.annotation.Nullable
+  public Boolean getDrawBelowParent() {
+    return drawBelowParent;
+  }
+
+  public void setDrawBelowParent(@javax.annotation.Nullable Boolean drawBelowParent) {
+    this.drawBelowParent = drawBelowParent;
+  }
+
+
+  public Node3dInput edgeOverlap(@javax.annotation.Nullable Double edgeOverlap) {
+    this.edgeOverlap = edgeOverlap;
+    return this;
+  }
+
+  /**
+   * Minimum visible edge height for Line3dEx.
+   * @return edgeOverlap
+   */
+  @javax.annotation.Nullable
+  public Double getEdgeOverlap() {
+    return edgeOverlap;
+  }
+
+  public void setEdgeOverlap(@javax.annotation.Nullable Double edgeOverlap) {
+    this.edgeOverlap = edgeOverlap;
+  }
+
+
+  public Node3dInput edgeSprite(@javax.annotation.Nullable String edgeSprite) {
+    this.edgeSprite = edgeSprite;
+    return this;
+  }
+
+  /**
+   * Optional Line3dEx edge sprite path.
+   * @return edgeSprite
+   */
+  @javax.annotation.Nullable
+  public String getEdgeSprite() {
+    return edgeSprite;
+  }
+
+  public void setEdgeSprite(@javax.annotation.Nullable String edgeSprite) {
+    this.edgeSprite = edgeSprite;
+  }
+
+
+  public Node3dInput enableEndCap(@javax.annotation.Nullable Boolean enableEndCap) {
+    this.enableEndCap = enableEndCap;
+    return this;
+  }
+
+  /**
+   * Whether the Line3dEx end cap is enabled.
+   * @return enableEndCap
+   */
+  @javax.annotation.Nullable
+  public Boolean getEnableEndCap() {
+    return enableEndCap;
+  }
+
+  public void setEnableEndCap(@javax.annotation.Nullable Boolean enableEndCap) {
+    this.enableEndCap = enableEndCap;
+  }
+
+
+  public Node3dInput enableStartCap(@javax.annotation.Nullable Boolean enableStartCap) {
+    this.enableStartCap = enableStartCap;
+    return this;
+  }
+
+  /**
+   * Whether the Line3dEx start cap is enabled.
+   * @return enableStartCap
+   */
+  @javax.annotation.Nullable
+  public Boolean getEnableStartCap() {
+    return enableStartCap;
+  }
+
+  public void setEnableStartCap(@javax.annotation.Nullable Boolean enableStartCap) {
+    this.enableStartCap = enableStartCap;
+  }
+
+
   public Node3dInput end(@javax.annotation.Nullable List<Keyframe3> end) {
     this.end = end;
     return this;
@@ -363,6 +626,33 @@ public class Node3dInput {
 
   public void setEnd(@javax.annotation.Nullable List<Keyframe3> end) {
     this.end = end;
+  }
+
+
+  public Node3dInput endThickness(@javax.annotation.Nullable List<Keyframe1> endThickness) {
+    this.endThickness = endThickness;
+    return this;
+  }
+
+  public Node3dInput addEndThicknessItem(Keyframe1 endThicknessItem) {
+    if (this.endThickness == null) {
+      this.endThickness = new ArrayList<>();
+    }
+    this.endThickness.add(endThicknessItem);
+    return this;
+  }
+
+  /**
+   * Line3dEx thickness multiplier near the end.
+   * @return endThickness
+   */
+  @javax.annotation.Nullable
+  public List<Keyframe1> getEndThickness() {
+    return endThickness;
+  }
+
+  public void setEndThickness(@javax.annotation.Nullable List<Keyframe1> endThickness) {
+    this.endThickness = endThickness;
   }
 
 
@@ -439,6 +729,44 @@ public class Node3dInput {
   }
 
 
+  public Node3dInput has3d(@javax.annotation.Nullable Boolean has3d) {
+    this.has3d = has3d;
+    return this;
+  }
+
+  /**
+   * Whether this node carries 3D content.
+   * @return has3d
+   */
+  @javax.annotation.Nullable
+  public Boolean getHas3d() {
+    return has3d;
+  }
+
+  public void setHas3d(@javax.annotation.Nullable Boolean has3d) {
+    this.has3d = has3d;
+  }
+
+
+  public Node3dInput index(@javax.annotation.Nullable Double index) {
+    this.index = index;
+    return this;
+  }
+
+  /**
+   * The node&#39;s sort key used by index sorters.
+   * @return index
+   */
+  @javax.annotation.Nullable
+  public Double getIndex() {
+    return index;
+  }
+
+  public void setIndex(@javax.annotation.Nullable Double index) {
+    this.index = index;
+  }
+
+
   public Node3dInput inheritsColor(@javax.annotation.Nullable Boolean inheritsColor) {
     this.inheritsColor = inheritsColor;
     return this;
@@ -512,6 +840,44 @@ public class Node3dInput {
 
   public void setInheritsZDepth(@javax.annotation.Nullable Boolean inheritsZDepth) {
     this.inheritsZDepth = inheritsZDepth;
+  }
+
+
+  public Node3dInput isCamera(@javax.annotation.Nullable Boolean isCamera) {
+    this.isCamera = isCamera;
+    return this;
+  }
+
+  /**
+   * Whether this node is a camera (not itself drawn).
+   * @return isCamera
+   */
+  @javax.annotation.Nullable
+  public Boolean getIsCamera() {
+    return isCamera;
+  }
+
+  public void setIsCamera(@javax.annotation.Nullable Boolean isCamera) {
+    this.isCamera = isCamera;
+  }
+
+
+  public Node3dInput isScene(@javax.annotation.Nullable Boolean isScene) {
+    this.isScene = isScene;
+    return this;
+  }
+
+  /**
+   * Whether this node is a scene root (not itself drawn).
+   * @return isScene
+   */
+  @javax.annotation.Nullable
+  public Boolean getIsScene() {
+    return isScene;
+  }
+
+  public void setIsScene(@javax.annotation.Nullable Boolean isScene) {
+    this.isScene = isScene;
   }
 
 
@@ -623,6 +989,25 @@ public class Node3dInput {
 
   public void setOpacity(@javax.annotation.Nullable List<Keyframe1> opacity) {
     this.opacity = opacity;
+  }
+
+
+  public Node3dInput orientedCaps(@javax.annotation.Nullable Boolean orientedCaps) {
+    this.orientedCaps = orientedCaps;
+    return this;
+  }
+
+  /**
+   * Whether Line3dEx caps rotate with the line direction.
+   * @return orientedCaps
+   */
+  @javax.annotation.Nullable
+  public Boolean getOrientedCaps() {
+    return orientedCaps;
+  }
+
+  public void setOrientedCaps(@javax.annotation.Nullable Boolean orientedCaps) {
+    this.orientedCaps = orientedCaps;
   }
 
 
@@ -773,6 +1158,114 @@ public class Node3dInput {
   }
 
 
+  public Node3dInput rotationQuaternion(@javax.annotation.Nullable List<Keyframe4> rotationQuaternion) {
+    this.rotationQuaternion = rotationQuaternion;
+    return this;
+  }
+
+  public Node3dInput addRotationQuaternionItem(Keyframe4 rotationQuaternionItem) {
+    if (this.rotationQuaternion == null) {
+      this.rotationQuaternion = new ArrayList<>();
+    }
+    this.rotationQuaternion.add(rotationQuaternionItem);
+    return this;
+  }
+
+  /**
+   * Quaternion rotation keyframes &#x60;[x, y, z, w]&#x60; (replaces Euler rotation when non-empty).
+   * @return rotationQuaternion
+   */
+  @javax.annotation.Nullable
+  public List<Keyframe4> getRotationQuaternion() {
+    return rotationQuaternion;
+  }
+
+  public void setRotationQuaternion(@javax.annotation.Nullable List<Keyframe4> rotationQuaternion) {
+    this.rotationQuaternion = rotationQuaternion;
+  }
+
+
+  public Node3dInput rotationX(@javax.annotation.Nullable List<Keyframe1> rotationX) {
+    this.rotationX = rotationX;
+    return this;
+  }
+
+  public Node3dInput addRotationXItem(Keyframe1 rotationXItem) {
+    if (this.rotationX == null) {
+      this.rotationX = new ArrayList<>();
+    }
+    this.rotationX.add(rotationXItem);
+    return this;
+  }
+
+  /**
+   * Independent X-axis rotation keyframes in radians (overrides &#x60;rotation.x&#x60;).
+   * @return rotationX
+   */
+  @javax.annotation.Nullable
+  public List<Keyframe1> getRotationX() {
+    return rotationX;
+  }
+
+  public void setRotationX(@javax.annotation.Nullable List<Keyframe1> rotationX) {
+    this.rotationX = rotationX;
+  }
+
+
+  public Node3dInput rotationY(@javax.annotation.Nullable List<Keyframe1> rotationY) {
+    this.rotationY = rotationY;
+    return this;
+  }
+
+  public Node3dInput addRotationYItem(Keyframe1 rotationYItem) {
+    if (this.rotationY == null) {
+      this.rotationY = new ArrayList<>();
+    }
+    this.rotationY.add(rotationYItem);
+    return this;
+  }
+
+  /**
+   * Independent Y-axis rotation keyframes in radians (overrides &#x60;rotation.y&#x60;).
+   * @return rotationY
+   */
+  @javax.annotation.Nullable
+  public List<Keyframe1> getRotationY() {
+    return rotationY;
+  }
+
+  public void setRotationY(@javax.annotation.Nullable List<Keyframe1> rotationY) {
+    this.rotationY = rotationY;
+  }
+
+
+  public Node3dInput rotationZ(@javax.annotation.Nullable List<Keyframe1> rotationZ) {
+    this.rotationZ = rotationZ;
+    return this;
+  }
+
+  public Node3dInput addRotationZItem(Keyframe1 rotationZItem) {
+    if (this.rotationZ == null) {
+      this.rotationZ = new ArrayList<>();
+    }
+    this.rotationZ.add(rotationZItem);
+    return this;
+  }
+
+  /**
+   * Independent Z-axis rotation keyframes in radians (overrides &#x60;rotation.z&#x60;).
+   * @return rotationZ
+   */
+  @javax.annotation.Nullable
+  public List<Keyframe1> getRotationZ() {
+    return rotationZ;
+  }
+
+  public void setRotationZ(@javax.annotation.Nullable List<Keyframe1> rotationZ) {
+    this.rotationZ = rotationZ;
+  }
+
+
   public Node3dInput scale(@javax.annotation.Nullable List<Keyframe3> scale) {
     this.scale = scale;
     return this;
@@ -816,6 +1309,25 @@ public class Node3dInput {
 
   public void setScene2d(@javax.annotation.Nullable Scene2dInput scene2d) {
     this.scene2d = scene2d;
+  }
+
+
+  public Node3dInput sorter(@javax.annotation.Nullable SorterType sorter) {
+    this.sorter = sorter;
+    return this;
+  }
+
+  /**
+   * The child ordering strategy used during traversal.
+   * @return sorter
+   */
+  @javax.annotation.Nullable
+  public SorterType getSorter() {
+    return sorter;
+  }
+
+  public void setSorter(@javax.annotation.Nullable SorterType sorter) {
+    this.sorter = sorter;
   }
 
 
@@ -919,6 +1431,33 @@ public class Node3dInput {
   }
 
 
+  public Node3dInput startThickness(@javax.annotation.Nullable List<Keyframe1> startThickness) {
+    this.startThickness = startThickness;
+    return this;
+  }
+
+  public Node3dInput addStartThicknessItem(Keyframe1 startThicknessItem) {
+    if (this.startThickness == null) {
+      this.startThickness = new ArrayList<>();
+    }
+    this.startThickness.add(startThicknessItem);
+    return this;
+  }
+
+  /**
+   * Line3dEx thickness multiplier near the start.
+   * @return startThickness
+   */
+  @javax.annotation.Nullable
+  public List<Keyframe1> getStartThickness() {
+    return startThickness;
+  }
+
+  public void setStartThickness(@javax.annotation.Nullable List<Keyframe1> startThickness) {
+    this.startThickness = startThickness;
+  }
+
+
   public Node3dInput thickness(@javax.annotation.Nullable List<Keyframe1> thickness) {
     this.thickness = thickness;
     return this;
@@ -1011,6 +1550,44 @@ public class Node3dInput {
   }
 
 
+  public Node3dInput was3d(@javax.annotation.Nullable Boolean was3d) {
+    this.was3d = was3d;
+    return this;
+  }
+
+  /**
+   * Whether this node was authored as 3D (used by sorter strategies).
+   * @return was3d
+   */
+  @javax.annotation.Nullable
+  public Boolean getWas3d() {
+    return was3d;
+  }
+
+  public void setWas3d(@javax.annotation.Nullable Boolean was3d) {
+    this.was3d = was3d;
+  }
+
+
+  public Node3dInput withinComposition(@javax.annotation.Nullable Boolean withinComposition) {
+    this.withinComposition = withinComposition;
+    return this;
+  }
+
+  /**
+   * Whether this object belongs to a composition group.
+   * @return withinComposition
+   */
+  @javax.annotation.Nullable
+  public Boolean getWithinComposition() {
+    return withinComposition;
+  }
+
+  public void setWithinComposition(@javax.annotation.Nullable Boolean withinComposition) {
+    this.withinComposition = withinComposition;
+  }
+
+
   public Node3dInput zDepth(@javax.annotation.Nullable List<Keyframe1> zDepth) {
     this.zDepth = zDepth;
     return this;
@@ -1050,37 +1627,59 @@ public class Node3dInput {
     Node3dInput node3dInput = (Node3dInput) o;
     return Objects.equals(this.additive, node3dInput.additive) &&
         Objects.equals(this.bitmapSize, node3dInput.bitmapSize) &&
+        Objects.equals(this.capOverlap, node3dInput.capOverlap) &&
+        Objects.equals(this.capSprite, node3dInput.capSprite) &&
         Objects.equals(this.children, node3dInput.children) &&
+        Objects.equals(this.childrenInheritLayer, node3dInput.childrenInheritLayer) &&
         Objects.equals(this.color, node3dInput.color) &&
+        Objects.equals(this.drawBelowParent, node3dInput.drawBelowParent) &&
+        Objects.equals(this.edgeOverlap, node3dInput.edgeOverlap) &&
+        Objects.equals(this.edgeSprite, node3dInput.edgeSprite) &&
+        Objects.equals(this.enableEndCap, node3dInput.enableEndCap) &&
+        Objects.equals(this.enableStartCap, node3dInput.enableStartCap) &&
         Objects.equals(this.end, node3dInput.end) &&
+        Objects.equals(this.endThickness, node3dInput.endThickness) &&
         Objects.equals(this.faces, node3dInput.faces) &&
         Objects.equals(this.frameDelay, node3dInput.frameDelay) &&
         Objects.equals(this.frames, node3dInput.frames) &&
+        Objects.equals(this.has3d, node3dInput.has3d) &&
+        Objects.equals(this.index, node3dInput.index) &&
         Objects.equals(this.inheritsColor, node3dInput.inheritsColor) &&
         Objects.equals(this.inheritsOpacity, node3dInput.inheritsOpacity) &&
         Objects.equals(this.inheritsRotation, node3dInput.inheritsRotation) &&
         Objects.equals(this.inheritsZDepth, node3dInput.inheritsZDepth) &&
+        Objects.equals(this.isCamera, node3dInput.isCamera) &&
+        Objects.equals(this.isScene, node3dInput.isScene) &&
         Objects.equals(this.kind, node3dInput.kind) &&
         Objects.equals(this.layer, node3dInput.layer) &&
         Objects.equals(this.materials, node3dInput.materials) &&
         Objects.equals(this.name, node3dInput.name) &&
         Objects.equals(this.opacity, node3dInput.opacity) &&
+        Objects.equals(this.orientedCaps, node3dInput.orientedCaps) &&
         Objects.equals(this.origin, node3dInput.origin) &&
         Objects.equals(this.pivot, node3dInput.pivot) &&
         Objects.equals(this.points, node3dInput.points) &&
         Objects.equals(this.position, node3dInput.position) &&
         Objects.equals(this.rotation, node3dInput.rotation) &&
         Objects.equals(this.rotationMode, node3dInput.rotationMode) &&
+        Objects.equals(this.rotationQuaternion, node3dInput.rotationQuaternion) &&
+        Objects.equals(this.rotationX, node3dInput.rotationX) &&
+        Objects.equals(this.rotationY, node3dInput.rotationY) &&
+        Objects.equals(this.rotationZ, node3dInput.rotationZ) &&
         Objects.equals(this.scale, node3dInput.scale) &&
         Objects.equals(this.scene2d, node3dInput.scene2d) &&
+        Objects.equals(this.sorter, node3dInput.sorter) &&
         Objects.equals(this.sprite, node3dInput.sprite) &&
         Objects.equals(this.spriteRotation, node3dInput.spriteRotation) &&
         Objects.equals(this.spriteScale, node3dInput.spriteScale) &&
         Objects.equals(this.start, node3dInput.start) &&
+        Objects.equals(this.startThickness, node3dInput.startThickness) &&
         Objects.equals(this.thickness, node3dInput.thickness) &&
         Objects.equals(this.timeline, node3dInput.timeline) &&
         Objects.equals(this.useDistanceFade, node3dInput.useDistanceFade) &&
         Objects.equals(this.vertices, node3dInput.vertices) &&
+        Objects.equals(this.was3d, node3dInput.was3d) &&
+        Objects.equals(this.withinComposition, node3dInput.withinComposition) &&
         Objects.equals(this.zDepth, node3dInput.zDepth);
   }
 
@@ -1090,7 +1689,7 @@ public class Node3dInput {
 
   @Override
   public int hashCode() {
-    return Objects.hash(additive, bitmapSize, children, color, end, faces, frameDelay, frames, inheritsColor, inheritsOpacity, inheritsRotation, inheritsZDepth, kind, layer, materials, name, opacity, origin, pivot, points, position, rotation, rotationMode, scale, scene2d, sprite, spriteRotation, spriteScale, start, thickness, timeline, useDistanceFade, vertices, zDepth);
+    return Objects.hash(additive, bitmapSize, capOverlap, capSprite, children, childrenInheritLayer, color, drawBelowParent, edgeOverlap, edgeSprite, enableEndCap, enableStartCap, end, endThickness, faces, frameDelay, frames, has3d, index, inheritsColor, inheritsOpacity, inheritsRotation, inheritsZDepth, isCamera, isScene, kind, layer, materials, name, opacity, orientedCaps, origin, pivot, points, position, rotation, rotationMode, rotationQuaternion, rotationX, rotationY, rotationZ, scale, scene2d, sorter, sprite, spriteRotation, spriteScale, start, startThickness, thickness, timeline, useDistanceFade, vertices, was3d, withinComposition, zDepth);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1106,37 +1705,59 @@ public class Node3dInput {
     sb.append("class Node3dInput {\n");
     sb.append("    additive: ").append(toIndentedString(additive)).append("\n");
     sb.append("    bitmapSize: ").append(toIndentedString(bitmapSize)).append("\n");
+    sb.append("    capOverlap: ").append(toIndentedString(capOverlap)).append("\n");
+    sb.append("    capSprite: ").append(toIndentedString(capSprite)).append("\n");
     sb.append("    children: ").append(toIndentedString(children)).append("\n");
+    sb.append("    childrenInheritLayer: ").append(toIndentedString(childrenInheritLayer)).append("\n");
     sb.append("    color: ").append(toIndentedString(color)).append("\n");
+    sb.append("    drawBelowParent: ").append(toIndentedString(drawBelowParent)).append("\n");
+    sb.append("    edgeOverlap: ").append(toIndentedString(edgeOverlap)).append("\n");
+    sb.append("    edgeSprite: ").append(toIndentedString(edgeSprite)).append("\n");
+    sb.append("    enableEndCap: ").append(toIndentedString(enableEndCap)).append("\n");
+    sb.append("    enableStartCap: ").append(toIndentedString(enableStartCap)).append("\n");
     sb.append("    end: ").append(toIndentedString(end)).append("\n");
+    sb.append("    endThickness: ").append(toIndentedString(endThickness)).append("\n");
     sb.append("    faces: ").append(toIndentedString(faces)).append("\n");
     sb.append("    frameDelay: ").append(toIndentedString(frameDelay)).append("\n");
     sb.append("    frames: ").append(toIndentedString(frames)).append("\n");
+    sb.append("    has3d: ").append(toIndentedString(has3d)).append("\n");
+    sb.append("    index: ").append(toIndentedString(index)).append("\n");
     sb.append("    inheritsColor: ").append(toIndentedString(inheritsColor)).append("\n");
     sb.append("    inheritsOpacity: ").append(toIndentedString(inheritsOpacity)).append("\n");
     sb.append("    inheritsRotation: ").append(toIndentedString(inheritsRotation)).append("\n");
     sb.append("    inheritsZDepth: ").append(toIndentedString(inheritsZDepth)).append("\n");
+    sb.append("    isCamera: ").append(toIndentedString(isCamera)).append("\n");
+    sb.append("    isScene: ").append(toIndentedString(isScene)).append("\n");
     sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
     sb.append("    layer: ").append(toIndentedString(layer)).append("\n");
     sb.append("    materials: ").append(toIndentedString(materials)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    opacity: ").append(toIndentedString(opacity)).append("\n");
+    sb.append("    orientedCaps: ").append(toIndentedString(orientedCaps)).append("\n");
     sb.append("    origin: ").append(toIndentedString(origin)).append("\n");
     sb.append("    pivot: ").append(toIndentedString(pivot)).append("\n");
     sb.append("    points: ").append(toIndentedString(points)).append("\n");
     sb.append("    position: ").append(toIndentedString(position)).append("\n");
     sb.append("    rotation: ").append(toIndentedString(rotation)).append("\n");
     sb.append("    rotationMode: ").append(toIndentedString(rotationMode)).append("\n");
+    sb.append("    rotationQuaternion: ").append(toIndentedString(rotationQuaternion)).append("\n");
+    sb.append("    rotationX: ").append(toIndentedString(rotationX)).append("\n");
+    sb.append("    rotationY: ").append(toIndentedString(rotationY)).append("\n");
+    sb.append("    rotationZ: ").append(toIndentedString(rotationZ)).append("\n");
     sb.append("    scale: ").append(toIndentedString(scale)).append("\n");
     sb.append("    scene2d: ").append(toIndentedString(scene2d)).append("\n");
+    sb.append("    sorter: ").append(toIndentedString(sorter)).append("\n");
     sb.append("    sprite: ").append(toIndentedString(sprite)).append("\n");
     sb.append("    spriteRotation: ").append(toIndentedString(spriteRotation)).append("\n");
     sb.append("    spriteScale: ").append(toIndentedString(spriteScale)).append("\n");
     sb.append("    start: ").append(toIndentedString(start)).append("\n");
+    sb.append("    startThickness: ").append(toIndentedString(startThickness)).append("\n");
     sb.append("    thickness: ").append(toIndentedString(thickness)).append("\n");
     sb.append("    timeline: ").append(toIndentedString(timeline)).append("\n");
     sb.append("    useDistanceFade: ").append(toIndentedString(useDistanceFade)).append("\n");
     sb.append("    vertices: ").append(toIndentedString(vertices)).append("\n");
+    sb.append("    was3d: ").append(toIndentedString(was3d)).append("\n");
+    sb.append("    withinComposition: ").append(toIndentedString(withinComposition)).append("\n");
     sb.append("    zDepth: ").append(toIndentedString(zDepth)).append("\n");
     sb.append("}");
     return sb.toString();
@@ -1156,7 +1777,7 @@ public class Node3dInput {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("additive", "bitmapSize", "children", "color", "end", "faces", "frameDelay", "frames", "inheritsColor", "inheritsOpacity", "inheritsRotation", "inheritsZDepth", "kind", "layer", "materials", "name", "opacity", "origin", "pivot", "points", "position", "rotation", "rotationMode", "scale", "scene2d", "sprite", "spriteRotation", "spriteScale", "start", "thickness", "timeline", "useDistanceFade", "vertices", "zDepth"));
+    openapiFields = new HashSet<String>(Arrays.asList("additive", "bitmapSize", "capOverlap", "capSprite", "children", "childrenInheritLayer", "color", "drawBelowParent", "edgeOverlap", "edgeSprite", "enableEndCap", "enableStartCap", "end", "endThickness", "faces", "frameDelay", "frames", "has3d", "index", "inheritsColor", "inheritsOpacity", "inheritsRotation", "inheritsZDepth", "isCamera", "isScene", "kind", "layer", "materials", "name", "opacity", "orientedCaps", "origin", "pivot", "points", "position", "rotation", "rotationMode", "rotationQuaternion", "rotationX", "rotationY", "rotationZ", "scale", "scene2d", "sorter", "sprite", "spriteRotation", "spriteScale", "start", "startThickness", "thickness", "timeline", "useDistanceFade", "vertices", "was3d", "withinComposition", "zDepth"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -1187,6 +1808,9 @@ public class Node3dInput {
       if (jsonObj.get("bitmapSize") != null && !jsonObj.get("bitmapSize").isJsonNull() && !jsonObj.get("bitmapSize").isJsonArray()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `bitmapSize` to be an array in the JSON string but got `%s`", jsonObj.get("bitmapSize").toString()));
       }
+      if ((jsonObj.get("capSprite") != null && !jsonObj.get("capSprite").isJsonNull()) && !jsonObj.get("capSprite").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `capSprite` to be a primitive type in the JSON string but got `%s`", jsonObj.get("capSprite").toString()));
+      }
       if (jsonObj.get("children") != null && !jsonObj.get("children").isJsonNull()) {
         JsonArray jsonArraychildren = jsonObj.getAsJsonArray("children");
         if (jsonArraychildren != null) {
@@ -1215,6 +1839,9 @@ public class Node3dInput {
           };
         }
       }
+      if ((jsonObj.get("edgeSprite") != null && !jsonObj.get("edgeSprite").isJsonNull()) && !jsonObj.get("edgeSprite").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `edgeSprite` to be a primitive type in the JSON string but got `%s`", jsonObj.get("edgeSprite").toString()));
+      }
       if (jsonObj.get("end") != null && !jsonObj.get("end").isJsonNull()) {
         JsonArray jsonArrayend = jsonObj.getAsJsonArray("end");
         if (jsonArrayend != null) {
@@ -1226,6 +1853,20 @@ public class Node3dInput {
           // validate the optional field `end` (array)
           for (int i = 0; i < jsonArrayend.size(); i++) {
             Keyframe3.validateJsonElement(jsonArrayend.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("endThickness") != null && !jsonObj.get("endThickness").isJsonNull()) {
+        JsonArray jsonArrayendThickness = jsonObj.getAsJsonArray("endThickness");
+        if (jsonArrayendThickness != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("endThickness").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `endThickness` to be an array in the JSON string but got `%s`", jsonObj.get("endThickness").toString()));
+          }
+
+          // validate the optional field `endThickness` (array)
+          for (int i = 0; i < jsonArrayendThickness.size(); i++) {
+            Keyframe1.validateJsonElement(jsonArrayendThickness.get(i));
           };
         }
       }
@@ -1321,6 +1962,62 @@ public class Node3dInput {
       if ((jsonObj.get("rotationMode") != null && !jsonObj.get("rotationMode").isJsonNull()) && !jsonObj.get("rotationMode").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `rotationMode` to be a primitive type in the JSON string but got `%s`", jsonObj.get("rotationMode").toString()));
       }
+      if (jsonObj.get("rotationQuaternion") != null && !jsonObj.get("rotationQuaternion").isJsonNull()) {
+        JsonArray jsonArrayrotationQuaternion = jsonObj.getAsJsonArray("rotationQuaternion");
+        if (jsonArrayrotationQuaternion != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("rotationQuaternion").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `rotationQuaternion` to be an array in the JSON string but got `%s`", jsonObj.get("rotationQuaternion").toString()));
+          }
+
+          // validate the optional field `rotationQuaternion` (array)
+          for (int i = 0; i < jsonArrayrotationQuaternion.size(); i++) {
+            Keyframe4.validateJsonElement(jsonArrayrotationQuaternion.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("rotationX") != null && !jsonObj.get("rotationX").isJsonNull()) {
+        JsonArray jsonArrayrotationX = jsonObj.getAsJsonArray("rotationX");
+        if (jsonArrayrotationX != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("rotationX").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `rotationX` to be an array in the JSON string but got `%s`", jsonObj.get("rotationX").toString()));
+          }
+
+          // validate the optional field `rotationX` (array)
+          for (int i = 0; i < jsonArrayrotationX.size(); i++) {
+            Keyframe1.validateJsonElement(jsonArrayrotationX.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("rotationY") != null && !jsonObj.get("rotationY").isJsonNull()) {
+        JsonArray jsonArrayrotationY = jsonObj.getAsJsonArray("rotationY");
+        if (jsonArrayrotationY != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("rotationY").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `rotationY` to be an array in the JSON string but got `%s`", jsonObj.get("rotationY").toString()));
+          }
+
+          // validate the optional field `rotationY` (array)
+          for (int i = 0; i < jsonArrayrotationY.size(); i++) {
+            Keyframe1.validateJsonElement(jsonArrayrotationY.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("rotationZ") != null && !jsonObj.get("rotationZ").isJsonNull()) {
+        JsonArray jsonArrayrotationZ = jsonObj.getAsJsonArray("rotationZ");
+        if (jsonArrayrotationZ != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("rotationZ").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `rotationZ` to be an array in the JSON string but got `%s`", jsonObj.get("rotationZ").toString()));
+          }
+
+          // validate the optional field `rotationZ` (array)
+          for (int i = 0; i < jsonArrayrotationZ.size(); i++) {
+            Keyframe1.validateJsonElement(jsonArrayrotationZ.get(i));
+          };
+        }
+      }
       if (jsonObj.get("scale") != null && !jsonObj.get("scale").isJsonNull()) {
         JsonArray jsonArrayscale = jsonObj.getAsJsonArray("scale");
         if (jsonArrayscale != null) {
@@ -1338,6 +2035,10 @@ public class Node3dInput {
       // validate the optional field `scene2d`
       if (jsonObj.get("scene2d") != null && !jsonObj.get("scene2d").isJsonNull()) {
         Scene2dInput.validateJsonElement(jsonObj.get("scene2d"));
+      }
+      // validate the optional field `sorter`
+      if (jsonObj.get("sorter") != null && !jsonObj.get("sorter").isJsonNull()) {
+        SorterType.validateJsonElement(jsonObj.get("sorter"));
       }
       if ((jsonObj.get("sprite") != null && !jsonObj.get("sprite").isJsonNull()) && !jsonObj.get("sprite").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `sprite` to be a primitive type in the JSON string but got `%s`", jsonObj.get("sprite").toString()));
@@ -1381,6 +2082,20 @@ public class Node3dInput {
           // validate the optional field `start` (array)
           for (int i = 0; i < jsonArraystart.size(); i++) {
             Keyframe3.validateJsonElement(jsonArraystart.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("startThickness") != null && !jsonObj.get("startThickness").isJsonNull()) {
+        JsonArray jsonArraystartThickness = jsonObj.getAsJsonArray("startThickness");
+        if (jsonArraystartThickness != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("startThickness").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `startThickness` to be an array in the JSON string but got `%s`", jsonObj.get("startThickness").toString()));
+          }
+
+          // validate the optional field `startThickness` (array)
+          for (int i = 0; i < jsonArraystartThickness.size(); i++) {
+            Keyframe1.validateJsonElement(jsonArraystartThickness.get(i));
           };
         }
       }

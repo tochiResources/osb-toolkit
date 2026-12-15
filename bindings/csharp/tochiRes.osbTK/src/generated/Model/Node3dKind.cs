@@ -54,16 +54,22 @@ namespace tochiRes.osbTK.Model
         Line = 3,
 
         /// <summary>
+        /// Enum LineEx for value: lineEx
+        /// </summary>
+        [EnumMember(Value = "lineEx")]
+        LineEx = 4,
+
+        /// <summary>
         /// Enum Triangle for value: triangle
         /// </summary>
         [EnumMember(Value = "triangle")]
-        Triangle = 4,
+        Triangle = 5,
 
         /// <summary>
         /// Enum Mesh for value: mesh
         /// </summary>
         [EnumMember(Value = "mesh")]
-        Mesh = 5
+        Mesh = 6
     }
 
 }

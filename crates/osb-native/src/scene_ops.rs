@@ -1,14 +1,16 @@
 //! Scene/object value operations and the generator's scene factories.
 
 use osb_api::scene_ops::{
-    Camera2dState, Camera2dStateRequest, Camera3dCreateRequest, Camera3dStateRequest,
+    Camera2dState, Camera2dStateRequest, Camera3dCreateRequest, Camera3dLinearizeZRequest,
+    Camera3dOpacityAtRequest, Camera3dStateRequest, Camera3dToScreenSpaceRequest,
     GeneratorCameraCreateRequest, GeneratorNodeCreateRequest, GeneratorSpriteCreateRequest,
-    Line2dCreateRequest, Line3dCreateRequest, Mesh2dCreateRequest, Mesh3dCreateRequest,
-    Node2dAddChildRequest, Node2dCreateRequest, Node2dTimeRangeRequest, Node3dAddChildRequest,
-    Node3dCreateRequest, Node3dTimeRangeRequest, Object2dState, Object2dStateRequest,
-    Object3dState, Object3dStateRequest, SceneCameraValue, SceneCreateRequest,
-    SceneGenerateRequest, SceneInput, SceneKind, SceneNodeValue, Sprite3dCreateRequest,
-    TimeRangeResult, Triangle2dCreateRequest, Triangle3dCreateRequest,
+    Line2dCreateRequest, Line3dCreateRequest, Line3dExCreateRequest, Mesh2dCreateRequest,
+    Mesh3dCreateRequest, Node2dAddChildRequest, Node2dCreateRequest, Node2dTimeRangeRequest,
+    Node3dAddChildRequest, Node3dCreateRequest, Node3dTimeRangeRequest, Object2dState,
+    Object2dStateRequest, Object3dRotationFlipRequest, Object3dState, Object3dStateRequest,
+    SceneCameraValue, SceneCreateRequest, SceneGenerateRequest, SceneInput, SceneKind,
+    SceneNodeValue, Sprite3dCreateRequest, TimeRangeResult, Triangle2dCreateRequest,
+    Triangle3dCreateRequest,
 };
 use osb_api::storyboarding2d::{
     Camera2dInput, Line2dInput, Mesh2dInput, Scene2dCreateSpriteRequest, Triangle2dInput,
@@ -192,6 +194,48 @@ pub fn line3d_create(value: &Value) -> String {
     to_json(&node_json("line", extra))
 }
 
+pub fn line3d_ex_create(value: &Value) -> String {
+    let request: Line3dExCreateRequest = match parse(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let mut extra = json!({
+        "sprite": request.texture_path,
+        "origin": request.origin.unwrap_or(4),
+    });
+    if let Some(size) = request.bitmap_size {
+        extra["bitmapSize"] = json!(size);
+    }
+    if let Some(edge) = request.edge_sprite {
+        extra["edgeSprite"] = json!(edge);
+    }
+    if let Some(cap) = request.cap_sprite {
+        extra["capSprite"] = json!(cap);
+    }
+    if let Some(oriented) = request.oriented_caps {
+        extra["orientedCaps"] = json!(oriented);
+    }
+    if let Some(overlap) = request.edge_overlap {
+        extra["edgeOverlap"] = json!(overlap);
+    }
+    if let Some(overlap) = request.cap_overlap {
+        extra["capOverlap"] = json!(overlap);
+    }
+    if let Some(enable) = request.enable_start_cap {
+        extra["enableStartCap"] = json!(enable);
+    }
+    if let Some(enable) = request.enable_end_cap {
+        extra["enableEndCap"] = json!(enable);
+    }
+    if let Some(value) = request.start_thickness {
+        extra["startThickness"] = json!([{ "time": 0.0, "value": value }]);
+    }
+    if let Some(value) = request.end_thickness {
+        extra["endThickness"] = json!([{ "time": 0.0, "value": value }]);
+    }
+    to_json(&node_json("lineEx", extra))
+}
+
 pub fn triangle3d_create(value: &Value) -> String {
     let request: Triangle3dCreateRequest = match parse(value) {
         Ok(request) => request,
@@ -293,8 +337,80 @@ pub fn object3d_state_at(value: &Value) -> String {
         opacity: state.opacity,
         rotation_xyz: state.rotation_xyz,
         z_depth: state.z_depth,
+        rotation_before: state.rotation_before,
+        time: state.time,
         determinant: state.determinant,
     })
+}
+
+pub fn object3d_rotation_flip(value: &Value) -> String {
+    let request: Object3dRotationFlipRequest = match parse(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let mut state = request.state;
+    if request.flip.unwrap_or(false) {
+        state.rotation_xyz = -state.rotation_xyz;
+    }
+    to_json(&state)
+}
+
+pub fn camera3d_to_screen_space(value: &Value) -> String {
+    let request: Camera3dToScreenSpaceRequest = match parse(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let transformed = request
+        .transform
+        .transform_vec4(osb_runtime::math::Vec4::new(
+            request.point.x,
+            request.point.y,
+            request.point.z,
+            1.0,
+        ));
+    let storyboard = osb_runtime::storyboarding3d::STORYBOARD_SIZE;
+    let scale =
+        osb_runtime::math::Vec2::new(storyboard.1 * request.camera.aspect_ratio, storyboard.1);
+    let offset = (scale.x - storyboard.0) * 0.5;
+    let w_abs = transformed.w.abs().max(f64::EPSILON);
+    let ndc = osb_runtime::math::Vec2::new(transformed.x / w_abs, transformed.y / w_abs);
+    let screen =
+        osb_runtime::math::Vec2::new((ndc.x + 1.0) * 0.5 * scale.x, (ndc.y + 1.0) * 0.5 * scale.y);
+    let depth = transformed.z / transformed.w;
+    to_json(&osb_runtime::math::Vec4::new(
+        screen.x - offset,
+        screen.y,
+        depth,
+        transformed.w,
+    ))
+}
+
+pub fn camera3d_linearize_z(value: &Value) -> String {
+    let request: Camera3dLinearizeZRequest = match parse(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let camera = request.camera;
+    let z = (2.0 * camera.near_clip)
+        / (camera.far_clip + camera.near_clip - request.z * (camera.far_clip - camera.near_clip));
+    to_json(&osb_api::response::ScalarResult { value: z })
+}
+
+pub fn camera3d_opacity_at(value: &Value) -> String {
+    let request: Camera3dOpacityAtRequest = match parse(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    let camera = request.camera;
+    let distance = request.distance;
+    let opacity = if distance < camera.near_fade {
+        ((distance - camera.near_clip) / (camera.near_fade - camera.near_clip)).clamp(0.0, 1.0)
+    } else if distance > camera.far_fade {
+        ((camera.far_clip - distance) / (camera.far_clip - camera.far_fade)).clamp(0.0, 1.0)
+    } else {
+        1.0
+    };
+    to_json(&osb_api::response::ScalarResult { value: opacity })
 }
 
 pub fn node2d_create(value: &Value) -> String {
@@ -545,9 +661,31 @@ fn empty_node3d() -> Node3dInput {
         inherits_rotation: None,
         inherits_z_depth: None,
         use_distance_fade: None,
+        sorter: None,
+        index: None,
+        draw_below_parent: None,
+        children_inherit_layer: None,
+        within_composition: None,
+        is_scene: None,
+        is_camera: None,
+        has_3d: None,
+        was_3d: None,
         start: Vec::new(),
         end: Vec::new(),
         thickness: Vec::new(),
+        rotation_x: Vec::new(),
+        rotation_y: Vec::new(),
+        rotation_z: Vec::new(),
+        rotation_quaternion: Vec::new(),
+        start_thickness: Vec::new(),
+        end_thickness: Vec::new(),
+        edge_sprite: None,
+        cap_sprite: None,
+        oriented_caps: None,
+        edge_overlap: None,
+        cap_overlap: None,
+        enable_start_cap: None,
+        enable_end_cap: None,
         points: Vec::new(),
         vertices: Vec::new(),
         faces: Vec::new(),

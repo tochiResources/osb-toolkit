@@ -5,11 +5,13 @@ import moe.tochi.osbtk.api.Object3dAPI;
 import moe.tochi.osbtk.model.Node3dAddChildRequest;
 import moe.tochi.osbtk.model.Node3dInput;
 import moe.tochi.osbtk.model.ObjParseOptionsInput;
+import moe.tochi.osbtk.model.Object3dRotationFlipRequest;
 import moe.tochi.osbtk.model.Object3dState;
 import moe.tochi.osbtk.model.Object3dStateRequest;
 import moe.tochi.osbtk.model.ParseBytesRequest;
 import moe.tochi.osbtk.model.ParseObjRequest;
 import moe.tochi.osbtk.client.Node3dAddChildOptions;
+import moe.tochi.osbtk.client.Object3dRotationFlipOptions;
 import moe.tochi.osbtk.client.Object3dStateOptions;
 import moe.tochi.osbtk.client.ParseBytesOptions;
 import moe.tochi.osbtk.client.ParseObjOptions;
@@ -160,6 +162,42 @@ public final class Object3d {
         return api.parseStl(new ParseBytesRequest()
             .bytes(options.bytes)
             .parseOptions(options.parseOptions));
+    }
+
+    /**
+     * An `Object3d.rotationFlip` request: optionally negates a state's rotation.
+     *
+     * @param state The state to update.
+     *
+     * @return The updated 3D object state
+     */
+    public moe.tochi.osbtk.model.Object3dState rotationFlip(Object3dState state) throws ApiException {
+        return rotationFlip(Object3dRotationFlipOptions.builder().state(state).build());
+    }
+
+    /**
+     * An `Object3d.rotationFlip` request: optionally negates a state's rotation.
+     *
+     * @param state The state to update.
+     * @param flip Whether to negate the rotation.
+     *
+     * @return The updated 3D object state
+     */
+    public moe.tochi.osbtk.model.Object3dState rotationFlip(Object3dState state, Boolean flip) throws ApiException {
+        return rotationFlip(Object3dRotationFlipOptions.builder().state(state).flip(flip).build());
+    }
+
+    /**
+     * An `Object3d.rotationFlip` request: optionally negates a state's rotation.
+     *
+     * @param options An `Object3d.rotationFlip` request: optionally negates a state's rotation.
+     *
+     * @return The updated 3D object state
+     */
+    public moe.tochi.osbtk.model.Object3dState rotationFlip(Object3dRotationFlipOptions options) throws ApiException {
+        return api.rotationFlip(new Object3dRotationFlipRequest()
+            .flip(options.flip)
+            .state(options.state));
     }
 
     /**

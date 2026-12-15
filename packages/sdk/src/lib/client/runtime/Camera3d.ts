@@ -2,8 +2,11 @@ import { Camera3dAPI } from '../../api/Camera3dAPI';
 import type { Camera3dInput } from '../../models/Camera3dInput';
 import type { Camera3dKind } from '../../models/Camera3dKind';
 import type { Camera3dState } from '../../models/Camera3dState';
-import type { Camera3dCreateOptions, Camera3dStateOptions } from '../options';
-import { isCamera3dCreateOptions, isCamera3dStateOptions } from '../options';
+import type { Matrix4 } from '../../models/Matrix4';
+import type { Vector3 } from '../../models/Vector3';
+import type { Vector4 } from '../../models/Vector4';
+import type { Camera3dCreateOptions, Camera3dLinearizeZOptions, Camera3dOpacityAtOptions, Camera3dStateOptions, Camera3dToScreenSpaceOptions } from '../options';
+import { isCamera3dCreateOptions, isCamera3dLinearizeZOptions, isCamera3dOpacityAtOptions, isCamera3dStateOptions, isCamera3dToScreenSpaceOptions } from '../options';
 
 /**
  * The clean `Camera3d` client.
@@ -45,6 +48,54 @@ export class Camera3d {
     }
 
     /**
+     * A `Camera3d.linearizeZ` request.
+     *
+     * @param camera The sampled camera state.
+     * @param z The normalized device depth.
+     *
+     * @returns The linearized depth
+     */
+    async linearizeZ(camera: Camera3dState, z: number): Promise<number>;
+    /**
+     * A `Camera3d.linearizeZ` request.
+     *
+     * @param options A `Camera3d.linearizeZ` request.
+     *
+     * @returns The linearized depth
+     */
+    async linearizeZ(options: Camera3dLinearizeZOptions): Promise<number>;
+    async linearizeZ(optionsOrCamera?: Camera3dLinearizeZOptions | Camera3dState, z?: number): Promise<number> {
+        const options: Camera3dLinearizeZOptions = isCamera3dLinearizeZOptions(optionsOrCamera)
+            ? optionsOrCamera
+            : ({ camera: optionsOrCamera, z: z } as Camera3dLinearizeZOptions);
+        return (await this.api.linearizeZ(options)).value;
+    }
+
+    /**
+     * A `Camera3d.opacityAt` request.
+     *
+     * @param camera The sampled camera state.
+     * @param distance The projected `w` distance.
+     *
+     * @returns The distance fade opacity
+     */
+    async opacityAt(camera: Camera3dState, distance: number): Promise<number>;
+    /**
+     * A `Camera3d.opacityAt` request.
+     *
+     * @param options A `Camera3d.opacityAt` request.
+     *
+     * @returns The distance fade opacity
+     */
+    async opacityAt(options: Camera3dOpacityAtOptions): Promise<number>;
+    async opacityAt(optionsOrCamera?: Camera3dOpacityAtOptions | Camera3dState, distance?: number): Promise<number> {
+        const options: Camera3dOpacityAtOptions = isCamera3dOpacityAtOptions(optionsOrCamera)
+            ? optionsOrCamera
+            : ({ camera: optionsOrCamera, distance: distance } as Camera3dOpacityAtOptions);
+        return (await this.api.opacityAt(options)).value;
+    }
+
+    /**
      * A request to sample a 3D camera.
      *
      * @param camera The camera to sample.
@@ -66,5 +117,30 @@ export class Camera3d {
             ? optionsOrCamera
             : ({ camera: optionsOrCamera, time: time } as Camera3dStateOptions);
         return this.api.stateAt(options);
+    }
+
+    /**
+     * A `Camera3d.toScreenSpace` request.
+     *
+     * @param camera The sampled camera state.
+     * @param point The world-space point to project.
+     * @param transform The world-view-projection transform.
+     *
+     * @returns The projected screen-space point `(x, y, depth, w)`
+     */
+    async toScreenSpace(camera: Camera3dState, point: Vector3, transform: Matrix4): Promise<Vector4>;
+    /**
+     * A `Camera3d.toScreenSpace` request.
+     *
+     * @param options A `Camera3d.toScreenSpace` request.
+     *
+     * @returns The projected screen-space point `(x, y, depth, w)`
+     */
+    async toScreenSpace(options: Camera3dToScreenSpaceOptions): Promise<Vector4>;
+    async toScreenSpace(optionsOrCamera?: Camera3dToScreenSpaceOptions | Camera3dState, point?: Vector3, transform?: Matrix4): Promise<Vector4> {
+        const options: Camera3dToScreenSpaceOptions = isCamera3dToScreenSpaceOptions(optionsOrCamera)
+            ? optionsOrCamera
+            : ({ camera: optionsOrCamera, point: point, transform: transform } as Camera3dToScreenSpaceOptions);
+        return this.api.toScreenSpace(options);
     }
 }

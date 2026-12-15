@@ -106,11 +106,13 @@ pub use runtime_classes::{
     TimingTickSpanRequest, TimingTicksResult,
 };
 pub use scene_ops::{
-    Camera3dCreateRequest, GeneratorSegmentRequest, Line2dCreateRequest, Line3dCreateRequest,
-    Mesh2dCreateRequest, Mesh3dCreateRequest, Node2dAddChildRequest, Node2dCreateRequest,
-    Node2dTimeRangeRequest, Node3dAddChildRequest, Node3dCreateRequest, Node3dTimeRangeRequest,
-    SceneCreateRequest, SceneGenerateRequest, SceneInput, SceneKind, Sprite3dCreateRequest,
-    TimeRangeResult, Triangle2dCreateRequest, Triangle3dCreateRequest,
+    Camera3dCreateRequest, Camera3dLinearizeZRequest, Camera3dOpacityAtRequest,
+    Camera3dToScreenSpaceRequest, GeneratorSegmentRequest, Line2dCreateRequest,
+    Line3dCreateRequest, Line3dExCreateRequest, Mesh2dCreateRequest, Mesh3dCreateRequest,
+    Node2dAddChildRequest, Node2dCreateRequest, Node2dTimeRangeRequest, Node3dAddChildRequest,
+    Node3dCreateRequest, Node3dTimeRangeRequest, Object3dRotationFlipRequest, SceneCreateRequest,
+    SceneGenerateRequest, SceneInput, SceneKind, Sprite3dCreateRequest, TimeRangeResult,
+    Triangle2dCreateRequest, Triangle3dCreateRequest,
 };
 pub use storyboard::{
     CommandKindStats, CommandValue, ParameterValue, SpriteCommandStats, SpriteCommandsResult,
@@ -128,5 +130,5 @@ pub use storyboarding3d::{
     BakeOptionsInput, BakedCommand, BakedSprite, BakedStoryboard, BakedValue, Camera3dInput,
     Camera3dKind, CommandKind, Keyframe1, Keyframe2, Keyframe3, Keyframe4, MeshFaceInput,
     Node3dInput, Node3dKind, Scene3dAddChildRequest, Scene3dCreateSpriteRequest, Scene3dInput,
-    Scene3dTimeRangeRequest, Scene3dTimeRangeResult, TransformTimeline3dInput,
+    Scene3dTimeRangeRequest, Scene3dTimeRangeResult, SorterType, TransformTimeline3dInput,
 };

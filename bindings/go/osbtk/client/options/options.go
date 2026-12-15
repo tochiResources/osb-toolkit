@@ -82,12 +82,38 @@ type Camera3dCreateOptions struct {
 	Kind *osbtk.Camera3dKind
 }
 
+// A `Camera3d.linearizeZ` request.
+type Camera3dLinearizeZOptions struct {
+	// The sampled camera state.
+	Camera osbtk.Camera3dState
+	// The normalized device depth.
+	Z float64
+}
+
+// A `Camera3d.opacityAt` request.
+type Camera3dOpacityAtOptions struct {
+	// The sampled camera state.
+	Camera osbtk.Camera3dState
+	// The projected `w` distance.
+	Distance float64
+}
+
 // A request to sample a 3D camera.
 type Camera3dStateOptions struct {
 	// The camera to sample.
 	Camera osbtk.Camera3dInput
 	// The sample time in milliseconds.
 	Time float64
+}
+
+// A `Camera3d.toScreenSpace` request.
+type Camera3dToScreenSpaceOptions struct {
+	// The sampled camera state.
+	Camera osbtk.Camera3dState
+	// The world-space point to project.
+	Point osbtk.Vector3
+	// The world-view-projection transform.
+	Transform osbtk.Matrix4
 }
 
 // A color helper's typed input.
@@ -711,6 +737,34 @@ type Line3dCreateOptions struct {
 	TexturePath string
 }
 
+// A `Line3d.createEx` request (extended line with separate start/end thickness).
+type Line3dExCreateOptions struct {
+	// The texture size used for scale conversion.
+	BitmapSize []float64
+	// Cap overlap distance.
+	CapOverlap *float64
+	// Optional cap texture path.
+	CapSprite *string
+	// Minimum visible edge height.
+	EdgeOverlap *float64
+	// Optional edge texture path.
+	EdgeSprite *string
+	// Whether the end cap is enabled.
+	EnableEndCap *bool
+	// Whether the start cap is enabled.
+	EnableStartCap *bool
+	// Initial end thickness multiplier.
+	EndThickness *float64
+	// Whether caps rotate with the line direction.
+	OrientedCaps *bool
+	// The line anchor origin id (`0..8`).
+	Origin *int32
+	// Initial start thickness multiplier.
+	StartThickness *float64
+	// The body texture path.
+	TexturePath string
+}
+
 // A line-segment intersection request.
 type LineIntersectOptions struct {
 	// The first segment's start.
@@ -811,6 +865,14 @@ type Object2dStateOptions struct {
 	Node osbtk.Node2dInput
 	// The sample time in milliseconds.
 	Time float64
+}
+
+// An `Object3d.rotationFlip` request: optionally negates a state's rotation.
+type Object3dRotationFlipOptions struct {
+	// Whether to negate the rotation.
+	Flip *bool
+	// The state to update.
+	State osbtk.Object3dState
 }
 
 // A request to sample a 3D node.

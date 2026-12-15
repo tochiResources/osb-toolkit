@@ -35,6 +35,8 @@ public enum Node3dKind {
   
   LINE("line"),
   
+  LINE_EX("lineEx"),
+  
   TRIANGLE("triangle"),
   
   MESH("mesh");

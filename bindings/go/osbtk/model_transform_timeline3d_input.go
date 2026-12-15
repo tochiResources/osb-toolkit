@@ -29,6 +29,14 @@ type TransformTimeline3dInput struct {
 	Position *TimelineInput `json:"position,omitempty"`
 	// Additional rotation over time.
 	Rotation *TimelineInput `json:"rotation,omitempty"`
+	// Additional quaternion rotation over time (4 components `[x, y, z, w]`).
+	RotationQuaternion *TimelineInput `json:"rotationQuaternion,omitempty"`
+	// Additional per-axis X rotation over time (overrides `rotation.x`).
+	RotationX *TimelineInput `json:"rotationX,omitempty"`
+	// Additional per-axis Y rotation over time (overrides `rotation.y`).
+	RotationY *TimelineInput `json:"rotationY,omitempty"`
+	// Additional per-axis Z rotation over time (overrides `rotation.z`).
+	RotationZ *TimelineInput `json:"rotationZ,omitempty"`
 	// Additional scale over time.
 	Scale *TimelineInput `json:"scale,omitempty"`
 	// Depth offset over time.
@@ -212,6 +220,134 @@ func (o *TransformTimeline3dInput) SetRotation(v TimelineInput) {
 	o.Rotation = &v
 }
 
+// GetRotationQuaternion returns the RotationQuaternion field value if set, zero value otherwise.
+func (o *TransformTimeline3dInput) GetRotationQuaternion() TimelineInput {
+	if o == nil || IsNil(o.RotationQuaternion) {
+		var ret TimelineInput
+		return ret
+	}
+	return *o.RotationQuaternion
+}
+
+// GetRotationQuaternionOk returns a tuple with the RotationQuaternion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TransformTimeline3dInput) GetRotationQuaternionOk() (*TimelineInput, bool) {
+	if o == nil || IsNil(o.RotationQuaternion) {
+		return nil, false
+	}
+	return o.RotationQuaternion, true
+}
+
+// HasRotationQuaternion returns a boolean if a field has been set.
+func (o *TransformTimeline3dInput) HasRotationQuaternion() bool {
+	if o != nil && !IsNil(o.RotationQuaternion) {
+		return true
+	}
+
+	return false
+}
+
+// SetRotationQuaternion gets a reference to the given TimelineInput and assigns it to the RotationQuaternion field.
+func (o *TransformTimeline3dInput) SetRotationQuaternion(v TimelineInput) {
+	o.RotationQuaternion = &v
+}
+
+// GetRotationX returns the RotationX field value if set, zero value otherwise.
+func (o *TransformTimeline3dInput) GetRotationX() TimelineInput {
+	if o == nil || IsNil(o.RotationX) {
+		var ret TimelineInput
+		return ret
+	}
+	return *o.RotationX
+}
+
+// GetRotationXOk returns a tuple with the RotationX field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TransformTimeline3dInput) GetRotationXOk() (*TimelineInput, bool) {
+	if o == nil || IsNil(o.RotationX) {
+		return nil, false
+	}
+	return o.RotationX, true
+}
+
+// HasRotationX returns a boolean if a field has been set.
+func (o *TransformTimeline3dInput) HasRotationX() bool {
+	if o != nil && !IsNil(o.RotationX) {
+		return true
+	}
+
+	return false
+}
+
+// SetRotationX gets a reference to the given TimelineInput and assigns it to the RotationX field.
+func (o *TransformTimeline3dInput) SetRotationX(v TimelineInput) {
+	o.RotationX = &v
+}
+
+// GetRotationY returns the RotationY field value if set, zero value otherwise.
+func (o *TransformTimeline3dInput) GetRotationY() TimelineInput {
+	if o == nil || IsNil(o.RotationY) {
+		var ret TimelineInput
+		return ret
+	}
+	return *o.RotationY
+}
+
+// GetRotationYOk returns a tuple with the RotationY field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TransformTimeline3dInput) GetRotationYOk() (*TimelineInput, bool) {
+	if o == nil || IsNil(o.RotationY) {
+		return nil, false
+	}
+	return o.RotationY, true
+}
+
+// HasRotationY returns a boolean if a field has been set.
+func (o *TransformTimeline3dInput) HasRotationY() bool {
+	if o != nil && !IsNil(o.RotationY) {
+		return true
+	}
+
+	return false
+}
+
+// SetRotationY gets a reference to the given TimelineInput and assigns it to the RotationY field.
+func (o *TransformTimeline3dInput) SetRotationY(v TimelineInput) {
+	o.RotationY = &v
+}
+
+// GetRotationZ returns the RotationZ field value if set, zero value otherwise.
+func (o *TransformTimeline3dInput) GetRotationZ() TimelineInput {
+	if o == nil || IsNil(o.RotationZ) {
+		var ret TimelineInput
+		return ret
+	}
+	return *o.RotationZ
+}
+
+// GetRotationZOk returns a tuple with the RotationZ field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *TransformTimeline3dInput) GetRotationZOk() (*TimelineInput, bool) {
+	if o == nil || IsNil(o.RotationZ) {
+		return nil, false
+	}
+	return o.RotationZ, true
+}
+
+// HasRotationZ returns a boolean if a field has been set.
+func (o *TransformTimeline3dInput) HasRotationZ() bool {
+	if o != nil && !IsNil(o.RotationZ) {
+		return true
+	}
+
+	return false
+}
+
+// SetRotationZ gets a reference to the given TimelineInput and assigns it to the RotationZ field.
+func (o *TransformTimeline3dInput) SetRotationZ(v TimelineInput) {
+	o.RotationZ = &v
+}
+
 // GetScale returns the Scale field value if set, zero value otherwise.
 func (o *TransformTimeline3dInput) GetScale() TimelineInput {
 	if o == nil || IsNil(o.Scale) {
@@ -300,6 +436,18 @@ func (o TransformTimeline3dInput) ToMap() (map[string]interface{}, error) {
 	}
 	if !IsNil(o.Rotation) {
 		toSerialize["rotation"] = o.Rotation
+	}
+	if !IsNil(o.RotationQuaternion) {
+		toSerialize["rotationQuaternion"] = o.RotationQuaternion
+	}
+	if !IsNil(o.RotationX) {
+		toSerialize["rotationX"] = o.RotationX
+	}
+	if !IsNil(o.RotationY) {
+		toSerialize["rotationY"] = o.RotationY
+	}
+	if !IsNil(o.RotationZ) {
+		toSerialize["rotationZ"] = o.RotationZ
 	}
 	if !IsNil(o.Scale) {
 		toSerialize["scale"] = o.Scale

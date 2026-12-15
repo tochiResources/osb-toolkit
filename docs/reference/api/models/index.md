@@ -35,8 +35,11 @@
 - [Camera3dCreateRequest](./Camera3dCreateRequest.md)
 - [Camera3dInput](./Camera3dInput.md)
 - [Camera3dKind](./Camera3dKind.md)
+- [Camera3dLinearizeZRequest](./Camera3dLinearizeZRequest.md)
+- [Camera3dOpacityAtRequest](./Camera3dOpacityAtRequest.md)
 - [Camera3dStateRequest](./Camera3dStateRequest.md)
 - [Camera3dState](./Camera3dState.md)
+- [Camera3dToScreenSpaceRequest](./Camera3dToScreenSpaceRequest.md)
 - [Channel2d](./Channel2d.md)
 - [Color4](./Color4.md)
 - [ColorRequest](./ColorRequest.md)
@@ -134,6 +137,7 @@
 - [Line2dCreateRequest](./Line2dCreateRequest.md)
 - [Line2dInput](./Line2dInput.md)
 - [Line3dCreateRequest](./Line3dCreateRequest.md)
+- [Line3dExCreateRequest](./Line3dExCreateRequest.md)
 - [LineCap](./LineCap.md)
 - [LineIntersectRequest](./LineIntersectRequest.md)
 - [LineJoin](./LineJoin.md)
@@ -163,6 +167,7 @@
 - [ObjParseOptionsInput](./ObjParseOptionsInput.md)
 - [Object2dStateRequest](./Object2dStateRequest.md)
 - [Object2dState](./Object2dState.md)
+- [Object3dRotationFlipRequest](./Object3dRotationFlipRequest.md)
 - [Object3dStateRequest](./Object3dStateRequest.md)
 - [Object3dState](./Object3dState.md)
 - [OkResult](./OkResult.md)
@@ -243,6 +248,7 @@
 - [Shape](./Shape.md)
 - [SimplifyRequest](./SimplifyRequest.md)
 - [SliderData](./SliderData.md)
+- [SorterType](./SorterType.md)
 - [Sprite2dInput](./Sprite2dInput.md)
 - [Sprite3dCreateRequest](./Sprite3dCreateRequest.md)
 - [SpriteBoundsRequest](./SpriteBoundsRequest.md)
@@ -334,7 +340,10 @@ directly (shown as `—`).
 | [`BooleanRequest`](./BooleanRequest.md) | `BooleanOptions` | [`Curve`](../core/Curve.md) |
 | [`Camera2dStateRequest`](./Camera2dStateRequest.md) | `Camera2dStateOptions` | [`Camera2d`](../runtime/Camera2d.md) |
 | [`Camera3dCreateRequest`](./Camera3dCreateRequest.md) | `Camera3dCreateOptions` | [`Camera3d`](../runtime/Camera3d.md), [`Scene3d`](../runtime/Scene3d.md) |
+| [`Camera3dLinearizeZRequest`](./Camera3dLinearizeZRequest.md) | `Camera3dLinearizeZOptions` | [`Camera3d`](../runtime/Camera3d.md) |
+| [`Camera3dOpacityAtRequest`](./Camera3dOpacityAtRequest.md) | `Camera3dOpacityAtOptions` | [`Camera3d`](../runtime/Camera3d.md) |
 | [`Camera3dStateRequest`](./Camera3dStateRequest.md) | `Camera3dStateOptions` | [`Camera3d`](../runtime/Camera3d.md) |
+| [`Camera3dToScreenSpaceRequest`](./Camera3dToScreenSpaceRequest.md) | `Camera3dToScreenSpaceOptions` | [`Camera3d`](../runtime/Camera3d.md) |
 | [`ColorRequest`](./ColorRequest.md) | `ColorOptions` | [`Color`](../core/Color.md) |
 | [`CommandHelperRequest`](./CommandHelperRequest.md) | `CommandHelperOptions` | [`Command`](../core/Command.md) |
 | [`CommandRequest`](./CommandRequest.md) | `CommandOptions` | [`Sprite`](../runtime/Sprite.md) |
@@ -375,6 +384,7 @@ directly (shown as `—`).
 | [`LayerHandleRequest`](./LayerHandleRequest.md) | `LayerHandleOptions` | [`Generator`](../runtime/Generator.md) |
 | [`Line2dCreateRequest`](./Line2dCreateRequest.md) | `Line2dCreateOptions` | [`Line2d`](../runtime/Line2d.md) |
 | [`Line3dCreateRequest`](./Line3dCreateRequest.md) | `Line3dCreateOptions` | [`Line3d`](../runtime/Line3d.md), [`Scene3d`](../runtime/Scene3d.md), [`Generator`](../runtime/Generator.md) |
+| [`Line3dExCreateRequest`](./Line3dExCreateRequest.md) | `Line3dExCreateOptions` | [`Line3d`](../runtime/Line3d.md) |
 | [`LineIntersectRequest`](./LineIntersectRequest.md) | `LineIntersectOptions` | [`Curve`](../core/Curve.md) |
 | [`LoopDetectRequest`](./LoopDetectRequest.md) | `LoopDetectOptions` | [`Loop`](../libraries/Loop.md) |
 | [`MathRequest`](./MathRequest.md) | `MathOptions` | [`Core`](../core/Core.md) |
@@ -387,6 +397,7 @@ directly (shown as `—`).
 | [`Node3dCreateRequest`](./Node3dCreateRequest.md) | `Node3dCreateOptions` | [`Node3d`](../runtime/Node3d.md), [`Scene3d`](../runtime/Scene3d.md) |
 | [`Node3dTimeRangeRequest`](./Node3dTimeRangeRequest.md) | `Node3dTimeRangeOptions` | [`Node3d`](../runtime/Node3d.md) |
 | [`Object2dStateRequest`](./Object2dStateRequest.md) | `Object2dStateOptions` | [`Object2d`](../runtime/Object2d.md) |
+| [`Object3dRotationFlipRequest`](./Object3dRotationFlipRequest.md) | `Object3dRotationFlipOptions` | [`Object3d`](../runtime/Object3d.md) |
 | [`Object3dStateRequest`](./Object3dStateRequest.md) | `Object3dStateOptions` | [`Object3d`](../runtime/Object3d.md) |
 | [`OptimizeOsuRequest`](./OptimizeOsuRequest.md) | `OptimizeOsuOptions` | [`Optimize`](../libraries/Optimize.md) |
 | [`OptimizeRequest`](./OptimizeRequest.md) | `OptimizeOptions` | [`Optimize`](../libraries/Optimize.md) |

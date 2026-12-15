@@ -29,6 +29,7 @@ class Node3dKind(str, Enum):
     GROUP = 'group'
     SPRITE = 'sprite'
     LINE = 'line'
+    LINEEX = 'lineEx'
     TRIANGLE = 'triangle'
     MESH = 'mesh'
 

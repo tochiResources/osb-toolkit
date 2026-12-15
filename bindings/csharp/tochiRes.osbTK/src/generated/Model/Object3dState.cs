@@ -45,10 +45,12 @@ namespace tochiRes.osbTK.Model
         /// <param name="color">The inherited tint. (required).</param>
         /// <param name="determinant">The world-transform determinant (negative means mirrored). (required).</param>
         /// <param name="opacity">The inherited opacity. (required).</param>
+        /// <param name="rotationBefore">Accumulated Euler rotation sampled one frame earlier (&#x60;time - 33.3&#x60;). (required).</param>
         /// <param name="rotationXyz">Accumulated Euler rotation in radians. (required).</param>
+        /// <param name="time">The sample time in milliseconds. (required).</param>
         /// <param name="worldTransform">The accumulated world transform. (required).</param>
         /// <param name="zDepth">Accumulated painter&#39;s-algorithm depth. (required).</param>
-        public Object3dState(Color4 color = default, double determinant = default, double opacity = default, Vector3 rotationXyz = default, Matrix4 worldTransform = default, double zDepth = default)
+        public Object3dState(Color4 color = default, double determinant = default, double opacity = default, Vector3 rotationBefore = default, Vector3 rotationXyz = default, double time = default, Matrix4 worldTransform = default, double zDepth = default)
         {
             // to ensure "color" is required (not null)
             if (color == null)
@@ -58,12 +60,19 @@ namespace tochiRes.osbTK.Model
             this.Color = color;
             this.Determinant = determinant;
             this.Opacity = opacity;
+            // to ensure "rotationBefore" is required (not null)
+            if (rotationBefore == null)
+            {
+                throw new ArgumentNullException("rotationBefore is a required property for Object3dState and cannot be null");
+            }
+            this.RotationBefore = rotationBefore;
             // to ensure "rotationXyz" is required (not null)
             if (rotationXyz == null)
             {
                 throw new ArgumentNullException("rotationXyz is a required property for Object3dState and cannot be null");
             }
             this.RotationXyz = rotationXyz;
+            this.Time = time;
             // to ensure "worldTransform" is required (not null)
             if (worldTransform == null)
             {
@@ -95,11 +104,25 @@ namespace tochiRes.osbTK.Model
         public double Opacity { get; set; }
 
         /// <summary>
+        /// Accumulated Euler rotation sampled one frame earlier (&#x60;time - 33.3&#x60;).
+        /// </summary>
+        /// <value>Accumulated Euler rotation sampled one frame earlier (&#x60;time - 33.3&#x60;).</value>
+        [DataMember(Name = "rotationBefore", IsRequired = true, EmitDefaultValue = true)]
+        public Vector3 RotationBefore { get; set; }
+
+        /// <summary>
         /// Accumulated Euler rotation in radians.
         /// </summary>
         /// <value>Accumulated Euler rotation in radians.</value>
         [DataMember(Name = "rotationXyz", IsRequired = true, EmitDefaultValue = true)]
         public Vector3 RotationXyz { get; set; }
+
+        /// <summary>
+        /// The sample time in milliseconds.
+        /// </summary>
+        /// <value>The sample time in milliseconds.</value>
+        [DataMember(Name = "time", IsRequired = true, EmitDefaultValue = true)]
+        public double Time { get; set; }
 
         /// <summary>
         /// The accumulated world transform.
@@ -126,7 +149,9 @@ namespace tochiRes.osbTK.Model
             sb.Append("  Color: ").Append(Color).Append("\n");
             sb.Append("  Determinant: ").Append(Determinant).Append("\n");
             sb.Append("  Opacity: ").Append(Opacity).Append("\n");
+            sb.Append("  RotationBefore: ").Append(RotationBefore).Append("\n");
             sb.Append("  RotationXyz: ").Append(RotationXyz).Append("\n");
+            sb.Append("  Time: ").Append(Time).Append("\n");
             sb.Append("  WorldTransform: ").Append(WorldTransform).Append("\n");
             sb.Append("  ZDepth: ").Append(ZDepth).Append("\n");
             sb.Append("}\n");

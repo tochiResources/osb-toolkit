@@ -48,6 +48,22 @@ export interface TransformTimeline3dInput {
      */
     rotation?: TimelineInput;
     /**
+     * Additional quaternion rotation over time (4 components `[x, y, z, w]`).
+     */
+    rotationQuaternion?: TimelineInput;
+    /**
+     * Additional per-axis X rotation over time (overrides `rotation.x`).
+     */
+    rotationX?: TimelineInput;
+    /**
+     * Additional per-axis Y rotation over time (overrides `rotation.y`).
+     */
+    rotationY?: TimelineInput;
+    /**
+     * Additional per-axis Z rotation over time (overrides `rotation.z`).
+     */
+    rotationZ?: TimelineInput;
+    /**
      * Additional scale over time.
      */
     scale?: TimelineInput;
@@ -79,6 +95,10 @@ export function TransformTimeline3dInputFromJSONTyped(json: any, ignoreDiscrimin
         'pivot': json['pivot'] == null ? undefined : TimelineInputFromJSON(json['pivot']),
         'position': json['position'] == null ? undefined : TimelineInputFromJSON(json['position']),
         'rotation': json['rotation'] == null ? undefined : TimelineInputFromJSON(json['rotation']),
+        'rotationQuaternion': json['rotationQuaternion'] == null ? undefined : TimelineInputFromJSON(json['rotationQuaternion']),
+        'rotationX': json['rotationX'] == null ? undefined : TimelineInputFromJSON(json['rotationX']),
+        'rotationY': json['rotationY'] == null ? undefined : TimelineInputFromJSON(json['rotationY']),
+        'rotationZ': json['rotationZ'] == null ? undefined : TimelineInputFromJSON(json['rotationZ']),
         'scale': json['scale'] == null ? undefined : TimelineInputFromJSON(json['scale']),
         'zDepth': json['zDepth'] == null ? undefined : TimelineInputFromJSON(json['zDepth']),
     };
@@ -100,6 +120,10 @@ export function TransformTimeline3dInputToJSONTyped(value?: TransformTimeline3dI
         'pivot': TimelineInputToJSON(value['pivot']),
         'position': TimelineInputToJSON(value['position']),
         'rotation': TimelineInputToJSON(value['rotation']),
+        'rotationQuaternion': TimelineInputToJSON(value['rotationQuaternion']),
+        'rotationX': TimelineInputToJSON(value['rotationX']),
+        'rotationY': TimelineInputToJSON(value['rotationY']),
+        'rotationZ': TimelineInputToJSON(value['rotationZ']),
         'scale': TimelineInputToJSON(value['scale']),
         'zDepth': TimelineInputToJSON(value['zDepth']),
     };

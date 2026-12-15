@@ -28,6 +28,7 @@ import java.io.IOException;
 
 
 import moe.tochi.osbtk.model.Line3dCreateRequest;
+import moe.tochi.osbtk.model.Line3dExCreateRequest;
 import moe.tochi.osbtk.model.Node3dInput;
 
 import java.lang.reflect.Type;
@@ -196,6 +197,133 @@ public class Line3dAPI {
     public okhttp3.Call createAsync(@javax.annotation.Nonnull Line3dCreateRequest line3dCreateRequest, final ApiCallback<Node3dInput> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createValidateBeforeCall(line3dCreateRequest, _callback);
+        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
+        return localVarCall;
+    }
+    /**
+     * Build call for createEx
+     * @param line3dExCreateRequest  (required)
+     * @param _callback Callback for upload/download progress
+     * @return Call to execute
+     * @throws ApiException If fail to serialize the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new extended 3D line node </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createExCall(@javax.annotation.Nonnull Line3dExCreateRequest line3dExCreateRequest, final ApiCallback _callback) throws ApiException {
+        String basePath = null;
+        // Operation Servers
+        String[] localBasePaths = new String[] {  };
+
+        // Determine Base Path to Use
+        if (localCustomBaseUrl != null){
+            basePath = localCustomBaseUrl;
+        } else if ( localBasePaths.length > 0 ) {
+            basePath = localBasePaths[localHostIndex];
+        } else {
+            basePath = null;
+        }
+
+        Object localVarPostBody = line3dExCreateRequest;
+
+        // create path and map variables
+        String localVarPath = "/bridge/Line3d.createEx";
+
+        List<Pair> localVarQueryParams = new ArrayList<Pair>();
+        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
+        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
+        Map<String, String> localVarCookieParams = new HashMap<String, String>();
+        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
+
+        final String[] localVarAccepts = {
+            "application/json"
+        };
+        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
+        if (localVarAccept != null) {
+            localVarHeaderParams.put("Accept", localVarAccept);
+        }
+
+        final String[] localVarContentTypes = {
+            "application/json"
+        };
+        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
+        if (localVarContentType != null) {
+            localVarHeaderParams.put("Content-Type", localVarContentType);
+        }
+
+        String[] localVarAuthNames = new String[] {  };
+        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
+    }
+
+    @SuppressWarnings("rawtypes")
+    private okhttp3.Call createExValidateBeforeCall(@javax.annotation.Nonnull Line3dExCreateRequest line3dExCreateRequest, final ApiCallback _callback) throws ApiException {
+        // verify the required parameter 'line3dExCreateRequest' is set
+        if (line3dExCreateRequest == null) {
+            throw new ApiException("Missing the required parameter 'line3dExCreateRequest' when calling createEx(Async)");
+        }
+
+        return createExCall(line3dExCreateRequest, _callback);
+
+    }
+
+    /**
+     * 
+     * 
+     * @param line3dExCreateRequest  (required)
+     * @return Node3dInput
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new extended 3D line node </td><td>  -  </td></tr>
+     </table>
+     */
+    public Node3dInput createEx(@javax.annotation.Nonnull Line3dExCreateRequest line3dExCreateRequest) throws ApiException {
+        ApiResponse<Node3dInput> localVarResp = _createExWithHttpInfo(line3dExCreateRequest);
+        return localVarResp.getData();
+    }
+
+    /**
+     * 
+     * 
+     * @param line3dExCreateRequest  (required)
+     * @return ApiResponse&lt;Node3dInput&gt;
+     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new extended 3D line node </td><td>  -  </td></tr>
+     </table>
+     */
+    protected ApiResponse<Node3dInput> _createExWithHttpInfo(@javax.annotation.Nonnull Line3dExCreateRequest line3dExCreateRequest) throws ApiException {
+        okhttp3.Call localVarCall = createExValidateBeforeCall(line3dExCreateRequest, null);
+        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        return localVarApiClient.execute(localVarCall, localVarReturnType);
+    }
+
+    /**
+     *  (asynchronously)
+     * 
+     * @param line3dExCreateRequest  (required)
+     * @param _callback The callback to be executed when the API call finishes
+     * @return The request call
+     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
+     * @http.response.details
+     <table border="1">
+       <caption>Response Details</caption>
+        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
+        <tr><td> 200 </td><td> A new extended 3D line node </td><td>  -  </td></tr>
+     </table>
+     */
+    public okhttp3.Call createExAsync(@javax.annotation.Nonnull Line3dExCreateRequest line3dExCreateRequest, final ApiCallback<Node3dInput> _callback) throws ApiException {
+
+        okhttp3.Call localVarCall = createExValidateBeforeCall(line3dExCreateRequest, _callback);
         Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;

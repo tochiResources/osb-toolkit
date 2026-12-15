@@ -54,6 +54,7 @@ pub fn exec(request: &str) -> String {
         "Scene3d.timeRange" => crate::scene3d::time_range(&value),
         "Object3d.addChild" => crate::scene_ops::object3d_add_child(&value),
         "Object3d.stateAt" => crate::scene_ops::object3d_state_at(&value),
+        "Object3d.rotationFlip" => crate::scene_ops::object3d_rotation_flip(&value),
         "Object3d.parseObj" => crate::object3d_ops::parse_obj_op(&value),
         "Object3d.parseStl" => crate::object3d_ops::parse_stl_op(&value),
         "Object3d.parseGltf" => crate::object3d_ops::parse_gltf_op(&value),
@@ -71,10 +72,14 @@ pub fn exec(request: &str) -> String {
         "Triangle2d.create" => crate::scene_ops::triangle2d_create(&value),
         "Mesh2d.create" => crate::scene_ops::mesh2d_create(&value),
         "Line3d.create" => crate::scene_ops::line3d_create(&value),
+        "Line3d.createEx" => crate::scene_ops::line3d_ex_create(&value),
         "Triangle3d.create" => crate::scene_ops::triangle3d_create(&value),
         "Mesh3d.create" => crate::scene_ops::mesh3d_create(&value),
         "Camera3d.create" => crate::scene_ops::camera3d_create(&value),
         "Camera3d.stateAt" => crate::scene_ops::camera3d_state_at(&value),
+        "Camera3d.toScreenSpace" => crate::scene_ops::camera3d_to_screen_space(&value),
+        "Camera3d.linearizeZ" => crate::scene_ops::camera3d_linearize_z(&value),
+        "Camera3d.opacityAt" => crate::scene_ops::camera3d_opacity_at(&value),
         "Camera2d.create" => crate::scene_ops::camera2d_create(&value),
         "Camera2d.stateAt" => crate::scene_ops::camera2d_state_at(&value),
         "Subdivision.sprite" => crate::object3d_ops::subdivision_sprite(&value),
@@ -1555,5 +1560,112 @@ mod tests {
         );
         let shifted_timeline: Value = serde_json::from_str(&shifted_timeline).unwrap();
         assert_eq!(shifted_timeline["value"]["clips"][0]["start"], 100.0);
+    }
+
+    #[test]
+    fn supports_g8_3d_rotation_sorting_lineex_and_camera_helpers() {
+        let line = exec(
+            &serde_json::json!({
+                "op": "Line3d.createEx",
+                "texturePath": "sb/body.png",
+                "edgeSprite": "sb/edge.png",
+                "capSprite": "sb/cap.png",
+                "startThickness": 1.0,
+                "endThickness": 3.0,
+                "orientedCaps": true
+            })
+            .to_string(),
+        );
+        let line: Value = serde_json::from_str(&line).unwrap();
+        assert_eq!(line["kind"], "lineEx");
+        assert_eq!(line["edgeSprite"], "sb/edge.png");
+        assert_eq!(line["capSprite"], "sb/cap.png");
+        assert_eq!(line["startThickness"][0]["value"], 1.0);
+        assert_eq!(line["endThickness"][0]["value"], 3.0);
+
+        let state = exec(
+            &serde_json::json!({
+                "op": "Object3d.stateAt",
+                "time": 500.0,
+                "node": {
+                    "sprite": "sb/dot.png",
+                    "rotationX": [
+                        { "time": 0.0, "value": 0.0 },
+                        { "time": 1000.0, "value": 1.0 }
+                    ],
+                    "rotationQuaternion": [
+                        { "time": 0.0, "value": [0.0, 0.0, 0.0, 1.0] }
+                    ],
+                    "sorter": "byIndex",
+                    "drawBelowParent": true
+                }
+            })
+            .to_string(),
+        );
+        let state: Value = serde_json::from_str(&state).unwrap();
+        assert_eq!(state["time"], 500.0);
+        assert!((state["rotationXyz"]["x"].as_f64().unwrap() - 0.5).abs() < 1e-6);
+        let before = state["rotationBefore"]["x"].as_f64().unwrap();
+        assert!((before - 0.4667).abs() < 1e-3, "before = {before}");
+
+        let flipped = exec(
+            &serde_json::json!({
+                "op": "Object3d.rotationFlip",
+                "state": state,
+                "flip": true
+            })
+            .to_string(),
+        );
+        let flipped: Value = serde_json::from_str(&flipped).unwrap();
+        assert!((flipped["rotationXyz"]["x"].as_f64().unwrap() + 0.5).abs() < 1e-6);
+
+        let camera = exec(
+            &serde_json::json!({
+                "op": "Camera3d.stateAt",
+                "time": 0.0,
+                "camera": {
+                    "position": [{ "time": 0.0, "value": [0.0, 0.0, 5.0] }],
+                    "nearClip": [{ "time": 0.0, "value": 1.0 }],
+                    "farClip": [{ "time": 0.0, "value": 10.0 }]
+                }
+            })
+            .to_string(),
+        );
+        let camera: Value = serde_json::from_str(&camera).unwrap();
+        let projected = exec(
+            &serde_json::json!({
+                "op": "Camera3d.toScreenSpace",
+                "camera": camera,
+                "transform": camera["viewProjection"],
+                "point": { "x": 0.0, "y": 0.0, "z": 0.0 }
+            })
+            .to_string(),
+        );
+        let projected: Value = serde_json::from_str(&projected).unwrap();
+        assert!((projected["x"].as_f64().unwrap() - 427.0).abs() < 1.0);
+        assert!((projected["y"].as_f64().unwrap() - 240.0).abs() < 1.0);
+
+        let linear = exec(
+            &serde_json::json!({
+                "op": "Camera3d.linearizeZ",
+                "camera": camera,
+                "z": 0.5
+            })
+            .to_string(),
+        );
+        let linear: Value = serde_json::from_str(&linear).unwrap();
+        let expected = (2.0 * 1.0) / (10.0 + 1.0 - 0.5 * (10.0 - 1.0));
+        assert!((linear["value"].as_f64().unwrap() - expected).abs() < 1e-6);
+
+        let opacity = exec(
+            &serde_json::json!({
+                "op": "Camera3d.opacityAt",
+                "camera": camera,
+                "distance": 5.0
+            })
+            .to_string(),
+        );
+        let opacity: Value = serde_json::from_str(&opacity).unwrap();
+        assert!((opacity["value"].as_f64().unwrap() - 1.0).abs() < 1e-6);
     }
 }

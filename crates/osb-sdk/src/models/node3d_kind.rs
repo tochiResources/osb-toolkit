@@ -21,6 +21,8 @@ pub enum Node3dKind {
     Sprite,
     #[serde(rename = "line")]
     Line,
+    #[serde(rename = "lineEx")]
+    LineEx,
     #[serde(rename = "triangle")]
     Triangle,
     #[serde(rename = "mesh")]
@@ -33,6 +35,7 @@ impl std::fmt::Display for Node3dKind {
             Self::Group => write!(f, "group"),
             Self::Sprite => write!(f, "sprite"),
             Self::Line => write!(f, "line"),
+            Self::LineEx => write!(f, "lineEx"),
             Self::Triangle => write!(f, "triangle"),
             Self::Mesh => write!(f, "mesh"),
         }

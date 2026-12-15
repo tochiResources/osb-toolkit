@@ -24,6 +24,11 @@ import {
     Node3dInputToJSON,
 } from '../models/Node3dInput';
 import {
+    type Object3dRotationFlipRequest,
+    Object3dRotationFlipRequestFromJSON,
+    Object3dRotationFlipRequestToJSON,
+} from '../models/Object3dRotationFlipRequest';
+import {
     type Object3dState,
     Object3dStateFromJSON,
     Object3dStateToJSON,
@@ -70,6 +75,13 @@ export interface ApiObject3dAPIParseStlRequest {
      * 
      */
     parseBytesRequest: ParseBytesRequest;
+}
+
+export interface ApiObject3dAPIRotationFlipRequest {
+    /**
+     * 
+     */
+    object3dRotationFlipRequest: Object3dRotationFlipRequest;
 }
 
 export interface ApiObject3dAPIStateAtRequest {
@@ -261,6 +273,51 @@ export class Object3dAPI extends runtime.BaseAPI {
      */
     async parseStl(parseBytesRequest: ParseBytesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
         const response = await this._parseStlRaw({ parseBytesRequest: parseBytesRequest }, initOverrides);
+        return await response.value();
+    }
+
+    /**
+     * Creates request options for rotationFlip without sending the request
+     */
+    protected async _rotationFlipRequestOpts(requestParameters: ApiObject3dAPIRotationFlipRequest): Promise<runtime.RequestOpts> {
+        if (requestParameters['object3dRotationFlipRequest'] == null) {
+            throw new runtime.RequiredError(
+                'object3dRotationFlipRequest',
+                'Required parameter "object3dRotationFlipRequest" was null or undefined when calling rotationFlip().'
+            );
+        }
+
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+        headerParameters['Content-Type'] = 'application/json';
+
+
+        let urlPath = `/bridge/Object3d.rotationFlip`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+            body: Object3dRotationFlipRequestToJSON(requestParameters['object3dRotationFlipRequest']),
+        };
+    }
+
+    /**
+     */
+    protected async _rotationFlipRaw(requestParameters: ApiObject3dAPIRotationFlipRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Object3dState>> {
+        const requestOptions = await this._rotationFlipRequestOpts(requestParameters);
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => Object3dStateFromJSON(jsonValue));
+    }
+
+    /**
+     */
+    async rotationFlip(object3dRotationFlipRequest: Object3dRotationFlipRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Object3dState> {
+        const response = await this._rotationFlipRaw({ object3dRotationFlipRequest: object3dRotationFlipRequest }, initOverrides);
         return await response.value();
     }
 

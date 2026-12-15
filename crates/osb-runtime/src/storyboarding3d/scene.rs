@@ -3,7 +3,9 @@ use crate::math::{Color4, Vec2};
 use crate::storyboarding::{OsbLayer, OsbOrigin};
 
 use crate::storyboarding3d::camera::{Camera, CameraState};
-use crate::storyboarding3d::node::{state_of, LeafMeta, Object3d, Object3dState, SpriteState};
+use crate::storyboarding3d::node::{
+    state_of, LeafMeta, Object3d, Object3dState, SorterType, SpriteState,
+};
 use crate::storyboarding3d::optimize::{
     spans_1d, spans_2d, spans_color, BakedCommand, CommandKind,
 };
@@ -179,7 +181,7 @@ pub struct BakedStoryboard {
 /// channels.
 pub fn bake(root: &dyn Object3d, camera: &dyn Camera, options: &BakeOptions) -> BakedStoryboard {
     let mut meta = Vec::new();
-    collect_leaves(root, &mut meta);
+    collect_leaves(root, None, &mut meta);
     if meta.is_empty() {
         return BakedStoryboard::default();
     }
@@ -374,11 +376,95 @@ fn interval_error(a: &[SpriteState], b: &[SpriteState], mid: &[SpriteState]) -> 
     error
 }
 
+/// The traversal order of a node's children according to its sorter strategy.
+fn child_order(object: &dyn Object3d) -> Vec<usize> {
+    let children = object.children();
+    let mut order: Vec<usize> = (0..children.len()).collect();
+    match object.sorter_type() {
+        SorterType::Default => {
+            let mut below = Vec::new();
+            let mut above = Vec::new();
+            for (index, child) in children.iter().enumerate() {
+                if child.draws_below_parent() {
+                    below.push(index);
+                } else {
+                    above.push(index);
+                }
+            }
+            below.extend(above);
+            below
+        }
+        SorterType::ByIndex => {
+            order.sort_by(|a, b| {
+                children[*b]
+                    .sort_index()
+                    .partial_cmp(&children[*a].sort_index())
+                    .unwrap_or(std::cmp::Ordering::Equal)
+            });
+            order
+        }
+        SorterType::ByIndexReversed => {
+            order.sort_by(|a, b| {
+                children[*a]
+                    .sort_index()
+                    .partial_cmp(&children[*b].sort_index())
+                    .unwrap_or(std::cmp::Ordering::Equal)
+            });
+            order
+        }
+        SorterType::First2dThen3d => {
+            order.sort_by_key(|index| children[*index].was_3d());
+            order
+        }
+        SorterType::First3dThen2d => {
+            order.sort_by_key(|index| !children[*index].was_3d());
+            order
+        }
+    }
+}
+
+fn child_inherited_layer(object: &dyn Object3d, inherited: Option<OsbLayer>) -> Option<OsbLayer> {
+    if object.children_inherit_layer() {
+        object.layer().or(inherited)
+    } else {
+        None
+    }
+}
+
 /// Collects every sprite leaf's identity, in traversal order.
-fn collect_leaves(object: &dyn Object3d, out: &mut Vec<LeafMeta>) {
-    object.leaves(out);
-    for child in object.children() {
-        collect_leaves(child.as_ref(), out);
+fn collect_leaves(object: &dyn Object3d, inherited: Option<OsbLayer>, out: &mut Vec<LeafMeta>) {
+    let emit_own = |out: &mut Vec<LeafMeta>| {
+        let start = out.len();
+        object.leaves(out);
+        if inherited.is_some() {
+            for leaf in &mut out[start..] {
+                if leaf.osb_layer.is_none() {
+                    leaf.osb_layer = inherited;
+                }
+            }
+        }
+    };
+    let child_layer = child_inherited_layer(object, inherited);
+    let order = child_order(object);
+    if object.sorter_type() == SorterType::Default {
+        for &index in &order {
+            if object.children()[index].draws_below_parent() {
+                collect_leaves(object.children()[index].as_ref(), child_layer, out);
+            }
+        }
+        emit_own(out);
+        for &index in &order {
+            if !object.children()[index].draws_below_parent() {
+                collect_leaves(object.children()[index].as_ref(), child_layer, out);
+            }
+        }
+    } else {
+        if !object.is_scene() && !object.is_camera() {
+            emit_own(out);
+        }
+        for &index in &order {
+            collect_leaves(object.children()[index].as_ref(), child_layer, out);
+        }
     }
 }
 
@@ -392,9 +478,47 @@ fn sample_object(
     out: &mut Vec<SpriteState>,
 ) {
     let state = state_of(object, time, parent);
-    object.sample(time, animation_start, camera, &state, out);
-    for child in object.children() {
-        sample_object(child.as_ref(), time, animation_start, camera, &state, out);
+    let order = child_order(object);
+    if object.sorter_type() == SorterType::Default {
+        for &index in &order {
+            if object.children()[index].draws_below_parent() {
+                sample_object(
+                    object.children()[index].as_ref(),
+                    time,
+                    animation_start,
+                    camera,
+                    &state,
+                    out,
+                );
+            }
+        }
+        object.sample(time, animation_start, camera, &state, out);
+        for &index in &order {
+            if !object.children()[index].draws_below_parent() {
+                sample_object(
+                    object.children()[index].as_ref(),
+                    time,
+                    animation_start,
+                    camera,
+                    &state,
+                    out,
+                );
+            }
+        }
+    } else {
+        if !object.is_scene() && !object.is_camera() {
+            object.sample(time, animation_start, camera, &state, out);
+        }
+        for &index in &order {
+            sample_object(
+                object.children()[index].as_ref(),
+                time,
+                animation_start,
+                camera,
+                &state,
+                out,
+            );
+        }
     }
 }
 
